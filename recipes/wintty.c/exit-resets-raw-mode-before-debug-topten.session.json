@@ -1,0 +1,12 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 7031964,
+      "datetime": "20290606061500",
+      "nethackrc": "OPTIONS=name:Brunhild,role:Valkyrie,race:dwarf,gender:female,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,!autopickup,!tips\nOPTIONS=runmode:sprint\n",
+      "moves": "\n#quit\nynnnnn\n"
+    }
+  ],
+  "comment": "wintty.c tty_exit_nhwindows() with recorder patch 006 nomux_reset_raw_mode(): a bad runmode value raw-prints a configuration error at startup, which leaves the recorder in raw mode for the whole game. A debug-mode dwarvish Valkyrie quits at once; exit_nhwindows() ends raw mode, so topten()'s wizard-mode notice starts a fresh raw screen on row 1 rather than below the startup error's rows."
+}
