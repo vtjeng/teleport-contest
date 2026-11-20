@@ -29,9 +29,11 @@ import {
     tty_curs,
     tty_askname,
     tty_cliparound,
+    tty_exit_nhwindows,
     tty_init_nhwindows,
     tty_preference_update,
 } from '../js/wintty.js';
+import { nomux_get_cursor, tty_raw_print } from '../js/tty_rawprint.js';
 import { initUnported } from '../js/unported.js';
 import { InMemoryStorage, setStorageForTesting } from '../js/storage.js';
 
@@ -327,6 +329,48 @@ test('bail ends in nh_terminate', async () => {
     });
     // tty_exit_nhwindows() closes the windows tty_init_nhwindows() opened.
     assert.equal(state.iflags.window_inited, false);
+});
+
+// Recorder patch 006 calls nomux_reset_raw_mode() in tty_exit_nhwindows()
+// right after tty_suspend_nhwindows(). The port must leave raw mode at the
+// same point, or a farewell's final cursor and the topten rows that follow
+// an earlier raw print land where the old recorder put them.
+test('patch 006 resets raw mode right after tty_suspend_nhwindows', () => {
+    const patch = readFileSync('nethack-c/patches/006-nomux-capture.patch', 'utf8');
+    assert.match(patch, new RegExp(
+        String.raw`^ {5}tty_suspend_nhwindows\(str\);\n\+#ifdef NOMUX_CAPTURE\n`
+        + String.raw`(?:\+ +(?:/\*|\*)[^\n]*\n)*\+ {4}nomux_reset_raw_mode\(\);\n\+#endif\n`,
+        'mu'));
+    assert.match(patch, /^\+void nomux_reset_raw_mode\(void\) \{\n\+ {4}nomux_raw_active = 0;\n\+ {4}nomux_raw_row = 0;\n\+ {4}nomux_raw_col = 0;\n\+\}$/mu);
+});
+
+test('tty_exit_nhwindows leaves recorder raw mode after the farewell', () => {
+    const state = resetGame();
+    state.nhDisplay = new GameDisplay(null);
+    state.iflags = { wc2_statuslines: 0 };
+    initUnported();
+    tty_init_nhwindows(null, null, state);
+
+    // A configuration error raw-printed before the windows exist puts the
+    // recorder in raw mode: one line, so its raw cursor is column 0, row 1.
+    tty_raw_print(state, 'Line 2: Unknown alignment.');
+    assert.deepEqual(nomux_get_cursor(state.nhDisplay), [0, 1]);
+
+    // save.c dosave(): the farewell is raw-printed at the raw cursor after
+    // settty() clears the screen, so it lands on row 1. Raw mode then ends,
+    // so the final capture reports the freed ttyDisplay's 0,0, not 0,2.
+    tty_exit_nhwindows('Be seeing you...', state);
+    const row = (index) => state.nhDisplay.grid[index]
+        .map((cell) => cell.ch).join('').trimEnd();
+    assert.equal(row(1), 'Be seeing you...');
+    assert.deepEqual(nomux_get_cursor(state.nhDisplay), [0, 0]);
+
+    // The next raw print, such as topten()'s first line, re-enters raw
+    // mode: the shadow screen is blanked and output starts at row 0.
+    tty_raw_print(state, 'No  Points');
+    assert.equal(row(0), 'No  Points');
+    assert.equal(row(1), '');
+    assert.deepEqual(nomux_get_cursor(state.nhDisplay), [0, 1]);
 });
 
 // SIGWINCH never reaches the recorder's fixed pty or the 80x24 browser

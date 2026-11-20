@@ -27,7 +27,7 @@ import {
     ttyAsknameImpl,
 } from './tty_startup.js';
 import { NO_COLOR } from './terminal.js';
-import { tty_raw_print } from './tty_rawprint.js';
+import { nomux_reset_raw_mode, tty_raw_print } from './tty_rawprint.js';
 
 const MAX_STATUS_ROWS = 3;
 
@@ -248,8 +248,12 @@ export function tty_suspend_nhwindows(str, state = game) {
 // frees every tty window and the pickinv cache and shuts the terminal down;
 // only raw output follows, so the observable result is the cleared or
 // farewell screen and window_inited, which tty_init_nhwindows() set.
+// Recorder patch 006 resets its raw-print mode between the two
+// (nomux_reset_raw_mode()), so the final cursor of a farewell is the freed
+// ttyDisplay's 0,0 and topten() starts a fresh raw screen.
 export function tty_exit_nhwindows(str, state = game) {
     tty_suspend_nhwindows(str, state);
+    nomux_reset_raw_mode(state.nhDisplay);
     if (state.nhDisplay) state.nhDisplay.ttyDisplayFreed = true;
     state.iflags ??= {};
     state.iflags.window_inited = false;

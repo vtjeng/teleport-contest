@@ -1641,9 +1641,10 @@ async function really_done(how, state) {
     // C ref: end.c:1579-1583 exit_nhwindows + topten. Without toptenwin
     // the windows close before topten() raw-prints. exit_nhwindows() clears
     // the screen and, when an earlier raw print has already put the recorder
-    // in raw mode, ends that raw line; otherwise topten's first
-    // tty_raw_print() enters raw mode at the top left. With toptenwin they
-    // close after topten() has shown its window.
+    // in raw mode, ends that raw line and then leaves raw mode
+    // (nomux_reset_raw_mode()), so topten's first tty_raw_print() always
+    // enters raw mode at the top left. With toptenwin they close after
+    // topten() has shown its window.
     let windowsUp = haveWindows;
     if (windowsUp && !state.iflags?.toptenwin) {
         tty_exit_nhwindows(null, state);

@@ -757,8 +757,8 @@ export class NethackGame {
 
             // Recorder patch 006 reads the cursor through nomux_get_cursor(),
             // which answers with its raw-print row and column once
-            // tty_raw_print() has been used -- and nothing turns that back off
-            // for the rest of the segment.
+            // tty_raw_print() has been used, until tty_exit_nhwindows()
+            // resets raw mode (js/tty_rawprint.js nomux_reset_raw_mode()).
             if (screen) {
                 nhGame._screens.push(screen);
                 nhGame._cursors.push(disp ? [...nomux_get_cursor(disp), 1] : null);

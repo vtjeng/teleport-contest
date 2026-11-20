@@ -52,7 +52,12 @@ test('raw mode starts only in nomux_enter_raw_mode()', () => {
     const source = readFileSync(join(JS_DIR, RAW_PRINT_FILE), 'utf8');
     const enter = functionBody(source, 'nomux_enter_raw_mode');
     assert.match(enter, /recordRawShadowCells\(/u);
-    const outside = source.replace(enter, '');
+    // Patch 006 nomux_reset_raw_mode() is the one place raw mode ends.
+    const reset = functionBody(source, 'nomux_reset_raw_mode');
+    assert.deepEqual(
+        [...reset.matchAll(/\.active\s*=(?!=)[^;]*/gu)].map((m) => m[0]),
+        ['.active = false']);
+    const outside = source.replace(enter, '').replace(reset, '');
     assert.deepEqual(
         [...outside.matchAll(/\.active\s*=(?!=)/gu)].map((m) => m[0]), []);
 });

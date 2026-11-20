@@ -85,8 +85,9 @@ export class GameDisplay {
         // and column, because ttyDisplay -- the struct whose curx and cury the
         // capture normally reads -- does not exist before
         // tty_init_nhwindows() or after exit_nhwindows().  `active` remains
-        // sticky because it selects the recorder cursor for the rest of the
-        // process.  `rawprint` is separate: it models C's
+        // sticky because it selects the recorder cursor until
+        // tty_exit_nhwindows() calls nomux_reset_raw_mode().  `rawprint` is
+        // separate: it models C's
         // ttyDisplay->rawprint counter, which each tty_raw_print call raises
         // and a window display or tty_wait_synch clears.
         this.nomuxRaw = { active: false, rawprint: 0, row: 0, col: 0 };

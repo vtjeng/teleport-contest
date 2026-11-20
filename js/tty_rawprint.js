@@ -142,10 +142,25 @@ export function tty_raw_print_bold(state, str) {
     ], ATR_BOLD);
 }
 
+// C ref: recorder patch 006 nomux_reset_raw_mode(), which
+// wintty.c tty_exit_nhwindows() calls right after tty_suspend_nhwindows().
+// The farewell and any raw line the suspend ended belong to the teardown;
+// later raw output such as topten() re-enters raw mode, which blanks the
+// shadow screen and starts again at the top left.  The shadow cells stay as
+// they are, so a farewell remains on the final capture.
+export function nomux_reset_raw_mode(display) {
+    const raw = display?.nomuxRaw;
+    if (!raw) return;
+    raw.active = false;
+    raw.row = 0;
+    raw.col = 0;
+}
+
 // C ref: recorder patch 006 nomux_get_cursor(), which the capture writes at
-// every input boundary.  Nothing clears nomux_raw_active, so once raw output
-// has been written the recorded cursor is this one for the rest of the
-// process even though the shadow screen keeps being repainted normally.
+// every input boundary.  Only nomux_reset_raw_mode() clears
+// nomux_raw_active, so once raw output has been written the recorded cursor
+// is this one until tty_exit_nhwindows(), even though the shadow screen
+// keeps being repainted normally.
 export function nomux_get_cursor(display) {
     const raw = display?.nomuxRaw;
     if (raw?.active) return [raw.col, raw.row];
