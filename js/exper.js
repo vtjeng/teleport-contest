@@ -344,7 +344,7 @@ export async function pluslvl(incr, state = game, env = {}) {
             random,
         });
         u.mh += hpinc;
-        setuhpmax(u.mhmax, false, state);
+        setuhpmax(u.mhmax + hpinc, false, state);
     }
     const hpinc = newhp(state, random);
     u.uhp += hpinc;

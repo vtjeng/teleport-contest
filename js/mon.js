@@ -6959,8 +6959,9 @@ export function adj_erinys(abuse, state = game) {
         pm.mattk[2].damd = 4;
     }
 
-    /* also adjust level and difficulty */
-    pm.mlevel = Math.min(7 + state.u.ualign.abuse, 50);
+    /* also adjust level and difficulty;
+       mlevel >= 50 has a special meaning, so don't exceed 49 */
+    pm.mlevel = Math.min(7 + state.u.ualign.abuse, 49);
     pm.difficulty = Math.min(10 + Math.trunc(state.u.ualign.abuse / 3), 25);
 }
 
