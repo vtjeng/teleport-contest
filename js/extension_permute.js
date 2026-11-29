@@ -11,7 +11,9 @@
 // turn. The Mirror Box's six-slot groove is a row of such rectangles.
 
 import { game } from './gstate.js';
-import { COLNO, ROWNO, STONE } from './const.js';
+import {
+    COLNO, MELT_ICE_AWAY, ROLLING_BOULDER_TRAP, ROWNO, STONE, TIMER_LEVEL,
+} from './const.js';
 import { extension_runtime } from './extensions.js';
 import {
     cmap_to_glyph, docrt, flush_screen, glyph_buffer_at, map_glyphinfo, set_wall_state,
@@ -23,7 +25,6 @@ import { nh_delay_output } from './hack.js';
 import { fix_wall_spines } from './mklev.js';
 import { mapseen_room } from './dungeon.js';
 import { vision_recalc_async, vision_reset } from './vision.js';
-import { note_unported } from './unported.js';
 
 const RECT_KEYS = 'height,width,x,y';
 
@@ -82,9 +83,22 @@ function split_reason(state, moves) {
                 return 'split_room';
         }
     }
-    if (state.level.traps.some((t) => t.launch?.x || t.dst?.dnum !== undefined))
-        note_unported('API.md permuteRectangles split_trap and teledest/launch endpoints');
+    // A trap is split when one of its endpoints (a rolling boulder trap's
+    // launch points, a teleportation trap's fixed destination) would not
+    // move with it.
+    const moveAt = (x, y) => moves.find(({ from }) => inside(from, x, y)) ?? null;
+    for (const trap of state.level.traps) {
+        const own = moveAt(trap.tx, trap.ty);
+        if (trap_endpoints(trap).some(({ x, y }) => moveAt(x, y) !== own)) return 'split_trap';
+    }
     return null;
+}
+
+// A trap's map endpoints: launch (C's launch, and teledest, which trap.h
+// aliases to it) when it is on the map, and a rolling boulder trap's launch2.
+function trap_endpoints(trap) {
+    return [trap.launch, trap.ttyp === ROLLING_BOULDER_TRAP ? trap.launch2 : null]
+        .filter((p) => p && p.x >= 1);
 }
 
 // Each frame's displacement of a move of `d` squares along one axis.
@@ -170,6 +184,12 @@ function commit(state, moves) {
     for (const trap of level.traps) {
         const at = shift(trap.tx, trap.ty);
         if (at) [trap.tx, trap.ty] = at;
+        // Its endpoints move with it (split_reason() refused any that
+        // would not).
+        for (const p of trap_endpoints(trap)) {
+            const to = shift(p.x, p.y);
+            if (to) [p.x, p.y] = to;
+        }
     }
     for (let engr = state.head_engr; engr; engr = engr.nxt_engr) {
         const at = shift(engr.engr_x, engr.engr_y);
@@ -216,7 +236,14 @@ function commit(state, moves) {
         }
     }
     state.exclusion_zones = zones.reduceRight((next, zone) => ({ ...zone, next }), null);
-    if (state.gt?.timer_base) note_unported('API.md permuteRectangles ice-melt timers');
+    // A melting ice square's timer moves with it: a level timer's argument
+    // is the square packed as x * 0x10000 + y (zap.c
+    // start_melt_ice_timeout()).
+    for (let timer = state.gt?.timer_base; timer; timer = timer.next) {
+        if (timer.func_index !== MELT_ICE_AWAY || timer.kind !== TIMER_LEVEL) continue;
+        const to = shift(Math.trunc(timer.arg / 0x10000), timer.arg % 0x10000);
+        if (to) timer.arg = to[0] * 0x10000 + to[1];
+    }
 }
 
 // API.md, `permuteRectangles`: { ok: true }, or { ok: false, reason }

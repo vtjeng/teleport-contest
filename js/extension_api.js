@@ -19,7 +19,6 @@ import {
     ExtensionModuleError, extension_hook, extension_level_id,
     extension_runtime, has_extension_listeners, is_extension_hook,
 } from './extensions.js';
-import { note_unported } from './unported.js';
 import { COLOR_NAMES } from './color_data.js';
 import { materialnm } from './const.js';
 import {
@@ -657,7 +656,12 @@ async function set_structure(state, x, y, kind) {
 // there, else the top floor object, as a glyph presentation; or null.
 function reflected_glyph(state, sx, sy) {
     const shown = (value) => (typeof value === 'number' ? map_glyphinfo(value, state) : value);
-    if (u_at(sx, sy, state)) return shown(hero_glyph_info(state));
+    // API.md, `reflect`: "Hallucination substitutes random monsters or
+    // objects from the display PRNG, the hero included": mon_to_glyph() and
+    // obj_to_glyph() draw them so, and the hero is drawn as a monster then.
+    if (u_at(sx, sy, state))
+        return shown(Hallucination(state.u) ? mon_to_glyph(state.youmonst, state)
+            : hero_glyph_info(state));
     const mon = m_at(sx, sy, state);
     if (mon) return shown(mon_to_glyph(mon, state));
     const top = state.level.objects[sx]?.[sy];
@@ -668,7 +672,6 @@ function reflected_glyph(state, sx, sy) {
 export function reflected_presentation(x, y, presentation, state = game) {
     const source = extension_runtime(state)?.reflections?.get(`${x},${y}`);
     if (!source) return presentation;
-    if (Hallucination(state.u)) note_unported('API.md api.map.reflect hallucinated reflection');
     return reflected_glyph(state, ...source) ?? presentation;
 }
 

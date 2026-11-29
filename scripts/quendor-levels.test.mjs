@@ -333,6 +333,73 @@ test('mirror box: a Guardian keeps a stony silence', boxPlay(async (g) => {
     assert.match(g.messages(), /The stone Guardian maintains a stony silence\./);
 }));
 
+// API.md, "Loading": a game saved with S and resumed in a new launch on
+// the same storage loads its modules before it reads the save; the
+// Guardians keep their module type and the module its state and hooks.
+// API.md, permuteRectangles: traps move with their launch points
+// (teledest/launch endpoints), and a permutation that would split a trap
+// from them is refused (split_trap), which mirror.mjs reports as "The box
+// will not budge." A wizard wish makes a rolling boulder trap where the
+// hero stands, with random launch points; this seed's are (30, 15) and
+// (30, 3) outside the box from (30, 9), and (21, 9) and (25, 9) inside it
+// from (23, 9). The forward lever is (21, 11), pulled from (22, 11).
+async function trapThenPull(g, x, y) {
+    await g.place(x, y);
+    await g.keys('\x17rolling boulder trap\r');
+    await g.settle();
+    await g.place(22, 11);
+    g.messages();
+    await g.keys('hy');
+    await g.settle();
+    return g.game.level.traps.find((t) => t.launch2);
+}
+
+test('mirror box: a trap split from its launch points stops the box', boxPlay(async (g) => {
+    const trap = await trapThenPull(g, 30, 9);
+    assert.match(g.messages(), /The box will not budge\./);
+    assert.equal(g.state.box_slot, 1);
+    assert.deepEqual([trap.tx, trap.ty], [30, 9]);
+}));
+
+test('mirror box: a trap inside the box moves with its launch points', boxPlay(async (g) => {
+    const trap = await trapThenPull(g, 23, 9);
+    assert.equal(g.state.box_slot, 2);
+    // Slot 2 is seven columns east.
+    assert.deepEqual([trap.tx, trap.ty, trap.launch.x, trap.launch2.x], [30, 9, 28, 32]);
+}));
+
+// API.md, `reflect`: hallucination substitutes random monsters from the
+// display PRNG for what a mirror reflects, the hero included. With
+// mirror_b at 2 the hero on (29, 10) is reflected on (23, 10)
+// (the survey's .cache/quendor-survey/mirror/halluc.mjs).
+test('mirror box: a hallucinating hero\'s reflection is a random monster', boxPlay(async (g) => {
+    g.state.mirror_a = 4;
+    g.state.mirror_b = 2;
+    await g.keys('\x17potion of hallucination\r');
+    await g.settle();
+    await g.keys('qe');
+    await g.settle();
+    await g.place(29, 10);
+    await g.keys('s');
+    await g.settle();
+    const cell = g.last.screen.cells[10 + 1][23 - 1];
+    assert.notEqual(cell.ch, '@');
+}));
+
+test('mirror box: a saved and resumed game keeps Quendor', boxPlay(async (g) => {
+    const state = JSON.stringify(g.state);
+    await g.saveAndResume();
+    assert.equal(g.error, null, g.error?.stack);
+    assert.equal(JSON.stringify(g.state), state);
+    const [guardian] = guardians(g);
+    assert.ok(guardian, 'the Guardians are module monsters again');
+    g.messages();
+    await g.place(guardian.mx - 1, guardian.my);
+    await g.keys('#chat\rl');
+    await g.settle();
+    assert.match(g.messages(), /The stone Guardian maintains a stony silence\./);
+}));
+
 test('colossal cave: reading the visitor\'s guide shows its passage', () => play('colossal-cave', async (g) => {
     await g.place(5, 9);
     await g.keys(',');

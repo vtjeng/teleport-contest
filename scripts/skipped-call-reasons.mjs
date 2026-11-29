@@ -52,15 +52,6 @@ const LISTED_SITE = 'an internal-error report at a site that '
 // are not internal-error reports restate the comment at each call site.
 export const SKIPPED_CALL_REASONS = new Map([
     ['pline.c impossible', { count: 7, reason: LISTED_SITE }],
-    // js/extension_permute.js: a permuted rectangle that holds a split trap,
-    // a teleport destination or launch point, or an ice-melt timer.
-    ['API.md permuteRectangles', { count: 2, reason: 'moving split traps, teleport '
-        + 'endpoints and ice-melt timers with a permuted rectangle is not built; no '
-        + 'Quendor rectangle holds one in the worked example' }],
-    // js/extension_api.js reflect(): a reflection drawn while the hero
-    // hallucinates.
-    ['API.md api.map.reflect', { count: 1, reason: 'hallucinated reflections are not '
-        + 'built; the reflection is drawn as when the hero sees normally' }],
     ['end.c panic', { count: 1, reason: LISTED_SITE }],
     // js/files.js: a playground file other than the config file, or a name
     // outside the playground or HOME.
