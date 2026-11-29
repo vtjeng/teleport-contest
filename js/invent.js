@@ -5216,7 +5216,7 @@ const CURRENCIES = Object.freeze([
     'cirbozoid',
     'credit chit',
     'cubit',
-    'Flanian Pobble Bead',
+    'Flainian Pobble Bead',
     'fretzer',
     'imperial credit',
     'Hong Kong Luna Dollar',

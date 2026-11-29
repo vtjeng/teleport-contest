@@ -30,13 +30,14 @@ function startupRc(name, ...statements) {
 
 export const STARTUP_PERMINV_MODE_CASES = Object.freeze([
     Object.freeze({
-        label: 'none mode still couples the permanent inventory boolean on',
+        // f08b2abe optfn_perminv_mode(): "none" means perm_invent is off.
+        label: 'none mode leaves the permanent inventory boolean off',
         seed: 7612301,
         datetime: '20370912090100',
         nethackrc: startupRc('Permnone', 'perminv_mode:none'),
         moves: ' ',
         mode: INVOPT_NONE,
-        enabled: true,
+        enabled: false,
         errors: 0,
     }),
     Object.freeze({
@@ -76,7 +77,7 @@ export const STARTUP_PERMINV_MODE_CASES = Object.freeze([
         nethackrc: startupRc('Permoff', 'perminv_mode:off'),
         moves: ' ',
         mode: INVOPT_NONE,
-        enabled: true,
+        enabled: false,
         errors: 0,
     }),
     Object.freeze({
@@ -118,7 +119,7 @@ export const STARTUP_PERMINV_MODE_CASES = Object.freeze([
         nethackrc: startupRc('Permprefix', 'perminv_mode:o'),
         moves: ' ',
         mode: INVOPT_NONE,
-        enabled: true,
+        enabled: false,
         errors: 0,
     }),
     Object.freeze({

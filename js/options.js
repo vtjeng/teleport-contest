@@ -3230,6 +3230,7 @@ function textToKey(text) {
     if (value === '<enter>') return 10;
     if (value === '<space>') return 32;
     if (value === '<esc>') return 27;
+    if (value === '<del>') return 127; // key2txt() writes it for #saveoptions
     if (value[0] === '\\') return firstEscapedByte(value);
 
     let meta = false;
@@ -5054,8 +5055,8 @@ function optfn_perminv_mode(result, statement, negated) {
             return;
         }
         result.iflags.perminv_mode = mode;
-        // The C loop performs this write even for mode none/off.
-        result.iflags.perm_invent = true;
+        // "none" means perm_invent is off.
+        result.iflags.perm_invent = mode !== INVOPT_NONE;
     } else if (negated) {
         result.iflags.perminv_mode = INVOPT_NONE;
         result.iflags.perm_invent = false;
