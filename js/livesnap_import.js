@@ -805,7 +805,7 @@ function restoreHistory(state, h) {
     if (h.pendingMessage) state._ttyToplinesMove = h.pendingMessage.move == null ? null : num(h.pendingMessage.move);
     state._ttyPreviousMessage = h.repeatSuppressionMessage;
     state.iflags.last_msg = at(X.MESSAGE_KIND, h.lastMessageKind);
-    state.gv.last_hider = idNumber(h.lastHidingMonster);
+    state.gl.last_hider = idNumber(h.lastHidingMonster);
     if (h.whatDoesIntroShown) state._dowhatdoesAsked = true;
     if (h.versionInformationInitialized) state.gl.lua_ver = LUA_VERSION;
     state.gs.simple_options_help = h.simpleOptionsHelpEnabled;

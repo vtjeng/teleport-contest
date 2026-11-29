@@ -318,8 +318,8 @@ test('a member held in its group is never named on the state', () => {
 // number of uses the scan finds. C keeps most of them as file statics:
 // botl.c's status highlight tables (status_hilite_*, now_or_before_idx),
 // glyphs.c's glyph_customizations, dog.c's
-// failed_arrivals, nhlua.c's nhcore_call_available, mon.c's last_hider and
-// symbols.c's UTF-8 symbol tables. Lower a count when uses go away.
+// failed_arrivals, nhlua.c's nhcore_call_available and symbols.c's UTF-8
+// symbol tables. Lower a count when uses go away.
 const PORT_ONLY_MEMBERS = {
     // decl.h declares ga.altpalette only under CHANGE_COLOR, which this
     // build does not define (js/coloratt.js alternative_palette()).
@@ -353,7 +353,6 @@ const PORT_ONLY_MEMBERS = {
     'gr.rogue_utf8_syms': 2,
     'gs.showutf8': 3,
     'gs.unreadableSavefile': 3,
-    'gv.last_hider': 3,
 };
 
 test('every group member js/ names is declared in decl.h', () => {

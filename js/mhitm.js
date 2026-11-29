@@ -736,14 +736,14 @@ export async function mattackm(magr, mdef, rawEnv = {}) {
                 if (!justone) montype = makeplural(montype);
                 await message(`You dream of ${montype}.`, state, env);
             } else if (state.iflags?.last_msg === PLNMSG_HIDE_UNDER
-                && mdef.m_id === state.gv?.last_hider) {
+                && mdef.m_id === state.gl.last_hider) {
                 await pline_mon(
                     mdef,
                     `${Monnam(mdef, state, env)} emerges from hiding.`,
                     state,
                     env,
                 );
-            } else if (mdef.m_id === state.gv?.last_hider) {
+            } else if (mdef.m_id === state.gl.last_hider) {
                 await message(`You notice ${mon_nam(mdef, state, env)}.`,
                     state, env);
             } else {

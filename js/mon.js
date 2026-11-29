@@ -6928,8 +6928,7 @@ export async function hideunder(monster, env = {}) {
             }
             state.iflags ??= {};
             state.iflags.last_msg = PLNMSG_HIDE_UNDER;
-            state.gv ??= {};
-            state.gv.last_hider = monster.m_id;
+            state.gl.last_hider = monster.m_id;
         }
     }
     if (undetected !== oldundetctd) (env.redraw ?? newsym)(x, y);
