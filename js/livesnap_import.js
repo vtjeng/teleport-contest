@@ -183,13 +183,22 @@ const glyphKey = (record) => JSON.stringify(sortKeys(expand(record, DEFS.drawnGl
 // The number of each record as written, whatever its member order or
 // elided defaults, so a map's many like cells are expanded once.
 const WRITTEN_GLYPHS = new Map();
+// FIELDS 4.1.1: a module type's `mod:` key may stand wherever its `like`
+// key may, a glyph record's species or object among them; a module type
+// has no glyphs of its own (phase2/extensions/API.md), so such a record
+// is drawn with its like type's glyph. Set from the record's modules
+// extension at the start of each import.
+let GLYPH_LIKE = new Map();
+const asLike = (v) => (typeof v === 'string' ? GLYPH_LIKE.get(v) ?? v : v && typeof v === 'object'
+    ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, asLike(x)])) : v);
 function glyphNumber(record) {
     if (!GLYPHS) {
         GLYPHS = new Map();
         for (let g = G.MAX_GLYPH - 1; g >= 0; g--) GLYPHS.set(glyphKey(X.drawnGlyph(g)), g);
     }
     const written = JSON.stringify(record);
-    if (!WRITTEN_GLYPHS.has(written)) WRITTEN_GLYPHS.set(written, GLYPHS.get(glyphKey(record)) ?? G.GLYPH_UNEXPLORED_OFF);
+    if (!WRITTEN_GLYPHS.has(written))
+        WRITTEN_GLYPHS.set(written, GLYPHS.get(glyphKey(asLike(record))) ?? G.GLYPH_UNEXPLORED_OFF);
     return WRITTEN_GLYPHS.get(written);
 }
 function sortKeys(v) {
@@ -1280,6 +1289,8 @@ function restoreLights(r, global, snaps, currentId) {
 export async function import_livesnap(record, state = game) {
     WRITTEN_GLYPHS.clear();
     WRITTEN_TERRAIN.clear();
+    const types = record.game.parts.global?.extensions?.['ai.mazesofmenace.phase2.modules.v1'];
+    GLYPH_LIKE = new Map([...(types?.objectTypes ?? []), ...(types?.monsterTypes ?? [])].map((t) => [t.key, t.like]));
     const parts = expandParts(record.game);
     const global = parts.global;
     const currentId = record.game.manifest.currentLevel;

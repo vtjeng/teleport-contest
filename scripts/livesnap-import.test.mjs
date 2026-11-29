@@ -154,6 +154,48 @@ test('a module artifact keeps its key and its name through export and import', a
     await session.close();
 });
 
+// FIELDS.md 4.1.1: a module type's `mod:` key may stand wherever its like
+// key may, so a writer may name a remembered module object by it; API.md
+// draws a module type with its like type's glyph. In the colossal cave
+// the visitor's guide (like a novel) lies at (5, 9): the hero searches
+// beside it, so it is remembered, then walks east. Named by its mod: key
+// or as a novel, the remembered guide must show as a spellbook '+' (tty
+// draws map column x at screen column x - 1, row y at screen row y + 1).
+test('a remembered glyph may name a module type by its mod: key', async () => {
+    const g = await QuendorGame.start('colossal-cave');
+    await g.place(6, 9);
+    await g.keys('s');
+    await g.settle();
+    await g.keys('llllllll');
+    await g.settle();
+    const record = await g.session.exportLivesnap();
+    await g.close();
+    const screens = [];
+    for (const object of ['mod:quendor:visitor_guide', 'novel']) {
+        const copy = structuredClone(record);
+        copy.game.parts[copy.game.manifest.currentLevel].map.memory.rememberedGlyph[9 * 80 + 5].detail.object = object;
+        const { session, observation } = await importLivesnap(copy, record.config);
+        assert.equal(observation.screen.cells[10][4].ch, '+', object);
+        screens.push(rows(observation.screen));
+        await session.close();
+    }
+    assert.deepEqual(screens[0], screens[1]);
+});
+
+// FIELDS.md 14, currentMessages: "readers join the elements with \n", and
+// a message continued on the next screen row is painted from row 0. Two
+// elements given to the kit base save (arbitrary text) must show on rows
+// 0 and 1.
+test('a message window written as several elements shows one row each', async () => {
+    const record = kit('base.livesnap.json');
+    record.game.parts.presentation.messageWindow.currentMessages = ['Hello, first row.', 'And the second.'];
+    const { session, observation } = await importLivesnap(record, record.config);
+    const shown = rows(observation.screen);
+    assert.match(shown[0], /^Hello, first row\. *$/);
+    assert.match(shown[1], /^And the second\./);
+    await session.close();
+});
+
 test('export, import and export again give the same record, and play goes on alike', async () => {
     // A few moves, a search and a redraw: enough for the record to hold a
     // turn count, messages and a moved hero.
