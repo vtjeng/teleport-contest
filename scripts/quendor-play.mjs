@@ -12,6 +12,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { createSession } from '../phase2-adapter.mjs';
 import { game } from '../js/gstate.js';
 import { u_on_newpos } from '../js/dungeon.js';
+import { InMemoryStorage } from '../js/storage.js';
 
 const ROOT = new URL('../', import.meta.url);
 
@@ -46,8 +47,12 @@ export const LEVEL_LETTERS = { 'white-house': 'B', 'twisty-maze': 'C', 'flood-da
 
 export class QuendorGame {
     static async start(level = null, extraOptions = '') {
-        const { session } = await createSession(quendorConfig(extraOptions), {});
+        // Its own storage, so the game can be saved and resumed.
+        const storage = new InMemoryStorage();
+        const { session } = await createSession(quendorConfig(extraOptions), { storage });
         const play = new QuendorGame(session);
+        play.storage = storage;
+        play.extraOptions = extraOptions;
         // Character creation: ? then Enter at "Shall I pick", the
         // defaults, and the opening text.
         await play.keys('?\nnny ');
@@ -113,6 +118,20 @@ export class QuendorGame {
         // The next command's turn brings vision and the map up to date.
         game.vision_full_recalc = 1;
         return this;
+    }
+
+    // Save with S and resume in a new launch on the same storage, as the
+    // judge's multi-game sessions do; the game continues in this object.
+    async saveAndResume() {
+        await this.keys('Sy');
+        await this.session.close();
+        ({ session: this.session, observation: this.last } = await createSession(
+            quendorConfig(this.extraOptions), { storage: this.storage }));
+        // The welcome back, then (in debug mode) "Do you want to keep the
+        // save file?", answered no.
+        await this.settle();
+        if (/keep the save file/.test(this.top)) await this.keys('n');
+        return this.settle();
     }
 
     async close() { await this.session.close(); }

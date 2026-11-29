@@ -10,6 +10,10 @@
 // reconstruction (docrt, bot) and the welcome-back message follow in the
 // caller (jsmain.js).
 
+import {
+    build_extension_types, load_enabled_extensions, restore_extension_reflections,
+    restore_extension_state,
+} from './extensions.js';
 import { cliparound, tty_clear_base_window, tty_putstr_base } from './wintty.js';
 import { rest_regions, rest_saved_level_regions } from './region.js';
 import { installLevel, newsym } from './display.js';
@@ -522,6 +526,22 @@ export async function dorestore(state = game) {
     // C has a static artifact catalog; JS rebuilds its per-game catalog
     // before restore.c's artifact tracking fixups and setuwep call.
     init_artifacts(state);
+    // phase2/extensions/API.md, "Loading": "A restored game loads the
+    // modules its save records (the ones enabled in it) before it reads the
+    // save". Their types go at the indexes the saved game gave them (after
+    // role_init()'s table checks and init_artifacts(), before the saved
+    // object table replaces this one), so the saved monsters' mnum, objects'
+    // otyp and artifacts' oartifact find them. The saved api.state maps then
+    // replace what install(api) wrote.
+    const savedModules = snapshot.extensions;
+    if (savedModules?.enabled?.length) {
+        await load_enabled_extensions(state, savedModules.enabled);
+        // The types' mvitals rows and artifact slots are written now; the
+        // saved mvitals, artiexist and artidisco read below replace them.
+        state.mvitals ??= [];
+        await build_extension_types(state);
+        restore_extension_state(state, savedModules.moduleState);
+    }
     restore_artifacts(snapshot, state);
     restore_oracles(snapshot, state);
 
@@ -773,6 +793,9 @@ export async function dorestore(state = game) {
     }
 
     restore_msghistory(snapshot.msghistory, state);
+    // API.md, `level.reflectionState`: the overlays come back from the
+    // module's saved state, with no module code run.
+    restore_extension_reflections(state);
     return true;
 }
 
