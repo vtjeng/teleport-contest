@@ -1,11 +1,12 @@
 // Snapshot static monster knowledge (what a player looks up in a wiki) from
 // the port's generated monst.c table into mondata.json. The bot reads only
 // this file; nothing here is game state.
-// Usage: REPO=<worktree> node mkmondata.mjs
+// Usage: node strong-bot/mkmondata.mjs (REPO selects another checkout's js/)
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-const M = await import(pathToFileURL(path.join(process.env.REPO, 'js', 'monsters.js')).href);
+const { REPO } = await import('../repo.mjs');
+const M = await import(pathToFileURL(path.join(REPO, 'js', 'monsters.js')).href);
 const sym = {}; for (const c of M.MONSTER_CLASSES) sym[c.index] = c.symbol;
 const out = [];
 for (const m of M.MONSTER_TEMPLATES) {

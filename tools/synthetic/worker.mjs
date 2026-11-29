@@ -57,9 +57,10 @@ const JS_ONLY = process.env.JS_ONLY === '1';
 if (JS_ONLY || fs.existsSync(recPath)) {
     if (fs.existsSync(recPath)) recorded = true; else cError = 'no recording from the earlier run (JS_ONLY=1 never records)';
 } else if (game.bot) {
-    // bot/play.mjs chooses each key from C's screen and makes its own
-    // install copy.
-    const r = await run(process.execPath, [path.join(TOOLS, 'bot', 'play.mjs'), '-', recPath, '--recipe', recipePath], { timeout: RECORD_TIMEOUT_MS, input: JSON.stringify(game) });
+    // The bot (bot/play.mjs, or SYNTH_BOT=strong-bot/play.mjs for the
+    // strong-bot generator's games) chooses each key from C's screen and
+    // makes its own install copy.
+    const r = await run(process.execPath, [path.join(TOOLS, process.env.SYNTH_BOT || 'bot/play.mjs'), '-', recPath, '--recipe', recipePath], { timeout: RECORD_TIMEOUT_MS, input: JSON.stringify(game) });
     const i = r.stdout.lastIndexOf('__BOT__');
     if (i >= 0) result.bot = JSON.parse(r.stdout.slice(i + 7).split('\n')[0]);
     attempts.push({ ms: r.ms, code: r.code, timedOut: r.timedOut, fail: r.code === 0 ? null : (r.stderr || '').slice(-600) });

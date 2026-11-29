@@ -4,9 +4,7 @@
 // counts its rngCalls, screens and animFrames metrics. The pre-publish gate
 // (gate.sh) fails a game that already failed when any matched count falls.
 //
-// Every batch's tools/js-replay.mjs imports this file as ./score-metrics.mjs,
-// an absolute symbolic link here; replay.sh copies tools/ with -L, so a cloud
-// bundle carries the file itself. Keep the comparison in step with
+// js-replay.mjs imports this file. Keep the comparison in step with
 // ps_test_runner.mjs; check it with `node score-metrics.mjs --check`, which
 // replays recordings both ways and compares the counts.
 import { spawnSync } from 'node:child_process';
@@ -113,16 +111,17 @@ export async function scoreMetrics({ recording, recordingPath, js, root }) {
     }
 }
 
-// node score-metrics.mjs --check <tools-dir> <recording>...  (REPO=<checkout>)
-// Replays each recording with <tools-dir>/js-replay.mjs, as a batch replay
-// does, and with the judge's own worker, in a scoring workspace made from
-// REPO, and exits 1 unless the six counts agree. A replay that used
+// node score-metrics.mjs --check <recording>...
+// Replays each recording with js-replay.mjs, as a batch replay does, and with
+// the judge's own worker, in a scoring workspace made from REPO (repo.mjs),
+// and exits 1 unless the six counts agree. A replay that used
 // host-substituted screens is listed but not compared: the judge sees only
 // the recorded file.
 if (process.argv[2] === '--check' && fs.realpathSync(process.argv[1]) === fs.realpathSync(new URL(import.meta.url).pathname)) {
-    const [tools, ...recs] = process.argv.slice(3);
-    const repo = process.env.REPO;
-    if (!repo || !tools || !recs.length) { console.error('usage: REPO=<checkout> node score-metrics.mjs --check <tools-dir> <recording>...'); process.exit(2); }
+    const recs = process.argv.slice(3);
+    const { REPO: repo } = await import('./repo.mjs');
+    const tools = path.dirname(new URL(import.meta.url).pathname);
+    if (!recs.length) { console.error('usage: node score-metrics.mjs --check <recording>...'); process.exit(2); }
     const { createScoringWorkspace, removeScoringWorkspace } = await import(pathToFileURL(path.join(repo, 'scripts', 'scoring-workspace.mjs')).href);
     const root = createScoringWorkspace(path.join(repo, 'sessions'), []);
     const fmt = (m) => `RNG ${m.rng.matched}/${m.rng.total}, Screen ${m.screens.matched}/${m.screens.total}, Anim ${m.anim.matched}/${m.anim.total}`;

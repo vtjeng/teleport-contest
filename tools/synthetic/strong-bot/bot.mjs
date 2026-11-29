@@ -63,7 +63,7 @@ export function newMemory() {
         landmarks: {}, wornBody: false, fails: {} };
 }
 
-export class Bot2 {
+export class StrongBot {
     constructor({ seg, rng, numpad, mem, keyByte, trace }) {
         this.plan = { maxMs: 60 * 60 * 1000 };
         this.decisions = [];
