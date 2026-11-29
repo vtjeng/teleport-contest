@@ -89,7 +89,9 @@ import { add_to_migration, bless, curse, isContainer, mksobj, uncurse, weight } 
 import { christen_monst, oname } from './do_name.js';
 import { createSpecialLevelApi, create_des_coder, sp_lev_frame } from './sp_lev.js';
 import { displayTtyMenuTextWindow } from './tty_menu.js';
-import { dunlevs_in_dungeon, find_level, ledger_no, u_on_newpos } from './dungeon.js';
+import {
+    dunlevs_in_dungeon, find_level, ledger_no, ledger_to_dlev, ledger_to_dnum, u_on_newpos,
+} from './dungeon.js';
 import { enexto } from './teleport.js';
 import { impossible } from './pline.js';
 import { liquid_flow } from './dig.js';
@@ -196,6 +198,37 @@ export function extension_artifact_of(obj, state = game) {
     for (const [id, artifact] of extension_runtime(state)?.types?.artifacts ?? [])
         if (obj.oartifact && artifact.index === obj.oartifact) return id;
     return null;
+}
+
+// API.md, `level.stashState`: the end-of-game stashes. Each branch level
+// with a stashState key designates, while that key holds a positive safe
+// integer oid, the uncarried container of that oid lying on that level's
+// floor or buried there (the current level or a level kept in memory), or
+// on migrating_objs. Anything else resolves to no stash. No module code
+// runs and nothing is drawn.
+export function extension_stashes(state = game) {
+    const branch = extension_runtime(state)?.branch;
+    if (!branch) return [];
+    const moduleState = state.extensions.moduleState[branch.module.id] ?? {};
+    const levels = [[state.level, state.u.uz]];
+    for (const [ledger, saved] of Object.entries(state._savedLevels ?? {})) {
+        const n = Number(ledger);
+        levels.push([saved.level, { dnum: ledger_to_dnum(n, state), dlevel: ledger_to_dlev(n, state) }]);
+    }
+    const stashes = [];
+    for (const { id, stashState } of branch.namespace.definition.levels) {
+        const oid = stashState && moduleState[stashState];
+        if (!Number.isSafeInteger(oid) || oid < 1) continue;
+        const lists = levels.filter(([, uz]) => extension_level_id(uz, state) === id)
+            .flatMap(([level]) => [level.objlist, level.buriedobjlist]);
+        lists.push(state.gm?.migrating_objs);
+        for (const list of lists) {
+            let box = list;
+            while (box && box.o_id !== oid) box = box.nobj;
+            if (box && isContainer(box)) { stashes.push(box); break; }
+        }
+    }
+    return stashes;
 }
 
 // API.md, `api.createObject`'s `artifact` and `api.consume`: an artifact

@@ -443,6 +443,27 @@ test('white house: a fire ray burns the ajar window in its own words', () => pla
     assert.match(g.messages(), /The window is consumed in flames!/);
 }));
 
+// API.md, `level.stashState`: the trophy case, once looted at home
+// (white_house.mjs records its oid as trophy_case), is a stash: the
+// possessions disclosure lists its contents after the inventory's.
+test('white house: the trophy case\'s contents are disclosed at the end', () => play('white-house', async (g) => {
+    g.state.thief_stage = 'absent';
+    await g.keys('\x17leaflet\r');
+    await g.settle();
+    await g.place(36, 13);
+    // #loot, i (put in), e (spellbooks), e (the leaflet).
+    await g.keys('#loot\rie\re\r');
+    await g.settle();
+    assert.equal(typeof g.state.trophy_case, 'number');
+    await g.keys('#quit\ry');
+    let seen = '';
+    for (let i = 0; i < 25 && !g.ended; i++) {
+        seen += `${g.screenText()}\n`;
+        await g.keys(/Dump core/.test(g.screenText()) ? 'n' : /\[ynq\]/.test(g.screenText()) ? 'y' : '\r');
+    }
+    assert.match(seen, /Contents of the trophy case:[\s\S]*an uncursed leaflet/);
+}));
+
 test('white house: the mailbox is a fixture', () => play('white-house', async (g) => {
     await g.place(16, 9);
     await g.keys(',');
