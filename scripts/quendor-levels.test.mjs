@@ -13,6 +13,7 @@ import test from 'node:test';
 
 import { DOOR, ROOM, SDOOR } from '../js/const.js';
 import { corpse_to_glyph, objnum_to_glyph, statue_to_glyph } from '../js/display.js';
+import { stairway_find_dir } from '../js/stairs.js';
 import { QuendorGame } from './quendor-play.mjs';
 
 // A game on `level`, with `body` run on it; the game must end with no
@@ -551,6 +552,40 @@ test('white house: the trophy case\'s contents are disclosed at the end', () => 
     assert.match(seen, /Contents of the trophy case:[\s\S]*an uncursed leaflet/);
 }));
 
+// API.md, `level.stashState`: on ESCAPED and ASCENDED the stash's real gems
+// and amulets count as end.c get_valuables() counts the pack's, and its
+// artifacts as artifact_score() counts them, in the score and the final list.
+test('white house: an escape scores the trophy case\'s gems, amulets and artifacts', () => play('white-house', async (g) => {
+    g.state.thief_stage = 'absent';
+    // Two rubies (3500 each) and an amulet of strangulation (150).
+    await g.keys('\x172 rubies\r');
+    await g.settle();
+    await g.keys('\x17amulet of strangulation\r');
+    await g.settle();
+    await g.place(36, 13);
+    // #loot, i (put in), a (all types), then the rubies and the amulet.
+    await g.keys('#loot\ria\ref\r');
+    await g.settle();
+    // ^V to the Dungeons of Doom's first level, onto its up stairs.
+    await g.keys('\x16?\na');
+    await g.settle();
+    const up = stairway_find_dir(true, g.game);
+    await g.place(up.sx, up.sy);
+    await g.keys('<');
+    let seen = '';
+    for (let i = 0; i < 40 && !g.ended; i++) {
+        seen += `${g.screenText()}\n`;
+        await g.keys(/Dump core/.test(g.screenText()) ? 'n' : /\[yn/.test(g.screenText()) ? 'y' : '\r');
+    }
+    // 200 points without the stash; with it, 7150 for the gems and the
+    // amulet and 5000 for the case's Orcrist (artifact_score: 5/2 of its
+    // 2000 zorkmids), listed after the pack's artifacts.
+    assert.match(seen, /You escaped from the dungeon with 12350 points,/);
+    assert.match(seen, /Orcrist \(worth 2000 zorkmids and 5000 points\)/);
+    assert.match(seen, / {7}2 rubies \(worth 7000 zorkmids\),/);
+    assert.match(seen, / {7}1 amulet of strangulation \(worth 150 zorkmids\),/);
+}));
+
 test('white house: the mailbox is a fixture', () => play('white-house', async (g) => {
     await g.place(16, 9);
     await g.keys(',');
@@ -686,6 +721,26 @@ test('wizard ^G makes a module monster by its name', () => play('quarry', async 
     let grue = null;
     for (let m = g.game.level.monlist; m; m = m.nmon) if (m.data.mod_id === 'quendor:grue') grue = m;
     assert.ok(grue);
+}));
+
+// mondata.c name_to_monplus() reads a native name after "a ", "an " or
+// "the ", and with a plural "s" or a trailing word, keeping the longest
+// match; ^G's prompt reads a module name the same way.
+test('wizard ^G reads a module monster name with an article or a plural', () => play('quarry', async (g) => {
+    const grues = () => {
+        let n = 0;
+        for (let m = g.game.level.monlist; m; m = m.nmon) if (m.data.mod_id === 'quendor:grue') n++;
+        return n;
+    };
+    await g.keys('\x07a grue\r');
+    await g.settle();
+    assert.match(g.messages(), /A grue appears next to you\./);
+    assert.equal(grues(), 1);
+    // A count of two with the plural: create_particular_parse()'s count,
+    // then name_to_monplus()'s "s" suffix.
+    await g.keys('\x072 grues\r');
+    await g.settle();
+    assert.equal(grues(), 3);
 }));
 
 test('a wish names a module object type by its name', () => play('quarry', async (g) => {
