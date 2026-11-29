@@ -16,13 +16,14 @@
 //
 // REG_NOSUB asks regexec() only whether a match exists, so the parse tree
 // is not run through glibc's DFA (posix/regexec.c): an equivalent NFA is
-// searched depth first, visiting each (state, position) once, which decides
-// existence exactly for a pattern without back-references. With them the
-// search also carries each referenced group's last capture on the path, and
-// a back-reference to a group that did not take part fails; that is the
-// POSIX rule, and glibc's get_subexp() can answer otherwise for groups
-// captured more than once. A pattern whose NFA would pass 2^20 states fails
-// with REG_ESPACE where glibc would try to build it.
+// simulated, which decides existence exactly for a pattern without
+// back-references. With them the NFA is searched depth first, carrying each
+// referenced group's last capture on the path, and a back-reference to a
+// group that did not take part fails; that is the POSIX rule, and glibc's
+// get_subexp() can answer otherwise for groups captured more than once. A
+// pattern whose NFA would pass 2^20 states fails with REG_ESPACE where
+// glibc would try to build it, and so does a back-reference search past
+// 2^18 steps.
 
 // posix/regcomp.c __re_error_msgid, indexed by error code.
 const MESSAGES = ['Success', 'No match', 'Invalid regular expression',
@@ -393,16 +394,47 @@ export function glibc_regcomp(pattern) {
 }
 
 // regexec(preg, text, 0, NULL, 0): 0 for a match, REG_NOMATCH (1)
-// otherwise. A capture is [open, start, end] per group, kept only for the
-// groups a back-reference names.
+// otherwise. Without back-references the NFA is simulated one position at
+// a time, visiting each state once per position, so time and memory stay
+// within states x positions and states.
 export function glibc_regexec({ states, start, backrefs }, text) {
+    if (backrefs) return searchWithCaptures(states, start, backrefs, text);
+    const mark = new Int32Array(states.length).fill(-1);
+    let current = [start];
+    for (let p = 0; ; p++) {
+        const following = [];
+        while (current.length) {
+            const s = current.pop();
+            if (mark[s] === p) continue;
+            mark[s] = p;
+            const [kind, out, arg] = states[s];
+            if (kind === S_MATCH) return 0;
+            if (kind === S_SET) {
+                if (p < text.length && arg[text.charCodeAt(p)]) following.push(out);
+            } else if (kind === S_SPLIT) {
+                current.push(arg, out);
+            } else if (kind !== S_ANCHOR || arg(text, p)) {
+                current.push(out);
+            }
+        }
+        if (p === text.length) return 1;
+        current = following;
+    }
+}
+
+// The depth-first search for a pattern with back-references: a state is
+// visited once per position and set of captures, a capture being
+// [open, start, end] for each group a back-reference names. Past 2^18
+// visits it gives up with REG_ESPACE, as glibc's regexec() does when it
+// runs out of memory.
+function searchWithCaptures(states, start, backrefs, text) {
     const seen = new Set();
     const stack = [[start, 0, []]];
     while (stack.length) {
         const [s, p, caps] = stack.pop();
-        const key = backrefs ? `${s},${p},${caps}` : s * (text.length + 1) + p;
+        const key = `${s},${p},${caps}`;
         if (seen.has(key)) continue;
-        seen.add(key);
+        if (seen.add(key).size > 1 << 18) return 12;
         const [kind, out, arg] = states[s];
         if (kind === S_MATCH) return 0;
         if (kind === S_SET) {
