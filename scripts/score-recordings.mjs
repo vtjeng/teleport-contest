@@ -4,14 +4,17 @@
 // many matched. A recording is a recipe under recipes/ recorded with the
 // patched C program; AGENTS.md, "Validate completed work", states when one
 // is committed. `npm run checkpoint` runs this beside the development score
-// and fails when any recording stops matching, or draws its random numbers
-// in another input step than C did (scripts/rng-step-compare.mjs).
+// and fails when a recording's matched screens differ from its figure in
+// score-baseline.json (scripts/score-baseline.mjs), in either direction, or
+// when a recording and the baseline disagree on which recordings exist. It
+// writes this run's figures to .cache/recording-screens.json.
 
-import { cpSync, existsSync, mkdtempSync, readdirSync, rmSync, statSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { localTmpdir } from './local-tmpdir.mjs';
+import { compareCounts, comparisonPassed, describeComparison, readBaseline, screensFromResults } from './score-baseline.mjs';
 import { LAGGING_RECORDINGS, combineSegments } from './rng-step-compare.mjs';
 import {
     PROJECT_ROOT,
@@ -122,6 +125,21 @@ export function summarizeRecordings(bundle, pinned = PINNED_LAGGING) {
     return totals;
 }
 
+/**
+ * The ratchet's verdict for the recordings `selected` replayed: their screens
+ * against the baseline, and, over `all` the recordings that exist, any that
+ * the baseline lacks or names without a file.
+ */
+export function ratchetRecordings(current, baseline, selected, all) {
+    const comparison = compareCounts(current, baseline, { names: selected });
+    const exists = new Set(all);
+    comparison.missing = [...new Set([...comparison.missing,
+        ...Object.keys(baseline).filter((name) => !exists.has(name))])].sort();
+    comparison.unlisted = [...new Set([...comparison.unlisted,
+        ...all.filter((name) => !Object.hasOwn(baseline, name))])].sort();
+    return { passed: comparisonPassed(comparison), detail: describeComparison(comparison) };
+}
+
 export function formatSummary(totals) {
     return `recordings: ${totals.passing}/${totals.recordings} passing, `
         + `screens ${totals.screens}/${totals.screensTotal}, `
@@ -134,7 +152,8 @@ async function main(args) {
         console.log(USAGE);
         return;
     }
-    const recordings = selectRecordings(listRecordings(), options.shard);
+    const all = listRecordings();
+    const recordings = selectRecordings(all, options.shard);
     if (recordings.length === 0) {
         console.log('recordings: none under recordings/');
         return;
@@ -163,12 +182,15 @@ async function main(args) {
             console.error(`score-recordings: runner failed (${why})`);
             throw new Error('runner failed');
         }
-        const totals = summarizeRecordings(parseRunnerBundle(child.stdout));
-        for (const name of totals.failing) console.log(`  FAIL: ${name}`);
-        for (const { session, problem } of totals.outOfStep)
-            console.log(`  STEP: ${session} (${problem})`);
-        console.log(formatSummary(totals));
-        if (totals.failing.length > 0) process.exitCode = 1;
+        const bundle = parseRunnerBundle(child.stdout);
+        const byFlat = new Map(recordings.map((path) => [flatName(path), path]));
+        const current = screensFromResults(bundle.results, (name) => byFlat.get(name) ?? name);
+        mkdirSync(join(PROJECT_ROOT, '.cache'), { recursive: true });
+        writeFileSync(join(PROJECT_ROOT, '.cache', 'recording-screens.json'), `${JSON.stringify(current, null, 1)}\n`);
+        const ratchet = ratchetRecordings(current, readBaseline().recordings, recordings, all);
+        console.log(formatSummary(summarizeRecordings(bundle)));
+        console.log(`recordings ratchet: ${ratchet.passed ? 'every figure equals score-baseline.json' : ratchet.detail}`);
+        if (!ratchet.passed) process.exitCode = 1;
     } finally {
         if (workspace) removeScoringWorkspace(workspace);
         rmSync(flat, { recursive: true, force: true });

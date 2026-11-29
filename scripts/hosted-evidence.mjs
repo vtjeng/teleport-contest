@@ -2,7 +2,7 @@
 // Carry unchanged CI result files through the combine job's GitHub Check output.
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
-import {lstatSync, mkdirSync, readdirSync, readFileSync, writeFileSync} from 'node:fs';
+import {lstatSync, mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 import {dirname, join, resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {gzipSync, gunzipSync} from 'node:zlib';
@@ -166,13 +166,11 @@ export function collectEvidence(root, output, kind) {
     const read = path => {ensure(lstatSync(path).isFile(), 'result must be a regular file'); return readFileSync(path);};
     const files = {};
     if (kind === 'checkpoint') {
-        for (const name of ['summary.json', 'development-standing.json', 'session-results.json', 'scan-cache.json'])
+        // Phase II retired the synthetic batches from this workflow: their
+        // cases were recorded with the Phase I C.
+        for (const name of ['summary.json', 'development-standing.json', 'session-results.json',
+            'scan-cache.json', 'example-result.json'])
             files[name] = read(join(output, name));
-        for (const name of readdirSync(join(output, 'synthetic')).sort()) {
-            ensure(/^ci-v[1-9]\d*\.json$/u.test(name), 'unexpected synthetic result file');
-            files[`synthetic/${name}`] = read(join(output, 'synthetic', name));
-        }
-        ensure(Object.keys(files).length > 4, 'missing synthetic evidence');
     } else {
         ensure(kind === 'admission', 'unknown evidence kind');
         files['.cache/admission-ci/summary.json'] = read(join(output, 'summary.json'));

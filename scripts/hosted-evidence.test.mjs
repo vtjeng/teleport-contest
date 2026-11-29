@@ -96,10 +96,12 @@ test('publisher appends at most 50 bounded annotations and seals manifest only a
     const root = mkdtempSync(join(tmpdir(), 'hosted-api-publish-'));
     t.after(() => rmSync(root, {recursive: true, force: true}));
     const output = join(root, 'output');
-    mkdirSync(join(output, 'synthetic'), {recursive: true});
-    for (const name of ['summary.json', 'development-standing.json', 'session-results.json', 'scan-cache.json'])
+    mkdirSync(output, {recursive: true});
+    for (const name of ['summary.json', 'development-standing.json', 'session-results.json'])
         writeFileSync(join(output, name), '{}');
-    writeFileSync(join(output, 'synthetic/ci-v1.json'), randomBytes(CHUNK_SIZE * 45));
+    // 45 chunks' worth of bytes needs more than one 50-annotation write.
+    writeFileSync(join(output, 'scan-cache.json'), randomBytes(CHUNK_SIZE * 45));
+    writeFileSync(join(output, 'example-result.json'), '{}');
     const api = evidenceApi(run, {'summary.json': '{}'}), writes = [];
     const manifest = publishHostedEvidence('checkpoint', output, {root,
         env: {GITHUB_ACTIONS: 'true', GITHUB_JOB: 'combine', GITHUB_REPOSITORY: repository,
@@ -119,7 +121,7 @@ test('publisher appends at most 50 bounded annotations and seals manifest only a
     const files = decodeEvidence(manifest, writes.flatMap(body => body.output.annotations ?? []), run, repository, 'checkpoint');
     const target = join(root, 'read');
     materializeEvidence(target, files);
-    assert.deepEqual(readFileSync(join(target, 'synthetic/ci-v1.json')), readFileSync(join(output, 'synthetic/ci-v1.json')));
+    assert.deepEqual(readFileSync(join(target, 'scan-cache.json')), readFileSync(join(output, 'scan-cache.json')));
 });
 
 test('declared job and annotation totals detect truncated successful API pages', () => {

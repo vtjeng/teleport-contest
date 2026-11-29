@@ -1,25 +1,24 @@
 #!/usr/bin/env node
 
-// The per-session score ratchet.
+// The Phase II ratchet: what the port matches of the Phase II recordings.
 //
-// Every screen this port draws matches C, because it fail-closes rather than
-// guessing at unported behavior: `scripts/scan-sessions.mjs` and
-// `scripts/score-development.mjs` agree on the emitted and matched counts. So a
-// session's matched total can only fall by the port emitting fewer screens,
-// which means stopping earlier than it used to. That is worth a human's
-// attention whether the cause is a regression or a newly discovered refusal
-// that is correct and expensive, so the checkpoint fails on it and names the
-// sessions.
+// score-baseline.json holds, for each fixed session (sessions/ and
+// sessions/holdout/) and each recording under recordings/, the number of
+// screens the port matches; the result of `node phase2/run-example.mjs`; and
+// the number of failing tests in each test file. The hosted Checkpoint fails
+// when any figure differs from the file, in either direction:
 //
-// The ratchet is per session rather than over the totals. A change that gains
-// ten screens in one session and loses nine in another reports +1 over the
-// totals and hides the loss; per session it reports the loss.
+// - worse means a regression, unless the change was deliberate, which the
+//   commit that records the figure says;
+// - better means the port improved and the baseline was not raised, so a
+//   later regression could hide behind the stale figure.
 //
-// Raising is monotone: `raiseBaseline()` takes the maximum, so running it after
-// a checkpoint can only advance the ratchet. Lowering is deliberate and needs a
-// reason, which `lowerBaseline()` appends to the session's own record. Nothing
-// here is deferred work: a lowering is a closed fact, so it lives beside the
-// number it explains.
+// A session the port does not match fully is allowed; only a change in what it
+// matches fails. Every name must also appear on both sides, so a recording
+// that stops being scored, or one added without a figure, fails too.
+//
+// To record new figures, run the checks (the hosted Checkpoint uploads their
+// outputs in its stage artifacts) and pass the outputs to `update`, below.
 
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -31,163 +30,169 @@ const SCRIPT_PATH = fileURLToPath(import.meta.url);
 
 export const BASELINE_PATH = join(PROJECT_ROOT, 'score-baseline.json');
 
-// The metrics the ratchet holds. `screens` is what the scorer reports,
-// `rngCalls` is the finer signal (a session can keep its screens while the
-// state behind them drifts), and `cursors` is a scored column that moves
-// independently of screens (at 16ab32d, 4 of 33 sessions disagree).
-export const RATCHET_METRICS = Object.freeze(['screens', 'rngCalls', 'cursors']);
-
-/** Per-session matched counts, read from score-development.mjs's JSON. */
-export function currentFromResults(results) {
-    const current = {};
-    for (const result of results) {
-        current[result.session] = {};
-        for (const metric of RATCHET_METRICS)
-            current[result.session][metric] = result.metrics?.[metric]?.matched ?? 0;
-    }
-    return current;
-}
-
-/**
- * Every session that matched fewer than its baseline, with the shortfall.
- *
- * A session absent from the baseline is new and cannot have dropped; a session
- * absent from the current run was not scored and is reported separately, since
- * silently passing a session that stopped being scored would defeat the point.
- */
-export function compareToBaseline(current, baseline) {
-    const drops = [];
-    const missing = [];
-    for (const [session, expected] of Object.entries(baseline)) {
-        const actual = current[session];
-        if (!actual) { missing.push(session); continue; }
-        for (const metric of RATCHET_METRICS) {
-            const was = expected[metric] ?? 0;
-            const now = actual[metric] ?? 0;
-            if (now < was) drops.push({ session, metric, was, now });
-        }
-    }
-    return { drops, missing };
-}
-
-/** Advance the ratchet. Takes the maximum, so this can never lower a figure. */
-export function raiseBaseline(baseline, current) {
-    const next = {};
-    for (const session of new Set([
-        ...Object.keys(baseline), ...Object.keys(current),
-    ])) {
-        const was = baseline[session] ?? {};
-        const now = current[session] ?? {};
-        next[session] = { ...was };
-        for (const metric of RATCHET_METRICS)
-            next[session][metric] = Math.max(was[metric] ?? 0, now[metric] ?? 0);
-    }
-    return next;
-}
-
-/**
- * Lower one session's figures deliberately, recording why.
- *
- * The reason is stored beside the number because a
- * lowering is not outstanding work: the port became more correct and a session
- * earns fewer screens. Someone later asking why a baseline sits below what the
- * history suggests finds the answer in the same record, and a session lowered
- * repeatedly shows that as a list.
- */
-export function lowerBaseline(baseline, session, figures, reason, commit) {
-    if (!baseline[session])
-        throw new Error(`no baseline for session: ${session}`);
-    if (typeof reason !== 'string' || reason.trim().length === 0)
-        throw new Error('lowering the baseline needs a reason');
-    const was = baseline[session];
-    const lowerings = [...(was.lowerings ?? [])];
-    for (const metric of RATCHET_METRICS) {
-        const to = figures[metric];
-        if (to === undefined || to === (was[metric] ?? 0)) continue;
-        if (to > (was[metric] ?? 0))
-            throw new Error(`${metric} would rise; use the raise path`);
-        lowerings.push({
-            metric, from: was[metric] ?? 0, to, commit, reason: reason.trim(),
-        });
-    }
-    if (lowerings.length === (was.lowerings ?? []).length)
-        throw new Error('nothing to lower');
-    const next = { ...baseline };
-    next[session] = { ...was, lowerings };
-    for (const metric of RATCHET_METRICS)
-        if (figures[metric] !== undefined) next[session][metric] = figures[metric];
-    return next;
-}
+// Sections holding a number per name. `example` holds one result object.
+export const COUNT_SECTIONS = Object.freeze(['sessions', 'recordings', 'tests']);
 
 export function readBaseline(path = BASELINE_PATH) {
-    try {
-        return JSON.parse(readFileSync(path, 'utf8'));
-    } catch (error) {
-        if (error.code === 'ENOENT') return {};
-        throw error;
-    }
+    const baseline = JSON.parse(readFileSync(path, 'utf8'));
+    for (const section of COUNT_SECTIONS)
+        if (!baseline[section] || typeof baseline[section] !== 'object')
+            throw new Error(`score-baseline.json has no "${section}" section`);
+    return baseline;
+}
+
+function sorted(counts) {
+    return Object.fromEntries(Object.keys(counts).sort().map((name) => [name, counts[name]]));
 }
 
 export function writeBaseline(baseline, path = BASELINE_PATH) {
-    const ordered = {};
-    for (const session of Object.keys(baseline).sort())
-        ordered[session] = baseline[session];
-    writeFileSync(path, `${JSON.stringify(ordered, null, 2)}\n`);
+    const out = { example: baseline.example ?? null };
+    for (const section of COUNT_SECTIONS) out[section] = sorted(baseline[section] ?? {});
+    writeFileSync(path, `${JSON.stringify(out, null, 2)}\n`);
 }
 
-/** One line per drop, for the checkpoint's summary line. */
-export function describeDrops({ drops, missing }) {
-    const parts = drops.map(
-        ({ session, metric, was, now }) =>
-            `${session} ${metric} ${was} -> ${now}`,
-    );
-    for (const session of missing) parts.push(`${session} was not scored`);
+/** Matched screens per session, from a runner bundle's results. */
+export function screensFromResults(results, rename = (name) => name) {
+    return Object.fromEntries(results.map((result) =>
+        [rename(result.session), result.metrics?.screens?.matched ?? 0]));
+}
+
+/**
+ * Every difference between `current` and `expected`, two maps of name to
+ * number. `names`, when given, limits the comparison to those names: a shard
+ * of the recordings compares only the recordings it replayed. For the tests,
+ * where the figure counts failures, `lowerIsBetter` names a fall a rise.
+ */
+export function compareCounts(current, expected, { names = null, lowerIsBetter = false } = {}) {
+    const keep = names ? new Set(names) : null;
+    const inScope = (name) => !keep || keep.has(name);
+    const drops = [];
+    const rises = [];
+    const missing = [];
+    const unlisted = [];
+    for (const [name, was] of Object.entries(expected)) {
+        if (!inScope(name)) continue;
+        if (!Object.hasOwn(current, name)) { missing.push(name); continue; }
+        const now = current[name];
+        if (now === was) continue;
+        ((now < was) !== lowerIsBetter ? drops : rises).push({ name, was, now });
+    }
+    for (const name of Object.keys(current))
+        if (inScope(name) && !Object.hasOwn(expected, name)) unlisted.push(name);
+    return { drops, rises, missing, unlisted };
+}
+
+export function comparisonPassed({ drops, rises, missing, unlisted }) {
+    return !drops.length && !rises.length && !missing.length && !unlisted.length;
+}
+
+/** One clause per kind of difference, for a checkpoint summary line. */
+export function describeComparison({ drops, rises, missing, unlisted }, limit = 10) {
+    const list = (items, format) => items.slice(0, limit).map(format).join(', ')
+        + (items.length > limit ? `, and ${items.length - limit} more` : '');
+    const change = ({ name, was, now }) => `${name} ${was} -> ${now}`;
+    const parts = [];
+    if (drops.length) parts.push(`${drops.length} got worse (${list(drops, change)})`);
+    if (rises.length) parts.push(`${rises.length} improved without a raised baseline (${list(rises, change)})`);
+    if (missing.length) parts.push(`${missing.length} in the baseline did not run (${list(missing, (name) => name)})`);
+    if (unlisted.length) parts.push(`${unlisted.length} have no baseline (${list(unlisted, (name) => name)})`);
     return parts.join('; ');
 }
 
-function usage() {
-    return 'usage: score-baseline.mjs raise <results.json>\n'
-        + '       score-baseline.mjs lower <session> <screens> <rngCalls> '
-        + '[--cursors <n>] <commit> <reason...>';
+// phase2/run-example.mjs prints "ok  segment N (...)" for each segment it
+// completes and "PASS: ..." when the whole example matches, or "FAIL: ..."
+// with the first error. The rank orders results: a missing adapter, then
+// each completed segment, then a pass.
+export function classifyExample(stdout, stderr) {
+    const segments = (stdout.match(/^ok {2}segment \d+ /gmu) ?? []).length;
+    const passed = /^PASS: /mu.test(stdout);
+    const missing = /^FAIL: Could not load \.\.\/phase2-adapter\.mjs \(Cannot find module/mu.test(stderr);
+    return { adapter: missing ? 'missing' : 'present', segments, passed };
 }
 
-export function main(args) {
-    const [verb, ...rest] = args;
-    if (verb === 'raise') {
-        const [resultsPath] = rest;
-        if (!resultsPath) throw new Error(usage());
-        const { results } = JSON.parse(readFileSync(resultsPath, 'utf8'));
-        const next = raiseBaseline(readBaseline(), currentFromResults(results));
-        writeBaseline(next);
-        console.log(`raised the baseline over ${Object.keys(next).length} session(s)`);
-        return;
+export function exampleRank({ adapter, segments, passed }) {
+    return adapter === 'missing' ? 0 : 1 + segments + (passed ? 1 : 0);
+}
+
+export function describeExample({ adapter, segments, passed }) {
+    if (adapter === 'missing') return 'adapter missing';
+    return passed ? 'passed' : `${segments} segment(s) completed, then failed`;
+}
+
+export function compareExample(current, expected) {
+    if (!expected) return { passed: false, detail: 'score-baseline.json has no example result' };
+    const same = current.adapter === expected.adapter && current.segments === expected.segments
+        && current.passed === expected.passed;
+    if (same) return { passed: true, detail: describeExample(current) };
+    const direction = exampleRank(current) < exampleRank(expected)
+        ? 'got worse' : 'changed without a raised baseline';
+    return { passed: false,
+        detail: `worked example ${direction}: ${describeExample(expected)} -> ${describeExample(current)}` };
+}
+
+/**
+ * The baseline with `section` set from `current`. The fixed sessions and the
+ * tests are replaced whole; recordings merge, since a shard reports only its
+ * own, and `keep` (every recording that exists) prunes deleted ones. A figure
+ * that gets worse needs `allowWorse`, so a regression is not recorded by
+ * accident.
+ */
+export function updateSection(baseline, section, current, { allowWorse = false, keep = null } = {}) {
+    if (section === 'example') {
+        if (!allowWorse && baseline.example && exampleRank(current) < exampleRank(baseline.example))
+            throw new Error(`the worked example would get worse (${describeExample(baseline.example)}`
+                + ` -> ${describeExample(current)}); pass --allow-worse`);
+        return { ...baseline, example: current };
     }
-    if (verb === 'lower') {
-        const [session, screens, rngCalls, ...tail] = rest;
-        let cursors, commitIdx = 0;
-        if (tail[0] === '--cursors') {
-            cursors = Number(tail[1]);
-            commitIdx = 2;
+    if (!COUNT_SECTIONS.includes(section)) throw new Error(`unknown baseline section: ${section}`);
+    const was = baseline[section];
+    const tests = section === 'tests';
+    const { drops, unlisted } = compareCounts(current, was, { lowerIsBetter: tests });
+    // A test file failing for the first time is worse; a new recording is not.
+    if (tests) drops.push(...unlisted.map((name) => ({ name, was: 0, now: current[name] })));
+    if (!allowWorse && drops.length)
+        throw new Error(`${drops.length} ${section} figure(s) would get worse, first`
+            + ` ${drops[0].name} ${drops[0].was} -> ${drops[0].now}; pass --allow-worse`);
+    let next;
+    if (section === 'recordings') {
+        next = { ...was, ...current };
+        if (keep) {
+            const exists = new Set(keep);
+            for (const name of Object.keys(next)) if (!exists.has(name)) delete next[name];
         }
-        const commit = tail[commitIdx];
-        const reason = tail.slice(commitIdx + 1);
-        if (!session || !commit || reason.length === 0) throw new Error(usage());
-        const figures = { screens: Number(screens), rngCalls: Number(rngCalls) };
-        if (cursors !== undefined) figures.cursors = cursors;
-        const next = lowerBaseline(readBaseline(), session,
-            figures, reason.join(' '), commit);
-        writeBaseline(next);
-        console.log(`lowered ${session}; the reason is recorded beside it`);
-        return;
-    }
-    throw new Error(usage());
+    } else next = { ...current };
+    return { ...baseline, [section]: next };
+}
+
+const USAGE = `usage: node scripts/score-baseline.mjs update <section> <file>... [--allow-worse]
+
+Sections and the files that feed them:
+  sessions    .cache/session-results.json (scripts/score-development.mjs)
+  recordings  .cache/recording-screens.json, one per shard (scripts/score-recordings.mjs)
+  example     .cache/example-result.json (scripts/check-example.mjs)
+  tests       .cache/test-failures.json, one per shard (scripts/run-test-suite.mjs)`;
+
+function readCurrent(section, files) {
+    const parsed = files.map((file) => JSON.parse(readFileSync(file, 'utf8')));
+    if (section === 'sessions') return screensFromResults(parsed[0].results);
+    if (section === 'example') return parsed[0];
+    return Object.assign({}, ...parsed);
+}
+
+export async function main(args) {
+    const allowWorse = args.includes('--allow-worse');
+    const [verb, section, ...files] = args.filter((arg) => arg !== '--allow-worse');
+    if (verb !== 'update' || !section || !files.length) throw new Error(USAGE);
+    if (['sessions', 'example'].includes(section) && files.length !== 1) throw new Error(USAGE);
+    const keep = section === 'recordings'
+        ? (await import('./score-recordings.mjs')).listRecordings() : null;
+    writeBaseline(updateSection(readBaseline(), section, readCurrent(section, files), { allowWorse, keep }));
+    console.log(`updated the ${section} section of score-baseline.json`);
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === SCRIPT_PATH) {
-    try {
-        main(process.argv.slice(2));
-    } catch (error) {
+    main(process.argv.slice(2)).catch((error) => {
         console.error(error.message);
         process.exitCode = 2;
-    }
+    });
 }

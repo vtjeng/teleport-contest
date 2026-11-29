@@ -13,7 +13,7 @@ function fixture(t) {
     mkdirSync(join(root, 'scripts'));
     // These modules are loaded by the CLI; the fixture has no game or sessions.
     for (const name of ['checkpoint-checks.mjs', 'score-baseline.mjs',
-        'scoring-workspace.mjs', 'local-tmpdir.mjs', 'checkpoint-reuse.mjs']) {
+        'scoring-workspace.mjs', 'local-tmpdir.mjs', 'checkpoint-reuse.mjs', 'test-suites.mjs']) {
         copyFileSync(new URL(name, import.meta.url), join(root, 'scripts', name));
     }
     writeFileSync(join(root, '.gitignore'), '.cache/\n');

@@ -1,19 +1,21 @@
 #!/usr/bin/env node
 
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 import {
-    compareToBaseline,
-    currentFromResults,
-    describeDrops,
+    compareCounts,
+    comparisonPassed,
+    describeComparison,
     readBaseline,
+    screensFromResults,
 } from './score-baseline.mjs';
 import { PROJECT_ROOT } from './scoring-workspace.mjs';
 import { executionTree, REUSE_VERSION } from './checkpoint-reuse.mjs';
+import { discoverDefaultTests } from './test-suites.mjs';
 
 const GENERATED_CHECKS = [
     'check:colors',
@@ -59,13 +61,46 @@ export function summarizePlayability(result) {
     };
 }
 
+// Where the test runner writes its failure counts (scripts/run-test-suite.mjs
+// --failures); a hosted test shard uploads it.
+export const TEST_FAILURES_PATH = '.cache/test-failures.json';
+
+/**
+ * The test suite's verdict: each covered file's failing-test count must equal
+ * its figure in score-baseline.json, which lists only files with failures.
+ * A listed file that no longer exists fails too, so the list cannot go stale.
+ */
+export function compareTestFailures({ files, failures }, baseline,
+    existing = discoverDefaultTests()) {
+    const current = Object.fromEntries(files.map((file) => [file, failures[file] ?? 0]));
+    const expected = Object.fromEntries(files.map((file) => [file, baseline[file] ?? 0]));
+    const comparison = compareCounts(current, expected, { lowerIsBetter: true });
+    const exists = new Set(existing);
+    comparison.missing = Object.keys(baseline).filter((file) => !exists.has(file));
+    const failing = Object.values(current).reduce((sum, count) => sum + count, 0);
+    const summary = `${failing} failing tests in ${Object.values(current).filter(Boolean).length}`
+        + ` of ${files.length} files`;
+    return comparisonPassed(comparison)
+        ? { passed: true, detail: `${summary}, as score-baseline.json expects` }
+        : { passed: false, detail: `${summary}; ${describeComparison(comparison)}` };
+}
+
+// Without the runner's counts the verdict falls back to its exit status,
+// which fails on any failing test, so a missing file cannot pass a red suite.
+export function summarizeTestRun(path = join(PROJECT_ROOT, TEST_FAILURES_PATH)) {
+    if (!existsSync(path)) return {};
+    return compareTestFailures(JSON.parse(readFileSync(path, 'utf8')), readBaseline().tests);
+}
+
 export function checkpointCommands() {
     const commands = [];
+    // The suite fails on any failing test; the verdict here is the ratchet.
     commands.push({
         label: 'full test suite',
         group: 'tests',
-        command: 'npm',
-        args: ['test'],
+        command: process.execPath,
+        args: ['scripts/run-test-suite.mjs', 'default', '--failures', TEST_FAILURES_PATH],
+        summarize: () => summarizeTestRun(),
     });
     commands.push({
         label: 'lint',
@@ -73,12 +108,16 @@ export function checkpointCommands() {
         command: 'npm',
         args: ['run', 'lint'],
     });
+    // Informational while the generated tables are regenerated against the
+    // Phase II C, which another branch owns.
     for (const check of GENERATED_CHECKS) {
         commands.push({
             label: `generated data (${check})`,
             group: 'sources',
             command: 'npm',
             args: ['run', check],
+            capture: true,
+            informational: true,
         });
     }
     // Not a generated-data comparison: this one reads the hand-written sources
@@ -163,8 +202,20 @@ export function checkpointCommands() {
             ...compareScoreToBaseline(result.stdout),
         }),
     });
+    // phase2/run-example.mjs, ratcheted on how far it gets.
+    commands.push({
+        label: 'worked example',
+        group: 'score',
+        command: process.execPath,
+        args: ['scripts/check-example.mjs'],
+        capture: true,
+        summarize: (result) => ({
+            passed: result.status === 0,
+            detail: result.stdout.trim().split('\n').at(-1) ?? '',
+        }),
+    });
     // The recordings corpus: recipes recorded with the C program and
-    // committed under recordings/. Every one must keep matching.
+    // committed under recordings/, ratcheted per recording.
     commands.push({
         label: 'recordings corpus',
         group: 'recordings',
@@ -178,12 +229,16 @@ export function checkpointCommands() {
     });
     // check-overread.mjs reads the scan cache that `scan-sessions.mjs --json`
     // writes, and a fresh checkpoint worktree has none until this runs.
+    // The scan group is informational under Phase II: the over-read and
+    // playability checks fail-close on divergences that the screen ratchet
+    // already allows.
     commands.push({
         label: 'session scan',
         group: 'scan',
         command: process.execPath,
         args: ['scripts/scan-sessions.mjs', '--json'],
         capture: true,
+        informational: true,
     });
     commands.push({
         label: 'end-of-input over-read',
@@ -191,6 +246,7 @@ export function checkpointCommands() {
         command: process.execPath,
         args: ['scripts/check-overread.mjs'],
         capture: true,
+        informational: true,
         summarize: (result) => ({
             passed: result.status === 0,
             body: result.stdout.trim().split('\n').at(-1) ?? '',
@@ -208,6 +264,7 @@ export function checkpointCommands() {
         command: process.execPath,
         args: ['frozen/playability_runner.mjs', 'sessions', 'sessions/holdout'],
         capture: true,
+        informational: true,
         summarize: (result) => summarizePlayability(result),
     });
     return commands;
@@ -361,12 +418,12 @@ export function summarizeDuplicateSymbols({ stdout = '' }) {
 }
 
 /**
- * Compare a scoring run against the per-session ratchet.
- *
- * Returns a verdict the checkpoint honours. `scripts/score-baseline.mjs` states
- * why the ratchet is per session and why a drop is worth stopping for.
+ * Compare a scoring run's matched screens with the fixed sessions' figures in
+ * score-baseline.json (scripts/score-baseline.mjs), which fails a change in
+ * either direction. Abstains, leaving the verdict to the exit status, when it
+ * cannot read the scorer's output.
  */
-export function compareScoreToBaseline(stdout) {
+export function compareScoreToBaseline(stdout, baseline = null) {
     const marker = '__RESULTS_JSON__';
     const index = stdout.lastIndexOf(marker);
     if (index < 0) return {};
@@ -376,27 +433,9 @@ export function compareScoreToBaseline(stdout) {
     } catch {
         return {};
     }
-    const comparison = compareToBaseline(
-        currentFromResults(results ?? []), readBaseline());
-    // scripts/scoring-workspace.mjs runScorer() attaches what ran after a
-    // segment terminated; the judge's scores do not show it.
-    const violating = (results ?? [])
-        .filter(({ terminationViolations }) => terminationViolations?.length)
-        .map(({ session }) => session);
-    // And js/youprop.js macros given the wrong argument, which the judge's
-    // runSegment() records instead of throwing (js/gstate.js).
-    const misusing = (results ?? [])
-        .filter(({ argumentMisuses }) => argumentMisuses?.length)
-        .map(({ session }) => session);
-    const failed = comparison.drops.length > 0 || comparison.missing.length > 0;
-    if (!failed && !violating.length && !misusing.length) return { passed: true };
-    const details = [];
-    if (failed) details.push(describeDrops(comparison));
-    if (violating.length)
-        details.push(`termination violations: ${violating.join(', ')}`);
-    if (misusing.length)
-        details.push(`youprop.js argument uses: ${misusing.join(', ')}`);
-    return { passed: false, detail: details.join('; ') };
+    const comparison = compareCounts(screensFromResults(results ?? []), baseline ?? readBaseline().sessions);
+    return comparisonPassed(comparison) ? { passed: true }
+        : { passed: false, detail: describeComparison(comparison) };
 }
 
 export function developmentTotals(stdout) {

@@ -5,7 +5,8 @@ import { join } from 'node:path';
 import test from 'node:test';
 
 import {
-    flatName, formatSummary, listRecordings, rngStepProblem, summarizeRecordings, parseArgs, selectRecordings,
+    flatName, formatSummary, listRecordings, ratchetRecordings, rngStepProblem, summarizeRecordings, parseArgs,
+    selectRecordings,
 } from './score-recordings.mjs';
 
 test('listRecordings walks recordings/<c-file>/ and flattens the names', () => {
@@ -146,4 +147,21 @@ test('rngStepProblem fails a stale pin and a comparison that did not run', () =>
     'per-step RNG comparison did not run');
     assert.equal(rngStepProblem({ session: 'a', rngSteps: [{ segment: 0, error: 'no such file' }] }, pinned),
         'per-step RNG comparison failed: no such file');
+});
+
+test('ratchetRecordings judges the shard it ran and the corpus membership', () => {
+    // Three recordings with arbitrary matched counts; this shard ran a and b.
+    const baseline = { 'x.c/a.session.json': 4, 'x.c/b.session.json': 9, 'y.c/c.session.json': 2 };
+    const all = Object.keys(baseline);
+    const ran = ['x.c/a.session.json', 'x.c/b.session.json'];
+    assert.deepEqual(ratchetRecordings({ 'x.c/a.session.json': 4, 'x.c/b.session.json': 9 }, baseline, ran, all),
+        { passed: true, detail: '' });
+    assert.deepEqual(ratchetRecordings({ 'x.c/a.session.json': 3, 'x.c/b.session.json': 9 }, baseline, ran, all),
+        { passed: false, detail: '1 got worse (x.c/a.session.json 4 -> 3)' });
+    // A recording with no figure, and a figure with no recording, both fail.
+    const current = { 'x.c/a.session.json': 4, 'x.c/b.session.json': 9 };
+    assert.match(ratchetRecordings(current, baseline, ran, [...all, 'z.c/new.session.json']).detail,
+        /have no baseline \(z\.c\/new\.session\.json\)/u);
+    assert.match(ratchetRecordings(current, baseline, ran, ran).detail,
+        /did not run \(y\.c\/c\.session\.json\)/u);
 });

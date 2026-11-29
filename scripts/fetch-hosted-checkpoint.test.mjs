@@ -108,7 +108,8 @@ test('fetch imports the exact candidate with dirty closure reports and rechecks 
     const api = evidenceApi(run, () => Object.fromEntries([
         ['summary.json', JSON.stringify({commit, executionCommit: commit, allPassed: true,
             hostedRun: verifyHostedRun(run, repository, commit)})],
-        ...['development-standing.json', 'session-results.json', 'scan-cache.json'].map(name => [name, '{}']),
+        ...['development-standing.json', 'session-results.json', 'scan-cache.json', 'example-result.json']
+            .map(name => [name, '{}']),
     ]), 'checkpoint', path => {
         if (changeDuringDownload && path.includes('/annotations')) writeFileSync(join(root, 'package.json'), '{}');
     });
@@ -151,7 +152,8 @@ test('explicit public mode imports through anonymous reads only and rejects priv
         path: '.github/workflows/checkpoint-trial.yml', id: 123, run_attempt: 1, check_suite_id: 500};
     const files = Object.fromEntries([
         ['summary.json', JSON.stringify({commit, executionCommit: commit, allPassed: true, hostedRun: verifyHostedRun(run, repository, commit)})],
-        ...['development-standing.json', 'session-results.json', 'scan-cache.json'].map(name => [name, '{}']),
+        ...['development-standing.json', 'session-results.json', 'scan-cache.json', 'example-result.json']
+            .map(name => [name, '{}']),
     ]);
     const options = {root, transport: 'public-checks', runGh: () => assert.fail('public mode must not invoke gh')};
     const api = evidenceApi(run, files);

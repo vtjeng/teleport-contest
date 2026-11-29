@@ -9,7 +9,7 @@ import { digest, evaluationFields, readChallengeBatches } from './challenge-resu
 import { verifyAdmissionEvaluations } from './admission-proof.mjs';
 import { verifyHostedRun } from './fetch-hosted-checkpoint.mjs';
 import { loadEvaluationDirectory, compareChallengeBatches } from './compare-challenge-evaluations.mjs';
-import { currentFromResults, compareToBaseline } from './score-baseline.mjs';
+import { compareCounts, screensFromResults } from './score-baseline.mjs';
 import { readRows } from './score-log.mjs';
 import { recordEvaluations } from './score-challenges.mjs';
 import { completeCohort } from './published-synthetic.mjs';
@@ -50,8 +50,8 @@ export function recordPublishedSynthetic(root, commit, baseline, publication, gh
   const comparison = compareChallengeBatches(before, after, batches);
   if (comparison.reviewRequired) throw new Error('Synthetic comparison requires review; retain last published score');
   const sessions = result => JSON.parse(readFileSync(join(result.artifacts, 'session-results.json'))).results;
-  assert.deepEqual(compareToBaseline(currentFromResults(sessions(current)), currentFromResults(sessions(prior))),
-    { drops: [], missing: [] }, 'Fixed checkpoint regressed');
+  const { drops, missing } = compareCounts(screensFromResults(sessions(current)), screensFromResults(sessions(prior)));
+  assert.deepEqual({ drops, missing }, { drops: [], missing: [] }, 'Fixed checkpoint regressed');
   verifyAdmissionEvaluations(root, { commit, batches }, [...after.values()]);
   const entries = batches.map(batch => {
     const source = `synthetic/ci-${batch.batch}.json`, bytes = readFileSync(join(current.artifacts, source));

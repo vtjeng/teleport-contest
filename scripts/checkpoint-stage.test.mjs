@@ -71,7 +71,8 @@ test('the CI test jobs request each Node test shard exactly once', () => {
         Array.from({ length: TEST_SHARDS }, (_, index) => `tests-${index + 1}`));
     for (let index = 1; index <= TEST_SHARDS; index++) {
         assert.deepEqual(groups[`tests-${index}`][0].args,
-            ['scripts/run-test-suite.mjs', 'default', '--shard', `${index}/${TEST_SHARDS}`]);
+            ['scripts/run-test-suite.mjs', 'default', '--shard', `${index}/${TEST_SHARDS}`,
+                '--failures', '.cache/test-failures.json']);
     }
 });
 

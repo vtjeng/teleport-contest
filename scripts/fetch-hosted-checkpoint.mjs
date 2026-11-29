@@ -10,8 +10,6 @@ import { checkpointResultsDirectory } from './checkpoint-results.mjs';
 import { formatCheckpointReport, loadCheckpoint } from './checkpoint-report.mjs';
 import { BOOKKEEPING_FILES, digest } from './checkpoint-reuse.mjs';
 import {materializeEvidence, readHostedEvidence} from './hosted-evidence.mjs';
-import {readChallengeBatches} from './challenge-results.mjs';
-import {verifyAdmissionEvaluations} from './admission-proof.mjs';
 import {PUBLIC_REPOSITORY, publicGithubRead} from './public-github-read.mjs';
 
 // Import certifies the committed candidate, not its later closure reports.
@@ -113,19 +111,18 @@ export function fetchHostedCheckpoint(id, { root = PROJECT_ROOT, runGh = gh, tra
     if (transport === 'checks' || transport === 'public-checks') {
         const evidence = readHostedEvidence({github: api,
             run: metadata, repository, kind: 'checkpoint'});
-        const batches = readChallengeBatches(root);
-        const expected = ['summary.json', 'development-standing.json', 'session-results.json', 'scan-cache.json',
-            ...batches.map(batch => `synthetic/ci-${batch.batch}.json`)].sort();
+        // The Checkpoint workflow no longer runs the synthetic batches, whose
+        // cases were recorded with the Phase I C (scripts/hosted-evidence.mjs).
+        const expected = ['development-standing.json', 'example-result.json', 'scan-cache.json',
+            'session-results.json', 'summary.json'];
         if (!isDeepStrictEqual([...evidence.files.keys()].sort(), expected))
             throw new Error('API checkpoint is missing required evidence files or contains unexpected files');
-        if (batches.length) verifyAdmissionEvaluations(root, {commit, batches}, batches.map(batch =>
-            JSON.parse(evidence.files.get(`synthetic/ci-${batch.batch}.json`))));
         materializeEvidence(output, evidence.files);
         mkdirSync(join(output, 'synthetic'), {recursive: true});
         proof = evidence.proof;
     } else if (transport === 'artifact') {
         github(['run', 'download', id, '--repo', repository, '--name', 'parallel-checkpoint', '--dir', output]);
-        github(['run', 'download', id, '--repo', repository, '--name', 'synthetic-evaluations', '--dir', join(output, 'synthetic')]);
+        mkdirSync(join(output, 'synthetic'), {recursive: true});
     } else throw new Error('unknown hosted evidence transport');
     const summary = JSON.parse(readFileSync(join(output, 'summary.json'), 'utf8'));
     if (summary.commit !== commit || summary.allPassed !== true || !isDeepStrictEqual(summary.hostedRun, run))

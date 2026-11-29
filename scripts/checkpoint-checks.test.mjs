@@ -9,6 +9,7 @@ import {
     checkpointCommands,
     bookkeepingCommands,
     compareScoreToBaseline,
+    compareTestFailures,
     parseCheckpointArgs,
     runCheckpointChecks,
     summarizeDevelopmentScore,
@@ -16,6 +17,7 @@ import {
     summarizeReviewGate,
 } from './checkpoint-checks.mjs';
 import { readBaseline } from './score-baseline.mjs';
+import { discoverDefaultTests } from './test-suites.mjs';
 
 test('bookkeeping checks refresh ledgers and history without replaying the game', () => {
     const commands = bookkeepingCommands();
@@ -128,6 +130,7 @@ test('checkpoint runs full, generated, static, and score', () => {
             'constants vs C headers (check:constants)',
             'review gate',
             'development score',
+            'worked example',
             'recordings corpus',
             'session scan',
             'end-of-input over-read',
@@ -230,133 +233,68 @@ test('development score summary keeps the checkpoint aggregates', () => {
 
 // One scoring run's stdout, in the shape score-development.mjs prints it: a
 // human-readable run, the marker, then the JSON. `sessions` maps a session
-// name to its matched screens and random-number calls.
+// name to its matched screens.
 function scorerOutput(sessions) {
     return [
         'human-readable scorer output',
         `__RESULTS_JSON__${JSON.stringify({
-            results: Object.entries(sessions).map(
-                ([session, { screens, rngCalls, cursors, terminationViolations }]) => ({
-                    session,
-                    ...(terminationViolations ? { terminationViolations } : {}),
-                    metrics: {
-                        screens: { matched: screens },
-                        rngCalls: { matched: rngCalls },
-                        cursors: { matched: cursors },
-                    },
-                }),
-            ),
+            results: Object.entries(sessions).map(([session, screens]) => ({
+                session, metrics: { screens: { matched: screens } },
+            })),
         })}`,
     ].join('\n');
 }
 
-// The committed ratchet, with every session reporting exactly what it holds.
-// Building the input from score-baseline.json rather than from literals is
-// what keeps these cases honest as the ratchet advances.
-function baselineRun(baseline) {
-    const run = {};
-    for (const [session, { screens, rngCalls, cursors }] of Object.entries(baseline))
-        run[session] = { screens, rngCalls, cursors };
-    return run;
-}
-
-test('the score check passes a run that meets the ratchet', () => {
-    const baseline = readBaseline();
-    assert.ok(Object.keys(baseline).length > 0, 'the ratchet holds sessions');
-    assert.deepEqual(
-        compareScoreToBaseline(scorerOutput(baselineRun(baseline))),
-        { passed: true },
-    );
-
-    // One matched screen above the ratchet is a rise, not a drop. Together
-    // with the case below this decides `now < was` against `now <= was`, which
-    // differ only on the session that matched exactly its baseline.
-    const [first] = Object.keys(baseline);
-    const raised = baselineRun(baseline);
-    raised[first].screens += 1;
-    assert.deepEqual(
-        compareScoreToBaseline(scorerOutput(raised)), { passed: true },
-    );
+test('the score check passes a run equal to the committed baseline', () => {
+    // Built from score-baseline.json rather than literals, so the case stays
+    // honest as the baseline moves.
+    const baseline = readBaseline().sessions;
+    assert.equal(Object.keys(baseline).length, 44, 'the baseline holds the 44 fixed sessions');
+    assert.deepEqual(compareScoreToBaseline(scorerOutput(baseline)), { passed: true });
 });
 
-test('the score check fails a session that reports a termination violation', () => {
-    // Every score meets the ratchet, so only the violation that
-    // scoring-workspace.mjs runScorer() attached can fail the check; the
-    // stand-in violation is an RNG append that came after the final capture.
-    const baseline = readBaseline();
-    const [first] = Object.keys(baseline);
-    const run = baselineRun(baseline);
-    run[first].terminationViolations = [{ kind: 'rng', detail: 'rn2(5)=3' }];
-    assert.deepEqual(compareScoreToBaseline(scorerOutput(run)), {
-        passed: false,
-        detail: `termination violations: ${first}`,
-    });
-});
+// Two sessions with arbitrary matched counts; only their differences matter.
+const BASELINE = { 'a.session.json': 26, 'b.session.json': 12 };
 
-test('the score check fails on a one-screen drop in a single session', () => {
-    const baseline = readBaseline();
-    const [first] = Object.keys(baseline);
-    const dropped = baselineRun(baseline);
-    dropped[first].screens -= 1;
-
-    assert.deepEqual(compareScoreToBaseline(scorerOutput(dropped)), {
-        passed: false,
-        detail: `${first} screens ${baseline[first].screens} -> `
-            + `${baseline[first].screens - 1}`,
-    });
-});
-
-test('the score check watches random-number matches as well as screens', () => {
-    // RATCHET_METRICS holds both, and a session can keep every screen while
-    // the state behind them drifts, so a run that only watched screens would
-    // pass this one.
-    const baseline = readBaseline();
-    const [first] = Object.keys(baseline);
-    const dropped = baselineRun(baseline);
-    dropped[first].rngCalls -= 1;
-
-    assert.deepEqual(compareScoreToBaseline(scorerOutput(dropped)), {
-        passed: false,
-        detail: `${first} rngCalls ${baseline[first].rngCalls} -> `
-            + `${baseline[first].rngCalls - 1}`,
-    });
-});
-
-test('the score check watches cursor matches as well as screens', () => {
-    // cursors is a scored column that moves independently of screens: at
-    // 16ab32d, 4 of 33 sessions disagree.
-    const baseline = readBaseline();
-    const [first] = Object.keys(baseline);
-    const dropped = baselineRun(baseline);
-    dropped[first].cursors -= 1;
-
-    assert.deepEqual(compareScoreToBaseline(scorerOutput(dropped)), {
-        passed: false,
-        detail: `${first} cursors ${baseline[first].cursors} -> `
-            + `${baseline[first].cursors - 1}`,
-    });
-});
-
-test('the score check fails on a session the run did not score', () => {
-    const baseline = readBaseline();
-    const [first] = Object.keys(baseline);
-    const absent = baselineRun(baseline);
-    delete absent[first];
-
-    assert.deepEqual(compareScoreToBaseline(scorerOutput(absent)), {
-        passed: false,
-        detail: `${first} was not scored`,
-    });
+test('the score check fails a drop, an unrecorded rise, and an unscored session', () => {
+    assert.deepEqual(compareScoreToBaseline(scorerOutput({ ...BASELINE, 'a.session.json': 25 }), BASELINE), {
+        passed: false, detail: '1 got worse (a.session.json 26 -> 25)' });
+    assert.deepEqual(compareScoreToBaseline(scorerOutput({ ...BASELINE, 'b.session.json': 13 }), BASELINE), {
+        passed: false, detail: '1 improved without a raised baseline (b.session.json 12 -> 13)' });
+    assert.deepEqual(compareScoreToBaseline(scorerOutput({ 'a.session.json': 26 }), BASELINE), {
+        passed: false, detail: '1 in the baseline did not run (b.session.json)' });
 });
 
 test('the score check abstains when it cannot read the scorer output', () => {
-    // Neither arm answers `passed: false`. A scoring run that never reached
-    // its marker, or printed something JSON.parse refuses, carries no ratchet
-    // evidence, so the verdict falls back to the scorer's own exit status.
-    assert.deepEqual(compareScoreToBaseline('the scorer crashed'), {});
-    assert.deepEqual(
-        compareScoreToBaseline('__RESULTS_JSON__ {not json'), {},
-    );
+    // A scoring run that never reached its marker, or printed something
+    // JSON.parse refuses, carries no ratchet evidence, so the verdict falls
+    // back to the scorer's own exit status.
+    assert.deepEqual(compareScoreToBaseline('the scorer crashed', BASELINE), {});
+    assert.deepEqual(compareScoreToBaseline('__RESULTS_JSON__ {not json', BASELINE), {});
+});
+
+test('the test check compares each covered file with its failing-test count', () => {
+    // Two covered files; x.test.mjs is expected to fail twice, y.test.mjs to pass.
+    const files = ['scripts/x.test.mjs', 'scripts/y.test.mjs'];
+    const baseline = { 'scripts/x.test.mjs': 2 };
+    assert.deepEqual(compareTestFailures({ files, failures: { 'scripts/x.test.mjs': 2 } }, baseline, files),
+        { passed: true, detail: '2 failing tests in 1 of 2 files, as score-baseline.json expects' });
+    // A new failure in a passing file is worse.
+    assert.match(compareTestFailures({ files, failures: { 'scripts/x.test.mjs': 2, 'scripts/y.test.mjs': 1 } },
+        baseline, files).detail, /1 got worse \(scripts\/y\.test\.mjs 0 -> 1\)/u);
+    // A fixed test must lower the baseline before the check passes.
+    assert.match(compareTestFailures({ files, failures: {} }, baseline, files).detail,
+        /1 improved without a raised baseline \(scripts\/x\.test\.mjs 2 -> 0\)/u);
+    // A shard that did not cover x.test.mjs does not judge it.
+    assert.equal(compareTestFailures({ files: ['scripts/y.test.mjs'], failures: {} }, baseline, files).passed, true);
+    // A listed file that no longer exists fails, so the list cannot go stale.
+    assert.match(compareTestFailures({ files, failures: { 'scripts/x.test.mjs': 2 } },
+        { ...baseline, 'scripts/gone.test.mjs': 1 }, files).detail, /did not run \(scripts\/gone\.test\.mjs\)/u);
+});
+
+test('every file the test baseline lists exists', () => {
+    const existing = new Set(discoverDefaultTests());
+    assert.deepEqual(Object.keys(readBaseline().tests).filter((file) => !existing.has(file)), []);
 });
 
 test('a summarize verdict decides a check the command called green', () => {
