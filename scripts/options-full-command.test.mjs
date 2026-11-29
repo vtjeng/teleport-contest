@@ -31,18 +31,21 @@ for (const entry of CASES) {
     });
 }
 
-// options.c initoptions_finish() ends with `go.opt_initial = FALSE` (7382).
-// parseoptions() rewrites the flag on every call, but doset() runs a compound
-// option's handler without one, so a handler that tests the flag, such as
-// handler_petattr() (6160), reads what startup left. When startup left it
-// set, picking 'petattr' before any boolean toggle skipped the redraw and
-// the pet kept its old attribute (recordings/options.c/
-// petattr-first-pick-redraws-pet.session.json).
-test('startup leaves go.opt_initial clear for doset() handlers', async () => {
+// options.c initoptions_finish() ends with `go.opt_initial = FALSE` (7408),
+// but moveloop() then calls maybe_do_tutorial(), whose no-tutorial arm
+// re-reads the options file for mention_decor (allmain.c:588,
+// cfgfiles.c:2062 rcfile_only_this_option()). heed_this_option() heeds
+// OPTIONS lines (options.c:10250), so each one reaches
+// parseoptions(bufp, TRUE, TRUE) (cfgfiles.c:612), which sets
+// go.opt_initial (options.c:503). Nothing clears it before the first
+// command, so doset()'s compound handlers that test it, such as
+// handler_petattr() (6176), read TRUE until a parseoptions(..., FALSE) call.
+test('startup leaves go.opt_initial set after the mention_decor re-read', async () => {
     const recipe = JSON.parse(readFileSync(new URL(
         '../recipes/cmd.c/options-full-typed-independent.session.json',
         import.meta.url)));
     // One key reaches the first command prompt; no option has been touched.
+    // The recipe's options file has an OPTIONS line and sets !tutorial.
     await runSegment({ ...recipe.segments[0], moves: '.' });
-    assert.equal(game.go.opt_initial, false);
+    assert.equal(game.go.opt_initial, true);
 });
