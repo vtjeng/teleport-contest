@@ -142,3 +142,20 @@ test('leaving the tutorial closes its transition hooks in the record (FIELDS 11.
     assert.equal(record.game.parts.global.scriptState.data.tutorialTransitionAvailable, false);
     assert.deepEqual(diffRecords(canonicalRecord(await reexport(record, config)), canonicalRecord(record)), []);
 });
+
+test('an import lays the command table out by the record\'s number_pad (FIELDS 4.6)', async () => {
+    // A record whose directionKeyLayout differs from its rc file's, as
+    // after setting number_pad in the options menu: the restored game must
+    // move west on 4, not report an unknown command. (Seed 7's Valkyrie
+    // starts with floor to her west.)
+    const config = rc('');
+    const record = await exportAtFirstCommand(config);
+    flagsOf(record).directionKeyLayout = 'numeric keypad';
+    const { session } = await importLivesnap(record, config, { storage: memoryStorage() });
+    const x = record.game.parts.global.hero.position[0];
+    const after = await session.step('4');
+    const again = await session.exportLivesnap();
+    await session.close();
+    assert.doesNotMatch(after.screen.cells[0].map((c) => c.ch).join(''), /Unknown command/);
+    assert.equal(again.game.parts.global.hero.position[0], x - 1);
+});
