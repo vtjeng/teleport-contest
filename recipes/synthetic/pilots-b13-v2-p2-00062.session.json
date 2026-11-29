@@ -1,0 +1,22 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1241374087,
+      "datetime": "20050129061023",
+      "nethackrc": "OPTIONS=name:Maren,role:Caveman,race:gnome,gender:male,align:neutral\nOPTIONS=playmode:debug,!tutorial,!legacy,!autopickup,showexp,time,disclose:-i -a -v -g -c -o,accessiblemsg,whatis_coord:none,mention_walls,mention_decor\n",
+      "moves": "#levelchange\n15\n        \n \n   b\u0017wooden harp\nafncdefg\n3sn\u0017tooled horn\nagy 3sUi\u001b_ \u001b@bhhhh.u\u0007water moccasin\n\u0017tooled horn\nahy  4s\u0007jackal\n\u0017wooden flute\nainABCDEFG\n3sbj_d.ohutdyGln\u0007jackal\n\u0017fire horn\najy h 1sajy j   30su\u0016?\njE-\u001bElbereth\n\u0006\u0017bugle\naknGGGGG\n  4s 20s   n :   20s  n  10s \n n  n\u0017magic flute\nalnC D E\n  n\u001b2s    nalnABCDE\n 7u30s   n j\u001buseful\n\u0017tooled horn\namnABCDEABCDE\n 2s  n    namnABCDEFG\n i\u001b20s \u001bn_o.Y_D.alytdhK _<.\u001bn f     n U_>. j_o.30s\n   n\n30s Sy",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/pilots-b13-v2-p2-00062/.nethackrc"
+    },
+    {
+      "seed": 90123802,
+      "datetime": "20050206165102",
+      "nethackrc": "OPTIONS=name:Maren,role:Caveman,race:gnome,gender:male,align:neutral\nOPTIONS=playmode:debug,!tutorial,!legacy,!autopickup,showexp,time,disclose:-i -a -v -g -c -o,accessiblemsg,whatis_coord:none,mention_walls,mention_decor\n",
+      "moves": " nn10s\n  n \u0010\u0010i\u001bh \n\nn\u001b\u0007cobra\n\u0017frost horn\nany k    n 4s  20s 20s \nn\u001bn any .  n  14s    ni\u001b4y  h\u0016?\nj\u0006\u0007snake\n\u0017frost horn\naoy\nu4s\u001b10s  n aonAB\n yamnC D E\n \u0017wooden flute\napnXYZ\n 1s_oo.20s 20s   nu  \u0007tame kitten\n\u0017frost horn\naqy h 2s   n_D._ddd.Y14s Hagy \u001b10s   \u001b",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/pilots-b13-v2-p2-00062/.nethackrc"
+    }
+  ],
+  "comment": "Generated game b13-v2-p2-00062 of tools/synthetic/batches.json entry pilots (family musicx), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

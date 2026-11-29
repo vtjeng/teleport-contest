@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1411772114,
+      "datetime": "20000201123733",
+      "nethackrc": "OPTIONS=name:Katla,role:Monk,race:human,gender:male,align:neutral\nOPTIONS=playmode:debug,!tutorial,!legacy,!autopickup,showexp,pettype:none\n",
+      "moves": "\u0017blessed +3 studded leather armor\nWj\u00163\n\u0006i\u001bHTbyqd_ \u001bo._x,j_xxx.ri y gky_<.ol_dd.b6nj3n#wizintrinsic\n60t\n \u0007hostile trapper\n2s2s 20s \nn #wizkill\nl.\u001b#polyself\nyellow light\n1s#polyself\nmonk\nGlk_oo._o.qdYglh#wizintrinsic\n60t\n \u0007hostile ice vortex\n2s 2s #polyself\nair elemental\n1s#polyself\nmonk\nZa\u001b 15s B 20s E- Elbereth\nl \u00172 rusty knives\nwk  E- Elbereth\n1s\u0017+0 yugake\nWc1s#wizintrinsic\n30i\n #polyself\npurple worm\n  1si\u001b\u001b\u001b#polyself\nmonk\ni\u001bl20sj #pray\ny y\u001b#wizintrinsic\n40f\n #polyself\niron golem\n 1s#monster\n\u001b\u001b#polyself\nfog cloud\n 1s#monster\n\u001b\u001b\u0018\u001b\u001b\u001b#polyself\nmonk\nj \u001b _>. \u001bE- Elbereth\nE- Elbereth\n   n   #wizkill\nj. \u001b_@uuuulll._@uuuL;_@nnnj._@uuuLl._@nnnLLlllll;L_@uullllll._@nnnnnLLlll._@nnnnLLlllll.ok_@Yyyyyyyyhhh.< ee KHHt\u001bi\u001b_xx.30shk_xx.Y7l9nkcb#dip\nhdnY_x.k7jGuNkbhglnGnhh_D.h\u001b_X.oj_@hhh.hh6hhhh_oo.Fhybju_o.li\u001blZa Za FllL _d.Fhhh\u0018>\u001bH  i\u001bqdHjj_<,_@hhh.> \u0006< \u0006_@uuuuuuLLL.ZaZaulqy\u001byq15sf \u001bi\u001b_@bjj:",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/item-knowledge-h3-00056/.nethackrc"
+    }
+  ],
+  "comment": "Generated game h3-00056 of tools/synthetic/batches.json entry item-knowledge (family poly21c), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

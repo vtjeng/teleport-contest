@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 566118956,
+      "datetime": "20130215132157",
+      "nethackrc": "OPTIONS=name:Jory,role:Ranger,race:orc,gender:female,align:chaotic\nOPTIONS=playmode:debug,!tutorial,!autopickup,showexp,lit_corridor\n",
+      "moves": " #levelchange\n10\n\n        \u0017blessed +3 crystal plate mail\nWh\u0016?\nk   \u0006\u0006i\u001b_ \u001bxx.j_X._xxx._@LLLLLLLL.l _@nLLLLLLlllllll.\u001bj  E-\nVlad was here\n\n \nE-y \u001b\u0007guard\ny\u0007nymph\n\u0007gnome lord\n\u0007tame priest\ny\u0017gold dragon scale mail\ndi   n    #wizkill\nk.\u001b#wizkill\nu.\u001b#wizkill\nh.\u001b6s  #wizloaddes\nVal-filb\n5s\u001bl FlE- Elbereth\n  n\n#wizkill\nu.\u001b#wizkill\nl.\u001b_@uLlll._@nLl,\n _@nlllllll.k\u0007giant\n\u0007peaceful guard\ny\u0007tame tame kitten\n pjackal\n ejackal\n enewt\n anewt\n\u0017potion of healing\ndb\u0017dwarvish iron helm\ndj k4s\u0007nymph\n5sE- Elbereth\n#pray\ny\ny  n   #wizkill\ny.\u001b#wizfliplevel\n04s \n _>.i\u001b_@uullll.h\n\u0007ettin\n\u0007giant\n\u0017Sunsword\n E- Elbereth\nda      n\n\u001b #wizkill\nj.\u001b#wizkill\nu.\u001b#wizkill\nl.\u001b\u0017magic lamp\ndm\u0017blessed gold dragon scale mail\ndlb9s #wizloaddes\nknox\n\u001b#terrain\nd._@nnnnnnLLLLLLLll\n",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/pilots-b14-v1-p1-00016/.nethackrc"
+    }
+  ],
+  "comment": "Generated game b14-v1-p1-00016 of tools/synthetic/batches.json entry pilots (family minvmake), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

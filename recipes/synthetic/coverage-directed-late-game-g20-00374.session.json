@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 287908959,
+      "datetime": "20020711121411",
+      "nethackrc": "OPTIONS=name:Maren,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=playmode:debug,!tutorial,color,disclose:-i -a -v -g -c -o,pettype:none,!autopickup,menustyle:full\nMSGTYPE=hide \"(There is).*\\1\"\n",
+      "moves": "  \u0017blessed +3 studded leather armor\nWf\u00163\n\u0006hi\u001bjjh_ \u001b<.ol_>.lFl_<.4j_xxx,_@llll.hh_X._xxx._xx._o._<.k_@llll.olLol_@njjjj._xxx.y\u0017cursed loadstone\n \u0017diamond\n\u0017ring of regeneration\n\u0017ring of searching\n\u0017ring of gain constitution\n\u0017jade\n\u0017wand of slow monster\n\u0017ring of fire resistance\n\u0017ring of protection\n\u0017turquoise\n\u0017ring of cold resistance\n\u0017ring of hunger\n\u0017ring of free action\n\u0017wand of probing\n\u0017sapphire\n\u0017ring of increase accuracy\n\u0017fluorite\n\u0017ring of sustain ability\n\u0017wand of nothing\n\u0017ring of polymorph control\n\u0017wand of opening\n\u0017wand of light\n\u0017ruby\n\u0017black onyx\n\u0017ring of teleport control\n\u0017jasper\n\u0017ring of increase damage\n\u0017emerald\n\u0017chrysoberyl\n\u0017ring of polymorph\n\u0017ring of conflict\n\u0017ring of adornment\n\u0017aquamarine\n\u0017obsidian\n\u0017ring of gain strength\n\u0017ring of aggravate monster\n\u0017ring of shock resistance\n\u0017garnet\n\u0017ring of slow digestion\n\u0017agate\n\u0017amber\n\u0017jet\n\u0017wand of undead turning\n\u0017topaz\n\u0017ring of stealth\n\u0017black opal\n\u0017ring of poison resistance\n\u0017wand of locking\n\u0017ring of invisibility\n\u0017ring of teleportation\n\u0017citrine\n\u0017loadstone named Pebble\n ,cabde\ni>>\u001b15sn15syy_<.<\u0010_@nnnllllll.CiF\u001bFlE- Elbereth\n#pray\ny n \u001bn #wizkill\nl.\u001b_@nnnnll.>\u001b\u0006_d._@kkk,#offer\nhnGjGkll l l  \nn #wizkill\nl.\u001b#rub\nXhk_xx.9n#rub\nCy_xxx.k_x.j_xxx,_@yhhh.ok_xx.Ki>>\u001b_@yyyhhhhhh.oh_oo.j_xxx._xxx.9j b b   n #wizkill\nj.\u001bbtXjbGbbhghhdpyhhy15s_oo._oo.2jB_@yhhhhhhh. hL20stV.hhhYkkKol _xx.Gj J_@yhhh._xxx.30s8hi>>\u001bkk_ddd.#rub\nGj#name\noN\u001bei>>\u001b9jFj jjjFj30s JC\u001bl5ygkKku \n_D. _oo.Qbn10s 20s  _xx.jj#pray\ny n #pray\ny\nn\n   nbGb_xx.k_o. j j9ktall20s_x._xx.b_xx.jj_xx,_@hhhh:",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/coverage-directed-late-game-g20-00374/.nethackrc"
+    }
+  ],
+  "comment": "Generated game g20-00374 of tools/synthetic/batches.json entry coverage-directed-late-game (family inv20b), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

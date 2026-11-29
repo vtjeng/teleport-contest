@@ -1,0 +1,22 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1698717172,
+      "datetime": "20301025001452",
+      "nethackrc": "OPTIONS=name:Oriel,role:Ranger,race:human,gender:male,align:chaotic\nOPTIONS=playmode:debug,!tutorial,symset:DECgraphics\n",
+      "moves": "  #levelchange\n9\n    \n   \u0017blessed +3 studded leather armor\nWg\u0016?\n>w\u0006\u0017fortune cookie\neh  \u0017fortune cookie\nei  \u00173600 gold pieces\n_ \u001b@YyyyyyyH.   _@yyyyykkkkkkk._@yKk:_@yKk._@yKk._@yKk._@yKk._@yykkkkkkk._@yykkkkkk._@ykkkkkk.  #chat\ny 0\n#chat\nh 3600\n  \u0016?\nc\u0006\u00171500 gold pieces\n2s2s2s \n2s2s2s2s2s2s 2s2s2s2s2s#pray\ny n\u001b n   2s2s2s2s2s2s2s2s20s  n 2s2s2s2s2s2s2s2s2s2s20s  n 2s2s2s2s2s2s  n2s2s2s2s2s2s  n 2s2s2s2s20s  n 2s2s2s10s10s  n 2s2s2s2s10s  n 2s2s2s2s  n2s2s2s2s2s2s20s  n 2s2s 2s2s20s  n 2s2s2s20s  n 2s2s2s2s\n n2s2s2s2s20s  n\n2s2s2s2s20s  n 2s2s2s2s \u001bn 2s2s\u0017fortune cookie\nej   20s  n_@nnnjj._@nnnjj. _@nnnjj,20si\u001b20s  n_@nnnjj. n j E- Elbereth\n  n #wizkill\nn.\u001b#wizkill\nj.\u001b#wizkill\nl.\u001b_@nnnjj.kkkkkk#dip\nbn\u001bkkkkkkqyk:kkkSy",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/bot-save-restore-g01300/.nethackrc"
+    },
+    {
+      "seed": 2074042489,
+      "datetime": "20301107063854",
+      "nethackrc": "OPTIONS=name:Oriel,role:Ranger,race:human,gender:male,align:chaotic\nOPTIONS=playmode:debug,!tutorial,symset:DECgraphics\n",
+      "moves": "\nnn\u0010#levelchange\n11\n\n\u0017blessed +2 dwarvish mithril-coat\nWhkkkkkkkkkkkkkhhhhkkkE5shE10sE20s E20sE20sE#pray\ny y \u001bh hlhhk\nhhhkkkkkkkkkkHkukuuukFkukE- Elbereth\nEcn  Elbereth\nE-y \u001b10skuE-n  Elbereth\n10su10s5s10s5su5s20s5s10s uuhuuuuuuuuu u u h Ea\u001bx\n E-   n#wizkill\nh.\u001b#wizkill\nu.\u001bui\u001bl#dip\nfy nyn:,_@yykkkk.   \n_<._@Yhhhhhhh.kkkkkkkj7hhghQc: 2h5si\u001b2hHWHWlHH15shfH11sHHhqnhghJ_o.Ghh10s10s8hGhhhE20s y  y hyh y  hhyyE5syhE5sE5sE5sE20sE20sE20s\n n #wizkill\nh.\u001b9s\n hH_o.hhE20shE10s lhhi\u001bH 30sH h     ",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/bot-save-restore-g01300/.nethackrc"
+    }
+  ],
+  "comment": "Generated game g01300 of tools/synthetic/batches.json entry bot-save-restore (family town), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

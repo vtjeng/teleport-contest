@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1734238823,
+      "datetime": "20020205164257",
+      "nethackrc": "OPTIONS=name:Emrys,role:Healer,race:gnome,gender:male,align:neutral\nOPTIONS=playmode:debug,!tutorial,time,symset:DECgraphics,hilite_pet,!verbose,showrace,!cmdassist,sortloot:none,statuslines:3,autopickup,!color,pettype:none,!whatis_menu,!whatis_moveskip,accessiblemsg,whatis_coord:none,mention_decor,msg_window:single,menustyle:traditional,autodescribe\n",
+      "moves": " #levelchange\n19\n  \n   \u001b\u0017blessed +3 crystal plate mail\n Wl\u00162\n\u0006_ \u001bxxx._xxx.i\u001bN10s_D.oj6h_dd._oo.Zbnn ,H#terrain\nb\n8 bgh20s_d.Gbhhh\u0017trapped bear trap\nlj\u0017trapped bear trap\nkk\u0017trapped bear trap\njl\u0017trapped bear trap\nhy\u0017trapped bear trap\nnu\u0017trapped bear trap\nbb \u0017trapped bear trap\nun\u0017trapped bear trap\ny\u0007peaceful woodland-elf\n\u0007peaceful human zombie\n20s\n3s  \u0017wand of make invisible\nzmj    \u0017wand of opening\nznl\n 1sznlll\n Hl\u001bEa Elbereth\n  b\u001bh\u0017trapped bear trap\nlj\n\u0017trapped bear trap\nk k\u0017trapped bear trap\nj #pray\ny y   \n    \nl\u0017trapped bear trap\nhy\u0017trapped bear trap\nnu\u0017trapped bear trap\nb \nb \u0017trapped bear trap\nu n \u0017trapped bear trap\ny\u0007peaceful soldier\n\u0007peaceful dwarf\n20s  3s  \u0017wand of make invisible\nzon\u001b\u0017wand of opening\nzpb",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/coverage-directed-late-game-g20-00356/.nethackrc"
+    }
+  ],
+  "comment": "Generated game g20-00356 of tools/synthetic/batches.json entry coverage-directed-late-game (family trap20), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

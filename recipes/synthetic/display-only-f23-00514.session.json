@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 369607402,
+      "datetime": "20171219134836",
+      "nethackrc": "OPTIONS=name:Roswitha,role:Ranger,race:gnome,gender:female,align:neutral\nOPTIONS=!tutorial,autopickup,pickup_types:?!+(,catname:Tabby,menustyle:full,time,hitpointbar,color,menu_headings:none,!sortpack,mention_decor,whatis_coord:none,!dark_room,!verbose,statushilites:3\nOPTIONS=hilite_status:hitpoints/<33%/red&bold\nOPTIONS=hilite_status:time/changed/magenta\nOPTIONS=hilite_status:power/=0/red\n",
+      "moves": "  i\u001b_ \u001b@yhhh.:::_@ykk,hhhjk\u0010\u0010.\u001b_@nL. hIC|^^\u001byx\nsV _@bhhh.\u001b;K,Gjjjjjh\u0010\u0010\u0010\u0010\u0010\u0010\u001bu#annotate\n\u0010\u0010\u001b\u001bjO>l\n1shhl#annotate\nq\nl15s_@ukk.#annotate\n\u001b_@nnnlllllll;li\u001b10s5hy   y kk y E-\nElbereth\n  nnnny\u001b  ",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/display-only-f23-00514/.nethackrc"
+    }
+  ],
+  "comment": "Generated game f23-00514 of tools/synthetic/batches.json entry display-only (family msg23), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

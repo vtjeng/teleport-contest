@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 148165294,
+      "datetime": "20230102233109",
+      "nethackrc": "OPTIONS=name:Maren,role:Rogue,race:orc,gender:female,align:chaotic\nOPTIONS=playmode:debug,!tutorial,!legacy,suppress_alert:3.4.3,!verbose,disclose:yi ya yv yg yc yo,autodescribe,!dark_room,showscore,!spot_monsters,!bones,menuinvertmode:2,menucolors,accessiblemsg,whatis_coord:screen,msg_window:combination,menustyle:full,autopickup,pickup_types:all\nMENUCOLOR=\" blessed \"=green\nMENUCOLOR=\" uncursed \"=yellow\nMENUCOLOR=\"(being worn)\"=cyan&underline\nAUTOPICKUP_EXCEPTION=\"([a-])?\"\nMSGTYPE=norep \"a?$\"\nAUTOPICKUP_EXCEPTION=\">[[:punct:]]*(Welcome)\\s\"\nMSGTYPE=show \"\\.$\"\nMSGTYPE=stop \"^[[:alnum:]]+.\"\nMSGTYPE=stop \"([.]$*)*$\"\nAUTOPICKUP_EXCEPTION=\"<\\w\\([[.a.]]+\"\n",
+      "moves": "\n #levelchange\n8\n          \u001b\u0017blessed +2 dwarvish mithril-coat\n Wi \u0016?\n>w  \u0006i\u001b: _\u001b\u001b @yhh. h   h\u001710 arrows\n \u0017lit oil lamp\n \u0017blessed +2 dagger\n i\u001b\u001bDA\n \u001b, \u001b\\ \u001bj  j  \u00172 boomerangs\n \u0017heavy iron ball\n  \u00173 blessed scrolls of light\n i\u001b\u001bDUabecAXhfdPg\u001b\u001b, \u001b\\  \u001bj  \u0017sack\n \u0017dagger\n \u00175 spears\n\u001b\u0017scroll of fire\n \u00175 rocks\n  DA\n l @ l   h ibE \n \u001bb  \u0017figurine of a jackal\n \u001750 gold pieces\n\u0017corpse\n  \u0017potion of water\n DA\n l\n@\nli\u001b\u001b_ @hhhh; \u00174 flint stones\n \u001710 arrows\n \u0017uncursed potion of gain level\n i>>\u001b\u001bDdbXAjUheigcPfa\n \n \u001by\n\ny\n           \u001b\u001b,ihgdjnbmckfeal\u001b\u001b\\\n\n\u001bgkk\u00177 daggers\n \u0017statue of a newt\n \u0017uncursed potion of gain level\n\ni\u001b\u001bDcdeXPUabA\u001b\u001b,lmiabcdjnegkfh\n           \u001b\u001b\\  \u001byi\u001b20 s 4j\n\u00175 rocks\n \u001720 gold pieces\n\u0017bag of holding\n \u00172 wax candles\n DA\n l@ ",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/pilots-b13-v2-p2-00009/.nethackrc"
+    }
+  ],
+  "comment": "Generated game b13-v2-p2-00009 of tools/synthetic/batches.json entry pilots (family regexx), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

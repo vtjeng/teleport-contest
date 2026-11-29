@@ -1,0 +1,22 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 867918670,
+      "datetime": "20240114145954",
+      "nethackrc": "OPTIONS=name:Corwin,role:Ranger,race:orc,gender:male,align:chaotic\nOPTIONS=playmode:debug,!tutorial,!legacy,statushilites:0,showexp,symset:DECgraphics,lit_corridor,hilite_pet,mention_walls,statuslines:3,autopickup,pickup_types:$=+),menustyle:partial,msg_window:single,color,pettype:horse,msghistory:20,goldX,quick_farsight,whatis_menu,!tips,sortdiscoveries:a,autounlock:apply-key,menuinvertmode:1\n",
+      "moves": "#levelchange\n8\n       \u0017blessed +3 studded leather armor\nWi\u00165\n\u0006n\u00077 black unicorn\n\n5s   \u001b\u00079 sasquatch\nFb Fl\n   \nn\n    #wizkill\nb.\u001b#wizkill\nu.\u001b#wizkill\nh.\u001bE- Elbereth\n\nFu20s  \nn #wizkill\nu.\u001b#wizkill\nh.\u001by\u0017scroll of magic mapping\nrj#terrain\nb\u001b\u001bni\u001b5s \u001bEd Elbereth\n\u001b n #wizkill\nb.\u001b\u0006#terrain\nb.\u001bn_d\u001blhl\u0016\u0006\u0006u\u0017b# terra\u001b\u001bh\n\nh E- Elbereth\n10s20s    l #wizintrinsic\n45g\n\n\u0017cursed scroll of gold detection\nrk \n \u001b\u001b1sE-n  Elbereth\n  n \n#wizkill\nh.\u001b#wizkill\ny.\u001b10s20s20s20sl#wizintrinsic\n33i\n \u00167\n\u0006\u0006\u0006\u0017scroll of magic mapping\nrl#terrain\nb\u001b\u001b\u000f\u001bSy",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/pilots-b13-t0-t0-00022/.nethackrc"
+    },
+    {
+      "seed": 860930271,
+      "datetime": "20240115103133",
+      "nethackrc": "OPTIONS=name:Corwin,role:Ranger,race:orc,gender:male,align:chaotic\nOPTIONS=playmode:debug,!tutorial,!legacy,statushilites:0,showexp,symset:DECgraphics,lit_corridor,hilite_pet,mention_walls,statuslines:3,autopickup,pickup_types:$=+),menustyle:partial,msg_window:single,color,pettype:horse,msghistory:20,goldX,quick_farsight,whatis_menu,!tips,sortdiscoveries:a,autounlock:apply-key,menuinvertmode:1\n",
+      "moves": " ny\u0010\u0010h\u0016?\np \u0006\u0006#terrain\nb\u001b\u001b_x.15swcnn\u0006#terrain\n \u001b\u001bi\u001bkefulGj_d\u001bh# wiz> \u0006#terra> \u001b_@uuuLLLLLLl._@LLLLLLllll._@LLLLLLllll._@LLLLLLllll._@LLLLLLllll._@LLLLLLllll._@LLLLLLllll.10s10sT j_oo.jj:_o.30s20s_@njjjjjjj.jjjjFb jjbjjjj6s_d\u001bblh",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/pilots-b13-t0-t0-00022/.nethackrc"
+    }
+  ],
+  "comment": "Generated game b13-t0-t0-00022 of tools/synthetic/batches.json entry pilots (family terrainv), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

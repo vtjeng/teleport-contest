@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 859997286,
+      "datetime": "20270314033142",
+      "nethackrc": "OPTIONS=name:Halvard,role:Monk,race:human,gender:male,align:neutral\nOPTIONS=playmode:debug,!tutorial,!legacy,symset:DECgraphics,suppress_alert:3.4.3,time,color,menustyle:traditional\nAUTOPICKUP_EXCEPTION=\"(It|gold) hear\"\nAUTOPICKUP_EXCEPTION=\">[[:space:]]wish$\"\nMSGTYPE=stop \"[[:alpha:][:punct:]]+$\"\n",
+      "moves": " #levelchange\n17\n\n           \u001b\u00164\n \u0006i\u001b_ \u001b  x. b:\u001b#sit\n #dip\nhy qy _  xx, \u001720 gold pieces\n d1?\u001b \u0001 \u0001 \u001bw- \u0001\u001b Za 1s\u0001\u001b, \u001bu  bZa \u001bl l  l \n l l\u001710 arrows\n #adjust\n2?jZ #adjust\n1?jZ #adjust\nZZ i\n\u001b_  @bhh. _  , _  D.\u001b_  @bbj. u\u00175 darts\n D)\n1\n 2\n  1s, )\n1\n y \u001b, \u001b12s    Tb\ni\u001bbhhtgk#offer\n 15s l\u000b\u001b\b \u001b\f\u001b\u001b\u0015\u001b\u000e \u001b_  xx.\n\u00173 potions of water\n D!\n3\n 1\n  1s,\n!\ny 0\n\u001b, a\n  \u001bjK  k2k_  o.\u00176 daggers named stash\n #adjust\n1?mY #adjust\n1?mY #adjust\nYY i \u001bh  _\n @bhhh:  3h_  X.\nYhy10s\n \u0002\u001b\u0019\u001b\b\u001bni\u001bL gl  \nZa\nu  \u001bl    \nFk    u   \n  1s b     k Za\n    k \n \u001bE- Elbereth\n20s   \nE-y \u001b 20s\u001bE-y\n\u001b\u001b20s    E-y\n\u001b 5s\u001bE-n  Elbereth\n10s  20s    h    E-n  Elbereth\n 10s 10s \u001b5s 5s5s5s 10s 5s5sh\nl  \u001b20s\n20s 5s 20s5s20s 20s20s10sh u  i\u001bUl h\u001bj j   10s 5s5s20s20s  \u001bZa h u     j  \n E-\u001bVlad was here\n \u001b",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/coverage-directed-traps-shops-g18-00356/.nethackrc"
+    }
+  ],
+  "comment": "Generated game g18-00356 of tools/synthetic/batches.json entry coverage-directed-traps-shops (family cmdq), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

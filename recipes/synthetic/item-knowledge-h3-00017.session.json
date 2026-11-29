@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1279195853,
+      "datetime": "20160518142134",
+      "nethackrc": "OPTIONS=name:Corwin,role:Ranger,race:orc,gender:male,align:chaotic\nOPTIONS=playmode:debug,!tutorial,symset:DECgraphics,!autopickup,color,disclose:-i -a -v -g -c -o,pettype:none\nAUTOPICKUP_EXCEPTION=\"<^It\"\nMSGTYPE=hide \"You.*wand\"\n",
+      "moves": " #levelchange\n8\n\n\n     \u0017blessed +2 plate mail\nWh\u00164\n\u0006ai\u001b_ \u001b@bhhhh._,30shh5h_x.B_x.L Bj_@uuuulllll.h\u001b\u0017blessed scroll of light\nri\u0017small glob of green slime\ndju\u0017uncursed scroll of scare monster\ndk\u0007hostile hobbit\nmsmsmsmsmsms\nmsmsmsms,msms\u0017leather gloves\nWl\u0017cockatrice corpse\nwmFbmsFjmsFymsFumsFjmsFkmsFbmsFymsw-i\u001bjqy#dip\nay y_@yyhhh.b u\u001b\u0017blessed scroll of light\nrn \u0017glob of green slime\ndo j\u0017uncursed scroll of scare monster\ndp\u0007hostile gnome\nmsms   msmsmsmsmsmsmsmsmsmsmsms,b\nmsmsmsms\u0017leather gloves\nWq\u0017cockatrice corpse\nwrFl \nmsFlmsFlmsFlmsFlmsFlmsEa Elbereth\n\nFh E-msFlmsFlmsw-10s  ly \u001bE- Elbereth\n20s20s5s20s\n   20s10s20s  hi\u001bbu ,y : wb #enhance\ny>>\u001b7ybn_@nnLLLllllll:y  h  y E- Elbereth\n#pray\ny n\u001bn\n#wizkill\ny.\u001b#wizkill\nh.\u001b7s      n  10sGnNy  L  \ny\n10s_@bbbHHHHhhhh. \n   _@bHHHHhhhh;  _>.b E- Elbereth\n  n\u001b#wizkill\nu.\u001b#wizkill\nu.\u001b#wizkill\nu.\u001b_@bhh. u E- Elbereth\n  n\u001b#wizkill\nb.\u001b10s\n_@UuLLlllll. _@nlllll,ll\u0004\nl\u0004\u001bl\u0004 l\u0004 loli\u001bLGlLol",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/item-knowledge-h3-00017/.nethackrc"
+    }
+  ],
+  "comment": "Generated game h3-00017 of tools/synthetic/batches.json entry item-knowledge (family muse21c), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

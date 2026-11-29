@@ -1,0 +1,38 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1430834473,
+      "datetime": "20070504103127",
+      "nethackrc": "OPTIONS=name:Arda,role:Wizard,race:elf,gender:female,align:chaotic\nOPTIONS=!tutorial,!legacy,symset:DECgraphics,suppress_alert:3.4.3,color\n",
+      "moves": " i\u001b_ \u001b@lll;_x.Jk_x.Y2n_o._,Guy8n_@uuuullll._o._@kkkk.30snk_xxx.hl15sZal\u0012llllbY6j_o. Gn gk_oo.U_oo.jGjkkyK,_d.ui>\u001bBbyKol_o.Guj8yK6y10s20sgn_x,9j_@Lllll.kzch  q",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/bot-long-play-g00189/.nethackrc"
+    },
+    {
+      "seed": 1579961280,
+      "datetime": "20070505054039",
+      "nethackrc": "OPTIONS=name:Arda,role:Wizard,race:elf,gender:female,align:chaotic\nOPTIONS=!tutorial,!legacy,symset:DECgraphics,suppress_alert:3.4.3,color\n",
+      "moves": "i\u001bn_ \u001b@yyhhh.okn_dd.  ujqfgkk_.k_oo._@uuuul.K10s10s20s  q",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/bot-long-play-g00189/.nethackrc"
+    },
+    {
+      "seed": 1257748493,
+      "datetime": "20070506114816",
+      "nethackrc": "OPTIONS=name:Arda,role:Wizard,race:elf,gender:female,align:chaotic\nOPTIONS=!tutorial,!legacy,symset:DECgraphics,suppress_alert:3.4.3,color\n",
+      "moves": "i\u001bh_ \u001bxx.rh  hJkYk E- Elbereth\n20s   5s10s10s10sb\\   kam\u001bGk_o.by_x.Jol\u0004l_x.B6h_.khhhhyoyKllou_oo.hh_.i\u001b_@ykk.hh10s8hjhn7hzck   nny q",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/bot-long-play-g00189/.nethackrc"
+    },
+    {
+      "seed": 1173794244,
+      "datetime": "20070507193615",
+      "nethackrc": "OPTIONS=name:Arda,role:Wizard,race:elf,gender:female,align:chaotic\nOPTIONS=!tutorial,!legacy,symset:DECgraphics,suppress_alert:3.4.3,color\n",
+      "moves": "Gl_ \u001boo.i\u001bLlj_x._X.i\u001bjJol10sk_ddd.kjJyyyy_@ykkkkk.J_xxx.bulykPdr_x._o.gbU,_@uuuk.Gk4uhbll_<.u10s_x,30s hnk_X._x.t\u001bi>\u001b10sgh_xx.l_o.jnBgl4lnhhhh_@nlll.lLhLolH  uHnqhl_@nnLl.llLln\u0012LhE-\nElbereth\nl10s_xxx.B_@nnnjj.k8h 5shli\u001bhhh_xx.jnllLh:Gh_x.jlyk_@njj.Y_xx._xxx. Hh#chat\n\u001b_@bbbb,8y_@ukk.HNj_@nnjj.3yGkJ_@llll._xx,_@bbHhhhhh._@bbHhhh.j_x.uuhE- x\n  y\n ny\u001by y\n  ",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/bot-long-play-g00189/.nethackrc"
+    }
+  ],
+  "comment": "Generated game g00189 of tools/synthetic/batches.json entry bot-long-play (family long), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

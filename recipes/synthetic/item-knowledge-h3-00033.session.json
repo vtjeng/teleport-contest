@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 117355562,
+      "datetime": "20020503154552",
+      "nethackrc": "OPTIONS=name:Petra,role:Ranger,race:elf,gender:female,align:chaotic\nOPTIONS=playmode:debug,!tutorial,statushilites:20,time,lit_corridor,hilite_pile,mention_decor,!verbose,showrace,statuslines:2,autopickup,pickup_types:$?+[,msg_window:reversed,!color,fruit:slime mold,catname:Tabby,pettype:none\nOPTIONS=hilite_status:armor-class/down/green/up/red\n",
+      "moves": " #levelchange\n9\n        \u00161\n\u0006i\u001b_ \u001b@yyk._.H_d.U_xxx./?U\n\u001bnn\u001b\u001b/?H\n ny\u001b\u001b/?Q\n ny\u001b\u001b/?g\n ny\u001b\u001b/?p\n y \u001b\u001b/?<\n \u001b\u001b7s10s9ljyh_dd.yKjj_oo.tc.h\u0017empty bag of holding\n\t\t\n/i\u001b\u001b\u001b/i\u001b\u001b\u001b20s5sGy15sHK_dd.i\u001bJ_D.olh5sy\u0017amulet of magical breathing\nPh1sy\u0017pool\nn   my 1s;l.;llll:;jjj,;<; ;_: \u001b\u001b\u001b\u001b:\u001b\u001b9s:jRNGhy10sh/?5\n\u001b\u001b/?4\n\u001b\u001b/?L\n y \u001b\u001b/?7\n\u001b\u001b/?;\n\u001b\u001b/?c\n nn\u001b\u001bh#chat\nji\u001bqi\u001b3y_oo.5b9yj_oo.x\nU6n_oo._@yyyh.4lhh_oo.kkk_@jjj:jj_o.nl_xx.:\u0018 >>>>\u001b_xx.ukllkk:kuh_oo.2k pK_xxx.Gn_ddd.yy5bi\u001bE- Elbereth\nJ_dd.\nkk30sk_x.kkjnJ#loot\nGjef \nkgk_D._x._oo.T\\\u001b_>.>\u0006gbyy_@ukkk.#dip\ney:qy nny#sit\nE_xxx._@nnll.jll_X.N_oo.hjh_xxx.ags\n6u_xx.i\u001bl_d._xxx,Phn5sjGhoh_xx.di_xx.td.h7b_.8bbh_xxx._xx.J_xx.Uagra\u001bgb_@bbbH.qy ny#dip\nayWi ei\u001b_@bbj.bbYhL_@yhh.HL3yhh_o._o.Gu_xxx.",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/item-knowledge-h3-00033/.nethackrc"
+    }
+  ],
+  "comment": "Generated game h3-00033 of tools/synthetic/batches.json entry item-knowledge (family look21c), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

@@ -1,0 +1,22 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1085590564,
+      "datetime": "20280214084407",
+      "nethackrc": "OPTIONS=name:Maren,role:Priest,race:elf,gender:male,align:chaotic\nOPTIONS=playmode:debug,!tutorial,!autopickup,pushweapon,menu_objsyms,!safe_wait,pile_limit:1,sortdiscoveries:s\nMSGTYPE=bogus \"see\\b\"\n",
+      "moves": "\n #levelchange\n16\n       \n    \u001b\u0017blessed +2 plate mail\n Wji\u001bulkk_ \u001bo.15sY_o.k#wizloaddes\nTou-goal\n\u001b\u0017troll corpse\ndak Y\u001b\u0016?\nc\u0006#wizloaddes\nearth\n \u0017potion of oil\nE- Elbereth\nYZbj\n  \nn #wizkill\nl.\u001bu\u001615\n\u0006#wizmakemap\n\u0007soldier ant\n\u0007ice vortex\nk  \u001624\n\u0006\u0006#wizmakemap\n\u0017candelabrum\n\u0017potion of oil\n_@nnn.jjk_xxx.\u0004y _oo.ln \nZanZa.LZa.Zblm\u001bZa.jZajZa.jjZbj\nE- Elbereth\n 10s5s10s10s\nSy",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/pilots-b13-v6-p6-00098/.nethackrc"
+    },
+    {
+      "seed": 1396560738,
+      "datetime": "20280217125359",
+      "nethackrc": "OPTIONS=name:Maren,role:Priest,race:elf,gender:male,align:chaotic\nOPTIONS=playmode:debug,!tutorial,!autopickup,pushweapon,menu_objsyms,!safe_wait,pile_limit:1,sortdiscoveries:s\nMSGTYPE=bogus \"see\\b\"\n",
+      "moves": "\n n \u0010i\nh\u0006#terrain\nd.\u001b\u00163\n\u0006\u00062s\u000f\u001b\u001bi\u001b_d.k  _x.u#adjust\nj\nGuu u #sit\nUny_x.y 10s 20s b20s\n  _@b. bbbb b #sit\n10s 20s  20s\u001by\u0006#terrain\nd.\u001b\u00169\n \u0006\u00062s\u000f\n\u001b20s_@bbbH.20s_@bbbbhhhhhh.30s30s_@bbbbhhhh; #pray\ny n \nn   #wizkill\nj. \u001b_@bbbbhhhh.i\u001bqy#dip\ncyqyuU4l_@Ukkkkk.yyyZblm\u001bZalyZa.y_@ykkkk.y_@ykkkk.Fy_@ykkkk.qy:#dip\neyqy_@njjjjj.J_x,_@bbb;k hhkhu#offer\nuklukkuljnjbbh",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/pilots-b13-v6-p6-00098/.nethackrc"
+    }
+  ],
+  "comment": "Generated game b13-v6-p6-00098 of tools/synthetic/batches.json entry pilots (family luasave), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

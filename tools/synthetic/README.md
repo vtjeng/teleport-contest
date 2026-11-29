@@ -489,34 +489,52 @@ How they were chosen (`tools/coverage-map/README.md`, "What a game adds"):
    36,266 unexecuted `gameplay` lines of the map of the 44 fixed sessions
    and the 4,823 regression recordings.
 3. **Selection.** `select-games.mjs --per-step --overhead 300 --max-steps
-   300000 --max-games 400 --min-gain 10 --draw 2` over the games of at most
+   300000 --max-games 400 --min-gain 10 --draw 2 --every-family` over the
+   games of at most
    3,000 steps and 12 MB (44,700 of the 50,855): greedy set cover by new
    lines per recorded step (plus 300), until the best game added fewer than
    10 lines, took 199 games, which add 12,605 target lines; then 2 games
    drawn at random from each of the 27 entries that had eligible games, 54
-   games, which add 306 more. 253 games, 211,461 steps, 868 MB. The draw is
-   per entry, not per `family`: 157 game families with eligible games have
-   none among the 253.
-4. **Two recordings.** `cloud/launch.sh ... rec` recorded the 251 games
-   other than the two strong-bot games with the plain recorder through
-   `run.mjs`, then re-recorded every recording from its own keys with
-   `rerecord-check.mjs`; the strong-bot games ran the same way locally. All
-   253 re-recorded byte for byte, and every one sent the keys its coverage
-   pass sent, so the lines measured are the lines the committed recording
-   runs.
+   games, which add 306 more; then, from each of the 157 game families
+   (`family`) with eligible games and none among those 253, its eligible
+   game with the fewest steps, 157 games, which add 925 more. 410 games,
+   337,964 steps, 1.35 GB; together they add 13,836 target lines. The first
+   253 were committed on 29 November 2026 and the 157 family games the same
+   day, after Vincent chose to cover every family.
+4. **Two recordings.** `cloud/launch.sh ... rec` recorded the games other
+   than the three strong-bot games with the plain recorder through
+   `run.mjs` (jobs `p2rec-1`, 251 games, and `p2rec-fam`, 156), then
+   re-recorded every recording from its own keys with `rerecord-check.mjs`;
+   the strong-bot games ran the same way locally. All 410 re-recorded byte
+   for byte, and every one sent the keys its coverage pass sent, so the
+   lines measured are the lines the committed recording runs.
 
-`scripts/phase2-replay.mjs` (three processes on the development machine,
-2,279 s of CPU) fully matched 238 of the 253 games: strict screens 206,809 of
-211,461 (97.8%), PRNG calls 7,720,717 of 8,037,401 (96.1%). These figures
-are their entries in `score-baseline.json`. The 15 others, with the first
-screen or PRNG call that differs (zero-based steps):
+`scripts/phase2-replay.mjs` (three processes on the development machine;
+2,279 s of CPU for the first 253 games, 1,390 s for the 157 family games)
+fully matched 386 of the 410 games: strict screens 329,559 of 337,964
+(97.5%), PRNG calls 12,527,195 of 12,956,893 (96.7%). These figures are
+their entries in `score-baseline.json`. The 24 others, with the first
+screen or PRNG call that differs (zero-based steps; PRNG calls compared
+step by step):
 
 - Step 0, the cursor only: `interface-probes-p1-00020`, `-p1-00040`,
   `-p2-00030` and `-p3-00010` (one screen each), and `-p2-00040` and
   `-p3-00040` (two screens each); every PRNG call matches.
 - Step 0, the screen, and no PRNG call where C calls `rn2(2)` in
   `randomize_gem_colors()`: `coverage-directed-depth-g00423` and
-  `-g01380`.
+  `-g01380`, `coverage-directed-late-game-g20-00158`, `-g20-00465` and
+  `-g20-00961`, and `pilots-b13-v1-p1-00076`.
+- `pilots-b13-v2-p2-00009`: the screen at step 0 (one screen); the PRNG
+  calls all match.
+- `coverage-directed-traps-shops-g18-00379`: the screen at step 67, after
+  `i`; the PRNG calls all match.
+- `coverage-directed-late-game-g20-01021`: segment 12, step 91, the cursor
+  only (3 screens); the PRNG calls all match.
+- `pilots-b14-v3-p3-00090`: the screen at step 2; at step 18 the port makes
+  an `rnd(6)` call after C's last call of that step.
+- `strong-bot-short-s2-00001`: segment 4, the screen at step 57 (one
+  screen), and C's `rn2()` in `wipeout_text()` draws another range at
+  step 58.
 - `coverage-directed-commands-g17-01410`: the screen at step 1; C's
   `rnd(8)` in `newhp()` at step 17 is missing.
 - `coverage-directed-commands-g17-00719`: step 320, C's `rn2(3)` in

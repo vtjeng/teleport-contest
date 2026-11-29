@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1227069468,
+      "datetime": "20290225004151",
+      "nethackrc": "OPTIONS=name:Emrys,role:Ranger,race:human,gender:female,align:chaotic\nOPTIONS=playmode:debug,!tutorial,time,hitpointbar,rest_on_space,!sparkle,!autopickup,menustyle:partial,msg_window:single,color,pettype:none,disclose:yi ya yv yg yc yo,accessiblemsg,whatis_coord:compass,mention_walls,mention_decor,!verbose,symset:Default Symbols\nMSGTYPE=hide \".{5,30}\"\nMSGTYPE=norep \"(.)\\1\"\nSYMBOLS=S_sw_tl:U+E000,S_fountain:U+0080,S_ice:U+2588,S_hodoor:U+1FFFF\n",
+      "moves": "\n #levelchange\n10\n \u0017blessed +3 crystal plate mail\n\u001620\n\u0006i\u001b10sgl_\u001b@yyyyyyHHhhhhh._@yyyyyHHhhhhh.uh\u0017heavy iron ball\ndd\u0017lichen corpse\nE-Elbereth\ndb\u0007clay golem\nl2s:\n10s5s_<,E-Elbereth\n10s10s10s nj\u0007coyote\n\u0017wand of digging\n\u001b2sFkbbkkE-Elbereth\nE-n Vlad was here\n\u0007sewer rat\n\u0017potion of oil\nzk\u001b2s nhkkkFkkkE-n x\nE-y\u001b\u001b5s nkb\u001720 gold pieces\ndf\u0017candelabrum\ndk\u0007gnome lord\nu2s:bbbbbFbbi\u001b_@yyyyHhhhh.;/\u0018\u001b_@Yyyhhhh._@Yyyhhhh.\u0006\u0017scroll of magic mapping\nrm#terrain\nf \u001b__.\u0012_@Yyyhhhh;kkkE-Elbereth\n\u0006\u0017scroll of magic mapping\nrn#terrain\nf \u001b_<.\u001210s 10s 20s20s nkkkE-y \u001bk nkFkFk_@Yyyhhhh.kE-Elbereth\n10s10s20s10s10s2\u001bi\u001b20s \n #pray\nyn 10s 20sE-n Elbereth\nq#dip\nJ30s20s30\u001bh10sh30s20s10q20s10s10s20sq10s20s20s30sqB15sGn10s30sn4ju30s10s30s\u001bE-y \u001b20s  nkk_@uuuLLllllll _@Yyyhhhh;",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/pilots-b14-v3-p3-00090/.nethackrc"
+    }
+  ],
+  "comment": "Generated game b14-v3-p3-00090 of tools/synthetic/batches.json entry pilots (family usym), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

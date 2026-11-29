@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1091967082,
+      "datetime": "20241130145022",
+      "nethackrc": "OPTIONS=name:Roswitha,role:Priest,race:human,gender:male,align:lawful\nOPTIONS=!tutorial,!autopickup,runmode:teleport,suppress_alert:3.4.3,!cmdassist,dogname:Rex,menustyle:full,msg_window:reversed,color,!menu_overlay,implicit_uncursed,statushilites:0\nOPTIONS=font_size_map:12\nOPTIONS=hilite_status:time/changed/magenta\nOPTIONS=hilite_status:dungeon-level/changed/cyan&underline\nOPTIONS=hilite_status:condition/hallu/bright-magenta\n",
+      "moves": "  bi\u001bGjbhwa_ \u001bx.j3jh_xx.9hqdjj\u0004ju#therecmdmenu\nklluUbl_@bbh.kO>>\u0017<|\n_@bbbbj.k#optionsfull\n>>>>>v\n\n1sYn_x,kj#optionsfull\n>>>>>r\nf1s20soj\u0004jjO>\u001b1sk;Abt; j#optionsfull\n>>>>>k\n^>^^\u001b1si\u001bqdkkO>\u001b1s10s_@nnj.lO|<||>\u001b_@nnjj.C\u001b_o._@nnnnnnnjjjj.#optionsfull\n>>>>>>a\n\u001b1sO>\ny,B_d.10sh;@bdo./o _xxx.ky#chronicle\n uhUHK\u0010\nj#optionsfull\n>>>>>>\u001b1s_xxx.\u000f>^|<\u001bn#optionsfull\n>>>>h\nG_boulder/ red\n1s\u0012i\u001bL#optionsfull\n>>>>f\n\u001b1sj#optionsfull\n>>>>b\nni nv\n1s\u0012j_d.15s",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/interface-probes-p3-00008/.nethackrc"
+    }
+  ],
+  "comment": "Generated game p3-00008 of tools/synthetic/batches.json entry interface-probes (family opts24), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

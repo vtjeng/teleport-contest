@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 175414524,
+      "datetime": "20071104122246",
+      "nethackrc": "OPTIONS=name:Brigid,role:Knight,race:human,gender:female,align:lawful\nOPTIONS=playmode:debug,!tutorial,!legacy,symset:DECgraphics,!autopickup\n",
+      "moves": "#levelchange\n11\n          \u0017blessed +2 dwarvish mithril-coat\n Wi\u00167\n\u0006\u0006k k\nkk k8s  \u0006_ \u001bxx._>>./e\nohi\u001b3bu\u0016?\nl \u0006\u0006/O\n;Z..;OO.10s  \u001b\u001614\n\u0006\u0006\u0006___./\n_X,_@ukk,b\u0016?\n>A  \u0006\u0006#wizintrinsic\n21h\n;om.;oo.;x..u_xx.b\u0016?\ne\u0006\u0006#wizfliplevel\n3/\u001b;t..Te_xxx.ln    h #wizloaddes\nbigrm-3\n#wizintrinsic\n15i\n_>>./\u001b\u001630\n   \u0006\u0006#wizfliplevel\n2_zz.;t..   n ;_..Bi\u001b5s  _xx.B10s\u001b2k\n20s  _o.10s  20s  n  \nr\u001bj_<. n_@ULLLLLLlllllll._@uuuuuuuLLLLLLlllllll._@uuuuuuLLLLLLllllll.  10s 20s\n n  _@uuuuuLLLLLLllll. _@uuuuuLLLLLLllll._@uuuuuLLLLLLllll. 10s \u001b n\u001b_@uuuuuLLLLLLllll: 14s ab  20s\n20s\n \u001bn H 10s_o.  30s  n y _o. _o. i\u001by  n J15s  5s  \u001b#pray\ny n  n \n    _d._.gl h    n Uy\nq_o. i\u001b10s  \u001b\nn _oo.8l 6s\n20s   10s \u001bn  _d.UGjjk8k5s  20s 20s 20s \u001bn  i\u001b5s _<.\u001b30s    n U u U   n  u\u001b30s 20s    n\u001b9s U  U ",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/pilots-b13-v6-p6-00011/.nethackrc"
+    }
+  ],
+  "comment": "Generated game b13-v6-p6-00011 of tools/synthetic/batches.json entry pilots (family farlookx), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

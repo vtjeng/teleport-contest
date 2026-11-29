@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 503774095,
+      "datetime": "20270615183204",
+      "nethackrc": "OPTIONS=name:Lorcan,role:Barbarian,race:human,gender:male,align:chaotic\nOPTIONS=playmode:debug,!tutorial,symset:DECgraphics,suppress_alert:3.4.3,msg_window:reversed,autodescribe\n",
+      "moves": "\u001b#levelchange\n17\n  \n        \u001b\u0017blessed +3 crystal plate mail\nWfy_ \u001b@bbhhh.\u00073 Shaman Karnov\ny2synhkyl_xxx. l\u0007tame invisible Croesus\nyy1s2s heal\n2si\u001bl_xxx._@yyyyh.\u0007;\n\u0007;\n3sb\u0007trapper\n3s Fl\u0007titanothere\n\u00077 rock troll\n2s \u001bj  \nn  \n    E- x\n    n\n    #wizkill\ny.\u001bE-n  Elbereth\n  \n#wizkill\nl.\u001b#wizkill\ny.\u001b#wizkill\nu.\u001b\u0007peaceful asleep Pestilence\n\u001bytame kitten\n mnewt\n tnewt\n\u001benewt\n1sb Eb Elbereth\n   E-  E- E-   n   #wizkill\nn.\u001b#wizkill\nb.\u001by    b  E- Elbereth\n k\u0017blessed scroll of genocide\nE-\nElbereth\nrg\n watch captain\n       \nn\u0007watch captain\n1s8b h\u0017blessed scroll of genocide\nrh green dragon\n \n  \n      \u0007green dragon\n1s k   k kk E-\nElbereth\nn\n\n E- Elbereth\n\u0007Lord Surtur\nny3s u  E- Elbereth\n \n   nuu  u  uuae20s i\u001bb h Bb  bub u  u \u001b",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/pilots-b13-v4-p4-00049/.nethackrc"
+    }
+  ],
+  "comment": "Generated game b13-v4-p4-00049 of tools/synthetic/batches.json entry pilots (family makeuniq), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

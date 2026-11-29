@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1839865348,
+      "datetime": "20180919033204",
+      "nethackrc": "OPTIONS=name:Gideon,role:Wizard,race:orc,gender:male,align:chaotic\nOPTIONS=playmode:debug,!tutorial,!legacy,suppress_alert:3.4.3,showexp,accessiblemsg,whatis_coord:map,mention_walls,mention_decor,!verbose,msg_window:combination,msghistory:20\n",
+      "moves": "#levelchange\n4\n  yyE- Elbereth\n\u0007brown pudding\n\u0007soldier ant\n\u0007brown pudding\n\u0007wolf\n8s\n  \u001b7s  4s\n : lE- Elbereth\n\n j\u0017ring of levitation\nPnr E-:Rlh#wizintrinsic\n27i\n E-:\u0007brown pudding\n\u0007gnoll\n tnewt\n\nytame kitten\n \u001b7s\n   10s\n\nn\u001bu \nb \u0017wand of fire\nEo  Elbereth\n 10s  n \u0007gnome lord\n\u0007hill orc\n\u0007kobold lord\n2s 2s 2s\u001b20s  n 2s\n2s4s :20s  n 6s i\u001bGn#sit\n3l\u0004l10s 30s #pray\ny y    lPd\n  \nn olh   n i\u001bPeolol\u0004l_ \u001bD.   n ol\u0004lol\u0004lol\u0004ln:Y   nol5s  \u001b\nn #wizkill\nj.\u001b#wizkill\nh.\u001b#wizkill\nk. \u001bZab  E-20s \nn\n   #wizkill\ny.\u001b#wizkill\nb.\u001b10s 20s E-20s10s5s En5s20s20s 10s5s5sE-10s  n #wizkill\nh. \u001b#wizkill\ny.\u001b#wizkill\nk.\u001bolol\u0004loli\u001b5sThghlA\u001b_ddd.ol\u0004l_>.zck nol\u0004ljkjkl\u0004llol\u0004l_@Hh.hh_@uuul:_@nnnllll.kl\u0004lj10s_@kkk._@yhhhhhh;_@nnl.ol\u0004l_@yyyhhhh._@yhhhh.ok_>.>ok_@bhhh._@uLll._@Hh._@yhhhhhhh.k_@uull.ll10si\u001btfb _@Hhhh.k10sykkhkkkkk_@nnjjjjj.kjjj_>.>_@yykkkkkk.khh_@Hhhhhhh._@bbbh._@nnLlllll._@yhh.Gnb_@nnnLlllll._@bbbb.j_@Llllllll;_@yhhh,hhjhhhyllbji\u001bh_@nnnLLllll;_>._@yyyHhhhhhh;_@nnnLl._@yyyHhhhhhh._@hhhhh.jjdj_@nLL._@bbbbb.hhhzcb njjjjhhjjjhh_@uuull.uuulk_>.b_@bbbbb.jh_@ULL.Zb_@yH.hhhluyhhi\u001bl_@bbj.ojj_@nJjj:_@lll.ljyb_@uuulll._@uuull.ol\u0004lolRdol\u0004lol\u0004 l\u0004 l\u0004 l\u0004\u001bl\u0004 l\u0004 l\u0004 l\u0004\nl\u0004 l\u0004 l\u0004 l\u0004 l\u0004\nl\u0004\u001bl\u0004 l\u0004\u001bl\u0004\u001bl9s4yj6lzohhBbZb_>.oli\u001by_@bjj._@yyy.",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/bot-vault-castle-g01903/.nethackrc"
+    }
+  ],
+  "comment": "Generated game g01903 of tools/synthetic/batches.json entry bot-vault-castle (family elbereth), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

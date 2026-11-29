@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1649844589,
+      "datetime": "20230209011326",
+      "nethackrc": "OPTIONS=name:Thea,role:Monk,race:human,gender:female,align:lawful\nOPTIONS=playmode:debug,!tutorial,!autopickup,suppress_alert:3.4.3,terrainstatus,armorstatus\n",
+      "moves": " #levelchange\n10\n          \u0016?\nk   \u0006\u0006i\u001b_ \u001b@LLLLLLLlllll. \u001bh\u001bFluffy\n  j     \nE- Elbereth\n  \n\n \n E-y \u001b\u0016?\n>>K      2 blessed scrolls of genocide\nE1s#wizintrinsic\n\n\u0017moat\nk jE1sk    E\u0017water\nkEj\n\n  E10s   n #wizkill\nl.\u001b#wizkill\nb.\u001b1sk\u0017tree\nkj1sk hE5s  E\u0016*\n2sEZa \n  n\u001bE#wizkill\nh.\u001b#wizkill\nj.\u001b#wizkill\nk.\u001b\u0016?\n\u001b\u0006.1s#wizintrinsic\n60q\n \u0006\u001b_{hhhhhh.E10s#pray\ny y\n_{hhhhhh._{hhhhhh.\u0017wand of opening\nznlll1s\u0017lava\n\u0017wand of locking\nhzoll1shZa .  E20s  n#wizkill\nl.\u001b20sn E5s E10sUi\u001b10sE10s  n #wizkill\nn.\u001b#wizkill\nl. \u001bqel uZa l  n \u001bn  #wizkill\nn.\u001b#wizkill\nj.\u001b#wizkill\nu.\u001bl luguehgbbbbY \u001b#dip\nfe mZa .Za .Za .k u30sFl El  n #wizkill\nl.\u001b#wizkill\nu.\u001bui\u001buyu13sol8yUrl10sguei\n uyyY_o._x.y14sZa yUYy_ddd._oo.yyYzojGy5u5u_D.rc_o.ybEl  n\n#wizkill\nh.\u001b#wizkill\nl.\u001blh _@hhh.i\u001b_x.ef n E10sE10s   n#wizkill\nj.\u001bzn<t\u001b\\  pyy_.YBYy_oo.3y_oo._d.15sjh h5s h y  ",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/coverage-directed-commands-g17-01354/.nethackrc"
+    }
+  ],
+  "comment": "Generated game g17-01354 of tools/synthetic/batches.json entry coverage-directed-commands (family movez), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

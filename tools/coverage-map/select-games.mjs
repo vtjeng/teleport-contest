@@ -4,7 +4,7 @@
 //   node tools/coverage-map/select-games.mjs --games <games.jsonl>... --gains <gains.jsonl>...
 //       --targets <targets.json> [--max-game-steps 3000] [--max-game-bytes 12000000]
 //       [--min-gain 20] [--max-games 300] [--max-steps <n>] [--per-step [--overhead 200]]
-//       [--draw 2] [--seed 2026112950] > selection.json
+//       [--draw 2] [--seed 2026112950] [--every-family] > selection.json
 //
 // <games.jsonl> are the specifications the pass recorded (tools/synthetic
 // corpus-games.mjs: each game has `entry`), and <gains.jsonl> the rows
@@ -22,6 +22,10 @@
 // 2. Draw. From every entry, take --draw more of its eligible games at
 //    random (seeded with --seed), so that no generator drops out of the
 //    corpus however little it adds.
+// 3. Families. With --every-family, from every game family (a game's
+//    `family`) that has eligible games but none taken so far, take the one
+//    with the fewest steps (ties: the id), so that no family drops out
+//    either.
 //
 // Prints {rule, counts, games: [{id, entry, family, reason, gain, steps,
 // bytes, movesSha1}]}, the games in the order taken.
@@ -50,6 +54,7 @@ const P = {
     perStep: args.includes('--per-step'),
     overhead: Number(option(args, '--overhead', 200)),
     maxSteps: Number(option(args, '--max-steps', Infinity)),
+    everyFamily: args.includes('--every-family'),
 };
 const gamesFiles = options(args, '--games');
 const gainsFiles = options(args, '--gains');
@@ -126,11 +131,28 @@ for (const entry of entries) {
         drawn[entry]++;
     }
 }
+// The families, in a fixed order: by name, each family's games by steps,
+// then id.
+let familyGames = 0;
+if (P.everyFamily) {
+    const takenFamilies = new Set(taken.map((g) => g.family));
+    const byFamily = new Map();
+    for (const g of eligible) {
+        if (takenFamilies.has(g.family)) continue;
+        (byFamily.get(g.family) ?? byFamily.set(g.family, []).get(g.family)).push(g);
+    }
+    for (const family of [...byFamily.keys()].sort()) {
+        const g = byFamily.get(family).sort((a, b) => a.steps - b.steps || (a.id < b.id ? -1 : 1))[0];
+        taken.push({ ...g, reason: 'family', gain: gainOf(g) });
+        for (const t of g.lines) covered[t] = 1;
+        familyGames++;
+    }
+}
 const coveredTotal = covered.reduce((n, c) => n + c, 0);
 const out = {
     rule: P,
     counts: { ...counts, targets, coverageGames: taken.filter((g) => g.reason === 'coverage').length, coverageGain,
-        drawGames: taken.filter((g) => g.reason === 'draw').length, linesAdded: coveredTotal,
+        drawGames: taken.filter((g) => g.reason === 'draw').length, familyGames, linesAdded: coveredTotal,
         steps: taken.reduce((n, g) => n + g.steps, 0), bytes: taken.reduce((n, g) => n + g.bytes, 0), drawn },
     games: taken.map(({ lines, ...g }) => g),
 };

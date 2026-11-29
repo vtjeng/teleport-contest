@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 831273045,
+      "datetime": "20021130225204",
+      "nethackrc": "OPTIONS=name:Emrys,role:Caveman,race:human,gender:female,align:neutral\nOPTIONS=playmode:debug,!tutorial,!legacy,symset:DECgraphics,time,color,pettype:none,monpolycontrol,!autopickup\n",
+      "moves": "#levelchange\n17\n           \n   \u001b\u0017blessed +3 elven mithril-coat\nWf\u00161\n\u0006_ \u001bddd._xx.h_@LLLLLll.hi\u001b_@uuuLLLLll.#dip\nby#wizkill\nm.m.\u001b\u001b#wizintrinsic\n>>o\n b\u0017pool\nu\u0007sleeping piranha\n\u0017wand of polymorph\nzgbmsmsmsmsmsmsmsmsmsmsmsms#sit\n:#dip\ney\nyj\u0007kitten\n\u0017wand of cancellation\nzhy\u0017wand of polymorph\nziykitten\nmsziy\u001bmsmsyFyFyyk_@lll.oyjWf3ki\u001bNhWfghy#wizkill\nm.m.\u001b\u001b#wizintrinsic\n>>o\n l\u0017pool\nh\u0007sleeping giant eel\n\u0017wand of polymorph\nzjliron golem\nmsmsmsmsmsmsmsmsE- Elbereth\nmsmsmsmsmsms10s10s5s20sE-n  Elbereth\n5s10s5s20s \n5s5s5s10s #pray\ny n  n \n\n #wizkill\nu. \u001b#wizkill\ny.\u001bu,acbde    i\u001bbuLHBk_xx._oo.5s_@kkk.h   _X.15s3by_xxx.h_xx.h_xx,9b20sGkhhhhE-\u001bad aerarium\nE-n\u001bElbereth\nh20s b\n\nn #wizkill\nb.\u001b5sbbb15sgh6j\u001b10s_o.J6k 10sj _oo._x.6hjFj i\u001b4lubhhFh_.h_@bbh.",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/coverage-directed-late-game-g20-00967/.nethackrc"
+    }
+  ],
+  "comment": "Generated game g20-00967 of tools/synthetic/batches.json entry coverage-directed-late-game (family mon20), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

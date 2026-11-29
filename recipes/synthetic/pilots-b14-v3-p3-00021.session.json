@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1742868930,
+      "datetime": "20160606131123",
+      "nethackrc": "OPTIONS=name:Soren,role:Ranger,race:gnome,gender:female,align:neutral\nOPTIONS=playmode:debug,!tutorial,!legacy,symset:DECgraphics,!autopickup,color,disclose:-i -a -v -g -c -o,accessiblemsg,whatis_coord:screen,mention_walls,msg_window:full\n",
+      "moves": " #levelchange\n16\n  \n  \n    \u001b\u0017blessed +3 elven mithril-coat\nWg\u0016?\nf\n\n  \u0006\u0006hh k_ \u001bddd.h   \n   y\u001b n\n #wizkill\nb.\u001b#wizkill\nk.\u001b#wizkill\ny.\u001bj\n \u0017cursed scroll of punishment\nrh       h  \n     n #wizkill\nu.\u001b#wizkill\nj.\u001b#wizkill\nh.\u001b7s   #wizfliplevel\n1b   b\n E- Elbereth\n  E-n  Elbereth\n20s        10s\n 20s   n#wizkill\nk. \u001b#wizkill\nh.\u001b#wizkill\nl.\u001by K Fk_dd.k k  E- Elbereth\n \u001bb\u0017cursed scroll of punishment\nri  i\u001b20s n   _xxx._d.J _xx.\u0007ochre jelly\nFlllll10sFu 10sbb 30sbb\n#pray\ny y bbb 8s20s30s20s 20s10s20s10s20s20s\u001b E- Elbereth\n #wizintrinsic\n>>>\u001b#jump\nyy\u001bnf  ynl lh#offer\nl h h    E-10s\u001bEch\n\n  n\u001b#wizkill\ny.\u001b#wizkill\nl.\u001b#wizkill\nh.\u001bdfdai\u001b#offer\nlh Fll 5s l    \n _oo.jj_xxx.j  E- Elbereth\n20s   Ecn\n Elbereth\n10s  20s     \u001b20s    5s20s E-n \nElbereth\n\n E-n\n Elbereth\n 20s\u001b   n#wizkill\ny. \u001b#wizkill\nb.\u001b",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/pilots-b14-v3-p3-00021/.nethackrc"
+    }
+  ],
+  "comment": "Generated game b14-v3-p3-00021 of tools/synthetic/batches.json entry pilots (family punish), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

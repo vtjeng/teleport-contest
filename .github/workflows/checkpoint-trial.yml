@@ -65,13 +65,17 @@ jobs:
             name: Fixed sessions and worked example
             node: '25.6.0'
           - group: recordings-1
-            name: Recordings — batch 1 of 4
+            name: Recordings — batch 1 of 6
           - group: recordings-2
-            name: Recordings — batch 2 of 4
+            name: Recordings — batch 2 of 6
           - group: recordings-3
-            name: Recordings — batch 3 of 4
+            name: Recordings — batch 3 of 6
           - group: recordings-4
-            name: Recordings — batch 4 of 4
+            name: Recordings — batch 4 of 6
+          - group: recordings-5
+            name: Recordings — batch 5 of 6
+          - group: recordings-6
+            name: Recordings — batch 6 of 6
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:

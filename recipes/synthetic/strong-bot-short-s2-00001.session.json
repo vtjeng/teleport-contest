@@ -1,0 +1,54 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 301005435,
+      "datetime": "20161005144546",
+      "nethackrc": "OPTIONS=name:Nimue,role:Wizard,race:human,gender:male,align:chaotic\nOPTIONS=!tutorial,!legacy,autopickup,pickup_types:$?!,runmode:teleport,dogname:Rex,time,showexp,statuslines:2,msg_window:reversed,color,statushilites:5\nOPTIONS=hilite_status:hitpoints/<50%/orange&normal\nOPTIONS=hilite_status:experience-level/up/green\nOPTIONS=hilite_status:hitpoints/100%/gray&normal\n",
+      "moves": "\u000f\u001bi\u001bukkhhkZakFkkekyuuunununulllllllllnkjjjnhnhlnkulllllllllkkhllluklllllllll_\n\u001bbH.lnllllllllllunuulnlnhhbjjbhhhhhhhhhhhhh_Lllllll.kkkuuynjnunnnnyyykjhhjbh_yyyHHhhh.hhhhhhhhhhhhhhhhjnnjjjjjbbjkulhhhbhhhhhhhhhbl_yyyhhhhh.ykkkkhhkkkhhjjjhhj_nnLLLLllllll.ZannFnnjley_.\u001b;h.Zallelllll_.\u001b10s10sll10s10shh10s10s#conduct\n\nSy",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/strong-bot-short-s2-00001/.nethackrc"
+    },
+    {
+      "seed": 1848223377,
+      "datetime": "20161009090134",
+      "nethackrc": "OPTIONS=name:Nimue,role:Wizard,race:human,gender:male,align:chaotic\nOPTIONS=!tutorial,!legacy,autopickup,pickup_types:$?!,runmode:teleport,dogname:Rex,time,showexp,statuslines:2,msg_window:reversed,color,statushilites:5\nOPTIONS=hilite_status:hitpoints/<50%/orange&normal\nOPTIONS=hilite_status:experience-level/up/green\nOPTIONS=hilite_status:hitpoints/100%/gray&normal\n",
+      "moves": "\u000f\u001bll10s10s_uuuuuul.\u0004h\u0004h\u0004h\u0004hhh10s10sl_nnnnnnL.10syynn10s_HHhhhhhh.10s10sll10s10s_bbbbHhhhh.Zajje,Wo_.\u001b10s10skk10sZakkej10sjjj10s10skk10s10sjj10s10s10s10sh10s10s\nuFk10sZak\nkej10skk10s10sjjbh10s10s_uuuuuuLLLlllllll.\u000f\u001bs>\n\u000f\u001bhZak\nkehhhhhhb,yhyhjjblbjjjjbhhblblbhlhZayyepkyklbjnnllnlllnukZaynjyykukllulklklkkkuuululllllllnnkjnhnnnlnnlllllllllll_yyyhhhhhh.llllllllnlynllnluunlbjkulyklu;k.uljnnnbjbuyyykkulllllllllln\nZayjbhhhhblllZal\n\nl,hhh,lllnlnl_yyyyyyHhhh.hhhhhhhhhhhhhhhhhjbhhhhhhhhbnhnbhhhjjj\nj\nkulluk_BbHhhhhh._uuLlll.nllllkFkllulnulllllunlunununujllllllllllllllllukkjjjjh_bHHHhhhhh._yhhhhhhh.hjnblhyb_yyyHhhhhhhh.Zah\nhyhhyy\u000f\u001b>\n\u000f\u001b_bH.hhllukyhhhhhZabb\ne,\nbu\nlh\n,\nhhbj\u0004j\u0004j\u0004j\u0004jjjjjjjnZalle#conduct\n\nSy",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/strong-bot-short-s2-00001/.nethackrc"
+    },
+    {
+      "seed": 1438502801,
+      "datetime": "20161010181602",
+      "nethackrc": "OPTIONS=name:Nimue,role:Wizard,race:human,gender:male,align:chaotic\nOPTIONS=!tutorial,!legacy,autopickup,pickup_types:$?!,runmode:teleport,dogname:Rex,time,showexp,statuslines:2,msg_window:reversed,color,statushilites:5\nOPTIONS=hilite_status:hitpoints/<50%/orange&normal\nOPTIONS=hilite_status:experience-level/up/green\nOPTIONS=hilite_status:hitpoints/100%/gray&normal\n",
+      "moves": "\u000f\u001bllllllulbulllllllllll_bbHHhhh.Zahhehhb\u000f\u001b>\n\u000f\u001bunuunlbkunnlukyhkkkklZallellllllllnlbjjblbhuukkuZalZalluhnnkkklubbbnnhlllllllllllllllllllllllukhhhkkhhhhh_nnnnllll.l_nnLll._yHHHHHHhhhhh.kkkkhkkkkkkkhhhhhhhhnhnhnhun;u.t\u001bZauu\nZau\n\n\n\n#pray\ny\n\n\n\n\nZaunynbjjjblbjj_nLLLLLLllll.e_.Zalle_.\u001b\u000f\u001b>\n\u000f\u001bhhhyhhhhhhhZahZah\n#conduct\n\nSy",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/strong-bot-short-s2-00001/.nethackrc"
+    },
+    {
+      "seed": 351082591,
+      "datetime": "20161014082125",
+      "nethackrc": "OPTIONS=name:Nimue,role:Wizard,race:human,gender:male,align:chaotic\nOPTIONS=!tutorial,!legacy,autopickup,pickup_types:$?!,runmode:teleport,dogname:Rex,time,showexp,statuslines:2,msg_window:reversed,color,statushilites:5\nOPTIONS=hilite_status:hitpoints/<50%/orange&normal\nOPTIONS=hilite_status:experience-level/up/green\nOPTIONS=hilite_status:hitpoints/100%/gray&normal\n",
+      "moves": "\n\u000f\u001bZahZahE-\nElbereth\n5s5s5s5s5s5s5s5s5s5shhhhhhhFhFhhey\nhhhhyuululFlFllelulbululbullukyhhb_bbbbbhh.hb_nnLL.\n_._.lllln\nuukkkkhhhhh#terrain\nb\u001b_bHhhh._.e_._._.hhhhhhh10s\n10sh10s\n10s\nh\n10s10s\neh10s\n10sllll10s\n10s\nl10s\n10sel10s\n10s\n_uukkkkkkk.\n#pray\ny\n\n_._.\u001bZabbey\n\nuZal10sZalZalleyh10sl10s10sl10s10s_Bj.10s#conduct\n\nSy",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/strong-bot-short-s2-00001/.nethackrc"
+    },
+    {
+      "seed": 485488570,
+      "datetime": "20161014175542",
+      "nethackrc": "OPTIONS=name:Nimue,role:Wizard,race:human,gender:male,align:chaotic\nOPTIONS=!tutorial,!legacy,autopickup,pickup_types:$?!,runmode:teleport,dogname:Rex,time,showexp,statuslines:2,msg_window:reversed,color,statushilites:5\nOPTIONS=hilite_status:hitpoints/<50%/orange&normal\nOPTIONS=hilite_status:experience-level/up/green\nOPTIONS=hilite_status:hitpoints/100%/gray&normal\n",
+      "moves": "\n\u000f\u001b10sh10s10shhhh10s10sl10s10sl10s10s\nZahhe,ll10s10s_Lll.l10s10sl10s10sll10s10sl10s10shh10s10s_yyyyyh._.\u001b10s10s_uuu.10s10s_bbj.10s10slu10s10s_nnnnnnll.\n\n_.Zal\nZal\nl\ney\nl\nh,_lll.hlhhh10s10snuukk10s10s_yyyyyhh.10s10sjbh10s10sZahh10s10shb10s10shb10s10sh10s10shhh10s10sl10s10sl10s10s_nnjj.Zalt\u001bl10sZahh\nZah\n#conduct\n\nSy",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/strong-bot-short-s2-00001/.nethackrc"
+    },
+    {
+      "seed": 2006779291,
+      "datetime": "20161018142307",
+      "nethackrc": "OPTIONS=name:Nimue,role:Wizard,race:human,gender:male,align:chaotic\nOPTIONS=!tutorial,!legacy,autopickup,pickup_types:$?!,runmode:teleport,dogname:Rex,time,showexp,statuslines:2,msg_window:reversed,color,statushilites:5\nOPTIONS=hilite_status:hitpoints/<50%/orange&normal\nOPTIONS=hilite_status:experience-level/up/green\nOPTIONS=hilite_status:hitpoints/100%/gray&normal\n",
+      "moves": "\u000f\u001bZahheyl\n,\nl10sl10s10sl10s10sl10s10sl10s10shZah\nhehhh\n,\n10s10s_uuuuk.10s10sullu10sZabZabZabZab10sb10s10sh10s10s10shhb10s10shh10sb_nnnnLl.5s10s5s10sl5s5s5s5s5s5s5s5sukkhh10s10slZalZal\n\n\n\u001bll10s10shen10s10slj10s10sjb10s10sukkhhh_bbbHh._uuuLl.#pray\ny\n\nh_bbbHh._uuuLl._bbbHh._uuuLl._bbbHh._uuuLl._bbbHh._uuuLl._bbbHh._uuuLl._bbbHh._uuuLl._bbbHh._uuuLl._bbbHh.Zahh\ney_.\u001b_Ll.#conduct\n\n",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/strong-bot-short-s2-00001/.nethackrc"
+    }
+  ],
+  "comment": "Generated game s2-00001 of tools/synthetic/batches.json entry strong-bot-short (family bot2-many), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

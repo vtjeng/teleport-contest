@@ -1,0 +1,22 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 928670821,
+      "datetime": "20210503153644",
+      "nethackrc": "OPTIONS=name:Kestrel,role:Wizard,race:orc,gender:female,align:chaotic\nOPTIONS=!tutorial,statushilites:3,showexp,time,hitpointbar,symset:DECgraphics,hilite_pet,suppress_alert:3.4.3,number_pad:1,autopickup,pickup_types:$?!/\"%,disclose:yi ya yv yg yc yo\nOPTIONS=hilite_status:power/<50%/cyan\nOPTIONS=hilite_status:hitpoints/<15%/red&inverse\nOPTIONS=hilite_status:experience-level/up/green\n",
+      "moves": " i\u001b_ \u001bxx.9 _;\u001bG9G3_xx.qg_.n20s n20sG6G4 #overview\n\n4 44544n20s  al\u001b_x.o8_xxx,G64_xx._oo._xx.G4qgZa28Pdl28_xx.ri   q",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/bot-long-play-g01039/.nethackrc"
+    },
+    {
+      "seed": 810164351,
+      "datetime": "20210515151731",
+      "nethackrc": "OPTIONS=name:Kestrel,role:Wizard,race:orc,gender:female,align:chaotic\nOPTIONS=!tutorial,statushilites:3,showexp,time,hitpointbar,symset:DECgraphics,hilite_pet,suppress_alert:3.4.3,number_pad:1,autopickup,pickup_types:$?!/\"%,disclose:yi ya yv yg yc yo\nOPTIONS=hilite_status:power/<50%/cyan\nOPTIONS=hilite_status:hitpoints/<15%/red&inverse\nOPTIONS=hilite_status:experience-level/up/green\n",
+      "moves": " i\u001bG6_ \u001bx,7_xx.4_o.6n10s2\u0018\u001bo29n10s28_xxx,_o._xx.o6n61s\nZa66_x.#enhance\n>\u001brh G64c856_xx.A\u001b6#sit\n_oo._xx.n64s  _oo._xx.n20s546n5s_xx.G4_d.  6_xxx. i\u001b:rl n\\  n38s9 _x.2  Za7 7_x._X.44444G36G6:n10sn20s   o1n66s56483 G67_oo.n96s G6_o._xx,7_X._x.54_ddd. 56n27s4rl yy 858i\u001b3362\u0018\u001b38G7537_x.G8_oo.G7rl yn_oo.rj 66R\u001bqg#pray\ny  G22rj l ni\u001b8ddG3W\u001b59G8568r\u001bn5sG7_X,1Za1\u001b_xxx,66Pd er2dc332n82s212_>.i\u001b> n46s_oo._xxx.159_X.F6_o._<.eei\u001b4n78sG9_o.dl_o.1_xx.ri 6_o.n31s   44\n_o._oo.n64s G4Cif\u001b_xxx.G9 4#name\no\u001bT n10sn64s G6_X.56n5s \u000443#pray\ny #pray\ny\n _ddd.\u001b nny y n  ",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/bot-long-play-g01039/.nethackrc"
+    }
+  ],
+  "comment": "Generated game g01039 of tools/synthetic/batches.json entry bot-long-play (family options), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}
