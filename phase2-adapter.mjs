@@ -77,9 +77,9 @@ let liveSession = null;
 // cells below are what decoding it gives, except where Phase II tells colours
 // apart that Phase I's decoder merged:
 //
-// - A row's cells before its first and after its last visible cell, and every
-//   run of five or more spaces with one colour and attribute, are written as
-//   cursor movement, which decodes as plain blanks.
+// - A row's cells after its last cell that is not a plain default space, and
+//   every run of five or more spaces with one colour and attribute, are
+//   written as cursor movement, which decodes as plain blanks.
 // - Patch 006 nomux_set_fg() records CLR_BLACK as 8, bright black, when
 //   use_darkgray (iflags.wc2_darkgray) is on, and nomux_capture_screen() turns
 //   any other 0 and CLR_GRAY (7) into the default colour. The grid keeps
