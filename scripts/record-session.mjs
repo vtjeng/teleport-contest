@@ -578,7 +578,11 @@ async function recordSegment({
     });
     child.stdout.on('error', (err) => rejectDone(err));
     child.on('error', (err) => rejectDone(err));
-    child.on('close', (code, signal) => {
+    // Every stdout chunk has been parsed by the time 'close' fires, but the
+    // last markers may still be waiting on `chain` (onMarker awaits the RNG
+    // log). Resolving before the chain settles drops the final step of a game
+    // that exits right after its last marker, and only on a busy machine.
+    child.on('close', (code, signal) => chain.then(() => {
         if (timeoutHandle) clearTimeout(timeoutHandle);
         parser.stop();
         if (signal === 'SIGTERM' || signal === 'SIGKILL') {
@@ -591,7 +595,7 @@ async function recordSegment({
         // steps we got and let the caller compare against the canonical
         // session, which captures the same truncated trace.
         resolveDone(code ?? 0);
-    });
+    }));
 
     await done;
     return steps.slice(0, expectedSteps);
