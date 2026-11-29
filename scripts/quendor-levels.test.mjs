@@ -635,6 +635,33 @@ test('white house: an escape scores the trophy case\'s gems, amulets and artifac
     assert.match(seen, / {7}1 amulet of strangulation \(worth 150 zorkmids\),/);
 }));
 
+// API.md, `level.stashState`, "Endgame retention (do.c cant_go_back)":
+// entering the endgame keeps the stash, on migrating_objs, so the end of
+// the game still discloses it.
+test('white house: the trophy case\'s contents outlast a trip to the Planes', () => play('white-house', async (g) => {
+    g.state.thief_stage = 'absent';
+    await g.keys('\x17ruby\r');
+    await g.settle();
+    await g.place(36, 13);
+    // #loot, i (put in), a (all types), then the ruby (item e).
+    await g.keys('#loot\ria\re\r');
+    await g.settle();
+    // ^V's menu, its third page, the Plane of Earth.
+    await g.keys('\x16?\n>>');
+    const earth = g.screenText().match(/([a-zA-Z]) - {3}earth/)[1];
+    await g.keys(earth);
+    for (let i = 0; i < 10 && /--More--|For what do you wish/.test(g.top); i++)
+        await g.keys(/For what do you wish/.test(g.top) ? '\x1b' : '\r');
+    assert.equal(g.game.u.uz.dnum, g.game.astral_level.dnum, 'on the Planes');
+    await g.keys('#quit\ry');
+    let seen = '';
+    for (let i = 0; i < 25 && !g.ended; i++) {
+        seen += `${g.screenText()}\n`;
+        await g.keys(/Dump core/.test(g.screenText()) ? 'n' : /\[ynq\]/.test(g.screenText()) ? 'y' : '\r');
+    }
+    assert.match(seen, /Contents of the trophy case:[\s\S]*an uncursed ruby/);
+}));
+
 test('white house: the mailbox is a fixture', () => play('white-house', async (g) => {
     await g.place(16, 9);
     await g.keys(',');
