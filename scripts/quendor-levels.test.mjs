@@ -814,6 +814,36 @@ test('a wish names a module object type by its name', () => play('quarry', async
     assert.match(g.messages(), /e - a leaflet\./);
 }));
 
+// ── Bones (API.md, "Never random, never genocided, no bones") ──
+
+// No bones file is made from a level holding a module type
+// (can_make_bones()), so debug mode's "Save bones?" is not asked when the
+// hero dies on the Dungeons of Doom's third level with a leaflet in her
+// pack; without it, it is.
+for (const carry of ['', 'leaflet']) {
+    test(`bones: a death on Dlvl 3 ${carry ? 'with a leaflet asks no' : 'asks'} "Save bones?"`, () => play(null, async (g) => {
+        await g.keys('\x163\r');
+        await g.settle();
+        if (carry) {
+            await g.keys(`\x17${carry}\r`);
+            await g.settle();
+        }
+        g.messages();
+        await g.keys('\x17wand of death\r');
+        await g.settle();
+        const wand = g.messages().match(/^([a-zA-Z]) - .*wand/m)[1];
+        // Zapped at herself: "You irradiate yourself with pure energy!"
+        await g.keys(`z${wand}.`);
+        let seen = '';
+        for (let i = 0; i < 30 && !g.ended; i++) {
+            seen += `${g.top}\n`;
+            await g.keys(/Die\?/.test(g.top) ? 'y' : /\[yn/.test(g.top) ? 'n' : '\r');
+        }
+        if (carry) assert.doesNotMatch(seen, /Save bones\?/);
+        else assert.match(seen, /Save bones\?/);
+    }));
+}
+
 // ── Float support (API.md, `level.floatState`) ──
 
 // extension_water_support_at() is pure: it reads the level's floatState key.
