@@ -19,6 +19,7 @@ import { DAT_LUA_FILES } from './dat_files.js';
 import { note_unported } from './unported.js';
 import { TRIBUTE_DATA } from './tribute_data.js';
 import { RECORDER_UID, regularize } from './unixunix.js';
+import { recorderHost } from './recorder_host.js';
 import { aligns, genders } from './roles.js';
 import { parseSnapshot } from './snapshot.js';
 import {
@@ -30,9 +31,10 @@ import {
 // "Castle.lua" opens the installed castle.lua, and creating "save/1000AGENT"
 // where "save/1000Agent" exists rewrites that file under its existing name.
 // On Linux's ext4 the same calls fail with ENOENT or create a second file.
-// The port follows macOS, so every lookup of a file name in the playground,
-// HOME or the scorer's storage compares names under this fold, and every
-// such lookup goes through this file (scripts/playground-case.test.mjs).
+// Every lookup of a file name in the playground, HOME or the scorer's
+// storage compares names under fileNameFold(), and every such lookup goes
+// through this file (scripts/playground-case.test.mjs). js/recorder_host.js
+// selects macOS or Linux.
 //
 // `name` holds C's bytes, one per code unit. APFS compares a name as
 // UTF-8 text after canonical decomposition and Unicode case folding, so a
@@ -58,8 +60,11 @@ function unicodeFold(character) {
     return character.toUpperCase().toLowerCase();
 }
 
+// With js/recorder_host.js's filenames set to 'linux', names are the exact
+// bytes ext4 compares, and the fold is the identity.
 export function fileNameFold(name) {
     const text = String(name);
+    if (recorderHost.filenames === 'linux') return text;
     if (/^[\x00-\x7f]*$/u.test(text)) return asciiFold(text);
     if (/[^\x00-\xff]/u.test(text)) return `\0${text}`;
     let decoded;
@@ -102,6 +107,7 @@ export function playgroundReadFile(path) {
 // already decoded and names nothing APFS refuses.
 export function playgroundCanCreate(path) {
     const text = String(path);
+    if (recorderHost.filenames === 'linux') return true;
     if (/^[\x00-\x7f]*$/u.test(text) || /[^\x00-\xff]/u.test(text)) return true;
     try {
         UTF8.decode(Uint8Array.from(text, (c) => c.charCodeAt(0)));
