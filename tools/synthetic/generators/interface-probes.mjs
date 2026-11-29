@@ -5,8 +5,8 @@
 // here/there command menus, counts at [yn#aq] prompts, status highlight
 // editing, symbol sets and SYMBOLS=, key bindings, options batch 23 left
 // alone, insight windows after play, and rc-only option forms. Batch 23's
-// probes (copied below from gen23.mjs) fill 30% of each agenda.
-// Usage: node gen24.mjs --count 40 --seed 2026240101 --prefix p1- [--stratified] [--out inputs/x.jsonl]
+// probes (copied below from display-only.mjs) fill 30% of each agenda.
+// Usage: node interface-probes.mjs --count 40 --seed 2026240101 --prefix p1- [--stratified] [--out inputs/x.jsonl]
 // Deterministic for a given argument list. Every typed key is one byte.
 import fs from 'node:fs';
 import path from 'node:path';

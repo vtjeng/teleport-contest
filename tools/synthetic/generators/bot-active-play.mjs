@@ -1,5 +1,5 @@
 // Generate batch 6 game specifications for bot/play.mjs (closed-loop play).
-// Usage: node gen6.mjs --count 3000 --seed 20261106 [--out inputs/games.jsonl] [--start 1] [--prefix g]
+// Usage: node bot-active-play.mjs --count 3000 --seed 20261106 [--out inputs/games.jsonl] [--start 1] [--prefix g]
 // Families, in equal shares and interleaved (see FAMILIES below): items
 // (active use of carried items), shops (find shops, buy, sell, pay, steal),
 // places (Gnomish Mines or the main dungeon toward the Oracle; fountains,

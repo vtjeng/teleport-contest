@@ -3,7 +3,7 @@
 // visually, then the cursor), with the zero-based (segment, step) of each,
 // whether the game ends matching (the difference heals), and the differing
 // rows of the first few.
-// Usage: REPO=<worktree> node diag23.mjs <recording> [--rows N] [--json out.json]
+// Usage: node screen-diffs.mjs <recording> [--rows N] [--json out.json]
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';

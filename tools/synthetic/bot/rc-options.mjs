@@ -1,7 +1,7 @@
 // Batch 11 family behaviour for bot/play.mjs's Bot. Batch 11 is designed for
 // defect yield: each game reaches, early and directly, an action the port
 // skips (note_unported()) or refuses (Unsupported*Error), or an interface
-// or state path no earlier batch drove (see gen11.mjs and README.md).
+// or state path no earlier batch drove (see rc-options.mjs and README.md).
 // Every game uses debug mode to set up a state, then runs a short list of
 // probes drawn from its family's catalog, with a little ordinary play
 // between them. Installed after depth.mjs; wraps the batch 7-10 hooks and
@@ -587,7 +587,7 @@ export function install(Bot) {
         }
         case 'keys': {
             done();
-            // Specifications from gen11.mjs carry regexes as {$re: source}.
+            // Specifications from rc-options.mjs carry regexes as {$re: source}.
             const toRe = (r) => (r instanceof RegExp ? r : r && typeof r === 'object' && r.$re != null ? new RegExp(r.$re, 'u') : typeof r === 'string' ? new RegExp(r, 'u') : r);
             const countSend = (bot, items) => (items.length ? [...String(1 + bot.rng.int(5)), items[0][0], '\n'] : ['\x1b']);
             this.ans11 = (st.ans || []).map((x) => ({ ...x, re: toRe(x.re) }));

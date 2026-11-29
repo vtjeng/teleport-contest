@@ -1,5 +1,5 @@
 // Generate batch 5 game specifications for bot/play.mjs (closed-loop play).
-// Usage: node gen5.mjs --count 3000 --seed 20261105 [--out inputs/games.jsonl] [--start 1]
+// Usage: node bot-long-play.mjs --count 3000 --seed 20261105 [--out inputs/games.jsonl] [--start 1]
 // Families, in equal shares and interleaved: long (one long ordinary
 // segment), saverestore (2-3 segments ending in saves; a third of them dive
 // to die and leave bones, then a new game dives after them), options

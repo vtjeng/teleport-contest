@@ -3,7 +3,7 @@
 // set per game, and one, few or many segments with saves between them.
 // `time` and `showexp` are always on so the bot can read turns and
 // experience; other display and play options vary.
-// Usage: node gen2.mjs --count 30 --seed 1 --prefix t1- --out <file> [--keys 30000:50000]
+// Usage: node strong-bot.mjs --count 30 --seed 1 --prefix t1- --out <file> [--keys 30000:50000]
 //        [--split one:4,few:3,many:3] [--pace 1.3:1] [--plan mines-first:6,main:4]
 import fs from 'node:fs';
 import path from 'node:path';

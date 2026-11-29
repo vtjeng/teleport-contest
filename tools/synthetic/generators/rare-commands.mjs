@@ -1,6 +1,6 @@
 // Generate batch 12 game specifications for bot/play.mjs (closed-loop play).
-// Usage: node gen12.mjs --count 100 --seed 20261112 [--out inputs/games.jsonl] [--start 1] [--prefix g] [--families a,b] [--weights a:2,b:1]
-// Assembled by build-gen12.sh from gen10.mjs, gen11-common.part.mjs and gen12-families.part.mjs; edit those.
+// Usage: node rare-commands.mjs --count 100 --seed 20261112 [--out inputs/games.jsonl] [--start 1] [--prefix g] [--families a,b] [--weights a:2,b:1]
+// Assembled in Phase I by concatenating part files that are not kept; edit this file.
 import fs from 'node:fs';
 import path from 'node:path';
 import { BASE, VALID_CHARACTERS, makeRng } from '../lib.mjs';

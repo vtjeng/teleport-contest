@@ -1,6 +1,6 @@
 // Generate batch 14 game specifications for bot/play.mjs (closed-loop play).
-// Usage: node gen14.mjs --count 100 --seed 20261115 [--out inputs/games.jsonl] [--start 1] [--prefix g] [--families a,b] [--weights a:2,b:1]
-// Assembled by build-gen21d.sh (gen14.mjs + gen15-directed.part.mjs); built by build-gen14.sh from gen10.mjs, gen11-common.part.mjs and gen14-families.part.mjs; edit those.
+// Usage: node coverage-directed.mjs --count 100 --seed 20261115 [--out inputs/games.jsonl] [--start 1] [--prefix g] [--families a,b] [--weights a:2,b:1]
+// Assembled in Phase I by concatenating part files that are not kept; edit this file.
 import fs from 'node:fs';
 import path from 'node:path';
 import { BASE, VALID_CHARACTERS, makeRng } from '../lib.mjs';
@@ -3336,7 +3336,7 @@ DIRECTED.hitz.tokens = () => ['!menu_overlay'];
 // (trap.c, dig.c, hack.c, do.c, teleport.c, ball.c, objnam.c terrain
 // wishes, botl.c terrain status), aimed at the lines the map of every
 // gated game (.cache/lead/cov/map-all) never executed.
-// Helpers from gen15-directed.part.mjs and gen16-dfam-a.part.mjs: W, U,
+// Helpers from an earlier section of this file and an earlier section of this file: W, U,
 // MON, ANS, MAPF, TP, LVTP, PLANE, DIE_N, BREAK, dirKeys, line.
 // C17_FORCE=<probe kind> (design trials only) makes every probe of these
 // families that kind.
@@ -3513,8 +3513,8 @@ DIRECTED.movez.tokens = () => [...(chance(0.85) ? ['terrainstatus'] : []), ...(c
 // every gated game (.cache/lead/cov/map-all): blocks in apply.c, eat.c,
 // zap.c, read.c, do_wear.c, polyself.c, potion.c, wield.c and sit.c that
 // no recorded game executed. Each probe is cheap and aims at one block; a
-// segment runs several. Helpers come from gen15-directed.part.mjs and
-// gen16-dfam-a.part.mjs (W, U, U2, DIP, MON, ANS, zapAt, DROPALL, IDALL...).
+// segment runs several. Helpers come from an earlier section of this file and
+// an earlier section of this file (W, U, U2, DIP, MON, ANS, zapAt, DROPALL, IDALL...).
 const D17_RINGS = ['ring of gain constitution', 'ring of adornment', 'ring of increase accuracy', 'ring of increase damage', 'helm of brilliance'];
 const D17_EAT = (tag) => [ANS({ re: 'here; eat it|here; eat one', keys: ['n'], keep: true }), U('e', tag)];
 const D17_SIT = (eff, n) => { const ops = [ANS({ re: 'Analyze throne', keys: ['n'], keep: true })]; for (let i = 0; i < n; i++) ops.push(dx('sit', [{ re: 'Throne sit effect', keys: line(String(eff)) }, { re: 'For what do you wish', keys: line('potion of water') }, { re: 'genocide', keys: line('none') }, { re: 'Where do you want to be teleported', keys: ['\x1b'] }, DIE_N])); return ops; };
@@ -3661,7 +3661,7 @@ directed('eatz', ['eat.c:eataccessory', 'eat.c:bounded_increase', 'eat.c:doeat_n
 // invent.c and pickup.c menus with counts, probing displays, pager.c
 // farlook supplemental text and trapped-chest descriptions, insight.c ^X
 // in odd states, quest.c expulsion, topten.c deaths on the Planes.
-// Helpers from gen15-directed.part.mjs and gen16-dfam-a.part.mjs.
+// Helpers from an earlier section of this file and an earlier section of this file.
 const CALLMENU = (opt) => ({ re: 'What do you want to name\\?', send: [opt] });
 // #call the type of an inventory object (do_name.c docallcmd() 'o'):
 // '*' at getobj's prompt, then pick the item whose text matches `item`.
@@ -3772,7 +3772,7 @@ directed('insightz', ['insight.c:status_enlightenment', 'insight.c:youhiding', '
 
 // ---- directed families F (batch 17): monsters using items and monsters
 // changed by the hero. Built from the map of every gated game
-// (.cache/lead/cov/map-all). Helpers come from gen15-directed.part.mjs,
+// (.cache/lead/cov/map-all). Helpers come from an earlier section of this file,
 // gen15-dfam-g (RING), gen16-dfam-a and the batch 17 parts before this one
 // (WAIT17, SAFE17 from b; D17_STRIP, D17_DEST from d).
 const F17_FIGHT = (n) => Array.from({ length: n }, () => ['keys', ['F', '@mon']]);
@@ -4262,8 +4262,8 @@ directed('throwz', ['dothrow.c:toss_up', 'dothrow.c:harmless_missile', 'dothrow.
 // questpgr.c convert_arg(); carrying the Amulet: finish_quest() hasamulet;
 // a converted hero banished), mhitu.c doseduce() (an incubus replacing a
 // worn ring), steed.c mount_steed() (a cockatrice, at-will levitation).
-// Helpers from gen15-directed.part.mjs, gen16-dfam-a.part.mjs and
-// gen15-dfam-d.part.mjs (LEADER).
+// Helpers from an earlier section of this file, an earlier section of this file and
+// an earlier section of this file (LEADER).
 const J17_FORCE = process.env.J17_FORCE || '';
 const J17_W = (pairs) => (J17_FORCE && pairs.some(([v]) => v === J17_FORCE) ? J17_FORCE : weighted(pairs));
 const J17_CHAT = (g) => ['ext', 'chat', `g:${g}`];
@@ -4773,7 +4773,7 @@ for (const f of ['shopq', 'billq', 'shopq2']) DIRECTED[f].tokens = () => ['!what
 // artifacts and evade other roles), float_up()'s web case (compares
 // u.utraptype with WEB), lock.c autokey() 304-306 (no quest artifact is a
 // lock pick).
-// Helpers from gen15-directed.part.mjs and gen16-dfam-a.part.mjs: W, U,
+// Helpers from an earlier section of this file and an earlier section of this file: W, U,
 // MON, ANS, DROP, GOLD, DIE_N, dx, seq. Identifiers are prefixed B18_.
 // B18_FORCE=<probe kind> (design trials only) makes every probe of these
 // families that kind.
@@ -5274,7 +5274,7 @@ DIRECTED.mhitq.tokens = () => ['pettype:none'];
 // (.cache/lead/cov/map-current, batch 17 included): blocks in objnam.c,
 // mkobj.c, apply.c, eat.c, zap.c, read.c and potion.c that no gated game
 // executed. Each probe is cheap and aims at one block; a segment runs
-// several. Helpers come from gen15-directed.part.mjs (W, U, U2, DIP, MON,
+// several. Helpers come from an earlier section of this file (W, U, U2, DIP, MON,
 // ANS, BREAK, IDALL, terrainAhead, zapAt, dx), gen14 (line), gen14-dfam-c
 // (DIE_N), gen16-dfam-a (DROPALL) and batch 17's parts (D17_EAT, D17_STRIP,
 // WAIT17, SAFE17, H17_LOOTIN). Identifiers are prefixed D18_.
@@ -7165,7 +7165,7 @@ DIRECTED.prayq.final = () => (chance(0.4) ? J18_ASTRAL() : prayqProbe());
 // eat.c consume_oeaten() 3811-3825 (impossible()), eat_brains() 616
 // (counterattack guard); polyself.c rehumanize() 1400-1404 (needs u.uhp
 // cut while polymorphed), mbodypart() bad-part branch.
-// Helpers from gen15-directed.part.mjs and gen16-dfam-a.part.mjs: W, U, U2,
+// Helpers from an earlier section of this file and an earlier section of this file: W, U, U2,
 // MON, ANS, DROP, DROPALL, DIE_N, dx, seq, roleMon. Identifiers are
 // prefixed K18_. K18_FORCE=<probe kind> (design trials only) makes every
 // probe of these families that kind.
@@ -8549,7 +8549,7 @@ for (const f of ['trap20', 'trap20c', 'trap20d', 'trap20e', 'trap20f']) DIRECTED
 
 // ---- batch 20 directed families B (fork B): zap.c lines map-current
 // (.cache/lead/cov/map-current) never executed. Helpers come from
-// gen15-directed.part.mjs (W, U, U2, MON, ANS, DROP, dx, terrainAhead,
+// an earlier section of this file (W, U, U2, MON, ANS, DROP, dx, terrainAhead,
 // zapAt), gen14 (line, seq), gen16-dfam-a (DROPALL), batch 17's parts
 // (SAFE17, WAIT17, D17_STRIP) and batch 18's parts (J18_INT, J18_LEARN,
 // J18_CAST, J18_ADV, J18_FINGER, D18_GENO, A18_ENTER, A18_SELL,
@@ -9041,7 +9041,7 @@ for (const f of ['hit20', 'hit20b', 'hit20c', 'hit20d', 'hit20e', 'hit20f']) DIR
 
 // ---- batch 20 directed families D (fork D): shops, aimed at shk.c lines
 // map-current (.cache/lead/cov/map-current) never executed. Batch 18's
-// shopq, shopq2 and billq (gen18-dfam-a.part.mjs) are saturated; this part
+// shopq, shopq2 and billq (an earlier section of this file) are saturated; this part
 // reuses their Minetown route (A18_TOWN, A18_ENTER: #wizloaddes minetn-N,
 // object detection, ^T onto the densest pile, a tended shop in about 70%).
 //
@@ -10004,7 +10004,7 @@ directed('end20', ['topten.c:topten', 'topten.c:outentry', 'topten.c:tt_oname', 
 // (doloot() refuses a handless form first, and every limbless form is
 // handless); pickup() 869 and askchain() 2482 (tty's yn_function() turns
 // '#' with a count of 0 into 'n'); merged() 894-898.
-// Helpers from gen15-directed.part.mjs, gen16-dfam-a.part.mjs and
+// Helpers from an earlier section of this file, an earlier section of this file and
 // gen18-dfam-a/k.part.mjs: W, U, MON, ANS, DROP, DIE_N, dx, seq, IDALL,
 // A18_ENTER, A18_PICKUP, K18_LOOTIN, K18_DROPALL. Identifiers are prefixed
 // H20_. H20_FORCE=<probe kind> (design trials only) forces a probe kind.
@@ -10874,8 +10874,8 @@ DIRECTED.mon20.tokens = () => ['pettype:none', 'monpolycontrol', '!autopickup'];
 // door (lock.c 575), deferred: no cheap way to get a mimic onto a door
 // square; sounds.c cry_sound() needs an egg the hero laid hatching in the
 // pack; impossible() and panic() reports throughout.
-// Helpers from gen15-directed.part.mjs, gen16-dfam-a.part.mjs and
-// gen18-dfam-a.part.mjs: W, U, MON, ANS, DROP, GOLD, DIE_N, dx, seq,
+// Helpers from an earlier section of this file, an earlier section of this file and
+// an earlier section of this file: W, U, MON, ANS, DROP, GOLD, DIE_N, dx, seq,
 // A18_ENTER, A18_DOOR, A18_PAY, A18_NOATT. Identifiers are prefixed L20_.
 // L20_FORCE=<probe kind> (design trials only) makes every probe of these
 // families that kind.

@@ -1,6 +1,6 @@
 // Generate batch 13 game specifications for bot/play.mjs (closed-loop play).
-// Usage: node gen13.mjs --count 100 --seed 20261113 [--out inputs/games.jsonl] [--start 1] [--prefix g] [--families a,b] [--weights a:2,b:1]
-// Assembled by build-gen13.sh from gen10.mjs, gen11-common.part.mjs and gen13-families.part.mjs; edit those.
+// Usage: node level-loading.mjs --count 100 --seed 20261113 [--out inputs/games.jsonl] [--start 1] [--prefix g] [--families a,b] [--weights a:2,b:1]
+// Assembled in Phase I by concatenating part files that are not kept; edit this file.
 import fs from 'node:fs';
 import path from 'node:path';
 import { BASE, VALID_CHARACTERS, makeRng } from '../lib.mjs';

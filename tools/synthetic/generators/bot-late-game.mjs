@@ -1,5 +1,5 @@
 // Generate batch 7 game specifications for bot/play.mjs (closed-loop play).
-// Usage: node gen7.mjs --count 3000 --seed 20261107 [--out inputs/games.jsonl] [--start 1] [--prefix g]
+// Usage: node bot-late-game.mjs --count 3000 --seed 20261107 [--out inputs/games.jsonl] [--start 1] [--prefix g]
 // Six families in equal shares, assigned in turn (see FAMILIES): deep
 // (late-game and special levels: Medusa, the Castle, Gehennom, the Wizard's
 // Tower, Vlad's Tower, the Quest, the Planes, vault guards and Fort

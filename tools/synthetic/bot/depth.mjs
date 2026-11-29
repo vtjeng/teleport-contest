@@ -1,6 +1,6 @@
 // Batch 10 family behaviour for bot/play.mjs's Bot: agendas, agenda steps,
 // prompts, menus and free play for the descent, quest, minetown, polydeep,
-// kits, spellmind and steed families (see gen10.mjs and README.md).
+// kits, spellmind and steed families (see bot-depth.mjs and README.md).
 // Installed onto Bot.prototype after late-game.mjs, save-restore.mjs and vault-castle.mjs; it
 // wraps their hooks and hands everything it does not handle back to them,
 // and reuses their agenda steps (b8 and b9 steps). Every family plays for

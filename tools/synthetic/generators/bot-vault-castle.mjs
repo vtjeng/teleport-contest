@@ -1,5 +1,5 @@
 // Generate batch 9 game specifications for bot/play.mjs (closed-loop play).
-// Usage: node gen9.mjs --count 3000 --seed 20261109 [--out inputs/games.jsonl] [--start 1] [--prefix g]
+// Usage: node bot-vault-castle.mjs --count 3000 --seed 20261109 [--out inputs/games.jsonl] [--start 1] [--prefix g]
 // Eight families in equal shares, assigned in turn (see FAMILIES): vault
 // (a vault entered by teleport, the guard's questions, following or
 // refusing him, gold dropped in his corridor, digging out, dying inside),

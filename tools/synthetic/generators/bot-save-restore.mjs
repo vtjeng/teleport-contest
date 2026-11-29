@@ -1,5 +1,5 @@
 // Generate batch 8 game specifications for bot/play.mjs (closed-loop play).
-// Usage: node gen8.mjs --count 3000 --seed 20261108 [--out inputs/games.jsonl] [--start 1] [--prefix g]
+// Usage: node bot-save-restore.mjs --count 3000 --seed 20261108 [--out inputs/games.jsonl] [--start 1] [--prefix g]
 // Seven families in equal shares, assigned in turn (see FAMILIES):
 // saveload (save and restore across segments, with ^P after each restore,
 // over state the save file carries), revisit (levels left and revisited

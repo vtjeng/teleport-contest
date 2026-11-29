@@ -2,7 +2,7 @@
 // groups (summary.json) of the round's JavaScript replay, counted per
 // family (a group counts for every family with a member in it) and per 100
 // games. C failures (cfail) and worker errors are not defects.
-// Usage: node round11.mjs <round dir>   (reads summary.json, results.jsonl)
+// Usage: node family-groups.mjs <batch dir>   (reads summary.json, which agg.mjs writes, and results.jsonl)
 import fs from 'node:fs';
 import path from 'node:path';
 

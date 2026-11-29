@@ -1,5 +1,5 @@
 // Batch 13 family behaviour for bot/play.mjs's Bot. Batch 13 aims at code the
-// port changed in the two days before 11 November 2026 (see gen13.mjs and
+// port changed in the two days before 11 November 2026 (see level-loading.mjs and
 // README.md). A batch 13 probe is a 'seq' (command-probes.mjs) with three more
 // operations: 'raw' (a literal agenda step from batches 7-11, whose tag and
 // tag2 fields name the seq's own tags), 'ans' (scripted answers for the

@@ -1,5 +1,5 @@
 // Generate batch 11 game specifications for bot/play.mjs (closed-loop play).
-// Usage: node gen11.mjs --count 100 --seed 20261111 [--out inputs/games.jsonl] [--start 1] [--prefix g]
+// Usage: node rc-options.mjs --count 100 --seed 20261111 [--out inputs/games.jsonl] [--start 1] [--prefix g]
 //        [--families a,b,c] [--weights a:2,b:1]
 // Batch 11 aims at defect yield, not reach: every game is short (500-1,400
 // keys), uses debug mode to set up a state, and reaches its family's rare
@@ -241,7 +241,7 @@ const SPECIAL = [['strt', 1], ['loca', 1.5], ['goal', 2], ['fila', 1.5], ['filb'
     ['bigrm', 2], ['rogue', 1.5], ['medusa', 2], ['castle', 1.5], ['valley', 1.5], ['juiblex', 1], ['orcus', 1], ['asmodeus', 1], ['baalz', 1], ['wizard1', 1.5], ['wizard2', 1], ['wizard3', 1],
     ['fakewiz1', 1], ['fakewiz2', 1], ['sanctum', 1], ['tower1', 1.5], ['tower2', 1], ['tower3', 1], ['knox', 1.5], ['earth', 1], ['air', 1], ['fire', 1], ['water', 1], ['astral', 1]];
 // Object and monster names read from objects.h and monsters.h (unique and
-// special monsters left out): tools/data/rc-option-data.json.
+// special monsters left out): generators/data/rc-option-data.json.
 const DATA = JSON.parse(fs.readFileSync(path.join(path.dirname(new URL(import.meta.url).pathname), 'data', 'rc-option-data.json'), 'utf8'));
 const ITEM_HOWS = {
     WAND: [['mon', 4], ['rand', 2], ['self', 2], ['down', 1.5], ['up', 0.8], ['engrave', 2], ['break', 1]],

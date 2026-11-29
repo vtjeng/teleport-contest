@@ -3,7 +3,7 @@
 // role/race/gender/alignment in shuffled rounds, a varied option set per
 // game, and a mix of segment splits (one long segment, a few saves, or
 // periodic saves).
-// Usage: node gen22.mjs --count 50 --seed 2026220101 --prefix r1- [--out inputs/x.jsonl]
+// Usage: node bot-long-natural.mjs --count 50 --seed 2026220101 --prefix r1- [--out inputs/x.jsonl]
 //        [--keys 8000:16000] [--split one:4,few:3,many:3]
 // Deterministic for a given argument list.
 import fs from 'node:fs';

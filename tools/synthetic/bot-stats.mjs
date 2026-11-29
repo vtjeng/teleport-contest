@@ -1,4 +1,4 @@
-// Statistics over bot-recorded games: node pilotstats.mjs <results.jsonl> [games.jsonl]
+// Statistics over bot-recorded games: node bot-stats.mjs <results.jsonl> [games.jsonl]
 import fs from 'node:fs';
 import path from 'node:path';
 import { BASE, readJsonl } from './lib.mjs';

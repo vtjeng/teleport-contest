@@ -1,6 +1,6 @@
 // Batch 9 family behaviour for bot/play.mjs's Bot: agendas, agenda steps,
 // prompts, menus and free play for the vault, wizard, castle, spells,
-// polyplay, shopbill, elbereth and wander families (see gen9.mjs and
+// polyplay, shopbill, elbereth and wander families (see bot-vault-castle.mjs and
 // README.md). Installed onto Bot.prototype after late-game.mjs and save-restore.mjs; it
 // wraps their hooks and hands everything it does not handle back to them,
 // and reuses bot8's agenda steps (those marked b8). Every choice reads the

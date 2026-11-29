@@ -1,6 +1,6 @@
 // Generate batch 14 game specifications for bot/play.mjs (closed-loop play).
-// Usage: node gen14.mjs --count 100 --seed 20261115 [--out inputs/games.jsonl] [--start 1] [--prefix g] [--families a,b] [--weights a:2,b:1]
-// Assembled by build-gen14d.sh (gen14.mjs + gen14-directed.part.mjs); built by build-gen14.sh from gen10.mjs, gen11-common.part.mjs and gen14-families.part.mjs; edit those.
+// Usage: node coverage-directed.mjs --count 100 --seed 20261115 [--out inputs/games.jsonl] [--start 1] [--prefix g] [--families a,b] [--weights a:2,b:1]
+// Assembled in Phase I by concatenating part files that are not kept; edit this file.
 import fs from 'node:fs';
 import path from 'node:path';
 import { BASE, VALID_CHARACTERS, makeRng } from '../lib.mjs';

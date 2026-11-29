@@ -1,4 +1,4 @@
-// Batch 14 family names for bot/play.mjs and gen14.mjs. Batch 14 probes are
+// Batch 14 family names for bot/play.mjs and coverage-directed.mjs. Batch 14 probes are
 // raw-keys.mjs 'seq' probes; this module only adds the new family names to
 // raw-keys.mjs's RAW_KEY_FAMILIES when it is imported (before installRawKeys() runs), so
 // raw-keys.mjs's probe handler and every batch 11 hook serve them.

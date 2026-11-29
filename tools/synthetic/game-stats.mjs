@@ -1,4 +1,4 @@
-// Sanity statistics for inputs/games.jsonl.
+// Sanity statistics for a games file: node game-stats.mjs [inputs/games.jsonl]
 import path from 'node:path';
 import { BASE, readJsonl } from './lib.mjs';
 

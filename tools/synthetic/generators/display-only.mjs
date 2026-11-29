@@ -7,7 +7,7 @@
 // drawn per game. dbg23 games (about one in nine) run in debug mode and
 // start with wishes for a long, varied inventory; every other family runs
 // in normal mode.
-// Usage: node gen23.mjs --count 100 --seed 2026230101 --prefix p1- [--out inputs/x.jsonl]
+// Usage: node display-only.mjs --count 100 --seed 2026230101 --prefix p1- [--out inputs/x.jsonl]
 // Deterministic for a given argument list. Every typed key is one byte
 // (refuses a character above U+00FF).
 import fs from 'node:fs';

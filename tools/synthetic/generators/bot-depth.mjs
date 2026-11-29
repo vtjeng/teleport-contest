@@ -1,5 +1,5 @@
 // Generate batch 10 game specifications for bot/play.mjs (closed-loop play).
-// Usage: node gen10.mjs --count 3000 --seed 20261110 [--out inputs/games.jsonl] [--start 1] [--prefix g]
+// Usage: node bot-depth.mjs --count 3000 --seed 20261110 [--out inputs/games.jsonl] [--start 1] [--prefix g]
 // Seven families in equal shares, assigned in turn (see FAMILIES). Every
 // family plays for real at depth or in a branch: stairs, travel, fighting,
 // eating, a load to carry, for hundreds of turns before and after its

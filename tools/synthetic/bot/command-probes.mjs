@@ -1,6 +1,6 @@
 // Batch 12 family behaviour for bot/play.mjs's Bot. Batch 12 aims each game at
 // the port's stand-in sites: note_unported() calls and Unsupported*Error
-// refusals (see gen12.mjs, census12.mjs and README.md). A batch 12 probe is
+// refusals (see rare-commands.mjs, the removed census and README.md). A batch 12 probe is
 // a 'seq': a list of agenda operations the generator writes directly, each
 // one a batch 7-11 step (wish, use, create, poly, intrinsic, levelport,
 // keys with scripted answers...). Installed after rc-options.mjs; batch 12

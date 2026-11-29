@@ -1,6 +1,6 @@
 // Batch 8 family behaviour for bot/play.mjs's Bot: agendas, agenda steps,
 // prompts, menus and free play for the saveload, revisit, bones, menus,
-// town, gadgets and roam families (see gen8.mjs and README.md). Installed
+// town, gadgets and roam families (see bot-save-restore.mjs and README.md). Installed
 // onto Bot.prototype after late-game.mjs; it wraps bot7's hooks and hands
 // everything it does not handle back to them. Every choice reads the bot's
 // own seeded PRNG, so the bot stays deterministic for a game specification.

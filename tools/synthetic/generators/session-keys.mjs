@@ -1,5 +1,5 @@
 // Generate differential games from the 44 fixed sessions.
-// Usage: node gen.mjs --count 5000 --seed 20261031 [--out inputs/games.jsonl]
+// Usage: node session-keys.mjs --count 5000 --seed 20261031 [--out inputs/games.jsonl]
 //                     [--deep-share 0.8]
 // Reads inputs/sources.json (written by sources.mjs) and, for the deep
 // family, inputs/deep-names.json (written by names.mjs). Deterministic for a
