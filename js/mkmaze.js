@@ -910,7 +910,9 @@ async function put_lregion_here(
             }
             options.preflightPosition(x, y, placementState);
         } else {
-            await u_on_newpos(x, y, state, options);
+            // phase2/extensions/API.md, `api.teleport()`, lands the hero by
+            // teleds() instead.
+            await (options.placeHero ?? u_on_newpos)(x, y, state, options);
         }
         break;
     }

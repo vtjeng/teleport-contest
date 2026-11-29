@@ -1,0 +1,114 @@
+// quendor-play.mjs -- drive a Quendor game through phase2-adapter.mjs for
+// the scripted checks in scripts/quendor-levels.test.mjs.
+//
+// No C game records the extension, so these games check each interaction
+// against what the Quendor source says it does: the lines it prints, the
+// api.state values it sets and the squares it changes. A game starts as
+// the worked example's Quendor game does (a debug-mode Valkyrie with no
+// pet, seed 2026), travels to a level by the wizard's ^V level teleport,
+// and is then moved and played key by key.
+
+import { readdirSync, readFileSync } from 'node:fs';
+import { createSession } from '../phase2-adapter.mjs';
+import { game } from '../js/gstate.js';
+import { teleds } from '../js/teleport.js';
+import { msghistory_snapshot } from '../js/topl.js';
+
+const ROOT = new URL('../', import.meta.url);
+
+// A kit module as the judge passes it: module.json and every .mjs file.
+export function kitModule(id) {
+    const files = {};
+    const walk = (url, prefix) => {
+        for (const item of readdirSync(url, { withFileTypes: true })) {
+            const rel = `${prefix}${item.name}`;
+            if (item.isDirectory()) walk(new URL(`${item.name}/`, url), `${rel}/`);
+            else if (item.name.endsWith('.mjs') || rel === 'module.json')
+                files[rel] = readFileSync(new URL(item.name, url), 'utf8');
+        }
+    };
+    walk(new URL(`phase2/extensions/${id}/`, ROOT), '');
+    return { id, entry: 'index.mjs', files };
+}
+
+// The worked example's Quendor launch (phase2/example/session.json,
+// segment 2), with options added to its .nethackrc.
+function quendorConfig(extraOptions = '') {
+    const example = JSON.parse(readFileSync(new URL('phase2/example/session.json', ROOT), 'utf8'));
+    const { config } = example.segments[2];
+    return { ...config, nethackrc: config.nethackrc + extraOptions,
+        jsModules: [kitModule('quendor')] };
+}
+
+// The ^V menu letters of the branch's levels, top first, as the wizard's
+// level-teleport menu lists them.
+export const LEVEL_LETTERS = { 'white-house': 'B', 'twisty-maze': 'C', 'flood-dam-3': 'D',
+    quarry: 'E', 'colossal-cave': 'F' };
+
+export class QuendorGame {
+    static async start(level = null, extraOptions = '') {
+        const { session } = await createSession(quendorConfig(extraOptions), {});
+        const play = new QuendorGame(session);
+        // Character creation: ? then Enter at "Shall I pick", the
+        // defaults, and the opening text.
+        await play.keys('?\nnny ');
+        if (level) await play.keys(`\x16?\n>${LEVEL_LETTERS[level]}`);
+        await play.settle();
+        return play;
+    }
+
+    constructor(session) {
+        this.session = session;
+        this.last = null;
+        this.seen = 0;
+    }
+
+    // Each key of `text`, as the judge sends them. Stops at the end of the
+    // game or an engine error, which the adapter keeps.
+    async keys(text) {
+        for (const key of text) {
+            if (this.ended) break;
+            this.last = await this.session.step(key);
+        }
+        return this;
+    }
+
+    get ended() { return this.last?.phase === 'terminal'; }
+    get error() { return this.session.segmentError ?? null; }
+
+    // The top line as shown.
+    get top() {
+        return this.last.screen.cells[0].map((c) => c.ch).join('').trimEnd();
+    }
+
+    // Dismiss --More-- until the game waits for a command.
+    async settle(limit = 20) {
+        while (!this.ended && limit-- > 0 && /--More--/.test(this.screenText())) await this.keys('\r');
+        return this;
+    }
+
+    screenText() {
+        return this.last.screen.cells.map((row) => row.map((c) => c.ch).join('')).join('\n');
+    }
+
+    // The messages printed since the last call (the message history).
+    messages() {
+        const all = msghistory_snapshot(false, game) ?? [];
+        const fresh = all.slice(this.seen);
+        this.seen = all.length;
+        return fresh;
+    }
+
+    // Quendor's api.state.
+    get state() { return game.extensions.moduleState.quendor; }
+    get hero() { return { x: game.u.ux, y: game.u.uy }; }
+    get game() { return game; }
+
+    // Put the hero on (x, y) as a wizard's teleport does (teleds()).
+    async place(x, y) {
+        await teleds(x, y, 0, game);
+        return this;
+    }
+
+    async close() { await this.session.close(); }
+}

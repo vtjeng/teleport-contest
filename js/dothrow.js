@@ -486,7 +486,7 @@ import {
     Stone_resistance, Stunned, Wwalking, Punished,
 } from './youprop.js';
 import { impossible } from './pline.js';
-import { monster_attack_allowed } from './extension_api.js';
+import { extension_water_support_at, monster_attack_allowed } from './extension_api.js';
 
 
 // C ref: dothrow.c walk_path() (656-735). The callback sees every map cell
@@ -1001,7 +1001,9 @@ export async function hurtle_step(arg, x, y) {
 
     if (is_pool(x, y, state) && !state.u.uinwater) {
         if (state.level.at(x, y).typ === WATER
-            || !(Levitation(state.u) || Flying(state.u) || Wwalking(state))) {
+            || !(Levitation(state.u) || Flying(state.u) || Wwalking(state)
+                // phase2/extensions/API.md, `level.floatState`.
+                || extension_water_support_at(x, y, state))) {
             state.multi = 0;
             await drown(state);
             return false;

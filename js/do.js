@@ -9,6 +9,7 @@
 import {
     clear_extension_reflections, extension_hook, extension_level_id, has_extension_listeners,
 } from './extensions.js';
+import { extension_transfer_landing } from './extension_api.js';
 import {
     ALL_FINISHED,
     ALL_TYPES,
@@ -798,6 +799,9 @@ export async function deferred_goto(state = game, rawEnv = {}) {
                 await printQueued((rawEnv.newsym ?? newsym)(u.ux, u.uy, state));
             }
         }
+        // phase2/extensions/API.md, `api.transfer`: its `at` landing,
+        // after the level_travel listeners and before its message.
+        if (state.extensions?.transferAt) await extension_transfer_landing(state);
         if (state.gd.dfr_post_msg) {
             if (!on_level(u.uz, oldlev))
                 await ttyPline(state.gd.dfr_post_msg, state);
