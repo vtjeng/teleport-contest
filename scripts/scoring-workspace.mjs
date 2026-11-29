@@ -39,8 +39,10 @@ export function createScoringWorkspace(sessionDir, files) {
         cpSync(join(PROJECT_ROOT, 'js'), join(targetRoot, 'js'), { recursive: true });
         // js/livesnap.js, js/livesnap_import.js and js/livesnap_registry.js import
         // the kit's JSON from phase2/state/, which the judge's runtime set includes.
-        cpSync(join(PROJECT_ROOT, 'phase2', 'state'), join(targetRoot, 'phase2', 'state'),
-            { recursive: true });
+        // Test fixtures that stand in for the repository may have no phase2/.
+        const kitState = join(PROJECT_ROOT, 'phase2', 'state');
+        if (existsSync(kitState))
+            cpSync(kitState, join(targetRoot, 'phase2', 'state'), { recursive: true });
         cpSync(join(PROJECT_ROOT, 'frozen'), join(targetRoot, 'frozen'), { recursive: true });
         cpSync(join(PROJECT_ROOT, 'package.json'), join(targetRoot, 'package.json'));
         mkdirSync(join(targetRoot, 'sessions'));
