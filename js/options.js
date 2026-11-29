@@ -4154,11 +4154,9 @@ async function handler_whatis_filter(state, helpers) {
     return optn_ok;
 }
 
-// C ref: options.c can_set_perm_invent() (5488-5530).  This TTY build does
-// not advertise WC_PERM_INVENT, and TTY_PERM_INVENT is not compiled, so the
-// capability check is the only reachable arm.  Keep the mode update for a
-// window port that does advertise the capability; the compiled-out C arm that
-// creates WIN_INVEN has no JavaScript callee to invoke.
+// C ref: options.c can_set_perm_invent() (5499-5538).  This TTY build
+// advertises WC_PERM_INVENT (recorder patch 007) but does not compile
+// TTY_PERM_INVENT, so the C arm that creates WIN_INVEN is absent.
 export function can_set_perm_invent(state) {
     state.iflags ??= {};
     const old_perminv_mode = state.iflags.perminv_mode;
@@ -6957,11 +6955,14 @@ const WC2_OPTION_CAPABILITY = Object.freeze(new Map([
 ]));
 
 // C ref: win/tty/wintty.c tty_procs.wincap and .wincap2.  This build compiles
-// none of TTY_PERM_INVENT, MSDOS or WIN32CON, so wincap carries only the four
-// unconditional bits; SELECTSAVED and STATUS_HILITES are both defined in
-// config.h and NO_TERMS is not, so wincap2 carries every bit listed there.
-const TTY_WINCAP = Object.freeze(new Set([
+// neither MSDOS nor WIN32CON, so wincap carries the four unconditional bits
+// and WC_PERM_INVENT, which recorder patch 007 sets without TTY_PERM_INVENT
+// (perm_invent is listed and settable but draws no window); SELECTSAVED and
+// STATUS_HILITES are both defined in config.h and NO_TERMS is not, so
+// wincap2 carries every bit listed there.
+export const TTY_WINCAP = Object.freeze(new Set([
     'WC_COLOR', 'WC_HILITE_PET', 'WC_INVERSE', 'WC_EIGHT_BIT_IN',
+    'WC_PERM_INVENT',
 ]));
 const TTY_WINCAP2 = Object.freeze(new Set([
     'WC2_SELECTSAVED', 'WC2_HILITE_STATUS', 'WC2_HITPOINTBAR',

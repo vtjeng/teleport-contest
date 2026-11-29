@@ -158,7 +158,6 @@ import {
     INV_SHOW_GOLD,
     LL_CONDUCT,
     WIN_ERR,
-    WC_PERM_INVENT,
     ALL_FINISHED,
     FIG_TRANSFORM,
 } from './const.js';
@@ -259,7 +258,7 @@ import {
     query_objlist_sortflags,
     u_safe_from_fatal_corpse,
 } from './pickup.js';
-import { hide_unhide_msgtypes } from './options.js';
+import { hide_unhide_msgtypes, TTY_WINCAP } from './options.js';
 import { displayTtyMenuTextWindow } from './tty_menu.js';
 import { add_menu_heading, getlin, select_menu } from './windows.js';
 import { def_char_to_objclass } from './drawing.js';
@@ -2957,16 +2956,11 @@ export function update_inventory(env = {}) {
     state.iflags.suppress_price = saveSuppressPrice;
 }
 
-// C ref: invent.c doperminv() (2814-2857). The recorder's tty_procs omit
-// WC_PERM_INVENT (see js/wintty.js tty_update_inventory()), so the #perminv
-// command reports that the interface lacks support. A capability named on
-// the state, as a test of another window port would set it, reaches the
-// remaining branches in C's order.
+// C ref: invent.c doperminv() (2855-2897). Recorder patch 007 gives tty_procs
+// WC_PERM_INVENT (options.js TTY_WINCAP) but draws no window (see js/wintty.js
+// tty_update_inventory()).
 export async function doperminv(state = game) {
-    const capability = Number(state.wincap ?? 0);
-    const namedCapability = state.windowCapabilities instanceof Set
-        && state.windowCapabilities.has('WC_PERM_INVENT');
-    if (!(capability & WC_PERM_INVENT) && !namedCapability) {
+    if (!TTY_WINCAP.has('WC_PERM_INVENT')) {
         await ttyPline(
             `Persistent inventory display is not supported by '${
                 state.windowportName ?? 'tty'
