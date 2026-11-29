@@ -1846,7 +1846,7 @@ test('hideunder reports a visible monster hiding under an object', async () => {
     assert.deepEqual(events, ['message', 'redraw']);
     assert.equal(target.monster.mundetected, 1);
     assert.equal(game.iflags.last_msg, PLNMSG_HIDE_UNDER);
-    assert.equal(game.gv.last_hider, target.monster.m_id);
+    assert.equal(game.gl.last_hider, target.monster.m_id);
     assert.equal(game.msg_xy, null);
 });
 
