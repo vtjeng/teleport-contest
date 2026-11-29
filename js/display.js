@@ -21,7 +21,7 @@ export function check_gold_symbol(state = game) {
 export const SCORER_DEC_MAP = DEC_TO_UNICODE;
 
 import { game } from './gstate.js';
-import { described_presentation } from './extension_api.js';
+import { extension_presentation } from './extension_api.js';
 import { glyphmap_use_color } from './display_glyphmap.js';
 import { select_menu, getlin, ttyMenuColorAttribute } from './windows.js';
 import { query_color, query_attr, clr2colorname } from './coloratt.js';
@@ -3103,10 +3103,11 @@ export function show_glyph_cell(x, y, glyph) {
             'show_glyph_cell requires a glyph-presentation record',
         );
     }
-    // phase2/extensions/API.md, `api.des.map_description`, "Drawing": a
-    // described square shown as its own background draws its described
-    // glyph and color.
-    if (game.level?.mapDescriptions) glyph = described_presentation(x, y, glyph, game);
+    // phase2/extensions/API.md, `api.map.reflect` and
+    // `api.des.map_description`, "Drawing": a reflection target shows its
+    // source, and a described square shown as its own background draws its
+    // described glyph and color.
+    if (game.extensionRuntime?.installed.length) glyph = extension_presentation(x, y, glyph, game);
     const {
         ch,
         color = NO_COLOR,

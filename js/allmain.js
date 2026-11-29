@@ -6,7 +6,9 @@
 // unsupported branch of the elapsed turn stops the segment where the turn
 // reaches it; UUID, notice, and glyph-map setup remain to be ported.
 
-import { build_extension_types } from './extensions.js';
+import {
+    build_extension_types, extension_hook, has_extension_listeners,
+} from './extensions.js';
 import { cliparound } from './wintty.js';
 import { getnow, night } from './calendar.js';
 import { game } from './gstate.js';
@@ -1287,6 +1289,13 @@ async function moveloop_core_body() {
     await emitGlyphUpdateNotices(g, { pline: ttyPline });
     // C ref: allmain.c moveloop_core() (558-563), the end_turn callbacks.
     await run_end_turn_callbacks(g);
+    // phase2/extensions/API.md, `end_turn` and "The end of a command": the
+    // extension listeners follow NetHack's own callbacks, then a
+    // flush_screen(1) that C, having no listeners, does not make.
+    if (has_extension_listeners('end_turn', g)) {
+        await extension_hook('end_turn', { timeSpent: Boolean(g.context.move) }, g);
+        await flush_screen(1);
+    }
 }
 
 // C ref: allmain.c moveloop()

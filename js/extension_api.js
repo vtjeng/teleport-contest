@@ -14,7 +14,9 @@ import { game } from './gstate.js';
 import { rn2, rn2_on_display_rng } from './rng.js';
 import { ttyPline } from './tty_message.js';
 import { yn_function } from './cmd.js';
-import { ExtensionModuleError, extension_runtime, is_extension_hook } from './extensions.js';
+import {
+    ExtensionModuleError, extension_level_id, extension_runtime, is_extension_hook,
+} from './extensions.js';
 import { note_unported } from './unported.js';
 import { COLOR_NAMES } from './color_data.js';
 import { materialnm } from './const.js';
@@ -33,11 +35,32 @@ import {
 } from './const.js';
 import { Blind, Hallucination } from './youprop.js';
 import { acurr } from './attrib.js';
-import { In_W_tower, Is_special, on_level } from './dungeon.js';
+import { In_W_tower, on_level } from './dungeon.js';
 import { back_to_glyph, cmap_to_glyph, map_glyphinfo } from './display.js';
 import { glyphmap_use_color } from './display_glyphmap.js';
 import { NO_COLOR } from './terminal.js';
 import { selection_area } from './themerooms.js';
+import {
+    ACCESSIBLE, AIR, BLCORNER, BRCORNER, CLOUD, COLNO, CORR, CROSSWALL, DBWALL, DOOR,
+    D_BROKEN, D_CLOSED, D_ISOPEN, D_LOCKED, D_NODOOR, D_TRAPPED, FOUNTAIN, HWALL, ICE,
+    IRONBARS, IS_DOOR, IS_WALL, LADDER, LAVAPOOL, LAVAWALL, MOAT, POOL, ROOM, ROWNO, SCORR,
+    SDOOR, SINK, STAIRS, STONE, THRONE, TDWALL, TLCORNER, TLWALL, TRCORNER, TREE, TRWALL,
+    TUWALL, VWALL, WATER, OBJ_FLOOR, u_at,
+} from './const.js';
+import { BOULDER } from './objects.js';
+import { m_at, place_monster, remove_monster } from './monst.js';
+import { goodpos, rloc_to_async } from './teleport.js';
+import { canspotmon, hero_glyph_info, mon_to_glyph, newsym, obj_to_glyph, show_glyph_cell } from './display.js';
+import { obj_extract_self } from './invent.js';
+import { place_object } from './mkobj.js';
+import { levltyp_to_name } from './cmd.js';
+import { t_at } from './trap.js';
+import { stairway_at } from './stairs.js';
+import { cansee, recalc_block_point, vision_recalc_async } from './vision.js';
+import { set_levltyp } from './terrain.js';
+import { obstructed } from './lock.js';
+import { S_stone } from './symbols.js';
+import { permute_rectangles } from './extension_permute.js';
 
 // An operation this host does not provide yet. Calling it ends the game as
 // an engine error, which the adapter contains; it never stands in for the
@@ -163,11 +186,6 @@ export function monster_view(mon, state = game) {
 // A level's place name (API.md, `api.hero().place`).
 const place_of = (uz) => `dungeon:${uz.dnum}:${uz.dlevel}`;
 
-// The extension level id of `uz`, or null outside the replaced branch.
-export function extension_level_id(uz, state = game) {
-    if (!extension_runtime(state)?.branch || uz?.dnum !== state.sokoban_dnum) return null;
-    return Is_special(uz, state)?.proto ?? null;
-}
 
 // API.md, `api.hero(oid?)`.
 function hero_view(state, oid) {
@@ -247,10 +265,24 @@ export function map_description_at(x, y, state = game) {
 }
 
 // The presentation show_glyph() draws at (x, y) (js/display.js
-// show_glyph_cell()): a described square's own glyph and color, while the
-// glyph to be drawn is exactly the square's background glyph (or dark floor
-// over lit floor); anything else is drawn natively.
-export function described_presentation(x, y, presentation, state = game) {
+// show_glyph_cell()): a reflection overlay's source, else a described
+// square's own glyph and color. permuteRectangles' frames draw their
+// images as they are.
+export function extension_presentation(x, y, presentation, state = game) {
+    const runtime = extension_runtime(state);
+    if (!runtime || runtime.animating) return presentation;
+    if (runtime.reflections?.size) {
+        const reflected = reflected_presentation(x, y, presentation, state);
+        if (reflected !== presentation) return reflected;
+    }
+    return state.level?.mapDescriptions ? described_presentation(x, y, presentation, state)
+        : presentation;
+}
+
+// A described square's own glyph and color, while the glyph to be drawn is
+// exactly the square's background glyph (or dark floor over lit floor);
+// anything else is drawn natively.
+function described_presentation(x, y, presentation, state) {
     const description = map_description_at(x, y, state);
     if (!description || (description.glyph == null && description.color == null))
         return presentation;
@@ -319,6 +351,194 @@ function make_des_api(state) {
     return api;
 }
 
+// ── Runtime queries and effects (API.md, section 5) ──
+
+// C's DEADMONSTER().
+const DEADMONSTER = (mon) => mon.mhp < 1;
+
+const check_square = (name, x, y) => {
+    if (!Number.isInteger(x) || !Number.isInteger(y) || x < 1 || x >= COLNO || y < 0 || y >= ROWNO)
+        throw new TypeError(`${name}: (${x}, ${y}) is not a map square`);
+};
+
+// The live monster `mid` on the current level, or null.
+function live_monster(state, mid) {
+    for (let mon = state.level.monlist; mon; mon = mon.nmon)
+        if (mon.m_id === mid && !DEADMONSTER(mon)) return mon;
+    return null;
+}
+
+// The live monster `mid`, when its type is one the calling module declared
+// (API.md, "Monster Operations").
+function own_monster(state, installed, mid) {
+    const mon = live_monster(state, mid);
+    const id = mon?.data?.mod_id;
+    return id && (installed.content?.monsters ?? []).some((spec) => spec.id === id) ? mon : null;
+}
+
+// The floor objects at (x, y), oldest placed first.
+function floor_objects(state, x, y) {
+    const pile = [];
+    for (let obj = state.level.objects[x]?.[y] ?? null; obj; obj = obj.nexthere)
+        if (obj.where === OBJ_FLOOR) pile.push(obj);
+    return pile.reverse();
+}
+
+function floor_object(state, oid) {
+    for (let obj = state.level.objlist; obj; obj = obj.nobj)
+        if (obj.o_id === oid && obj.where === OBJ_FLOOR) return obj;
+    return null;
+}
+
+// API.md, `api.step`: one step of `mon` toward (x, y), choosing among its
+// neighbors in row-major order the first that most reduces dist2.
+async function step_toward(state, mon, x, y) {
+    if (mon.wormno || mon.mtrapped || mon === state.u.usteed || mon === state.u.ustuck)
+        return false;
+    let best = null;
+    let bestDist = (mon.mx - x) ** 2 + (mon.my - y) ** 2;
+    const fromDoor = IS_DOOR(state.level.at(mon.mx, mon.my).typ);
+    for (let dy = -1; dy <= 1; dy++)
+        for (let dx = -1; dx <= 1; dx++) {
+            const nx = mon.mx + dx;
+            const ny = mon.my + dy;
+            if ((!dx && !dy) || nx < 1 || nx >= COLNO || ny < 0 || ny >= ROWNO) continue;
+            if (!goodpos(nx, ny, mon, 0, { state })) continue;
+            if (dx && dy && (fromDoor || IS_DOOR(state.level.at(nx, ny).typ))) continue;
+            const d = (nx - x) ** 2 + (ny - y) ** 2;
+            if (d >= bestDist) continue;
+            bestDist = d;
+            best = [nx, ny];
+        }
+    if (!best) return false;
+    const [ox, oy] = [mon.mx, mon.my];
+    remove_monster(ox, oy, state);
+    place_monster(mon, best[0], best[1], state);
+    newsym(ox, oy);
+    newsym(best[0], best[1]);
+    return true;
+}
+
+// API.md, `api.map.getmap`, after nhlua.c nhl_getmap().
+const MAPCHR = [[STONE, ' '], [CORR, '#'], [ROOM, '.'], [HWALL, '-'], [TLCORNER, '-'],
+    [TRCORNER, '-'], [BLCORNER, '-'], [BRCORNER, '-'], [CROSSWALL, '-'], [TUWALL, '-'],
+    [TDWALL, '-'], [TLWALL, '-'], [TRWALL, '-'], [DBWALL, '-'], [VWALL, '|'], [DOOR, '+'],
+    [AIR, 'A'], [CLOUD, 'C'], [SDOOR, 'S'], [SCORR, 'H'], [FOUNTAIN, '{'], [THRONE, '\\'],
+    [SINK, 'K'], [MOAT, '}'], [POOL, 'P'], [LAVAPOOL, 'L'], [LAVAWALL, 'Z'], [ICE, 'I'],
+    [WATER, 'W'], [TREE, 'T'], [IRONBARS, 'F']];
+
+function getmap(state, x, y) {
+    const loc = state.level.at(x, y);
+    const flags = {};
+    if (IS_DOOR(loc.typ)) {
+        Object.assign(flags, { nodoor: loc.flags === D_NODOOR, broken: Boolean(loc.flags & D_BROKEN),
+            isopen: Boolean(loc.flags & D_ISOPEN), closed: Boolean(loc.flags & D_CLOSED),
+            locked: Boolean(loc.flags & D_LOCKED), trapped: Boolean(loc.flags & D_TRAPPED) });
+    } else if (loc.typ === STAIRS || loc.typ === LADDER) {
+        const stway = stairway_at(x, y, state);
+        if (stway) flags.up = Boolean(stway.up);
+    } else if (loc.typ !== ROOM && loc.typ !== CORR && loc.typ !== STONE && !IS_WALL(loc.typ)) {
+        note_unported('API.md api.map.getmap flags of altars, thrones, trees, fountains and sinks');
+    }
+    return {
+        glyph: loc.remembered_glyph?.glyph ?? cmap_to_glyph(S_stone, state),
+        typ: loc.typ,
+        typ_name: levltyp_to_name(loc.typ),
+        mapchr: MAPCHR.find(([typ]) => typ === loc.typ)?.[1] ?? 'x',
+        seenv: loc.seenv,
+        horizontal: Boolean(loc.horizontal),
+        lit: Boolean(loc.lit),
+        waslit: Boolean(loc.waslit),
+        roomno: loc.roomno,
+        edge: Boolean(loc.edge),
+        candig: Boolean(loc.candig),
+        has_trap: Boolean(t_at(x, y, state)),
+        flags,
+    };
+}
+
+// API.md, `api.map.setStructure`.
+const STRUCTURES = {
+    'vertical wall': [VWALL, 0], 'horizontal wall': [HWALL, 0], 'iron bars': [IRONBARS, 0],
+    'secret door': [SDOOR, 0], 'closed door': [DOOR, D_CLOSED], 'locked door': [DOOR, D_LOCKED],
+    'open door': [DOOR, D_ISOPEN],
+};
+const STRUCTURE_SOURCES = [STONE, VWALL, HWALL, SDOOR, DOOR, IRONBARS, ROOM, CORR, POOL, MOAT];
+
+async function set_structure(state, x, y, kind) {
+    check_square('api.map.setStructure', x, y);
+    if (!Object.hasOwn(STRUCTURES, kind)) throw new TypeError(`api.map.setStructure: no structure ${JSON.stringify(kind)}`);
+    const [typ, mask] = STRUCTURES[kind];
+    const loc = state.level.at(x, y);
+    if (!STRUCTURE_SOURCES.includes(loc.typ)) return false;
+    if ((loc.typ === POOL || loc.typ === MOAT) && (u_at(x, y, state) || m_at(x, y, state)
+        || state.level.objects[x][y])) {
+        note_unported('API.md api.map.setStructure floatState test');
+        return false;
+    }
+    if (loc.typ === typ && (typ !== DOOR && typ !== SDOOR ? true : loc.flags === mask)) return false;
+    if (kind !== 'open door' && (u_at(x, y, state) || await obstructed(x, y, true, state))) return false;
+    set_levltyp(x, y, typ, { state });
+    if (typ === DOOR || typ === SDOOR) {
+        loc.flags = mask;
+        const wall = (dx, dy) => IS_WALL(state.level.at(x + dx, y + dy)?.typ ?? STONE);
+        loc.horizontal = (wall(-1, 0) || wall(1, 0)) && !(wall(0, -1) && wall(0, 1));
+    } else loc.horizontal = typ === HWALL;
+    recalc_block_point(x, y, state);
+    state.vision_full_recalc = 1;
+    await vision_recalc_async(0);
+    newsym(x, y);
+    return true;
+}
+
+// ── Reflections (API.md, `api.map.reflect`) ──
+//
+// The overlays are display state only: runtime.reflections maps each
+// target square "x,y" to its source [x, y]. show_glyph() draws a target
+// through reflected_presentation(); the module's reflectionState key is what
+// a save keeps, and a restore rebuilds the overlays from it.
+
+function reflected_glyph(state, sx, sy) {
+    if (u_at(sx, sy, state)) return hero_glyph_info(state).glyph;
+    const mon = m_at(sx, sy, state);
+    if (mon) return mon_to_glyph(mon, state);
+    const top = state.level.objects[sx]?.[sy];
+    if (top) return obj_to_glyph(top, state);
+    return null;
+}
+
+export function reflected_presentation(x, y, presentation, state = game) {
+    const source = extension_runtime(state)?.reflections?.get(`${x},${y}`);
+    if (!source) return presentation;
+    const glyph = reflected_glyph(state, ...source);
+    if (glyph === null) return presentation;
+    if (Hallucination(state.u)) note_unported('API.md api.map.reflect hallucinated reflection');
+    return map_glyphinfo(glyph, state);
+}
+
+async function reflect(state, sx, sy, tx, ty) {
+    check_square('api.map.reflect', sx, sy);
+    check_square('api.map.reflect', tx, ty);
+    const runtime = extension_runtime(state);
+    (runtime.reflections ??= new Map()).set(`${tx},${ty}`, [sx, sy]);
+    const glyph = reflected_glyph(state, sx, sy);
+    if (glyph !== null) show_glyph_cell(tx, ty, map_glyphinfo(glyph, state));
+    return glyph !== null;
+}
+
+async function unreflect(state, tx, ty) {
+    check_square('api.map.unreflect', tx, ty);
+    extension_runtime(state).reflections?.delete(`${tx},${ty}`);
+    newsym(tx, ty);
+    return true;
+}
+
+// js/do.js goto_level() clears the overlays right after the level_leave
+// listeners.
+export function clear_reflections(state = game) {
+    extension_runtime(state)?.reflections?.clear();
+}
+
 // ── Building the api object ──
 
 export function make_extension_api(state, installed) {
@@ -355,6 +575,60 @@ export function make_extension_api(state, installed) {
     api.des = make_des_api(state);
     api.selection = { area: (x1, y1, x2, y2) => selection_area(x1, y1, x2, y2) };
     api.hero = (oid) => hero_view(state, oid);
+    api.monsters = () => {
+        const seen = [];
+        for (let mon = state.level.monlist; mon; mon = mon.nmon)
+            if (!DEADMONSTER(mon) && canspotmon(mon, state)) seen.push(monster_view(mon, state));
+        return seen;
+    };
+    api.objects_at = (x, y) => (Number.isInteger(x) && Number.isInteger(y) && x >= 1
+        && x < COLNO && y >= 0 && y < ROWNO
+        ? floor_objects(state, x, y).map((obj) => object_view(obj, state)) : []);
+    api.monsterAt = (x, y) => {
+        const mon = Number.isInteger(x) && Number.isInteger(y) ? m_at(x, y, state) : null;
+        return mon && !DEADMONSTER(mon) ? monster_view(mon, state) : null;
+    };
+    api.step = async (mid, x, y) => {
+        const mon = live_monster(state, mid);
+        return mon ? step_toward(state, mon, x, y) : false;
+    };
+    api.shove = async (mid, x, y) => {
+        const mon = live_monster(state, mid);
+        if (!mon || mon.wormno || mon.mtrapped || mon === state.u.usteed || mon === state.u.ustuck
+            || u_at(x, y, state) || (mon.mx === x && mon.my === y)
+            || !goodpos(x, y, mon, 0, { state })) return false;
+        await rloc_to_async(mon, x, y, { state });
+        return true;
+    };
+    api.moveObject = async (oid, x, y) => {
+        const obj = floor_object(state, oid);
+        if (!obj || obj.otyp === BOULDER || obj === state.uball || obj === state.uchain
+            || !Number.isInteger(x) || !Number.isInteger(y)
+            || !ACCESSIBLE(state.level.at(x, y)?.typ ?? STONE)) return false;
+        const [ox, oy] = [obj.ox, obj.oy];
+        obj_extract_self(obj, { state });
+        place_object(obj, x, y, { state });
+        newsym(ox, oy);
+        newsym(x, y);
+        return true;
+    };
+    api.monster.current = (mid) => {
+        const mon = own_monster(state, installed, mid);
+        return mon ? { ...monster_view(mon, state), hp: mon.mhp, max_hp: mon.mhpmax } : null;
+    };
+    Object.assign(api.map, {
+        getmap: (x, y) => { check_square('api.map.getmap', x, y); return getmap(state, x, y); },
+        canSee: async (x, y) => {
+            check_square('api.map.canSee', x, y);
+            if (state.vision_full_recalc) await vision_recalc_async(0);
+            return !Blind(state.u) && Boolean(cansee(x, y, state));
+        },
+        setStructure: (x, y, kind) => set_structure(state, x, y, kind),
+        reflect: (sx, sy, tx, ty) => reflect(state, sx, sy, tx, ty),
+        unreflect: (tx, ty) => unreflect(state, tx, ty),
+        permuteRectangles: (rectangles, order, options) =>
+            permute_rectangles(state, rectangles, order, options),
+    });
     return api;
 }
 

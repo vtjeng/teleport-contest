@@ -69,6 +69,7 @@
 // install(api) in any case.
 
 import { game } from './gstate.js';
+import { Is_special } from './dungeon.js';
 
 // ── The static listing (API.md, "Module identity and loading") ──
 
@@ -864,4 +865,11 @@ export async function run_extension_builder(builder, des, state = game) {
     } finally {
         runtime.building = null;
     }
+}
+
+// The extension level id of the level `uz` (API.md, `api.hero().level` and
+// the hooks' `level`), or null outside the replaced branch.
+export function extension_level_id(uz, state = game) {
+    if (!extension_runtime(state)?.branch || uz?.dnum !== state.sokoban_dnum) return null;
+    return Is_special(uz, state)?.proto ?? null;
 }
