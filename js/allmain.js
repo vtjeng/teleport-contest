@@ -50,6 +50,7 @@ import {
     mcalcmove,
     mnexto,
     movemon,
+    terrain_effects,
     were_change,
 } from './mon.js';
 import { makemon_runtime } from './makemon_create.js';
@@ -947,6 +948,11 @@ async function advanceElapsedTurn(state) {
     do {
         await encumber_msg(state);
         state.context.mon_moving = true;
+        // call terrain_effects during mon_moving phase
+        if (state.pending_terrain_effects) {
+            await terrain_effects(state);
+            state.pending_terrain_effects = 0;
+        }
         let monstersCanMove;
         try {
             do {

@@ -29,6 +29,7 @@ import {
     MON_LIMBO,
     MON_MIGRATING,
     MON_STILL_ARRIVING,
+    TERRAIN_FALLOUT_MASK,
     MM_EDOG,
     MM_FEMALE,
     MM_IGNOREWATER,
@@ -1131,6 +1132,7 @@ export async function mon_arrive(monster, when, rawEnv = {}) {
     const u = state.u;
     const whenIsWizard = when === 'Wiz_arrive';
 
+    monster.mstate &= ~TERRAIN_FALLOUT_MASK; /* shouldn't be set anyway */
     monster.mstate |= MON_STILL_ARRIVING;
     monster.nmon = state.level.monlist;
     state.level.monlist = monster;
@@ -1432,6 +1434,7 @@ export async function migrate_to_level(
     const oldY = monster.my;
 
     const num_segs = await printQueued(mon_leave(monster, state));
+    monster.mstate &= ~TERRAIN_FALLOUT_MASK;
     await relmon(monster, 'migrating_mons', state, env);
     monster.mstate |= MON_MIGRATING;
 

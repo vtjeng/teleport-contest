@@ -1401,6 +1401,16 @@ export const MON_ENDGAME_FREE = 0x20;
 export const MON_ENDGAME_MIGR = 0x40;
 export const MON_OBLITERATE = 0x80;
 export const MON_STILL_ARRIVING = 0x100;
+export const MON_PARKED = 0x200;
+// hack.h enum mon_terrain_effects, kept on mon->mstate
+export const nonflyer_vs_liquid = 0x10000000;
+export const candrown_vs_liquid = 0x20000000;
+export const TERRAIN_FALLOUT_MASK = 0x70000000;
+// monst.h: the bits that take a monster off the map; MON_OBLITERATE and
+// MON_STILL_ARRIVING are not among them.
+export const MON_OFF_MAP_BITS = MON_OFFMAP | MON_DETACH | MON_LIMBO
+    | MON_MIGRATING | MON_ENDGAME_FREE | MON_ENDGAME_MIGR | MON_BUBBLEMOVE
+    | MON_PARKED;
 export const M_AP_TYPMASK = 0x7;
 export const M_AP_F_DKNOWN = 0x8;
 export const MAX_NUM_WORMS = 32;
