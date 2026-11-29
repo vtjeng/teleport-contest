@@ -36,6 +36,19 @@ const GENERATED_CHECKS = [
     'check:zero-structs',
 ];
 
+// Fixed sessions for the Livesnap and undo checks, which take about 17
+// times as long per session as a replay: small ones that between them
+// change level, save and restore across segments, rebind keys, ride and
+// hallucinate. Both checks over all 44 sessions take about 17 CPU minutes.
+const PHASE2_SAMPLE_SESSIONS = [
+    'sessions/seed0015-valk-level2-pit-dog-wait.session.json',
+    'sessions/holdout/seed0700-samurai-explore-descend.session.json',
+    'sessions/seed0013-friday13-save-then-fullmoon-restore.session.json',
+    'sessions/seed2600-wizard-custom-binds.session.json',
+    'sessions/seed0383-wizard-hallucinate.session.json',
+    'sessions/seed0104-knight-ride-combat.session.json',
+];
+
 // The default test suite emits more than Node's 1 MiB spawnSync capture
 // buffer.  Keep the complete reporter stream so the wrapper can reach its
 // final exit status and summary instead of failing with an incomplete log.
@@ -205,6 +218,46 @@ export function checkpointCommands() {
         group: 'score',
         command: process.execPath,
         args: ['scripts/check-example.mjs'],
+        capture: true,
+        summarize: summarizeLastLine,
+    });
+    // The judge runs ordinary and Quendor games and Livesnap imports one
+    // after another in one process; each must play as in a fresh process.
+    commands.push({
+        label: 'in-process isolation',
+        group: 'score',
+        command: process.execPath,
+        args: ['scripts/phase2-isolation.mjs'],
+        capture: true,
+        summarize: summarizeLastLine,
+    });
+    // Livesnap export, import and continuation at every command boundary of
+    // the worked example's two games, and at sampled boundaries of
+    // PHASE2_SAMPLE_SESSIONS.
+    commands.push({
+        label: 'Livesnap round trips (worked example)',
+        group: 'score',
+        command: process.execPath,
+        args: ['scripts/livesnap-roundtrip.mjs', '--kit', '--every=1', '--strip'],
+        capture: true,
+        summarize: summarizeLastLine,
+    });
+    commands.push({
+        label: 'Livesnap round trips (sample sessions)',
+        group: 'score',
+        command: process.execPath,
+        args: ['scripts/livesnap-roundtrip.mjs', '--strip', '--every=25', '--keys=25',
+            ...PHASE2_SAMPLE_SESSIONS],
+        capture: true,
+        summarize: summarizeLastLine,
+    });
+    // Undo and redo put the state back exactly, at up to three pairs of
+    // boundaries in each sample session.
+    commands.push({
+        label: 'undo exactness (sample sessions)',
+        group: 'score',
+        command: process.execPath,
+        args: ['scripts/undo-exactness.mjs', ...PHASE2_SAMPLE_SESSIONS],
         capture: true,
         summarize: summarizeLastLine,
     });

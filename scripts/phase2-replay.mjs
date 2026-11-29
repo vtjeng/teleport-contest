@@ -376,7 +376,7 @@ async function replaySegment(segment, storage, options, stats) {
     return { observations, error, crashed };
 }
 
-async function replaySession(path, options) {
+export async function replaySession(path, options) {
     const { segments } = normalizeSession(JSON.parse(readFileSync(path, 'utf8')));
     const storage = memoryStorage();
     const digest = createHash('sha256');

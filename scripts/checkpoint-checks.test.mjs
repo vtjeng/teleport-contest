@@ -131,6 +131,10 @@ test('checkpoint runs full, generated, static, and score', () => {
             'review gate',
             'fixed sessions',
             'worked example',
+            'in-process isolation',
+            'Livesnap round trips (worked example)',
+            'Livesnap round trips (sample sessions)',
+            'undo exactness (sample sessions)',
             'recordings corpus',
         ],
     );
