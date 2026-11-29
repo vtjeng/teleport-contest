@@ -2626,14 +2626,15 @@ function count_feat_lastseentyp(mapseen, x, y, state) {
     }
     // The Castle and Fort Ludios are annotated once their main entrance has
     // been seen or mapped: a drawbridge part on the Castle, or a door four
-    // columns right of a throne in the Fort.
+    // columns from a throne in the Fort, to its right unless the level was
+    // flipped.
     case DOOR:
         if (on_level(state.u?.uz, state.knox_level)) {
             // The throne is on the door's row or one row above or below,
             // and need not have been seen yet.
-            const tx = x - 4;
             for (let ty = y - 1; ty <= y + 1; ++ty) {
-                if (isok(tx, ty) && state.level.at(tx, ty)?.typ === THRONE) {
+                if ([x - 4, x + 4].some((tx) => isok(tx, ty)
+                    && state.level.at(tx, ty)?.typ === THRONE)) {
                     mapseen.flags.ludios = 1;
                     break;
                 }
