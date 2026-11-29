@@ -230,7 +230,7 @@ import {
     movobj,
 } from './hack.js';
 import { goodpos } from './teleport.js';
-import { ordin, push_front, sgn, upstart, lcase } from './hacklib.js';
+import { is_in_usignarr, ordin, push_front, sgn, upstart, lcase } from './hacklib.js';
 import {
     impossible, impossible_printer, livelog_printf, youFeel, norep_printer,
 } from './pline.js';
@@ -1546,7 +1546,7 @@ export async function lava_effects(state = game) {
         state.iflags.in_lava_effects++;
         const { Boots_off } = await import('./do_wear.js');
         await Boots_off(state);
-        if (!protectedIds.includes(obj.o_id))
+        if (!is_in_usignarr(obj.o_id, protectedIds, protectedIds.length))
             await useup(obj, { state });
         state.iflags.in_lava_effects--;
         burncount++;
@@ -1592,7 +1592,7 @@ export async function lava_effects(state = game) {
 
         for (let obj = state.invent; obj;) {
             let next = obj.nobj;
-            if (protectedIds.includes(obj.o_id)) {
+            if (is_in_usignarr(obj.o_id, protectedIds, protectedIds.length)) {
                 obj.in_use = true;
             } else if (obj.otyp === SPE_BOOK_OF_THE_DEAD) {
                 if (survives && !Blind(state.u)) {
