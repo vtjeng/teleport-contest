@@ -1020,6 +1020,18 @@ export function noit_Monnam(monster, state = game, env = {}) {
     return upstart(name);
 }
 
+// C ref: do_name.c noit_or_your_mon_nam() and noit_or_your_Monnam(): as
+// noit_mon_nam(), but "the" rather than "your" for a pet.
+export function noit_or_your_mon_nam(monster, state = game, env = {}) {
+    const suppress = has_mgivenname(monster)
+        ? (SUPPRESS_SADDLE | SUPPRESS_IT) : SUPPRESS_IT;
+    return x_monnam(monster, ARTICLE_THE, null, suppress, false, state, env);
+}
+
+export function noit_or_your_Monnam(monster, state = game, env = {}) {
+    return upstart(noit_or_your_mon_nam(monster, state, env));
+}
+
 // C ref: do_name.c y_monnam() (1117-1129). "your little dog" for pets,
 // "the orc" for non-tame monsters.
 export function y_monnam(monster, state = game, env = {}) {

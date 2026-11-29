@@ -45,7 +45,8 @@ test('compiled permanent inventory modes and aliases couple both fields', () => 
         ['in-use', INVOPT_IN_USE], ['inuse-only', INVOPT_IN_USE],
     ]) {
         const parsed = parse(`perminv_mode:${value.toUpperCase()}`);
-        assert.deepEqual(fields(parsed), [mode, true], value);
+        // "none" means perm_invent is off.
+        assert.deepEqual(fields(parsed), [mode, mode !== INVOPT_NONE], value);
         assert.equal(parsed.flags.perminv_mode, undefined, value);
         assert.deepEqual(parsed.configErrorFrame.output, [], value);
     }
@@ -61,7 +62,8 @@ test('source prefixes and the first numeric byte select the first mode', () => {
         ['2trailing', INVOPT_FULL], ['8trailing', INVOPT_IN_USE],
     ]) {
         const parsed = parse(`perminv_mode:${value}`);
-        assert.deepEqual(fields(parsed), [mode, true], value);
+        // "none" means perm_invent is off.
+        assert.deepEqual(fields(parsed), [mode, mode !== INVOPT_NONE], value);
         assert.deepEqual(parsed.configErrorFrame.output, [], value);
     }
 });
@@ -189,7 +191,8 @@ test('configured permanent inventory mode reaches its source boundary', () => (
     })
 ));
 
-test('TTY excludes both permanent inventory settings from optionsfull', () => (
+// Recorder patch 007 gives tty_procs WC_PERM_INVENT, so doset() lists both.
+test('TTY lists both permanent inventory settings in optionsfull', () => (
     withSerializedGrids(async () => {
         await verifyStartupPerminvModeSegment(
             loadStartupPerminvModeRecipe().segments[3],
@@ -201,7 +204,7 @@ test('TTY excludes both permanent inventory settings from optionsfull', () => (
         for (const name of ['perm_invent', 'perminv_mode']) {
             assert.equal(items.some(({ text }) => (
                 text.trim().startsWith(`${name} `)
-            )), false, name);
+            )), true, name);
         }
     })
 ));

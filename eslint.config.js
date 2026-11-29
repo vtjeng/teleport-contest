@@ -5,7 +5,7 @@ export default [
         ignores: ['js/isaac64.js', 'js/terminal.js', 'js/storage.js'],
     },
     {
-        files: ['js/**/*.js', 'scripts/**/*.mjs'],
+        files: ['js/**/*.js', 'scripts/**/*.mjs', 'tools/synthetic/**/*.mjs'],
         plugins: { 'unused-imports': unusedImports },
         rules: {
             'unused-imports/no-unused-imports': 'error',

@@ -15,7 +15,6 @@ import {
     version_id_string,
 } from './mdlib.js';
 import { atoi } from './hacklib.js';
-import { nhlL_newstate, nhl_init } from './nhlua.js';
 import { ttyPline } from './tty_message.js';
 
 export const VI_NUMBER = 1;
@@ -27,8 +26,8 @@ export const NETHACK_VERSION = mdlib_version_string('.');
 // nomakedefs.copyright_banner_c.
 const RECORDER_VERSION_ID = version_id_string(RECORDER_BUILD_DATE);
 const RECORDER_COPYRIGHT_BANNER_C = bannerc_string(RECORDER_BUILD_DATE);
-const LUA_VERSION = '5.4.8';
-const LUA_COPYRIGHT = 'Lua 5.4.8  Copyright (C) 1994-2025 Lua.org, PUC-Rio';
+const LUA_VERSION = '5.5.1';
+const LUA_COPYRIGHT = 'Lua 5.5.1  Copyright (C) 1994-2026 Lua.org, PUC-Rio';
 
 // C ref: version.c get_feature_notice_ver(). Only the characters before the
 // second dot are validated. Empty major and minor components reach atoi(),
@@ -104,45 +103,43 @@ export function copyright_banner_line(indx) {
 export async function doversion(state, {
     pline = ttyPline,
     displayTextWindow,
-    random,
 } = {}) {
     if (state.iflags?.menu_requested)
-        return doextversion(state, { displayTextWindow, random });
+        return doextversion(state, { displayTextWindow });
     await pline(getversionstring(), state);
     return 0; // C: ECMD_OK.
 }
 
-// C ref: nhlua.c get_lua_version(). gl.lua_ver caches the version string
-// after the first nhl_init(), whose nhlib.lua load shuffles. gl is
-// process-global and is not saved, so a restored game shuffles again on its
-// first version display.
-function get_lua_version(state, random) {
+// C ref: nhlua.c get_lua_version(). gl.lua_ver caches the version string,
+// formatted from the compiled-in LUA_VERSION_*_N numbers without starting Lua.
+function get_lua_version(state) {
     state.gl ??= {};
-    if (!state.gl.lua_ver) {
-        nhlL_newstate(state);
-        nhl_init(random);
-        state.gl.lua_ver = LUA_VERSION;
-    }
+    state.gl.lua_ver ||= LUA_VERSION;
     return state.gl.lua_ver;
 }
 
-// C ref: version.c insert_rtoption(). It initializes Lua for every first
-// colon-bearing line, even when that line only substitutes the regex token.
-function insert_rtoption(line, state, random) {
-    const luaVersion = get_lua_version(state, random);
+// C ref: version.c insert_rtoption().
+function insert_rtoption(line, state) {
+    const luaVersion = get_lua_version(state);
     return line
         .replace(':PATMATCH:', 'posixregex')
         .replace(':LUAVERSION:', luaVersion)
         .replace(':LUACOPYRIGHT:', LUA_COPYRIGHT);
 }
 
-// C ref: version.c doextversion(). The injected renderer and RNG preserve
+// C ref: version.c doextversion(). The injected renderer preserves
 // version.js as a leaf of const.js's initialization DAG.
 export async function doextversion(
     state,
-    { displayTextWindow, random },
+    { displayTextWindow },
 ) {
     const lines = [{ text: getversionstring() }];
+    // phase2/extensions/API.md, "In the game": the enabled extension
+    // modules, on the line below the banner. Imported here, not at the top,
+    // to keep this file a leaf of const.js's imports.
+    const { extensions_version_line } = await import('./extensions.js');
+    const extensions = extensions_version_line(state);
+    if (extensions) lines.push({ text: extensions });
     const runtimeLines = runtime_info_init();
     const runtimeContext = { index: 0 };
     let prolog = true;
@@ -156,7 +153,7 @@ export async function doextversion(
             prolog = false;
         }
         if (prolog || !line) continue;
-        if (line.includes(':')) line = insert_rtoption(line, state, random);
+        if (line.includes(':')) line = insert_rtoption(line, state);
         lines.push({ text: line });
     }
 

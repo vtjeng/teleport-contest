@@ -650,8 +650,8 @@ export async function make_sick(
 export function make_glib(xtime, state = game, env = {}) {
     const wasGlib = Boolean(Glib(state.u));
     const willBeGlib = Boolean(xtime);
-    // Preserve C's (!Glib ^ !!xtime), including its equal-truth-value case.
-    if (!wasGlib !== willBeGlib) {
+    // C: disp.botl |= (!!Glib ^ !!xtime).
+    if (wasGlib !== willBeGlib) {
         state.disp ??= {};
         state.disp.botl = true;
     }

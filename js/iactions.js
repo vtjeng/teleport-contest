@@ -5,6 +5,7 @@
 import {
     CQ_CANNED,
     ECMD_OK,
+    FM_FMON,
     FINGER,
     GETOBJ_SUGGEST,
     HAND,
@@ -27,7 +28,9 @@ import {
     cmdq_add_key,
     extcmdRow,
 } from './cmd.js';
-import { name_ok, call_ok } from './do_name.js';
+import { name_ok, call_ok, some_mon_nam } from './do_name.js';
+import { panic } from './end.js';
+import { find_mid } from './light.js';
 import { is_edible } from './eat.js';
 import { game } from './gstate.js';
 import { check_invent_gold, carrying } from './invent.js';
@@ -434,9 +437,16 @@ export async function itemactions(otmp, state = game, hooks = {}) {
     else if (otmp.otyp === TINNING_KIT)
         ia_addmenu(items, IA_APPLY_OBJ, 'a',
             'Use this kit to tin a corpse');
-    else if (otmp.otyp === LEASH)
-        ia_addmenu(items, IA_APPLY_OBJ, 'a', 'Tie a pet to this leash');
-    else if (otmp.otyp === SADDLE)
+    else if (otmp.otyp === LEASH) {
+        let buf = 'Attach this leash to a pet';
+        if (otmp.leashmon) {
+            const mtmp = find_mid(otmp.leashmon, FM_FMON, state);
+            if (!mtmp) /* assume this won't happen */
+                await panic("Can't find leash's monster", state);
+            buf = `Detach this leash from ${some_mon_nam(mtmp, state)}`;
+        }
+        ia_addmenu(items, IA_APPLY_OBJ, 'a', buf);
+    } else if (otmp.otyp === SADDLE)
         ia_addmenu(items, IA_APPLY_OBJ, 'a',
             'Place this saddle on a pet');
     else if (otmp.otyp === MAGIC_WHISTLE || otmp.otyp === TIN_WHISTLE)

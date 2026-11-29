@@ -68,10 +68,12 @@ const HELP_REPLAY_DIGESTS = new Map(Object.entries({
     // Return screens now reflect wintty.c:docorner() clearing physical rows
     // and restoring them from display.c:row_refresh()'s current glyph buffer.
     option: ['337b45806ba106d8881e85c40f0b2f31997df2f4defbb719b07a4dd49787a54c', '8aba73df59ed89da83cd843fda37eceddbb325e8e6e77fe9c9a837cfa74afc27'],
-    extended: ['6c7d335c9c14d55e6fce889ef4b69b79f806da891054b5aafb7a298c131471e2', 'f2dd7afb6b140528e80002531f1c7a6a7c265da37c0713bb917978a7fbd81587'],
+    // extended and keys: Phase II recordings of these recipes match all 12
+    // screens; #redo and #undo add two rows to each list.
+    extended: ['db1c4f8994c558fa256e8bc7010d32468f91a3e140aec9de153bb697576d4f88', '30bc11418fe961f35091453277895011488ac457a8feff94c46d9ba49730d684'],
     controls: ['bcd7512fae63c8a3bf2cec7675982ed9874679b9a5690ed8008f651cc8ed7b68', '352687a17dba550e986b4ce382f7f3e902a4283e96c078d7e4c1c393a431a104'],
     contact: ['d2485ad1b76ad015f55e24eae39c19b40c42d023258db28f833a33898caa8747', 'ea518409b9490ca1b0f02dd5eb253714c9bc4f3f00dce35756be29e6b9f6d670'],
-    keys: ['f91592d4ebbdde75e9fbe68766542e25c980c07080083dcc45a4b2fa902a2a41', '7a44e5e23d43717a1cc05c7f3a96d6bcd553f20987bb1013d58ff103b73ea967'],
+    keys: ['72449a61de697aca6801190e547b86108982545c40becbc9e11b2ad439baff58', '7a44e5e23d43717a1cc05c7f3a96d6bcd553f20987bb1013d58ff103b73ea967'],
     // The corner help menu's dismissal also repairs through docorner(). Its
     // cl_end() changes only the stored color of the blank leading cells it
     // clears. The nested whatis menu then finds the top line TOPLINE_EMPTY,
@@ -303,9 +305,10 @@ test('the default key list preserves source sections and fixed-width rows',
             '        (also commands with no key assignment)',
             '',
         ]);
-        // The default non-debug list has 152 source-formatted rows, which the
-        // 23-line TTY pager divides across seven pages.
-        assert.equal(lines.length, 152);
+        // The default non-debug list has 154 source-formatted rows (with
+        // #redo and #undo), which the 23-line TTY pager divides across seven
+        // pages.
+        assert.equal(lines.length, 154);
         assert(lines.includes('Directional keys:'));
         assert(lines.includes('Menu control keys:'));
         assert(lines.includes('General commands:'));
@@ -381,8 +384,9 @@ test('the default extended-command list preserves source filtering and rows',
         const lines = extendedCommandListLines(game).map(({ text }) => text);
 
         // cmd.c doextlist() contributes two controls, one ordinary heading,
-        // 129 available non-debug rows, one separator, and two flag notes.
-        assert.equal(lines.length, 138);
+        // 131 available non-debug rows (with #redo and #undo), one
+        // separator, and two flag notes.
+        assert.equal(lines.length, 140);
         assert.deepEqual(lines.slice(0, 6), [
             'Extended Commands List',
             '',
@@ -422,10 +426,10 @@ test('the extended-command help target returns through the next command boundary
         assert.equal(game.context.pendingCommand, undefined);
         assert.equal(game.moves, baselineMoves);
         assert.equal(replay.getRngLog().length, baselineRng);
-        // Fresh C seed 481516 records startup, the help menu, six extended-
+        // Fresh C seed 481516 records startup, the help menu, seven extended-
         // command pages, the repaired map, and the final wait.
-        assert.equal(replay.getScreens().length, 11);
-        assert.equal(replay.getCursors().length, 11);
+        assert.equal(replay.getScreens().length, 12);
+        assert.equal(replay.getCursors().length, 12);
         assertHelpReplay(replay, 'extended');
     }));
 

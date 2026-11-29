@@ -18,7 +18,7 @@ import {
 } from './artifact.js';
 import { BUFSZ, BURN_OBJECT, COST_CONTENTS, CORPSTAT_FEMALE,
     CORPSTAT_GENDER, CORPSTAT_HISTORIC,
-    CORPSTAT_MALE, CORPSTAT_RANDOM, CXN_ARTICLE, CXN_NOCORPSE, CXN_NORMAL,
+    CORPSTAT_MALE, CORPSTAT_RANDOM, CXN_ADDGNDR, CXN_ARTICLE, CXN_NOCORPSE, CXN_NORMAL,
     CXN_NO_PFX, CXN_PFX_THE, CXN_SINGULAR, FEMALE, FM_FMON, ismnum,
     HAND, MV_KNOWS_EGG,
     MALE, NEUTRAL, NON_PM,
@@ -195,6 +195,7 @@ export function concatFormatNameBody(
 const DONAME_WITH_PRICE = 1;
 const DONAME_VAGUE_QUAN = 2;
 const DONAME_FOR_MENU = 4;
+const DONAME_FORCE_GENDER = 8; /* always add male or female */
 
 // C ref: objnam.c xcalled():558–572. JavaScript returns the appended buffer;
 // siz includes the terminating NUL, and only the user-supplied suffix truncates.
@@ -1436,6 +1437,7 @@ export function corpse_xname(otmp, adjective, cxn_flags, state = game) {
     let any_prefix = (cxn_flags & CXN_ARTICLE) !== 0;
     /* leave off suffix (do_name() appends "corpse" itself) */
     const omit_corpse = (cxn_flags & CXN_NOCORPSE) !== 0;
+    const gndr_prefix = (cxn_flags & CXN_ADDGNDR) !== 0;
     let possessive = false;
     const glob = otmp.otyp !== CORPSE && otmp.globby;
     let mnam;
@@ -1472,14 +1474,16 @@ export function corpse_xname(otmp, adjective, cxn_flags, state = game) {
     if (the_prefix)
         nambuf += 'the ';
 
+    const gndr = gndr_prefix && (otmp.spe & CORPSTAT_MALE) ? 'male '
+        : gndr_prefix && (otmp.spe & CORPSTAT_FEMALE) ? 'female ' : '';
     if (!adjective || adjective.length === 0) {
         /* normal case:  newt corpse */
-        nambuf += mnam;
+        nambuf += gndr + mnam;
     } else {
         /* adjective positioning depends upon format of monster name */
         nambuf += possessive
-            ? `${mnam} ${adjective}` /* Medusa's cursed partly eaten corpse */
-            : `${adjective} ${mnam}`; /* cursed partly eaten troll corpse */
+            ? `${mnam} ${gndr}${adjective}` /* Medusa's cursed partly eaten corpse */
+            : `${adjective} ${gndr}${mnam}`; /* cursed partly eaten troll corpse */
         /* in case adjective has a trailing space, squeeze it out */
         nambuf = mungspaces(nambuf);
         /* doname() might include a count in the adjective argument;
@@ -1922,8 +1926,18 @@ function doname_base(
                     ? String(quantity) : 'some') : '';
             const adjective = [countPrefix, ...modifiers].filter(Boolean)
                 .join(' ');
-            const corpseFlags = (quantity === 1 ? CXN_ARTICLE : 0)
+            let corpseFlags = (quantity === 1 ? CXN_ARTICLE : 0)
                 | CXN_NOCORPSE;
+            // check_for_puzzling_nonmerge() marked this letter.
+            const letter = obj.invlet ?? '';
+            const puzzidx = letter >= 'A' && letter <= 'Z'
+                ? letter.charCodeAt(0) - 65
+                : letter >= 'a' && letter <= 'z'
+                    ? letter.charCodeAt(0) - 97 + 26 : 52;
+            if ((donameFlags & DONAME_FORCE_GENDER) && puzzidx < 52
+                && state.gp?.puzzling_criteria === 411
+                && state.gp.puzzling_ilets?.[puzzidx])
+                corpseFlags |= CXN_ADDGNDR;
             // C stores corpse_xname() in prefix[] while bp remains xname()'s
             // separate "corpse" buffer, where later suffixes are bounded.
             corpsePrefix = `${corpse_xname(
@@ -2059,6 +2073,11 @@ function doname_base(
 // names and the existing separate corpse formatter.
 export function donameFresh(obj, state = game) {
     return doname_base(obj, 0, state);
+}
+
+// C ref: objnam.c doname_with_cgender() and doname_with_price_and_cgender().
+export function doname_with_cgender(obj, state = game, withPrice = false, options = {}) {
+    return doname_base(obj, DONAME_FORCE_GENDER | (withPrice ? DONAME_WITH_PRICE : 0), state, options);
 }
 
 // C ref: objnam.c doname_vague_quan(). Farlook keeps an unknown stack's

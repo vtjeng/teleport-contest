@@ -476,6 +476,7 @@ export const THEMEROOM_FILL_DEFINITIONS = Object.freeze([
     fillDefinition('ghost_of_an_adventurer', 'Ghost of an Adventurer'),
     fillDefinition('storeroom', 'Storeroom'),
     fillDefinition('teleportation_hub', 'Teleportation hub'),
+    fillDefinition('meat', 'Meat'),
 ]);
 
 export function is_themeroom_fill_eligible(definition, difficulty, room) {

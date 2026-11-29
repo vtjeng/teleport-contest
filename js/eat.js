@@ -1856,6 +1856,10 @@ export async function do_reset_eat(state = game, env = {}) {
 export function food_disappears(obj, state = game) {
     if (obj === state.context?.victual?.piece)
         state.context.victual = zero_victual_info();
+    if (obj === state.context?.tin?.tin) {
+        state.context.tin.tin = null;
+        state.context.tin.o_id = 0;
+    }
 }
 
 // C ref: eat.c recalc_wt() (291-306).
@@ -3548,10 +3552,8 @@ async function fprefx(otmp, state, env = {}) {
         } else if (otmp.otyp === APPLE && otmp.cursed
             && !Sleep_resistance(state.u)) {
             // C defers this flavor feedback to fpostfx().
-        } else if (otmp.otyp === APPLE) {
-            // The recorded reference compiles MACOS before the UNIX arm.
-            await message('Delicious!  Must be a Macintosh!', state);
-        } else if (otmp.otyp === PEAR) {
+        } else if (otmp.otyp === APPLE || otmp.otyp === PEAR) {
+            // The recorder's patch 008 compiles out the MACOS apple arm.
             if (!Hallucination(state.u)) await message('Core dumped.', state);
             else {
                 const roll = random.rnd(100);

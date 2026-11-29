@@ -367,9 +367,10 @@ test('container display naming retains source trap and fallback semantics', () =
         'an empty trapped locked chest');
     assert.equal(inventoryDisplay.cinv_ansimpleoname(chest, state), 'a chest');
     chest.tknown = true;
-    // Modern doname already includes the known trap; invent.c still inserts
-    // another one. The independent trapped-box C recording confirms both.
-    assert.match(inventoryDisplay.cinv_doname(chest, state), /trapped trapped/);
+    // doname() already includes the known trap, and f08b2abe cinv_doname()
+    // no longer inserts a second one.
+    assert.doesNotMatch(inventoryDisplay.cinv_doname(chest, state), /trapped trapped/);
+    assert.match(inventoryDisplay.cinv_doname(chest, state), /trapped/);
     chest.otrapped = false;
     assert.equal(inventoryDisplay.cinv_doname(chest, state),
         'an empty locked chest');

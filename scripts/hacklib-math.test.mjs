@@ -5,7 +5,15 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { isqrt, strncmpi } from '../js/hacklib.js';
+import { is_in_usignarr, isqrt, strncmpi } from '../js/hacklib.js';
+
+test('is_in_usignarr searches only the first arrlen entries', () => {
+    // hacklib.c is_in_usignarr() loops i < arrlen: 7 sits at index 2, so a
+    // length of 3 finds it and a length of 2 does not; 9 is absent.
+    assert.equal(is_in_usignarr(7, [4, 5, 7], 3), true);
+    assert.equal(is_in_usignarr(7, [4, 5, 7], 2), false);
+    assert.equal(is_in_usignarr(9, [4, 5, 7], 3), false);
+});
 
 test('isqrt truncates the square root toward zero', () => {
     // hacklib.c isqrt() subtracts 1, 3, 5, ... while the remainder allows it,

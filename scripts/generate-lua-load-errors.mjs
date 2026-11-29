@@ -32,7 +32,6 @@ import { fileURLToPath } from 'node:url';
 
 const PROJECT_ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 const OUTPUT_PATH = join(PROJECT_ROOT, 'js', 'lua_load_errors_data.js');
-const LUA_VERSION = '5.4.8';
 
 // The install's non-Lua files whose contents the install fixes. Excluded:
 // the game-written files (livelog, logfile, perm, record, xlogfile), whose
@@ -102,8 +101,10 @@ function recorderPaths() {
         ?? join(PROJECT_ROOT, 'nethack-c', 'recorder');
     const paths = {
         install: join(recorder, 'install', 'games', 'lib', 'nethackdir'),
-        include: join(recorder, 'lib', `lua-${LUA_VERSION}`, 'src'),
-        library: join(recorder, 'lib', 'lua', `liblua-${LUA_VERSION}.a`),
+        // The reference source carries Lua in nhlua/lua, which the main
+        // build compiles into libnhlua.a.
+        include: join(recorder, 'nhlua', 'lua', 'src'),
+        library: join(recorder, 'nhlua', 'lua', 'src', 'libnhlua.a'),
     };
     for (const path of Object.values(paths)) {
         if (!existsSync(path)) {

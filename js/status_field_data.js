@@ -96,7 +96,7 @@ export const STATUS_FIELDS = Object.freeze([
         "key": "experience-level",
         "type": 4,
         "fld": 13,
-        "idxmax": 21
+        "idxmax": 13
     },
     {
         "name": "armor-class",
@@ -162,13 +162,6 @@ export const STATUS_FIELDS = Object.freeze([
         "idxmax": -1
     },
     {
-        "name": "version",
-        "key": "version",
-        "type": 15,
-        "fld": 26,
-        "idxmax": -1
-    },
-    {
         "name": "weapon",
         "key": "weapon",
         "type": 15,
@@ -187,6 +180,13 @@ export const STATUS_FIELDS = Object.freeze([
         "key": "terrain",
         "type": 15,
         "fld": 25,
+        "idxmax": -1
+    },
+    {
+        "name": "version",
+        "key": "version",
+        "type": 15,
+        "fld": 26,
         "idxmax": -1
     }
 ].map(Object.freeze));

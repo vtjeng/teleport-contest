@@ -2662,6 +2662,9 @@ export async function dogenocided(state = game, options = {}) {
 export async function doborn(state = game,
                               { displayTextWindow = displayTtyTextWindow } = {}) {
     const lines = [{ text: 'died born' }];
+    const row = (died, born, marker, name) => (
+        `${String(died).padStart(4)} ${String(born).padStart(4)} ${marker} ${name.padEnd(30)}`);
+    let nborn = 0, ndied = 0;
     const mvitals = monsterVitals(state);
     for (let index = LOW_PM; index < NUMMONS; ++index) {
         const vital = mvitals[index];
@@ -2672,10 +2675,13 @@ export async function doborn(state = game,
         const marker = gone === G_EXTINCT ? 'E'
             : gone === G_GENOD ? 'G' : gone ? 'X' : ' ';
         const name = state.mons[index].pmnames[NEUTRAL];
-        lines.push({ text: `${String(died).padStart(4)} ${String(born).padStart(4)} ${marker} ${name.padEnd(30)}` });
+        lines.push({ text: row(died, born, marker, name) });
+        nborn += born;
+        ndied += died;
     }
     lines.push({ text: '' });
-    // C formats the accumulated totals into buf but never puts that line.
+    // f08b2abe puts the totals line.
+    lines.push({ text: row(ndied, nborn, ' ', '') });
     await displayTextWindow(state, lines);
     return ECMD_OK;
 }

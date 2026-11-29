@@ -1,6 +1,7 @@
 // cmd.js -- Command parsing, dispatch, and movement intent.
 // C refs: cmd.c get_count(), parse(), rhack(), set_move_cmd().
 
+import { extension_hook, has_extension_listeners } from './extensions.js';
 import {
     bindingAt,
     cmd_from_func,
@@ -430,7 +431,7 @@ import { set_uinwater } from './hack.js';
 import { GLYPH_UNEXPLORED_OFF } from './glyph_offsets.js';
 import { canspotmon } from './display.js';
 import {
-    Sick, Slimed, Stoned, Strangled, Punished,
+    Sick, Slimed, Stoned, Strangled, Punished, Jumping,
 } from './youprop.js';
 
 export const MAX_COMMAND_COUNT = 32767;
@@ -1502,7 +1503,9 @@ export function extendedCommandListLines(state = game, {
                 headingAdded = true;
             }
             const flagText = doc_extcmd_flagstr(entry, flags, state);
-            lines.push({ text: ` ${entry.ef_txt.padEnd(14)} ${flagText.padStart(4)} ${description}` });
+            lines.push({ text: state.iflags?.menu_tab_sep
+                ? ` ${entry.ef_txt}\t${flagText}\t${description}`
+                : ` ${entry.ef_txt.padEnd(14)} ${flagText.padStart(4)} ${description}` });
             ++count;
         }
         if (count) lines.push({ text: '' });
@@ -4388,7 +4391,7 @@ export function mcmd_addmenu(win, act, txt) {
     return item;
 }
 
-// C ref: cmd.c enum menucmd (4378-4414). Keep the numeric order because the
+// C ref: cmd.c enum menucmd (4402-4442). Keep the numeric order because the
 // menu stores the action integer and selects it after the menu window closes.
 export const MCMD = Object.freeze({
     NOTHING: 0,
@@ -4421,13 +4424,18 @@ export const MCMD = Object.freeze({
     REST: 27,
     LOOK_HERE: 28,
     LOOK_AT: 29,
-    ATTACK_NEXT2U: 30,
-    UNTRAP_HERE: 31,
-    OFFER: 32,
-    INVENTORY: 33,
-    CAST_SPELL: 34,
-    THROW_OBJ: 35,
-    TRAVEL: 36,
+    PRAY: 30,
+    ENGRAVE: 31,
+    ATTRIBUTES: 32,
+    PREVIOUS_MESSAGES: 33,
+    ATTACK_NEXT2U: 34,
+    UNTRAP_HERE: 35,
+    OFFER: 36,
+    INVENTORY: 37,
+    CAST_SPELL: 38,
+    JUMP: 39,
+    THROW_OBJ: 40,
+    TRAVEL: 41,
 });
 
 function tileAt(x, y, state) {
@@ -4518,12 +4526,17 @@ export function there_cmd_menu_self(win, x, y, act, state = game) {
     add(MCMD.REST, 'Rest one turn');
     add(MCMD.SEARCH, 'Search around you');
     add(MCMD.LOOK_HERE, 'Look at what is here');
+    add(MCMD.PRAY, 'Pray here');
+    add(MCMD.ENGRAVE, 'Engrave here');
+    add(MCMD.ATTRIBUTES, 'View attributes');
+    add(MCMD.PREVIOUS_MESSAGES, 'Access memories');
     if (num_spells(state) > 0) add(MCMD.CAST_SPELL, 'Cast a spell');
 
     const trap = t_at(x, y, state);
     if (trap?.tseen && trap.ttyp !== VIBRATING_SQUARE) {
         add(MCMD.UNTRAP_HERE, 'Attempt to disarm trap');
     }
+    if (Jumping(state.u)) add(MCMD.JUMP, 'Jump');
     return K;
 }
 
@@ -4716,7 +4729,7 @@ export function act_on_act(act, dx, dy, state = game) {
         queueHandler('doeat', state);
         cmdq_add_key(CQ_CANNED, 'y'.charCodeAt(0), state);
         break;
-    case MCMD.DROP: queueHandler('dodrop', state); break;
+    case MCMD.DROP: queueHandler('doddrop', state); break;
     case MCMD.INVENTORY: queueHandler('ddoinv', state); break;
     case MCMD.REST: queueHandler('donull', state); break;
     case MCMD.LOOK_HERE: queueHandler('dolook', state); break;
@@ -4726,7 +4739,13 @@ export function act_on_act(act, dx, dy, state = game) {
         break;
     case MCMD.UNTRAP_HERE: queueHandler('dountrap', state); cmdq_add_dir(CQ_CANNED, 0, 0, 1, state); break;
     case MCMD.OFFER: queueHandler('dosacrifice', state); cmdq_add_userinput(CQ_CANNED, state); break;
+    case MCMD.PRAY: queueHandler('dopray', state); break;
+    case MCMD.ENGRAVE: queueHandler('doengrave', state); break;
+    case MCMD.ATTRIBUTES: queueHandler('doattributes', state); break;
+    // C('p'), control-P.
+    case MCMD.PREVIOUS_MESSAGES: cmdq_add_key(CQ_CANNED, 0x10, state); break;
     case MCMD.CAST_SPELL: queueHandler('docast', state); break;
+    case MCMD.JUMP: queueHandler('dojump', state); break;
     default: break;
     }
 }
@@ -4883,10 +4902,19 @@ const TUTORIAL_BLACKLIST_COMMANDS = new Set(['save']);
 // dropped every WIZMODECMD row for a hero who is not in debug mode; rhack()'s
 // own can_do_extcmd() call below is what reaches it, for a hero who presses
 // the key such a row is bound to.
+//
+// phase2/extensions/API.md, `cmd_before`: the extension listeners come
+// next, asked with the row's name. A `false` vetoes the command like the
+// callbacks' refusal; `"handled"` is answered as it is, and the callers
+// skip the command's function and spend one turn (ECMD_TIME).
 async function can_do_extcmd(entry, state) {
     if (state.tutorialCallbacks?.cmd_before
         && TUTORIAL_BLACKLIST_COMMANDS.has(entry.ef_txt))
         return false;
+    if (has_extension_listeners('cmd_before', state)) {
+        const answer = await extension_hook('cmd_before', entry.ef_txt, state);
+        if (answer === false || answer === 'handled') return answer;
+    }
     if (!state.wizard && (entry.flags & WIZMODECMD)) {
         await ttyPline(`Unavailable command '${entry.ef_txt}'.`, state);
         return false;
@@ -4949,7 +4977,13 @@ function setCommandBinding(key, state) {
 // produce, and which rhack()'s no-row arm below refuses.
 async function rhackCanDoExtcmd(command, state) {
     const entry = EXTCMD_BY_NAME.get(command);
-    if (entry && !await can_do_extcmd(entry, state)) {
+    const allowed = entry ? await can_do_extcmd(entry, state) : true;
+    if (allowed === 'handled') {
+        // An extension handled the command: one turn, as ECMD_TIME.
+        rhackResultTail(ECMD_TIME, state, entry.ef_funct);
+        return false;
+    }
+    if (!allowed) {
         resetCommandVars(state);
         return false;
     }
@@ -5318,7 +5352,14 @@ async function doextcmd(key, state, onSelectedEntry = null) {
         if (idx < 0) return ECMD_OK; /* quit */
 
         const entry = extcmdlist[idx];
-        if (!await can_do_extcmd(entry, state)) return ECMD_OK;
+        const allowed = await can_do_extcmd(entry, state);
+        if (allowed === 'handled') {
+            // An extension handled the named command: it is recorded as
+            // the one that ran (ge.ext_tlist) and takes one turn.
+            if (onSelectedEntry) onSelectedEntry(entry);
+            return ECMD_TIME;
+        }
+        if (!allowed) return ECMD_OK;
         if (state.iflags.menu_requested && !accept_menu_prefix(entry)) {
             const prefix = keyForCommand(commandBindings(state), 'reqmenu');
             await ttyPline(

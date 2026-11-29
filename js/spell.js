@@ -190,7 +190,6 @@ import { iter_mons_async, wakeup, xkilled } from './mon.js';
 import { monflee, monfleeMessage, youHear } from './monmove.js';
 import { noveltitle, hcolor, hliquid, mon_nam, Monnam } from './do_name.js';
 import { find_ac } from './u_init_inventory_attrs.js';
-import { note_unported } from './unported.js';
 // C spell.c:spelleffects() passes scroll-duplicate fake spellbooks to
 // read.c:seffects(). read.js imports study_book() from this module; both
 // bindings are used only inside function bodies, so the cycle is deferred
@@ -781,8 +780,10 @@ export async function learn(state = game, env = {}) {
     const random = randomSource(env);
     const spbook = state.context?.spbook ?? {};
     const book = spbook.book;
+    // the book can be destroyed mid-study without interrupting the hero
     if (!book) {
-        if (state === game) note_unported('pline.c impossible');
+        spbook.delay = 0;
+        spbook.o_id = 0;
         return 0;
     }
 

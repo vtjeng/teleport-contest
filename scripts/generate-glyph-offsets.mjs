@@ -25,7 +25,7 @@ const PROJECT_ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 const UPSTREAM_ROOT = join(PROJECT_ROOT, 'nethack-c', 'upstream');
 const SOURCE_PATH = join(UPSTREAM_ROOT, 'include', 'display.h');
 const OUTPUT_PATH = join(PROJECT_ROOT, 'js', 'glyph_offsets.js');
-const PINNED_REVISION = '16ff59115315917b93185d026aeefea06db9b0f4';
+const PINNED_REVISION = 'f08b2abe387955a52602b0e2e9495f402bd9b703';
 
 // Where each non-S_* identifier the enum names is exported from. An identifier
 // that no listed module exports fails generation. NUM_ZAP is display.h's own

@@ -2,7 +2,7 @@
 // C refs: include/monst.h struct monst, decl.c zeromonst, rm.h m_at(), and
 // steed.c place_monster(). Species records remain in monsters.js.
 
-import { MON_FLOOR } from './const.js';
+import { MON_FLOOR, MON_OFF_MAP_BITS } from './const.js';
 import { isok } from './cmd_isok.js';
 import { describe_level } from './display.js';
 import { minimal_monnam } from './do_name.js';
@@ -135,7 +135,9 @@ function* place_monster_steps(mon, x, y, state) {
     mon.mx = x;
     mon.my = y;
     grid[x][y] = mon;
-    mon.mstate = MON_FLOOR;
+    // keep the bits that do not mean off the map (MON_OBLITERATE,
+    // MON_STILL_ARRIVING)
+    mon.mstate &= ~MON_OFF_MAP_BITS;
 }
 
 // place_monster() for a caller that cannot wait: sync_impossible() queues

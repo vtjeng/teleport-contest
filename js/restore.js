@@ -10,7 +10,6 @@
 // reconstruction (docrt, bot) and the welcome-back message follow in the
 // caller (jsmain.js).
 
-import { push_front } from './hacklib.js';
 import { cliparound, tty_clear_base_window, tty_putstr_base } from './wintty.js';
 import { rest_regions, rest_saved_level_regions } from './region.js';
 import { installLevel, newsym } from './display.js';
@@ -237,8 +236,8 @@ export function rest_push_each(saved, push, link = 'next') {
 
 // C ref: restore.c rest_stairs(). Frees the current list, then adds each
 // saved stairway in the order save_stairs() wrote it, head first. Because
-// stairway_add() pushes onto the head, the restored list is in reverse order,
-// as in C. stairway_add() clears u_traversed, so the saved value is copied
+// stairway_add() pushes onto the head, f08b2abe then reverses the list once,
+// so it keeps the saved order. stairway_add() clears u_traversed, so the saved value is copied
 // back afterwards. C saves a same-dungeon tolev relative to the level
 // (save.c save_stairs()). The port's own level snapshots keep it absolute;
 // a bones snapshot keeps it relative, and its reader passes `relativeTo`,
@@ -251,12 +250,19 @@ export function rest_stairs(saved, state, relativeTo = null) {
         const newst = stairway_at(stway.sx, stway.sy, state);
         if (newst) newst.u_traversed = stway.u_traversed;
     });
+    let sprev = null;
+    for (let scur = state.stairs, snxt; scur; scur = snxt) {
+        snxt = scur.next;
+        scur.next = sprev;
+        sprev = scur;
+    }
+    state.stairs = sprev;
 }
 
-// C ref: restore.c getlev() 1149-1163. getlev() reads each trap that
+// C ref: restore.c getlev() 1190-1227. getlev() reads each trap that
 // savetrapchn() wrote, head first, and pushes it onto the front of
-// gf.ftrap, so the restored chain is the reverse of the one savelev()
-// wrote. level.traps holds the gf.ftrap chain head first (trap.js
+// gf.ftrap, then (f08b2abe) reverses the chain once, so it keeps the order
+// savelev() wrote. level.traps holds the gf.ftrap chain head first (trap.js
 // maketrap() unshifts). #wizwhere's portal report and every other gf.ftrap
 // walk read this order. C saves a same-dungeon trap->dst relative to the
 // level (save.c savetrapchn()); as for rest_stairs(), only a bones snapshot
@@ -267,7 +273,7 @@ export function rest_traps(level, relativeTo = null) {
     level.traps = [];
     rest_push_each(saved, (trap) => {
         if (trap.dst) trap.dst = absolute_dest(trap.dst, relativeTo);
-        push_front(level.traps, trap);
+        level.traps.push(trap);
     });
 }
 
@@ -435,9 +441,8 @@ export async function dorestore(state = game) {
     restoreLevelAt(state.level);
     // C ref: restore.c getlev():1132 rest_rooms().
     rest_rooms(state);
-    // C ref: restore.c getlev():1149-1163, which dorecover() reaches for the
-    // hero's level. The other levels' chains are reversed twice, once by
-    // dosave0()'s getlev() and once by dorecover()'s, so they keep their order.
+    // C ref: restore.c getlev():1190-1227, which dorecover() reaches for the
+    // hero's level; every getlev() keeps the saved order.
     rest_traps(state.level);
     // C ref: restore.c getlev():1225 rest_regions(). The game state and the
     // regions were saved on the same turn, so only regions whose time had
@@ -1120,9 +1125,8 @@ export async function getlev(ledger, state = game) {
     installLevel(snapshot.level, state);
     // restore.c:1105-1108 reads svl.lastseentyp[][] by value.
     state.lastseentyp = copy_lastseentyp_grid(snapshot.lastseentyp);
-    // C ref: restore.c getlev():1113 rest_stairs(). Each save and restore
-    // reverses the stairway list, which makemon_rnd_goodpos()'s stair
-    // fallback walks in order.
+    // C ref: restore.c getlev():1113 rest_stairs(), which keeps the saved
+    // order that makemon_rnd_goodpos()'s stair fallback walks.
     rest_stairs(snapshot.stairs, state);
     // C ref: restore.c getlev():1174 rest_engravings().
     rest_engravings(snapshot.head_engr, state);
@@ -1201,8 +1205,11 @@ export async function getlev(ledger, state = game) {
         // C ref: restore.c:1200-1201. Skip catch-up if dlevel is 0 or
         // restoring == REST_LEVELS (neither applies here).
 
-        // C ref: restore.c:1212-1213. Non-ghostly elapsed-time catch-up.
+        // C ref: restore.c:1286-1291. Non-ghostly elapsed-time catch-up;
+        // restmon() based a pet's hunger on now, so f08b2abe takes the time
+        // away back off it.
         if (elapsed > 0) {
+            if (mtmp.mextra?.edog) mtmp.mextra.edog.hungrytime -= elapsed;
             await printQueued(mon_catchup_elapsed_time(mtmp, elapsed, { state }));
         }
 

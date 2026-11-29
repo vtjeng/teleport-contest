@@ -1112,7 +1112,13 @@ function shrine_pos(roomno, state, random) {
     let deltaY = troom.hy - troom.ly;
     let y = troom.ly + Math.trunc(deltaY / 2);
     if ((deltaY % 2) && random.rn2(2)) y++;
-    return { x, y };
+    const buf = { x, y };
+    // irregular room or the location is blocked
+    const loc = state.level.at(x, y);
+    if (roomno !== loc.roomno
+        || (loc.typ !== ROOM && loc.typ !== ICE && loc.typ !== CLOUD))
+        somexyspace(troom, buf, { state, random });
+    return buf;
 }
 
 // C ref: mkroom.c mktemple(). Picks an ordinary room, marks it as a temple,

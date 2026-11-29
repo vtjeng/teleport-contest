@@ -61,6 +61,7 @@ import {
 } from './display.js';
 import {
     noit_Monnam,
+    noit_or_your_Monnam,
     pmname,
     Monnam,
     y_monnam,
@@ -575,7 +576,8 @@ export async function dog_eat(mtmp, obj, x, y, devour, rawEnv = {}) {
             : `${devour ? 'devours' : 'eats'} ${objName}`;
         await message(
             messageAt(
-                `${noit_Monnam(mtmp, state, rawEnv)}`
+                `${(devour && !tunnels(mtmp.data) ? noit_or_your_Monnam
+                    : noit_Monnam)(mtmp, state, rawEnv)}`
                 + ` ${action}.`,
                 mtmp.mx,
                 mtmp.my,

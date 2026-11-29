@@ -678,7 +678,8 @@ export async function gd_move(grd, env = {}) {
                 await gd_letknow(grd, state, gdEnv);
                 return -1;
             } else {
-                if (!Deaf(state.u)) {
+                if (!Deaf(state.u)
+                    && dist2(state.u.ux, state.u.uy, grd.mx, grd.my) <= 10 * 10) {
                     await message('"Well, begone."', state, gdEnv);
                 }
                 egrd.gddone = 1;

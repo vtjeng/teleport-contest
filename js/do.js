@@ -7,6 +7,9 @@
 // questpgr.c deliver_splev_message().
 
 import {
+    clear_extension_reflections, extension_hook, has_extension_listeners,
+} from './extensions.js';
+import {
     ALL_FINISHED,
     ALL_TYPES,
     ALL_TYPES_SELECTED,
@@ -256,7 +259,7 @@ import { dmonsfree, makemon_runtime } from './makemon_create.js';
 import { fumaroles, movebubbles } from './mkmaze.js';
 import {
     healmon, kill_genocided_monsters, m_in_air, m_into_limbo, mnexto, mondied, newcham, pm_to_cham, set_ustuck,
-    iter_mons, wake_nearto, zombie_form,
+    iter_mons, maybe_set_terrain_effects, wake_nearto, zombie_form,
 } from './mon.js';
 import { m_at } from './monst.js';
 import { gulp_blnd_check } from './mhitu.js';
@@ -475,6 +478,7 @@ export async function revive_corpse(corpse, state = game, rawEnv = {}) {
             await message(`${name} ${canseemon(monster, state)
                 ? 'rises from the dead' : 'disappears'}${effect}!`, state, env);
         }
+        maybe_set_terrain_effects(monster, null, state);
         break;
     case OBJ_MINVENT:
         if (cansee(monster.mx, monster.my, state)) {
@@ -2662,6 +2666,15 @@ export async function goto_level(
     // do.c:1586-1591 runs the NHCB_LVL_LEAVE Lua callback. No file under
     // nethack-c/upstream/dat/ registers one, so nhcb_counts[] is zero for
     // every level this port loads and the block is dead.
+    // phase2/extensions/API.md, `level_leave`: the extension listeners run
+    // here, on the old level, and then the level's reflection overlays
+    // (`reflectionState`) are cleared.
+    if (has_extension_listeners('level_leave', state)) {
+        await extension_hook('level_leave', undefined, state);
+        clear_extension_reflections(state);
+    }
+    // The level being left, for the level_travel listeners.
+    const extensionFrom = { dnum: u.uz.dnum, dlevel: u.uz.dlevel };
 
     // do.c:1593-1595 restores punishment before saving the old level.
     if (u.utrap && u.utraptype === TT_BURIEDBALL) {
@@ -3149,6 +3162,16 @@ export async function goto_level(
     }
 
     await pickup(1, state);
+    // phase2/extensions/API.md, `level_travel`: at the end of goto_level()
+    // when the game goes on; deferred_goto() then applies api.transfer()'s
+    // landing and message.
+    if (has_extension_listeners('level_travel', state) && !state.program_state?.gameover) {
+        await extension_hook('level_travel', {
+            from: extensionFrom,
+            to: { dnum: u.uz.dnum, dlevel: u.uz.dlevel, x: u.ux, y: u.uy },
+            new_level: isNew,
+        }, state);
+    }
 }
 
 // C ref: do.c save_currentstate() (INSURANCE). The checkpoint writes the

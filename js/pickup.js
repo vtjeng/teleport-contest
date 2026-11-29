@@ -192,7 +192,6 @@ import {
     look_here,
     money_cnt,
     nxtobj,
-    obj_here,
     obj_extract_self,
     obfree,
     preflight_addinv_sequence,
@@ -207,6 +206,7 @@ import {
     feel_cockatrice,
     useup,
     will_feel_cockatrice,
+    check_for_puzzling_nonmerge,
 } from './invent.js';
 import {
     bigmonst, hides_under, is_rider, nohands, nolimbs, notake,
@@ -246,7 +246,7 @@ import { PM_CLERIC, PM_HOUSECAT, PM_ICE_TROLL, PM_STONE_GOLEM } from './monsters
 import { hideunder } from './mon.js';
 import {
     an, ansimpleoname, corpse_xname, Doname2, killer_xname, Tobjnam, Yname2,
-    Ysimple_name2, donameFresh, doname_with_price,
+    Ysimple_name2, donameFresh, doname_with_price, doname_with_cgender,
     otense, safe_qbuf, the, The, thesimpleoname, vtense, xnameFresh, yname,
     ysimple_name,
 } from './objnam.js';
@@ -671,6 +671,7 @@ export async function query_objlist(
         return { n: 1, pick_list };
     }
 
+    const puzzling_count = check_for_puzzling_nonmerge(olist, state);
     const sorted = (qflags & INVORDER_SORT) !== 0;
     const sortflags = query_objlist_sortflags(qflags, state);
     // C's sortloot() calls allow() while it builds the temporary Loot array.
@@ -744,7 +745,9 @@ export async function query_objlist(
                 groupSelector,
                 // C always uses this naming mode, even without a shop quote.
                 // It also controls joining wizard weight into parentheses.
-                label: doname_with_price(curr, state, { currencyName: currency }),
+                label: puzzling_count
+                    ? doname_with_cgender(curr, state, true, { currencyName: currency })
+                    : doname_with_price(curr, state, { currencyName: currency }),
                 value: curr,
                 glyphInfo,
             });
@@ -1105,6 +1108,8 @@ export function autopick_testobj(otmp, calc_costly, state = game) {
     // An unpaid object on a costly square is never autopicked, including when
     // one of the lost-object options would otherwise override the filters.
     if (autopickCostly && !otmp.no_charge) return false;
+    // or if it's in use, such as a bag of holding blowing up
+    if (otmp.in_use) return false;
 
     // pickup_thrown/pickup_stolen/nopick_dropped override pickup_types and
     // exceptions, in this order, exactly as pickup.c does.
@@ -3132,6 +3137,8 @@ async function in_container(obj, state) {
         );
         if (wasUnpaid)
             await addtobill(obj, false, false, true, state);
+        // Keep the bag where it is until it's used up below.
+        state.gc.current_container.in_use = 1;
         if (obj.otyp === BAG_OF_HOLDING)
             await do_boh_explosion(
                 obj,
@@ -3152,16 +3159,10 @@ async function in_container(obj, state) {
         }
         await do_boh_explosion(state.gc.current_container, floor_container,
             state);
-        // pickup.c:2686-2691 looks for a floor container at the hero's
-        // square, where doloot_core() found it.
+        // The blast may have moved the hero off the bag's spot.
         if (!floor_container) {
             await useup(state.gc.current_container, { state });
-        } else if (obj_here(
-            state.gc.current_container,
-            state.u.ux,
-            state.u.uy,
-            state,
-        )) {
+        } else if (state.gc.current_container.where === OBJ_FLOOR) {
             await useupf(
                 state.gc.current_container,
                 state.gc.current_container.quan,
@@ -3591,9 +3592,11 @@ async function doloot_core(state) {
             for (let cobj = state.level.objects[cc.x][cc.y]; cobj;
                 cobj = cobj.nexthere) {
                 if (isContainer(cobj)) {
+                    const glyphInfo = obj_to_glyph(cobj, state);
                     items.push({
                         label: donameFresh(cobj, state),
                         value: cobj,
+                        glyphInfo,
                     });
                 }
             }
@@ -3890,54 +3893,56 @@ const TIPCHECK_EMPTY = TIPCHECK_CANNOT + 1;
 // "on the floor" in the target-selection menu.
 const FLOOR_TARGET = Symbol('tipcontainer_floor');
 
-// C ref: pickup.c tipcontainer_gettarget() (3870-3948). Asks the player
+// C ref: pickup.c tipcontainer_gettarget() (3905-4017). Asks the player
 // where to tip the container contents: on the floor (preselected) or into
-// a carried container.
+// a carried container. Pass 0 counts the eligible carried targets; with
+// none, no menu is shown and the contents go on the floor. With
+// `onlyCount`, it returns that count without a menu.
 //
 // Returns { target, cancelled }. target is null for "on the floor" or an
 // object for a carried container; cancelled is true when the user pressed
 // Escape.
-async function tipcontainer_gettarget(box, state) {
-    const items = [];
-
-    // pickup.c:3903-3905. "on the floor", preselected.
-    items.push({
-        selector: '-',
-        label: 'on the floor',
-        value: FLOOR_TARGET,
-        selected: true,
-    });
-
-    // pickup.c:3906. Blank separator.
-    items.push('');
-
-    // pickup.c:3908-3928. Inventory containers, excluding the box itself
-    // and known bags of tricks.
-    let n_conts = 0;
-    let hands_available = true;
-    for (let otmp = state.invent; otmp; otmp = otmp.nobj) {
-        if (otmp === box) continue;
-        if (!isContainer(otmp)) continue;
-        if (otmp.otyp === BAG_OF_TRICKS && otmp.dknown
-            && state.objects[otmp.otyp].oc_name_known) continue;
-        if (!n_conts++) hands_available = await u_handsy(state);
-        const exclude_it = !hands_available
-            || (otmp.olocked && otmp.lknown);
-        if (exclude_it) {
-            // pickup.c:3924-3927. Indented, no selector, unselectable.
-            items.push({
-                label: `    ${donameFresh(otmp, state)}`,
-            });
-        } else {
-            items.push({
-                selector: otmp.invlet,
-                label: donameFresh(otmp, state),
-                value: otmp,
-            });
+async function tipcontainer_gettarget(box, state, onlyCount = false) {
+    let items = [];
+    let count_tiptargets = 0;
+    for (let looppass = 0; looppass < 2; looppass++) {
+        if (looppass === 1) {
+            if (onlyCount) return count_tiptargets;
+            // Nothing but the floor.
+            if (count_tiptargets === 0) return { target: null, cancelled: false };
+            items = [{
+                selector: '-',
+                label: `on the ${surface(state.u.ux, state.u.uy, state)}`,
+                value: FLOOR_TARGET,
+                selected: true,
+            }, ''];
+        }
+        // Inventory containers, excluding the box itself and known bags of
+        // tricks.
+        let n_conts = 0;
+        let hands_available = true;
+        for (let otmp = state.invent; otmp; otmp = otmp.nobj) {
+            if (otmp === box) continue;
+            if (!isContainer(otmp)) continue;
+            if (otmp.otyp === BAG_OF_TRICKS && otmp.dknown
+                && state.objects[otmp.otyp].oc_name_known) continue;
+            if (!n_conts++) hands_available = await u_handsy(state);
+            const exclude_it = !hands_available
+                || (otmp.olocked && otmp.lknown);
+            if (looppass === 0) {
+                if (!exclude_it) count_tiptargets++;
+            } else {
+                // An excluded container is indented, with no selector.
+                const label = `${exclude_it ? '    ' : ''}${donameFresh(otmp, state)}`;
+                items.push({
+                    ...(exclude_it ? {} : { selector: otmp.invlet, value: otmp }),
+                    label,
+                    glyphInfo: obj_to_glyph(otmp, state),
+                });
+            }
         }
     }
 
-    // pickup.c:3930-3933. Present the menu.
     const title =
         `Where to tip the contents of ${donameFresh(box, state)}`;
     const result = await select_menu(state, {
@@ -3952,7 +3957,6 @@ async function tipcontainer_gettarget(box, state) {
         cancelValue: null,
     });
 
-    // pickup.c:3936-3947. Interpret the result.
     if (result === null) {
         return { target: null, cancelled: true };
     }
@@ -4165,6 +4169,8 @@ async function tipcontainer(box, state) {
                     + `by a magical explosion!`,
                     state,
                 );
+                /* keep the bag until it's used up below */
+                targetbox.in_use = 1;
                 if (otmp.otyp === BAG_OF_HOLDING)
                     await do_boh_explosion(otmp, !srcheld, state);
                 obfree(otmp, null, { state });
@@ -4245,7 +4251,8 @@ async function choose_tip_container_menu(state) {
         obj = obj.nexthere) {
         if (!isContainer(obj)) continue;
         ++count;
-        items.push({ label: donameFresh(obj, state), value: obj });
+        const glyphInfo = obj_to_glyph(obj, state);
+        items.push({ label: donameFresh(obj, state), value: obj, glyphInfo });
     }
 
     if (state.invent) {
@@ -4307,8 +4314,14 @@ export async function dotip(state = game) {
                     if (!isContainer(cobj))
                         cobj = nobj;
                     else {
+                        // With no carried target the prompt names the
+                        // surface the contents will land on.
+                        const targets = await tipcontainer_gettarget(
+                            cobj, state, true,
+                        );
                         const qbuf = safe_qbuf(
-                            'There is ', ' here, tip it?', cobj,
+                            'There is ', ` here, tip it${targets
+                                ? '' : ` onto the ${surface(cobj.ox, cobj.oy, state)}`}?`, cobj,
                             (o, s) => donameFresh(o, s), null, 'container',
                             state,
                         );

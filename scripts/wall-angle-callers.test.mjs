@@ -97,6 +97,9 @@ const ALLOWED = {
     'getpos.js | gloc_filter_floodfill | back_to_glyph': [1,
         'the getpos area filter (getloc_filter=area) floods through a '
         + 'synchronous selection callback; a known gap'],
+    'extension_api.js | described_presentation | back_to_glyph': [1,
+        'show_glyph() is synchronous, and an extension map description '
+        + 'applies only while the drawn glyph is back_to_glyph()\'s; a known gap'],
     'sp_lev.js | flip_visuals | back_to_glyph': [1,
         'flip_level() is synchronous; #wizfliplevel after such a '
         + '#wizloadlua reaches it; a known gap'],

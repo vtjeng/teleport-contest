@@ -1,0 +1,519 @@
+# Synthetic test cases
+
+These tools generate games, record them with the Phase II C recorder, replay
+each recording through the port, and tally what matched. A mismatch points at
+behavior the fixed sessions and recipes do not show. A generated batch is test
+data: fix each mismatch from the C source or the kit's specifications, never
+by special-casing a game (AGENTS.md, "Synthetic test cases").
+
+The tools were written during Phase I as untracked files under
+`.cache/c-diff-b*/tools/` and `.cache/bot2/tools/`, and were moved here on
+28 November 2026. Each generator is named for the behavior its games
+exercise. The Phase I batch number survives only as provenance, in
+`batches.json` and in "Generators and the batches they produced" below.
+
+## Batch runs
+
+Run every command from a batch directory of your own, such as
+`.cache/synth/<name>/` in this checkout; git ignores `.cache/`. The tools
+resolve `--games`, `--results` and `--out` against that directory (or
+`SYNTH_DIR`) and write `recipes/`, `recordings/`, `tmp/`, `results.jsonl` and
+`run-log.jsonl` there. Keep the directory path short: NetHack ignores an
+environment value over 128 bytes, and the recorder's `HOME` sits under
+`<batch dir>/tmp/`.
+
+1. Build the recorder once per checkout:
+
+   ```
+   bash nethack-c/build-recorder.sh
+   ```
+
+2. Generate the games. Every generator takes `--count`, `--seed` and
+   `--out`; most also take `--prefix`, `--start`, `--families` and
+   `--weights`. Use a new seed for new games.
+
+   ```
+   T=../../tools/synthetic
+   node $T/generators/display-only.mjs --count 100 --seed 2026112901 --prefix d1- --out inputs/games.jsonl
+   python3 $T/hazards.py inputs/games.jsonl
+   ```
+
+3. Record and replay. `run.mjs` runs `--jobs` workers (default 4). Each
+   worker records one game in C, replays it in the port and, for a failing
+   game, replays it again to locate the first divergence. The run resumes
+   where it stopped: it skips every game already in the results file.
+
+   ```
+   node $T/run.mjs --games inputs/games.jsonl --results results.jsonl --jobs 4
+   ```
+
+4. Tally. `tally.mjs` prints the screens and RNG calls matched per family,
+   and with `--games` per game; it keeps tool failures apart from port
+   results. `agg.mjs` groups the failing games by first mismatch, and
+   `family-groups.mjs` counts the groups per family.
+
+   ```
+   node $T/tally.mjs --games
+   node $T/agg.mjs --results results.jsonl --out summary.json
+   node $T/family-groups.mjs .
+   ```
+
+5. Replay the same recordings against a newer port without recording again:
+
+   ```
+   JS_ONLY=1 node $T/run.mjs --results results-<commit>.jsonl
+   ```
+
+   `REPO=<worktree>` replays another checkout's `js/` with these tools.
+
+Run more than a few hundred games on the cloud VMs (see "Cloud runs").
+
+### Tool checks
+
+- `node rerecord-check.mjs --jobs 4 <recording>...` re-records each
+  recording from its own keys, several at once, each in its own install
+  copy, and compares the files byte for byte. A difference means the
+  recording cannot be reproduced: a tool defect, or C output that varies
+  between runs (see "Hazards"). Neither is a port defect.
+- `node score-metrics.mjs --check <recording>...` compares the counts the
+  replay reports with those of the judge's own runner
+  (`frozen/ps_test_runner.mjs --worker-session`).
+- `node regenerate.mjs [id...]` regenerates the Phase I batches listed in
+  `batches.json` and compares each with its recorded SHA-256.
+- `node --test scripts/synthetic-tools.test.mjs` runs the focused tests.
+
+## Recording
+
+`recorder.mjs` holds what every recording shares.
+
+- **The kit's recorder.** A scripted game is recorded by
+  `record-session.mjs` here, and a bot game by `bot/play.mjs` or
+  `strong-bot/play.mjs`. All three run the kit's
+  `scripts/record-session.mjs`, which exports nothing and cannot take its
+  keys from a bot. `loadKitRecorder()` reads that script, applies the edits
+  in `KIT_EDITS`, writes the result to the temporary directory and imports
+  it. Each edit must match exactly once, so a changed kit fails loudly. The
+  edits do three things:
+  - `recordSegment()` takes a `controller`. After the segment's scripted
+    keys, each key comes from `controller.decide(step)`, which returns
+    `{key}` or `{stop}`.
+  - `recordSegment()` waits for its marker queue to drain before it
+    returns (next item).
+  - `main()` is exported instead of run.
+- **The final capture.** The kit's `recordSegment()` resolves as soon as
+  the game process closes. The marker that `nh_terminate()` emits after
+  the last key can still be in the queue, so the kit drops the last step
+  of a game that exits by itself (a save, a death, a quit) whenever the
+  close wins the race. On 29 November, `rerecord-check.mjs --verbatim`
+  re-recorded the 16 pilot games with such a segment, from their own keys,
+  with the unedited kit: 13 of the 17 exited segments came back one step
+  short, the other 4 kept the step, and every earlier step matched. In two
+  bot games recorded on 28 November, 2 of 4 saved segments were short. With
+  the drain, all of them re-record byte for byte. Without it, a scripted
+  game that ends early would also lose a key it read ("Early end"). The
+  judge's recordings may lack that step for the same reason; the comparison
+  counts only C's screens, so a missing final C screen costs the port
+  nothing.
+- **Install copies.** Recordings that share an install directory overwrite
+  each other's level, lock and save files. `withPrivateInstall()` copies
+  `nethack-c/recorder/install/games/lib/nethackdir` for each recording
+  into `.cache/synthetic-install/` (`SYNTH_INSTALL_TMP` overrides it).
+  The kit's recorder then runs with `NETHACK_INSTALL` and `NETHACK_BINARY`
+  pointing at that copy, and removes it afterwards. A copy whose path is
+  over 128 bytes is refused.
+- **Time zone.** A Phase II segment carries `tzOffset`, the minutes to add
+  to the local time to obtain UTC. The recorder plays a segment that has
+  one in that fixed zone, so a recording does not depend on the season it
+  is made in. A generated segment without `tzOffset` is recorded at 240
+  (UTC-4, New York's daylight time), and the recording keeps the value. Any
+  fixed value would do for C. 240 was chosen because the current port reads
+  every fixed datetime as New York daylight time (`js/calendar.js`
+  `JUDGE_RECORDER_IS_DST`); by reading its code, not by a measured replay,
+  summer dates should show the same clock in C and in the port, and winter
+  dates an hour apart until the Phase II adapter honors `tzOffset`.
+  `SYNTH_TZ_OFFSET` sets another value.
+- **Early end.** The kit's recorder stops quietly when C's game ends before
+  it has read every scripted key, and it keeps the planned moves.
+  `worker.mjs` cuts each such segment's moves to the keys C read (the steps
+  less one), records the cut in `earlyEnd`, and rewrites the recording and
+  recipe. A bot stops sending keys when the game exits, so its moves are
+  already the keys C read.
+- **Keys.** The kit writes each key as one byte (`latin1`) and maps CR to
+  LF, as the judge's tty does. A bot's keys take the same path.
+
+### Hazards
+
+`hazards.py <games.jsonl>` checks a games file for the inputs that broke
+Phase I recordings:
+
+- loading `Val-goal` twice in one game makes C fail (a `place_object()`
+  "off map" impossible());
+- a farlook at a symbol equal to `S_pet_override` loops forever in C's
+  `do_screen_description()`.
+
+Debug mode's timeout list prints heap addresses
+(`rot_corpse(0x588f4a7d3160)`), which differ between two recordings of the
+same game, so no port can match that screen (see "Pilot").
+
+An rc `boulder:I` stops every bot wish, and unbinding `m` breaks the bot's
+moves; no generator writes either.
+
+## Replay and tally
+
+- `js-replay.mjs <recording> <workspace>` replays a recording in a scoring
+  workspace, a copy of `js/` and `frozen/` with the frozen files laid over
+  `js/`, through `scripts/diff-fresh.mjs` `runJsSession()`, which calls
+  `runSegmentStrict()` in `js/jsmain.js` for each segment. It reports the
+  first mismatch (RNG, screen, cursor or animation frame) and the judge's
+  matched and total counts (`score-metrics.mjs`). C prints the recorder's
+  temporary `HOME` in the options help and the rc-error summary, so the replay substitutes the
+  port's path (`js/cfgfiles.js` `RECORDER_HOME`) where that turns a
+  mismatch into a match, and the row is marked `hostAffected`.
+- `js-diag.mjs` replays a failing game a second time, in a workspace whose
+  `js/rng.js` records the stack at the first differing RNG call, and
+  reports the JavaScript site, any crash, and the `note_unported()` labels
+  the game reached.
+- A result row's `status` is `pass`, `hostOnly` (a pass after host
+  substitution), `fail` (with `failKind`), `crash` or `refusal` when the
+  port was compared. It is a tool failure when it is `cfail` (no recording:
+  the recorder or the bot failed or timed out), `workerError`,
+  `jsRunnerError` or `jsTimeout`. `tally.mjs` counts the matched screens
+  and RNG calls only over compared games.
+- `screen-diffs.mjs <recording>` lists every screen the port draws
+  differently from C. `bot-stats.mjs` and `game-stats.mjs` summarize bot
+  play and a games file.
+
+The replay uses `runSegmentStrict()`, the Phase I entry point. It ignores
+`tzOffset` and does not go through `phase2-adapter.mjs`; switch
+`js-replay.mjs` to the adapter once the adapter supports these inputs.
+
+## Bots
+
+A bot game (`"bot": true`) gives each segment a key budget, a mode and
+options instead of keys. `bot/play.mjs` reads C's screen at every input
+boundary and chooses the next key from it and from its own seeded PRNG, so
+a game replays identically for the same specification and recorder. It
+installs these modules in order; each wraps the hooks of those before it
+for its own families:
+
+| Module | Families it plays |
+| --- | --- |
+| `bot/play.mjs` | explore and dive play, items, shops, places, magic and debug-mode kits |
+| `bot/late-game.mjs` | deep, poly, gods, artifacts, hazards, tools |
+| `bot/save-restore.mjs` | saveload, revisit, bones, menus, town, gadgets, roam |
+| `bot/vault-castle.mjs` | vault, wizard, castle, spells, polyplay, shopbill, elbereth, wander |
+| `bot/depth.mjs` | descent, quest, minetown, polydeep, kits, spellmind, steed |
+| `bot/rc-options.mjs` | rcopts, rcerrors, optlive, terrainx: debug-mode set-up, then probes |
+| `bot/command-probes.mjs` | the `seq` probe: a list of agenda steps written by the generator |
+| `bot/raw-keys.mjs` | `raw` and `ans` steps inside a `seq` |
+| `bot/directed.mjs` | the coverage-directed family names, and `fwd` directions |
+| `bot/saved-games.mjs` | the saved-game menu and the name prompt of a nameless segment |
+| `bot/long-natural.mjs` | `long22` mode: a longer-lived explorer for normal play |
+| `bot/display-probes.mjs` | display-only probes between `long22` play |
+| `bot/interface-probes.mjs` | interface probes on the display-probe machinery |
+
+`strong-bot/` is a separate, stronger player (`strong-bot/bot.mjs`) with its
+own recorder (`strong-bot/play.mjs`), screen reader (`screen.mjs`) and
+static monster table (`mondata.json`, written by `mkmondata.mjs` from the
+port's `js/monsters.js`). Run its games with
+`SYNTH_BOT=strong-bot/play.mjs node run.mjs`. `strong-bot/lifescan.mjs`
+measures each life from C's screens.
+
+## Generators and the batches they produced
+
+`batches.json` records, for each Phase I batch, the generator, its exact
+arguments, the commit whose `js/posixregex.js` it used (`regexCommit`, for the
+coverage-directed batches only), the game count, the SHA-256 of the games file and the `.cache` file it came
+from. `node regenerate.mjs` reproduces 23 of the 25 entries byte for byte
+(checked 28 November 2026); the other two have no recorded hash, as each
+entry's `note` explains.
+
+The coverage-directed generators drop rc lines (regexes,
+highlight rules and others) that C would reject, so that C does not stop on
+its "N errors" summary and leave the bot playing blind. They decide with the
+port's regex engine, standing in for glibc `regcomp()`: `--regex-js`
+(default: this checkout's `js/posixregex.js`). Their output therefore
+changes when that engine does. `regenerate.mjs` extracts each batch's
+`regexCommit` with `git archive`. Each also takes
+`--coverage-map <coverage-functions.json>`, which narrows each family's
+target list for `--targets-out`; the games do not depend on it.
+
+"Phase II" says which families have run under the Phase II recorder:
+"piloted" in the 50-game pilot, "smoked" in the 84-game smoke test (both
+under "Pilot"). Every generator has now run; a family not named in its row
+has not.
+
+### `generators/session-keys.mjs`: scripted keys from the fixed sessions
+
+Scripted games (no bot) built from the keys of the fixed sessions'
+segments (`generators/data/session-sources.json`): `verbatim` replays a
+segment's keys, `tsplice` splices two, and `tmarkov` draws keys from an
+order-2 Markov chain over all of them. Each game gets a new seed, date,
+character and options. `--deep-share <p>` makes that share of games `deep`:
+debug-mode dives that wish for items and create monsters named in
+`generators/data/wish-names.json`. A tenth of the games have two segments.
+
+| Entry | Batches | Arguments | Games | Phase II |
+| --- | --- | --- | ---: | --- |
+| `session-keys` | 1 (`.cache/c-diff`) | `--count 5000 --seed 20261031` | 5,000 | piloted |
+| `session-keys-reseed-a` | 2 (`.cache/c-diff-b2`) | `--count 5000 --seed 20261101` | 5,000 | as batch 1 |
+| `session-keys-reseed-b` | 3 (`.cache/c-diff-b3`) | `--count 5000 --seed 20261102` | 5,000 | as batch 1 |
+| `wizard-deep-dive` | 4 (`.cache/c-diff-b4`) | `--count 5000 --deep-share 0.8`, seed unknown | 5,000 | smoked (`deep`, 3 games) |
+
+The source and name files were made from the Phase I sessions
+(`session-sources.mjs`, `wish-names.mjs` rebuild them). Rebuilding them
+from the Phase II sessions changes every game these seeds give.
+
+### Bot generators, one per behavior
+
+Each writes bot games whose families run in equal, interleaved shares.
+
+| Generator | Batch | Families: what the games exercise | Arguments | Games | Phase II |
+| --- | --- | --- | --- | ---: | --- |
+| `bot-long-play.mjs` | 5 | `long` play, `saverestore` chains with bones, rc-heavy `options`, special `calendar` dates; no debug mode | `--count 3000 --seed 20261105` | 3,000 | smoked (all four) |
+| `bot-active-play.mjs` | 6 | `items` use, `shops`, `places` (fountains, altars, thrones, sinks, the Mines), `magic`, debug-mode `wizard` kits (riding, digging, traps, terrain) | `--count 3000 --seed 20261106` | 3,000 | piloted (all five) |
+| `bot-late-game.mjs` | 7 | `deep` (Medusa to the Planes), `poly`, `gods`, `artifacts`, `hazards`, `tools`, in debug mode | `--count 3000 --seed 20261107` | 3,000 | smoked (all six) |
+| `bot-save-restore.mjs` | 8 | `saveload`, `revisit`, `bones`, `menus`, `town` (Minetown), `gadgets`, `roam` | `--count 3000 --seed 20261108` | 3,000 | smoked (all seven) |
+| `bot-vault-castle.mjs` | 9 | `vault` guard, the `wizard` of Yendor, the `castle` drawbridge, `spells`, `polyplay`, `shopbill`, `elbereth`, `wander`, with the judge's display options | `--count 3000 --seed 20261109` | 3,000 | smoked (all eight) |
+| `bot-depth.mjs` | 10 | `descent`, `quest`, `minetown` billing, `polydeep`, `kits`, `spellmind`, `steed`, played for real at depth | `--count 3000 --seed 20261110` | 3,000 | smoked (all seven) |
+| `bot-long-natural.mjs` | 22 (pilot round r2) | long normal-mode games (`long22-*`), a third boosted in debug mode (`boost22-*`) | `--count 50 --seed 2026220202 --prefix r2- --keys 8000:16000 --pace 1.0:2,1.4:3,2.0:3,3.0:2 --boost 0.3` | 50 | smoked (`long22-few`, `boost22-many`, `--keys 1500:2500`) |
+| `strong-bot.mjs` | bot2 pilot (`.cache/bot2`) | long normal-mode games for `strong-bot/play.mjs` | `--count 50 --seed 2026111550 --prefix p1- --keys 30000:40000` | 50 | smoked (`bot2-one`, `bot2-few`, `--keys 1500:2500`) |
+
+Long-play games are large: batch 22's ran about 8,600 keys a game and 2 GB
+of recordings per 50 games, and the strong-bot pilot 107 MB a game.
+
+### Probe generators
+
+These write bot games whose segments carry an agenda of probes: debug-mode
+set-up, then short scripted key sequences with answers for the prompts they
+open, between stretches of bot play.
+
+| Generator | Batch | Families: what the games exercise | Arguments | Games | Phase II |
+| --- | --- | --- | --- | ---: | --- |
+| `rc-options.mjs` | 11 | `rcopts` (options set in the rc file), `rcerrors` (bad rc lines), `optlive` (options changed in play), `terrainx` (objects on water, lava, holes) | `--count 1500 --seed 20261111 --families rcopts,rcerrors,optlive,terrainx --weights rcopts:41,rcerrors:23,optlive:18,terrainx:18 --prefix g` | 1,500 | piloted (`rcopts`, `rcerrors`), smoked (`optlive`, `terrainx`) |
+| `rc-options.mjs` + `rare-commands.mjs` | 12 | the batch 11 families, then `cmdsx` (rarely used commands) and `questx` (quest characters in debug mode); concatenated | `rc-options.mjs --count 900 --start 1 --seed 20261112 --families rcopts,terrainx,optlive,rcerrors --weights rcopts:30,terrainx:12,optlive:9,rcerrors:9 --prefix g`, then `rare-commands.mjs --count 600 --start 901 --seed 20261113 --families cmdsx,questx --weights cmdsx:25,questx:15 --prefix g` | 1,500 | smoked (`cmdsx`, `questx`) |
+| `level-loading.mjs` | 13 | `luadesx` (`#wizloaddes`, `#wizloadlua`), `flipmake` (`#wizmakemap`, `#wizfliplevel`), `symutf`, `symlive2`, `symrc2` (symbol sets) | `--count 1500 --seed 20261114 --families luadesx,flipmake,symutf,symlive2,symrc2 --weights luadesx:45,flipmake:35,symutf:10,symlive2:5,symrc2:5 --prefix g` | 1,500 | smoked (all five) |
+| `display-only.mjs` | 23 | commands that draw but change no state, between normal play: `inv23`, `look23`, `info23`, `help23`, `msg23` (`^P`), `opt23` (the options menus and editors), `name23`, `menu23`, `stat23`, `dbg23` | `--count 600 --seed 2026230303 --prefix f23-` | 600 | piloted and smoked (nine families; not `help23`) |
+| `interface-probes.mjs` | 24 (unfinished pilot) | leaving the game, character selection, the here/there menus, counts at prompts, highlight editing, symbol sets, key bindings | none recorded; see `batches.json` | 40 a round | smoked (seven of ten families) |
+
+### `generators/coverage-directed.mjs`: families aimed at unexecuted C code
+
+Each family is a set of probes aimed at C functions that no earlier
+recorded game had executed, by the C coverage map of the time; most play in
+debug mode at depth. The family names carry their Phase I round (`trapq`
+for batch 18, `look20b` for batch 20). One generator holds every family of
+batches 14 to 21, and `--families` and `--weights` choose among them. Batch
+14 was made by an earlier copy, `coverage-directed-v1.mjs`, whose games
+differ.
+
+| Entry | Batch | What the families aim at | Arguments | Regex commit | Games | Phase II |
+| --- | --- | --- | --- | --- | ---: | --- |
+| `coverage-directed-early` | 14 | talking monsters, whips and kicking, drawbridges, paying, prayer, recharging, potions, polymorph abilities (`coverage-directed-v1.mjs`) | `--count 1500 --seed 20261116`, 17 families in `batches.json` | `388394a14` | 1,500 | smoked (`wandx`, `polyab`, `bridgex`) |
+| `coverage-directed-depth` | 15 | prayer and crowning, conflict, monster attacks, steeds, containers, artifacts, shops | `--count 1500 --seed 20261117`, 21 families | `c07c80ad2` | 1,500 (618 recorded) | smoked (`prayx`, `steedx`) |
+| `coverage-directed-lua` | 16 | quest and Gehennom level files, `hellfill.lua` (only the Lua family was recorded) | `--count 1500 --seed 20261218`, 20 families | `d102307da` | 1,500 | smoked (`luay`) |
+| `coverage-directed-commands` | 17 | commands and menus, monster item use, fights and skills, sounds, the Planes | `--count 1500 --seed 20261225 --prefix g17-`, 19 families | `b80073b07` | 1,500 (605 recorded) | smoked (`throwz`, `planez`) |
+| `coverage-directed-traps-shops` | 18 | traps, kicks and digging, shops and temples, combat, wands, tools, status, pets, spells, save and bones | `--count 1500 --seed 20261226 --prefix g18-`, 34 families | `da8843836` | 1,500 (605 recorded) | piloted (`trapq`, `shopq`) |
+| `multi-segment` | 19 (pilot round h4) | games of two or more segments: states saved mid-action, names, option drift, deaths, bones | `--count 100 --seed 20261304 --prefix h4-`, 5 families | `8dad6be44` | 100 | smoked (all five) |
+| `coverage-directed-late-game` | 20 | combat, tools, traps, shops, the late game (Val-goal, the invocation, the Planes, the score list), screen descriptions | `--count 1500 --seed 20262011 --prefix g20-`, 45 families | `7c2780882` | 1,500 (605 recorded) | piloted (`look20b`, `pet20d`) |
+| `item-knowledge` | 21 (pilot round h3) | items, naming, discoveries and their use | `--count 100 --seed 20262103 --prefix h3-`, 21 families | `7c2780882` | 100 | smoked (`name21`, `eff21`, `pack21`) |
+
+`batches.json` holds each entry's full `--families` and `--weights` lists.
+Batches 17, 18 and 20 recorded a reduced subset of the 1,500-game design:
+`python3 subset.py <design.jsonl> <alloc.txt> <out.jsonl>` with the entry's
+`reducedAlloc` reproduces each recorded subset (`reducedSha256`).
+
+## Pilot
+
+On 28 and 29 November 2026 (PST), 50 new games from six generators of four
+eras were recorded with the Phase II recorder (`f08b2abe`, built in this
+checkout) and replayed against `f7e341ae6`, whose `js/` has not yet taken
+in the C changes. The commands, from `.cache/synth-pilot/`:
+
+```
+G=../../tools/synthetic/generators
+node $G/bot-active-play.mjs --count 10 --seed 20261128 --prefix pa- --out inputs/active.jsonl
+node $G/rc-options.mjs --count 10 --seed 20261129 --families rcopts,rcerrors --weights rcopts:1,rcerrors:1 --prefix pr- --out inputs/rc.jsonl
+node $G/coverage-directed.mjs --count 8 --seed 20261130 --families trapq,shopq --weights trapq:1,shopq:1 --prefix pq- --out inputs/cov18.jsonl
+node $G/coverage-directed.mjs --count 6 --seed 20261131 --families look20b,pet20d --weights look20b:1,pet20d:1 --prefix pz- --out inputs/cov20.jsonl
+node $G/display-only.mjs --count 10 --seed 20261132 --prefix pd- --out inputs/display.jsonl
+node $G/session-keys.mjs --count 6 --seed 20261133 --out inputs/keys-raw.jsonl
+sed 's/"id":"g0/"id":"ps-0/' inputs/keys-raw.jsonl > inputs/keys.jsonl
+cat inputs/active.jsonl inputs/rc.jsonl inputs/cov18.jsonl inputs/cov20.jsonl inputs/display.jsonl inputs/keys.jsonl > inputs/games.jsonl
+python3 ../../tools/synthetic/hazards.py inputs/games.jsonl
+RECORD_TIMEOUT_MS=600000 JS_TIMEOUT_MS=900000 node ../../tools/synthetic/run.mjs --jobs 3
+node ../../tools/synthetic/tally.mjs --games
+node ../../tools/synthetic/rerecord-check.mjs --jobs 4 recordings/*.session.json
+node ../../tools/synthetic/score-metrics.mjs --check recordings/pa-00001.session.json recordings/pa-00006.session.json recordings/pd-00006.session.json recordings/pq-00002.session.json recordings/ps-00005.session.json recordings/pz-00001.session.json recordings/pr-00002.session.json
+```
+
+The run took 368 s at 3 jobs, with the machine's load average about 31 on
+10 CPUs. It recorded 58,050 keys in 72 segments (55 ended live, 13 on a
+save, 4 on a game over) and 214 MB of recordings. The median recording
+took 3.2 s and the longest 21.3 s.
+
+**No tool failure.** All 50 games recorded and replayed: none was `cfail`,
+`workerError`, `jsRunnerError` or `jsTimeout`. One scripted game ended
+early (`ps-00005`, 12 of 35 keys, on a save) and was cut as "Early end"
+describes. `rerecord-check.mjs` re-recorded 49 of the 50 byte for byte,
+four at a time. The 50th, `pr-00007`, differs at segment 0, step 83,
+because C's debug-mode timeout list prints a heap address
+(`rot_corpse(0x588f4a7d3160)`), which changes from run to run; no port can
+match that screen. For seven recordings, the counts the replay reported
+equaled the judge's runner's (`score-metrics.mjs --check`).
+
+**Port results.** The port fully matched 19 games, all the scripted ones
+among them. One of the 19, `pa-00002` (`hostOnly`), matches only after
+js-replay.mjs substitutes the port's "Delicious!  Must be a Macintosh!"
+for C's "Core dumped." (the pear message, which depends on the host C was
+built for); whether the Phase II judge recorded on Linux or macOS is not
+known here.
+
+| Generator | Families | Games | Fully matched | Screens matched | RNG calls matched |
+| --- | --- | ---: | ---: | ---: | ---: |
+| bot-active-play (batch 6) | places, shops, items, magic, wizard | 10 | 5 | 17,871 of 25,566 (69.9%) | 710,385 of 1,085,525 (65.4%) |
+| rc-options (batch 11) | rcopts, rcerrors | 10 | 1 | 2,123 of 12,328 (17.2%) | 319,667 of 592,363 (54.0%) |
+| coverage-directed, batch 18 families | trapq, shopq | 8 | 3 | 3,752 of 8,270 (45.4%) | 112,627 of 276,451 (40.7%) |
+| coverage-directed, batch 20 families | look20b, pet20d | 6 | 3 | 4,766 of 6,009 (79.3%) | 91,012 of 107,495 (84.7%) |
+| display-only (batch 23) | opt23, name23, msg23, dbg23, stat23, look23 | 10 | 1 | 4,310 of 5,551 (77.6%) | 104,800 of 132,701 (79.0%) |
+| session-keys (batch 1) | verbatim, tmarkov, tsplice | 6 | 6 | 390 of 390 (100.0%) | 21,079 of 21,079 (100.0%) |
+| All | | 50 | 19 | 33,212 of 58,114 (57.1%) | 1,359,570 of 2,215,614 (61.4%) |
+
+The 31 failing games' first mismatches, grouped by what the recordings show
+(observations, not traced causes; steps are zero-based):
+
+- Level creation: C calls `rn2(14)` or `rn2(15)` in `themerms.lua` line
+  1057 where the port draws something else (7 games: `pa-00006`,
+  `pr-00003`, `pr-00005`, `pq-00004`, `pz-00003`, `pz-00005`, `pd-00009`).
+- The first screens: C shows no `--More--` where the port does, or the
+  cursor sits elsewhere (10 games: `pr-00001`, `pr-00004`, `pr-00006`,
+  `pr-00007`, `pr-00008`, `pr-00009`, `pq-00006`, `pq-00007`, `pq-00008`,
+  `pd-00007`). Five of the `pr-` games open on C's rc-error summary, which
+  prints the config file's path under the recorder's `HOME`. To rule out
+  that path, `pr-00001`, `pr-00004` and `pr-00008` were recorded again
+  with `TMPDIR=/tmp/s`, a `HOME` 62 bytes shorter: C's cursor positions and
+  screens after the summary were unchanged, and the port still differed
+  from step 1 (the port keeps its cursor on the summary's last row and, in
+  two of them, shows a `--More--` C does not). These are port results.
+- The options menu lists `perm_invent`, a Phase II recording-build
+  difference (4 games: `pr-00002`, `pd-00001`, `pd-00003`, `pd-00008`).
+- The extended-command list holds `#undo` and `#redo` (`pd-00006`) and
+  shifts the entries and page counts after them (`pd-00005`, and probably
+  `pd-00004`'s "1 of 7").
+- The version banner names `Teleport` (`pd-00010`); "tip it onto the
+  floor?" (`pq-00002`).
+- Later in play: RNG in `dog_move()` (`pa-00007`), `eatcorpse()`
+  (`pa-00008`), `start_corpse_timeout()` (`pa-00010`) and
+  `wipeout_text()` (`pz-00001`), and a `--More--` after swapping places
+  with a pet (`pa-00009`).
+
+The results, recordings and the per-game tally are in
+`.cache/synth-pilot/` in the worktree that ran them (`tally.json`,
+`rerecord-check.txt`).
+
+### Smoke test
+
+On 29 November 2026, 84 more games covered every generator and family the
+pilot left out, one to ten games each (124,142 keys in the 82 games other than the strong bot's), from
+`.cache/synth-p2/` with new seeds 2026112911-2026112929 (the commands are
+the pilot's, with the generators and families below; `bot-long-natural`
+and `strong-bot` ran with `--keys 1500:2500`, and `session-keys` with
+`--deep-share 1`). The 82 `bot/play.mjs` and scripted games took 526 s at 3
+jobs, and the two strong-bot games 17 s at 2 jobs
+(`SYNTH_BOT=strong-bot/play.mjs`).
+
+**No tool failure.** Every game recorded and replayed. All 84 recordings
+re-record byte for byte (`rerecord-check.mjs`; three only after the
+temporary `HOME` is masked). One bot segment ended at the bot's hard cap of
+its budget plus 400 keys (`vc-00008`, `wander`, 2,355 keys) rather than by
+the budget or a game exit, which suggests a loop on some screen; its
+recording is still valid.
+
+| Generator | Families | Games | Fully matched | Screens matched | RNG calls matched |
+| --- | --- | ---: | ---: | ---: | ---: |
+| bot-long-play | options, saverestore, long, calendar | 4 | 0 | 3,286 of 11,838 (27.8%) | 148,942 of 521,913 (28.5%) |
+| bot-late-game | poly, deep, artifacts, gods, hazards, tools | 6 | 2 | 6,370 of 13,355 (47.7%) | 172,696 of 592,110 (29.2%) |
+| bot-save-restore | saveload, bones, revisit, menus, town, roam, gadgets | 7 | 3 | 10,700 of 12,777 (83.7%) | 644,179 of 727,355 (88.6%) |
+| bot-vault-castle | wizard, vault, spells, castle, shopbill, elbereth, polyplay, wander | 8 | 1 | 4,196 of 19,567 (21.4%) | 194,257 of 1,066,205 (18.2%) |
+| bot-depth | quest, minetown, descent, polydeep, spellmind, kits, steed | 7 | 1 | 10,944 of 20,717 (52.8%) | 535,431 of 1,109,095 (48.3%) |
+| rare-commands | cmdsx, questx | 2 | 0 | 1,021 of 1,672 (61.1%) | 93,394 of 115,329 (81.0%) |
+| rc-options | optlive, terrainx | 2 | 1 | 1,982 of 2,699 (73.4%) | 117,663 of 131,273 (89.6%) |
+| level-loading | symutf, flipmake, luadesx, symlive2, symrc2 | 5 | 0 | 1,242 of 5,535 (22.4%) | 112,851 of 323,102 (34.9%) |
+| coverage-directed-v1 | wandx, polyab, bridgex | 3 | 1 | 819 of 2,876 (28.5%) | 57,279 of 147,457 (38.8%) |
+| coverage-directed, batch 15 families | prayx, steedx | 2 | 1 | 1,485 of 2,483 (59.8%) | 91,471 of 128,216 (71.3%) |
+| coverage-directed, batch 16 family | luay | 1 | 1 | 1,136 of 1,136 (100.0%) | 75,272 of 75,272 (100.0%) |
+| coverage-directed, batch 17 families | throwz, planez | 2 | 1 | 1,641 of 2,451 (67.0%) | 72,762 of 95,159 (76.5%) |
+| coverage-directed, batch 19 families | svmid, optdrift, bones19, death19, names19 | 5 | 2 | 4,287 of 4,994 (85.8%) | 249,779 of 332,743 (75.1%) |
+| coverage-directed, batch 21 families | name21, eff21, pack21 | 3 | 1 | 1,516 of 2,681 (56.5%) | 60,168 of 113,212 (53.1%) |
+| display-only | look23, opt23, dbg23, info23, inv23, msg23, menu23, name23 | 10 | 0 | 3,715 of 5,821 (63.8%) | 81,738 of 113,510 (72.0%) |
+| interface-probes | opts24, start24, hl24, end24, count24, ins24, here24 | 10 | 0 | 1,053 of 7,696 (13.7%) | 68,745 of 128,593 (53.5%) |
+| session-keys `--deep-share 1` | deep | 3 | 2 | 1,460 of 2,239 (65.2%) | 52,714 of 80,978 (65.1%) |
+| bot-long-natural | long22-few, boost22-many | 2 | 2 | 3,747 of 3,747 (100.0%) | 128,774 of 128,774 (100.0%) |
+| strong-bot | bot2-one, bot2-few | 2 | 2 | 3,466 of 3,466 (100.0%) | 101,255 of 101,255 (100.0%) |
+| All | | 84 | 21 | 64,066 of 127,750 (50.1%) | 3,059,370 of 6,031,551 (50.7%) |
+
+The 63 failing games' first mismatches were not grouped.
+
+## Cloud runs
+
+The cloud scripts are still the Phase I ones in `.cache/lead/cloud/`
+(`replay.sh` boots a spot VM per job, and `vm-work.sh` runs on it), and the
+VMs and the ledger are described in `docs/cloud.md`. They drive a Phase I
+batch directory (`.cache/c-diff-b<N>/tools`). A Phase II cloud run needs
+these changes:
+
+- Bundle this commit's `tools/synthetic/` (`git archive <commit> js frozen
+  scripts sessions tools/synthetic package.json`) and a recorder built from
+  this commit's `nethack-c/`. On the VM, run `run.mjs` from the bundled
+  repository with `SYNTH_DIR` set to the batch directory; the tools find the
+  repository and the recorder from their own location.
+- Drop the bundle checks that look for Phase I code: a `controller` in
+  `scripts/record-session.mjs` (the edits now live in `recorder.mjs`), the
+  `Math.min(4, …)` jobs cap in `run.mjs` (there is none; pass `--jobs`),
+  `botrec.mjs`, the census (`CENSUS`, `GAPLIST`), and the `score-metrics.mjs`
+  link.
+- Drop the `/usr/bin/compress` install: the Phase II build writes save files
+  uncompressed.
+- The bucket's recording archives (`gs://vtjeng-teleport-replays/data/<batch>-recordings.tar.xz`)
+  hold Phase I recordings. Record each batch again with `RECORD=1` before
+  any `JS_ONLY` replay, and upload the Phase II archives under new names so
+  the Phase I ones stay.
+- The tracker (`.cache/lead/tracker/batches.json`, `gen-failures.mjs`) and
+  `replay.sh`'s game-count check read the Phase I batch directories and
+  results. A Phase II batch needs its own entry.
+- `gate.sh`, `publish.sh`, `nightly.sh`, `make-pilots.mjs` and
+  `make-sample.mjs` served the Phase I pre-publish gate, which the hosted
+  Checkpoint run replaces in Phase II. They were not moved.
+
+## Tools not moved
+
+- Assembled copies that are not the generator of any batch: the forks'
+  private builds (`gen18-A.mjs`…`M`, `gen20-A.mjs`…`O`, `gen21-P.mjs`…`T`,
+  `gen18-noD.mjs`), the round snapshots (`gen17d-h*`, `gen19d-h*`,
+  `gen20d*`, `gen21d-h*`) and the per-batch builds `gen14d.mjs` to
+  `gen21d.mjs`, which `coverage-directed.mjs` (the last of them, unchanged
+  apart from its paths) reproduces for batches 15 to 21.
+- The part files and build scripts (`gen*-dfam-*.part.mjs`,
+  `build-gen*.sh`) from which the large generators were assembled: each
+  generator here already contains them.
+- Earlier copies of one script: batch 22 round r1's `gen22.mjs` (before
+  `--boost` and `--pace`), the bot2 pilot's `bot2-pilot1.mjs`, and batch
+  24's round snapshots of `gen24.mjs`. Those rounds cannot be regenerated
+  byte for byte.
+- The unported-site census (`census-*.mjs`, `gaplist*.mjs`,
+  `code-gaps.mjs`, `gap-inventory.mjs`), which counted `note_unported()`
+  sites and `Unsupported*Error` refusals the Phase II rules retire.
+- One-off diagnostics and per-batch measurements: `measure*.mjs`,
+  `reach*`, `deaths*.mjs`, `fails*.mjs`, `msgreach.mjs`, `creach.mjs`,
+  `never.mjs`, `luastats.mjs`, `savestate19.mjs`, `stats22.mjs`,
+  `classify23.py`, `g20*.mjs`, `firsts.py`, `expo22.py`, the batch 24
+  target scripts, and the viewers (`peek.mjs`, `show.mjs`, `screen.mjs`,
+  `tops.mjs`, `segview.mjs`, `tail-trace.mjs`, `jsscreens.mjs`,
+  `lastscreens.mjs`, `grepscreens.mjs`); `tools/session-viewer/` shows a
+  recording.
+- The shell wrappers (`pilot*.sh`, `replay-round.sh`, `botonly*.sh`,
+  `botdir.sh`, `trial.sh`, `trynow.sh`, `stackcheck.sh`) and the coverage
+  trial scripts (`covtry.sh`, `reduce*.py`, `cov*.py`), which depend on the
+  Phase I recorder and the coverage store in `.cache/lead/cov`. "Batch runs"
+  gives the commands they wrapped.
+- `.cache/c-diff-pilots/`: the gate's set of batch 13 and 14 pilot games,
+  made by those generators, not a generator of its own.

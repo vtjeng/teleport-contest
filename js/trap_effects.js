@@ -2337,10 +2337,14 @@ async function trapeffect_magic_trap(mtmp, trap, _trflags, env) {
                 state.u.uenpeak = state.u.uenmax;
             return Trap_Effect_Finished;
         } else {
+            const { tx, ty } = trap;
             await domagictrap(env);
             // A fatal domagictrap() effect reaches done(), which does not
             // return in C.
             if (state.program_state?.gameover) return Trap_Effect_Finished;
+            // domagictrap() can delete the trap (melted ice) or move the
+            // hero, so look it up again.
+            trap = u_at(tx, ty, state) ? t_at(tx, ty, state) : null;
         }
         // C line 2313 discards steedintrap()'s return. An unmounted hero
         // takes its no-op guard; a mounted hero gives the effect to its steed.
@@ -3696,6 +3700,12 @@ export async function trapeffect_landmine(mtmp, trap, trflags, rawEnv = {}) {
         // C's losehp() reaches done(), which does not return.
         if (state.program_state?.gameover) return Trap_Effect_Finished;
         await blow_up_landmine(trap, env);
+        // the blast can throw the saddle into lava, where it burns up, so
+        // find it again by o_id (o_on(saddle_oid, fobj))
+        let floorSaddle = state.level.objlist;
+        while (saddle && floorSaddle && floorSaddle.o_id !== saddle.o_id)
+            floorSaddle = floorSaddle.nobj;
+        saddle = saddle && floorSaddle;
         if (steedMid && saddle && !state.u.usteed)
             keep_saddle_with_steedcorpse(
                 steedMid,

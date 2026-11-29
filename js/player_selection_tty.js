@@ -44,6 +44,7 @@ import {
     resetRoleFilteringTty,
 } from './tty_menu.js';
 import { tty_yn_function } from './topl.js';
+import { extension_selector, extension_selector_active } from './extensions.js';
 import { select_menu } from './windows.js';
 
 const ASPECT_TITLE = Object.freeze({
@@ -491,8 +492,11 @@ export async function ttyPlayerSelectionImpl(state = game, random) {
                 // accepts any key; tty_yn_function() appends the space again
                 // and writes the prompt through the message window, so a
                 // prompt reaching the last column wraps as topl_putsym() does.
+                // phase2/extensions/API.md, "Module identity and loading":
+                // with a module configured, `?` here opens the selector.
                 const response = await tty_yn_function(
                     context.prompt.trim(), null, '\0', state,
+                    extension_selector_active(state) ? extension_selector : null,
                 );
                 context = answer_initial_player_selection(
                     state, context, response, random,

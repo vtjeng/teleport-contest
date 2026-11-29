@@ -70,7 +70,6 @@ import {
     NUM_TIMER_KINDS,
     NO_KILLER_PREFIX,
     LS_OBJECT,
-    LS_MONSTER,
     OBJ_BURIED,
     OBJ_CONTAINED,
     OBJ_FLOOR,
@@ -169,11 +168,10 @@ import { stuck_in_wall } from './pray.js';
 import { region_danger } from './region.js';
 import { an, donameFresh, simpleonames, the, vtense, xname, Yname2 } from './objnam.js';
 import {
-    candle_light_range, arti_light_radius, del_light_source,
-    del_light_source_async, get_obj_location, new_light_source,
+    candle_light_range, arti_light_radius, del_light_source, get_obj_location, new_light_source,
 } from './light.js';
 import {
-    big_to_little, cantvomit, emits_light, is_rider, is_silent,
+    big_to_little, cantvomit, is_rider, is_silent,
     is_were, locomotion, name_to_mon, mhe, nolimbs, touch_petrifies,
     type_is_pname, little_to_big,
 } from './mondata.js';
@@ -1167,8 +1165,6 @@ export async function slimed_to_death(killer, state = game, env = {}) {
     }
     dealloc_killer(killer, state);
 
-    if (emits_light(state.youmonst.data))
-        await del_light_source_async(LS_MONSTER, state.youmonst, state);
     const vital = state.svm.mvitals[PM_GREEN_SLIME];
     const saveMvflags = vital.mvflags;
     vital.mvflags = saveMvflags & ~G_GENOD;
