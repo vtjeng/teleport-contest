@@ -16,8 +16,9 @@
 //      no PRNG calls or animation frames;
 //   2. an export right after the import must equal the record after
 //      FIELDS.md section 0 canonicalization, presentation part included;
-//   3. the imported game, stepped with the next --keys keys of the session,
-//      must give the same observations (phase, turn, screen, PRNG calls and
+//   3. the imported game, given a copy of the storage the original had at
+//      that point, stepped with the next --keys keys of the session, must
+//      give the same observations (phase, turn, screen, PRNG calls and
 //      animation frames) as the original game did.
 // With --strip the import reads a copy with every schema default left out,
 // as the kit's saves are written. With --deep, step 1 also compares the
@@ -37,6 +38,8 @@
 // Exits non-zero on any failure.
 
 import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
 
 import { createSession, importLivesnap } from '../phase2-adapter.mjs';
@@ -63,7 +66,10 @@ const rowText = (screen, y) => screen.cells[y].map((c) => c.ch).join('');
 
 // The first difference between two observations, or null.
 export function observationDifference(a, b) {
-    if (a.phase !== b.phase) return `phase ${a.phase} != ${b.phase}`;
+    if (a.phase !== b.phase) {
+        return `phase ${a.phase} != ${b.phase}\n      got:      |${rowText(a.screen, 0)}|`
+            + `\n      expected: |${rowText(b.screen, 0)}|`;
+    }
     if (a.turn !== b.turn) return `turn ${a.turn} != ${b.turn}`;
     const screen = screenDifference(a.screen, b.screen);
     if (screen) return screen;
@@ -146,7 +152,11 @@ async function firstPass(input, options, out) {
             if (!wanted) return;
             try {
                 const record = await session.exportLivesnap();
-                saves.push({ segment: s, step, index: index + step,
+                // The files the game could read from here on (bones, the
+                // scoreboard), which the import gets a copy of.
+                const files = Array.from({ length: storage.length }, (_, k) => storage.key(k))
+                    .map((name) => [name, storage.getItem(name)]);
+                saves.push({ segment: s, step, index: index + step, files,
                     text: JSON.stringify(record), state: options.deep ? dumpState() : null });
             } catch (error) {
                 out.push(`  export at ${index + step} failed: ${error.message}`);
@@ -174,7 +184,9 @@ async function checkSave(input, save, observations, options) {
     const imported = options.strip ? strippedRecord(record) : record;
     let opened;
     try {
-        opened = await importLivesnap(imported, segment.config, { storage: memoryStorage() });
+        const storage = memoryStorage();
+        for (const [name, value] of save.files) storage.setItem(name, value);
+        opened = await importLivesnap(imported, segment.config, { storage });
     } catch (error) {
         return [`${label}: import threw ${error.stack}`];
     }
@@ -329,4 +341,4 @@ async function main() {
     if (failed) process.exitCode = 1;
 }
 
-await main();
+if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) await main();

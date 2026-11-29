@@ -1,0 +1,112 @@
+// Livesnap import (phase2-adapter.mjs importLivesnap(), js/livesnap_import.js)
+// against phase2/README.md and phase2/state/FIELDS.md section 0: which
+// records it refuses, what its first observation holds, that the kit's
+// supplied saves continue as the reference does, and that a round trip
+// (export, import, export) gives the record back and plays on as the
+// original game. scripts/livesnap-roundtrip.mjs runs the round trip over
+// the recorded sessions.
+
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import test from 'node:test';
+
+import { createSession, importLivesnap } from '../phase2-adapter.mjs';
+import { canonicalPresentation, canonicalRecord, diffRecords, strippedRecord } from './livesnap-schema.mjs';
+import { kitModule } from './phase2-replay.mjs';
+import { observationDifference } from './livesnap-roundtrip.mjs';
+
+const kit = (name) => JSON.parse(readFileSync(new URL(`../phase2/example/${name}`, import.meta.url), 'utf8'));
+const example = kit('session.json');
+const withModules = (config) => (config.jsModules
+    ? { ...config, jsModules: config.jsModules.map((m) => (m.files ? m : kitModule(m))) } : config);
+const rows = (screen) => screen.cells.map((r) => r.map((c) => c.ch).join(''));
+
+// A wizard-mode Valkyrie with every choice set, so that no prompt comes
+// before the first command (seed 7 and this date are arbitrary).
+const CONFIG = { seed: 7, datetime: '20260115120000', tzOffset: 0,
+    nethackrc: 'OPTIONS=name:Explorer,role:Valkyrie,race:human,gender:female,align:neutral\n'
+        + 'OPTIONS=playmode:debug,!tutorial,!autopickup\n' };
+
+async function play(session, keys) {
+    const out = [];
+    for (const key of keys) out.push(await session.step(key));
+    return out;
+}
+
+test('a record whose launch settings differ from the config is refused', async () => {
+    const record = kit('base.livesnap.json');
+    // One differing setting each: the seed, the clock, the options file
+    // and the account name (README, `importLivesnap(record, config)`).
+    for (const change of [{ seed: record.config.seed + 1 }, { datetime: '20260115120001' },
+        { nethackrc: `${record.config.nethackrc}\n` }, { unix_username: 'rodney' }]) {
+        await assert.rejects(importLivesnap(record, { ...record.config, ...change }));
+    }
+    // historyLimit is a host setting, never a conflict.
+    const { session } = await importLivesnap(record, { ...record.config, historyLimit: 5 });
+    await session.close();
+});
+
+test('a record whose modules are not configured, or differ, is refused', async () => {
+    const record = kit('quendor.livesnap.json');
+    const config = withModules(record.config);
+    await assert.rejects(importLivesnap(record, { ...config, jsModules: undefined }));
+    const [module] = config.jsModules;
+    const edited = { ...module, files: { ...module.files, 'index.mjs': `${module.files['index.mjs']}\n` } };
+    await assert.rejects(importLivesnap(record, { ...config, jsModules: [edited] }));
+    // A refused import leaves no session behind: a launch works at once.
+    const { session } = await createSession(CONFIG);
+    await session.close();
+});
+
+test('the kit base save resumes as the reference does', async () => {
+    const record = kit('base.livesnap.json');
+    const segment = example.segments[1];
+    const { session, observation } = await importLivesnap(structuredClone(record), record.config);
+    assert.equal(observation.phase, 'command');
+    assert.deepEqual(observation.rng, []);
+    assert.deepEqual(observation.animationFrames, []);
+    // The first game is 7 observations, so the import is reference.screens[7].
+    assert.deepEqual(rows(observation.screen), rows(example.reference.screens[7]));
+    const after = await play(session, segment.keys);
+    after.forEach((o, i) => assert.deepEqual(rows(o.screen), rows(example.reference.screens[8 + i])));
+    // Its PRNG calls follow the first game's 2845.
+    assert.deepEqual(after.flatMap((o) => o.rng), example.reference.rng.slice(2845, 2845 + 62));
+    await session.close();
+});
+
+test('the kit Quendor save resumes with the reference PRNG calls', async () => {
+    const record = kit('quendor.livesnap.json');
+    const config = withModules(record.config);
+    const { session, observation } = await importLivesnap(structuredClone(record), config);
+    assert.equal(observation.phase, 'command');
+    assert.deepEqual(observation.rng, []);
+    // The import screen is reference.screens[83], after the first three
+    // segments' 83 screens; its message line is the saved one.
+    assert.deepEqual(rows(observation.screen), rows(example.reference.screens[83]));
+    const after = await play(session, example.segments[3].keys);
+    const calls = after.flatMap((o) => o.rng);
+    assert.deepEqual(calls, example.reference.rng.slice(-calls.length));
+    await session.close();
+});
+
+test('export, import and export again give the same record, and play goes on alike', async () => {
+    // A few moves, a search and a redraw: enough for the record to hold a
+    // turn count, messages and a moved hero.
+    const keys = ['l', 'l', 's', 'j', '\x12', 'k', 'h'];
+    const more = ['l', 's', 's', 'j', 'i', '\x1b', 'h'];
+    const { session } = await createSession(CONFIG);
+    await play(session, [' ', ...keys]);
+    const record = await session.exportLivesnap();
+    const original = await play(session, more);
+    await session.close();
+    for (const copy of [record, strippedRecord(record)]) {
+        const imported = await importLivesnap(JSON.parse(JSON.stringify(copy)), CONFIG);
+        assert.equal(imported.observation.phase, 'command');
+        const again = await imported.session.exportLivesnap();
+        assert.deepEqual(diffRecords(canonicalRecord(again), canonicalRecord(record)), []);
+        assert.deepEqual(canonicalPresentation(again), canonicalPresentation(record));
+        const resumed = await play(imported.session, more);
+        resumed.forEach((o, i) => assert.equal(observationDifference(o, original[i]), null));
+        await imported.session.close();
+    }
+});

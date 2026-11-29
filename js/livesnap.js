@@ -774,9 +774,16 @@ function commandContext(w) {
         lastMonsterCorpseDestroyed: Boolean(s.gd?.disintegested),
         // eat.c's statics save_hs / saved_hs.
         savedMealHungerCategory: s.saved_hs ? hs(s.save_hs) : null,
-        extensions: {},
+        // api.transfer's pending `at` landing (js/extension_api.js
+        // transfer()), which phase2/extensions/API.md keeps "in the command
+        // context" and FIELDS.md gives no field: a port extension, written
+        // only while a transfer is pending.
+        extensions: s.extensions?.transferAt
+            ? { [TRANSFER_LANDING]: { at: [...s.extensions.transferAt] } } : {},
     };
 }
+
+export const TRANSFER_LANDING = 'ai.mazesofmenace.phase2.transfer-landing';
 
 // ── History (FIELDS 12.2) ──
 //
@@ -2534,5 +2541,6 @@ export {
     LOCK_TOOL, MESSAGE_KIND, LEVEL_FLAG_ROWS, BRANCH_TYPES, ANCHORS, LUA_ALIGN, AMASK, FEATURE_ROWS,
     MSALIGN, MAPSEEN_FLAG_ROWS, QUEST_ROWS, ARTIFACT_ROWS, KILLER_FORMATS, RAY_DIRS, STRIKE_DIRS,
     MONSTER_STATUSES, TRANSIT_BITS, SPEEDS, OBJECT_FLAGS, LOSS_REASONS, CORPSE_GENDERS, COLUMNS,
-    NULLABLE, LEVEL_FLAGS, ENGRAVING_TYPES, EXCLUSION_TYPES, oracleKeys,
+    NULLABLE, LEVEL_FLAGS, ENGRAVING_TYPES, EXCLUSION_TYPES, ATTRS, MENU_COLORS, COORDS, PERMINV,
+    MENU_OBJSYMS, CONDITIONS, oracleKeys,
 };

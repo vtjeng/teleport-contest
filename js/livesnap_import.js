@@ -274,7 +274,9 @@ function fillObject(r, obj, rec, levels) {
         obj.oextra = newoextra();
         if (x.givenName) obj.oextra.oname = x.givenName;
         if (x.attachedMonster) {
+            // OMONST: a nested record, in its object's part.
             const m = newMonster({ m_id: idNumber(x.attachedMonster.id) });
+            r.owner.set(m, r.owner.get(obj));
             fillMonster(r, m, x.attachedMonster, levels);
             obj.oextra.omonst = m;
         }
@@ -495,14 +497,13 @@ function restoreFlags(state, gf, player) {
         pantheon: ix('pantheon', gf.selectedPantheon),
         suppress_alert: alert.length === 3 ? ((alert[0] << 24) | (alert[1] << 16) | (alert[2] << 8)) >>> 0 : 0,
         discosort: flip(X.DISCO_SORT).get(gf.discoverySort), sortloot: flip(X.LOOT_SORT).get(gf.lootSort),
-        inv_order: [...gf.inventoryClassOrder.map((k) => ix('objectClass', k)), 0],
+        inv_order: gf.inventoryClassOrder.map((k) => ix('objectClass', k)),
         pickup_types: gf.pickupClasses.map((k) => ix('objectClass', k)),
         menu_style: ix('menuStyle', gf.menuStyle), lootabc: gf.lootLetterStyle === 'a/b/c',
         runmode: ix('runDisplayMode', gf.runDisplayMode),
         end_disclose: ['inventory', 'attributes', 'vanquished', 'genocided', 'conduct', 'overview']
             .map((k) => disclose.get(gf.disclosurePolicy[k])),
     });
-    f.inv_order.length = Math.max(f.inv_order.length, 1);
     state.iflags.msg_history = gf.messageHistoryLimit;
     const layout = gf.directionKeyLayout;
     state.iflags.num_pad = !layout.startsWith('vi');
@@ -747,6 +748,8 @@ function restoreContext(r, cc, moves) {
     if (cc.rememberedTravelTarget) s.iflags.travelcc = pt(cc.rememberedTravelTarget);
     s.gb.bhitpos = pt(cc.lastHitPosition);
     if (cc.lastMonsterCorpseDestroyed) s.gd.disintegested = true;
+    const landing = cc.extensions[X.TRANSFER_LANDING];
+    if (landing) s.extensions.transferAt = [...landing.at];
     if (cc.savedMealHungerCategory) {
         s.saved_hs = true;
         s.save_hs = at(X.HUNGER, cc.savedMealHungerCategory);
@@ -793,10 +796,12 @@ function restoreHistory(state, h) {
         cw.datlen[i] = bytes + (8 - (bytes & 7));
         cw.moves[i] = m.move == null ? null : num(m.move);
     });
-    cw.maxrow = h.messages.length % rows;
+    // A ring whose next write slot holds a message has wrapped; slot 0 is
+    // then that oldest message's.
+    cw.maxrow = h.oldestAtNextWrite ? 0 : h.messages.length % rows;
     cw.maxcol = (cw.maxrow - h.messageRecallOffset + rows) % rows;
     state._ttyToplines = h.pendingMessage?.text ?? '';
-    state._ttyToplinesMove = h.pendingMessage ? num(h.pendingMessage.move) : state._ttyToplinesMove;
+    if (h.pendingMessage) state._ttyToplinesMove = h.pendingMessage.move == null ? null : num(h.pendingMessage.move);
     state._ttyPreviousMessage = h.repeatSuppressionMessage;
     state.iflags.last_msg = at(X.MESSAGE_KIND, h.lastMessageKind);
     state.gl.last_hider = idNumber(h.lastHidingMonster);
@@ -1032,6 +1037,10 @@ function buildLevel(r, doc, current) {
             lastseentyp[x][y] = ix('terrain', memory.lastSeenTerrain?.[i] ?? 'stone');
         }
     }
+    // The map memory as saved, to put back after the import's redraw, whose
+    // newsym() calls remember what they show (a random object, while
+    // hallucinating).
+    const glyphs = level.locations.map((col) => col.map((loc) => loc.remembered_glyph));
     const f = doc.flags;
     Object.assign(level.flags, { nfountains: f.fountainCount, nsinks: f.sinkCount,
         temperature: f.temperature, stasis_until: num(f.stasisUntilMove) - away });
@@ -1142,7 +1151,7 @@ function buildLevel(r, doc, current) {
     const t = doc.heroTrack;
     const wl = doc.waterLevel;
     return {
-        level, subrooms, lastseentyp, billobjs: null, stairs, head_engr, omoves,
+        level, subrooms, glyphs, lastseentyp, billobjs: null, stairs, head_engr, omoves,
         track: { utcnt: t.count, utpnt: t.nextIndex, utrack: t.slots.map(pt) },
         updest: dest(doc.arrival.upDestination), dndest: dest(doc.arrival.downDestination),
         timers: [], lights: [],
@@ -1251,7 +1260,9 @@ export async function import_livesnap(record, state = game) {
     if (mod) restore_extension_state(state, mod.moduleState);
     buildIndex(state);
     state.svp.pl_fruit = global.player.fruitName;
-    // Step 3: entities and the global part.
+    // Step 3: the dungeon first, since every level id names a ledger of it;
+    // then entities and the rest of the global part.
+    restoreDungeon(state, global.dungeon, { current: (lid) => lid === currentId });
     const r = new Reader(state, parts);
     const levels = new Map(Object.entries(parts).filter(([, p]) => p.format === 'nethack-livesnap-level-1')
         .map(([id, p]) => [id, id === currentId ? 0 : num(p.lastActiveMove)]));
@@ -1267,7 +1278,6 @@ export async function import_livesnap(record, state = game) {
     state.svt.timer_id = num(id.nextTimer);
     state.hero_seq = num(id.heroSequence);
     restoreHero(r, global.hero, global.player);
-    restoreDungeon(state, global.dungeon, { current: (lid) => lid === currentId });
     restoreKnowledge(state, global.knowledge, global.dungeon.generatedLevels);
     restoreProgress(state, global.progress);
     restoreOverlays(state, global.staticOverlays);
@@ -1308,13 +1318,17 @@ export async function import_livesnap(record, state = game) {
         const ids = parts[lid].ordering.floorObjects.map(idNumber);
         if (ids.length) snap.level._objlistOrder = ids;
         delete snap.subrooms;
+        delete snap.glyphs;
         state._savedLevels[idNumber(lid)] = snap;
     }
     installCurrent(state, snaps.get(currentId));
     // Step 5: derivations.json, in order.
+    if (parts.presentation) restoreDisplayOptions(state, parts.presentation);
     deriveState(state);
     restore_extension_reflections(state);
-    await redraw(state, parts.presentation);
+    const current = snaps.get(currentId);
+    await redraw(state, parts.presentation, current.glyphs);
+    delete current.glyphs;
     const rng = global.rng;
     rngStream(state.coreCtx, rng.core);
     rngStream(state.displayCtx, rng.display);
@@ -1327,6 +1341,9 @@ function deriveState(state) {
     adj_erinys(state.u.ualign.abuse, state);
     init_oclass_probs(state);
     state.youmonst.cham = state.u.mcham;
+    // restore.c restgamestate() reads the hero into a zeroed youmonst, so
+    // set_mon_data() finds no old form whose speed would prorate umovement.
+    state.youmonst.data = null;
     const restoring = state.program_state.restoring;
     state.program_state.restoring = 1;
     try {
@@ -1350,13 +1367,44 @@ function deriveState(state) {
     state.iflags.terrain_typ = MAX_TYPE;
 }
 
+// The display options of the presentation part (FIELDS 14), which the
+// options menu can change during a game, over the rc file's.
+function restoreDisplayOptions(state, p) {
+    const i = state.iflags;
+    const m = p.mapWindow;
+    const d = p.displayOptions;
+    const attr = flip(X.ATTRS);
+    Object.assign(i, { wc_hilite_pet: m.highlightPets, hilite_pile: m.highlightObjectPiles,
+        getloc_usemenu: m.useLocationMenus, getpos_coords: flip(X.COORDS).get(m.coordinateDisplay) ?? 'n',
+        getloc_filter: at(['none', 'view', 'area'], m.locationFilter), getloc_moveskip: m.skipSimilarTerrain,
+        wc2_petattr: Number(attr.get(m.petHighlightAttribute) ?? 7),
+        wc_color: d.useColor, wc_inverse: d.useInverse, customcolors: d.customColors,
+        customsymbols: d.customSymbols, bouldersym: d.boulderCodePoint === 96 ? i.bouldersym : d.boulderCodePoint,
+        wc2_hitpointbar: d.hitPointBar, wc2_statuslines: d.statusLines === 'three' ? 3 : 2,
+        hilite_delta: d.statusHighlightTurns, perm_invent: d.persistentInventory,
+        perminv_mode: Number(flip(X.PERMINV).get(d.persistentInventoryMode) ?? 0),
+        menuobjsyms: at(X.MENU_OBJSYMS, d.menuObjectSymbols), menu_overlay: d.menuOverlay,
+        use_menu_color: d.useMenuColor, toptenwin: d.topScoresWindow });
+    i.menu_headings = { ...i.menu_headings, color: at(X.MENU_COLORS, d.menuHeadingColor, 8),
+        attr: Number(attr.get(d.menuHeadingAttribute) ?? 7) };
+    if (i.status_conditions) {
+        for (const c of X.CONDITIONS) i.status_conditions[c.toLowerCase()] = d.statusConditions.includes(c);
+    }
+}
+
 // Presentation (FIELDS 14): docrt(), then the glyphs the record says the
 // screen showed where they differ from map memory, the status lines and
 // the message window.
-async function redraw(state, p) {
+async function redraw(state, p, glyphs) {
     await cliparound(state.u.ux, state.u.uy, state);
     await vision_recalc_async(0);
+    const felt = state.u.bc_felt;
     await docrt();
+    // For a blind hero, docrt() feels the squares around him, and
+    // display.c feel_location() clears u.bc_felt's bit for a ball or chain
+    // not on top there; the exporting game ran no such redraw.
+    state.u.bc_felt = felt;
+    state.level.locations.forEach((col, x) => col.forEach((loc, y) => { loc.remembered_glyph = glyphs[x][y]; }));
     const drawn = new Map((p?.drawnGlyphs ?? []).map((d) => [`${d.x},${d.y}`, glyphNumber(d.glyph)]));
     for (let y = 0; y < 21; y++) {
         for (let x = 1; x < 80; x++) {
