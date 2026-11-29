@@ -13,6 +13,15 @@
 //               (default: the adapter's, /home/rodney/.nethackrc). A local
 //               recording shows its temporary HOME there instead.
 //   --json      Print one JSON line per session instead of the table.
+//   --export[=K]
+//               Also call session.exportLivesnap() at every command
+//               boundary. Every K-th export (default 25), each export on a
+//               new level and the last one are validated with
+//               scripts/livesnap-check.mjs checkRecord() and exported a
+//               second time, which must give the same record. The session
+//               digest covers every observation, so a run with --export and
+//               one without must print the same digests: exporting must not
+//               change play.
 //   --example   Instead, play the first, ordinary-NetHack game of
 //               phase2/example/session.json and compare its observations
 //               with the start of the example's reference screens and PRNG
@@ -62,6 +71,7 @@ import { isDeepStrictEqual } from 'node:util';
 import { normalizeSession } from '../frozen/session_loader.mjs';
 import { decodeScreen, diffCell } from '../frozen/screen-decode.mjs';
 import { createSession } from '../phase2-adapter.mjs';
+import { checkRecord } from './livesnap-check.mjs';
 import { time_from_yyyymmddhhmmss, yyyymmddhhmmss } from '../js/calendar.js';
 
 const ROWS = 24;
@@ -70,11 +80,14 @@ const COLS = 80;
 function parseArgs(argv) {
     const options = {
         dst: false, json: false, example: false, configfile: null, targets: [],
+        exportEvery: 0,
     };
     for (const arg of argv) {
         if (arg === '--json') options.json = true;
         else if (arg === '--example') options.example = true;
         else if (arg.startsWith('--configfile=')) options.configfile = arg.slice(13);
+        else if (arg === '--export') options.exportEvery = 25;
+        else if (arg.startsWith('--export=')) options.exportEvery = Number(arg.slice(9));
         else if (arg === '--dst=0') options.dst = false;
         else if (arg === '--dst=1') options.dst = true;
         else if (arg.startsWith('--')) throw new Error(`unknown option ${arg}`);
@@ -295,7 +308,38 @@ function recordedCursor(step) {
 
 // ── Replay ──
 
-async function replaySegment(segment, storage, options) {
+// Export at a command boundary; validate and re-export the sampled ones.
+async function exportAt(session, observation, stats, options, last) {
+    const started = performance.now();
+    let record;
+    try {
+        record = await session.exportLivesnap();
+    } catch (error) {
+        stats.failed++;
+        stats.problems.push(`export at turn ${observation.turn}: ${error.message}`);
+        return;
+    }
+    const ms = performance.now() - started;
+    const text = JSON.stringify(record);
+    stats.exports++;
+    stats.maxMs = Math.max(stats.maxMs, ms);
+    stats.maxBytes = Math.max(stats.maxBytes, text.length);
+    const levelId = record.game.manifest.currentLevel;
+    const sampled = stats.exports % options.exportEvery === 1 || last
+        || !stats.levels.has(levelId);
+    stats.levels.add(levelId);
+    if (!sampled) return;
+    stats.checked++;
+    const problems = checkRecord(record);
+    const again = JSON.stringify(await session.exportLivesnap());
+    if (again !== text) problems.push('a second export differs');
+    if (problems.length) {
+        stats.invalid++;
+        stats.problems.push(`turn ${observation.turn}: ${problems.slice(0, 3).join('; ')}`);
+    }
+}
+
+async function replaySegment(segment, storage, options, stats) {
     const observations = [];
     let error = null;
     let session = null;
@@ -305,9 +349,14 @@ async function replaySegment(segment, storage, options) {
             launchConfig(segment, options), { storage });
         session = opened.session;
         observations.push(opened.observation);
-        for (const key of segment.moves || '') {
+        const keys = [...(segment.moves || '')];
+        for (const [i, key] of keys.entries()) {
             if (observations.at(-1).phase === 'terminal') break;
             observations.push(await session.step(key));
+            if (options.exportEvery && observations.at(-1).phase === 'command') {
+                await exportAt(session, observations.at(-1), stats, options,
+                    i === keys.length - 1);
+            }
         }
         if (session.segmentError) {
             crashed = true;
@@ -330,9 +379,11 @@ async function replaySession(path, options) {
     const strict = { screens: 0, matched: 0, frames: 0, framesMatched: 0 };
     const phases = { command: 0, prompt: 0, terminal: 0 };
     const errors = [];
+    const exports = { exports: 0, failed: 0, checked: 0, invalid: 0, maxMs: 0,
+        maxBytes: 0, levels: new Set(), problems: [] };
     for (const segment of segments) {
         const { observations, error, crashed } = await replaySegment(
-            segment, storage, options);
+            segment, storage, options, exports);
         if (error) errors.push(String(error?.message ?? error));
         for (const step of segment.steps) {
             c.rng.push(...(step.rng || []).filter(
@@ -424,6 +475,7 @@ async function replaySession(path, options) {
         strict,
         phases,
         errors,
+        ...(options.exportEvery ? { exports: { ...exports, levels: exports.levels.size } } : {}),
         digest: digest.digest('hex').slice(0, 16),
     };
 }
@@ -488,6 +540,13 @@ async function main() {
             + `strict ${result.strict.matched}/${result.strict.screens}; `
             + `digest ${result.digest})`
             + (result.errors.length ? ` error: ${result.errors[0]}` : ''));
+        const x = result.exports;
+        if (x) {
+            console.log(`    exports ${x.exports} (${x.failed} failed), checked ${x.checked}, `
+                + `invalid ${x.invalid}, levels ${x.levels}, max ${x.maxMs.toFixed(0)} ms, `
+                + `max ${x.maxBytes} bytes`);
+            for (const p of x.problems.slice(0, 5)) console.log(`      ${p}`);
+        }
     }
     const summary = `${totals.passed}/${totals.sessions} passing; `
         + `RNG ${totals.rng[0]}/${totals.rng[1]}; `
