@@ -432,6 +432,174 @@ test('historyLimit keeps exactly that many moves behind the current point', asyn
     }
 });
 
+// js/undo.js Snapshots passes over a tree of plain objects and arrays whose
+// root's copy still matches it. These drive Snapshots directly on trees hung
+// under `game.undoTest`, in the cases where a copy could be stale: a tree
+// detached while one of its objects changes and changes back, a record
+// popped by recapture() with the object unchanged since, an object that
+// gains others, keys typed after a travel or after a capture that found a
+// copy changed, and a copy taking an object from another. A copy is taken once its root has stayed unchanged for a capture,
+// so each case captures once more after building its trees. Each restore
+// must give every object its slots at that point.
+async function leafCacheGame() {
+    const g = await Game.start();
+    const s = g.session.history.snapshots;
+    // Change the game, capture the next point and return its id.
+    const point = (change) => {
+        change();
+        s.capture();
+        return s.current;
+    };
+    // Capture a point with no change, which takes the copies.
+    const settle = () => s.capture();
+    return { g, s, point, settle };
+}
+
+test('an object that changes and changes back while its copy\'s root is detached is restored at every point', async () => {
+    const { g, s, point, settle } = await leafCacheGame();
+    const leaf = { v: 1 };
+    const row = [leaf, { v: 0 }];
+    // A Map is never part of a tree, so the row is the root of its own.
+    const holder = new Map([['row', row]]);
+    const p1 = point(() => { game.undoTest = { m: holder, q: null }; });
+    settle();
+    // The Map and the row detached and the leaf reached through Q instead,
+    // where it changes; Q is frozen, so it is no tree. Then the Map
+    // reattached with the leaf back at the value the row's copy holds, which
+    // is not the leaf's latest record.
+    const p2 = point(() => {
+        game.undoTest.m = null;
+        game.undoTest.q = Object.freeze({ l: leaf });
+        leaf.v = 2;
+    });
+    const p3 = point(() => {
+        game.undoTest.q = null;
+        game.undoTest.m = holder;
+        leaf.v = 1;
+    });
+    const p4 = point(() => { leaf.v = 3; });
+    s.restore(p2);
+    assert.equal(leaf.v, 2);
+    assert.equal(game.undoTest.m, null);
+    s.restore(p3);
+    assert.equal(leaf.v, 1);
+    assert.equal(game.undoTest.m, holder);
+    s.restore(p1);
+    assert.equal(leaf.v, 1);
+    assert.equal(game.undoTest.q, null);
+    s.restore(p4);
+    assert.equal(leaf.v, 3);
+    s.restore(p3);
+    assert.equal(leaf.v, 1);
+    await g.close();
+});
+
+test('recapture() after a copied object changed records the object again', async () => {
+    const { g, s, point, settle } = await leafCacheGame();
+    const leaf = { v: 1 };
+    const p1 = point(() => { game.undoTest = [[leaf, { v: 0 }]]; });
+    settle();
+    const p2 = point(() => { leaf.v = 2; });
+    // Replacing p2 pops the leaf's record of v = 2 while the leaf still
+    // holds 2, as the copy taken at p2 does.
+    s.recapture();
+    assert.equal(s.current, p2);
+    s.restore(p1);
+    assert.equal(leaf.v, 1);
+    s.restore(p2);
+    assert.equal(leaf.v, 2);
+    await g.close();
+});
+
+test('a copied object that gains objects is walked into, and all are restored', async () => {
+    const { g, s, point, settle } = await leafCacheGame();
+    const leaf = { v: 1 };
+    const p1 = point(() => { game.undoTest = [leaf]; });
+    settle();
+    const inner = { x: 1 };
+    // `big` is a tree larger than COPY_LIMIT, which no copy holds whole.
+    const big = Array.from({ length: 1000 }, (_, i) => ({ i }));
+    const p2 = point(() => { leaf.v = inner; leaf.big = big; });
+    settle();
+    const p3 = point(() => { inner.x = 2; big[150].i = -1; });
+    settle();
+    const p4 = point(() => { inner.x = 3; leaf.w = 0; delete leaf.big; });
+    s.restore(p2);
+    assert.equal(leaf.v, inner);
+    assert.equal(inner.x, 1);
+    assert.equal(big[150].i, 150);
+    s.restore(p1);
+    assert.deepEqual(Object.keys(leaf), ['v']);
+    assert.equal(leaf.v, 1);
+    s.restore(p3);
+    assert.equal(inner.x, 2);
+    assert.equal(leaf.big, big);
+    assert.equal(big[150].i, -1);
+    s.restore(p4);
+    assert.deepEqual({ ...leaf }, { v: inner, w: 0 });
+    assert.equal(inner.x, 3);
+    await g.close();
+});
+
+test('after a travel, an object the keys change back to its newer value is reverted', async () => {
+    const { g, s, point, settle } = await leafCacheGame();
+    const leaf = { v: 1 };
+    const array = [1, 2];
+    const p1 = point(() => { game.undoTest = [[leaf, array]]; });
+    settle();
+    point(() => { leaf.v = 2; array.push(3); });
+    s.restore(p1);
+    // The keys typed after the travel put back what the newer point held,
+    // which is what the copy holds from the last capture.
+    leaf.v = 2;
+    array.push(3);
+    s.revert();
+    assert.equal(leaf.v, 1);
+    assert.deepEqual(array, [1, 2]);
+    await g.close();
+});
+
+test('a copy that a capture found changed is not trusted by the revert after it', async () => {
+    const { g, s, point, settle } = await leafCacheGame();
+    const leaf = { v: 1 };
+    point(() => { game.undoTest = new Map([['leaf', leaf]]); });
+    settle();
+    // The capture finds the leaf's copy changed and records v = 2, which
+    // leaves the copy of v = 1 behind, good for the capture before.
+    point(() => { leaf.v = 2; });
+    leaf.v = 1;
+    s.revert();
+    assert.equal(leaf.v, 2);
+    await g.close();
+});
+
+test('a copy that takes an object from another drops the other', async () => {
+    const { g, s, point, settle } = await leafCacheGame();
+    const leaf = { v: 0 };
+    const first = [leaf];
+    const second = [];
+    // A Map is never part of a tree, so each array is a tree's root. A walk
+    // visits `second` before it reaches `first`, one Map further down.
+    point(() => { game.undoTest = new Map([['a', new Map([['first', first]])], ['b', second]]); });
+    settle();
+    const p1 = point(() => { leaf.v = 1; });
+    point(() => {
+        leaf.v = 2;
+        second.push(leaf);
+    });
+    // Here `second` takes the leaf from `first`, whose copy holds
+    // leaf.v = 2.
+    settle();
+    // Back at p1 `second` is empty, and only `first` reaches the leaf.
+    s.restore(p1);
+    assert.equal(leaf.v, 1);
+    leaf.v = 2;
+    s.revert();
+    assert.equal(leaf.v, 1);
+    assert.equal(second.length, 0);
+    await g.close();
+});
+
 test('a finished game reads no more keys, undo included', async () => {
     const g = await Game.start();
     await g.type('s');
