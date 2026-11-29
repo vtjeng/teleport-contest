@@ -9,7 +9,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { localTmpdir } from './local-tmpdir.mjs';
 import { checkpointResultsDirectory } from './checkpoint-results.mjs';
-import { digest, readReusableResult, reuseKey } from './checkpoint-reuse.mjs';
+import { CHECKPOINT_ARTIFACTS, digest, readReusableResult, reuseKey } from './checkpoint-reuse.mjs';
 import { formatCheckpointReport, summarizeCheckpoint } from './checkpoint-report.mjs';
 
 const PROJECT_ROOT = fileURLToPath(new URL('..', import.meta.url));
@@ -140,7 +140,7 @@ export async function runCheckpoint({ root = PROJECT_ROOT, revision = 'HEAD', ve
     try {
         if (reuse) {
             mkdirSync(join(workspace, '.cache'), { recursive: true });
-            for (const name of ['development-standing.json', 'session-results.json'])
+            for (const name of CHECKPOINT_ARTIFACTS)
                 writeFileSync(join(workspace, '.cache', name), readFileSync(join(reuse.artifacts, name)));
             writeFileSync(join(workspace, '.cache/checkpoint-reuse.json'), JSON.stringify(reuse));
             console.log(`Execution evidence from ${reuse.executionCommit}; checking bookkeeping at ${commit}.`);
@@ -164,7 +164,7 @@ export async function runCheckpoint({ root = PROJECT_ROOT, revision = 'HEAD', ve
         summary.artifactHashes = {};
         summary.exitCode = exitCode || (summary.allPassed ? 0 : 1);
         // Preserve only known development artifacts, never the whole cache.
-        for (const name of ['development-standing.json', 'session-results.json']) {
+        for (const name of CHECKPOINT_ARTIFACTS) {
             const source = join(workspace, '.cache', name);
             if (!existsSync(source)) continue;
             const contents = readFileSync(source);
@@ -189,10 +189,6 @@ export async function runCheckpoint({ root = PROJECT_ROOT, revision = 'HEAD', ve
         // invalidate or delete evidence already stored in the shared archive.
         try {
             mkdirSync(join(root, '.cache'), { recursive: true });
-            const standing = join(artifacts, 'development-standing.json');
-            // This cache carries its measured SHA and verifies equivalence.
-            if (existsSync(standing))
-                atomicWrite(join(root, '.cache/development-standing.json'), readFileSync(standing));
             atomicWrite(join(root, '.cache/checkpoint-summary.json'), contents);
         } catch (error) {
             console.warn(`Results are saved, but local cache refresh failed: ${error.message}`);

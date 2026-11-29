@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 
-// Run the Phase II worked example (phase2/run-example.mjs) and compare how far
-// it gets with the "example" entry of score-baseline.json
+// Run the Phase II worked example (phase2/run-example.mjs), and compare its
+// first game with the reference (scripts/phase2-replay.mjs --example), and
+// compare both with the "example" entry of score-baseline.json
 // (scripts/score-baseline.mjs). Writes the result to
 // .cache/example-result.json, which `score-baseline.mjs update example` reads.
 
@@ -15,14 +16,20 @@ import { PROJECT_ROOT } from './scoring-workspace.mjs';
 
 const SCRIPT_PATH = fileURLToPath(import.meta.url);
 
-export function runExample(root = PROJECT_ROOT) {
-    const child = spawnSync(process.execPath, ['phase2/run-example.mjs'], {
+function run(root, args) {
+    const child = spawnSync(process.execPath, args, {
         cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024,
     });
     if (child.error) throw child.error;
     process.stdout.write(child.stdout);
     process.stderr.write(child.stderr);
-    return classifyExample(child.stdout, child.stderr);
+    return child;
+}
+
+export function runExample(root = PROJECT_ROOT) {
+    const example = run(root, ['phase2/run-example.mjs']);
+    const replay = run(root, ['scripts/phase2-replay.mjs', '--example']);
+    return classifyExample(example.stdout, example.stderr, replay.stdout);
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === SCRIPT_PATH) {

@@ -9,16 +9,15 @@ import { isDeepStrictEqual } from 'node:util';
 import { checkpointGroups, checkpointSummary, requireCleanCheckpointTree,
     runCheckpointChecks, TEST_FAILURES_PATH } from './checkpoint-checks.mjs';
 import { PROJECT_ROOT } from './scoring-workspace.mjs';
-import { digest } from './checkpoint-reuse.mjs';
+import { CHECKPOINT_ARTIFACTS, digest } from './checkpoint-reuse.mjs';
 
 const VERSION = 1;
 export const TEST_SHARDS = 4; // Separate the three known slow files and leave one general shard.
 export const RECORDING_SHARDS = 4; // Trial: divide the six-minute replay stage without duplicating setup per recording.
-const ARTIFACTS = { score: ['development-standing.json', 'session-results.json', 'example-result.json'],
-    scan: ['scan-cache.json'] };
+const ARTIFACTS = { score: CHECKPOINT_ARTIFACTS };
 // Each shard's figures for scripts/score-baseline.mjs update. They stay in the
 // shard's own directory, since every shard writes a file of the same name.
-const SHARD_ARTIFACTS = { tests: ['test-failures.json'], recordings: ['recording-screens.json'] };
+const SHARD_ARTIFACTS = { tests: ['test-failures.json'], recordings: ['phase2-recordings.json'] };
 const USAGE = `Usage:
   node scripts/checkpoint-stage.mjs --list
   node scripts/checkpoint-stage.mjs run <group> <output-directory>
@@ -78,8 +77,7 @@ export function combineStages(stages, commit, run) {
             check(result.label === expected[index].label
                 && result.informational === Boolean(expected[index].informational)
                 && typeof result.passed === 'boolean' && typeof result.skipped === 'boolean'
-                && (!result.skipped || expected[index].informational
-                    || result.label === 'end-of-input over-read'),
+                && (!result.skipped || expected[index].informational),
             'checkpoint stage checks or verdicts differ from the registry');
         }
         byGroup.set(stage.group, stage);

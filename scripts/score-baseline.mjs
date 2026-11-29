@@ -3,9 +3,10 @@
 // The Phase II ratchet: what the port matches of the Phase II recordings.
 //
 // score-baseline.json holds, for each fixed session (sessions/ and
-// sessions/holdout/) and each recording under recordings/, the number of
-// screens the port matches; the result of `node phase2/run-example.mjs`; and
-// the number of failing tests in each test file. The hosted Checkpoint fails
+// sessions/holdout/) and each recording under recordings/, the strict
+// screens and the PRNG calls the port matches (scripts/score-phase2.mjs); how
+// far the worked example gets (scripts/check-example.mjs); and the number of
+// failing tests in each test file. The hosted Checkpoint fails
 // when any figure differs from the file, in either direction:
 //
 // - worse means a regression, unless the change was deliberate, which the
@@ -23,6 +24,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { isDeepStrictEqual } from 'node:util';
 
 import { PROJECT_ROOT } from './scoring-workspace.mjs';
 
@@ -30,8 +32,12 @@ const SCRIPT_PATH = fileURLToPath(import.meta.url);
 
 export const BASELINE_PATH = join(PROJECT_ROOT, 'score-baseline.json');
 
-// Sections holding a number per name. `example` holds one result object.
-export const COUNT_SECTIONS = Object.freeze(['sessions', 'recordings', 'tests']);
+// Sections holding figures per name: { screens, rng } for the replayed
+// sessions, a failing-test count for the tests. `example` holds one object.
+export const FIGURE_SECTIONS = Object.freeze(['sessions', 'recordings']);
+export const COUNT_SECTIONS = Object.freeze([...FIGURE_SECTIONS, 'tests']);
+// The replay figures the ratchet holds for each session.
+export const FIGURE_METRICS = Object.freeze(['screens', 'rng']);
 
 export function readBaseline(path = BASELINE_PATH) {
     const baseline = JSON.parse(readFileSync(path, 'utf8'));
@@ -51,10 +57,45 @@ export function writeBaseline(baseline, path = BASELINE_PATH) {
     writeFileSync(path, `${JSON.stringify(out, null, 2)}\n`);
 }
 
-/** Matched screens per session, from a runner bundle's results. */
+/** Matched screens per session, from a Phase I runner bundle's results. */
 export function screensFromResults(results, rename = (name) => name) {
     return Object.fromEntries(results.map((result) =>
         [rename(result.session), result.metrics?.screens?.matched ?? 0]));
+}
+
+/** The ratcheted metrics of each session's figures. */
+export function ratchetFigures(figures) {
+    return Object.fromEntries(Object.entries(figures).map(([name, figure]) =>
+        [name, Object.fromEntries(FIGURE_METRICS.map((metric) => [metric, figure[metric]]))]));
+}
+
+/**
+ * compareCounts() over each metric of { screens, rng } figures, naming a
+ * difference "<session> <metric>". `names` limits the figures compared, as
+ * for a shard; `all`, when given, is every session that exists, which must
+ * match the baseline's names whatever the shard.
+ */
+export function compareFigures(current, expected, { names = null, all = null } = {}) {
+    const merged = { drops: [], rises: [], missing: [], unlisted: [] };
+    for (const metric of FIGURE_METRICS) {
+        const pick = (figures) => Object.fromEntries(Object.entries(figures)
+            .map(([name, figure]) => [name, figure[metric]]));
+        const result = compareCounts(pick(current), pick(expected), { names });
+        merged.drops.push(...result.drops.map((d) => ({ ...d, name: `${d.name} ${metric}` })));
+        merged.rises.push(...result.rises.map((d) => ({ ...d, name: `${d.name} ${metric}` })));
+        if (metric === FIGURE_METRICS[0]) {
+            merged.missing.push(...result.missing);
+            merged.unlisted.push(...result.unlisted);
+        }
+    }
+    if (all) {
+        const exists = new Set(all);
+        merged.missing = [...new Set([...merged.missing,
+            ...Object.keys(expected).filter((name) => !exists.has(name))])].sort();
+        merged.unlisted = [...new Set([...merged.unlisted,
+            ...all.filter((name) => !Object.hasOwn(expected, name))])].sort();
+    }
+    return merged;
 }
 
 /**
@@ -101,31 +142,43 @@ export function describeComparison({ drops, rises, missing, unlisted }, limit = 
 
 // phase2/run-example.mjs prints "ok  segment N (...)" for each segment it
 // completes and "PASS: ..." when the whole example matches, or "FAIL: ..."
-// with the first error. The rank orders results: a missing adapter, then
-// each completed segment, then a pass.
-export function classifyExample(stdout, stderr) {
+// with the first error. It stops at the first game's Livesnap export, before
+// comparing anything, so `node scripts/phase2-replay.mjs --example` also
+// compares that first game: "example game 1: screens M/N ...; PRNG P/Q ...".
+export function classifyExample(stdout, stderr, replayStdout = '') {
     const segments = (stdout.match(/^ok {2}segment \d+ /gmu) ?? []).length;
     const passed = /^PASS: /mu.test(stdout);
     const missing = /^FAIL: Could not load \.\.\/phase2-adapter\.mjs \(Cannot find module/mu.test(stderr);
-    return { adapter: missing ? 'missing' : 'present', segments, passed };
+    const game = /example game 1: screens (\d+)\/(\d+) .*PRNG (\d+)\/(\d+)/u.exec(replayStdout);
+    return { adapter: missing ? 'missing' : 'present', segments, passed,
+        game1: game ? { screens: Number(game[1]), screensTotal: Number(game[2]),
+            rng: Number(game[3]), rngTotal: Number(game[4]) } : null };
 }
 
-export function exampleRank({ adapter, segments, passed }) {
-    return adapter === 'missing' ? 0 : 1 + segments + (passed ? 1 : 0);
+// Orders results: adapter present, then segments completed, a pass, and the
+// first game's matched screens and PRNG calls.
+function exampleKey({ adapter, segments, passed, game1 }) {
+    return [adapter === 'missing' ? 0 : 1, segments, passed ? 1 : 0, game1?.screens ?? -1, game1?.rng ?? -1];
 }
 
-export function describeExample({ adapter, segments, passed }) {
-    if (adapter === 'missing') return 'adapter missing';
-    return passed ? 'passed' : `${segments} segment(s) completed, then failed`;
+export function exampleIsWorse(current, expected) {
+    const [a, b] = [exampleKey(current), exampleKey(expected)];
+    const index = a.findIndex((value, i) => value !== b[i]);
+    return index >= 0 && a[index] < b[index];
+}
+
+export function describeExample({ adapter, segments, passed, game1 }) {
+    const run = adapter === 'missing' ? 'adapter missing'
+        : passed ? 'run-example passed' : `run-example: ${segments} segment(s) completed`;
+    const game = game1 ? `; game 1: screens ${game1.screens}/${game1.screensTotal},`
+        + ` PRNG ${game1.rng}/${game1.rngTotal}` : '; game 1: not replayed';
+    return run + game;
 }
 
 export function compareExample(current, expected) {
     if (!expected) return { passed: false, detail: 'score-baseline.json has no example result' };
-    const same = current.adapter === expected.adapter && current.segments === expected.segments
-        && current.passed === expected.passed;
-    if (same) return { passed: true, detail: describeExample(current) };
-    const direction = exampleRank(current) < exampleRank(expected)
-        ? 'got worse' : 'changed without a raised baseline';
+    if (isDeepStrictEqual(current, expected)) return { passed: true, detail: describeExample(current) };
+    const direction = exampleIsWorse(current, expected) ? 'got worse' : 'changed without a raised baseline';
     return { passed: false,
         detail: `worked example ${direction}: ${describeExample(expected)} -> ${describeExample(current)}` };
 }
@@ -139,7 +192,7 @@ export function compareExample(current, expected) {
  */
 export function updateSection(baseline, section, current, { allowWorse = false, keep = null } = {}) {
     if (section === 'example') {
-        if (!allowWorse && baseline.example && exampleRank(current) < exampleRank(baseline.example))
+        if (!allowWorse && baseline.example && exampleIsWorse(current, baseline.example))
             throw new Error(`the worked example would get worse (${describeExample(baseline.example)}`
                 + ` -> ${describeExample(current)}); pass --allow-worse`);
         return { ...baseline, example: current };
@@ -147,7 +200,9 @@ export function updateSection(baseline, section, current, { allowWorse = false, 
     if (!COUNT_SECTIONS.includes(section)) throw new Error(`unknown baseline section: ${section}`);
     const was = baseline[section];
     const tests = section === 'tests';
-    const { drops, unlisted } = compareCounts(current, was, { lowerIsBetter: tests });
+    const figures = tests ? current : ratchetFigures(current);
+    const { drops, unlisted } = tests ? compareCounts(figures, was, { lowerIsBetter: true })
+        : compareFigures(figures, was);
     // A test file failing for the first time is worse; a new recording is not.
     if (tests) drops.push(...unlisted.map((name) => ({ name, was: 0, now: current[name] })));
     if (!allowWorse && drops.length)
@@ -155,28 +210,31 @@ export function updateSection(baseline, section, current, { allowWorse = false, 
             + ` ${drops[0].name} ${drops[0].was} -> ${drops[0].now}; pass --allow-worse`);
     let next;
     if (section === 'recordings') {
-        next = { ...was, ...current };
+        next = { ...was, ...figures };
         if (keep) {
             const exists = new Set(keep);
             for (const name of Object.keys(next)) if (!exists.has(name)) delete next[name];
         }
-    } else next = { ...current };
+    } else next = { ...figures };
     return { ...baseline, [section]: next };
 }
 
 const USAGE = `usage: node scripts/score-baseline.mjs update <section> <file>... [--allow-worse]
 
 Sections and the files that feed them:
-  sessions    .cache/session-results.json (scripts/score-development.mjs)
-  recordings  .cache/recording-screens.json, one per shard (scripts/score-recordings.mjs)
+  sessions    .cache/phase2-sessions.json (scripts/score-phase2.mjs sessions)
+  recordings  .cache/phase2-recordings.json, one per shard (scripts/score-phase2.mjs recordings)
   example     .cache/example-result.json (scripts/check-example.mjs)
   tests       .cache/test-failures.json, one per shard (scripts/run-test-suite.mjs)`;
 
 function readCurrent(section, files) {
     const parsed = files.map((file) => JSON.parse(readFileSync(file, 'utf8')));
-    if (section === 'sessions') return screensFromResults(parsed[0].results);
     if (section === 'example') return parsed[0];
-    return Object.assign({}, ...parsed);
+    if (section === 'tests') {
+        // Each shard lists only its failing files; together they are the suite.
+        return Object.assign({}, ...parsed.map(({ failures }) => failures));
+    }
+    return Object.assign({}, ...parsed.map(({ figures }) => figures));
 }
 
 export async function main(args) {

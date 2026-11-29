@@ -7,6 +7,7 @@ import {dirname, join, resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {gzipSync, gunzipSync} from 'node:zlib';
 import {isDeepStrictEqual} from 'node:util';
+import {CHECKPOINT_ARTIFACTS} from './checkpoint-reuse.mjs';
 
 export const FORMAT = 'teleport-ci-results/v1';
 export const CHUNK_SIZE = 48000; // Below GitHub's 64 KB annotation-message limit.
@@ -168,8 +169,7 @@ export function collectEvidence(root, output, kind) {
     if (kind === 'checkpoint') {
         // Phase II retired the synthetic batches from this workflow: their
         // cases were recorded with the Phase I C.
-        for (const name of ['summary.json', 'development-standing.json', 'session-results.json',
-            'scan-cache.json', 'example-result.json'])
+        for (const name of ['summary.json', ...CHECKPOINT_ARTIFACTS])
             files[name] = read(join(output, name));
     } else {
         ensure(kind === 'admission', 'unknown evidence kind');

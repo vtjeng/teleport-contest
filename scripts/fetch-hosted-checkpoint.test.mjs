@@ -67,7 +67,7 @@ test('hosted evidence reaches the existing closure archive without losing remote
     const output = join(root, 'download');
     mkdirSync(join(output, 'synthetic'), { recursive: true });
     // Distinct content identifies each copied artifact; CI owns their validation.
-    for (const name of ['development-standing.json', 'session-results.json', 'scan-cache.json'])
+    for (const name of ['phase2-sessions.json', 'example-result.json'])
         writeFileSync(join(output, name), JSON.stringify({ artifact: name }));
     writeFileSync(join(output, 'synthetic', 'ci-v1.json'), '{}');
     const commit = 'a'.repeat(40);
@@ -80,9 +80,7 @@ test('hosted evidence reaches the existing closure archive without losing remote
     assert.equal(saved.allPassed, true);
     assert.deepEqual(JSON.parse(readFileSync(path)), saved);
     assert.equal(readFileSync(join(saved.artifacts, 'synthetic', 'ci-v1.json'), 'utf8'), '{}');
-    assert.equal(readFileSync(join(root, '.cache', 'scan-cache.json'), 'utf8'),
-        readFileSync(join(output, 'scan-cache.json'), 'utf8'));
-    writeFileSync(join(output, 'scan-cache.json'), '{"changed":true}');
+    writeFileSync(join(output, 'phase2-sessions.json'), '{"changed":true}');
     assert.throws(() => archiveHostedCheckpoint(root, output, summary), /conflicts with the archived result/);
     assert.equal(readCheckpointResult(root, commit).artifacts, saved.artifacts);
 });
@@ -108,8 +106,7 @@ test('fetch imports the exact candidate with dirty closure reports and rechecks 
     const api = evidenceApi(run, () => Object.fromEntries([
         ['summary.json', JSON.stringify({commit, executionCommit: commit, allPassed: true,
             hostedRun: verifyHostedRun(run, repository, commit)})],
-        ...['development-standing.json', 'session-results.json', 'scan-cache.json', 'example-result.json']
-            .map(name => [name, '{}']),
+        ...['phase2-sessions.json', 'example-result.json'].map(name => [name, '{}']),
     ]), 'checkpoint', path => {
         if (changeDuringDownload && path.includes('/annotations')) writeFileSync(join(root, 'package.json'), '{}');
     });
@@ -152,8 +149,7 @@ test('explicit public mode imports through anonymous reads only and rejects priv
         path: '.github/workflows/checkpoint-trial.yml', id: 123, run_attempt: 1, check_suite_id: 500};
     const files = Object.fromEntries([
         ['summary.json', JSON.stringify({commit, executionCommit: commit, allPassed: true, hostedRun: verifyHostedRun(run, repository, commit)})],
-        ...['development-standing.json', 'session-results.json', 'scan-cache.json', 'example-result.json']
-            .map(name => [name, '{}']),
+        ...['phase2-sessions.json', 'example-result.json'].map(name => [name, '{}']),
     ]);
     const options = {root, transport: 'public-checks', runGh: () => assert.fail('public mode must not invoke gh')};
     const api = evidenceApi(run, files);

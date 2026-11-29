@@ -39,8 +39,8 @@ jobs:
           name: serial-${{ matrix.repeat }}
           path: |
             .cache/checkpoint-summary.json
-            .cache/development-standing.json
-            .cache/session-results.json
+            .cache/phase2-sessions.json
+            .cache/example-result.json
           include-hidden-files: true
 
   stage:
@@ -69,8 +69,6 @@ jobs:
             name: Recordings — batch 3 of 4
           - group: recordings-4
             name: Recordings — batch 4 of 4
-          - group: scan
-            name: Mismatch scan and input-boundary checks (informational)
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
