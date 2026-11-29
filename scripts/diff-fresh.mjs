@@ -921,10 +921,7 @@ function loadRecipe(config) {
 }
 
 // transformRecording, when given, receives the validated C recording and
-// returns the one the port is compared against. A matrix whose recorder runs
-// on a host other than the judge's uses it to substitute the judge's text for
-// a host-bound string (fresh-matrix.mjs substituteHostStrings()); everything
-// it does not touch stays strict.
+// returns the one the port is compared against.
 export async function runDifferential(
     recipe,
     recorderEnv = process.env,

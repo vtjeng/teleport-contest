@@ -2,8 +2,7 @@
 // run the real C compiler over NetHack's source.
 //
 // nethack-c/build-recorder.sh compiles with CFLAGS=-I../include and no other
-// game defines, after applying nethack-c/patches/*.patch and, on Linux,
-// nethack-c/host-profiles/linux-macos-output.patch. This module copies
+// game defines, after applying nethack-c/patches/*.patch. This module copies
 // nethack-c/upstream/include into a temporary directory and applies the
 // include/ hunks of the same patches in the same order, so a configuration
 // macro that a patch changes (for example REPRODUCIBLE_BUILD in config.h) has
@@ -25,7 +24,6 @@ export const PROJECT_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..
 export const UPSTREAM_ROOT = join(PROJECT_ROOT, 'nethack-c', 'upstream');
 
 const PATCH_DIR = join(PROJECT_ROOT, 'nethack-c', 'patches');
-const HOST_PROFILE = join(PROJECT_ROOT, 'nethack-c', 'host-profiles', 'linux-macos-output.patch');
 
 const NHLUA_STUB = `/* nhlua.h - stub written by scripts/recorder-headers.mjs; the real file
    includes Lua's headers, which the submodule does not ship. */
@@ -89,7 +87,6 @@ export function prepareRecorderIncludes() {
         .filter((name) => name.endsWith('.patch'))
         .sort()
         .map((name) => join(PATCH_DIR, name));
-    patches.push(HOST_PROFILE);
     for (const patch of patches)
         git(dir, ['apply', '--recount', '--include=include/*', patch]);
     writeFileSync(join(includeDir, 'nhlua.h'), NHLUA_STUB);
