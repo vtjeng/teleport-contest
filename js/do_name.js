@@ -1014,6 +1014,12 @@ export function noit_mon_nam(monster, state = game, env = {}) {
     return x_monnam(monster, ARTICLE_YOUR, null, suppress, false, state, env);
 }
 
+// C ref: do_name.c noit_or_your_Monnam(): noit_mon_nam() with ARTICLE_THE.
+export function noit_or_your_Monnam(monster, state = game, env = {}) {
+    return upstart(x_monnam(monster, ARTICLE_THE, null, has_mgivenname(monster)
+        ? (SUPPRESS_SADDLE | SUPPRESS_IT) : SUPPRESS_IT, false, state, env));
+}
+
 // C ref: do_name.c noit_Monnam() (1083-1089). Capitalized noit_mon_nam().
 export function noit_Monnam(monster, state = game, env = {}) {
     const name = noit_mon_nam(monster, state, env);

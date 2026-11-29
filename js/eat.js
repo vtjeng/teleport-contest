@@ -1856,6 +1856,10 @@ export async function do_reset_eat(state = game, env = {}) {
 export function food_disappears(obj, state = game) {
     if (obj === state.context?.victual?.piece)
         state.context.victual = zero_victual_info();
+    if (obj === state.context?.tin?.tin) {
+        state.context.tin.tin = null;
+        state.context.tin.o_id = 0;
+    }
 }
 
 // C ref: eat.c recalc_wt() (291-306).
