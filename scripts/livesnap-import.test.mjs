@@ -14,6 +14,9 @@ import { createSession, importLivesnap } from '../phase2-adapter.mjs';
 import { canonicalPresentation, canonicalRecord, diffRecords, strippedRecord } from './livesnap-schema.mjs';
 import { kitModule } from './phase2-replay.mjs';
 import { observationDifference } from './livesnap-roundtrip.mjs';
+import { TRANSFORMS, transformRecord } from './livesnap-transform.mjs';
+import { QuendorGame } from './quendor-play.mjs';
+import { game } from '../js/gstate.js';
 
 const kit = (name) => JSON.parse(readFileSync(new URL(`../phase2/example/${name}`, import.meta.url), 'utf8'));
 const example = kit('session.json');
@@ -86,6 +89,110 @@ test('the kit Quendor save resumes with the reference PRNG calls', async () => {
     const after = await play(session, example.segments[3].keys);
     const calls = after.flatMap((o) => o.rng);
     assert.deepEqual(calls, example.reference.rng.slice(-calls.length));
+    await session.close();
+});
+
+// FIELDS.md lets a writer encode one game several ways (member order,
+// defaults written or left out, process-local values, legacy cells; see
+// scripts/livesnap-transform.mjs). Each encoding of each kit save, alone and
+// combined with the kit's own canonical form, must resume as the reference
+// does: the same import screen, then the example's screens and PRNG calls.
+// The base save's continuation starts at reference.screens[8] and PRNG
+// call 2845 (as above); the Quendor save's is the reference's last calls.
+test('every encoding FIELDS.md permits resumes the kit saves as the reference does', async () => {
+    const saves = [
+        { record: kit('base.livesnap.json'), keys: example.segments[1].keys, screen: 7,
+            rng: (n) => example.reference.rng.slice(2845, 2845 + n) },
+        { record: kit('quendor.livesnap.json'), keys: example.segments[3].keys, screen: 83,
+            rng: (n) => example.reference.rng.slice(-n) },
+    ];
+    const names = Object.keys(TRANSFORMS);
+    for (const { record, keys, screen, rng } of saves) {
+        for (const transform of [...names.map((n) => [n]), names]) {
+            const label = transform.join('+');
+            const copy = JSON.parse(JSON.stringify(transformRecord(record, transform)));
+            const { session, observation } = await importLivesnap(copy, withModules(record.config));
+            assert.deepEqual(observation.rng, [], label);
+            assert.deepEqual(rows(observation.screen), rows(example.reference.screens[screen]), label);
+            const after = await play(session, keys);
+            // reference.screens holds each observation's animation frames,
+            // then its screen.
+            after.flatMap((o) => [...o.animationFrames, o.screen]).forEach((s, i) => assert.deepEqual(
+                rows(s), rows(example.reference.screens[screen + 1 + i]), `${label}, screen ${i + 1}`));
+            const calls = after.flatMap((o) => o.rng);
+            assert.deepEqual(calls, rng(calls.length), label);
+            assert.equal(session.segmentError ?? null, null, label);
+            await session.close();
+        }
+    }
+});
+
+// FIELDS.md 4.1.1, "Added types": a module artifact's key `mod:<id>` stands
+// wherever a ruleset artifact key may, an object's `artifact` and
+// progress.artifacts among them. A wish in the Quendor maze for the locked
+// egg makes the module artifact quendor:egg_artifact; the record must name
+// it, and the imported egg must be that artifact, named as one.
+test('a module artifact keeps its key and its name through export and import', async () => {
+    const g = await QuendorGame.start('twisty-maze');
+    await g.keys('\x17locked The Jewel-Encrusted Egg\r');
+    await g.settle();
+    const record = await g.session.exportLivesnap();
+    const config = record.config;
+    await g.close();
+    const egg = Object.values(record.game.parts.global.entities.objects)
+        .find((o) => o.type === 'mod:quendor:jeweled_egg');
+    assert.equal(egg.artifact, 'mod:quendor:egg_artifact');
+    const saved = record.game.parts.global.progress;
+    assert.equal(saved.artifacts['mod:quendor:egg_artifact'].exists, true);
+    assert.deepEqual(saved.artifactDiscoveryOrder, ['mod:quendor:egg_artifact']);
+    const { session } = await importLivesnap(JSON.parse(JSON.stringify(record)), config);
+    const [shown] = await play(session, ['i']);
+    assert.ok(rows(shown.screen).some((r) => /e - the locked Jewel-Encrusted Egg/.test(r)), rows(shown.screen).join('\n'));
+    let held = null;
+    for (let o = game.invent; o; o = o.nobj) if (game.objects[o.otyp].mod_id === 'quendor:jeweled_egg') held = o;
+    assert.ok(held.oartifact > 0);
+    await session.close();
+});
+
+// FIELDS.md 4.1.1: a module type's `mod:` key may stand wherever its like
+// key may, so a writer may name a remembered module object by it; API.md
+// draws a module type with its like type's glyph. In the colossal cave
+// the visitor's guide (like a novel) lies at (5, 9): the hero searches
+// beside it, so it is remembered, then walks east. Named by its mod: key
+// or as a novel, the remembered guide must show as a spellbook '+' (tty
+// draws map column x at screen column x - 1, row y at screen row y + 1).
+test('a remembered glyph may name a module type by its mod: key', async () => {
+    const g = await QuendorGame.start('colossal-cave');
+    await g.place(6, 9);
+    await g.keys('s');
+    await g.settle();
+    await g.keys('llllllll');
+    await g.settle();
+    const record = await g.session.exportLivesnap();
+    await g.close();
+    const screens = [];
+    for (const object of ['mod:quendor:visitor_guide', 'novel']) {
+        const copy = structuredClone(record);
+        copy.game.parts[copy.game.manifest.currentLevel].map.memory.rememberedGlyph[9 * 80 + 5].detail.object = object;
+        const { session, observation } = await importLivesnap(copy, record.config);
+        assert.equal(observation.screen.cells[10][4].ch, '+', object);
+        screens.push(rows(observation.screen));
+        await session.close();
+    }
+    assert.deepEqual(screens[0], screens[1]);
+});
+
+// FIELDS.md 14, currentMessages: "readers join the elements with \n", and
+// a message continued on the next screen row is painted from row 0. Two
+// elements given to the kit base save (arbitrary text) must show on rows
+// 0 and 1.
+test('a message window written as several elements shows one row each', async () => {
+    const record = kit('base.livesnap.json');
+    record.game.parts.presentation.messageWindow.currentMessages = ['Hello, first row.', 'And the second.'];
+    const { session, observation } = await importLivesnap(record, record.config);
+    const shown = rows(observation.screen);
+    assert.match(shown[0], /^Hello, first row\. *$/);
+    assert.match(shown[1], /^And the second\./);
     await session.close();
 });
 
