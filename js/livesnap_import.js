@@ -65,6 +65,11 @@ import {
 } from './const.js';
 import { GEM_CLASS, SPBOOK_CLASS, WAND_CLASS } from './objects.js';
 import { S_cloud, S_poisoncloud } from './symbols.js';
+import { regex_compile, regex_init } from './posixregex.js';
+import { changed_key_binds, key2txt } from './cmd.js';
+import { commandKeyCode } from './command_bindings.js';
+import { initialExtcmdFlags } from './cmd_autocomplete.js';
+import { AUTOCOMP_ADJ, AUTOCOMPLETE, extcmdlist } from './extcmdlist_data.js';
 import * as G from './glyph_offsets.js';
 
 // ── Schema defaults (FIELDS 1) ──
@@ -518,6 +523,7 @@ function restoreFlags(state, gf, player) {
     if (layout.startsWith('phone')) state.iflags.num_pad_mode |= 2;
     state.iflags.menuinvertmode = at(X.MENU_INVERT, gf.menuInvertBehavior, 1);
     state.iflags.prevmsg_window = flip(X.PREVMSG).get(gf.previousMessageDisplay);
+    restoreRules(state, gf);
     // PlayerIdentity (FIELDS 4.5): what role_init() and u_init read.
     f.initrole = ix('role', player.role);
     f.initrace = ix('race', player.race);
@@ -526,6 +532,50 @@ function restoreFlags(state, gf, player) {
     f.female = player.gender === 'female';
     state.wizard = f.debug;
     state.discover = f.explore;
+}
+
+// The rule chains and key bindings (FIELDS 4.6 "Ordered continuous rules"),
+// over the ones the rc file gave: they are authoritative under the
+// continuous policy, so an exception, rule or binding changed in play comes
+// back. Each list is in head-first order (js/livesnap.js gameplayFlags()).
+function restoreRules(state, gf) {
+    // FIELDS 4.6: a reader compiles every pattern and rejects an invalid one.
+    const rules = (list, fields) => list.reduceRight((next, rule) => {
+        const regex = regex_init();
+        if (!regex_compile(rule.pattern, regex)) throw new TypeError(`invalid pattern ${JSON.stringify(rule.pattern)}`);
+        return { ...fields(rule), pattern: rule.pattern, regex, next };
+    }, null);
+    state.ga.apelist = rules(gf.autopickupExceptions, (r) => ({ grab: r.action === 'always pick up' }));
+    state.gp.plinemsg_types = rules(gf.messageRules, (r) => ({ msgtype: at(X.MSGTYPE_ACTIONS, r.action) }));
+    // AUTOCOMP_ADJ marks a row whose autocompletion differs from extcmdlist[].
+    const flags = state.extcmdFlags = initialExtcmdFlags();
+    for (const { command, enabled } of gf.commandAutocompletions) {
+        const i = extcmdlist.findIndex((e) => e.ef_txt === command);
+        if (i < 0) throw new TypeError(`unknown command ${command}`);
+        flags[i] = (enabled ? flags[i] | AUTOCOMPLETE : flags[i] & ~AUTOCOMPLETE) | AUTOCOMP_ADJ;
+    }
+    // FIELDS 4.6: a reader rebuilds the default command table with the saved
+    // layout and rest_on_space, then installs the overrides. The live table
+    // (js/command_bindings.js) is built from the rc file's commandOperations,
+    // so when the record lists other overrides than that table has, those
+    // operations become the record's: the layout, rest_on_space, then each
+    // binding oldest first (get_changed_key_binds() lists newest first). The
+    // rc file's special-key rows stay, since FIELDS records only commands.
+    const keyText = (b) => `${b.key}\0${b.command}`;
+    if (changed_key_binds(state).map(([k, c]) => keyText({ key: key2txt(k), command: c })).join()
+        === gf.commandBindings.map(keyText).join()) return;
+    const named = { '<space>': 32, '<esc>': 27, '<enter>': 10, '<del>': 127 };
+    const binds = [...gf.commandBindings].reverse().map((b) => {
+        const key = named[b.key] ?? commandKeyCode(b.key);
+        const name = lcase(b.command.replace(/\(.*$/su, ''));
+        if (!key || (name !== 'nothing' && !extcmdlist.some((e) => lcase(e.ef_txt) === name)))
+            throw new TypeError(`bad binding ${b.key}:${b.command}`);
+        return { type: 'bind', key, command: lcase(b.command) };
+    });
+    state.commandOperations = [...(state.commandOperations ?? []).filter((o) => o.type === 'special_key'),
+        { type: 'number_pad', enabled: state.iflags.num_pad, mode: state.iflags.num_pad_mode },
+        { type: 'rest_on_space', enabled: state.flags.rest_on_space }, ...binds];
+    state.commandBindings = undefined; // rebuilt on first use, as cmd.js commandBindings() does
 }
 
 // role.c aligns[]: lawful, neutral, chaotic.

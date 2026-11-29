@@ -52,6 +52,8 @@ import { enabled_extension_records, extension_save_identity } from './extensions
 import { init_oracles } from './rumors.js';
 import { RANDOM_TEXT_FILES } from './random_text_data.js';
 import { lcase } from './hacklib.js';
+import { changed_key_binds, key2txt } from './cmd.js';
+import { AUTOCOMP_ADJ, AUTOCOMPLETE, extcmdlist } from './extcmdlist_data.js';
 import {
     ALTAR, DBWALL, DOOR, DRAWBRIDGE_DOWN, DRAWBRIDGE_UP, FOUNTAIN, G_EXTINCT, G_GENOD,
     GRAVE, I_SPECIAL, ICE, IRONBARS, LADDER, LS_OBJECT, MGIVENNAME, MV_KNOWS_EGG,
@@ -397,6 +399,9 @@ function directionKeyLayout(iflags) {
 const MENU_INVERT = ['toggle every row', 'skip protected rows when selecting',
     'never toggle protected rows'];
 const PREVMSG = { s: 'single message', c: 'combination', f: 'full history', r: 'reversed history' };
+// MSGTYP_NORMAL 0, NOREP 1, NOSHOW 2, STOP 3 (hack.h). A rule is negative
+// only inside hide_unhide_msgtypes()'s bracket, never at a command boundary.
+export const MSGTYPE_ACTIONS = ['show', 'suppress repeats', 'hide', 'stop for acknowledgement'];
 
 function gameplayFlags(w) {
     const s = w.state;
@@ -434,13 +439,24 @@ function gameplayFlags(w) {
         directionKeyLayout: directionKeyLayout(s.iflags),
         menuInvertBehavior: MENU_INVERT[s.iflags.menuinvertmode],
         previousMessageDisplay: PREVMSG[s.iflags.prevmsg_window] ?? 'single message',
-        // The rule chains and key bindings: options.c apelist, the MSGTYPE
-        // chain and non-default BIND/AUTOCOMPLETE entries. Not yet mapped
-        // from the port's tables; empty means no per-game overrides.
-        autopickupExceptions: [],
-        messageRules: [],
-        commandBindings: [],
-        commandAutocompletions: [],
+        // ga.apelist (AUTOPICKUP_EXCEPTION, options.c): C prepends each new
+        // exception and check_autopickup_exceptions() takes the first match
+        // from the head, so list order is FIELDS 4.6's rule-test order.
+        autopickupExceptions: chain(s.ga?.apelist, 'next').map((ape) => ({
+            pattern: ape.pattern, action: ape.grab ? 'always pick up' : 'never pick up' })),
+        // gp.plinemsg_types (MSGTYPE): likewise prepended, and msgtype_type()
+        // returns the first match from the head, FIELDS 4.6's first-match order.
+        messageRules: chain(s.gp?.plinemsg_types, 'next').map((rule) => ({
+            pattern: rule.pattern, action: MSGTYPE_ACTIONS[Math.abs(rule.msgtype)] })),
+        // The non-default bindings exactly as cmd.c get_changed_key_binds()
+        // lists them for #saveoptions: the player's BINDs off their
+        // compiled-in key, then `nothing` for each unbound default key. The
+        // key is cmd.c key2txt()'s spelling, which is FIELDS 4.6's.
+        commandBindings: changed_key_binds(s).map(([k, command]) => ({ key: key2txt(k), command })),
+        // cmd.c all_options_autocomplete(): every extcmdlist[] row whose
+        // autocompletion the player changed (AUTOCOMP_ADJ), in table order.
+        commandAutocompletions: (s.extcmdFlags ?? []).flatMap((fl, i) => (fl & AUTOCOMP_ADJ
+            ? [{ command: extcmdlist[i].ef_txt, enabled: Boolean(fl & AUTOCOMPLETE) }] : [])),
     });
 }
 

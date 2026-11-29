@@ -1,0 +1,79 @@
+// Livesnap field content (js/livesnap.js export, js/livesnap_import.js
+// import) for state the kit's two example saves leave at its defaults:
+// each test checks what phase2/state/FIELDS.md says a field holds, and that
+// an import of the record restores it, so a second export gives it back.
+
+import assert from 'node:assert/strict';
+import test from 'node:test';
+
+import { createSession, importLivesnap } from '../phase2-adapter.mjs';
+import { canonicalRecord, diffRecords, validateRecord } from './livesnap-schema.mjs';
+import { memoryStorage } from './phase2-replay.mjs';
+
+// A launch with every character choice set, so that only the welcome
+// message stands before the first command (seed 7 and the date are
+// arbitrary; no test depends on the map).
+const rc = (more) => ({ seed: 7, datetime: '20260115120000', tzOffset: 0,
+    nethackrc: `OPTIONS=name:Fielder,role:Valkyrie,race:human,gender:female,align:lawful\n`
+        + `OPTIONS=!tutorial,pettype:none\n${more}` });
+
+async function exportAtFirstCommand(config) {
+    const { session, observation } = await createSession(config, { storage: memoryStorage() });
+    let o = observation;
+    while (o.phase !== 'command') o = await session.step('\x1b');
+    const record = await session.exportLivesnap();
+    await session.close();
+    assert.deepEqual(validateRecord(record), []);
+    return record;
+}
+
+async function reexport(record, config) {
+    const { session } = await importLivesnap(structuredClone(record), config, { storage: memoryStorage() });
+    const again = await session.exportLivesnap();
+    await session.close();
+    return again;
+}
+
+const flagsOf = (record) => record.game.parts.global.gameplayFlags;
+
+test('rule chains and key bindings are written in C list order (FIELDS 4.6)', async () => {
+    // Two of each rule kind, so that the order shows: C prepends each rc
+    // line, and the first match from the head wins, so the later line comes
+    // first. The bindings cover a plain key, a parameter, a control key
+    // unbound with `nothing`, and a key whose default the rc file removes.
+    const config = rc('BIND=v:inventory\nBIND=M-x:toggle(autopickup)\nBIND=^X:nothing\n'
+        + 'AUTOCOMPLETE=!pray\nMSGTYPE=hide "You see here.*"\nMSGTYPE=stop "foo"\n'
+        + 'AUTOPICKUP_EXCEPTION="<.*wand.*"\nAUTOPICKUP_EXCEPTION=">.*boulder.*"\n');
+    const record = await exportAtFirstCommand(config);
+    const flags = flagsOf(record);
+    assert.deepEqual(flags.autopickupExceptions, [
+        { pattern: '.*boulder.*', action: 'never pick up' },
+        { pattern: '.*wand.*', action: 'always pick up' }]);
+    assert.deepEqual(flags.messageRules, [
+        { pattern: 'foo', action: 'stop for acknowledgement' },
+        { pattern: 'You see here.*', action: 'hide' }]);
+    // cmd.c get_changed_key_binds(): user bindings newest first, then
+    // `nothing` for each extcmdlist[] key left unbound (^X is #attributes').
+    assert.deepEqual(flags.commandBindings, [
+        { key: 'M-x', command: 'toggle(autopickup)' }, { key: 'v', command: 'inventory' },
+        { key: '^X', command: 'nothing' }]);
+    assert.deepEqual(flags.commandAutocompletions, [{ command: 'pray', enabled: false }]);
+    assert.deepEqual(diffRecords(canonicalRecord(await reexport(record, config)), canonicalRecord(record)), []);
+});
+
+test('an import installs the record\'s rules over the rc file\'s', async () => {
+    // A record whose rules differ from its rc file, as after changing them
+    // in the options menu: the import must take the record's.
+    const config = rc('BIND=v:inventory\nMSGTYPE=hide "You see here.*"\nAUTOPICKUP_EXCEPTION="<.*wand.*"\n');
+    const record = await exportAtFirstCommand(config);
+    Object.assign(flagsOf(record), {
+        autopickupExceptions: [],
+        messageRules: [{ pattern: 'bar', action: 'suppress repeats' }],
+        commandBindings: [{ key: 'V', command: 'pray' }, { key: 'v', command: 'nothing' }],
+        commandAutocompletions: [{ command: 'jump', enabled: false }],
+    });
+    assert.deepEqual(diffRecords(canonicalRecord(await reexport(record, config)), canonicalRecord(record)), []);
+    // FIELDS 4.6: a reader rejects a pattern that does not compile.
+    flagsOf(record).messageRules = [{ pattern: '(', action: 'hide' }];
+    await assert.rejects(importLivesnap(structuredClone(record), config, { storage: memoryStorage() }));
+});

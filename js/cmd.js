@@ -3830,14 +3830,24 @@ function appendBindText(sbuf, text) {
 // strbuf receives newline-terminated config lines; without one C opens a text
 // window, represented by the existing displayTtyTextWindow wrapper.
 export async function get_changed_key_binds(sbuf = null, state = game) {
-    const model = commandBindings(state);
-    const used = new Uint8Array(256);
     const lines = [];
-    const append = (line) => {
+    for (const [key, command] of changed_key_binds(state)) {
+        const line = 'BIND=' + key2txt(key) + ':' + command;
         if (sbuf) appendBindText(sbuf, line + '\n');
         else lines.push({ text: line });
-    };
+    }
+    if (!sbuf) await displayTtyTextWindow(state, lines);
+}
 
+// The two loops of get_changed_key_binds() as [key byte, command] pairs, in
+// its order: each entry the player bound whose command sits on a key other
+// than its extcmdlist[] one (newest first, `name(param)` for a CMD_PARAM
+// command), then `nothing` for every command whose compiled-in key no entry
+// holds. js/livesnap.js writes the same pairs as GameplayFlags.commandBindings.
+export function changed_key_binds(state = game) {
+    const model = commandBindings(state);
+    const used = new Uint8Array(256);
+    const out = [];
     for (const binding of model.bindings) {
         const key = binding.key & 0xFF;
         used[key] = 1;
@@ -3847,13 +3857,12 @@ export async function get_changed_key_binds(sbuf = null, state = game) {
         // bind_key() leaves after an empty or missing parameter, as "(null)".
         const parameter = command.flags & CMD_PARAM
             ? '(' + (binding.param ?? '(null)') + ')' : '';
-        append('BIND=' + key2txt(key) + ':' + command.ef_txt + parameter);
+        out.push([key, command.ef_txt + parameter]);
     }
     for (const command of extcmdlist) {
-        if (command.key && !used[command.key])
-            append('BIND=' + key2txt(command.key) + ':nothing');
+        if (command.key && !used[command.key]) out.push([command.key, 'nothing']);
     }
-    if (!sbuf) await displayTtyTextWindow(state, lines);
+    return out;
 }
 
 // C ref: bind_key() (2661-2728). This is the interactive/config-independent
