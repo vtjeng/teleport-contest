@@ -1,20 +1,25 @@
 #!/usr/bin/env node
 
-// Record and replay the initial mention_decor staircase description against
-// the patched C reference. The cases cross autopickup and verbose wording with
-// an ordinary calendar and the maximal full-moon-plus-Friday message sequence.
+// Record and replay startup on the up staircase with mention_decor set
+// against the patched C reference. The cases cross autopickup and verbose
+// wording with an ordinary calendar and the maximal full-moon-plus-Friday
+// message sequence.
+//
+// f08b2abe defers mention_decor until after the startup messages:
+// initoptions_finish() disregards it (options.c:7352), and moveloop() sets it
+// only after moveloop_preamble(), through maybe_do_tutorial()'s
+// rcfile_only_this_option() (allmain.c:588, 601). Setting it resets
+// iflags.prev_decor to STONE (options.c:5433-5434), and startup calls no
+// describe_decor(), so the first command boundary shows the last startup
+// message and no staircase line.
 
-import { NORMAL_SPEED, OBJ_INVENT, STAIRS } from '../js/const.js';
+import { NORMAL_SPEED, OBJ_INVENT, STAIRS, STONE } from '../js/const.js';
 import { game } from '../js/gstate.js';
 import { runSegmentStrict as runSegment } from '../js/jsmain.js';
 import { stairway_at } from '../js/stairs.js';
 import { validateCleanRecipe } from './diff-fresh.mjs';
 import { runFreshMatrix, runMatrixCli } from './fresh-matrix.mjs';
 import { winStop } from './test-fixtures/win-stop.mjs';
-
-const VERBOSE_STAIRCASE_LINE =
-    'There is a staircase up out of the dungeon here.';
-const TERSE_STAIRCASE_LINE = 'A staircase up out of the dungeon.';
 
 function nethackrc(name, autopickup, verbose = true) {
     return [
@@ -36,23 +41,24 @@ export function loadStartupStaircaseDecorRecipe() {
                 // This Tuesday has lunar phase seven and is not the 13th.
                 datetime: '20340117112233',
                 nethackrc: nethackrc('DecorQuiet', false),
-                // Space dismisses welcome and leaves the staircase line at
-                // the first command boundary.
-                moves: ' ',
+                // The welcome line fits without --More-- and stays at the
+                // first command boundary.
+                moves: '',
             },
             {
                 seed: 7310502,
                 // This Friday the 13th is also a full moon.
                 datetime: '20300913120000',
                 nethackrc: nethackrc('DecorMax', true),
-                // The three spaces dismiss welcome, full moon, and Friday.
-                moves: '   ',
+                // The two spaces dismiss welcome and full moon; the Friday
+                // line stays at the first command boundary.
+                moves: '  ',
             },
             {
                 seed: 7310503,
                 datetime: '20340117112233',
                 nethackrc: nethackrc('DecorTerse', false, false),
-                moves: ' ',
+                moves: '',
             },
         ],
     }, 'startup staircase decor recipe');
@@ -91,16 +97,22 @@ export async function verifyStartupStaircaseDecorSegment(segment) {
         || u.umovement !== NORMAL_SPEED) {
         throw new Error('startup changed the hero position or turn state');
     }
-    const staircaseLine = segment.nethackrc.includes('!verbose')
-        ? TERSE_STAIRCASE_LINE : VERBOSE_STAIRCASE_LINE;
-    if (game._pending_message !== staircaseLine
-        || game._ttyToplines !== staircaseLine
+    const maximal = segment.datetime === '20300913120000';
+    // welcome() (allmain.c:899) and moveloop_preamble()'s calendar messages
+    // (allmain.c:55, 62); Phase II recordings of these segments show the
+    // last of them, with no staircase line, at the first command.
+    const lastLine = maximal
+        ? 'Watch out!  Bad things can happen on Friday the 13th.'
+        : `Hello ${/name:(\w+)/u.exec(segment.nethackrc)[1]}, welcome to NetHack!`
+            + '  You are a neutral male human Healer.';
+    if (game._pending_message !== lastLine
+        || game._ttyToplines !== lastLine
         || winStop(game)
         || game.nhDisplay.inputQueueLength !== 0) {
-        throw new Error('startup did not stop at the staircase command boundary');
+        throw new Error('startup did not stop at the first command boundary');
     }
-    if (game.iflags.prev_decor !== STAIRS) {
-        throw new Error('startup did not remember the staircase terrain');
+    if (!game.flags.mention_decor || game.iflags.prev_decor !== STONE) {
+        throw new Error('startup did not set mention_decor after its messages');
     }
 
     const inventory = [];
@@ -138,7 +150,6 @@ export async function verifyStartupStaircaseDecorSegment(segment) {
         throw new Error('startup changed preamble PRNG order');
     }
 
-    const maximal = segment.datetime === '20300913120000';
     if (game.flags.pickup !== maximal
         || game.flags.moonphase !== (maximal ? 4 : 7)
         || game.flags.friday13 !== maximal
