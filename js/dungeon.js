@@ -1222,6 +1222,13 @@ export function find_level(name, state = game) {
     ) ?? null;
 }
 
+// C ref: dungeon.c find_level_substr(). Like find_level(), but also tries
+// the hero's quest filecode as a prefix ("loca" finds "Mon-loca").
+export function find_level_substr(name, state = game) {
+    return find_level(name, state)
+        ?? find_level(`${state.urole?.filecode}-${name}`, state);
+}
+
 function dname_to_dnum(name, state) {
     const foldedName = lcase(name);
     const index = state.dungeons.findIndex(
