@@ -451,6 +451,40 @@ test('maze: stepping on a center control slides the rooms, their rooms and the h
     assert.equal(g.game.level.at(now.x + 2, now.y + 1).roomno - 3, mazeRooms(g).indexOf(before));
 }));
 
+// API.md, permuteRectangles moves monsters with their squares: a long
+// worm's segments (worm.c's wtails..wheads, the head's hidden one included)
+// ride with it, and a worm whose segments would not all move together
+// refuses the slide (split_worm).
+test('maze: a long worm in a sliding room rides it whole', () => play('twisty-maze', async (g) => {
+    const [, start] = Object.entries(g.state.maze_room_positions)[0];
+    await g.place(start.x + 4, start.y + 3);
+    // Wizard ^G puts the worm and its random tail beside the hero, inside
+    // the room.
+    await g.keys('\x07long worm\r');
+    await g.settle();
+    let worm = null;
+    for (let m = g.game.level.monlist; m; m = m.nmon) if (m.wormno) worm = m;
+    const placed = () => g.game.level.worms[worm.wormno].segments.filter((s) => s.x);
+    assert.ok(placed().length > 1, 'the worm has a tail');
+    await g.keys('k');
+    for (let i = 0; i < 6 && /--More--/.test(g.top); i++) await g.keys('\r');
+    await g.settle();
+    assert.equal(g.state.maze.shuffles, 1);
+    // Every segment is where the map holds the worm, the head's on its square.
+    for (const { x, y } of placed()) assert.equal(g.game.level.monsters[x][y], worm, `segment ${x},${y}`);
+    assert.deepEqual([placed().at(-1).x, placed().at(-1).y], [worm.mx, worm.my]);
+    // Swapping one tail square with the hero's alone would split it. The
+    // room around them would refuse first (split_room), so the level's
+    // rooms are hidden from the check for this call.
+    const api = g.game.extensionRuntime.installed[0].api;
+    const [tail] = placed(), nroom = g.game.level.nroom;
+    g.game.level.nroom = 0;
+    const result = await api.map.permuteRectangles([{ x: tail.x, y: tail.y, width: 1, height: 1 },
+        { x: g.hero.x, y: g.hero.y, width: 1, height: 1 }], [2, 1]);
+    g.game.level.nroom = nroom;
+    assert.deepEqual(result, { ok: false, reason: 'split_worm' });
+}));
+
 test('maze: the terminal pad leads to the troll room, its chute to the quarry', () => play('twisty-maze', async (g) => {
     const { terminal } = g.state.maze;
     const room = g.state.maze_room_positions[terminal.room];
