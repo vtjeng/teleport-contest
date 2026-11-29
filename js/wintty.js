@@ -485,6 +485,15 @@ export function term_clear_screen(state = game) {
     const display = state.nhDisplay;
     if (!display) return;
     display.clearScreen();
+    // Patch 006 nomux_reset_raw_mode(): the game has taken the screen, so
+    // raw output printed before the windows were up (configuration-file
+    // errors) is over and the cursor is the windows' again.
+    const raw = display.nomuxRaw;
+    if (raw?.active) {
+        raw.lastRow = raw.row;
+        raw.lastCol = raw.col;
+    }
+    Object.assign(raw ?? {}, { active: false, row: 0, col: 0 });
     for (const row of tty_status_state(state).screen) row.fill(null);
     erase_tty_screen(state);
 }
