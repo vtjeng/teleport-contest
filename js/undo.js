@@ -532,9 +532,9 @@ export class Snapshots {
     // Walk the graph from the roots, calling visit(h, parking) once on each
     // holder and following the children it returns, but passing over a
     // child whose copy is good for capture `prev` and still matches, which
-    // then is good for capture `now`, or over the members of that copy that
-    // still match when its root does (scanCopy(); `patches` as there). Parked levels go last, so that an
-    // object a parked level shares with the live game is reached through the
+    // then is good for capture `now`, or, when some of its members changed,
+    // over the members that did not (scanCopy(); `patches` as there).
+    // Parked levels go last, so that an object a parked level shares with the live game is reached through the
     // live game. A parked entry is marked as reached but walked only when
     // `walkParked` (a list for the entries walked) is given and no earlier
     // capture walked it; `parking` is true while one is walked, which passes
@@ -607,8 +607,8 @@ export class Snapshots {
         } else k.copyAt = 0;
     }
 
-    // After a capture's walk: write into each copy that scanCopy() found
-    // changed below its root the changed members' new records, or drop the
+    // After a capture's walk: write into each copy in which scanCopy() found
+    // changed members (the root among them or not) their new records, or drop the
     // copy when a record no longer fits it: other keys, another length, or
     // another object in a slot, unless both are frozen objects with no
     // children (shared display presentations), which a copy holds as values.
