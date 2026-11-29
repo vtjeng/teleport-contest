@@ -2184,11 +2184,11 @@ test('a binding to an internal command leaves the key where it was', () => {
     const internal = extcmdlist.filter(
         (entry) => (entry.flags & INTERNALCMD) !== 0,
     );
-    // cmd.c:2060-2065. Naming them here is what makes the loop below a test
-    // rather than a restatement of the production filter.
+    // Patched cmd.c:2087-2093. Naming them here is what makes the loop below
+    // a test rather than a restatement of the production filter.
     assert.deepEqual(internal.map((entry) => entry.ef_txt), [
-        'clicklook', 'mouseaction', 'altadjust', 'altdip', 'alttakeoff',
-        'altunwield',
+        'clicklook', 'mouseaction', 'altadjust', 'altdip', 'altbuy',
+        'alttakeoff', 'altunwield',
     ]);
     for (const entry of internal) {
         assert.equal(entry.key, 0, entry.ef_txt);

@@ -306,11 +306,13 @@ function itemactions_pushkeys(otmp, act, state) {
         cmdq_add_key(CQ_CANNED, otmp.invlet, state);
         break;
     case IA_SACRIFICE:
+        // The selected corpse or amulet is in inventory.
+        cmdq_add_ec(CQ_CANNED, extcmdRow('reqmenu'), state);
         cmdq_add_ec(CQ_CANNED, extcmdRow('offer'), state);
         cmdq_add_key(CQ_CANNED, otmp.invlet, state);
         break;
     case IA_BUY_OBJ:
-        cmdq_add_ec(CQ_CANNED, extcmdRow('pay'), state);
+        cmdq_add_ec(CQ_CANNED, extcmdRow('altbuy'), state);
         cmdq_add_key(CQ_CANNED, otmp.invlet, state);
         break;
     case IA_QUAFF_OBJ:

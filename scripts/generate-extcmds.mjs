@@ -10,9 +10,10 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { prepareRecorderSource } from './recorder-headers.mjs';
+
 const PROJECT_ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 const UPSTREAM_ROOT = join(PROJECT_ROOT, 'nethack-c', 'upstream');
-const CMD_PATH = join(UPSTREAM_ROOT, 'src', 'cmd.c');
 const FUNC_TAB_PATH = join(UPSTREAM_ROOT, 'include', 'func_tab.h');
 const DEFSYM_PATH = join(UPSTREAM_ROOT, 'include', 'defsym.h');
 const OUTPUT_PATH = join(PROJECT_ROOT, 'js', 'extcmdlist_data.js');
@@ -418,8 +419,16 @@ export function buildExtcmdData() {
     const objectClassSymbols = parseObjectClassSymbols(
         readFileSync(DEFSYM_PATH, 'utf8'),
     );
+    // The recorder's patched cmd.c: patch 007 adds the #undo and #redo rows.
+    const source = prepareRecorderSource(['src/cmd.c']);
+    let cmdSource;
+    try {
+        cmdSource = readFileSync(join(source.dir, 'src', 'cmd.c'), 'utf8');
+    } finally {
+        source.cleanup();
+    }
     const body = resolveDirectives(
-        stripComments(extractTableBody(readFileSync(CMD_PATH, 'utf8'))),
+        stripComments(extractTableBody(cmdSource)),
     );
     const rows = parseRows(
         body,

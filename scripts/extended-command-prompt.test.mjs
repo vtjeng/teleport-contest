@@ -76,12 +76,13 @@ const SOURCE_EXTCMD_NAMES = [
     'look', 'lookaround', 'loot', 'migratemons', 'monster', 'name', 'offer',
     'open', 'options', 'optionsfull', 'overview', 'panic', 'pay', 'perminv',
     'pickup', 'polyself', 'pray', 'prevmsg', 'puton', 'quaff', 'quit',
-    'quiver', 'read', 'redraw', 'remove', 'repeat', 'reqmenu', 'retravel',
+    'quiver', 'read', 'redo', 'redraw', 'remove', 'repeat', 'reqmenu',
+    'retravel',
     'ride', 'rub', 'run', 'rush', 'save', 'saveoptions', 'search', 'seeall',
     'seeamulet', 'seearmor', 'seerings', 'seetools', 'seeweapon', 'shell',
     'showgold', 'showspells', 'showtrap', 'sit', 'stats', 'suspend', 'swap',
     'takeoff', 'takeoffall', 'teleport', 'terrain', 'therecmdmenu', 'throw',
-    'timeout', 'tip', 'toggle', 'travel', 'turn', 'twoweapon', 'untrap', 'up',
+    'timeout', 'tip', 'toggle', 'travel', 'turn', 'twoweapon', 'undo', 'untrap', 'up',
     'vanquished', 'version', 'versionshort', 'vision', 'wait', 'wear',
     'whatdoes', 'whatis', 'wield', 'wipe', 'wizborn', 'wizbury', 'wizcast',
     'wizcustom', 'wizdetect', 'wizdispmacros', 'wizfliplevel', 'wizgenesis',
@@ -97,7 +98,7 @@ const SOURCE_EXTCMD_NAMES = [
     'runwest', 'runnorthwest', 'runnorth', 'runnortheast', 'runeast',
     'runsoutheast', 'runsouth', 'runsouthwest',
     'clicklook', 'mouseaction',
-    'altadjust', 'altdip', 'alttakeoff', 'altunwield',
+    'altadjust', 'altdip', 'altbuy', 'alttakeoff', 'altunwield',
 ];
 
 test('the flag constants carry the values include/func_tab.h defines', () => {
@@ -186,15 +187,17 @@ test('every extcmdlist[] row is the one cmd.c declares in that position',
             CMD_PARAM: rowsCarrying(CMD_PARAM),
         },
         {
-            IFBURIED: 94,
+            // Recorder patch 007 adds #redo and #undo with IFBURIED and
+            // GENERALCMD; f08b2abe adds the internal #altbuy.
+            IFBURIED: 96,
             AUTOCOMPLETE: 52,
             WIZMODECMD: 35,
-            GENERALCMD: 52,
+            GENERALCMD: 54,
             // Only #shell and #suspend can pick this up, and the recorder
             // build defines both SHELL and SUSPEND.
             CMD_NOT_AVAILABLE: 0,
             NOFUZZERCMD: 13,
-            INTERNALCMD: 6,
+            INTERNALCMD: 7,
             CMD_M_PREFIX: 60,
             CMD_gGF_PREFIX: 8,
             PREFIXCMD: 4,
@@ -216,10 +219,10 @@ test('every extcmdlist[] row is the one cmd.c declares in that position',
 });
 
 test('the generated table reproduces cmd.c extcmdlist[]', () => {
-    // cmd.c:1667-2067 holds 171 initializers; the sentinel row, whose ef_txt
-    // is Null and which both extcmds_match() and commands_init() stop at, is
-    // not carried into JavaScript.
-    assert.equal(extcmdlist.length, 170);
+    // The recorder's patched cmd.c holds 174 initializers; the sentinel row,
+    // whose ef_txt is Null and which both extcmds_match() and
+    // commands_init() stop at, is not carried into JavaScript.
+    assert.equal(extcmdlist.length, 173);
     assert.ok(extcmdlist.every(({ ef_txt }) => typeof ef_txt === 'string'));
 
     // cmd.c:1668-1669, the row rhack() reaches for '#'.
@@ -244,14 +247,16 @@ test('the generated table reproduces cmd.c extcmdlist[]', () => {
             .map(({ ef_txt, f_text }) => [ef_txt, f_text]),
         [['search', 'searching'], ['wait', 'waiting']],
     );
-    // cmd.c:2059-2066, the last four internal rows before the sentinel.
+    // Patched cmd.c:2089-2093, the last five internal rows before the
+    // sentinel.
     assert.deepEqual(
-        extcmdlist.slice(-4).map(({ ef_txt, ef_funct, flags }) => (
+        extcmdlist.slice(-5).map(({ ef_txt, ef_funct, flags }) => (
             [ef_txt, ef_funct, flags]
         )),
         [
             ['altadjust', 'adjust_split', INTERNALCMD],
             ['altdip', 'dip_into', INTERNALCMD],
+            ['altbuy', 'ia_buy', INTERNALCMD],
             ['alttakeoff', 'ia_dotakeoff', INTERNALCMD],
             ['altunwield', 'remarm_swapwep', INTERNALCMD],
         ],
