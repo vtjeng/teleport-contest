@@ -20,23 +20,22 @@
 // which would mean a stand-in was shadowing real content.
 
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync }
-    from 'node:fs';
-import { tmpdir } from 'node:os';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+import { prepareRecorderSource } from './recorder-headers.mjs';
 
 const PROJECT_ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 const UPSTREAM_ROOT = join(PROJECT_ROOT, 'nethack-c', 'upstream');
 const UPSTREAM_INCLUDE = join(UPSTREAM_ROOT, 'include');
 const UPSTREAM_UNIX = join(UPSTREAM_ROOT, 'sys', 'unix');
-const OPTIONS_C = join(UPSTREAM_ROOT, 'src', 'options.c');
 const OUTPUT_PATH = join(PROJECT_ROOT, 'js', 'optlist_data.js');
 const PINNED_REVISION = 'f08b2abe387955a52602b0e2e9495f402bd9b703';
 
 // Headers makedefs generates into include/ during a build. The pinned source
 // tree has neither, so an empty copy of each satisfies hack.h's include.
-const GENERATED_HEADERS = Object.freeze(['nhlua.h', 'date.h']);
+const GENERATED_HEADERS = Object.freeze(['date.h']);
 
 // global.h enum optset_restrictions.
 const SETWHERE = Object.freeze({
@@ -372,18 +371,19 @@ function assertPinnedSource() {
 }
 
 function expandOptions() {
-    const workDir = mkdtempSync(join(tmpdir(), 'teleport-option-export-'));
+    // The recorder's patched sources: patch 007 adds the undo option.
+    const source = prepareRecorderSource(['src/options.c']);
     try {
         for (const header of GENERATED_HEADERS)
-            writeFileSync(join(workDir, header), '');
+            writeFileSync(join(source.includeDir, header), '');
         return execFileSync(
             'clang',
-            ['-E', '-I', workDir, '-I', UPSTREAM_INCLUDE, '-I', UPSTREAM_UNIX,
-                OPTIONS_C],
+            ['-E', '-I', source.includeDir, '-I', UPSTREAM_UNIX,
+                join(source.dir, 'src', 'options.c')],
             { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 },
         );
     } finally {
-        rmSync(workDir, { recursive: true, force: true });
+        source.cleanup();
     }
 }
 
