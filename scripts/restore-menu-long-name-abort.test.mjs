@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 
 import { runSegmentStrict as runSegment } from '../js/jsmain.js';
+import { recorderHost } from '../js/recorder_host.js';
 
 // restore.c restore_menu() copies the picked "name-role-race-gend-algn" text
 // into the 32-byte svp.plname[] with Strcpy(). macOS's checked strcpy()
@@ -69,4 +70,20 @@ test('a 31-character name, the longest the prompt keeps, aborts too', async () =
     // (macOS run 44941995763).
     const { second } = await saveThenPick('Abcdefghijklmnopqrstuvwxyzabcde');
     assert.equal(second.getScreens().length, 1);
+});
+
+test('with abort set to linux, a 16-character name restores and plays on', async () => {
+    // glibc's strcpy() does not check the size (the recorder is built
+    // without _FORTIFY_SOURCE), so the overflow goes unnoticed and the game
+    // restores (js/recorder_host.js). 16 is the shortest name that aborts on
+    // macOS.
+    const saved = recorderHost.abort;
+    recorderHost.abort = 'linux';
+    try {
+        const { second } = await saveThenPick('Abcdefghijklmnop');
+        assert.equal(second.getScreens().length, 8);
+        assert.match(second.getScreens()[1], /Abcdefghijklmnop, the human Samurai, welcome back/u);
+    } finally {
+        recorderHost.abort = saved;
+    }
 });
