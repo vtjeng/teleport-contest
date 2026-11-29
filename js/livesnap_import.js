@@ -50,6 +50,7 @@ import {
 import { cliparound } from './wintty.js';
 import { phase_of_the_moon, friday_13th, getnow } from './calendar.js';
 import { set_savefile_name } from './files.js';
+import { rcfile_only_this_option } from './cfgfiles.js';
 import { LUA_VERSION } from './version.js';
 import { maybe_shuffle_customizations } from './glyphs.js';
 import {
@@ -1254,6 +1255,8 @@ export async function import_livesnap(record, state = game) {
     INDEX = null;
     buildIndex(state);
     state.plname = global.player.name;
+    // allmain.c moveloop() ran it once, before the boundary.
+    rcfile_only_this_option(state);
     restoreFlags(state, global.gameplayFlags, global.player);
     state.pl_character = global.player.characterCode;
     state.catname = global.player.catName;

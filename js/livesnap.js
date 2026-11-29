@@ -38,6 +38,7 @@
 // "O, absent", fields that an object's type does not select, and all-default
 // map columns are left out.
 
+import SCHEMA from '../phase2/state/livesnap.schema.json' with { type: 'json' };
 import { KEYS, OBJECT_CONDITION, OBJECT_STATE, VALUES } from './livesnap_registry.js';
 import { ROOM_INDEX, depth, ledger_no, ledger_to_dlev, ledger_to_dnum } from './dungeon.js';
 import { isaac64_init } from './isaac64.js';
@@ -1749,7 +1750,22 @@ export function objectRecord(w, obj) {
         extensions: {},
     };
     // Unless toSpecies reuses corpsenm as a trait mask, the type fields stand.
-    if (!placement.toSpecies) typeFields(w, obj, kind, record, raw);
+    if (!placement.toSpecies) {
+        const before = new Set(Object.keys(record));
+        typeFields(w, obj, kind, record, raw);
+        // A module's type is outside the schema's own type enums, so a
+        // reader that expands defaults by the base schema leaves its typed
+        // fields unexpanded (phase2/run-example.mjs canonicalPortable());
+        // write them as the reference does, with each default left out.
+        if (shape !== obj.otyp) {
+            const branch = SCHEMA.$defs.object.oneOf.find((b) => b.properties.type.const === key('object', shape)
+                || b.properties.type.enum?.includes(key('object', shape)));
+            for (const k of Object.keys(record)) {
+                const d = branch?.properties[k]?.default;
+                if (!before.has(k) && d !== undefined && JSON.stringify(record[k]) === JSON.stringify(d)) delete record[k];
+            }
+        }
+    }
     // usecount is spestudied on books and novels, wishedfor on the rest.
     if (obj.usecount && kind !== 'spellbook study' && kind !== 'novel') raw.usecount = obj.usecount;
     if (obj.bypass) raw.bypass = 1;
