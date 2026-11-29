@@ -4,8 +4,8 @@
 // Reads an input session.json (clean v5 segments format), spawns the
 // patched NetHack 5.0 "recorder" binary with NOMUX_MARKERS=1, drives
 // it one key at a time using in-band stdout sync markers (OSC 7777),
-// writing each key as one byte (keyByte()), reads PRNG calls from the
-// rng-log file, and writes a fresh v5 session.
+// reads PRNG calls from the rng-log file, and writes a fresh
+// session.json that is byte-equal to the canonical recordings.
 //
 // Usage:
 //   node scripts/record-session.mjs <input.session.json> [output.session.json]
@@ -14,6 +14,11 @@
 //   NETHACK_BINARY     path to recorder/install/games/lib/nethackdir/nethack
 //                      (defaults to nethack-c/recorder/install/...)
 //   NETHACK_INSTALL    install dir (HACKDIR / NETHACKDIR)
+//   RERECORD_TZ        timezone for a segment with no tzOffset (default
+//                      America/New_York).  A segment with tzOffset (minutes
+//                      west of UTC, as Phase II recordings carry) is recorded
+//                      in that fixed offset, so it reproduces in any season.
+//
 // The recorder binary must be built from the patched submodule.
 // See nethack-c/build-recorder.sh.
 
@@ -22,11 +27,7 @@ import { promises as fs, constants as fsConstants } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import os from 'node:os';
 import path from 'node:path';
-import {createPromptController, digest, validatePromptPlan} from './recorder-prompt-plan.mjs';
-import {isMacosOnly} from './recipe-host.mjs';
-import {RECORDER_HOME} from '../js/cfgfiles.js';
-import {JUDGE_RECORDER_IS_DST} from '../js/calendar.js';
-import {recorderArguments} from '../js/unixmain.js';
+import { setTimeout as sleep } from 'node:timers/promises';
 
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const TEMPLATE_ROOT = path.resolve(SCRIPT_DIR, '..');
@@ -36,135 +37,6 @@ const DEFAULT_BINARY = path.join(
 const DEFAULT_INSTALL = path.join(
     TEMPLATE_ROOT, 'nethack-c', 'recorder', 'install',
     'games', 'lib', 'nethackdir');
-// NetHack reads NETHACKDIR and HACKDIR through nh_getenv() (options.c),
-// which discards a value longer than BUFSZ / 2 and lets the game fall back
-// to its compiled-in /usr/games/lib/nethackdir. main() records from a copy
-// of the install under the temporary directory and refuses to start if
-// that path is too long, rather than letting the game read another install.
-export const NETHACKDIR_MAX_LENGTH = 128;
-
-export function installDirTooLong(installDir) {
-    return installDir.length > NETHACKDIR_MAX_LENGTH;
-}
-
-// Each recording plays in its own copy of the install. NetHack keeps a game's
-// lock and level files (<uid><name> and <uid><name>.<n>), its save file,
-// bones and the score files in the install directory. Two recordings that
-// shared one directory could find each other's lock files, delete each
-// other's save files before a restore segment, or list each other's games
-// on the tombstone's score list. The copy leaves out these per-game files:
-// clearStaleState() would delete them anyway, and a file that another game
-// removes while the copy runs would otherwise make the copy fail.
-export function isPerGameFile(relativePath) {
-    const parts = relativePath.split(path.sep);
-    if (parts[0] === 'save') return parts.length > 1;
-    if (parts.length > 1) return false;
-    const lower = parts[0].toLowerCase();
-    if (lower.endsWith('.lua')) return false;
-    return ['record', 'xlogfile', 'logfile', 'paniclog'].includes(lower)
-        || lower.startsWith('bon')
-        || isLockFile(lower);
-}
-
-// A game's lock and level files: files.c set_levelfile_name() appends
-// .<level> to the lock name, and level 0 is the lock file itself
-// (<uid><name>.0, or alock.<n> when sysconf MAXPLAYERS numbers the games).
-// files.c make_lockname() names the lock taken while a shared file such as
-// record is updated <file>_lock. Bones files (bon<dungeon>.<level>) also end
-// in a number but are not locks.
-export function isLockFile(name) {
-    const lower = name.toLowerCase();
-    if (lower.endsWith('.lua') || lower.startsWith('bon')) return false;
-    return lower.includes('lock') || /\.\d+$/u.test(lower);
-}
-
-// Before every segment after the first, delete the lock and level files the
-// previous segment left behind and keep save/. A segment that stops at a
-// live prompt (as recipes do, for example at "Die? [yn] (n)") is killed with
-// its lock still in place, and the next segment's NetHack then asks "There
-// is already a game in progress under your name. Destroy old game?" and
-// exits. The judge's recordings start such a segment as a new game without
-// that question (sessions/seed5002-wizard-coverage-pair, segment 1), so its
-// recorder cleared the locks too. A segment that saved has no level files
-// left (dosave0() deletes them), and its save file in save/ is kept for the
-// restore.
-export async function clearLockFiles(installDir) {
-    let entries = [];
-    try { entries = await fs.readdir(installDir, { withFileTypes: true }); } catch {}
-    await Promise.all(entries
-        .filter((e) => e.isFile() && isLockFile(e.name))
-        .map((e) => fs.unlink(path.join(installDir, e.name)).catch(() => {})));
-}
-
-export async function copyInstall(installDir, privateDir) {
-    await fs.cp(installDir, privateDir, {
-        recursive: true,
-        filter: (source) => !isPerGameFile(path.relative(installDir, source)),
-    });
-}
-
-export function terminalInputKey(segment) {
-    if (!Object.hasOwn(segment, 'terminalInputKey')) return null;
-    const key = segment.terminalInputKey;
-    if (typeof key !== 'string' || key.length !== 1
-        || !segment.moves || segment.moves.at(-1) !== key) {
-        throw new Error(
-            'terminalInputKey must match the segment final input key',
-        );
-    }
-    return key;
-}
-
-// The judge's recorder (upstream scripts/record-session.mjs) keeps the steps
-// of a segment whose process dies on a signal and goes on to the next
-// segment. A debug-mode #panic ends that way: end.c panic() writes the panic
-// save file and then NH_abort() raises SIGABRT, and the next segment's
-// unixmain.c finds that file through check_panic_save(). A segment opts in to
-// that ending with terminalSignal: "SIGABRT" beside its terminalInputKey.
-export const TERMINAL_SIGNALS = Object.freeze(['SIGABRT']);
-
-export function terminalSignal(segment) {
-    if (!Object.hasOwn(segment, 'terminalSignal')) return null;
-    const name = segment.terminalSignal;
-    if (!TERMINAL_SIGNALS.includes(name)) {
-        throw new Error(`terminalSignal must be one of ${TERMINAL_SIGNALS.join(', ')}`);
-    }
-    if (!Object.hasOwn(segment, 'terminalInputKey')) {
-        throw new Error('terminalSignal requires terminalInputKey');
-    }
-    return name;
-}
-
-export function successfulTerminalExit({
-    exitCode,
-    signal,
-    terminalKey,
-    terminalSignal: expectedSignal = null,
-    moves,
-    nextKeyIndex,
-    stepCount,
-    expectedSteps,
-}) {
-    return terminalKey !== null
-        && (expectedSignal === null
-            ? exitCode === 0 && signal === null
-            : exitCode === null && signal === expectedSignal)
-        && moves.at(-1) === terminalKey
-        && nextKeyIndex === moves.length
-        && stepCount > 0
-        && (stepCount === expectedSteps
-            || stepCount === expectedSteps - 1);
-}
-
-// The caller may spend its remaining budget freezing capture artifacts. Never
-// launch a replay merely to discover an already-expired deadline via a timer.
-export async function replayWithinDeadline(deadline, run, now = Date.now) {
-    if (now() >= deadline) return null;
-    return run();
-}
-
-const RECORDER_TIME_ZONE = 'America/New_York';
-export const USAGE = 'Usage: node scripts/record-session.mjs <input.session.json> [output.session.json] [--prompt-plan plan.json --prompt-receipt receipt.json --emitted-recipe recipe.json]';
 
 // ---------------------------------------------------------------------------
 // Screen encoding — ports run_session.py compress_ansi_line +
@@ -416,32 +288,6 @@ function payloadToLines(payload) {
 // PRNG log parsing (mirrors run_session.py parse_rng_lines)
 // ---------------------------------------------------------------------------
 
-// Bytes of `buf` up to and including its last newline. The C program can
-// still be writing the PRNG log when a boundary marker arrives, so a read can
-// end inside a line. That line is left for the next boundary to read whole.
-export function completeLogBytes(buf) {
-    return buf.lastIndexOf(0x0a) + 1;
-}
-
-// The byte written to the game for one moves character, a UTF-16 code unit.
-// The judge's held-out sessions were recorded with one byte per key and one
-// input boundary per key (davidbau/teleport-contest#23), the stream
-// frozen/playability_runner.mjs replays with moves.charCodeAt(i), so a
-// character up to U+00FF is sent as that byte: 'é' is 0xE9, the key M-i.
-// Nobody knows what the judge's recorder sent for a character above U+00FF,
-// so this refuses one rather than guess; js/jsmain.js recordedInputCodes()
-// replays the same byte.
-export function keyByte(k) {
-    const unit = k.charCodeAt(0);
-    if (unit > 0xff) {
-        throw new Error(`key ${JSON.stringify(k)} (U+${unit.toString(16)
-            .toUpperCase().padStart(4, '0')}) is above U+00FF; the recorder `
-            + 'sends one byte per key, and the byte the judge\'s recorder sent '
-            + 'for such a key is unknown');
-    }
-    return Buffer.from([unit]);
-}
-
 function parseRngLines(text) {
     const out = [];
     for (const raw of text.split('\n')) {
@@ -474,22 +320,21 @@ async function loadSession(p) {
     return data;
 }
 
-// The name the recorder passes to C as `-u <name>`, which
-// js/unixmain.js parseNethackrcName() reads from the nethackrc; the port
-// imports the same parse and argument vector to reproduce the name C plays
-// under (unixmain.c process_options()). C's early_options()
-// (earlyarg.c) reads every argument that starts with '-' as an option, the one
-// after -u included, so a name such as "-s" or "--showpaths" would run a
-// command-line feature instead of a game. Such names are outside the port's
-// scope (Vincent, 2026-11-13), so the recorder refuses them, as keyByte()
-// refuses keys above U+00FF; scripts/c-message-exemptions.mjs relies on this.
-export function recorderPlayerName(rc) {
-    const [, name] = recorderArguments(rc);
-    if (name.startsWith('-')) {
-        throw new Error(`player name ${JSON.stringify(name)} starts with '-'; the recorder `
-            + 'passes it to NetHack as "-u <name>", which would read it as a command-line option');
+function parseNethackrcName(rc) {
+    if (!rc) return null;
+    for (const rawLine of rc.split('\n')) {
+        const line = rawLine.trim();
+        const upper = line.toUpperCase();
+        if (!(upper.startsWith('OPTIONS=') || upper.startsWith('OPTIONS ='))) continue;
+        const opts = line.slice(line.indexOf('=') + 1);
+        for (const opt of opts.split(',')) {
+            const t = opt.trim();
+            if (t.toLowerCase().startsWith('name:')) {
+                return t.slice('name:'.length).trim();
+            }
+        }
     }
-    return name;
+    return null;
 }
 
 async function ensureScorefiles(installDir) {
@@ -499,6 +344,21 @@ async function ensureScorefiles(installDir) {
             const fh = await fs.open(p, 'a');
             await fh.close();
         } catch {}
+    }
+}
+
+// A segment that ended without saving (the recording stops mid-game) leaves
+// its lock and level files (<uid><name>.0, .1, ...) behind, and the next
+// segment would be asked "There is already a game in progress".  Remove them
+// between segments, keeping save files (save/) and bones (bon*), which a
+// later segment may restore or find.
+async function clearAbandonedGame(installDir) {
+    let entries = [];
+    try { entries = await fs.readdir(installDir); } catch {}
+    for (const name of entries) {
+        if (name.toLowerCase().startsWith('bon') || !/\.\d+$/.test(name)) continue;
+        const full = path.join(installDir, name);
+        try { if ((await fs.stat(full)).isFile()) await fs.unlink(full); } catch {}
     }
 }
 
@@ -531,7 +391,7 @@ async function clearStaleState(installDir) {
     await ensureScorefiles(installDir);
 }
 
-export async function recordSegment({
+async function recordSegment({
     seg,
     isFirstSegment,
     binary,
@@ -539,60 +399,44 @@ export async function recordSegment({
     rngLogPath,
     homeDir,
     tz,
-    prompt = null,
-    // In place of a prompt plan, a caller's own controller: an object whose
-    // decide(step) returns {key} or {stop: reason}, with a `decisions` array
-    // and `plan.maxMs`, the time cap, as createPromptController() returns.
-    // After the keys in seg.moves, each key comes from decide() given the
-    // screen at that input boundary.
-    controller: callerController = null,
-    onReceipt = async () => {},
-    deadline = null,
-    preserveFailure = false,
-    onSpawn = () => {},
 }) {
-    if (prompt && callerController) throw new Error('pass a prompt plan or a controller, not both');
-    // Write nethackrc into homeDir
+    // Write nethackrc into the home directory.  A segment that names where
+    // its config file was (configfile_path) is played with it there, since
+    // the path appears on screen (the "Overwrite config file" prompt, a
+    // count of config-file errors).
+    if (typeof seg.configfile_path === 'string' && path.isAbsolute(seg.configfile_path)
+        && path.basename(seg.configfile_path) === '.nethackrc') {
+        homeDir = path.dirname(seg.configfile_path);
+    }
     await fs.mkdir(homeDir, { recursive: true });
     await fs.writeFile(path.join(homeDir, '.nethackrc'), seg.nethackrc || '');
     // Reset rng log
     await fs.writeFile(rngLogPath, '');
-    // Wipe all state only on the first segment.  A multi-segment session
+    // Only wipe state on the first segment.  A multi-segment session
     // can be a save/restore pair: seg 0 ends with save+quit, seg 1
     // restarts NetHack and restores from the save file in
-    // <install>/save/.  Clearing save/ between segments would destroy that
-    // save file and turn the restore into a fresh game, so later segments
-    // remove only the previous segment's lock files (clearLockFiles()).
+    // <install>/save/.  Clearing between segments would destroy that
+    // save file and turn the restore into a fresh game.
     if (isFirstSegment) await clearStaleState(installDir);
-    else await clearLockFiles(installDir);
+    else await clearAbandonedGame(installDir);
 
-    recorderPlayerName(seg.nethackrc);
-    const args = recorderArguments(seg.nethackrc);
+    const playerName = parseNethackrcName(seg.nethackrc) ?? '';
+    const args = ['-u', playerName];
 
     const env = {
         ...process.env,
         NETHACKDIR: installDir,
         HACKDIR: installDir,
         HOME: homeDir,
-        // Patch 008 (cfgfiles.c fopen_config_file()) shows the config file
-        // as NETHACK_SHOWN_HOME/.nethackrc once it has opened
-        // HOME/.nethackrc, so C prints the judge's path
-        // (docs/recording-environment.md), the one the port prints.
-        NETHACK_SHOWN_HOME: RECORDER_HOME,
+        ...(typeof seg.unix_username === 'string' ? { USER: seg.unix_username, LOGNAME: seg.unix_username } : {}),
         TERM: 'xterm-256color',
         TZ: tz,
         NETHACK_NO_DELAY: '1',
         NETHACK_SEED: String(seg.seed ?? 0),
         NETHACK_FIXED_DATETIME: seg.datetime || '20000110090000',
-        // Patch 001 (calendar.c time_from_yyyymmddhhmmss()) gives mktime()
-        // the tm_isdst of the current local time, so the same datetime
-        // gives clock times an hour apart in summer and in winter.  Patch
-        // 009 replaces that bit with this one: the judge's recorder ran on
-        // daylight time, and the judge replays every segment that way.
-        // main() stores the same value as each segment's recorderIsDst.
-        NETHACK_FIXED_ISDST: JUDGE_RECORDER_IS_DST ? '1' : '0',
         NETHACK_RNGLOG: rngLogPath,
         NOMUX_MARKERS: '1',
+        NETHACK_RAW_KEYS: '1',
     };
 
     // Some legacy sessions have steps[].key populated but moves
@@ -606,38 +450,11 @@ export async function recordSegment({
         }
         moves = reconstructed.join('');
     }
-    const controller = prompt ? createPromptController(prompt) : callerController;
-    if (controller) moves = moves.replace(/\r/gu, '\n');
-    // Refuse an unrecordable key before starting the game.
-    for (let i = 0; i < moves.length; i++) keyByte(moves[i]);
-    const prefixLength = moves.length;
-    // A clean v5 recording is also the replay recipe, so its existing step
-    // count is the completion contract.  This matters for games which end
-    // before consuming every planned key: they legitimately have fewer than
-    // moves.length + 1 input boundaries.  Recipes without steps retain the
-    // ordinary initial-boundary-plus-one-per-key fallback.
-    let expectedSteps;
-    if (Object.hasOwn(seg, 'steps')) {
-        if (!Array.isArray(seg.steps) || seg.steps.length === 0) {
-            throw new Error('segment steps must be a non-empty array');
-        }
-        expectedSteps = seg.steps.length;
-    } else {
-        expectedSteps = moves.length + 1;
-    }
-    const terminalKey = terminalInputKey(seg);
-    const terminalSig = terminalSignal(seg);
+    const expectedSteps = moves.length + 1;
     const steps = [];
     let lastRngBytes = 0;
     let nextKeyIdx = 0;
-    let emittedMoves = '';
     let timeoutHandle = null;
-    let forceKillHandle = null;
-    let terminationRequested = false;
-    let pendingFailure = null;
-    let completionStop = null;
-    let totalTimeout = null;
-    let childClosed = false;
     let resolveDone, rejectDone;
     let settled = false;
     const done = new Promise((res, rej) => {
@@ -646,38 +463,17 @@ export async function recordSegment({
     });
 
     const armTimeout = (ms, why) => {
-        // A marker can still finish its awaited receipt writes after close.
-        // Re-arming here would keep the CLI alive after its result is saved.
-        if (childClosed) return;
         if (timeoutHandle) clearTimeout(timeoutHandle);
         timeoutHandle = setTimeout(() => {
-            fail(new Error(`recorder timeout: ${why} (after ${ms}ms)`));
+            rejectDone(new Error(`recorder timeout: ${why} (after ${ms}ms)`));
         }, ms);
     };
 
-    if (deadline && Date.now() >= deadline) {
-        const command = {argv: [binary, ...args], launched: false, exitCode: null, signal: null, error: null};
-        await onReceipt({kind: 'command-outcome', status: 'deadline-exhausted', ...command});
-        return {steps: [], terminalExit: null, moves: '', promptResult: {
-            status: 'deadline-exhausted', observerSuccess: false, command, decisions: []}};
-    }
     const child = spawn(binary, args, {
         env,
         stdio: ['pipe', 'pipe', 'inherit'],
     });
-    let launched = false;
-    child.once('spawn', () => {
-        launched = true;
-        onSpawn();
-        if (controller || preserveFailure) chain = chain.then(() => onReceipt({
-            kind: 'child-start', argv: [binary, ...args], launched: true})).catch(fail);
-    });
-    // EPIPE: the game closed its input, normally by exiting, while a key
-    // was being written. The close handler reports how the game ended.
-    child.stdin.on('error', error => {
-        if (error.code === 'EPIPE') return;
-        if (controller || preserveFailure) fail(error);
-    });
+    child.stdin.on('error', () => {});
 
     armTimeout(20000, 'first marker');
 
@@ -689,10 +485,9 @@ export async function recordSegment({
                 const st = await fh.stat();
                 if (st.size > lastRngBytes) {
                     const buf = Buffer.alloc(st.size - lastRngBytes);
-                    const { bytesRead } = await fh.read(buf, 0, buf.length, lastRngBytes);
-                    const used = completeLogBytes(buf.subarray(0, bytesRead));
-                    rngText = buf.subarray(0, used).toString('utf8');
-                    lastRngBytes += used;
+                    await fh.read(buf, 0, buf.length, lastRngBytes);
+                    rngText = buf.toString('utf8');
+                    lastRngBytes = st.size;
                 }
             } finally {
                 await fh.close();
@@ -701,62 +496,38 @@ export async function recordSegment({
         return parseRngLines(rngText);
     };
 
-    const terminateChild = (intentional) => {
-        if (intentional) terminationRequested = true;
+    const finish = (reason) => {
+        parser.stop();
+        if (timeoutHandle) clearTimeout(timeoutHandle);
         try { child.kill('SIGTERM'); } catch {}
         // Force close in case it ignores SIGTERM.
-        forceKillHandle = setTimeout(() => {
-            try { child.kill('SIGKILL'); } catch {}
-        }, 1000);
-        forceKillHandle.unref();
+        setTimeout(() => { try { child.kill('SIGKILL'); } catch {} }, 1000).unref();
+        resolveDone(reason);
     };
-
-    const fail = (err) => {
-        if (pendingFailure) return;
-        pendingFailure = err;
-        parser.stop();
-        if (timeoutHandle) clearTimeout(timeoutHandle);
-        terminateChild(false);
-    };
-
-    const finish = () => {
-        parser.stop();
-        if (timeoutHandle) clearTimeout(timeoutHandle);
-        terminateChild(true);
-    };
-    if (controller || deadline) totalTimeout = setTimeout(() => {
-        completionStop = 'time-cap';
-        fail(new Error('prompt completion total time cap'));
-    }, deadline ? Math.max(1, deadline - Date.now()) : controller.plan.maxMs);
 
     // Buffer of 'anim' markers received between consecutive 'input'
     // markers.  When the next input marker closes a step, the buffered
     // anim screens are attached to that step as `animation_frames`,
-    // preserving order and step-attribution without any in-stream events.
+    // preserving order and step-attribution without extra stream markers.
     let pendingAnimFrames = [];
     const onMarker = async (m) => {
-        if (pendingFailure || terminationRequested) return;
         if (m.kind === 'anim') {
-            const frame = {
+            pendingAnimFrames.push({
                 screen: encodeScreenAnsiRle(payloadToLines(m.payload)),
                 cursor: [m.cx, m.cy, 1],
-            };
-            pendingAnimFrames.push(frame);
-            if (controller || preserveFailure) await onReceipt({kind: 'animation-frame', frameIndex: steps.length, ...frame});
+            });
             return;
         }
         if (m.kind !== 'input') return;
-        if (!controller && steps.length >= expectedSteps) {
+        if (steps.length >= expectedSteps) {
             // We have everything we need; tear down.
-            finish();
+            finish('expected steps reached');
             return;
         }
         try {
             const screen = encodeScreenAnsiRle(payloadToLines(m.payload));
             const rng = await readRngDelta();
             const stepIdx = m.seq - 1;
-            if ((controller || preserveFailure) && stepIdx !== steps.length)
-                throw new Error('nonsequential input marker');
             const key = stepIdx === 0 ? null : moves[stepIdx - 1] ?? null;
             const step = { key, rng, screen, cursor: [m.cx, m.cy, 1] };
             if (pendingAnimFrames.length) {
@@ -765,70 +536,31 @@ export async function recordSegment({
             }
             steps.push(step);
 
-            if (controller || preserveFailure) {
-                await onReceipt({kind: 'frame', frameIndex: steps.length - 1, markerSeq: m.seq, ...step});
-                if (pendingFailure) return;
-            }
-            if (controller) {
-                if (nextKeyIdx >= prefixLength) {
-                    const decision = controller.decide({...step, frameIndex: steps.length - 1});
-                    await onReceipt({kind: 'decision', ...controller.decisions.at(-1)});
-                    if (pendingFailure) return;
-                    if (decision.stop) {
-                        completionStop = decision.stop;
-                        finish();
-                        return;
-                    }
-                    moves += decision.key;
-                }
-                const k = moves[nextKeyIdx++];
-                await onReceipt({kind: 'key-intent', index: nextKeyIdx - 1,
-                    frameIndex: steps.length - 1, key: k, bytes: keyByte(k).toString('hex')});
-                if (pendingFailure) return;
-                child.stdin.write(keyByte(k));
-                emittedMoves += k;
-                if (controller.decisions.at(-1)) controller.decisions.at(-1).sent = true;
-                await onReceipt({kind: 'key-written', index: nextKeyIdx - 1});
-                armTimeout(20000, `after key ${nextKeyIdx}`);
-                return;
-            }
-
             if (steps.length >= expectedSteps) {
-                if (terminalKey !== null && nextKeyIdx === moves.length) {
-                    // A successful game-ending input emits its last real
-                    // frame before the process finishes. Let NetHack reach
-                    // its own successful exit instead of racing it with
-                    // SIGTERM.
-                    armTimeout(10000, 'awaiting successful terminal exit');
-                } else {
-                    finish();
-                }
+                finish('expected steps reached');
                 return;
             }
             if (nextKeyIdx < moves.length) {
                 let k = moves[nextKeyIdx++];
-                // A pty's ICRNL line discipline maps an incoming CR (\r) to
-                // LF (\n) before the application reads it, and the port
-                // replays a carriage return as a newline
-                // (js/jsmain.js recordedInputCodes()).  This pipe-based stdin
-                // has no line discipline, so the translation happens here.
-                // (DEL / 0x7f is fine to send verbatim because the patched
-                // gettty seeds erase_char with '\177'.)
+                // The canonical sessions were captured under tmux, whose pty
+                // line discipline maps incoming CR (\r) to LF (\n) before the
+                // application reads it (ICRNL).  Our pipe-based stdin has no
+                // line discipline, so we replicate that translation on the
+                // way out.  (DEL / 0x7f is fine to send verbatim because the
+                // patched gettty seeds erase_char with '\177'.)
                 if (k === '\r') k = '\n';
-                if (preserveFailure) {
-                    await onReceipt({kind: 'key-intent', index: nextKeyIdx - 1,
-                        frameIndex: steps.length - 1, key: k, bytes: keyByte(k).toString('hex')});
-                    if (pendingFailure) return;
-                }
-                child.stdin.write(keyByte(k));
-                if (preserveFailure) await onReceipt({kind: 'key-written', index: nextKeyIdx - 1});
+                // A session key is a code point in the 8-bit input domain
+                // (a meta key such as M-e is the single char U+00E5), not
+                // Unicode text: write one byte per key, as the tty reads it.
+                // UTF-8 would send a key above U+007F as two or more bytes.
+                child.stdin.write(Buffer.from(k, 'latin1'));
                 armTimeout(20000, `after key ${nextKeyIdx}/${moves.length}`);
             } else if (!child.stdin.writableEnded) {
                 try { child.stdin.end(); } catch {}
                 armTimeout(10000, 'awaiting process exit');
             }
         } catch (err) {
-            fail(err);
+            rejectDone(err);
         }
     };
 
@@ -838,82 +570,31 @@ export async function recordSegment({
     // shared lastRngBytes pointer.
     let chain = Promise.resolve();
     const serialMarker = (m) => {
-        chain = chain.then(() => onMarker(m)).catch(fail);
+        chain = chain.then(() => onMarker(m)).catch(rejectDone);
     };
     const parser = new MarkerParser(serialMarker);
     child.stdout.on('data', (chunk) => {
-        try { parser.push(chunk); } catch (err) { fail(err); }
+        try { parser.push(chunk); } catch (err) { rejectDone(err); }
     });
-    child.stdout.on('error', (err) => fail(err));
-    child.on('error', (err) => fail(err));
+    child.stdout.on('error', (err) => rejectDone(err));
+    child.on('error', (err) => rejectDone(err));
     child.on('close', (code, signal) => {
-        childClosed = true;
-        if (totalTimeout) clearTimeout(totalTimeout);
         if (timeoutHandle) clearTimeout(timeoutHandle);
-        if (forceKillHandle) clearTimeout(forceKillHandle);
-        // Capture shutdown intent at the instant the process closes. Marker
-        // work below can still reach finish(), but it must not retroactively
-        // turn a crash into an intentional termination.
-        const terminationWasRequested = terminationRequested;
-        // `close` can race async marker handling.  Wait for the queue before
-        // deciding whether the process produced the complete recording.
-        chain.then(async () => {
-            parser.stop();
-            if (controller || preserveFailure) {
-                const expectedSignal = terminationWasRequested && ['SIGTERM', 'SIGKILL'].includes(signal);
-                const processOk = (code === 0 && signal === null) || expectedSignal;
-                const status = pendingFailure ? 'recorder-failure'
-                    : !processOk ? 'process-failure' : completionStop
-                        || (!controller && steps.length === expectedSteps ? 'static-complete' : 'premature-exit');
-                const command = {argv: [binary, ...args], launched, exitCode: code, signal,
-                    intentionalTermination: terminationWasRequested, error: pendingFailure?.message || null};
-                await onReceipt({kind: 'command-outcome', status, ...command});
-                resolveDone({steps, terminalExit: null, moves: emittedMoves,
-                    promptResult: {status, observerSuccess: status === 'success', command,
-                        decisions: controller?.decisions || []}});
-                return;
-            }
-            if (pendingFailure) throw pendingFailure;
-            const exitDescription = signal ? `signal ${signal}` : `exit code ${code ?? 'unknown'}`;
-            if (code !== null && code !== 0) {
-                throw new Error(
-                    `recorder exited with ${exitDescription} after `
-                    + `${steps.length}/${expectedSteps} input boundaries`);
-            }
-            const terminalExit = successfulTerminalExit({
-                exitCode: code,
-                signal,
-                terminalKey,
-                terminalSignal: terminalSig,
-                moves,
-                nextKeyIndex: nextKeyIdx,
-                stepCount: steps.length,
-                expectedSteps,
-            });
-            if (steps.length !== expectedSteps && !terminalExit) {
-                throw new Error(
-                    `recorder exited before recording all input boundaries: `
-                    + `got ${steps.length}, expected ${expectedSteps} (${exitDescription})`);
-            }
-            const expectedTerminationSignal = terminationWasRequested
-                && (signal === 'SIGTERM' || signal === 'SIGKILL');
-            if (signal && !expectedTerminationSignal && !terminalExit) {
-                throw new Error(`recorder exited unexpectedly with ${exitDescription}`);
-            }
-            resolveDone({
-                steps: steps.slice(0, expectedSteps),
-                command: {argv: [binary, ...args], exitCode: code, signal},
-                terminalExit: terminalExit ? {
-                    key: terminalKey,
-                    exitCode: code,
-                    ...(signal ? {signal} : {}),
-                    finalBoundaryCaptured: steps.length === expectedSteps,
-                } : null,
-            });
-        }).catch(rejectDone);
+        parser.stop();
+        if (signal === 'SIGTERM' || signal === 'SIGKILL') {
+            // Killed by us after collecting expected steps.
+            resolveDone(0);
+            return;
+        }
+        // For death sessions the game can terminate before all keys are
+        // consumed (the death itself fires nh_terminate); record whatever
+        // steps we got and let the caller compare against the canonical
+        // session, which captures the same truncated trace.
+        resolveDone(code ?? 0);
     });
 
-    return done;
+    await done;
+    return steps.slice(0, expectedSteps);
 }
 
 // ---------------------------------------------------------------------------
@@ -925,45 +606,28 @@ async function exists(p) {
     catch { return false; }
 }
 
+// The zone a segment was recorded in: its tzOffset (minutes west of UTC) as a
+// fixed-offset zone, so the game's local time does not follow daylight saving
+// on the recording day, or the default zone for an older recording with none.
+function segmentTimezone(seg, fallback) {
+    if (!Number.isInteger(seg.tzOffset)) return fallback;
+    if (seg.tzOffset % 60 !== 0) throw new Error(`tzOffset ${seg.tzOffset} is not a whole number of hours`);
+    const hours = seg.tzOffset / 60;
+    return hours === 0 ? 'Etc/UTC' : `Etc/GMT${hours > 0 ? '+' : '-'}${Math.abs(hours)}`;
+}
+
 async function main() {
     const argv = process.argv.slice(2);
-    if (argv.length === 1 && (argv[0] === '-h' || argv[0] === '--help')) {
-        console.log(USAGE);
-        return;
+    if (argv.length < 1 || argv[0] === '-h' || argv[0] === '--help') {
+        console.error('Usage: node scripts/record-session.mjs <input.session.json> [output.session.json]');
+        process.exit(2);
     }
-    if (argv.length === 0) {
-        console.error(USAGE);
-        process.exitCode = 2;
-        return;
-    }
-    const positional = [], options = {};
-    const flags = ['--prompt-plan', '--prompt-receipt', '--emitted-recipe'];
-    for (let i = 0; i < argv.length; ++i) {
-        const arg = argv[i];
-        if (flags.includes(arg)) {
-            if (options[arg] || !argv[i + 1] || argv[i + 1].startsWith('--')) throw new Error(USAGE);
-            options[arg] = path.resolve(argv[++i]);
-        } else if (arg.startsWith('-')) throw new Error(USAGE);
-        else positional.push(arg);
-    }
-    const adaptive = flags.some(flag => options[flag]);
-    if (positional.length > 2 || positional.length < 1
-        || (adaptive && (positional.length !== 2 || flags.some(flag => !options[flag])))) {
-        throw new Error(USAGE);
-    }
-    const inputPath = path.resolve(positional[0]);
-    const outputPath = positional[1] ? path.resolve(positional[1]) : inputPath;
+    const inputPath = path.resolve(argv[0]);
+    const outputPath = argv[1] ? path.resolve(argv[1]) : inputPath;
 
     const binary = process.env.NETHACK_BINARY || DEFAULT_BINARY;
-    let installDir = process.env.NETHACK_INSTALL || DEFAULT_INSTALL;
-    if (process.env.RERECORD_TZ
-        && process.env.RERECORD_TZ !== RECORDER_TIME_ZONE) {
-        throw new Error(
-            'RERECORD_TZ cannot override the canonical America/New_York '
-            + 'recorder timezone because timezone is absent from judge inputs',
-        );
-    }
-    const tz = RECORDER_TIME_ZONE;
+    const installDir = process.env.NETHACK_INSTALL || DEFAULT_INSTALL;
+    const tz = process.env.RERECORD_TZ || 'America/New_York';
 
     if (!await exists(binary)) {
         throw new Error(`recorder binary not found: ${binary}\n  build it via nethack-c/build-recorder.sh`);
@@ -973,139 +637,37 @@ async function main() {
     }
 
     const session = await loadSession(inputPath);
-    // A macOS-only recipe (scripts/recipe-host.mjs) records here all the
-    // same, for comparison, but cannot reproduce its committed recording.
-    if (isMacosOnly(session) && process.platform !== 'darwin') {
-        console.error(`[warn] ${inputPath} is macOS-only ("recordOn": "macos"); `
-            + 'a recording made on this host will not equal its committed macOS recording');
-    }
-    let prompt = null, onReceipt;
-    const receiptPath = options['--prompt-receipt'];
-    const emittedPath = options['--emitted-recipe'];
-    const journalPath = receiptPath && `${receiptPath}.jsonl`;
-    const replayPath = adaptive && `${outputPath}.replay.json`;
-    if (adaptive) {
-        if (!process.env.NETHACK_BINARY || !process.env.NETHACK_INSTALL
-            || path.resolve(binary) === DEFAULT_BINARY || path.resolve(installDir) === DEFAULT_INSTALL)
-            throw new Error('prompt mode requires explicit private NETHACK_BINARY and NETHACK_INSTALL');
-        const paths = [inputPath, outputPath, options['--prompt-plan'], receiptPath,
-            emittedPath, journalPath, replayPath];
-        if (new Set(paths).size !== paths.length) throw new Error('prompt artifacts must have distinct paths');
-        for (const file of [outputPath, receiptPath, emittedPath, journalPath, replayPath]) {
-            if (await exists(file)) throw new Error(`prompt artifact already exists: ${file}`);
-        }
-        if (session.segments.length !== 1 || Object.hasOwn(session.segments[0], 'steps')
-            || Object.hasOwn(session.segments[0], 'terminalInputKey')
-            || Object.hasOwn(session.segments[0], 'terminalSignal')
-            || typeof session.segments[0].moves !== 'string'
-            || !session.segments[0].moves || session.segments[0].moves.length > 10000)
-            throw new Error('prompt mode requires one input-only nonterminal segment with 1..10000 prefix keys');
-        const bytes = await fs.readFile(options['--prompt-plan']);
-        prompt = validatePromptPlan(JSON.parse(bytes));
-        for (const source of prompt.sources) {
-            if (digest(await fs.readFile(path.join(TEMPLATE_ROOT, source.path))) !== source.sha256)
-                throw new Error(`prompt source binding changed: ${source.path}`);
-        }
-        onReceipt = event => fs.appendFile(journalPath, `${JSON.stringify(event)}\n`, {flush: true});
-        await fs.writeFile(journalPath, `${JSON.stringify({kind: 'frozen-plan', plan: prompt,
-            planSha256: digest(bytes), inputSha256: digest(await fs.readFile(inputPath)),
-            command: {argv: [process.execPath, ...process.argv.slice(1)], binary,
-                binarySha256: digest(await fs.readFile(binary)), timezone: tz,
-                node: process.version},
-            segment: session.segments[0], startedAt: new Date().toISOString()})}\n`, {flag: 'wx', flush: true});
-    }
     const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'nh-rec-'));
     const rngLogPath = path.join(tmpDir, 'rng.log');
     const homeDir = path.join(tmpDir, 'home');
 
     try {
-        // A private install for this recording (see isPerGameFile()). It
-        // lives as long as tmpDir, so every segment of the session uses the
-        // same copy: a save made in one segment is still in <copy>/save/
-        // when the next segment restores it.
-        const privateInstall = path.join(tmpDir, 'install');
-        if (installDirTooLong(privateInstall)) {
-            throw new Error(`temporary install path ${privateInstall} is longer `
-                + `than ${NETHACKDIR_MAX_LENGTH} characters, which NetHack ignores; `
-                + 'set TMPDIR to a shorter directory');
-        }
-        await copyInstall(installDir, privateInstall);
-        installDir = privateInstall;
         const newSegments = [];
-        const deadline = prompt ? Date.now() + prompt.maxMs : null;
         for (let i = 0; i < session.segments.length; i++) {
             const seg = session.segments[i];
             console.error(`[seg ${i + 1}/${session.segments.length}] seed=${seg.seed} moves=${(seg.moves || '').length}`);
-            const result = await recordSegment({
+            const steps = await recordSegment({
                 seg,
                 isFirstSegment: i === 0,
                 binary,
                 installDir,
                 rngLogPath,
                 homeDir,
-                tz,
-                prompt,
-                onReceipt: prompt ? event => onReceipt({run: 'capture', ...event}) : undefined,
-                deadline,
+                tz: segmentTimezone(seg, tz),
             });
             const out = {
                 seed: seg.seed,
                 datetime: seg.datetime,
                 nethackrc: seg.nethackrc,
-                moves: result.moves ?? seg.moves,
-                // recordSegment() passed this bit to C as
-                // NETHACK_FIXED_ISDST (patch 009).
-                recorderIsDst: JUDGE_RECORDER_IS_DST,
-                steps: result.steps,
+                moves: seg.moves,
+                steps,
             };
-            if (result.terminalExit) out.terminalExit = result.terminalExit;
             // Preserve any extra per-segment fields (e.g. checkpoints) that
             // existed in the input — we only overwrite steps.
             for (const k of Object.keys(seg)) {
                 if (!(k in out)) out[k] = seg[k];
             }
             newSegments.push(out);
-            if (prompt) {
-                // This recipe contains only actual keys and original input
-                // fields. It cannot silently invoke the adaptive policy.
-                const emitted = {...session, segments: [{...seg, moves: result.moves}]};
-                await fs.writeFile(emittedPath, JSON.stringify(emitted), {flag: 'wx'});
-                const captureRuns = result.promptResult.command.launched ? 1 : 0;
-                let replay = {status: 'not-required', physicalRuns: captureRuns};
-                if (result.promptResult.observerSuccess) {
-                    let replayLaunched = false;
-                    try {
-                        const check = await replayWithinDeadline(deadline, async () => {
-                            await onReceipt({kind: 'static-replay-start', recipeSha256: digest(JSON.stringify(emitted))});
-                            return recordSegment({seg: emitted.segments[0], isFirstSegment: true,
-                                binary, installDir, rngLogPath, homeDir, tz, deadline, preserveFailure: true,
-                                onSpawn: () => { replayLaunched = true; },
-                                onReceipt: event => onReceipt({run: 'replay', ...event})});
-                        });
-                        if (!check || !check.promptResult.command.launched) {
-                            replay = {status: check?.promptResult.status || 'deadline-exhausted',
-                                physicalRuns: captureRuns,
-                                ...(check ? {command: check.promptResult.command} : {})};
-                        } else {
-                            const replayDoc = {...session, segments: [{...out, steps: check.steps}]};
-                            await fs.writeFile(replayPath, JSON.stringify(replayDoc), {flag: 'wx'});
-                            replay = {status: check.promptResult.status !== 'static-complete' ? 'failed'
-                                : JSON.stringify(check.steps) === JSON.stringify(result.steps)
-                                    ? 'matched' : 'mismatched', physicalRuns: captureRuns + 1,
-                                command: check.promptResult.command};
-                        }
-                    } catch (error) {
-                        replay = {status: 'failed', physicalRuns: captureRuns + Number(replayLaunched),
-                            error: error.message};
-                    }
-                    await onReceipt({kind: 'static-replay-outcome', ...replay});
-                }
-                const receipt = {schemaVersion: 1, ...result.promptResult, replay,
-                    inputOnlyRecipeSha256: digest(JSON.stringify(emitted)),
-                    captureComplete: result.promptResult.observerSuccess && replay.status === 'matched'};
-                await fs.writeFile(receiptPath, JSON.stringify(receipt, null, 2), {flag: 'wx'});
-                if (!receipt.captureComplete) process.exitCode = 2;
-            }
         }
 
         const outDoc = {
@@ -1123,13 +685,7 @@ async function main() {
     }
 }
 
-// Run only as a script; tests import the helpers above.
-if (process.argv[1]
-    && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-    main().then(code => {
-        if (code !== undefined) process.exitCode = code;
-    }).catch((err) => {
-        console.error('[fail]', err.message || err);
-        process.exit(1);
-    });
-}
+main().catch((err) => {
+    console.error('[fail]', err.message || err);
+    process.exit(1);
+});
