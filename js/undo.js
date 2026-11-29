@@ -47,9 +47,15 @@ import { liveVisionBufferViews, transparencyIndexViews } from './vision.js';
 // enumerable own string keys, in order, and their values; an array's elements
 // (holes kept); a typed array's contents; a Map's entries; a Set's values.
 // Non-enumerable properties are not recorded: the js/mkobj.js union aliases are
-// accessors over enumerable fields, and the js/display.js glyph sidecars are
-// written once when their object is made. Frozen objects other than Maps and
-// Sets cannot change, so they get no record, though their children are walked.
+// accessors over enumerable fields, the js/display.js glyph sidecars are
+// written once when their object is made, and game.extensionRuntime (the
+// installed modules' listeners and `api` objects, js/extensions.js) belongs to
+// the installation, not to a move. Extension modules' own state is in the
+// enumerable game.extensions.moduleState and each level's mapDescriptions, so
+// it is restored with the rest. Frozen objects other than Maps and Sets cannot
+// change, so they get no record, though their children are walked;
+// js/display.js shares frozen presentations, remembered glyphs and status
+// cells so that redrawing an unchanged screen makes nothing new to record.
 //
 // Versions. Each object keeps the list of records it had at the points where it
 // changed, and each point keeps the list of objects that changed at it. Going

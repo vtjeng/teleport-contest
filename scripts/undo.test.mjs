@@ -7,6 +7,7 @@
 // turn, 'j' and 'k' and 'h' move or bump, '^R' redraws.
 
 import assert from 'node:assert/strict';
+import { readdir, readFile } from 'node:fs/promises';
 import test from 'node:test';
 
 import { createSession } from '../phase2-adapter.mjs';
@@ -419,4 +420,45 @@ test('a finished game reads no more keys, undo included', async () => {
     const after = await g.type(CTRL_Z);
     assert.deepEqual(after, { ...end, rng: [], animationFrames: [] });
     await g.close();
+});
+
+test("the kit's Quendor example undoes the Mirror Box move and redoes it as the reference shows", async () => {
+    // phase2/example/session.json's third game: Quendor, a Mirror Box lever
+    // pulled with `y` (which animates), then ^Z and #redo. Its module is
+    // passed as the judge passes it, module.json and the .mjs files verbatim.
+    const example = JSON.parse(await readFile(new URL('../phase2/example/session.json', import.meta.url), 'utf8'));
+    const { config, keys } = example.segments[2];
+    const files = {};
+    const root = new URL('../phase2/extensions/quendor/', import.meta.url);
+    const walk = async (url, prefix) => {
+        for (const entry of (await readdir(url, { withFileTypes: true }))) {
+            const rel = prefix + entry.name;
+            if (entry.isDirectory()) await walk(new URL(`${entry.name}/`, url), `${rel}/`);
+            else if (entry.name.endsWith('.mjs') || rel === 'module.json')
+                files[rel] = await readFile(new URL(entry.name, url), 'utf8');
+        }
+    };
+    await walk(root, '');
+    const { session, observation } = await createSession({
+        ...config, jsModules: [{ id: 'quendor', entry: 'index.mjs', files }],
+    });
+    const obs = [observation];
+    for (const key of keys) obs.push(await session.step(key));
+    await session.close();
+    const undoAt = keys.indexOf(CTRL_Z) + 1;
+    // The move before ^Z is `l`, which steps onto the lever and asks "Pull
+    // it?", and `y`. ^Z shows the boundary before that move, and the #redo
+    // line's Enter, the last key, shows the one after it.
+    let before = undoAt - 2;
+    while (obs[before].phase !== 'command') before--;
+    assert.equal(keys[before], 'l');
+    assertShows(obs[undoAt], obs[before]);
+    assertShows(obs.at(-1), obs[undoAt - 1]);
+    // Both are the reference's screens, in order, after the lever's.
+    const ref = example.reference.screens.map((screen) => JSON.stringify(screen.cells));
+    const leverScreen = ref.indexOf(JSON.stringify(obs[undoAt - 1].screen.cells));
+    assert.ok(leverScreen >= 0);
+    const undoScreen = ref.indexOf(JSON.stringify(obs[undoAt].screen.cells), leverScreen + 1);
+    assert.ok(undoScreen > leverScreen);
+    assert.ok(ref.indexOf(JSON.stringify(obs.at(-1).screen.cells), undoScreen + 1) > undoScreen);
 });
