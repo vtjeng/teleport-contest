@@ -230,6 +230,7 @@ import {
 } from './getline.js';
 import { tty_putmsghistory, tty_yn_function } from './topl.js';
 import { game } from './gstate.js';
+import { requestHistory } from './undo.js';
 import { getnow } from './calendar.js';
 import { auto_describe, getpos, getpos_menu } from './getpos.js';
 import {
@@ -5149,9 +5150,17 @@ const EXTCMD_FUNCTIONS = new Map(Object.entries({
     // ia_buy() and pay_for() are ported, #altbuy runs dopay() as #pay did.
     ia_buy: (key, state) => failClosedCommand(key, state, () => dopay(state)),
     // C ref: recorder patch 007 cmd.c doundo() and doredo(), which keep no
-    // history and return ECMD_OK.
-    doundo: () => ECMD_OK,
-    doredo: () => ECMD_OK,
+    // history and return ECMD_OK. Here bare #undo and #redo ask the host to
+    // travel one move (js/undo.js), and return only when no host keeps
+    // history.
+    doundo: async (key, state) => {
+        await requestHistory({ kind: 'undo', count: 1 }, state);
+        return ECMD_OK;
+    },
+    doredo: async (key, state) => {
+        await requestHistory({ kind: 'redo', count: 1 }, state);
+        return ECMD_OK;
+    },
     doloot: (key, state) => runLootCommand(key, state),
     doopen: (key, state) => runOpenCommand(key, state),
     dotogglepickup: async (key, state) => {

@@ -25,7 +25,7 @@
 //
 // REGISTRY classifies every binding the scan finds:
 //   game     undo restores it: it is part of a game's state at a command
-//            boundary (see scripts/game-snapshot.mjs for how);
+//            boundary (see js/undo.js for how);
 //   session  reset when a session is created and when it closes; undo leaves
 //            it alone because it cannot change between two command
 //            boundaries in a way the game can observe, or it belongs to the
@@ -351,12 +351,11 @@ export function scanModuleState() {
 // game can end partway through the command that set it.
 export const REGISTRY = {
     // The game state root. resetGame() replaces it at each session start;
-    // undo restores its contents in place (scripts/game-snapshot.mjs).
+    // undo restores its contents in place (js/undo.js).
     'gstate.js:game': ['game', 'The whole game state object; everything reachable from it except HOST_FIELDS.'],
 
-    // vision.c file statics. Reachable from scripts/ through
-    // liveVisionBufferViews() and transparencyIndexViews(), which
-    // scripts/game-snapshot.mjs adds to its roots.
+    // vision.c file statics. Reachable through liveVisionBufferViews() and
+    // transparencyIndexViews(), which js/undo.js adds to its roots.
     'vision.js:viz_clear': ['game', 'vision.c viz_clear[][]: the transparency map of the current level, rebuilt by vision_reset() and edited by block_point()/unblock_point().'],
     'vision.js:left_ptrs': ['game', 'vision.c left_ptrs[][], derived with viz_clear.'],
     'vision.js:right_ptrs': ['game', 'vision.c right_ptrs[][], derived with viz_clear.'],
@@ -378,6 +377,7 @@ export const REGISTRY = {
     'teleport.js:in_tele_trap': ['session', 'teleport.c recursion guard; false at every boundary; NethackGame.start() resets it.'],
     'hack.js:spoteffectsStatics': ['session', 'hack.c spoteffects() recursion statics, one record per state object (WeakMap); transient.'],
     'do_name.js:nextMbufIndex': ['session', 'do_name.c nextmbuf() ring index; the ring holds immutable strings, so the index is unobservable.'],
+    'undo.js:hosts': ['session', 'The three objects that carry host fields, looked up again at every capture, revert and restore.'],
 
     // Host diagnostics and process plumbing.
     'gstate.js:misuseLog': ['session', 'Argument-misuse diagnostics; runSegment() resets it.'],
@@ -401,15 +401,19 @@ export const REGISTRY = {
     'const.js:gs': ['constant', 'Autotranslated symbol-set globals; the functions that write them have no callers.'],
     'const.js:gp': ['constant', 'As const.js:gs.'],
     'const.js:gr': ['constant', 'As const.js:gs.'],
+    'undo.js:KIND': ['constant', 'Record kind cached per prototype; a prototype\'s kind never changes.'],
+    'undo.js:KEY_LISTS': ['constant', 'Interned key lists shared by records of the same shape; a list never changes once made.'],
 };
 
 // State the scan cannot see because it lives on instances, registered by
 // hand as 'Owner#field': [category, reason, snapshot]. snapshot 'skip' means
-// scripts/game-snapshot.mjs leaves the field out of every capture and
-// restore (HOST_FIELDS below is derived from these rows).
+// js/undo.js leaves the field out of every capture and restore; its
+// HOST_FIELDS must list exactly these rows (HOST_FIELDS below, derived from
+// them, is compared with it in the test).
 export const INSTANCE_REGISTRY = {
     'game#_preNhgetchHook': ['session', 'NethackGame capture hook (a closure over the host).', 'skip'],
     'game#_animationFrameHook': ['session', 'NethackGame animation hook (a closure over the host).', 'skip'],
+    'game#_undoHook': ['session', 'The host\'s answer to a history request from the \'#\' prompt (js/undo.js requestHistory()).', 'skip'],
     'game#mockStorage': ['session', 'The host storage handle (context.storage); its files outlive undo. Whether undo must roll back a file a move wrote is open.', 'skip'],
     'Terminal#_inputResolver': ['session', 'Resolver of the pending readKey(); restoring an old one would strand the parked game.', 'skip'],
     'Terminal#_inputQueue': ['session', 'Keys pushed but not yet read.', 'skip'],
@@ -437,7 +441,7 @@ export const INSTANCE_REGISTRY = {
     'NethackGame#_lastRngIdx': ['session', 'RNG log index of the last boundary.', 'host'],
 };
 
-// Per owner, the fields scripts/game-snapshot.mjs leaves out.
+// Per owner, the fields js/undo.js must leave out.
 export const HOST_FIELDS = (() => {
     const out = { game: [], Terminal: [], GameDisplay: [] };
     for (const [key, [, , snapshot]] of Object.entries(INSTANCE_REGISTRY)) {

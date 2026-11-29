@@ -8,6 +8,7 @@ import test from 'node:test';
 import {
     HOST_FIELDS, INSTANCE_REGISTRY, REGISTRY, scanModuleState,
 } from './game-state-inventory.mjs';
+import { HOST_FIELDS as UNDO_HOST_FIELDS } from '../js/undo.js';
 
 // The counts of registered bindings per category. Each module-level binding
 // is an exception to "keep each game value in one place" (AGENTS.md): the
@@ -19,10 +20,11 @@ import {
 // that outlive a command, shk.c pickmovetime and empty_shops, spell.c
 // save_tport, selvar.c selection_flood_check_func and cmd.c's saved mouse
 // buttons, moved onto `game` on 29 November 2026 so that undo restores them);
-// 25 session = 13 transient C statics plus 12 host diagnostics and RNG-log
-// plumbing; 8 constant = lazily built tables and dead autotranslated
-// globals. Measured when the inventory was written, 28 November 2026.
-const EXPECTED = { game: 5, session: 25, constant: 8 };
+// 26 session = 13 transient C statics plus 12 host diagnostics and RNG-log
+// plumbing and js/undo.js's host lookup; 10 constant = lazily built tables,
+// dead autotranslated globals and js/undo.js's two shape caches. Measured
+// 29 November 2026.
+const EXPECTED = { game: 5, session: 26, constant: 10 };
 
 const FOUND = scanModuleState();
 
@@ -57,9 +59,14 @@ test('the snapshot skip list comes from the instance registry', () => {
     // The fields a capture leaves out are exactly the 'skip' rows; a host
     // field restored from an old capture (the pending readKey() resolver
     // above all) would strand the parked game.
-    assert.deepEqual(HOST_FIELDS.game.sort(), ['_animationFrameHook', '_preNhgetchHook', 'mockStorage']);
+    assert.deepEqual(HOST_FIELDS.game.sort(),
+        ['_animationFrameHook', '_preNhgetchHook', '_undoHook', 'mockStorage']);
     assert.ok(HOST_FIELDS.Terminal.includes('_inputResolver'));
     assert.ok(HOST_FIELDS.Terminal.includes('_inputQueue'));
+    // js/undo.js keeps its own copy, since js/ cannot import scripts/.
+    for (const owner of Object.keys(HOST_FIELDS)) {
+        assert.deepEqual([...UNDO_HOST_FIELDS[owner]].sort(), [...HOST_FIELDS[owner]].sort(), owner);
+    }
 });
 
 // The scan on small hand-written modules is not repeated here: it is the

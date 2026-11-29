@@ -7,8 +7,9 @@
 //   for (const key of keys) observation = await session.step(key);
 //   await session.close();
 //
-// This version plays ordinary NetHack only. Livesnap saves, undo and redo, and
-// extension modules are later work; each refuses with an error that says so.
+// This version plays ordinary NetHack with undo and redo (phase2/UNDO.md,
+// js/undo.js). Livesnap saves and extension modules are later work; each
+// refuses with an error that says so.
 //
 // How a game is stepped one key at a time
 // ---------------------------------------
@@ -32,6 +33,19 @@
 // 'terminal' observation. An engine error ends the game too, without
 // throwing to the caller (see #settle()).
 //
+// Undo and redo
+// -------------
+// js/undo.js UndoHistory keeps the moves. The adapter tells it each time
+// play reaches a command boundary (#reachedCommand()), hands it every key
+// first, in step(), so that it can recognize ^Z and its count before the
+// game reads them, and answers the engine's history requests from the '#'
+// prompt through game._undoHook. A travel puts the state back at another
+// boundary, then drive() starts a new command chain there
+// (js/allmain.js moveloop_resume_command()); the old chain stays parked in
+// readKey() or in js/undo.js requestHistory(), never to run again. Each
+// chain carries the generation it was started with, and one that a travel
+// replaced does nothing more if termination ever wakes it.
+//
 // Process-wide engine state
 // -------------------------
 // The engine keeps one game per process: the `game` object of js/gstate.js,
@@ -50,8 +64,9 @@ import {
 import { game, resetArgumentMisuses } from './js/gstate.js';
 import { GameDisplay } from './js/game_display.js';
 import { getRngLog, isTerminated } from './js/rng.js';
-import { moveloop_core } from './js/allmain.js';
+import { moveloop_core, moveloop_resume_command } from './js/allmain.js';
 import { nomux_get_cursor } from './js/tty_rawprint.js';
+import { UndoHistory } from './js/undo.js';
 
 const ROWS = 24;
 const COLS = 80;
@@ -192,6 +207,9 @@ class Phase2Session {
     #passes = 0;
     #ended = false;
     #closed = false;
+    #history;
+    // The drive() chain now playing; a travel starts the next one.
+    #generation = 0;
     // The engine error that ended the game, as { name, message, stack }, or
     // null. js/jsmain.js runSegment() keeps the same record as
     // game.segmentError; nothing in an observation reports it, so it is
@@ -199,10 +217,12 @@ class Phase2Session {
     segmentError = null;
 
     constructor(config, storage) {
+        this.#history = new UndoHistory(config.historyLimit ?? 100);
         this.#display = new GameDisplay(null);
         // A pending read is the boundary the caller is waiting for. Returning
         // nothing lets readKey() wait for the key that step() pushes.
         this.#display.onEmptyQueue = () => {
+            if (this.#boundary?.phase === 'command') this.#history.reached();
             this.#settle();
             return null;
         };
@@ -223,6 +243,7 @@ class Phase2Session {
                         screen: observedScreen(game.nhDisplay),
                     };
                 };
+                game._undoHook = (request) => session.#historyRequest(request);
             }
         }
         this.#nh = new AdapterGame({
@@ -251,12 +272,17 @@ class Phase2Session {
     // moveloop_core() until the game terminates (js/jsmain.js playSegment()
     // runs the same loop over a recorded key list). It ends only on
     // termination or an engine error; otherwise it stays suspended in
-    // readKey() between keys.
-    async #drive() {
+    // readKey() between keys. After a travel, `resume` starts the chain at
+    // the restored command boundary instead of at startup.
+    async #drive(resume = false) {
+        const generation = ++this.#generation;
+        const current = () => generation === this.#generation;
         const limit = segmentIterationLimit(1);
         try {
-            if (await this.#nh.start()) {
-                while (!isTerminated() && !game.program_state?.gameover) {
+            if (resume) await moveloop_resume_command();
+            if (resume || await this.#nh.start()) {
+                while (current() && !isTerminated()
+                    && !game.program_state?.gameover) {
                     // A counted command can run up to MAX_COMMAND_COUNT
                     // passes on one key (the bound playSegment() uses).
                     if (++this.#passes > limit)
@@ -265,19 +291,54 @@ class Phase2Session {
                 }
             }
         } catch (error) {
-            // An engine error, an unported path's Unsupported*Error included,
-            // ends the game the way js/jsmain.js runSegment() ends a segment:
-            // the caller gets what was captured before it, and nothing
-            // throws. In Phase I a runSegment() that threw cost the judge
-            // that segment and every later one.
-            this.segmentError = {
-                name: error instanceof Error ? error.name : typeof error,
-                message: String(error instanceof Error ? error.message : error),
-                stack: error instanceof Error ? error.stack ?? null : null,
-            };
+            if (current()) this.#fail(error);
         }
+        if (!current()) return;
         this.#ended = true;
         this.#settle();
+    }
+
+    // An engine error, an unported path's Unsupported*Error included, ends
+    // the game the way js/jsmain.js runSegment() ends a segment: the caller
+    // gets what was captured before it, and nothing throws. In Phase I a
+    // runSegment() that threw cost the judge that segment and every later
+    // one. An error inside an undo or redo ends the game the same way.
+    #fail(error) {
+        this.segmentError = {
+            name: error instanceof Error ? error.name : typeof error,
+            message: String(error instanceof Error ? error.message : error),
+            stack: error instanceof Error ? error.stack ?? null : null,
+        };
+    }
+
+    // Put the game back at history point `id` and restart the command chain
+    // there. The observation of the boundary it reaches reports no PRNG
+    // calls and no animation frames: the travel runs no gameplay, and what
+    // the abandoned keys drew or drew from the PRNG is undone with them.
+    #travel(id) {
+        this.#generation++;
+        try {
+            this.#history.travel(id);
+        } catch (error) {
+            this.#fail(error);
+            this.#ended = true;
+            this.#settle();
+            return;
+        }
+        this.#rngReported = getRngLog().length;
+        this.#frames = [];
+        this.#passes = 0;
+        this.#drive(true);
+    }
+
+    // game._undoHook: a request from the '#' prompt (js/undo.js
+    // requestHistory()). When it travels, the engine's call stack is about
+    // to park for good; the travel waits for that, then runs.
+    #historyRequest(request) {
+        const id = this.#history.target(request, game);
+        if (id === null) return false;
+        queueMicrotask(() => this.#travel(id));
+        return true;
     }
 
     #next() {
@@ -339,8 +400,16 @@ class Phase2Session {
             throw new TypeError(`step() takes one key, not ${JSON.stringify(key)}`);
         const next = this.#next();
         if (this.#ended) {
-            // After the game ends, a key changes nothing.
+            // After the game ends, a key changes nothing; undo and redo are
+            // no longer available.
             this.#settle();
+            return next;
+        }
+        // ^Z, or its count's last key, never reaches the game.
+        const request = this.#history.beforeKey(codes[0], game);
+        const id = request && this.#history.target(request, game);
+        if (Number.isInteger(id)) {
+            this.#travel(id);
             return next;
         }
         this.#passes = 0;
