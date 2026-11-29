@@ -1,0 +1,22 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 560556981,
+      "datetime": "20060809172736",
+      "nethackrc": "OPTIONS=name:Emrys,role:Monk,race:human,gender:female,align:lawful\nOPTIONS=playmode:debug,!tutorial,!legacy,symset:DECgraphics,!autopickup,suppress_alert:3.4.3,showexp\n",
+      "moves": "\u001b#levelchange\n11\n            \u00162\n\u0006kkZah\nh  hUi\u001b30sll ll 20s_ \u001bD.llFl\nly#wizintrinsic\n>>200k\n\n\u0017trapped land mine\n#sit\n1s#sit\n1s#sit\n1sZa. 11s Za.GyZa. Fl\nl Za. y \u0017trap door\nny\u0017hole\nnh\u0017trap door\nly\u0017trap door\nny\u0017trap door\nny\u0017hole\nn\u0007sleeping red dragon\n\u0007sleeping raven\n\u0007sleeping titanothere\n\u0017wand of opening\nzjh  1szjh1szjl 1s  n ui\u001b_o.   10s  n l\u001bJ10sj10sh\n  n\n\u0017statue trap\n\u0017statue of Croesus\nl h2s 20s   ngn15s Taef30s 10s 10s  n \n#wizkill\nl.\u001b#wizkill\nl.\u001b#wizkill\nl.\u001bh\u0017pit\nl  \u0005#polyself\nwumpus\nh   1s Sy",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/coverage-directed-traps-shops-g18-00203/.nethackrc"
+    },
+    {
+      "seed": 33892435,
+      "datetime": "20060814181321",
+      "nethackrc": "OPTIONS=name:Emrys,role:Monk,race:human,gender:female,align:lawful\nOPTIONS=playmode:debug,!tutorial,!legacy,symset:DECgraphics,!autopickup,suppress_alert:3.4.3,showexp\n",
+      "moves": " nn\u0010\u0010i\u001b10s  n\n8ni\u001brikr\u001bUrc .   GlK\u0017+1 iron shoes\nWb   n1s j\u0017anti-magic field\nkj1s    20s  n \u001bkj1s   k30s  n GkY J20s \u001b n\n#wizintrinsic\n>300i\n \u0017lava\n2s  \n#pray\ny n\u001b n  \n \u0017wand of cold\nzc>1s#wizintrinsic\n20q\n 1s\u001bk1s  n 13sNjdd  K_o.\n30s 20s  n l10s\u001b n i\u001bY  20s  n 4h20s   gnL   n  \u0004b \n \u001b n\u001b8l\n 20s 30s \n  n  \u001b10s\u001b n   #wizkill\nh.\n\u001b#wizkill\ny.\u001b#wizkill\nl.\u001bkf \u001b2y ajnnGyH  k\n#untrap\nnenh  kh_xx._@NnnnLLLLLLllll.",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/coverage-directed-traps-shops-g18-00203/.nethackrc"
+    }
+  ],
+  "comment": "Generated game g18-00203 of tools/synthetic/batches.json entry coverage-directed-traps-shops (family trapq), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it added 61 gameplay lines that the fixed sessions, the regression recordings and the games chosen before it do not run (tools/synthetic/README.md, \"Phase II corpus\")."
+}

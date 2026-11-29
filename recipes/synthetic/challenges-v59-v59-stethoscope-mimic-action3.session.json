@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 59012104,
+      "datetime": "20670217181920",
+      "nethackrc": "OPTIONS=name:V59Prep,role:Healer,race:human,gender:male,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,!acoustics\n",
+      "moves": "     \u0017uncursed stethoscope\n                    \u0017uncursed +99 ring of protection\n                    i                    #wizmap\nPmr                    #wizgenesis\nhostile giant mimic\n                    #wizmap\nalb                    i                    ",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/challenges-v59-v59-stethoscope-mimic-action3/.nethackrc"
+    }
+  ],
+  "comment": "Generated game v59-v59-stethoscope-mimic-action3 of tools/synthetic/batches.json entry challenges (family challenges), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it added 34 gameplay lines that the fixed sessions, the regression recordings and the games chosen before it do not run (tools/synthetic/README.md, \"Phase II corpus\")."
+}

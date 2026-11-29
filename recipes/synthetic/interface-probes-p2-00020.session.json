@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 435781171,
+      "datetime": "20250818090121",
+      "nethackrc": "OPTIONS=name:Tove,role:Ranger,race:human,gender:male,align:chaotic\nOPTIONS=!tutorial,autopickup,menustyle:partial,msg_window:reversed,statuslines:2,showexp,time,hitpointbar,perm_invent,!menu_overlay,autodescribe,hilite_pet,scores:0 top/0 around,statushilites:5\nOPTIONS=statuslines:4\nOPTIONS=roguesymset:RogueEpyx\nOPTIONS=wraptext\nOPTIONS=symset:plain\nOPTIONS=use_inverse\nOPTIONS=status_updates\nOPTIONS=tips\nOPTIONS=nosuchoption\nOPTIONS=menuinvertmode:1\nOPTIONS=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nOPTIONS=map_mode:fit_to_screen\nBIND=\\xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx:search\nOPTIONS=font_size_text:8\nOPTIONS=paranoid_confirmation:none\nOPTIONS=fruit:tin of newt\nOPTIONS=hilite_status:armor-class/always/cyan&dim\nOPTIONS=hilite_status:alignment/always/white&dim\nOPTIONS=hilite_status:hitpoints/criticalhp/red&inverse\n",
+      "moves": "\n i\u001btau_ \u001b@uuu.u u:::,2l_x.#optionsfull\n>>>>>>c\n2\n1s#?\n>>ü\u001b\n\u001bbsV\u001b:\u0018|<>\nl_xx.khic\u001bL#overview\n×\u001bu:,hjhA,\\\u001b_x,Kuk/?Elñ¿öbereth\nj;? ,:10shh hîmM:x\nyef\u0018\ni\u001bjn#therecmdmenu\nh>>|\u001bj\u0010 \u0010 \u0010 \u0010\u001b\u001bjwb\u001bl#optionsfull\n>>>>>w\nf1syi>>a\u001b_xxx.j\n\u0018>^>>\u001bj#spells\nj#optionsfull\n>>>>>>o\nhabf\u001b\ng\n \u001b>\u001b1skl",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/interface-probes-p2-00020/.nethackrc"
+    }
+  ],
+  "comment": "Generated game p2-00020 of tools/synthetic/batches.json entry interface-probes (family rc24), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it added 24 gameplay lines that the fixed sessions, the regression recordings and the games chosen before it do not run (tools/synthetic/README.md, \"Phase II corpus\")."
+}

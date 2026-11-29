@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1263341176,
+      "datetime": "20250706184544",
+      "nethackrc": "OPTIONS=name:Kerys,role:Archeologist,race:dwarf,gender:female,align:lawful\nOPTIONS=!tutorial,!autopickup,pushweapon,pettype:horse,dogname:Rex,menustyle:full,showexp,showscore,color,menu_headings:none,autodescribe,hilite_pile,force_invmenu,showrace,sortloot:loot\nOPTIONS=menu_first_page:^\nOPTIONS=whatis_filter:area\nOPTIONS=msg_window:x\nOPTIONS=price_quotes\nOPTIONS=wraptext\nOPTIONS=nosuchoption\nOPTIONS=safe_wait\nOPTIONS=pile_limit:-1\nOPTIONS=disclose:?i\nOPTIONS=map_mode:ascii8x8\nOPTIONS=sortdiscoveries\nOPTIONS=tile_height:16\nOPTIONS=disclose:i\nOPTIONS=whatis_filter:view\nOPTIONS=map_mode:bogus\nOPTIONS=cond_\nOPTIONS=vary_msgcount:3\nOPTIONS=paranoid_confirmation:+pray ! quit\n",
+      "moves": "\n n_ \u001b@yhhhh._x.ji\u001bjkIC^\u001bbjk_@ullllll.O>\u001b1skjubu;ydKO\";/y\u001b<D&m,bY_@nnj.jv n#vanquished\nhl_@yhhhhhhh,k;jOZ@h.jobkO>\u001b1suO>\u001b1sb#terrain\nc .j5sjwai\u001bjJl10sh_@ukk._d.b\u0018<>>\u001buk_@bbjj.k_@yyh._@bbh.hkN_oo._@yyhhh._@uuuuLllllll._@bbbHhhhhhhh.jjj_@nLl._xxx.kjbuO<> <><\u001b_@kkk.j^.7h\u0018\u001bGh#conduct\n ji\u001bk,#loot\nji|>>>\u001bk\u0018^\u001blgylD\u001b_dd.nGy30s#spells\nk||k#call\nagold?\u001bSting\n30s_o.k:15sjO>o\n  >>>\n1sk[|<>^\u001bGuLh#optionsfull\n>>>>>>o\nhtbcfb\n ^ \n1s5sb_dd.",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/interface-probes-p1-00020/.nethackrc"
+    }
+  ],
+  "comment": "Generated game p1-00020 of tools/synthetic/batches.json entry interface-probes (family rc24), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it added 42 gameplay lines that the fixed sessions, the regression recordings and the games chosen before it do not run (tools/synthetic/README.md, \"Phase II corpus\")."
+}

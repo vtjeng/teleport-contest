@@ -11,8 +11,10 @@ import { verifySyntheticRanges } from './synthetic-range-evidence.mjs';
 function fixture(t) {
     const root = mkdtempSync(join(tmpdir(), 'synthetic-range-'));
     t.after(() => rmSync(root, { recursive: true, force: true }));
+    // Any recorded segment serves: replaySegment below simulates the replay,
+    // so only the shape of the first four steps matters, not the game.
     const original = JSON.parse(readFileSync(join(PROJECT_ROOT,
-        'challenges/cases/scout.session.json'), 'utf8'));
+        'sessions/seed0004-feeding-pony.session.json'), 'utf8'));
     const segment = { ...original.segments[0], steps: original.segments[0].steps.slice(0, 4),
         moves: original.segments[0].steps.slice(1, 4).map(step => step.key).join('') };
     const recording = JSON.stringify({ version: 5, segments: [segment] });

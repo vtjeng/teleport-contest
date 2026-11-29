@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 2007995968,
+      "datetime": "20240215000829",
+      "nethackrc": "OPTIONS=name:Fenna,role:Priest,race:human,gender:male,align:neutral\nOPTIONS=playmode:debug,!tutorial,symset:DECgraphics,!autopickup,time,color,disclose:yi ya yv yg yc yo,accessiblemsg,mention_walls,mention_decor,msg_window:combination,menustyle:combination,autodescribe\n",
+      "moves": " #levelchange\n16\n        \u001b\u0017blessed +2 plate mail\n Wi\u001611\n    \u0006\u0006i\u001bTcnnjjjGjkknkkh_ \u001bddd.u FuuuZa.h\u0017orange dragon scales\nWj#polyself\norange dragon\n   2s#polyself\nhuman\n #polyself\npriest\n20sZb.12sl\n k#polyself\nrock mole\n yhuul  ulbjulj#polyself\npriest\nh ni\u001bj10sk kE- Elbereth\n E-n\u001bVlad was here\n qd   n#wizkill\nk.\u001b#polyself\ngiant spider\n   \u0007fog cloud\nssssssssssss#monster\n#polyself\npriest\n kFkkZb\u001bkZb.11s 6n_d.nNuuu\n\u001bjnZb. #wizintrinsic\n>300u\n #polyself\npurple worm\n   \u001b\u0007hill giant\nFh Fn #polyself\npriest\n j\ny yFyy k  E- x\nhy \u001b\u001bn#wizkill\nk.\u001b#polyself\ndwarf\n2sj_@uuk.  i\u001bu:GyZa. \u001b_xx.4j\u001b_dd.l#polyself\n\u001bl\u0017tree\nhllllll#polyself\npriest\n\u001bh_X,10sh_o.y#polyself\ngiant spider\n \u0017pit\n#monster\n\u0017trap door\n#monster\n \u0017fire trap\n#monster\n \u0017dart trap\n#monster\n\n#polyself\npriest\n gulLyGhh\u0017black dragon scale mail\nWk#polyself\nblack dragon\n  ",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/coverage-directed-early-g00720/.nethackrc"
+    }
+  ],
+  "comment": "Generated game g00720 of tools/synthetic/batches.json entry coverage-directed-early (family polyab), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it added 51 gameplay lines that the fixed sessions, the regression recordings and the games chosen before it do not run (tools/synthetic/README.md, \"Phase II corpus\")."
+}

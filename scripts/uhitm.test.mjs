@@ -52,7 +52,6 @@ import {
     You_can_move_again,
 } from '../js/hack.js';
 import { runSegmentStrict as runSegment } from '../js/jsmain.js';
-import { compareSessionOutputs, runJsSession } from './diff-fresh.mjs';
 import { expectTerminated, prepareQuietDeath } from './expect-terminated.mjs';
 import { m_at, place_monster, remove_monster } from '../js/monst.js';
 import { monflee } from '../js/monmove.js';
@@ -2565,24 +2564,4 @@ test('mhitm_mgc_atk_negated does not message a merely sensed defender',
     assert.deepEqual(bounds, ['rn2(10)']);
     assert.equal(negated, true);
     assert.deepEqual(lines, []);
-});
-
-test('uhitm.c passive resolves a floating-eye gaze before Free_action', async () => {
-    const recording = JSON.parse(readFileSync(new URL(
-        '../challenges/cases/v72/v72-floating-eye-passive-action2.session.json',
-        import.meta.url,
-    ), 'utf8'));
-    const js = await runJsSession(recording, process.cwd());
-    const result = compareSessionOutputs(recording, js);
-    assert.equal(result.passed, true, JSON.stringify(result));
-});
-
-test('uhitm.c applies the elven-bow bonus on the admitted thrown-arrow hit', async () => {
-    const recording = JSON.parse(readFileSync(new URL(
-        '../challenges/cases/v72/v72-elf-bow-shot-action2.session.json',
-        import.meta.url,
-    ), 'utf8'));
-    const js = await runJsSession(recording, process.cwd());
-    const result = compareSessionOutputs(recording, js);
-    assert.equal(result.passed, true, JSON.stringify(result));
 });

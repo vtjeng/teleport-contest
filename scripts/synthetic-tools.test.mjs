@@ -17,6 +17,8 @@ import { fileURLToPath } from 'node:url';
 import { VALID_CHARACTERS, buildRc, makeRng, tokenize } from '../tools/synthetic/lib.mjs';
 import { KIT_EDITS, KIT_RECORDER, editedKitSource } from '../tools/synthetic/recorder.mjs';
 import { TOOL_FAILURES, summarize } from '../tools/synthetic/tally.mjs';
+import { corpusGame } from '../tools/synthetic/corpus-games.mjs';
+import { gainsFromLcov } from '../tools/coverage-map/game-gains.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const TOOLS = join(ROOT, 'tools', 'synthetic');
@@ -126,4 +128,35 @@ test('summarize counts matches only over games the tools recorded and replayed',
     assert.equal(s.fullyMatched, 1);
     assert.deepEqual(s.screens, { matched: 13, total: 18 });
     assert.deepEqual(s.rng, { matched: 70, total: 90 });
+});
+
+test('corpusGame renames a game and gives every segment the corpus launch fields', () => {
+    // One bot game of two segments, the second with its own tzOffset (300,
+    // New York standard time), which must be kept; the first has none and
+    // takes DEFAULT_TZ_OFFSET (240).
+    const bot = { id: 'g00007', bot: true, segments: [{ seed: 1, nethackrc: '' }, { seed: 2, tzOffset: 300, nethackrc: '' }] };
+    const out = corpusGame(bot, 'bot-depth');
+    assert.equal(out.id, 'bot-depth-g00007');
+    assert.equal(out.sourceId, 'g00007');
+    assert.equal(out.entry, 'bot-depth');
+    assert.deepEqual(out.segments.map((s) => s.tzOffset), [240, 300]);
+    for (const seg of out.segments)
+        assert.equal(seg.configfile_path, '/tmp/nhrc/recipes/synthetic/bot-depth-g00007/.nethackrc');
+    // The input is not changed.
+    assert.equal(bot.segments[0].configfile_path, undefined);
+    // A scripted game's launch fields go on its recipe's segments.
+    const scripted = corpusGame({ id: 'g1', recipe: { version: 5, segments: [{ seed: 3, moves: 'h' }] } }, 'session-keys');
+    assert.equal(scripted.recipe.segments[0].configfile_path, '/tmp/nhrc/recipes/synthetic/session-keys-g1/.nethackrc');
+    assert.equal(scripted.recipe.segments[0].tzOffset, 240);
+});
+
+test('gainsFromLcov keeps the target lines a profile ran', () => {
+    // Targets: hack.c lines 10 and 12, and tty line 5. The export runs hack.c
+    // 10 (count 3) and 11 (not a target), skips 12 (count 0), and runs tty 5
+    // under an absolute build path; dat/ files are not C and are ignored.
+    const index = new Map([['src/hack.c:10', 0], ['src/hack.c:12', 1], ['win/tty/wintty.c:5', 2]]);
+    const lcov = ['SF:/build/cov/src/hack.c', 'DA:10,3', 'DA:11,1', 'DA:12,0', 'end_of_record',
+        'SF:/build/cov/win/tty/wintty.c', 'DA:5,1', 'end_of_record',
+        'SF:/build/cov/dat/x.lua', 'DA:10,1', 'end_of_record'].join('\n');
+    assert.deepEqual(gainsFromLcov(lcov, index), [0, 2]);
 });

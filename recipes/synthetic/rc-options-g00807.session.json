@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1323117582,
+      "datetime": "20291031131902",
+      "nethackrc": "OPTIONS=name:Gawain,role:Ranger,race:gnome,gender:male,align:neutral\nOPTIONS=playmode:debug,!tutorial,!autopickup,suppress_alert:3.4.3,lit_corridor,disclose:+i +a -v -g -c -o\nOPTIONS=name:\nOPTIONS=windowtype:curses\n",
+      "moves": "\n #levelchange\n6\n  \u001b\u0017blessed +3 crystal plate mail\nWgGbi\u001bk#whatdoes\n <N,O\u001b_ \u001bxx.\u0007tame kitten\n\u0007gnome lord\n\u0007jackal\n#wizlevelport\n\u001b4syk     #polyself\ngnome king\n<\u0017scroll of light\ndh  #pray\ny n    \n    :l#polyself\nyellow light\n b\u0017teleportation trap\nu2sH _xx.nX. n\u0017falling rock trap\ny2shl _d. Gl ol \u0007hill orc\n\u0007tame little dog\n#wizlevelport\n\u001b4s ol\nol\u001b\u0017cursed amulet of restful sleep\nPi8s10s10s20s   #pray\ny y  \u0007sewer rat\nFb Fh R#timeout\n bi\u001bu#enhance\nn>\u001b#optionsfull\n>>>>c\nDaPeUdfcbACX\u001b\u0018\u001b:olh\n Hb#loot\n\u001bj\u0017bear trap\n k2s j\u0007umber hulk\nFk Fj \nFj  n #wizkill\nk.\n\u001b#wizkill\nj.\u001b2syj2by\u0004ny#timeout\n bGu_x.ta \nddi\u001bl_ddd._xx.hj15s_xxx.hk5s\u001bn30sobl, h_@uuuull.n_@bjj._@yyhhhhhh,k_d._@yykk.h30snJh_xx.Nh_@yyykk.Gny_@uuuLllll.llll u l u \u001bn\u001b#wizkill\nu.\u001b#wizkill\nl.\u001b9sFuFuuFuuFu8si\u001b30sH_dd.:_dd.RGhh l\u0004hR_@yhh.lh_xxx,hkKkqhhl_@nnnnnnnlllll._@Yhhhhh.uuuFu_@Yhhhhh.i\u001b_@yyyyyhhhhhh._@yyyhhhhhh.h_@hhhhh.#dip\ncy y_@nnnnnnnLll. lkjhl> \u0006\u0010gyH_xxx.l_xxx._@bbh;ulhjulk_x.u:_x.nGj_x.k_dd.uuFuuujkn20sbi\u001b_xxx._xx,_oo._o._@nnn;_x.30s_oo.hhjubj10shjGjhU        hhh h_oo._@Jj.e\u001b_@bbbjj.lll ey Bhhhlu_oo.byJHohguuU hi\u001bbyH_@kkk.3lkb5s_x._xxx.3l l_X.aj 15sohl_xx.utfh_x,Uu4n_oo.tchl_xx._;_@njjj.",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/rc-options-g00807/.nethackrc"
+    }
+  ],
+  "comment": "Generated game g00807 of tools/synthetic/batches.json entry rc-options (family rcerrors), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it added 48 gameplay lines that the fixed sessions, the regression recordings and the games chosen before it do not run (tools/synthetic/README.md, \"Phase II corpus\")."
+}

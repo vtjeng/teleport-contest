@@ -1,0 +1,22 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 337616355,
+      "datetime": "20180209141648",
+      "nethackrc": "OPTIONS=name:Oswin,role:Archeologist,race:human,gender:female,align:neutral\nOPTIONS=!tutorial,!legacy,!whatis_menu,!whatis_moveskip,bones\n",
+      "moves": "Fn_ \u001b@nlllll.hi\u001bl_@yHhhhhh.l_o.h_D.h_D.Yoh_xx.hh_x.ja?e\u001b>a?e>  \u0006a?e>a?e>  a?e>a?e>  a?e>a?e>E- Elbereth\na?e>a?e>a?e>E- Elbereth\na?e>   20sa?e>a?e>E- Elbereth\n  ny \nq",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/multi-segment-h4-00076/.nethackrc"
+    },
+    {
+      "seed": 1324877200,
+      "datetime": "20180228105929",
+      "nethackrc": "OPTIONS=name:Ulric,role:Archeologist,race:human,gender:male,align:lawful\nOPTIONS=!tutorial,!legacy,!whatis_menu,!whatis_moveskip,fruit:kumquat,bones\n",
+      "moves": "i\u001b_ \u001b@uuuuu,_:n_xxx.l_dd.l_x.j20skjjahs\nna?e \n>a?e>  \u0006a?e>a?e>  \u0006a?e> E- Elbereth\n10s10s10s10s20s a?e>a?e>a?e>E- Elbereth\na?e>  a?e> a?e> a?e> \n\u000610sa?e>a?e>  \u0006#pray\ny \na?e>a?e>  \u0006a?e>a?e>  a?e>a?e>a?e>a?e>a?e>a?e>E- Elbereth\na?e>a?e>a?e>a?e>a?e>a?e>a?e>a?e>a?e>a?e>E-\nElbereth\n20sa?e>a?e>E-n \nElbereth\na?e>  \u000610sE- ad aerarium\na?e>a?e>a?e> _xx.E-\nElbereth\ny  y\ny  q",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/multi-segment-h4-00076/.nethackrc"
+    }
+  ],
+  "comment": "Generated game h4-00076 of tools/synthetic/batches.json entry multi-segment (family bones19), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because drawn at random from its entry (tools/synthetic/README.md, \"Phase II corpus\")."
+}

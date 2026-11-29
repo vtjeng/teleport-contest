@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 599230484,
+      "datetime": "20220106173635",
+      "nethackrc": "OPTIONS=name:Thea,role:Wizard,race:gnome,gender:male,align:neutral\nOPTIONS=playmode:debug,!tutorial,symset:DECgraphics,suppress_alert:3.4.3,showexp,mention_walls,mention_decor\n",
+      "moves": " #levelchange\n12\n      \n   \u0017blessed +3 crystal plate mail\n Wn\u00169\n\u0006Ni\u001b20s kkkZak  kZbkE- Elbereth\n5s \u001b20s    l_ \u001bd.20s_dd.ri\u001b:oj\u0004jj20s \n\u001b\u0017cursed -3 long sword\nwo\u001b\t,\n#wizintrinsic\n15i\n \u0017blessed scroll of enchant weapon\nrpuUHkKkk#pray\ny n  n\n   _x.gk .  \u001bl .\u0017drum of earthquake (0:30)\nl \u001b \u001bEc\nElbereth\n 10s \u0017boulder\ny\u0017pool\nhE- Elbereth\n\u0017sink\nk\u00074 newts\nE- Elbereth\naq   aq\n  aq  E-\nElbereth\naq   10sqg   n#wizkill\nj.\u001bj dlk\u0017axe\nws\u0017undiggable tree\nj  \nasas4si\u001b_,y#untrap\nn\u0017magic trap\n\u0017wand of digging\nzt>2sbYYY8y#force\nGyhqy ny20srk y\n \u0017+9 long sword\nwu\t\u001b#wizintrinsic\n15i\n \u0017blessed scroll of enchant weapon\nrvGy6y_,YyYrp \u001bL \u0017+9 long sword\nww\t\u001b#wizintrinsic\n15i\n\u0017blessed scroll of enchant weapon\nrv11s_oo.    yN  \u001b Y\u0017axe\nwxby\u0017wall\nuax>ax> E4s20sE5skE\u0017drum of earthquake (0:30)\nh\u0017pool\nEh\n        \n n\n #wizkill\nl.\u001b\u0017boulder\n u\u0017throne\nu\u00074 newts\nay\n \n ay  ay  ZbFkFuZauZbui>\u001bY    li>\u001bglPerztu#untrap\nl:LnylnyLnnUn30s_oo., amvzorkmid\n#untrap\nnrj#untrap\nntwj\u0004\nh#untrap\nnnyZajNnnnnny30sglwxyyyyyyyda dxdy_o.zth \u001b10s_<. #untrap\nu_@nnnLLLLLLllllll._@nnnLLLLLLllllll.b#untrap\nhi\u001bj_@nLLLLLLLl.LyZb\n E- Elbereth\n10s10s10s10s5s5s10s 5s5s20s5s5sl h10s20s5s10s20s 20s\n  5s5s5s5s20s \u001b20s  10s 30s10s  n14sHh20s",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/coverage-directed-early-g00395/.nethackrc"
+    }
+  ],
+  "comment": "Generated game g00395 of tools/synthetic/batches.json entry coverage-directed-early (family digx), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it added 230 gameplay lines that the fixed sessions, the regression recordings and the games chosen before it do not run (tools/synthetic/README.md, \"Phase II corpus\")."
+}

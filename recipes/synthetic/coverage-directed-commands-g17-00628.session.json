@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 2092181438,
+      "datetime": "20160417042135",
+      "nethackrc": "OPTIONS=name:Petra,role:Priest,race:human,gender:female,align:chaotic\nOPTIONS=playmode:debug,!tutorial,!legacy,!autopickup,suppress_alert:3.4.3,time\n",
+      "moves": "#levelchange\n19\n\n  \n     \n   \n    \u0017blessed +2 plate mail\n Wi\u00166\n\u0006\u0006i\u001b_ \u001bxx._@lll._xxx.ln_@nnnnnnlllllll.qy\u001bnnqy yqdy_@ULL._@uuuuuLLl.\u00072 hostile jackals\n\u00073 hostile gnomes\n\u0007hostile bat\n\u0007hostile purple worm\n\u0007hostile long worm\n\u0007tame kitten\n\u0017wand of digging\najy       \n    2s _@uuuuuLLl. k  h kE- Elbereth\n\n\u0017blessed scroll of scare monster\ndkly\u0017fountain\nh\u001b\u0017pick-axe\nwlal>\u001by3s\u0017wand of digging\nzml2s5sunny5sunynyy \u000630s\nn \u0016?\n>I\u0006\u0006\u0006\u001b\u0014<.    .E- Elbereth\n\u0017pick-axe\nwn \u001ban> 2s  \u001b n\n\u0017wand of digging\nzo>   \u001bi\u001bol   oj\n       #pray\ny y    h\u0007hostile titan\n\u0007tame pony\n\u00073 hostile gnomes\n\u0007hostile purple worm\n\u0007hostile hill orc\n\u0017wand of digging\napy \u001bx\n 2s        \u001bk\n \n    n  #wizkill\nu.\u001b#wizkill\nh.\u001b#wizkill\nn.\u001bl    Ea Elbereth\n\n l20s  \n   \u001b n   10s  \n \n    \n 10s\u001b n   \u001b#wizkill\nl. \u001byyJYy \u001b6y  n \n  20s\ntely   n #wizkill\nl.\u001b#wizkill\nh.\u001bh h     \n 14s    30s    10s  \n\n n\n #wizkill\nj.\u001bNygn5s15s  ",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/coverage-directed-commands-g17-00628/.nethackrc"
+    }
+  ],
+  "comment": "Generated game g17-00628 of tools/synthetic/batches.json entry coverage-directed-commands (family digz), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because drawn at random from its entry (tools/synthetic/README.md, \"Phase II corpus\")."
+}

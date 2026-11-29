@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 233534500,
+      "datetime": "20101209212805",
+      "nethackrc": "OPTIONS=name:Corwin,role:Archeologist,race:human,gender:female,align:lawful\nOPTIONS=playmode:debug,!tutorial,symset:DECgraphics,!autopickup,time,color\n",
+      "moves": "\u001b\u0017blessed +2 plate mail\n Wi\u00161\n\u0006i\u001b4bl ltau_\u001b\u001b@bbj.h_o. NGl_oo.lzi\u001bll_oo._x,j5s_o._@nnn.jDA\n\u001b\u0017leash\n\u0017leash\n\u0007tame kitten\najkajk\u0007tame little dog\nakjakj\u0017leash\nall\u001b\u0017cursed leash\n\u0007tame pony\namjamjamj\u001b\u0017leash\n\u0007tame brown pudding\nank\u0007tame long worm\n1sanj \u001bjjjjjjjjj15s DA\n\u001b\u0017Bell of Opening\n\u0017mirror\n\u001714 gold pieces\n\u0007hostile purple worm\n1s1s1st$kapk#name\nmk.Worm\nao1s1sao\n\n  n #wizkill\nk.\u001b#wizkill\nj. \u001b5sj  3ji\u001bjDA\n\u001b\u0017amulet of magical breathing\nPq\u0017oil lamp\n\u0017wax candle\n\u0017candelabrum\n\u00177 tallow candles\nauy\u0017water walking boots\n\u0017blessed spellbook of jumping\nrwu\u0017pool\nbmuar     asatZa#sit\n#sit\n\u0004uWv 1sbTv    R  \n 20s5bhlzlky10si>\u001b#tip\nrDA\n\u001b\u0017stethoscope\n\u0017mirror\n\u00177 gold pieces\n\u0007hostile dust vortex\n1s1s1sax.ayn #name\nmn.t$nax. \nax.  ayn #name\nmn.t$ ny ax.  i>\u001bb   \u001b_.H yYy 9h10s  DA\n\u001b\u0017cursed blindfold\nPz\u0017cursed towel\naAaAaAaA\u0017blessed scroll of remove curse\nrBRnao7hhHGh_dd.Bh y8j_ddd. Pq _ddd. \nn DA\n\u001b\u0017cursed lenses\nPC\u0017cursed towel\naD\n aDaD aD \u0017blessed scroll of remove curse\nrBRCi>\u001bh  H_.\u001b20s       9b_ddd.y",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/coverage-directed-commands-g17-00428/.nethackrc"
+    }
+  ],
+  "comment": "Generated game g17-00428 of tools/synthetic/batches.json entry coverage-directed-commands (family wearz), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it added 123 gameplay lines that the fixed sessions, the regression recordings and the games chosen before it do not run (tools/synthetic/README.md, \"Phase II corpus\")."
+}

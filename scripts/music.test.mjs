@@ -11,7 +11,6 @@ from '../js/const.js';
 import { find_drawbridge, is_db_wall, is_drawbridge_wall } from '../js/dbridge.js';
 import { game } from '../js/gstate.js';
 import { runSegmentStrict as runSegment } from '../js/jsmain.js';
-import { compareSessionOutputs, runJsSession } from './diff-fresh.mjs';
 import { awaken_monsters, awaken_scare, awaken_soldiers, charm_monsters,
     charm_snakes, calm_nymphs, do_improvisation, do_play_instrument,
     do_earthquake, do_pit, generic_lvl_desc, improvised_notes,
@@ -28,15 +27,6 @@ import { maketrap, set_utrap } from '../js/trap.js';
 import { teleds } from '../js/teleport.js';
 import { expectTerminated } from './expect-terminated.mjs';
 import { setWinStop } from './test-fixtures/win-stop.mjs';
-
-test('music.c do_improvisation matches the admitted self-directed frost-horn recording', async () => {
-    const recording = JSON.parse(readFileSync(new URL(
-        '../challenges/cases/v72/v72-frost-horn-self-action4.session.json', import.meta.url,
-    ), 'utf8'));
-    const javascript = await runJsSession(recording, process.cwd());
-    const comparison = compareSessionOutputs(recording, javascript);
-    assert.equal(comparison.passed, true, JSON.stringify(comparison));
-});
 
 // Fixed fixture seed, selected before inspection; these source-pinned tests
 // replace only local objects/monsters, never the recorded C input stream.

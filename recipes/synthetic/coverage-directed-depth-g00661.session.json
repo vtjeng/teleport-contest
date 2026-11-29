@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1964443031,
+      "datetime": "20130219045850",
+      "nethackrc": "OPTIONS=name:Brigid,role:Priest,race:human,gender:female,align:lawful\nOPTIONS=playmode:debug,!tutorial,symset:DECgraphics,!autopickup,suppress_alert:3.4.3\n",
+      "moves": " #levelchange\n20\n        \n \n  \n   \u001b\u0017blessed +3 crystal plate mail\n Wi\u001617\n\u0006\u0006aii\u001b_ \u001bd.7lkJkb10s _D.lL_oo.k#wizloaddes\nsoko1-1\n#wizloaddes\nsoko1-1\n2s_d.15shBgb_x.\\ y6su h6jwa\u0017+1 ring of adornment\nPjr\u0017ring of protection\nPk\u0017leather gloves\nWl\u0007hostile incubus\n8s   \n     Zbjackal\n  \n         #polyself\nfloating eye\n #wizintrinsic\n20i\n \u0007hostile jackal\n6s       \n     #polyself\npriestess\n l  5s  _o. i\u001bWi\u001brg5k WiRj_xxx,l \u0017statue of a newt\n dm \u0017trapped land mine\nh1s n30s  Bam g   i\u001bJ30s  #wizintrinsic\n>300u\n #polyself\ngreen slime\n \u0007hostile hell hound\nFl          E- Elbereth\n\n#pray\ny y  Fk uFl  Fl \nFl \nFl  Fb  Fl  Fb  Fb  Fl \nFb  #polyself\npriestess\nl\n b     Za. E- Elbereth\n     \u0017amulet of life saving\nPn  \u0007dust vortex\nsE-n  Elbereth\n\nE-n \nElbereth\nsssssssssss\u0017wand of striking (0:1)\naoy  \u0017wand of sleep (0:1)\napy    i\u001b30s     #polyself\ntrapper\n\u0017dagger\ndq  #monster\n ",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/coverage-directed-depth-g00661/.nethackrc"
+    }
+  ],
+  "comment": "Generated game g00661 of tools/synthetic/batches.json entry coverage-directed-depth (family mattackx), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it added 70 gameplay lines that the fixed sessions, the regression recordings and the games chosen before it do not run (tools/synthetic/README.md, \"Phase II corpus\")."
+}

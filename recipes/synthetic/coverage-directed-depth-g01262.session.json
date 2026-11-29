@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 366349983,
+      "datetime": "20101022135456",
+      "nethackrc": "OPTIONS=name:Vesna,role:Rogue,race:human,gender:male,align:chaotic\nOPTIONS=playmode:debug,!tutorial,!legacy,symset:DECgraphics,!autopickup,lit_corridor\n",
+      "moves": " #levelchange\n18\n    \u001b\u0017blessed +2 dwarvish mithril-coat\nWg\u0016?\n>w\u0006kj i\u001b_ \u001b,_@yyhh.Jb_xx._@uuLLllllll.  \u0007lich\n\u0007gnome zombie\n\u0007vampire bat\n\u0017blessed spellbook of turn undead\nrh  \u001b#turn\n3s \u001b#turn\nFj  E-\u001bElbereth\n  uEa Elbereth\n\n \n Eay \u001b#levelchange\n20\n \u0017blessed luckstone\n\u00172 diamonds\n\t\t\n\n \u0007peaceful black unicorn\ntjh\n\u001bE- E-     E-   E-\n  E- \n   n\n #wizkill\ny.\u001b#wizkill\nu.\u001b2s\u0007peaceful black unicorn\ntjn  \u0016?\n>y  \u0006\u0006\u0007Master of Thieves\ny#chat\nh \ny #chat\nh#chat\nb\u0016?\n>w\u0006\u0006\u0017chaotic altar\nw-#pray\ny y\n      #pray\ny y   \n  #pray\ny y \n   #pray\ny y     #pray\ny y     #pray\ny y \u001b#pray\ny y    \u001b#pray\ny y  \n    #pray\ny y     #pray\ny y     l  l l  l\nh#wizintrinsic\n30g\n #pray\ny y \u001b4si\u001boj_@NnLLll. k\u0017throne\n\u0017blessed luckstone\n \u00172 diamonds\n\t\t\n\u0007peaceful black unicorn\ntku\u001b2s\u0007peaceful black unicorn\ntkb  #wizintrinsic\n>300n\n #sit\n#sit\n 5\n#sit\n 13\n#sit\n 9\n \n#sit\n#sit\n#sit\n#sit\n 7\n\n      hy  u  y\n nFu Eb HELP\n E-5s   n #wizkill\nu.\u001b#wizkill\ny.\u001b#wizkill\nk.\u001blFj b12sb nhFn\nn yy_@Nnlllllll. hky y kl   y\njj lbblnEi Elbereth\nE- Elbereth\n10s \nbE- Elbereth\nE- Elbereth\n10s#pray\ny n  n  #wizkill\nl.\u001b#wizkill\nb.\u001b#wizkill\nh.\u001bu n nl E- x\n   n ",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/coverage-directed-depth-g01262/.nethackrc"
+    }
+  ],
+  "comment": "Generated game g01262 of tools/synthetic/batches.json entry coverage-directed-depth (family prayx), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it added 92 gameplay lines that the fixed sessions, the regression recordings and the games chosen before it do not run (tools/synthetic/README.md, \"Phase II corpus\")."
+}

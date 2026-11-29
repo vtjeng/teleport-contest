@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 331093844,
+      "datetime": "20220127083020",
+      "nethackrc": "OPTIONS=name:Nell,role:Barbarian,race:human,gender:female,align:chaotic\nOPTIONS=!tutorial,autopickup,runmode:run,menustyle:partial,msg_window:reversed,statuslines:3,showexp,symset:DECgraphics,menu_headings:inverse,perm_invent,standout,autodescribe,hilite_pile,sortloot:none,menucolors\nOPTIONS=disclose:xi\nOPTIONS=msghistory:-3\nOPTIONS=windowborders:2\nOPTIONS=versinfo:3\nOPTIONS=accessiblemsg\nOPTIONS=align_status:right\nMENUCOLOR=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx=red\nOPTIONS=menucolors\nOPTIONS=pickup_burden:n\nOPTIONS=!paranoid_confirmation:pray\nOPTIONS=fruit:xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nOPTIONS=menu_first_page:)\nOPTIONS=menuinvertmode:0\nOPTIONS=!windowborders\nOPTIONS=fontxyz:1\nOPTIONS=align_message:top\nOPTIONS=vary_msgcount:3\nMENUCOLOR=\" uncursed \"=cyan\nMENUCOLOR=\" named \"=magenta&underline\nMENUCOLOR=\" uncursed \"=cyan\nMENUCOLOR=\" uncursed \"=cyan\n",
+      "moves": "\n i\u001bKkjkkkhk\u0004k8k_ \u001b@nnnnnn,lhhO>n\n\u001b1syO>n\n>>|\u001b1snukkKjj;xn;/Ojjjkk;A#\nZa\".jO>n\n|^<>\u001b1sjjji\u001bhO>\u001b1s`\u001bj_@uukkkkkk;#optionsfull\n>>>>>r\n0\n1snbbbbbbbbbbb\u0012_xx.ullllulk_xxx.#terrain\n\u001b_x.#offer\nu#optionsfull\n>>>>>>o\njnxy\n Burdened\n Burdened\n\nBurdened\n Burdened\n Burdened\n |>^ dba\neg\n\na\u001b\u001b1sbj_@yyk.q*<^<|\u001b\u001bji\u001bhGhl#annotate\nloot\u0010  \n\nllkb#enhance\nÁ^|^\u001b#optionsfull\n>>>>>>m\nabar\n\u001baYou see\n \u001b1s#optionsfull\n>>>>>>m\nadagger\n\u001badagger\n\u001ba\n\u001b1s#optionsfull\n>>>>>>m\na\u001b1sh10sl10sh;? ;hö  h#optionsfull\n>>>>>g\n11s_@uull.#lo\u0015conduct\n\u001b#optionsfull\n>l\n 1s5sjbi><|<\u001bcl_@nllll.j;_:  kni\u001bllj",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/interface-probes-p2-00030/.nethackrc"
+    }
+  ],
+  "comment": "Generated game p2-00030 of tools/synthetic/batches.json entry interface-probes (family rc24), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it added 90 gameplay lines that the fixed sessions, the regression recordings and the games chosen before it do not run (tools/synthetic/README.md, \"Phase II corpus\")."
+}
