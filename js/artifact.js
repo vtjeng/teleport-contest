@@ -235,7 +235,7 @@ import {
 } from './tty_message.js';
 import { dismount_steed } from './steed.js';
 import { livelog_printf } from './pline.js';
-import { freeinv, getobj, hold_another_object, nxtobj, obj_extract_self, obfree, update_inventory } from './invent.js';
+import { freeinv, getobj, hold_another_object, nxtobj, obj_extract_self, obfree, update_inventory, useup } from './invent.js';
 import {
     aobjnam, bare_artifactname, distant_name, killer_xname, otense, simple_typename,
     the, The, Tobjnam, vtense, xnameFresh, yname,
@@ -316,6 +316,7 @@ import {
 } from './youprop.js';
 import { dungeon_at } from './dungeon_table.js';
 import { sync_impossible } from './source_steps.js';
+import { object_hook } from './extension_api.js';
 
 // C refs: artifact.c defends() and defends_when_carried(). Artifact attack,
 // defense, and carry records all use the same damage-type encoding.
@@ -417,6 +418,10 @@ export const ART_ORB_OF_FATE = ART_YENDORIAN_EXPRESS_CARD + 1;
 export const ART_EYE_OF_THE_AETHIOPICA = ART_ORB_OF_FATE + 1;
 export const AFTER_LAST_ARTIFACT = ART_EYE_OF_THE_AETHIOPICA + 1;
 export const NROFARTIFACTS = AFTER_LAST_ARTIFACT - 1;
+// The artifacts of this game: NetHack's, then any an extension module
+// declares (phase2/extensions/API.md, "Artifacts"), before artilist's
+// terminator.
+const nartifacts = (state) => state.artilist.length - 2;
 
 
 const NO_ATTK = Object.freeze({ aatyp: 0, adtyp: 0, damn: 0, damd: 0 });
@@ -657,6 +662,19 @@ export function hack_artifacts(state = game) {
     return artilist;
 }
 
+// phase2/extensions/API.md, "Artifacts": a module artifact's artilist
+// entry, inserted before the terminator, never generated and of no role,
+// race or power; with its artiexist[] and artidisco[] slots, which a
+// restored game already has. Returns its index.
+export function add_extension_artifact(name, otyp, cost, state = game) {
+    const index = state.artilist.length - 1;
+    state.artilist.splice(index, 0, artifact(name, otyp, SPFX_NOGEN | SPFX_RESTR, 0, 0, NO_ATTK,
+        NO_ATTK, NO_ATTK, 0, A_NONE, NON_PM, NON_PM, 0, 0, cost, NO_COLOR));
+    state.artiexist[index] ??= zeroArtiInfo();
+    if (state.artidisco.length < nartifacts(state)) state.artidisco.push(0);
+    return index;
+}
+
 /** Port of artifact.c:init_artifacts(); it intentionally makes no RNG calls. */
 export function init_artifacts(state = game) {
     state.artiexist = Array.from(
@@ -697,7 +715,7 @@ export function restore_artifacts(snapshot, state = game) {
 // nothing else; this synchronous port queues the report.
 export function found_artifact(a, state = game) {
     artifactTables(state);
-    if (a < 1 || a > NROFARTIFACTS) {
+    if (a < 1 || a > nartifacts(state)) {
         sync_impossible(`found_artifact: invalid artifact index! (${a})`, state);
     } else if (!state.artiexist[a].exists) {
         sync_impossible(`found_artifact: artifact doesn't exist yet? (${a})`, state);
@@ -712,7 +730,7 @@ export function find_artifact(obj, state = game) {
     const index = Math.trunc(obj?.oartifact ?? ART_NONARTIFACT);
     if (index === ART_NONARTIFACT) return false;
     artifactTables(state);
-    if (index < 1 || index > NROFARTIFACTS || !state.artilist[index]?.otyp)
+    if (index < 1 || index > nartifacts(state) || !state.artilist[index]?.otyp)
         throw new RangeError(`invalid artifact index ${index}`);
     if (state.artiexist[index].found) return false;
     // found_artifact() reports an artifact that does not exist yet through
@@ -737,7 +755,7 @@ export function find_artifact(obj, state = game) {
 // The optional `putstr` parameter writes each discovered artifact line.
 export function disp_artifact_discoveries(state = game, putstr = null) {
     let cnt = 0;
-    for (let i = 0; i < NROFARTIFACTS; i++) {
+    for (let i = 0; i < nartifacts(state); i++) {
         if (state.artidisco[i] === 0)
             break;
         const m = state.artidisco[i];
@@ -822,7 +840,7 @@ export async function touch_artifact(obj, monster, env = game) {
     touch_blasted = false;
     if (index === ART_NONARTIFACT) return true;
     const state = artifactTables(env);
-    if (index < 1 || index > NROFARTIFACTS
+    if (index < 1 || index > nartifacts(state)
         || !state.artilist[index].otyp) {
         throw new RangeError(`invalid artifact index ${index}`);
     }
@@ -952,7 +970,7 @@ function artifactTables(value) {
 // change to it must reach every copy.
 export function artiname(artinum, state = game) {
     const normalized = artifactTables(state);
-    if (artinum <= ART_NONARTIFACT || artinum > NROFARTIFACTS)
+    if (artinum <= ART_NONARTIFACT || artinum > nartifacts(normalized))
         return '';
     return normalized.artilist[artinum].name;
 }
@@ -963,7 +981,7 @@ export function artiname(artinum, state = game) {
 export function get_artifact(obj, state = game) {
     const normalized = artifactTables(state);
     const index = Math.trunc(obj?.oartifact ?? ART_NONARTIFACT);
-    if (index > ART_NONARTIFACT && index <= NROFARTIFACTS)
+    if (index > ART_NONARTIFACT && index <= nartifacts(normalized))
         return normalized.artilist[index];
     return normalized.artilist[ART_NONARTIFACT];
 }
@@ -1195,7 +1213,7 @@ export function artifact_origin(obj, flags, state = game) {
     const normalized = artifactTables(state);
     const index = Math.trunc(obj?.oartifact ?? 0);
     if (!index) return;
-    if (index < 1 || index > NROFARTIFACTS
+    if (index < 1 || index > nartifacts(normalized)
         || !normalized.artilist[index].otyp) {
         throw new RangeError(`invalid artifact index ${index}`);
     }
@@ -1252,7 +1270,7 @@ export function artifact_exists(
 export function nartifact_exist(state = game) {
     const normalized = artifactTables(state);
     let count = 0;
-    for (let index = 1; index <= NROFARTIFACTS; ++index) {
+    for (let index = 1; index <= nartifacts(normalized); ++index) {
         if (normalized.artiexist[index].exists) ++count;
     }
     return count;
@@ -1675,7 +1693,7 @@ export function discover_artifact(m, state = game) {
     artifactTables(state);
     /* look for this artifact in the discoveries list;
        if we hit an empty slot then it's not present, so add it */
-    for (let i = 0; i < NROFARTIFACTS; i++) {
+    for (let i = 0; i < nartifacts(state); i++) {
         if (state.artidisco[i] === 0 || state.artidisco[i] === m) {
             state.artidisco[i] = m;
             return;
@@ -1693,7 +1711,7 @@ export function undiscovered_artifact(m, state = game) {
     artifactTables(state);
     /* look for this artifact in the discoveries list;
        if we hit an empty slot then it's undiscovered */
-    for (let i = 0; i < NROFARTIFACTS; i++) {
+    for (let i = 0; i < nartifacts(state); i++) {
         if (state.artidisco[i] === m)
             return false;
         else if (state.artidisco[i] === 0)
@@ -1708,7 +1726,7 @@ export async function dump_artifact_info(state = game, putstr = null) {
     artifactTables(state);
     const output = putstr ?? ((text) => ttyPline(text, state));
     await output('Artifacts', true);
-    for (let m = 1; m <= NROFARTIFACTS; ++m) {
+    for (let m = 1; m <= nartifacts(state); ++m) {
         const e = state.artiexist[m];
         const flags = `[${e.exists ? 'exists;' : ''}${e.found ? ' hero knows;' : ''
             }${e.gift ? ' gift' : ''}${e.wish ? ' wish' : ''
@@ -2292,7 +2310,9 @@ export async function artifact_hit(
 function invoke_ok(obj) {
     if (!obj) return GETOBJ_EXCLUDE;
     if (obj.oartifact || objectType(obj.otyp).oc_unique
-        || (obj.otyp === FAKE_AMULET_OF_YENDOR && !obj.known))
+        || (obj.otyp === FAKE_AMULET_OF_YENDOR && !obj.known)
+        // phase2/extensions/API.md, `invokable`.
+        || objectType(obj.otyp).mod?.invokable)
         return GETOBJ_SUGGEST;
     if (obj.otyp === CRYSTAL_BALL)
         return GETOBJ_SUGGEST;
@@ -2655,6 +2675,15 @@ async function arti_invoke(obj, state = game) {
     if (!obj) {
         await impossible('arti_invoke without obj', state);
         return ECMD_OK;
+    }
+    // phase2/extensions/API.md, `object_used` "invoke": an invokable
+    // module type is its module's to invoke; with no listener's true,
+    // nothing happens, and the turn is spent either way.
+    if (objectType(obj.otyp, state).mod?.invokable) {
+        const used = await object_hook('object_used', obj, { how: 'invoke' }, state);
+        if (used === 'used_up') await useup(obj, { state });
+        else if (used !== true) await ttyPline(nothing_happens, state);
+        return ECMD_TIME;
     }
     const oart = get_artifact(obj, state);
     if (oart === state.artilist[ART_NONARTIFACT] || !oart.inv_prop) {

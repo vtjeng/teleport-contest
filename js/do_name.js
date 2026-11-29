@@ -30,7 +30,7 @@ import {
     HAND,
     LL_ARTIFACT,
     LL_CONDUCT,
-    ismnum,
+    ismnum_or_module,
     MALE,
     MD_PAD_BOGONS,
     M_AP_MONSTER,
@@ -100,7 +100,7 @@ import {
     strstri,
     upstart, lcase, highc,
 } from './hacklib.js';
-import { carrying, getobj, update_inventory } from './invent.js';
+import { carrying, fully_identify_obj, getobj, update_inventory } from './invent.js';
 import {
     humanoid,
     is_animal,
@@ -303,6 +303,14 @@ function* oname_steps(obj, name, oflgs, env) {
     if (lth) obj.oextra.oname = text;
 
     if (lth) artifact_exists(obj, text, true, oflgs, state);
+    // phase2/extensions/API.md, `identified: true`: a module artifact so
+    // declared is known as it becomes the artifact, all but its curse
+    // status.
+    if (obj.oartifact && state.artilist[obj.oartifact].identified) {
+        const { bknown } = obj;
+        fully_identify_obj(obj, state);
+        obj.bknown = bknown;
+    }
     if (obj.oartifact) {
         /* can't dual-wield with artifact as secondary weapon */
         if (obj === state.uswapwep) {
@@ -1220,7 +1228,7 @@ export function mon_pmname(monster, state = game) {
 // rather than the monster priest's "aligned cleric" name.
 export function obj_pmname(obj, state = game) {
     if ([CORPSE, STATUE, FIGURINE].includes(obj.otyp)
-        && ismnum(obj.corpsenm)) {
+        && ismnum_or_module(obj.corpsenm, state)) {
         const cgend = obj.spe & CORPSTAT_GENDER;
         const mgend = cgend === CORPSTAT_MALE ? MALE
             : cgend === CORPSTAT_FEMALE ? FEMALE : NEUTRAL;

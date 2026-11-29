@@ -1228,15 +1228,19 @@ export function isPudding(obj) {
         || obj.otyp === GLOB_OF_BLACK_PUDDING;
 }
 
+// A type an extension module makes like a large box or chest is a box too
+// (phase2/extensions/API.md, "Box types").
+const module_box = (obj) => Boolean(game.objects?.[obj.otyp]?.mod?.isBox);
+
 export function isContainer(obj) {
-    return obj.otyp >= LARGE_BOX && obj.otyp <= BAG_OF_TRICKS;
+    return (obj.otyp >= LARGE_BOX && obj.otyp <= BAG_OF_TRICKS) || module_box(obj);
 }
 
 // C ref: obj.h Is_box().
 // Copies: obj.h Is_box() is also ported as lock.js Is_box(). A change to it
 // must reach every copy.
 export function isBox(obj) {
-    return obj.otyp === LARGE_BOX || obj.otyp === CHEST;
+    return obj.otyp === LARGE_BOX || obj.otyp === CHEST || module_box(obj);
 }
 
 // C ref: obj.h Has_contents(). The commented-out class test in C is left out

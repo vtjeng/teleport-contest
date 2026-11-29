@@ -170,6 +170,8 @@ import {
     ttyPline,
 } from './tty_message.js';
 import { canseemon, canspotmon } from './display.js';
+import { extension_hook, has_extension_listeners } from './extensions.js';
+import { door_line, is_module_object, object_hook, object_view } from './extension_api.js';
 import {
     BBlinded, Blind, Confusion, Deaf, HBlinded, Levitation, Passes_walls,
     Protection_from_shape_changers, Stunned, Unaware,
@@ -411,6 +413,10 @@ export async function breakchestlock(box, destroyit, state = game) {
     box.olocked = 0;
     box.obroken = 1;
     box.lknown = 1;
+    // phase2/extensions/API.md, `object_used` "broken": a module box's
+    // lock broken, the box whole.
+    if (is_module_object(box, state))
+        await object_hook('object_used', box, { how: 'broken' }, state);
 }
 
 // C ref: lock.c forcelock() (216-256), the occupation callback that runs once
@@ -523,6 +529,9 @@ function lock_action(state = game) {
 async function picklock(state = game) {
     const xlock = xlockContext(state);
     const u = state.u;
+    // phase2/extensions/API.md, `door_message`, for a door's lines.
+    const say = async (action, text) => ttyPline(xlock.door
+        ? await door_line(u.ux + u.dx, u.uy + u.dy, action, 'lock', text, state) : text, state);
 
     if (xlock.box) {
         // lock.c:69-74. A box is picked on the hero's square, not at the
@@ -537,21 +546,19 @@ async function picklock(state = game) {
         }
         switch (doorMask(xlock.door)) {
         case D_NODOOR:
-            await ttyPline('This doorway has no door.', state);
+            await say('is_doorway', 'This doorway has no door.');
             return (xlock.usedtime = 0);
         case D_ISOPEN:
-            await ttyPline('You cannot lock an open door.', state);
+            await say('is_open', 'You cannot lock an open door.');
             return (xlock.usedtime = 0);
         case D_BROKEN:
-            await ttyPline('This door is broken.', state);
+            await say('is_broken', 'This door is broken.');
             return (xlock.usedtime = 0);
         }
     }
 
     if (xlock.usedtime++ >= 50 || nohands(state.youmonst.data)) {
-        await ttyPline(
-            `You give up your attempt at ${lock_action(state)}.`, state,
-        );
+        await say('gave_up', `You give up your attempt at ${lock_action(state)}.`);
         await exercise(A_DEX, true, state, coreRandom, {
             encumberMessage: encumber_msg,
         }); /* even if you don't succeed */
@@ -591,18 +598,13 @@ async function picklock(state = game) {
                 what = (xlock.box.otyp === CHEST) ? 'chest' : 'box';
                 alreadyunlocked = !xlock.box.olocked;
             }
-            await ttyPline(
-                `You succeed in disarming the trap.  The ${what} is still `
-                    + `${alreadyunlocked ? 'un' : ''}locked.`,
-                state,
-            );
+            await say('disarmed', `You succeed in disarming the trap.  The ${what} is still `
+                + `${alreadyunlocked ? 'un' : ''}locked.`);
             await exercise(A_WIS, true, state, coreRandom, {
                 encumberMessage: encumber_msg,
             });
         } else {
-            await ttyPline(
-                `You stop ${lock_action(state)}.`, state,
-            );
+            await say('stopped', `You stop ${lock_action(state)}.`);
             await exercise(A_WIS, false, state, coreRandom, {
                 encumberMessage: encumber_msg,
             });
@@ -610,7 +612,9 @@ async function picklock(state = game) {
         return (xlock.usedtime = 0);
     }
 
-    await ttyPline(`You succeed in ${lock_action(state)}.`, state);
+    await say(!(doorMask(xlock.door ?? {}) & D_LOCKED) ? 'locked'
+        : xlock.picktyp === LOCK_PICK ? 'picked' : 'unlocked',
+    `You succeed in ${lock_action(state)}.`);
     if (xlock.door) {
         if (doorMask(xlock.door) & D_TRAPPED) {
             await b_trapped('door', FINGER, state);
@@ -706,6 +710,17 @@ export const PICKLOCK_DID_SOMETHING = 1;
 
 // C ref: lock.c pick_lock() (358-659). Manual apply, container autounlock,
 // and door autounlock share the same selection and occupation context.
+// phase2/extensions/API.md, `pick_lock`: asked once an attempt on a box
+// or door has passed every native refusal and question, before its chance
+// is set; a false refuses it with no time spent.
+async function pick_lock_hook(pick, dummypick, target, cc, box, state) {
+    if (!has_extension_listeners('pick_lock', state)) return undefined;
+    return extension_hook('pick_lock', {
+        tool: pick === dummypick ? null : object_view(pick, state), target, x: cc.x, y: cc.y,
+        ...(box && { object: object_view(box, state) }),
+    }, state);
+}
+
 export async function pick_lock(pick, rx, ry, container, state = game, env = {}) {
     const u = state.u;
     const message = env.message ?? ttyPline;
@@ -817,6 +832,8 @@ export async function pick_lock(pick, rx, ry, container, state = game, env = {})
             } else if (autounlock && !await touch_artifact(pick, state.youmonst, state)) {
                 return PICKLOCK_DID_SOMETHING;
             }
+            if (await pick_lock_hook(pick, dummypick, 'box', cc, otmp, state) === false)
+                return PICKLOCK_DID_NOTHING;
             switch (picktyp) {
             case CREDIT_CARD: ch = acurr(state, A_DEX) + 20 * Number(state.urole.mnum === PM_ROGUE); break;
             case LOCK_PICK: ch = 4 * acurr(state, A_DEX) + 25 * Number(state.urole.mnum === PM_ROGUE); break;
@@ -868,18 +885,22 @@ export async function pick_lock(pick, rx, ry, container, state = game, env = {})
             const blind = Blind(state.u);
             if (is_drawbridge_wall(cc.x, cc.y, state) >= 0)
                 await message(`You ${blind ? 'feel' : 'see'} no lock on the drawbridge.`, state);
-            else await message(`You ${blind ? 'feel' : 'see'} no door there.`, state);
+            else await message(await door_line(cc.x, cc.y, 'no_door', 'lock',
+                `You ${blind ? 'feel' : 'see'} no door there.`, state), state);
             return res;
         }
+        // phase2/extensions/API.md, `door_message`, for these lines.
+        const say = async (action, text) => message(await door_line(cc.x, cc.y, action, 'lock',
+            text, state), state);
         switch (doorMask(door)) {
         case D_NODOOR:
-            await message('This doorway has no door.', state);
+            await say('is_doorway', 'This doorway has no door.');
             return PICKLOCK_LEARNED_SOMETHING;
         case D_ISOPEN:
-            await message('You cannot lock an open door.', state);
+            await say('is_open', 'You cannot lock an open door.');
             return PICKLOCK_LEARNED_SOMETHING;
         case D_BROKEN:
-            await message('This door is broken.', state);
+            await say('is_broken', 'This door is broken.');
             return PICKLOCK_LEARNED_SOMETHING;
         default: {
             let c;
@@ -890,7 +911,7 @@ export async function pick_lock(pick, rx, ry, container, state = game, env = {})
                 return PICKLOCK_DID_SOMETHING;
             }
             if (picktyp === CREDIT_CARD && !(doorMask(door) & D_LOCKED)) {
-                await message("You can't lock a door with a credit card.", state);
+                await say('card_refused', "You can't lock a door with a credit card.");
                 return PICKLOCK_LEARNED_SOMETHING;
             }
             const lockverb = doorMask(door) & D_LOCKED ? 'Unlock' : 'Lock';
@@ -903,6 +924,8 @@ export async function pick_lock(pick, rx, ry, container, state = game, env = {})
             if (c !== yes) return PICKLOCK_DID_NOTHING;
             if (autounlock && !await touch_artifact(pick, state.youmonst, state))
                 return PICKLOCK_DID_SOMETHING;
+            if (await pick_lock_hook(pick, dummypick, 'door', cc, null, state) === false)
+                return PICKLOCK_DID_NOTHING;
             switch (picktyp) {
             case CREDIT_CARD: ch = 2 * acurr(state, A_DEX) + 20 * Number(state.urole.mnum === PM_ROGUE); break;
             case LOCK_PICK: ch = 3 * acurr(state, A_DEX) + 30 * Number(state.urole.mnum === PM_ROGUE); break;
@@ -945,7 +968,9 @@ export function u_have_forceable_weapon(state = game) {
 // Copies: obj.h Is_box() is also ported as mkobj.js isBox(). A change to it
 // must reach every copy.
 export function Is_box(obj) {
-    return obj.otyp === CHEST || obj.otyp === LARGE_BOX;
+    // A module type like a box is one (phase2/extensions/API.md, "Box types").
+    return obj.otyp === CHEST || obj.otyp === LARGE_BOX
+        || Boolean(game.objects?.[obj.otyp]?.mod?.isBox);
 }
 
 // C ref: lock.c doforce() (676-756), the #force command handler. Scans the
@@ -1164,23 +1189,22 @@ export async function doopen_indir(x, y, state = game, env = {}) {
                 state,
             );
         else
-            await message(
-                `You ${Blind(state.u) ? 'feel' : 'see'} no door there.`,
-                state,
-            );
+            await message(await door_line(cc.x, cc.y, 'no_door', 'open',
+                `You ${Blind(state.u) ? 'feel' : 'see'} no door there.`, state), state);
         return res;
     }
 
     // lock.c:855-896. Door is not closed.
     if (!(doorMask(door) & D_CLOSED)) {
-        let mesg, locked = false;
+        let mesg, locked = false, action;
         switch (doorMask(door)) {
-        case D_BROKEN: mesg = ' is broken'; break;
-        case D_NODOOR: mesg = 'way has no door'; break;
-        case D_ISOPEN: mesg = ' is already open'; break;
-        default: mesg = ' is locked'; locked = true; break;
+        case D_BROKEN: mesg = ' is broken'; action = 'is_broken'; break;
+        case D_NODOOR: mesg = 'way has no door'; action = 'is_doorway'; break;
+        case D_ISOPEN: mesg = ' is already open'; action = 'is_open'; break;
+        default: mesg = ' is locked'; locked = true; action = 'is_locked'; break;
         }
-        await message(messageAt(`This door${mesg}.`, cc.x, cc.y, state), state);
+        await message(messageAt(await door_line(cc.x, cc.y, action, 'open',
+            `This door${mesg}.`, state), cc.x, cc.y, state), state);
         if (locked && state.flags?.autounlock) {
             const autounlockFlags = state.flags.autounlock;
             u.dz = 0; /* should already be 0 since hero moved toward door */
@@ -1204,7 +1228,8 @@ export async function doopen_indir(x, y, state = game, env = {}) {
 
     // lock.c:898-901. Too small to pull the door.
     if (verysmall(state.youmonst.data)) {
-        await message("You're too small to pull the door open.", state);
+        await message(await door_line(cc.x, cc.y, 'too_small', 'open',
+            "You're too small to pull the door open.", state), state);
         return res;
     }
 
@@ -1217,9 +1242,8 @@ export async function doopen_indir(x, y, state = game, env = {}) {
         + acurr(state, A_CON)
     ) / 3);
     if (random.rnl(20) < threshold) {
-        await message(
-            messageAt('The door opens.', cc.x, cc.y, state), state,
-        );
+        await message(messageAt(await door_line(cc.x, cc.y, 'opened', 'open',
+            'The door opens.', state), cc.x, cc.y, state), state);
         if (doorMask(door) & D_TRAPPED) {
             await b_trapped('door', FINGER, state, { ...env, random, message });
             setDoorMask(door, D_NODOOR);
@@ -1234,9 +1258,8 @@ export async function doopen_indir(x, y, state = game, env = {}) {
         await exercise(A_STR, true, state, random, {
             encumberMessage: encumber_msg,
         });
-        await message(
-            messageAt('The door resists!', cc.x, cc.y, state), state,
-        );
+        await message(messageAt(await door_line(cc.x, cc.y, 'resisted', 'open',
+            'The door resists!', state), cc.x, cc.y, state), state);
     }
 
     return ECMD_TIME;
@@ -1323,7 +1346,8 @@ export async function doorlock(obj, x, y, state = game, rawEnv = {}) {
             setDoorMask(door, D_CLOSED | (doorMask(door) & D_TRAPPED));
             await printQueued(redraw(x, y, state));
             if (cansee(x, y, state))
-                await message('A door appears in the wall!', state, rawEnv);
+                await message(await door_line(x, y, 'revealed', 'magic',
+                    'A door appears in the wall!', state), state, rawEnv);
             if (obj.otyp === WAN_OPENING || obj.otyp === SPE_KNOCK)
                 return true;
             break;
@@ -1461,10 +1485,12 @@ export async function doorlock(obj, x, y, state = game, rawEnv = {}) {
             await printQueued(redraw(x, y, state));
             if (state.flags?.verbose) {
                 if ((sawit || seeit) && !Unaware(state)) {
-                    await message('The door crashes open!', state, rawEnv);
+                    await message(await door_line(x, y, 'crashed_open', 'magic',
+                        'The door crashes open!', state), state, rawEnv);
                 } else if (!Deaf(state.u)) {
                     const heard = youHear('a crashing sound.', state);
-                    if (heard) await message(heard, state, rawEnv);
+                    if (heard) await message(await door_line(x, y, 'crashed_open', 'magic',
+                        heard, state), state, rawEnv);
                 }
             }
             if (state.vision_full_recalc)
@@ -1480,7 +1506,8 @@ export async function doorlock(obj, x, y, state = game, rawEnv = {}) {
     }
 
     if (messageText && cansee(x, y, state))
-        await message(messageText, state, rawEnv);
+        await message(await door_line(x, y, messageText.includes('unlocks') ? 'unlocked'
+            : 'locked', 'magic', messageText, state), state, rawEnv);
     if (loudness > 0) {
         await wake_nearto(x, y, loudness, { ...rawEnv, state });
         if (in_rooms(x, y, SHOPBASE, state).length)
@@ -1539,9 +1566,8 @@ export async function doclose(state = game) {
     // lock.c:984-985. isok rejects coordinates outside the map.
     if (!isok(x, y)) {
         const blind = Blind(state.u);
-        await ttyPline(
-            `You ${blind ? 'feel' : 'see'} no door there.`, state,
-        );
+        await ttyPline(await door_line(x, y, 'no_door', 'close',
+            `You ${blind ? 'feel' : 'see'} no door there.`, state), state);
         return res;
     }
 
@@ -1580,25 +1606,27 @@ export async function doclose(state = game) {
         else {
             // nodoor:
             const blind = Blind(state.u);
-            await ttyPline(
-                `You ${blind ? 'feel' : 'see'} no door there.`, state,
-            );
+            await ttyPline(await door_line(x, y, 'no_door', 'close',
+                `You ${blind ? 'feel' : 'see'} no door there.`, state), state);
         }
         return res;
     }
 
     // lock.c:1020-1031. Door-state checks.
     if (doorMask(door) === D_NODOOR) {
-        await ttyPline('This doorway has no door.', state);
+        await ttyPline(await door_line(x, y, 'is_doorway', 'close',
+            'This doorway has no door.', state), state);
         return res;
     }
     if (await obstructed(x, y, false, state)) return res;
     if (doorMask(door) === D_BROKEN) {
-        await ttyPline('This door is broken.', state);
+        await ttyPline(await door_line(x, y, 'is_broken', 'close',
+            'This door is broken.', state), state);
         return res;
     }
     if (doorMask(door) & (D_CLOSED | D_LOCKED)) {
-        await ttyPline('This door is already closed.', state);
+        await ttyPline(await door_line(x, y, 'is_closed', 'close',
+            'This door is already closed.', state), state);
         return res;
     }
 
@@ -1606,9 +1634,8 @@ export async function doclose(state = game) {
     if (doorMask(door) === D_ISOPEN) {
         // lock.c:1034-1037
         if (verysmall(state.youmonst.data) && !u.usteed) {
-            await ttyPline(
-                "You're too small to push the door closed.", state,
-            );
+            await ttyPline(await door_line(x, y, 'too_small', 'close',
+                "You're too small to push the door closed.", state), state);
             return res;
         }
         // lock.c:1038-1047. Mounted heroes always succeed; otherwise roll
@@ -1619,7 +1646,8 @@ export async function doclose(state = game) {
             + acurr(state, A_CON)
         ) / 3);
         if (u.usteed || rn2(25) < threshold) {
-            await ttyPline('The door closes.', state);
+            await ttyPline(await door_line(x, y, 'closed', 'close',
+                'The door closes.', state), state);
             door.flags = D_CLOSED;
             await feel_newsym_async(x, y, state);
             block_point(x, y, state);
@@ -1627,7 +1655,8 @@ export async function doclose(state = game) {
             await exercise(A_STR, true, state, coreRandom, {
                 encumberMessage: encumber_msg,
             });
-            await ttyPline('The door resists!', state);
+            await ttyPline(await door_line(x, y, 'resisted', 'close',
+                'The door resists!', state), state);
         }
     }
 

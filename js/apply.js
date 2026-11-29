@@ -535,6 +535,7 @@ import { cansee, couldsee, howmonseen, recalc_block_point, unblock_point, vision
 import { bimanual, is_pole, mon_adjust_speed, setnotworn } from './worn.js';
 import { dowrite } from './write.js';
 import { pickup_object, use_container } from './pickup.js';
+import { is_module_object, object_hook } from './extension_api.js';
 import {
     buried_ball_to_freedom,
     dig_check,
@@ -4904,6 +4905,18 @@ export async function doapply(state = game, env = {}) {
     if (!await retouch_object(objp, false, state))
         return ECMD_TIME;
     obj = objp.obj;
+
+    // phase2/extensions/API.md, `object_used` "apply", on any object: a
+    // true or "used_up" is the listeners' use, which takes a turn. A
+    // module object they leave is a box, or nothing NetHack can use.
+    const used = await object_hook('object_used', obj, { how: 'apply' }, state);
+    if (used === 'used_up') await useup(obj, { state });
+    if (used === true || used === 'used_up') return ECMD_TIME;
+    if (is_module_object(obj, state)) {
+        if (state.objects[obj.otyp].mod.isBox) return use_container(obj, true, false, state);
+        await ttyPline("Sorry, I don't know how to use that.", state);
+        return ECMD_OK;
+    }
 
     if (obj.oclass === WAND_CLASS)
         return await do_break_wand(obj, state, env);

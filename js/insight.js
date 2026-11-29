@@ -390,6 +390,7 @@ import {
 } from './youprop.js';
 import { dungeon_at } from './dungeon_table.js';
 import { sync_impossible } from './source_steps.js';
+import { branch_text_name, extension_branch_definition, extension_runtime } from './extensions.js';
 
 // C ref: insight.c trap_predicament() (233-270). The pager self-look
 // description and the status window share this source-owned wording. The
@@ -2109,7 +2110,11 @@ export function record_achievement(achidx, state = game) {
             ? LL_ACHIEVE | LL_SPOILER : LL_ACHIEVE | LL_SPOILER;
         livelog_printf(
             flags,
-            `${msg} ${OBJ_NAME(state.objects?.[otyp], state) ?? ''}`,
+            // phase2/extensions/API.md, `api.markPrize`: "acquired the
+            // jeweled egg of Quendor" for a replacement's prize.
+            extension_branch_definition(state) && absidx === ACH_SOKO_PRIZE
+                ? `acquired the ${OBJ_NAME(state.objects?.[otyp], state)} of ${branch_text_name(true, state)}`
+                : `${msg} ${OBJ_NAME(state.objects?.[otyp], state) ?? ''}`,
             state,
         );
     } else {
@@ -2130,7 +2135,7 @@ export function record_achievement(achidx, state = game) {
             [ACH_TMPL]: 'entered a temple',
             [ACH_ORCL]: 'consulted the Oracle',
             [ACH_NOVL]: 'read a Discworld novel',
-            [ACH_SOKO]: 'entered Sokoban',
+            [ACH_SOKO]: `entered ${branch_text_name(false, state)}`,
             [ACH_BGRM]: 'entered the Bigroom',
             [ACH_TUNE]: "learned castle drawbridge's tune",
         };
@@ -2761,10 +2766,10 @@ export async function show_achievements(
             addX('read from a Discworld novel');
             break;
         case ACH_SOKO:
-            addX('entered Sokoban');
+            addX(`entered ${branch_text_name(false, state)}`);
             break;
         case ACH_SOKO_PRIZE:
-            addX('completed Sokoban');
+            addX(`completed ${branch_text_name(false, state)}`);
             break;
         case ACH_MINE_PRIZE:
             addX('completed the Gnomish Mines');
@@ -2944,16 +2949,23 @@ export async function show_conduct(final = ENL_GAMEINPROGRESS,
         let presentverb = 'have violated';
         let pastverb = 'violated';
         let sokobuf;
+        // phase2/extensions/API.md, `definition.rulesName`.
+        const rules = extension_branch_definition(state)?.rulesName;
         if (!count('sokocheat')) {
             presentverb = 'have not violated';
             pastverb = 'did not violate';
-            sokobuf = ' any of the special Sokoban rules';
+            sokobuf = rules ? ` any ${rules} rules` : ' any of the special Sokoban rules';
         } else {
-            sokobuf = ` the special Sokoban rules ${N_times(
+            sokobuf = ` the ${rules ?? 'special Sokoban'} rules ${N_times(
                 count('sokocheat'),
             )}`;
         }
         enl_msg(lines, final, You_, presentverb, pastverb, sokobuf, '');
+        // API.md, `definition.conducts`: each one the hero still keeps.
+        const branch = extension_runtime(state)?.branch;
+        for (const conduct of extension_branch_definition(state)?.conducts ?? [])
+            if (state.extensions.moduleState[branch.module.id]?.[conduct.state] !== true)
+                enl_msg(lines, final, You_, 'have been', 'were', ` ${conduct.text}`, '');
     }
 
     await show_achievements(final, state, { appendTo: lines });

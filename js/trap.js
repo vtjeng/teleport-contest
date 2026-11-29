@@ -361,6 +361,7 @@ import {
 } from './youprop.js';
 import { dungeon_at } from './dungeon_table.js';
 import { finish_steps, sync_impossible } from './source_steps.js';
+import { branch_text_name } from './extensions.js';
 
 // C ref: trap.c sokoban_guilt() (7036-7055). Sokoban is the current-level
 // flag. Conduct and luck remain the separate player values initialized by
@@ -1022,7 +1023,7 @@ function maybe_finish_sokoban(state) {
         state.level.flags.sokoban_rules = false;
         livelog_printf(
             LL_MINORAC | LL_DUMP,
-            `completed ${sokonum}${ordin(sokonum)} Sokoban level`,
+            `completed ${sokonum}${ordin(sokonum)} ${branch_text_name(true, state)} level`,
             state,
         );
     }

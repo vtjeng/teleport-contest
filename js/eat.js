@@ -121,6 +121,7 @@ import {
     BEAR_TRAP,
     NEUTRAL,
     vision_clears,
+    ismnum_or_module,
     } from './const.js';
 import {
     acurr,
@@ -864,7 +865,7 @@ export function eating_dangerous_corpse(res, state = game) {
 }
 
 export function nonrotting_corpse(mnum, state = game) {
-    if (!ismnum(mnum)) return false;
+    if (!ismnum_or_module(mnum, state)) return false;
     return mnum === PM_LIZARD
         || mnum === PM_LICHEN
         || mnum === PM_ACID_BLOB
@@ -1121,7 +1122,7 @@ export function set_tin_variety(obj, forcetype, env = {}) {
     const normalized = tinEnv(env);
     const { random, state } = normalized;
     const mnum = obj.corpsenm;
-    const monster = ismnum(mnum) ? state.mons?.[mnum] : null;
+    const monster = ismnum_or_module(mnum, state) ? state.mons?.[mnum] : null;
 
     if (forcetype === SPINACH_TIN
         || (forcetype === HEALTHY_TIN
@@ -3135,7 +3136,7 @@ async function eatcorpse(otmp, state, env = {}) {
         && !Unchanging(state.u)
         && !slimeproof(uptr);
 
-    if (!ismnum(mnum))
+    if (!ismnum_or_module(mnum, state))
         throw new Error(`eatcorpse: corpsenm ${mnum} is not a monster`);
     const corpse = state.mons[mnum];
     const stoneable = flesh_petrifies(corpse)
@@ -3581,7 +3582,7 @@ export async function edibility_prompts(otmp, state = game, env = {}) {
     let rotted = 0;
     let stoneorslime = false;
     if (cadaver || [EGG, TIN, GLOB_OF_GREEN_SLIME].includes(otmp.otyp)) {
-        stoneorslime = ismnum(mnum) && flesh_petrifies(state.mons[mnum])
+        stoneorslime = ismnum_or_module(mnum, state) && flesh_petrifies(state.mons[mnum])
             && !Stone_resistance(state.u)
             && !poly_when_stoned(state.youmonst.data, state);
         if (mnum === PM_GREEN_SLIME || otmp.otyp === GLOB_OF_GREEN_SLIME)

@@ -2,7 +2,11 @@
 // C refs: hack.c pooleffects() and spoteffects(), plus the selected return
 // helpers named at their definitions below.
 
-import { extension_hook, extension_level_id, has_extension_listeners } from './extensions.js';
+import {
+    branch_text_name, extension_branch_definition, extension_hook, extension_level_id,
+    has_extension_listeners,
+} from './extensions.js';
+import { extension_water_support_at } from './extension_api.js';
 import { zero_dig_info } from './context.js';
 import { rm_doormask } from './game.js';
 import {
@@ -2545,7 +2549,10 @@ export async function test_move(
                     await message('That drawbridge is up!', state);
                 } else if (passesWalls && !may_passwall(x, y, state)
                     && In_sokoban(state.u?.uz, state)) {
-                    await message('The Sokoban walls resist your ability.', state);
+                    // phase2/extensions/API.md, "Branch name in game text".
+                    await message(extension_branch_definition(state)
+                        ? `The ${branch_text_name(true, state)} walls resist your ability.`
+                        : 'The Sokoban walls resist your ability.', state);
                 } else if (state.flags?.mention_walls) {
                     const glyph = await finish_steps(
                         back_to_glyph_steps(x, y, state),
@@ -4299,7 +4306,9 @@ async function domove_core(state = game) {
             }
         }
 
-        if (await swim_move_danger(newx, newy, state)) {
+        // API.md, `level.floatState`: no danger in stepping onto a float.
+        if (!extension_water_support_at(newx, newy, state)
+            && await swim_move_danger(newx, newy, state)) {
             state.context.move = 0;
             nomul(0, state);
             state.domoveAttempting = 0;
@@ -5188,6 +5197,13 @@ export async function pooleffects(newspot, state = game, rawEnv = {}) {
     const swimming = Swimming(state.u);
     const breathlessHero = Breathless(state);
     const amphibiousHero = Amphibious(state);
+
+    // phase2/extensions/API.md, `level.floatState`: a float square holds
+    // the hero up and dry.
+    if (is_pool(u.ux, u.uy, state) && extension_water_support_at(u.ux, u.uy, state)) {
+        if (u.uinwater) await set_uinwater(false, state, rawEnv);
+        return false;
+    }
 
     if (u.uinwater) {
         let stillInWater = false;

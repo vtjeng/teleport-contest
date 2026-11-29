@@ -16,8 +16,8 @@ import { rn2, rn2_on_display_rng } from './rng.js';
 import { ttyPline } from './tty_message.js';
 import { yn_function } from './cmd.js';
 import {
-    ExtensionModuleError, HOOKS_WITH_CALL_SITES, extension_level_id, extension_runtime,
-    is_extension_hook,
+    ExtensionModuleError, extension_hook, extension_level_id,
+    extension_runtime, has_extension_listeners, is_extension_hook,
 } from './extensions.js';
 import { note_unported } from './unported.js';
 import { COLOR_NAMES } from './color_data.js';
@@ -68,15 +68,37 @@ import { set_levltyp } from './terrain.js';
 import { obstructed } from './lock.js';
 import { S_stone } from './symbols.js';
 import { permute_rectangles } from './extension_permute.js';
-
-// An operation this host does not provide yet. Calling it ends the game as
-// an engine error, which the adapter contains; it never stands in for the
-// operation's behavior.
-function unimplemented(name) {
-    return () => {
-        throw new Error(`extension API operation ${name} is not implemented by this host`);
-    };
-}
+import {
+    ACH_SOKO_PRIZE, GP_AVOID_MONPOS, LR_UPTELE, MIGR_EXACT_XY, MIGR_NOBREAK, MIGR_RANDOM,
+    MM_ANGRY, MM_NOMSG, NO_MINVENT, OBJ_CONTAINED, OBJ_INVENT, ONAME_KNOW_ARTI, ONAME_LEVEL_DEF,
+    SVALL, TEMP_LIT, UTOTYPE_NONE, W_NONDIGGABLE, W_NONPASSWALL, W_QUIVER, W_SWAPWEP, W_WEP,
+} from './const.js';
+import { BAG_OF_TRICKS } from './objects.js';
+import { The, aobjnam } from './objnam.js';
+import { add_extension_artifact, discover_artifact } from './artifact.js';
+import {
+    add_to_container, freeinv, hold_another_object, obfree, sobj_at,
+    update_inventory, useup, useupf,
+} from './invent.js';
+import { add_to_migration, bless, curse, isContainer, mksobj, uncurse, weight } from './mkobj.js';
+import { christen_monst, oname } from './do_name.js';
+import { createSpecialLevelApi, create_des_coder, sp_lev_frame } from './sp_lev.js';
+import { displayTtyMenuTextWindow } from './tty_menu.js';
+import { dunlevs_in_dungeon, find_level, ledger_no, u_on_newpos } from './dungeon.js';
+import { enexto } from './teleport.js';
+import { impossible } from './pline.js';
+import { liquid_flow } from './dig.js';
+import { makemon_runtime } from './makemon_create.js';
+import { map_background, map_object, map_trap } from './display.js';
+import { migrate_to_level, tamedog } from './dog.js';
+import { minliquid, mongone_async } from './mon.js';
+import { monflee } from './monmove.js';
+import { mpickobj, relobj } from './steal.js';
+import { nhlL_newstate } from './nhlua.js';
+import { place_lregion } from './mkmaze.js';
+import { pooleffects } from './hack.js';
+import { schedule_goto } from './do.js';
+import { set_malign } from './makemon.js';
 
 // ── api.state (API.md, "Persistent State") ──
 
@@ -144,7 +166,6 @@ function make_state_api(state, id) {
 
 // ── Semantic views (API.md, "Semantic Entity Views") ──
 
-const mod_id_of_object = (obj, state) => state.objects[obj.otyp]?.mod_id ?? null;
 
 export function object_view(obj, state = game) {
     const type = state.objects[obj.otyp];
@@ -167,11 +188,34 @@ export function object_view(obj, state = game) {
 
 // The module artifact id of `obj`, or null for a native artifact or none.
 function extension_artifact_of(obj, state) {
-    const name = has_oname(obj) ? ONAME(obj) : null;
-    if (!name || !mod_id_of_object(obj, state)) return null;
     for (const [id, artifact] of extension_runtime(state)?.types?.artifacts ?? [])
-        if (artifact.otyp === obj.otyp && artifact.name === name) return id;
+        if (obj.oartifact && artifact.index === obj.oartifact) return id;
     return null;
+}
+
+// API.md, `api.createObject`'s `artifact` and `api.consume`: an artifact
+// its module keeps (one api.consume used up) still exists, with no origin.
+const ARTIFACT_ORIGINS = ['gift', 'wish', 'named', 'viadip', 'lvldef', 'bones', 'rndm'];
+const kept_artifact = (info) => info.exists && ARTIFACT_ORIGINS.every((f) => !info[f]);
+
+function keep_module_artifact(state, obj) {
+    if (!extension_artifact_of(obj, state)) return;
+    for (const field of ARTIFACT_ORIGINS) state.artiexist[obj.oartifact][field] = 0;
+}
+
+// Make `obj` the module artifact `id`, named as a level designer's
+// artifact and known; false when the artifact exists and is not kept.
+async function make_artifact(state, obj, id) {
+    const artifact = extension_runtime(state).types.artifacts.get(id);
+    if (artifact?.otyp !== obj.otyp)
+        throw new TypeError(`api.createObject: ${JSON.stringify(id)} is no artifact of that type`);
+    const info = state.artiexist[artifact.index];
+    if (info.exists && !kept_artifact(info)) return false;
+    info.exists = 0;
+    await oname(obj, artifact.name, ONAME_LEVEL_DEF | ONAME_KNOW_ARTI, { state });
+    obj.dknown = obj.known = obj.rknown = 1;
+    discover_artifact(artifact.index, state);
+    return true;
 }
 
 export function monster_view(mon, state = game) {
@@ -190,6 +234,64 @@ export function monster_view(mon, state = game) {
         tame: Boolean(mon.mtame),
     };
 }
+
+// ── Hook payloads (API.md, section 3) ──
+//
+// The hook sites in the C-named files call these with the monster or
+// object the hook is about: the payload is its view plus the hook's own
+// fields. With no listener for `event` they build nothing and answer
+// undefined, so the site runs as NetHack's.
+
+export async function monster_hook(event, mon, extra = {}, state = game) {
+    if (!has_extension_listeners(event, state)) return undefined;
+    return extension_hook(event, { ...monster_view(mon, state), ...extra }, state);
+}
+
+export async function object_hook(event, obj, extra = {}, state = game) {
+    if (!has_extension_listeners(event, state)) return undefined;
+    return extension_hook(event, { ...object_view(obj, state), ...extra }, state);
+}
+
+// API.md, `door_message`: the door line NetHack is about to print at
+// (x, y), or the first non-empty line a listener answers in its place.
+// `action` and `command` are API.md's words for what happened and what did
+// it.
+export async function door_line(x, y, action, command, message, state = game) {
+    if (!has_extension_listeners('door_message', state)) return message;
+    return await extension_hook('door_message', { x, y, level: extension_level_id(state.u.uz, state),
+        action, command, message }, state) ?? message;
+}
+
+// API.md, `attack_monster` and `hero_attack_monster`: whether an attack
+// of `kind` ("melee", "projectile", "magic:<name>") on `mon` goes ahead.
+// attack_monster is asked first, only of a module-owned target; a hero's
+// attack (`hero` true) then asks hero_attack_monster of any target.
+export async function monster_attack_allowed(mon, kind, hero, state = game) {
+    if (is_module_monster(mon)
+        && await monster_hook('attack_monster', mon, { kind }, state) === false) return false;
+    return !hero || await monster_hook('hero_attack_monster', mon, { kind }, state) !== false;
+}
+
+// The "magic:<name>" kind of a wand, spell or potion's bhitm() effect, by
+// its type's name ("striking", "slow monster" ...) with API.md's own words
+// where they differ.
+const MAGIC_KINDS = { 'force bolt': 'striking', 'slow monster': 'slow',
+    'speed monster': 'speed', 'haste self': 'speed', 'undead turning': 'turn-undead',
+    'turn undead': 'turn-undead', 'teleport away': 'teleportation',
+    'make invisible': 'invisibility', 'wizard lock': 'locking', knock: 'opening',
+    'extra healing': 'healing' };
+export function magic_kind(obj, state = game) {
+    const name = state.obj_descr[state.objects[obj.otyp].oc_name_idx]?.oc_name ?? '';
+    return `magic:${MAGIC_KINDS[name] ?? name.replaceAll(' ', '-')}`;
+}
+
+// A buzz() ray's kind by its type (zap.c: type % 10).
+export const ray_kind = (type) => `magic:${['magic-missile', 'fire', 'cold', 'sleep', 'death',
+    'lightning', 'poison-gas', 'acid'][Math.abs(type) % 10]}`;
+
+// A module-owned monster or object type (C's `data->mod_id`).
+export const is_module_monster = (mon) => Boolean(mon?.data?.mod_id);
+export const is_module_object = (obj, state = game) => Boolean(state.objects[obj?.otyp]?.mod_id);
 
 // A level's place name (API.md, `api.hero().place`).
 const place_of = (uz) => `dungeon:${uz.dnum}:${uz.dlevel}`;
@@ -333,27 +435,26 @@ function resolved_spec(state, spec, kind) {
 }
 
 function make_des_api(state) {
-    const des = () => {
-        const active = building(state);
-        if (!active) throw new Error('api.des.* outside build(api) is not implemented by this host');
-        return active;
-    };
-    const pass = (name) => (...args) => des()[name](...args);
+    // In build(api), the coder of the level being built; at runtime, a
+    // transient one (runtime_des()).
+    const call = (name, ...args) => (building(state) ? building(state)[name](...args)
+        : runtime_des(state, name, args));
+    const pass = (name) => (...args) => call(name, ...args);
     const api = {};
     for (const name of ['door', 'engraving', 'exclusion', 'feature', 'ladder', 'level_flags',
         'level_init', 'levregion', 'map', 'non_diggable', 'non_passwall', 'region', 'stair',
         'teleport_region', 'terrain', 'trap']) api[name] = pass(name);
     api.object = async (spec) => {
-        const obj = await des().object(resolved_spec(state, spec, 'object'));
+        const obj = await call('object', resolved_spec(state, spec, 'object'));
         return obj ? object_view(obj, state) : null;
     };
     api.monster = async (spec) => {
-        const mon = await des().monster(resolved_spec(state, spec, 'monster'));
+        const mon = await call('monster', resolved_spec(state, spec, 'monster'));
         return mon ? monster_view(mon, state) : null;
     };
     api.map_description = ({ x, y, text, glyph, color }) => {
         check_description(text, glyph, color);
-        const { frame } = des();
+        const frame = building(state)?.frame ?? { xstart: 0, ystart: 0 };
         set_description(state, x + frame.xstart, y + frame.ystart, text, glyph, color, false);
     };
     return api;
@@ -480,10 +581,7 @@ async function set_structure(state, x, y, kind) {
     const loc = state.level.at(x, y);
     if (!STRUCTURE_SOURCES.includes(loc.typ)) return false;
     if ((loc.typ === POOL || loc.typ === MOAT) && (u_at(x, y, state) || m_at(x, y, state)
-        || state.level.objects[x][y])) {
-        note_unported('API.md api.map.setStructure floatState test');
-        return false;
-    }
+        || extension_water_support_at(x, y, state) || state.level.objects[x][y])) return false;
     if (loc.typ === typ && (typ !== DOOR && typ !== SDOOR ? true : loc.flags === mask)) return false;
     if (kind !== 'open door' && (u_at(x, y, state) || await obstructed(x, y, true, state))) return false;
     set_levltyp(x, y, typ, { state });
@@ -543,6 +641,447 @@ async function unreflect(state, tx, ty) {
 }
 
 
+// ── Objects wherever they lie (API.md, `api.consume`, `api.setLock`,
+// `api.monster.take`, `api.sendObject`) ──
+
+// Object `oid` in the chain `list` or inside any container in it, at any
+// depth, as { obj, top }: `top` is the chain's own object holding it (the
+// object itself when it lies loose), whose `where` says where it is.
+function find_in(list, oid) {
+    const inside = (box) => {
+        for (let obj = box.cobj; obj; obj = obj.nobj) {
+            const found = obj.o_id === oid ? obj : obj.cobj && inside(obj);
+            if (found) return found;
+        }
+        return null;
+    };
+    for (let top = list; top; top = top.nobj) {
+        const obj = top.o_id === oid ? top : top.cobj && inside(top);
+        if (obj) return { obj, top };
+    }
+    return null;
+}
+
+// The object `oid` in the hero's pack, on this level's floor, buried here
+// or in a monster's pack here, with where it was found ('invent', 'floor',
+// 'buried', or the monster).
+function find_object(state, oid, places = ['invent', 'floor', 'buried', 'minvent']) {
+    const lists = { invent: state.invent, floor: state.level.objlist,
+        buried: state.level.buriedobjlist };
+    for (const place of places) {
+        if (place !== 'minvent') {
+            const found = find_in(lists[place], oid);
+            if (found) return { ...found, place };
+            continue;
+        }
+        for (let mon = state.level.monlist; mon; mon = mon.nmon) {
+            const found = !DEADMONSTER(mon) && find_in(mon.minvent, oid);
+            if (found) return { ...found, place: mon };
+        }
+    }
+    return null;
+}
+
+// Take `obj` out of whatever holds it, as obj_extract_self() does, and
+// recompute the weight of each container it was in.
+function extract_object(state, obj) {
+    const boxes = [];
+    for (let box = obj.ocontainer; obj.where === OBJ_CONTAINED && box; box = box.ocontainer) {
+        boxes.push(box);
+        if (box.where !== OBJ_CONTAINED) break;
+    }
+    obj_extract_self(obj, { state });
+    for (const box of boxes) box.owt = weight(box, { state });
+}
+
+// A native object type by the name the game prints, or a module type by
+// its content id (API.md, `api.createObject`).
+function object_type_of(state, id) {
+    const index = typeof id === 'string' ? extension_object_type(state, id)
+        ?? native_object_index(state, id) : -1;
+    if (index === undefined || index < 1)
+        throw new TypeError(`no object type ${JSON.stringify(id)}`);
+    return index;
+}
+
+// mksobj(otyp, FALSE, FALSE) and the explicit overrides (API.md,
+// `api.createObject`, `api.monster.create`'s inventory): no draw of its own.
+async function make_object(state, { id, quantity, spe, buc }) {
+    const obj = mksobj(object_type_of(state, id), false, false, { state });
+    if (quantity !== undefined) obj.quan = quantity;
+    if (spe !== undefined) obj.spe = spe;
+    if (buc === 'blessed') bless(obj, { state });
+    else if (buc === 'cursed') curse(obj, { state });
+    else if (buc === 'uncursed') await uncurse(obj, { state });
+    obj.owt = weight(obj, { state });
+    return obj;
+}
+
+// API.md, `api.createObject`.
+async function create_object(state, spec, x, y) {
+    const obj = await make_object(state, spec);
+    if (spec.artifact !== undefined && !await make_artifact(state, obj, spec.artifact)) {
+        obfree(obj, null, { state });
+        return null;
+    }
+    if (x !== undefined) {
+        check_square('api.createObject', x, y);
+        place_object(obj, x, y, { state });
+        await newsym_async(x, y, { state });
+        return object_view(obj, state);
+    }
+    const held = await hold_another_object(obj, 'Oops!  %s out of your grasp!',
+        The(aobjnam(obj, 'slip', state), state), null, { state });
+    return held && held.where === OBJ_INVENT ? object_view(held, state) : null;
+}
+
+// API.md, `api.setLock`.
+async function set_lock(state, installed, oid, lock, known) {
+    if (!['locked', 'unlocked', 'broken'].includes(lock))
+        throw new TypeError(`api.setLock: no lock state ${JSON.stringify(lock)}`);
+    if (known !== undefined && known !== null && typeof known !== 'boolean')
+        throw new TypeError('api.setLock: known must be true, false or null');
+    const found = find_object(state, oid);
+    const type = found && state.objects[found.obj.otyp];
+    if (!type?.mod?.isBox || !own_type(installed, 'objects', type.mod_id)) return false;
+    const box = found.obj;
+    box.olocked = lock === 'locked' ? 1 : 0;
+    box.obroken = lock === 'broken' ? 1 : 0;
+    if (known !== undefined && known !== null) box.lknown = known ? 1 : 0;
+    if (found.place === 'invent') update_inventory({ state });
+    else if (found.place === 'floor' && found.top.where === OBJ_FLOOR)
+        await newsym_async(found.top.ox, found.top.oy, { state });
+    return true;
+}
+
+// API.md, `api.markPrize`: Sokoban's prize, as sp_lev.c create_object()
+// makes it for `achievement = true`.
+function mark_prize(state, oid) {
+    const achieveo = state.context.achieveo;
+    const found = find_object(state, oid);
+    if (!found || !extension_runtime(state).branch || achieveo.soko_prize_oid
+        || (state.u.uachieved ?? []).some((a) => Math.abs(a) === ACH_SOKO_PRIZE)) return false;
+    achieveo.soko_prize_oid = found.obj.o_id;
+    achieveo.soko_prize_otyp = found.obj.otyp;
+    found.obj.nomerge = 1;
+    return true;
+}
+
+// API.md, `api.consume`: one of the object, carried unworn, in a
+// container carried or on the floor, or loose on the floor.
+async function consume(state, oid) {
+    const found = find_object(state, oid, ['invent', 'floor']);
+    if (!found) return false;
+    const { obj, top, place } = found;
+    if (obj === top && place === 'invent' && obj.owornmask & ~(W_WEP | W_QUIVER | W_SWAPWEP))
+        return false;
+    keep_module_artifact(state, obj);
+    if (obj !== top) {
+        if (obj.quan > 1) {
+            obj.quan--;
+            obj.owt = weight(obj, { state });
+            for (let box = obj.ocontainer; box; box = box.ocontainer) {
+                box.owt = weight(box, { state });
+                if (box.where !== OBJ_CONTAINED) break;
+            }
+        } else {
+            extract_object(state, obj);
+            obfree(obj, null, { state });
+        }
+        if (place === 'invent') update_inventory({ state });
+    } else if (place === 'invent') {
+        await useup(obj, { state });
+    } else {
+        await useupf(obj, 1, { state });
+    }
+    return true;
+}
+
+// API.md, `api.sendObject`: off to another branch level by migration, as
+// ship_object() sends what falls through a trap door.
+async function send_object(state, oid, levelId) {
+    const dest = branch_level(state, levelId);
+    const found = find_object(state, oid, ['floor']);
+    if (!found || on_level(dest, state.u.uz)) return false;
+    const { obj, top } = found;
+    const [x, y] = [top.ox, top.oy];
+    extract_object(state, obj);
+    add_to_migration(obj, state);
+    obj.ox = dest.dnum;
+    obj.oy = dest.dlevel;
+    obj.owornmask = MIGR_RANDOM | MIGR_NOBREAK;
+    await newsym_async(x, y, { state });
+    return true;
+}
+
+// ── Levels by name (API.md, `api.transfer`) ──
+
+// A level of the replaced branch by its id, as a d_level, or a TypeError.
+function branch_level(state, levelId) {
+    const ids = extension_runtime(state).branch?.namespace.definition.levels.map((l) => l.id) ?? [];
+    const level = ids.includes(levelId) ? find_level(levelId, state) : null;
+    if (!level) throw new TypeError(`no level ${JSON.stringify(levelId)} in the branch`);
+    return { ...level.dlevel };
+}
+
+// A branch level id, or a place "dungeon:<dnum>:<dlevel>", as a d_level.
+function level_by_name(state, name) {
+    const place = /^dungeon:(\d+):(\d+)$/.exec(String(name));
+    if (!place) return branch_level(state, name);
+    const [dnum, dlevel] = [Number(place[1]), Number(place[2])];
+    if (dnum >= state.dungeons.length || dlevel < 1
+        || dlevel > dunlevs_in_dungeon({ dnum, dlevel: 1 }, state))
+        throw new TypeError(`no level at ${name}`);
+    return { dnum, dlevel };
+}
+
+// API.md, `level.floatState`: whether the current level's float square,
+// [x, y] in its module's state, is (x, y).
+export function extension_water_support_at(x, y, state = game) {
+    const runtime = extension_runtime(state);
+    const id = runtime?.branch && extension_level_id(state.u.uz, state);
+    const key = id && runtime.branch.namespace.definition.levels.find((l) => l.id === id)?.floatState;
+    const at = key && state.extensions.moduleState[runtime.branch.module.id]?.[key];
+    return Array.isArray(at) && at[0] === x && at[1] === y;
+}
+
+// A hero landing square API.md's teleport and transfer accept: open
+// ground, or a float square on water, with no monster.
+const open_landing = (state, x, y) => !m_at(x, y, state) && (ACCESSIBLE(state.level.at(x, y).typ)
+    || ((state.level.at(x, y).typ === POOL || state.level.at(x, y).typ === MOAT)
+        && extension_water_support_at(x, y, state)));
+
+// API.md, `api.transfer`.
+async function transfer(state, levelId, message, at) {
+    const dest = level_by_name(state, levelId);
+    if (on_level(dest, state.u.uz)) throw new TypeError('api.transfer: the hero is on that level');
+    if (typeof message !== 'string') throw new TypeError('api.transfer: the message must be a string');
+    if (at !== undefined && (!Array.isArray(at) || at.length !== 2
+        || !at.every(Number.isInteger) || at[0] < 1 || at[0] >= COLNO || at[1] < 0 || at[1] >= ROWNO))
+        throw new TypeError('api.transfer: at must be [x, y] on the map');
+    if (state.u.utotype) return false;
+    schedule_goto(dest, UTOTYPE_NONE, null, message || null, state);
+    // The landing is game state a save must keep (js/do.js
+    // deferred_goto() consumes it).
+    if (at) state.extensions.transferAt = [...at];
+    return true;
+}
+
+// js/do.js deferred_goto(), after goto_level() and its level_travel
+// listeners: move the hero to api.transfer's `at`, or the nearest open
+// square to it.
+export async function extension_transfer_landing(state = game) {
+    const [x, y] = state.extensions.transferAt;
+    delete state.extensions.transferAt;
+    const cc = open_landing(state, x, y) ? { x, y } : enexto(x, y, state.youmonst.data, { state });
+    if (!cc) return impossible('extension hero transfer could not use its requested landing', state);
+    const [ox, oy] = [state.u.ux, state.u.uy];
+    await u_on_newpos(cc.x, cc.y, state);
+    await newsym_async(ox, oy, { state });
+    state.vision_full_recalc = 1;
+    await vision_recalc_async(0);
+    await newsym_async(cc.x, cc.y, { state });
+}
+
+// API.md, `api.teleport()`: a square as u_on_rndspot(1) picks one for an
+// arrival from below, by place_lregion() over the level's up region.
+async function teleport_anywhere(state) {
+    const r = state.updest ?? {};
+    let landed = false;
+    await place_lregion(r.lx, r.ly, r.hx, r.hy, r.nlx, r.nly, r.nhx, r.nhy, LR_UPTELE, null, state,
+        { placeHero: async (x, y) => { landed = true; await teleds(x, y, 0, state); } });
+    return landed;
+}
+
+// ── Map operations (API.md, "Map Operations") ──
+
+// API.md, `api.map.isLit`: lit, or reached by a light source (vision's
+// TEMP_LIT).
+const is_lit = (state, x, y) => Boolean(state.level.at(x, y).lit
+    || (state.viz_array?.[y]?.[x] & TEMP_LIT));
+
+// API.md, `api.map.reveal`: detect.c premap_detect() over the rectangle.
+async function reveal(state, x1, y1, x2, y2) {
+    check_square('api.map.reveal', x1, y1);
+    check_square('api.map.reveal', x2, y2);
+    if (x1 > x2 || y1 > y2) throw new TypeError('api.map.reveal: the rectangle is inside out');
+    for (let x = x1; x <= x2; x++)
+        for (let y = y1; y <= y2; y++) {
+            const loc = state.level.at(x, y);
+            // rm.h's wall_info is the flags field (js/mklev.js
+            // premap_detect()).
+            if (loc.typ === STONE && (loc.flags & (W_NONDIGGABLE | W_NONPASSWALL))) continue;
+            loc.seenv = SVALL;
+            if (!cansee(x, y, state)) loc.waslit = true;
+            if (loc.typ === SDOOR) loc.flags = 0;
+            map_background(x, y, 1, state);
+            const boulder = sobj_at(BOULDER, x, y, state);
+            if (boulder) map_object(boulder, 1, state);
+        }
+    for (let trap = state.level.traps; trap; trap = trap.ntrap)
+        if (trap.tx >= x1 && trap.tx <= x2 && trap.ty >= y1 && trap.ty <= y2) {
+            trap.tseen = 1;
+            map_trap(trap, 1, state);
+        }
+    for (let x = x1; x <= x2; x++)
+        for (let y = y1; y <= y2; y++)
+            if (cansee(x, y, state) || u_at(x, y, state)) await newsym_async(x, y, { state });
+}
+
+// API.md, `api.map.setTerrain`.
+const TERRAINS = { floor: ROOM, pool: POOL, moat: MOAT };
+async function set_terrain(state, x, y, kind) {
+    check_square('api.map.setTerrain', x, y);
+    if (!Object.hasOwn(TERRAINS, kind)) throw new TypeError(`api.map.setTerrain: no terrain ${JSON.stringify(kind)}`);
+    const loc = state.level.at(x, y);
+    const typ = TERRAINS[kind];
+    if (![STONE, ROOM, CORR, POOL, MOAT, VWALL, HWALL].includes(loc.typ) || loc.typ === typ) return false;
+    set_levltyp(x, y, typ, { state });
+    loc.flags = 0;
+    loc.horizontal = 0;
+    recalc_block_point(x, y, state);
+    state.vision_full_recalc = 1;
+    if (typ !== ROOM) await liquid_flow(x, y, typ, t_at(x, y, state), null, state);
+    else if (u_at(x, y, state)) await pooleffects(false, state);
+    else if (m_at(x, y, state)) await minliquid(m_at(x, y, state), { state });
+    await vision_recalc_async(0);
+    await newsym_async(x, y, { state });
+    return true;
+}
+
+// ── Monster operations (API.md, "Monster Operations") ──
+
+const own_type = (installed, kind, id) => Boolean(id)
+    && (installed.content?.[kind] ?? []).some((spec) => spec.id === id);
+
+// API.md, `api.monster.create`.
+async function create_monster(state, installed, { id, peaceful, tame, inventory = [] }, x, y) {
+    const mndx = own_type(installed, 'monsters', id) ? extension_monster_type(state, id) : undefined;
+    if (mndx === undefined) throw new TypeError(`api.monster.create: ${JSON.stringify(id)} is no type of this module`);
+    check_square('api.monster.create', x, y);
+    if (!Array.isArray(inventory)) throw new TypeError('api.monster.create: inventory must be an array');
+    for (const item of inventory) object_type_of(state, item?.id);
+    const data = state.mons[mndx];
+    if (!goodpos(x, y, { data, mnum: mndx }, GP_AVOID_MONPOS, { state })) return null;
+    const mon = await makemon_runtime(data, x, y,
+        NO_MINVENT | MM_NOMSG | (peaceful === false ? MM_ANGRY : 0), { state });
+    if (!mon) return null;
+    if (peaceful === true && tame !== true) {
+        mon.mpeaceful = 1;
+        set_malign(mon, state);
+    }
+    if (tame === true) {
+        await tamedog(mon, null, false, { state });
+        if (!mon.mtame) {
+            await mongone_async(mon, { state });
+            return null;
+        }
+    }
+    for (const item of inventory) mpickobj(mon, await make_object(state, item), { state });
+    return monster_view(mon, state);
+}
+
+// API.md, `api.monster.stow`.
+async function stow(state, mon, oid, containerOid) {
+    const pack = [];
+    for (let obj = mon.minvent; obj; obj = obj.nobj) pack.push(obj);
+    const item = pack.find((obj) => obj.o_id === oid);
+    const box = pack.find((obj) => obj.o_id === containerOid);
+    const type = box && state.objects[box.otyp];
+    if (!item || !box || item === box || !isContainer(box) || box.otyp === BAG_OF_TRICKS
+        || type.mod?.holds === false || item.owornmask) return false;
+    obj_extract_self(item, { state });
+    add_to_container(box, item, { state });
+    box.owt = weight(box, { state });
+    await newsym_async(mon.mx, mon.my, { state });
+    return true;
+}
+
+// API.md, `api.monster.take`: from the hero's pack or this level's floor,
+// at any depth of containers.
+async function take(state, mon, oid) {
+    const found = find_object(state, oid, ['invent', 'floor']);
+    if (!found || found.obj.owornmask) return false;
+    const { obj, top, place } = found;
+    if (obj === top && place === 'invent') freeinv(obj, { state });
+    else extract_object(state, obj);
+    if (place === 'invent') update_inventory({ state });
+    else if (top.where === OBJ_FLOOR) await newsym_async(top.ox, top.oy, { state });
+    mpickobj(mon, obj, { state });
+    return true;
+}
+
+// API.md, `api.monster.transfer`: off by migration to (x, y) on the level,
+// or a monster already migrating redirected there.
+async function transfer_monster(state, installed, mid, levelId, x, y) {
+    const dest = level_by_name(state, levelId);
+    if (!Number.isInteger(x) || !Number.isInteger(y) || x < 1 || x >= COLNO || y < 0 || y >= ROWNO)
+        return false;
+    const mon = own_monster(state, installed, mid);
+    if (mon) {
+        await migrate_to_level(mon, ledger_no(dest, state), MIGR_EXACT_XY, { x, y }, { state });
+        return true;
+    }
+    for (let m = state.gm?.migrating_mons; m; m = m.nmon) {
+        if (m.m_id !== mid || !own_type(installed, 'monsters', m.data?.mod_id)) continue;
+        m.mtrack[1].x = x;
+        m.mtrack[1].y = y;
+        m.mtrack[0].x = MIGR_EXACT_XY;
+        m.mux = dest.dnum;
+        m.muy = dest.dlevel;
+        return true;
+    }
+    return false;
+}
+
+// API.md, `api.passage`: lore in a text window, as read_tribute() shows a
+// novel's passage.
+async function passage(state, text) {
+    if (typeof text !== 'string' || !/^[\x20-\x7e\n]*$/.test(text) || text.length > 65536)
+        throw new TypeError('api.passage: the text is printable ASCII and newlines, at most 65536 bytes');
+    const lines = [];
+    for (let line of text.replace(/\n$/, '').split('\n')) {
+        while (line.length > 76) {
+            const cut = line.lastIndexOf(' ', 76);
+            lines.push(line.slice(0, cut > 0 ? cut : 76));
+            line = line.slice(cut > 0 ? cut + 1 : 76);
+        }
+        lines.push(line);
+    }
+    await displayTtyMenuTextWindow(state, lines);
+}
+
+// ── api.des.* outside build(api) (API.md, section 4) ──
+//
+// A transient level coder with the map origin at (0, 0) and the whole map
+// as its window, and no room; the level's live flags, which the coder's
+// set-up resets, are put back, and the coder does not outlive the call.
+async function runtime_des(state, name, args) {
+    const flags = { ...state.level.flags };
+    const before = state.gc?.coder ?? null;
+    const des = createSpecialLevelApi(state, { align: ['law', 'neutral', 'chaos'],
+        nud: nhlL_newstate(state) });
+    const frame = sp_lev_frame(state);
+    const saved = { ...frame };
+    try {
+        create_des_coder(state);
+        Object.assign(frame, { xstart: 0, ystart: 0, xsize: COLNO, ysize: ROWNO });
+        Object.assign(state, { xstart: 0, ystart: 0, xsize: COLNO, ysize: ROWNO });
+        const result = await des[name](...args);
+        // A runtime trap is shown at once (API.md, `api.des.trap`).
+        const spec = args[0];
+        const [tx, ty] = spec?.coord ?? [spec?.x, spec?.y];
+        if (name === 'trap' && Number.isInteger(tx)) await newsym_async(tx, ty, { state });
+        return result;
+    } finally {
+        Object.assign(state.level.flags, flags);
+        Object.assign(frame, saved);
+        Object.assign(state, { xstart: saved.xstart, ystart: saved.ystart,
+            xsize: saved.xsize, ysize: saved.ysize });
+        state.gc.coder = before;
+    }
+}
+
 // ── Building the api object ──
 
 export function make_extension_api(state, installed) {
@@ -555,7 +1094,6 @@ export function make_extension_api(state, installed) {
         on(event, callback) {
             if (!is_extension_hook(event)) throw new TypeError(`api.on: no hook named ${event}`);
             if (typeof callback !== 'function') throw new TypeError('api.on: the listener must be a function');
-            if (!HOOKS_WITH_CALL_SITES.has(event)) note_unported(`API.md hook ${event} (no call site)`);
             (runtime.listeners[event] ??= []).push(callback);
         },
         // API.md, "Core & Inventory Operations".
@@ -565,18 +1103,61 @@ export function make_extension_api(state, installed) {
         pline: async (text) => { await ttyPline(String(text), state); },
         yn: async (question) => yn_function(String(question), 'yn', 'n', false, state),
     };
-    for (const name of ['hero', 'monsters', 'objects_at', 'passage', 'createObject',
-        'setLock', 'markPrize', 'consume', 'step', 'monsterAt', 'shove', 'moveObject',
-        'sendObject', 'hurtle', 'teleport', 'transfer'])
-        api[name] ??= unimplemented(`api.${name}`);
+    Object.assign(api, {
+        // API.md, "Core & Inventory Operations": each a call into the
+        // engine function the section names (above).
+        passage: (text) => passage(state, text),
+        createObject: (spec, x, y) => create_object(state, spec, x, y),
+        setLock: (oid, lock, known) => set_lock(state, installed, oid, lock, known),
+        markPrize: (oid) => mark_prize(state, oid),
+        consume: (oid) => consume(state, oid),
+        sendObject: (oid, levelId) => send_object(state, oid, levelId),
+        transfer: (levelId, message, at) => transfer(state, levelId, message, at),
+    });
     api.map = {};
-    for (const name of ['getmap', 'canSee', 'isLit', 'reveal', 'setDescription',
-        'setStructure', 'setTerrain', 'reflect', 'unreflect', 'permuteRectangles'])
-        api.map[name] ??= unimplemented(`api.map.${name}`);
-    api.monster = {};
-    for (const name of ['current', 'name', 'create', 'remove', 'inventory', 'stow',
-        'take', 'anger', 'flee', 'transfer'])
-        api.monster[name] ??= unimplemented(`api.monster.${name}`);
+    // API.md, "Monster Operations": the calling module's own monsters.
+    const mine = (mid) => own_monster(state, installed, mid);
+    api.monster = {
+        name: async (mid, text) => {
+            const mon = mine(mid);
+            if (!mon || typeof text !== 'string' || !text) return false;
+            christen_monst(mon, text, { state });
+            await newsym_async(mon.mx, mon.my, { state });
+            return true;
+        },
+        create: (spec, x, y) => create_monster(state, installed, spec ?? {}, x, y),
+        remove: async (mid, drop) => {
+            const mon = mine(mid);
+            if (!mon) return false;
+            if (drop === true) await relobj(mon, 1, false, { state });
+            await mongone_async(mon, { state });
+            return true;
+        },
+        inventory: (mid) => {
+            const items = [];
+            for (let obj = mine(mid)?.minvent; obj; obj = obj.nobj) items.push(object_view(obj, state));
+            return items;
+        },
+        stow: async (mid, oid, containerOid) => Boolean(mine(mid))
+            && stow(state, mine(mid), oid, containerOid),
+        take: async (mid, oid) => Boolean(mine(mid)) && take(state, mine(mid), oid),
+        anger: async (mid) => {
+            const mon = mine(mid);
+            if (!mon?.mpeaceful || mon.mtame) return false;
+            mon.mpeaceful = 0;
+            set_malign(mon, state);
+            return true;
+        },
+        flee: async (mid, turns) => {
+            if (!Number.isInteger(turns) || turns < 1 || turns > 127)
+                throw new TypeError('api.monster.flee: turns must be 1 to 127');
+            const mon = mine(mid);
+            if (!mon) return false;
+            await monflee(mon, turns, true, false, { state });
+            return true;
+        },
+        transfer: (mid, levelId, x, y) => transfer_monster(state, installed, mid, levelId, x, y),
+    };
     api.des = make_des_api(state);
     api.selection = { area: (x1, y1, x2, y2) => selection_area(x1, y1, x2, y2) };
     api.hero = (oid) => hero_view(state, oid);
@@ -617,17 +1198,14 @@ export function make_extension_api(state, installed) {
         await newsym_async(x, y, { state });
         return true;
     };
-    // API.md, `api.teleport(x, y)`: teleds() onto an open square; the form
-    // with no arguments (u_on_rndspot()'s place_lregion()) is not ported.
+    // API.md, `api.teleport(x, y)`: teleds() onto an open square or a
+    // float; with no arguments, onto a square of the level's up region
+    // (teleport_anywhere()).
     api.teleport = async (...args) => {
-        if (!args.length) throw new Error('api.teleport() with no square is not implemented by this host');
+        if (!args.length) return teleport_anywhere(state);
         const [x, y] = args;
         check_square('api.teleport', x, y);
-        if (!ACCESSIBLE(state.level.at(x, y).typ) || m_at(x, y, state)) {
-            if (extension_runtime(state).branch?.namespace.definition.levels.some((l) => l.floatState))
-                note_unported('API.md api.teleport floatState landing');
-            return false;
-        }
+        if (!open_landing(state, x, y)) return false;
         await teleds(x, y, 0, state); // TELEDS_NO_FLAGS
         return true;
     };
@@ -661,6 +1239,9 @@ export function make_extension_api(state, installed) {
             if (state.vision_full_recalc) await vision_recalc_async(0);
             return !Blind(state.u) && Boolean(cansee(x, y, state));
         },
+        isLit: (x, y) => { check_square('api.map.isLit', x, y); return is_lit(state, x, y); },
+        reveal: (x1, y1, x2, y2) => reveal(state, x1, y1, x2, y2),
+        setTerrain: (x, y, kind) => set_terrain(state, x, y, kind),
         setStructure: (x, y, kind) => set_structure(state, x, y, kind),
         reflect: (sx, sy, tx, ty) => reflect(state, sx, sy, tx, ty),
         unreflect: (tx, ty) => unreflect(state, tx, ty),
@@ -850,7 +1431,7 @@ function build_monster_type(state, module, spec) {
     }
     if (spec.killer !== undefined && (typeof spec.killer !== 'string' || !/^[\x20-\x7e]{1,40}$/.test(spec.killer)
         || spec.killer.includes(':'))) refuse('killer must be 1 to 40 plain characters without ":"');
-    record.mod = Object.freeze({ like, killer: spec.killer ?? null });
+    record.mod = Object.freeze({ like, killer: spec.killer ?? null, color: spec.color !== undefined });
     record.difficulty = mstrength(record);
     state.mons.push(record);
     // mvitals: born and died 0, mvflags geno & G_NOCORPSE (API.md, "Never
@@ -897,11 +1478,11 @@ export function register_extension_content(state = game, installed = []) {
                     throw new ExtensionModuleError(module.id, `${spec.id}: object must be one of its own types`);
                 if (typeof spec.name !== 'string' || !/^[\x20-\x7e]{1,40}$/.test(spec.name) || spec.name.includes(':'))
                     throw new ExtensionModuleError(module.id, `${spec.id}: name must be 1 to 40 plain characters`);
-                // The artifact table entry itself (artilist, artiexist[])
-                // is not built yet; this records the declaration only.
-                note_unported('API.md content.artifacts artilist entry');
-                return { otyp, name: spec.name, cost: spec.cost ?? state.objects[otyp].oc_cost,
-                    identified: Boolean(spec.identified) };
+                const cost = ranged_int(module, spec, 'cost', 0, 100000) ?? state.objects[otyp].oc_cost;
+                const index = add_extension_artifact(spec.name, otyp, cost, state);
+                // Read by js/objnam.js obj_is_pname().
+                state.artilist[index].identified = Boolean(spec.identified);
+                return { otyp, name: spec.name, identified: Boolean(spec.identified), index };
             });
         }
     }

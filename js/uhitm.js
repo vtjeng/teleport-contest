@@ -685,6 +685,7 @@ import { mhidden_description, object_from_map } from './pager.js';
 import { cutworm } from './worm.js';
 import { canseemon, canspotmon, sensemon } from './display.js';
 import { acid_damage, erode_obj } from './trap_erode_obj.js';
+import { monster_attack_allowed } from './extension_api.js';
 import {
     Acid_resistance, Antimagic, Blind, Blind_telepat, Cold_resistance,
     Confusion, Deaf, Detect_monsters, Drain_resistance, EFumbling,
@@ -2229,6 +2230,9 @@ export async function do_attack(monster, state = game, env = {}) {
         return false;
     }
 
+    // phase2/extensions/API.md, `attack_monster` and
+    // `hero_attack_monster` "melee": a refused blow spends the turn.
+    if (!await monster_attack_allowed(monster, 'melee', true, state)) return true;
     state.go ??= {};
     state.go.override_confirmation = false;
     state.gb.bhitpos.x = state.u.ux + state.u.dx;
@@ -2667,6 +2671,10 @@ export async function hitum(mon, uattk, state = game, env = {}) {
 // source-owned ghod_hitsu() response before returning the hit result.
 export async function hmon(mon, obj, thrown, dieroll, state = game, env = {}) {
     const random = env.random ?? coreRandom;
+    // API.md, `attack_monster` and `hero_attack_monster` "projectile": a
+    // refused missile or kick does no damage, and the target lives.
+    if ((thrown === HMON_THROWN || thrown === HMON_KICKED)
+        && !await monster_attack_allowed(mon, 'projectile', true, state)) return true;
     const angerGuards = mon.mpeaceful
         && (mon.ispriest || mon.isshk || is_watch(mon.data));
 

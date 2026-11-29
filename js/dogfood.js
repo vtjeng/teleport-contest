@@ -14,7 +14,7 @@ import {
     STONE_RES,
     TABU,
     UNDEF,
-    ismnum,
+    ismnum_or_module,
 } from './const.js';
 import { game } from './gstate.js';
 import {
@@ -165,7 +165,7 @@ function dogfoodAfterObjectResistance(monster, obj, env) {
         const foodMonsterIndex = obj.otyp === CORPSE
             || obj.otyp === TIN || obj.otyp === EGG
             ? obj.corpsenm : -1;
-        const foodSpecies = ismnum(foodMonsterIndex)
+        const foodSpecies = ismnum_or_module(foodMonsterIndex, state)
             ? state.mons?.[foodMonsterIndex] : null;
 
         if (obj.otyp === CORPSE && is_rider(foodSpecies)) return TABU;

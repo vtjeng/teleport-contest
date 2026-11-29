@@ -210,6 +210,7 @@ import {
     Sleep_resistance, Slimed, Stunned,
 } from './youprop.js';
 import { sync_impossible } from './source_steps.js';
+import { monster_attack_allowed } from './extension_api.js';
 
 // C ref: spell.c's spellmenu arguments. 0..MAXSPELL-1 double as svs.spl_book[]
 // indices while swapping two spells.
@@ -1996,7 +1997,8 @@ export async function cast_chain_lightning(state = game, env = {}) {
         while (clq.head < delay_tail) {
             const zap = { ...clq.q[clq.head++] };
             const mon = m_at(zap.x, zap.y, state);
-            if (mon) {
+            // phase2/extensions/API.md, `attack_monster` "magic:lightning".
+            if (mon && await monster_attack_allowed(mon, 'magic:lightning', false, state)) {
                 state.gn.notonhead = mon.mx !== state.gb.bhitpos.x
                     || mon.my !== state.gb.bhitpos.y;
                 // C BZ_U_SPELL(AD_ELEC - 1) = 10 + AD_ELEC - 1.

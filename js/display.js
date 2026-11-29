@@ -22,6 +22,7 @@ export const SCORER_DEC_MAP = DEC_TO_UNICODE;
 
 import { game } from './gstate.js';
 import { extension_presentation } from './extension_api.js';
+import { extension_branch_definition } from './extensions.js';
 import { glyphmap_use_color } from './display_glyphmap.js';
 import { select_menu, getlin, ttyMenuColorAttribute } from './windows.js';
 import { query_color, query_attr, clr2colorname } from './coloratt.js';
@@ -2510,6 +2511,12 @@ export function map_glyphinfo(glyph, state = game, options = undefined) {
             glyphflags = MG_MALE;
         }
         color = monsterGlyphColor(glyph, color, state);
+        // phase2/extensions/API.md, `color`: a module monster standing here
+        // whose type declares a color, drawn with its `like` type's glyph.
+        const mon = x !== undefined && !isYou && !rogueColor && !Hallucination(state.u)
+            ? m_at(x, y, state) : null;
+        if (mon?.data.mod?.color && mon.data.mod.like === species.pmidx)
+            color = monsterGlyphColor(glyph, mon.data.mcolor, state);
     } else if ((offset = glyph - GLYPH_STATUE_FEM_PILETOP_OFF) >= 0) {
         symbol = statueSymbol(offset, state);
         color = rogueColor ? CLR_RED : statueColor(state);
@@ -5735,7 +5742,9 @@ export function describe_level(dflgs = 0, state = game) {
             : `level ${depth(level, state)}`;
     }
     if (addBranch) {
-        result += `, ${dungeon?.dname ?? ''}`;
+        // phase2/extensions/API.md, "Branch name in game text".
+        result += `, ${(level?.dnum === state.sokoban_dnum && extension_branch_definition(state)
+            ?.displayName) || (dungeon?.dname ?? '')}`;
         // hacklib.c strsubst() replaces only the first matching prefix.
         result = result.replace('The ', 'the ');
     }

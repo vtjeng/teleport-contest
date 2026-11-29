@@ -72,10 +72,10 @@ import {
     BAG_OF_TRICKS,
     ARM_GLOVES, ARM_HELM, ARM_SHIELD, BALL_CLASS,
     BLACK_OPAL, BOULDER, BRASS_LANTERN, CANDELABRUM_OF_INVOCATION, CHAIN_CLASS,
-    CANDY_BAR, CHEST, COIN_CLASS, CORPSE, CRYSKNIFE, DIAMOND, DILITHIUM_CRYSTAL, EGG,
+    CANDY_BAR, COIN_CLASS, CORPSE, CRYSKNIFE, DIAMOND, DILITHIUM_CRYSTAL, EGG,
     ELVEN_SHIELD, EMERALD, FAKE_AMULET_OF_YENDOR, FIGURINE, FLINT, FOOD_CLASS,
     GEMSTONE, GEM_CLASS, GRAY_DRAGON_SCALE_MAIL, GRAY_DRAGON_SCALES, IRON,
-    LARGE_BOX, LEASH, LENSES, MAGIC_HARP, MAGIC_LAMP, MEAT_RING, MINERAL, MITHRIL,
+    LEASH, LENSES, MAGIC_HARP, MAGIC_LAMP, MEAT_RING, MINERAL, MITHRIL,
     MAXOCLASSES,
     MUMMY_WRAPPING, OBJ_DESCR, OBJ_NAME, OIL_LAMP, OPAL, ORCISH_SHIELD,
     HAWAIIAN_SHIRT, POTION_CLASS, POT_OIL, POT_WATER, RING_CLASS, ROBE, ROCK_CLASS, RUBY,
@@ -625,7 +625,9 @@ function* xnameBaseSteps(obj, type, state, ident) {
         if (un) return xcalled('', BUFSZ - PREFIX, 'wand', un);
         return `${description} wand`;
     case SPBOOK_CLASS:
-        if (obj.otyp === SPE_NOVEL) {
+        // A module type like the novel is named as it is
+        // (phase2/extensions/API.md, "Types made `like` a native one").
+        if (obj.otyp === SPE_NOVEL || objectType(obj, state).mod?.like === SPE_NOVEL) {
             if (!dknown) return 'book';
             if (knownType) return actual;
             if (un) return xcalled('', BUFSZ - PREFIX, 'novel', un);
@@ -674,8 +676,7 @@ export function not_fully_identified(obj, state = game, resolvedType = null) {
         return true;
     }
     if ((!obj.cknown && (isContainer(obj) || obj.otyp === STATUE))
-        || (!obj.lknown
-            && (obj.otyp === LARGE_BOX || obj.otyp === CHEST))) {
+        || (!obj.lknown && isBox(obj))) {
         return true;
     }
     if (obj.oartifact
@@ -708,7 +709,12 @@ export function obj_is_pname(obj, state = game) {
     // learned about it, which is why gameover suppresses the check rather than
     // only the wizard-mode override does.
     if (state.program_state?.gameover || state.iflags?.override_ID) return true;
-    return !not_fully_identified(obj, state, objectType(obj, state));
+    // phase2/extensions/API.md, `identified: true`: a module artifact so
+    // declared needs neither its curse status nor its lock known.
+    const type = objectType(obj, state);
+    if (type.mod && state.artilist[obj.oartifact]?.identified)
+        return !not_fully_identified({ ...obj, bknown: 1, lknown: 1 }, state, type);
+    return !not_fully_identified(obj, state, type);
 }
 // C ref: objnam.c the_unique_obj() (1106-1117).
 // The public export resolves the type internally for callers that don't
@@ -1823,7 +1829,9 @@ function doname_base(
     if (ident.cknown
         && ((obj.otyp === BAG_OF_TRICKS || obj.otyp === HORN_OF_PLENTY)
             ? obj.spe === 0 && !ident.known
-            : (isContainer(obj) || obj.otyp === STATUE) && !hasContents(obj))) {
+            : (isContainer(obj) || obj.otyp === STATUE) && !hasContents(obj))
+        // phase2/extensions/API.md, `holds`: never "empty".
+        && type.mod?.holds !== false) {
         push_front(modifiers, 'empty');
     }
     // A box announces a known trap and its known lock state before the

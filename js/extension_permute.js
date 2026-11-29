@@ -163,7 +163,9 @@ function commit(state, moves) {
         level.mapDescriptions = moved;
     }
     const hero = shift(state.u.ux, state.u.uy);
-    if (hero) [state.u.ux, state.u.uy] = hero;
+    // A carried hero has not stepped from anywhere: the previous position
+    // is the new one (the worked example's Livesnap record has it so).
+    if (hero) [state.u.ux, state.u.uy, state.u.ux0, state.u.uy0] = [...hero, ...hero];
     for (const trap of level.traps) {
         const at = shift(trap.tx, trap.ty);
         if (at) [trap.tx, trap.ty] = at;
@@ -180,11 +182,27 @@ function commit(state, moves) {
         const at = door && shift(door.x, door.y);
         if (at) [door.x, door.y] = at;
     }
+    // An exclusion zone moves square by square: each of its rows becomes
+    // one zone per run of squares its squares land on, row by row, in the
+    // zone's place in the list (as the reference exports them).
+    const zones = [];
     for (let zone = state.exclusion_zones; zone; zone = zone.next) {
-        const from = shift(zone.lx, zone.ly);
-        const to = shift(zone.hx, zone.hy);
-        if (from && to) [zone.lx, zone.ly, zone.hx, zone.hy] = [...from, ...to];
+        for (let y = zone.ly; y <= zone.hy; y++) {
+            const rows = new Map();
+            for (let x = zone.lx; x <= zone.hx; x++) {
+                const [nx, ny] = shift(x, y) ?? [x, y];
+                rows.set(ny, [...(rows.get(ny) ?? []), nx]);
+            }
+            for (const [ny, xs] of [...rows].sort((a, b) => a[0] - b[0])) {
+                xs.sort((a, b) => a - b);
+                xs.forEach((x, i) => {
+                    if (i && x === xs[i - 1] + 1) zones.at(-1).hx = x;
+                    else zones.push({ ...zone, lx: x, hx: x, ly: ny, hy: ny });
+                });
+            }
+        }
     }
+    state.exclusion_zones = zones.reduceRight((next, zone) => ({ ...zone, next }), null);
     if (state.gt?.timer_base) note_unported('API.md permuteRectangles ice-melt timers');
 }
 

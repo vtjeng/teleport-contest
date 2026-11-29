@@ -207,6 +207,7 @@ import {
     Poison_resistance, Shock_resistance,
 } from './youprop.js';
 import { sync_impossible } from './source_steps.js';
+import { monster_attack_allowed } from './extension_api.js';
 
 // Note: C's table is column first while the screen is row first.  These are
 // the cmap indices for S_expl_tl through S_expl_br in C's explosion[3][3].
@@ -586,12 +587,17 @@ export async function explode(
                         && type >= 0) uhurt = 0;
                 } else if (insideEngulfer) continue;
 
+                // phase2/extensions/API.md, `attack_monster` "magic:blast":
+                // a module monster that evades it is not hurt; the floor is.
+                const target = targetAt(xx, yy, state);
+                const evaded = target
+                    && !await monster_attack_allowed(target, 'magic:blast', false, state);
                 if (!(state.u?.uswallow && !state.context?.mon_moving)) {
                     await zap_over_floor(xx, yy, type, shopdamage,
                         false, explodingWandTyp, state, random, env);
                 }
                 const monster = targetAt(xx, yy, state);
-                if (!monster) continue;
+                if (!monster || (evaded && monster === target)) continue;
 
                 if (doHallu) {
                     str = hallucinatoryExplosion(state, env);

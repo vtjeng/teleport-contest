@@ -86,6 +86,7 @@ import {
     LEAVESTATUE,
     is_pit,
     ismnum,
+    ismnum_or_module,
     LL_CONDUCT,
     LL_ACHIEVE,
     LL_UMONST,
@@ -774,6 +775,7 @@ import {
     wieldMonsterItemAgainstMonster,
 } from './unported_monster_actions.js';
 import { sync_impossible } from './source_steps.js';
+import { monster_hook } from './extension_api.js';
 
 // movemon()'s callees default to the functions C calls; a caller may replace
 // any of them.
@@ -1626,7 +1628,7 @@ export async function m_consume_obj(mtmp, otmp, rawEnv = {}) {
     // contents' species there, or a non-index value such as NON_PM.
     const ofood = otmp.otyp === CORPSE || otmp.otyp === EGG
         || otmp.otyp === TIN;
-    const foodSpecies = ofood && ismnum(otmp.corpsenm)
+    const foodSpecies = ofood && ismnum_or_module(otmp.corpsenm, state)
         ? state.mons?.[otmp.corpsenm] : null;
     const poly = ofood && otmp.corpsenm >= LOW_PM
         && (pm_to_cham(otmp.corpsenm, state) !== NON_PM
@@ -1786,7 +1788,9 @@ export async function meatobj(mtmp, rawEnv = {}) {
     let obj = state.level?.objects?.[mtmp.mx]?.[mtmp.my] ?? null;
     while (obj) {
         let nextObj = obj.nexthere;
-        if (is_mines_prize(obj, state) || is_soko_prize(obj, state)) {
+        if (is_mines_prize(obj, state) || is_soko_prize(obj, state)
+            // phase2/extensions/API.md, `fixed`: nor a fixture.
+            || state.objects[obj.otyp]?.mod?.fixed) {
             obj = nextObj;
             continue;
         }
@@ -1814,7 +1818,7 @@ export async function meatobj(mtmp, rawEnv = {}) {
         }
 
         const stoning = obj.otyp === CORPSE
-            && ismnum(obj.corpsenm)
+            && ismnum_or_module(obj.corpsenm, state)
             && flesh_petrifies(state.mons[obj.corpsenm]);
         const engulf = !isOrganic(obj, state)
             || obj_resists(obj, 5, 95, rawEnv)
@@ -5128,7 +5132,18 @@ export function mlifesaver(mtmp, state) {
 // canonical m_useup() and pet wary_dog() paths are asynchronous.
 async function lifesaved_monster(mtmp, state, env) {
     const lifesave = mlifesaver(mtmp, state);
-    if (!lifesave) return;
+    if (!lifesave) {
+        // phase2/extensions/API.md, `monster_lifesave`: where C does
+        // nothing, a listener's true saves the monster, with no message
+        // and no genocide check.
+        if (await monster_hook('monster_lifesave', mtmp, {}, state) === true) {
+            mtmp.mcanmove = 1;
+            mtmp.mfrozen = 0;
+            set_mon_min_mhpmax(mtmp, 10);
+            mtmp.mhp = mtmp.mhpmax;
+        }
+        return;
+    }
 
     const message = env.message ?? ttyPline;
     if (cansee(mtmp.mx, mtmp.my, state)) {
@@ -6091,6 +6106,8 @@ export async function monkilled(mdef, fltxt, how, state = game, env = {}) {
         if (rxt)
             await message(`May ${noit_mon_nam(mdef, state, env)} ${rxt} in peace.`, state, env);
     }
+    // API.md, `monster_killed`: a death the hero did not cause.
+    await monster_hook('monster_killed', mdef, { how: 'other' }, state);
 }
 
 // C ref: mon.c killed() (3469-3473).
@@ -6427,6 +6444,8 @@ export async function xkilled(mtmp, xkill_flags, state = game, env = {}) {
 
     /* "malign was already adjusted for u.ualign.type and randomization" */
     adjalign(mtmp.malign, state);
+    // API.md, `monster_killed`: the hero's kill, once it is complete.
+    await monster_hook('monster_killed', mtmp, { how: 'hero' }, state);
 }
 
 // C ref: mon.c mon_to_stone() (3748-3764). Only a golem can be changed by

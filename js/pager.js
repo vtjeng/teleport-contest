@@ -297,6 +297,7 @@ import {
 import { dungeon_at } from './dungeon_table.js';
 import { impossible } from './pline.js';
 import { sync_impossible } from './source_steps.js';
+import { extension_runtime, extension_water_name } from './extensions.js';
 
 export const WHAT_IS_A_LOCATION = 'a monster, object or location';
 
@@ -1162,7 +1163,7 @@ export function waterbody_name(x, y, state = game, env = {}) {
         if (on_level(level, state.juiblex_level)) return 'swamp';
         if (state.urole?.mnum === PM_SAMURAI
             && on_level(level, state.qstart_level)) return 'pond';
-        return 'moat';
+        return extension_water_name(x, y, state) ?? 'moat';
     }
     if (typ === WATER) {
         return on_level(state.u?.uz, state.water_level)
@@ -2433,9 +2434,14 @@ const HELP_MENU_SOURCE = Object.freeze([
 ]);
 
 export function helpMenuItems(state = game) {
+    // phase2/extensions/API.md, `export const notices`: the enabled
+    // modules' notices follow the license, in load order.
+    const notices = (extension_runtime(state)?.notices ?? [])
+        .map((notice, i) => ({ value: `notice:${i}`, label: notice.title }));
     return HELP_MENU_SOURCE
         .filter((item) => !(item.debug && !state.wizard)
             && !(item.value === 13 && state.sysopt?.hideusage))
+        .flatMap((item) => (item.value === 14 ? [item, ...notices] : [item]))
         .map((item, visibleIndex) => ({
             value: item.value,
             selector: String.fromCharCode('a'.charCodeAt(0) + visibleIndex),
@@ -2526,6 +2532,15 @@ export async function dohelp(state = game) {
     }
     if (choice === 14) {
         await dispfile_license(state);
+        return ECMD_OK;
+    }
+    if (String(choice).startsWith('notice:')) {
+        // Shown as display_file() shows the license, a line per line.
+        const { text } = extension_runtime(state).notices[Number(choice.slice(7))];
+        await emitQueuedNotices(state);
+        clearTtyMessageWindow(state);
+        await displayTtyTextWindow(state, text.replace(/\n$/, '').split('\n')
+            .map((line) => ({ text: line })));
         return ECMD_OK;
     }
     if (choice === 15) {

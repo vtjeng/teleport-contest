@@ -816,6 +816,12 @@ export async function tty_yn_function(query, resp, def, state = game, selector =
     if (resp === null) {
         q = await readchar(state);
         while (q === 0x3F && selector) {
+            // The `?` answers the prompt as far as message history goes:
+            // "... [ynaq] ?" is recalled, then the prompt asked again
+            // (phase2/extensions/API.md's worked example records it so).
+            setToplinesDirectly(`${prompt}?`, state);
+            remember_topl(state);
+            setToplinesDirectly('', state);
             await selector(state);
             q = await readchar(state);
         }

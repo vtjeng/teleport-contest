@@ -330,6 +330,7 @@ import {
 // hoisted function declarations, which an ES module cycle initializes before
 // either module body runs.
 import { buzzmu, castmu } from './mcastu.js';
+import { is_module_monster, monster_hook } from './extension_api.js';
 
 // C ref: mhitu.c u_slow_down() (163-171).  The self-zap and monster-action
 // callers share this owner: HFast is cleared in one operation, leaving any
@@ -1806,6 +1807,13 @@ export async function mattacku(monster, rawEnv = {}) {
             || (state.gs?.skipdrin && mattk.aatyp === M.AT_TENT
                 && mattk.adtyp === M.AD_DRIN)) {
             continue;
+        }
+        // phase2/extensions/API.md, `monster_attack_hero`: each attack
+        // slot of a module-owned monster; a false skips the slot.
+        if (mattk.aatyp !== M.AT_NONE && is_module_monster(monster)) {
+            if (await monster_hook('monster_attack_hero', monster, { slot: i + 1 }, state) === false)
+                continue;
+            if (monster.mhp < 1) return 1;
         }
 
         switch (mattk.aatyp) {

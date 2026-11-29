@@ -486,6 +486,7 @@ import {
     Stone_resistance, Stunned, Wwalking, Punished,
 } from './youprop.js';
 import { impossible } from './pline.js';
+import { extension_water_support_at, monster_attack_allowed } from './extension_api.js';
 
 
 // C ref: dothrow.c walk_path() (656-735). The callback sees every map cell
@@ -1000,7 +1001,9 @@ export async function hurtle_step(arg, x, y) {
 
     if (is_pool(x, y, state) && !state.u.uinwater) {
         if (state.level.at(x, y).typ === WATER
-            || !(Levitation(state.u) || Flying(state.u) || Wwalking(state))) {
+            || !(Levitation(state.u) || Flying(state.u) || Wwalking(state)
+                // phase2/extensions/API.md, `level.floatState`.
+                || extension_water_support_at(x, y, state))) {
             state.multi = 0;
             await drown(state);
             return false;
@@ -3094,9 +3097,11 @@ export async function thitmonst(mon, obj, state = game, rawEnv = {}) {
                     state.u.uconduct.weaphit ?? 0,
                 ) + 1;
             }
-            const alive = await hmon(
-                mon, obj, hmode, dieroll, state, operationEnv,
-            );
+            // phase2/extensions/API.md, `attack_monster` "projectile" for
+            // an applied polearm: a refused hit does no damage.
+            const alive = (hmode === HMON_APPLIED
+                && !await monster_attack_allowed(mon, 'projectile', false, state))
+                || await hmon(mon, obj, hmode, dieroll, state, operationEnv);
             if (alive && mon.wormno)
                 await cutworm(
                     mon,
@@ -3151,6 +3156,8 @@ export async function thitmonst(mon, obj, state = game, rawEnv = {}) {
         return 1;
     } else if (obj.oclass === POTION_CLASS
                && (guaranteedHit || dex > random.rnd(25))) {
+        // API.md, `attack_monster` "projectile": a refused potion misses.
+        if (!await monster_attack_allowed(mon, 'projectile', false, state)) return 0;
         // dothrow.c:2264 discards the result, but potionhit owns both target
         // effects and the potion's object lifetime.
         await potionhit(mon, obj, POTHIT_HERO_THROW, operationEnv);
