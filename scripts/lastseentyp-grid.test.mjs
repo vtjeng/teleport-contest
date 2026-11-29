@@ -18,6 +18,7 @@ const OWNERS = {
     'dungeon.js': [2, 'lastseentyp_grid() and init_mapseen()'],
     'restore.js': [2, 'getlev() and the hero level of dorecover()'],
     'bones.js': [1, 'getbones()\'s getlev()'],
+    'livesnap_import.js': [1, 'installCurrent(), the Livesnap import\'s getlev() of the hero level'],
 };
 
 export function scan(file, source) {

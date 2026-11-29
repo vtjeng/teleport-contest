@@ -35,11 +35,12 @@ const JS_DIR = join(ROOT, 'js');
 // the enabled status conditions in botl.c, and the menu command aliases in
 // gm.mapped_menu_cmds and gm.mapped_menu_op (options.c add_menu_cmd_alias()).
 // Lower a count when uses go away. status_conditions 19 with the Livesnap
-// export's read (js/livesnap.js presentationDocument(), 29 November 2026).
+// export's read (js/livesnap.js presentationDocument(), 29 November 2026),
+// 20 with the import's write (js/livesnap_import.js restoreDisplayOptions()).
 const PORT_ONLY_MEMBERS = {
     mapped_menu_cmds: 7,
     mapped_menu_op: 6,
-    status_conditions: 19,
+    status_conditions: 20,
     status_hilites: 16,
 };
 

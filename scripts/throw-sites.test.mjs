@@ -43,8 +43,10 @@ const CLASSES = new Set(['panic', 'lua-error', 'guard', 'invariant', 'unported']
 // js/extension_permute.js and js/extensions.js (API.md's refusals of a
 // module's arguments and its host configuration and saves) and js/undo.js
 // (undo-history invariants); sp_lev_object.js normalizeSpecification()'s
-// throw went with the dat/Tou-strt.lua port.
-const LIST_PINS = { entries: 669, sites: 673 };
+// throw went with the dat/Tou-strt.lua port. 674 under 670 keys with the
+// Livesnap import's refusal of a record whose module identities differ from
+// the configured modules (js/livesnap_import.js, phase2/README.md).
+const LIST_PINS = { entries: 670, sites: 674 };
 
 test('every throw in js/ is on the list with a class and a reason', () => {
     const current = scanThrowSites(readJsSources());

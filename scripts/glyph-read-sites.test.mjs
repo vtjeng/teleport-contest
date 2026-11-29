@@ -151,6 +151,10 @@ const SITES = [
     // phase2/extensions/API.md api.map.getmap(), "matching nhlua.c
     // nhl_getmap": its glyph is levl[x][y].glyph.
     ['extension_api.js', 'getmap', 'remembered', 1, ['nhlua.c nhl_getmap']],
+    // API.md api.map.reflect(), which C has no function for.
+    ['extension_api.js', 'reflect', 'remembered', 1, [],
+        'API.md reflect: until the target is next drawn, its base is the '
+        + 'remembered map glyph there'],
     // API.md api.map.permuteRectangles(), which C has no function for: each
     // image is what its squares show when the slide starts, and a square a
     // frame vacates outside the image footprints shows the remembered glyph.
@@ -190,6 +194,16 @@ const SITES = [
         'Livesnap PresentationDocument.drawnGlyphs, from gg.gbuf'],
     ['livesnap.js', 'presentationDocument', 'remembered', 1, [],
         'Livesnap drawnGlyphs compares each drawn glyph with rm.glyph'],
+    // Livesnap import, the reverse of the export: C restores rm.glyph with
+    // the whole struct rm and saves no drawn glyph.
+    ['livesnap_import.js', 'buildLevel', 'remembered', 2, [],
+        'Livesnap CellMemoryColumns.rememberedGlyph into rm.glyph, and the '
+        + 'copy redraw() puts back after its newsym() calls'],
+    ['livesnap_import.js', 'redraw', 'drawn', 1, [],
+        'Livesnap PresentationDocument.drawnGlyphs, drawn where gg.gbuf differs'],
+    ['livesnap_import.js', 'redraw', 'remembered', 2, [],
+        'puts back the saved rm.glyph and falls back to it where drawnGlyphs '
+        + 'lists no square'],
     ['lock.js', 'doclose', 'remembered', 2, ['lock.c doclose']],
     ['mkmaze.js', 'resetAirLocation', 'remembered', 1, [],
         'mkmaze.c assigns a whole struct rm (water_pos, air_pos at '
@@ -324,7 +338,9 @@ test('the exception counts are the ones last reviewed', () => {
     // snapshot helpers in js/startup_a11y.js, the Livesnap export's
     // three reads in js/livesnap.js, and js/extension_permute.js's two
     // reads for the permuteRectangles() slide, which no C function does.
-    assert.equal(SITES.filter((row) => row[4].length === 0).length, 11);
+    // 15 with js/extension_api.js reflect() and the Livesnap import's three
+    // rows in js/livesnap_import.js (29 November 2026).
+    assert.equal(SITES.filter((row) => row[4].length === 0).length, 15);
 });
 
 test('the scan finds the access however it is spelled', () => {

@@ -149,6 +149,11 @@ const ROOM_SLOT_WRITES = {
     'mkroom.js': [
         'let sidx = tmproom.roomnoidx - (MAXNROFROOMS + 1);',
     ],
+    // buildLevel(): a Livesnap record's room:<n> id names the room's slot
+    // (phase2/state/FIELDS.md 8.3).
+    'livesnap_import.js': [
+        'roomnoidx: unroom(id),',
+    ],
 };
 
 // A search of a room array for a room: rooms, subrooms or sbrooms, with
@@ -193,8 +198,9 @@ test('only ROOM_INDEX() turns a room into its slot', () => {
 
 test('ROOM_SLOT_WRITES holds the pinned number of lines', () => {
     // 5 lines on 19 November 2026: add_room(), add_subroom(), the two
-    // sort_rooms() lines and rest_room().
-    const PINNED_SLOT_WRITES = 5;
+    // sort_rooms() lines and rest_room(). 6 with the Livesnap import's
+    // buildLevel() (29 November 2026).
+    const PINNED_SLOT_WRITES = 6;
     assertExceptionCount(Object.values(ROOM_SLOT_WRITES).flat().length,
         PINNED_SLOT_WRITES, {
             what: 'ROOM_SLOT_WRITES lines',

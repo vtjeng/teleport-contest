@@ -38,6 +38,9 @@ import {
 } from './extensions.js';
 import { GameMap } from './game.js';
 import { messageWindow } from './tty_message.js';
+import { setToplinesViaUpdateTopl } from './topl.js';
+import { dungeon_at } from './dungeon_table.js';
+import { lcase, utf8Text } from './hacklib.js';
 import { init_mapseen, ledger_to_dlev, ledger_to_dnum, level_info } from './dungeon.js';
 import { init_oclass_probs } from './o_init.js';
 import { adj_erinys } from './mon.js';
@@ -45,7 +48,7 @@ import { set_uasmon } from './polyself.js';
 import { reset_glyphmap } from './display_glyphmap.js';
 import { init_vision_globals, vision_reset, vision_recalc_async } from './vision.js';
 import {
-    bot, docrt, flush_screen, map_glyphinfo, remembered_glyph_from_presentation, show_glyph_cell,
+    bot, docrt, flush_screen, installLevel, map_glyphinfo, remembered_glyph_from_presentation, show_glyph_cell,
 } from './display.js';
 import { cliparound } from './wintty.js';
 import { phase_of_the_moon, friday_13th, getnow } from './calendar.js';
@@ -421,7 +424,10 @@ function monsterExtra(r, mon, x, away) {
     const state = r.state;
     const extra = () => (mon.mextra ??= {});
     const back = away ?? 0;
-    if (x.givenName) extra().mgivenname = x.givenName;
+    if (x.givenName) {
+        extra();
+        mon.mextra.mgivenname = x.givenName;
+    }
     if (x.vaultGuard) {
         const g = x.vaultGuard;
         extra().egd = { parentmid: mon.m_id, fcbeg: g.restoreCursor, fcend: g.constructedLength,
@@ -593,11 +599,10 @@ function restoreHero(r, h, player) {
     const pr = h.prayer;
     Object.assign(u, { ugangr: pr.godAnger, ugifts: pr.artifactGifts, ublessed: pr.blessing,
         ublesscnt: pr.blessingCooldown, uinvulnerable: pr.invulnerable, udg_cnt: pr.demigodTurns });
-    const rm = h.rooms;
-    Object.assign(u, { urooms: roomString(rm.currentRooms), urooms0: roomString(rm.previousRooms),
-        uentered: roomString(rm.enteredRooms), ushops: roomString(rm.currentShops),
-        ushops0: roomString(rm.previousShops), ushops_entered: roomString(rm.enteredShops),
-        ushops_left: roomString(rm.leftShops) });
+    Object.assign(u, { urooms: roomString(h.rooms.currentRooms), urooms0: roomString(h.rooms.previousRooms),
+        uentered: roomString(h.rooms.enteredRooms), ushops: roomString(h.rooms.currentShops),
+        ushops0: roomString(h.rooms.previousShops), ushops_entered: roomString(h.rooms.enteredShops),
+        ushops_left: roomString(h.rooms.leftShops) });
     u.utrap = h.trap.remainingTurns;
     u.utraptype = at(X.HERO_TRAP, h.trap.kind);
     Object.assign(u, { uswallow: h.swallowing.active, uswldtim: h.swallowing.swallowedTurns,
@@ -747,7 +752,7 @@ function restoreContext(r, cc, moves) {
     s.go.oldcap = ix('burden', cc.lastReportedBurden);
     s.lastinvnr = cc.inventoryLetterCursor;
     if (cc.rememberedTravelTarget) s.iflags.travelcc = pt(cc.rememberedTravelTarget);
-    s.gb.bhitpos = pt(cc.lastHitPosition);
+    [s.gb.bhitpos.x, s.gb.bhitpos.y] = cc.lastHitPosition;
     if (cc.lastMonsterCorpseDestroyed) s.gd.disintegested = true;
     const landing = cc.extensions[X.TRANSFER_LANDING];
     if (landing) s.extensions.transferAt = [...landing.at];
@@ -793,7 +798,7 @@ function restoreHistory(state, h) {
     h.messages.forEach((m, i) => {
         cw.data[i] = m.text;
         // topl.c remember_topl(): the allocation, padded to eight bytes.
-        const bytes = new TextEncoder().encode(m.text).length + 1;
+        const bytes = utf8Text(m.text).length + 1;
         cw.datlen[i] = bytes + (8 - (bytes & 7));
         cw.moves[i] = m.move == null ? null : num(m.move);
     });
@@ -801,8 +806,9 @@ function restoreHistory(state, h) {
     // then that oldest message's.
     cw.maxrow = h.oldestAtNextWrite ? 0 : h.messages.length % rows;
     cw.maxcol = (cw.maxrow - h.messageRecallOffset + rows) % rows;
-    state._ttyToplines = h.pendingMessage?.text ?? '';
-    if (h.pendingMessage) state._ttyToplinesMove = h.pendingMessage.move == null ? null : num(h.pendingMessage.move);
+    // gt.toplines as topl.c update_topl() left it (FIELDS 12.2).
+    const pm = h.pendingMessage;
+    setToplinesViaUpdateTopl(pm?.text ?? '', state, !pm ? state._ttyToplinesMove : pm.move == null ? null : num(pm.move));
     state._ttyPreviousMessage = h.repeatSuppressionMessage;
     state.iflags.last_msg = at(X.MESSAGE_KIND, h.lastMessageKind);
     state.gl.last_hider = idNumber(h.lastHidingMonster);
@@ -840,7 +846,7 @@ function restoreDungeon(state, d, levelIds) {
     };
     const dnum = new Map(state.dungeons.slice(0, state.n_dgns).map((x, i) => [x.dname, i]));
     for (const [name, rec] of Object.entries(d.dungeons)) {
-        const dg = state.dungeons[dnum.get(name)];
+        const dg = dungeon_at(dnum.get(name), state);
         Object.assign(dg, { dname: rec.displayName, proto: rec.prototype, boneid: rec.bonesKey,
             fill_lvl: rec.fillLevel, themerms: rec.themedRooms, entry_lev: rec.entryLevelNumber,
             dunlev_ureached: rec.reachedLevelNumber, num_dunlevs: rec.levelCount,
@@ -1061,9 +1067,12 @@ function buildLevel(r, doc, current) {
     level.doors = doc.doors.map(pt);
     level.doorindex = level.doors.length;
     // Rooms (FIELDS 8.3): rooms[] slots, then subrooms by their room id.
-    const rooms = new Map(doc.roomOrder.map((id) => [id, { ...zeroRoomFields(), roomnoidx: unroom(id) }]));
-    for (const [id, room] of rooms) {
-        const rec = doc.rooms[id];
+    const rooms = new Map(doc.roomOrder.map((id) => [id, {
+        ...zeroRoomFields(),
+        roomnoidx: unroom(id),
+    }]));
+    for (const [id, rec] of Object.entries(doc.rooms)) {
+        const room = rooms.get(id);
         const b = rec.bounds;
         Object.assign(room, { lx: b.lowX, hx: b.highX, ly: b.lowY, hy: b.highY,
             rtype: ix('roomType', rec.type), orig_rtype: ix('roomType', rec.originalType),
@@ -1103,7 +1112,7 @@ function buildLevel(r, doc, current) {
         if (offset) eng.actual_text_offset = offset;
         // engrave.c make_engr_at()'s allocation, which #stats reports: three
         // texts the size of the longer one.
-        eng.engr_szeach = Math.max(...eng.engr_txt.map((t) => new TextEncoder().encode(t).length)) + 1;
+        eng.engr_szeach = Math.max(...eng.engr_txt.map((t) => utf8Text(t).length)) + 1;
         eng.engr_alloc = eng.engr_szeach * 3;
         return eng;
     }), 'nxt_engr');
@@ -1193,7 +1202,7 @@ function zeroRoomFields() {
 
 // The current level's pieces go on `state`, as getlev() leaves them.
 function installCurrent(state, snap) {
-    state.level = snap.level;
+    installLevel(snap.level, state);
     state.lastseentyp = snap.lastseentyp;
     state.stairs = snap.stairs;
     state.head_engr = snap.head_engr;
@@ -1428,9 +1437,8 @@ function restoreDisplayOptions(state, p) {
         use_menu_color: d.useMenuColor, toptenwin: d.topScoresWindow });
     i.menu_headings = { ...i.menu_headings, color: at(X.MENU_COLORS, d.menuHeadingColor, 8),
         attr: Number(attr.get(d.menuHeadingAttribute) ?? 7) };
-    if (i.status_conditions) {
-        for (const c of X.CONDITIONS) i.status_conditions[c.toLowerCase()] = d.statusConditions.includes(c);
-    }
+    // js/options.js parseNethackrc() makes status_conditions for every game.
+    for (const c of X.CONDITIONS) i.status_conditions[lcase(c)] = d.statusConditions.includes(c);
 }
 
 // Presentation (FIELDS 14): docrt(), then the glyphs the record says the

@@ -4013,6 +4013,12 @@
       "class": "invariant",
       "c": null,
       "reason": "An undo-history invariant with no C counterpart: target() picks only kept points."
+    },
+    "js/livesnap_import.js | import_livesnap | 'the record\\'s module identities differ from the configured ": {
+      "count": 1,
+      "class": "invariant",
+      "c": null,
+      "reason": "phase2/README.md: importLivesnap() \"must refuse (throw) a record unless its modules are configured in config, in the same order, with the same bytes and identities\"."
     }
   }
 }

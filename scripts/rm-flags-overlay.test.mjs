@@ -35,7 +35,8 @@ function fieldPattern(field) {
 // "looted" wish prefix), which js/objnam_readobjnam.js keeps as `d.looted`
 // and initializes in the descriptor literal. A Livesnap stair record
 // (phase2/state/FIELDS.md 9.3, Stairway) has a `ladder` field, which
-// js/livesnap.js fills from the stairway's isladder.
+// js/livesnap.js fills from the stairway's isladder and
+// js/livesnap_import.js buildLevel() reads back into it.
 const ALLOWED = {
     looted: [
         { file: 'objnam_readobjnam.js', line: /\bd\.looted\b/u },
@@ -43,6 +44,7 @@ const ALLOWED = {
     ],
     ladder: [
         { file: 'livesnap.js', line: /\bladder: Boolean\(s\.isladder\)/u },
+        { file: 'livesnap_import.js', line: /\bst\.ladder\b/u },
     ],
 };
 
@@ -109,8 +111,9 @@ test('ALLOWED holds the pinned number of entries and sites', () => {
     // 2 entries covering 7 lines of js/objnam_readobjnam.js on 9f7e42e6
     // (8 November 2026): its descriptor's `looted` key and six `d.looted`
     // reads and writes. 3 and 8 with js/livesnap.js's Stairway `ladder`
-    // key (29 November 2026).
-    const PINS = { entries: 3, sites: 8 };
+    // key (29 November 2026), 4 and 10 with js/livesnap_import.js's two
+    // reads of it.
+    const PINS = { entries: 4, sites: 10 };
     assertExceptionCount(Object.values(ALLOWED).flat().length, PINS.entries, {
         what: 'ALLOWED entries',
         pin: 'PINS.entries in scripts/rm-flags-overlay.test.mjs',

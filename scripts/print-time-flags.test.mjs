@@ -155,13 +155,15 @@ test('reset_glyphmap() is called where C calls it', () => {
     // allmain.c:797, do.c:1838, options.c:7348 and 8983, restore.c:907 and
     // symbols.c:249. glyphmap_use_color() falls back to the option for a
     // state none of them reached, so a call lost here would go unnoticed
-    // until 'color' changed in play.
+    // until 'color' changed in play. The Livesnap import's deriveState()
+    // stands for the tail of restore.c dorecover(), the restore.c:907 call.
     assert.deepEqual(
         tally(sites(/\breset_glyphmap\(/u)
             .filter((entry) => !FUNCTION.test(entry.code))),
         {
             'allmain.js newgame_pre_mklev': 1,
             'do.js goto_level': 1,
+            'livesnap_import.js deriveState': 1,
             'options.js initoptions_finish': 1,
             'options.js reset_needed_visuals': 1,
             'restore.js dorestore': 1,
