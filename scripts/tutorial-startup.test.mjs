@@ -514,8 +514,8 @@ test('tutorial descriptor retains the complete source call sequence', async () =
         'random.rn1': 5,
         'random.rn2': 7,
         door: 12,
-        eckey: 38,
-        engraving: 51,
+        eckey: 39,
+        engraving: 52,
         level_flags: 1,
         level_init: 1,
         map: 1,
@@ -531,7 +531,7 @@ test('tutorial descriptor retains the complete source call sequence', async () =
     });
     assert.equal(
         descriptorDigest(log),
-        '35904f464e1dc07289c863ab0ac3df10424ae381e453523caefc125a4f3dcc88',
+        '4d62c89d6c888ae05346abafff2a657df34e38c7790ec5ac62e4adc8b2fd394b',
     );
 });
 
