@@ -170,11 +170,14 @@ const CONFIG_KEYS = new Set(['seed', 'datetime', 'tzOffset', 'nethackrc', 'jsMod
 
 // FIELDS.md section 4.1.1: a module's added object or monster type is valid
 // wherever its `like` base type is, which the schema cannot say; validate a
-// copy with every added key replaced by its `like` key.
+// copy with every added key replaced by its `like` key. An added artifact
+// has no `like`, but its key likewise "appears wherever the ruleset's own
+// key of that kind may", so it is validated as a native artifact key.
 function moduleTypesAsBase(bundle) {
     const modules = bundle?.parts?.global?.extensions?.['ai.mazesofmenace.phase2.modules.v1'];
     const like = new Map([...(modules?.objectTypes ?? []), ...(modules?.monsterTypes ?? [])]
         .map((t) => [t.key, t.like]));
+    for (const { key } of modules?.artifactTypes ?? []) like.set(key, SCHEMA.$defs.enum_artifact.enum[0]);
     if (!like.size) return bundle;
     const swap = (v) => (Array.isArray(v) ? v.map(swap)
         : typeOf(v) === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, swap(x)]))

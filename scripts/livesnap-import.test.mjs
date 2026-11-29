@@ -15,6 +15,8 @@ import { canonicalPresentation, canonicalRecord, diffRecords, strippedRecord } f
 import { kitModule } from './phase2-replay.mjs';
 import { observationDifference } from './livesnap-roundtrip.mjs';
 import { TRANSFORMS, transformRecord } from './livesnap-transform.mjs';
+import { QuendorGame } from './quendor-play.mjs';
+import { game } from '../js/gstate.js';
 
 const kit = (name) => JSON.parse(readFileSync(new URL(`../phase2/example/${name}`, import.meta.url), 'utf8'));
 const example = kit('session.json');
@@ -123,6 +125,33 @@ test('every encoding FIELDS.md permits resumes the kit saves as the reference do
             await session.close();
         }
     }
+});
+
+// FIELDS.md 4.1.1, "Added types": a module artifact's key `mod:<id>` stands
+// wherever a ruleset artifact key may, an object's `artifact` and
+// progress.artifacts among them. A wish in the Quendor maze for the locked
+// egg makes the module artifact quendor:egg_artifact; the record must name
+// it, and the imported egg must be that artifact, named as one.
+test('a module artifact keeps its key and its name through export and import', async () => {
+    const g = await QuendorGame.start('twisty-maze');
+    await g.keys('\x17locked The Jewel-Encrusted Egg\r');
+    await g.settle();
+    const record = await g.session.exportLivesnap();
+    const config = record.config;
+    await g.close();
+    const egg = Object.values(record.game.parts.global.entities.objects)
+        .find((o) => o.type === 'mod:quendor:jeweled_egg');
+    assert.equal(egg.artifact, 'mod:quendor:egg_artifact');
+    const saved = record.game.parts.global.progress;
+    assert.equal(saved.artifacts['mod:quendor:egg_artifact'].exists, true);
+    assert.deepEqual(saved.artifactDiscoveryOrder, ['mod:quendor:egg_artifact']);
+    const { session } = await importLivesnap(JSON.parse(JSON.stringify(record)), config);
+    const [shown] = await play(session, ['i']);
+    assert.ok(rows(shown.screen).some((r) => /e - the locked Jewel-Encrusted Egg/.test(r)), rows(shown.screen).join('\n'));
+    let held = null;
+    for (let o = game.invent; o; o = o.nobj) if (game.objects[o.otyp].mod_id === 'quendor:jeweled_egg') held = o;
+    assert.ok(held.oartifact > 0);
+    await session.close();
 });
 
 test('export, import and export again give the same record, and play goes on alike', async () => {
