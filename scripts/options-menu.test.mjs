@@ -6,6 +6,7 @@
 // and the differential is what keeps them honest. Its third segment covers
 // the "bind keys" count, which no configuration here moves.
 
+import { acknowledgeTopline } from './acknowledge-topline.mjs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
@@ -750,6 +751,7 @@ test('special option handlers preserve C choice order and state fields',
     async () => {
         async function runHandler(name, selected) {
             const state = await startConfiguredGame(STOCK);
+            acknowledgeTopline(state);
             const optionIndex = allopt.findIndex(
                 (option) => option.name === name,
             );
