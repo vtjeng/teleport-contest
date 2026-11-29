@@ -192,7 +192,6 @@ import {
     look_here,
     money_cnt,
     nxtobj,
-    obj_here,
     obj_extract_self,
     obfree,
     preflight_addinv_sequence,
@@ -1109,6 +1108,8 @@ export function autopick_testobj(otmp, calc_costly, state = game) {
     // An unpaid object on a costly square is never autopicked, including when
     // one of the lost-object options would otherwise override the filters.
     if (autopickCostly && !otmp.no_charge) return false;
+    // or if it's in use, such as a bag of holding blowing up
+    if (otmp.in_use) return false;
 
     // pickup_thrown/pickup_stolen/nopick_dropped override pickup_types and
     // exceptions, in this order, exactly as pickup.c does.
@@ -3136,6 +3137,8 @@ async function in_container(obj, state) {
         );
         if (wasUnpaid)
             await addtobill(obj, false, false, true, state);
+        // Keep the bag where it is until it's used up below.
+        state.gc.current_container.in_use = 1;
         if (obj.otyp === BAG_OF_HOLDING)
             await do_boh_explosion(
                 obj,
@@ -3156,16 +3159,10 @@ async function in_container(obj, state) {
         }
         await do_boh_explosion(state.gc.current_container, floor_container,
             state);
-        // pickup.c:2686-2691 looks for a floor container at the hero's
-        // square, where doloot_core() found it.
+        // The blast may have moved the hero off the bag's spot.
         if (!floor_container) {
             await useup(state.gc.current_container, { state });
-        } else if (obj_here(
-            state.gc.current_container,
-            state.u.ux,
-            state.u.uy,
-            state,
-        )) {
+        } else if (state.gc.current_container.where === OBJ_FLOOR) {
             await useupf(
                 state.gc.current_container,
                 state.gc.current_container.quan,
@@ -4172,6 +4169,8 @@ async function tipcontainer(box, state) {
                     + `by a magical explosion!`,
                     state,
                 );
+                /* keep the bag until it's used up below */
+                targetbox.in_use = 1;
                 if (otmp.otyp === BAG_OF_HOLDING)
                     await do_boh_explosion(otmp, !srcheld, state);
                 obfree(otmp, null, { state });
