@@ -4602,7 +4602,8 @@ export function see_monsters(state = game, env = {}) {
     });
     const scan = (first) => {
         for (let mon = first; mon; mon = mon.nmon) {
-            if (mon.mhp < 1) continue; /* DEADMONSTER() */
+            /* DEADMONSTER() || PARKEDMONSTER(), a vault guard parked at 0,0 */
+            if (mon.mhp < 1 || (mon.isgd && mon.mx === 0)) continue;
             if ((mon.mstate & MON_STILL_ARRIVING) !== 0) continue;
             if (newsymReportsOffMap(mon.mx, mon.my)) {
                 // A vault guard parked at <0,0> by vault.c parkguard() stays
@@ -4977,6 +4978,7 @@ export async function tmp_at(x, y, state = game) {
         throw new Error('tmp_at: tglyph not initialized');
     }
     const tglyph = stack[0];
+    let suppress_show = false;
 
     switch (x) {
     case DISP_CHANGE:
@@ -4994,19 +4996,28 @@ export async function tmp_at(x, y, state = game) {
                 // display.c:1247-1258. Retrace the tether one square at a
                 // time, repainting the glyph behind the missile before the
                 // final cleanup erases the saved path.
+                // f08b2abe tracks shown_on_map[] so that squares the hero
+                // cannot see are neither drawn nor erased.
                 for (let i = tglyph.saved.length - 1; i > 0; i--) {
                     const current = tglyph.saved[i];
                     const previous = tglyph.saved[i - 1];
-                    await newsym_async(current.x, current.y);
-                    await printQueued(show_glyph_cell(
-                        previous.x, previous.y, tglyph.glyph,
-                    ));
-                    await flush_screen(0);
-                    await nh_delay_output(state);
+                    if (current.shown) {
+                        await newsym_async(current.x, current.y);
+                        current.shown = false;
+                    }
+                    if (cansee(previous.x, previous.y, state)) {
+                        previous.shown = true;
+                        await printQueued(show_glyph_cell(
+                            previous.x, previous.y, tglyph.glyph,
+                        ));
+                        await flush_screen(0);
+                        await nh_delay_output(state);
+                    }
                 }
                 tglyph.saved.length = 1;
             }
-            for (const spot of tglyph.saved) await newsym_async(spot.x, spot.y);
+            for (const spot of tglyph.saved)
+                if (spot.shown) await newsym_async(spot.x, spot.y);
         } else { /* DISP_FLASH or DISP_ALWAYS */
             if (tglyph.saved.length) /* been called at least once */
                 await newsym_async(tglyph.saved[0].x, tglyph.saved[0].y);
@@ -5027,12 +5038,19 @@ export async function tmp_at(x, y, state = game) {
                 break; /* too many locations */
             if (tglyph.saved.length) {
                 const prev = tglyph.saved[tglyph.saved.length - 1];
-                await printQueued(show_glyph_cell(
-                    prev.x, prev.y, tether_glyph(prev.x, prev.y, state),
-                ));
+                prev.shown = cansee(prev.x, prev.y, state);
+                if (prev.shown) {
+                    await printQueued(show_glyph_cell(
+                        prev.x, prev.y, tether_glyph(prev.x, prev.y, state),
+                    ));
+                } else {
+                    suppress_show = true;
+                }
             }
             /* save pos for later use or erasure */
-            tglyph.saved.push({ x, y });
+            const shown = cansee(x, y, state);
+            if (!shown) suppress_show = true;
+            tglyph.saved.push({ x, y, shown });
         } else { /* DISP_FLASH/ALWAYS */
             if (tglyph.saved.length) {
                 /* not first call, so reset previous pos */
@@ -5043,7 +5061,8 @@ export async function tmp_at(x, y, state = game) {
             tglyph.saved.push({ x, y });
         }
 
-        await printQueued(show_glyph_cell(x, y, tglyph.glyph)); /* show it */
+        if (!suppress_show)
+            await printQueued(show_glyph_cell(x, y, tglyph.glyph)); /* show it */
         await flush_screen(0);               /* make sure it shows up */
         break;
     }
