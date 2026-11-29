@@ -159,3 +159,26 @@ test('an import lays the command table out by the record\'s number_pad (FIELDS 4
     assert.doesNotMatch(after.screen.cells[0].map((c) => c.ch).join(''), /Unknown command/);
     assert.equal(again.game.parts.global.hero.position[0], x - 1);
 });
+
+test('a level loaded from bones lists its subrooms (FIELDS 8.1 roomOrder)', async () => {
+    // recordings/bones.c/bones-artifact-recorded-on-restore: the second game
+    // loads a bones level whose first room has a subroom, which the export
+    // must find through that room, not through state.subrooms.
+    const session = JSON.parse(readFileSync(new URL(
+        '../recordings/bones.c/bones-artifact-recorded-on-restore.session.json', import.meta.url), 'utf8'));
+    const storage = memoryStorage();
+    let checked = 0;
+    for (const segment of session.segments) {
+        const { session: game, observation } = await createSession(launchConfig(segment), { storage });
+        let o = observation;
+        for (const key of recordedInputCodes(segment.moves)) {
+            if (o.phase === 'terminal') break;
+            o = await game.step(key);
+            if (o.phase !== 'command') continue;
+            assert.deepEqual(validateRecord(await game.exportLivesnap()), []);
+            checked++;
+        }
+        await game.close();
+    }
+    assert.ok(checked > 0);
+});
