@@ -3591,9 +3591,11 @@ async function doloot_core(state) {
             for (let cobj = state.level.objects[cc.x][cc.y]; cobj;
                 cobj = cobj.nexthere) {
                 if (isContainer(cobj)) {
+                    const glyphInfo = obj_to_glyph(cobj, state);
                     items.push({
                         label: donameFresh(cobj, state),
                         value: cobj,
+                        glyphInfo,
                     });
                 }
             }
@@ -3928,16 +3930,13 @@ async function tipcontainer_gettarget(box, state, onlyCount = false) {
                 || (otmp.olocked && otmp.lknown);
             if (looppass === 0) {
                 if (!exclude_it) count_tiptargets++;
-            } else if (exclude_it) {
-                // Indented, no selector, unselectable.
-                items.push({
-                    label: `    ${donameFresh(otmp, state)}`,
-                });
             } else {
+                // An excluded container is indented, with no selector.
+                const label = `${exclude_it ? '    ' : ''}${donameFresh(otmp, state)}`;
                 items.push({
-                    selector: otmp.invlet,
-                    label: donameFresh(otmp, state),
-                    value: otmp,
+                    ...(exclude_it ? {} : { selector: otmp.invlet, value: otmp }),
+                    label,
+                    glyphInfo: obj_to_glyph(otmp, state),
                 });
             }
         }
@@ -4249,7 +4248,8 @@ async function choose_tip_container_menu(state) {
         obj = obj.nexthere) {
         if (!isContainer(obj)) continue;
         ++count;
-        items.push({ label: donameFresh(obj, state), value: obj });
+        const glyphInfo = obj_to_glyph(obj, state);
+        items.push({ label: donameFresh(obj, state), value: obj, glyphInfo });
     }
 
     if (state.invent) {
