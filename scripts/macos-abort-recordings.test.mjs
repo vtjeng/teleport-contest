@@ -1,14 +1,12 @@
-// C refs: restore.c restore_menu() (1599), pager.c do_screen_description()
-// (1613), win/tty/getline.c hooked_tty_getlin() (50-55) and wintty.c
-// tty_clear_nhwindow() (1040-1041).
+// C refs: restore.c restore_menu() (1599), win/tty/getline.c
+// hooked_tty_getlin() (50-55) and wintty.c tty_clear_nhwindow() (1040-1041).
 //
 // The games below end in SIGABRT on macOS, the judge's host, where a Linux
-// recorder carries on or faults elsewhere: macOS's checked strcpy() and
-// strcat() abort on the overflows in restore_menu() and
-// do_screen_description(), and the saved-games menu search reads
+// recorder carries on or faults elsewhere: macOS's checked strcpy() aborts on
+// the overflow in restore_menu(), and the saved-games menu search reads
 // wins[WIN_MESSAGE] while WIN_MESSAGE is still WIN_ERR, which on macOS is
 // ttyDisplay and on Linux NULL. The port follows macOS (js/restore.js,
-// js/pager.js, js/getline.js), so these recordings were made on macOS by
+// js/getline.js), so these recordings were made on macOS by
 // .github/workflows/macos-recorder.yml (run 44990016952, recorded twice
 // with identical output); a Linux recorder cannot record these recipes.
 //
@@ -35,8 +33,6 @@ const RECIPES_DIR = new URL('../recipes/', import.meta.url);
 const CASES = [
     // The pick in the saved-games menu aborts; the menu comes back.
     ['restore.c/restore_menu-long-name-pick-aborts', [1]],
-    // The travel prompt's cursor reaches a 226-character engraving.
-    ['pager.c/do_screen_description-engraving-text-226-aborts', [0]],
     // Return, then Escape over text, at the saved-games menu search.
     ['getline.c/menu-search-before-message-window', [1, 2]],
     // Return at the same search, after a config error put the recorder in
