@@ -199,21 +199,19 @@ export function no_bones_level(level, state) {
 // whether bones are feasible. really_done() still refuses the positive result
 // because creating and saving a bones level is outside the current slice.
 // phase2/extensions/API.md, "Never random, never genocided, no bones": no
-// bones file is made from a level holding a module type. That is a module
-// monster, or a module object, or one naming a module species (a corpse,
-// statue, figurine, egg or tin), on the map, buried, in a monster's pack
-// or in the hero's, which savebones() leaves on the level, at any depth of
-// containers. can_make_bones() asks before its depth roll, so no rn2 is
-// drawn then.
+// bones file is made from a level holding a module type: a module monster,
+// or a module object on the map, buried or in a monster's pack, at any
+// depth of containers. can_make_bones() asks before its depth roll, so no
+// rn2 is drawn then. (The hero's own pack, and corpsenm, which obj.h shares
+// with leashmon and novelidx, are not read: API.md names the level only.)
 function holds_module_type(state) {
-    const typed = (obj) => state.objects[obj.otyp]?.mod_id || state.mons[obj.corpsenm]?.mod_id;
     const chain = (obj) => {
-        for (; obj; obj = obj.nobj) if (typed(obj) || chain(obj.cobj)) return true;
+        for (; obj; obj = obj.nobj) if (state.objects[obj.otyp]?.mod_id || chain(obj.cobj)) return true;
         return false;
     };
     for (let mon = state.level.monlist; mon; mon = mon.nmon)
         if (mon.data.mod_id || chain(mon.minvent)) return true;
-    return chain(state.invent) || chain(state.level.objlist) || chain(state.level.buriedobjlist);
+    return chain(state.level.objlist) || chain(state.level.buriedobjlist);
 }
 
 export function can_make_bones(state = game, rawEnv = {}) {

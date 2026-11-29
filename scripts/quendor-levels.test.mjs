@@ -845,14 +845,18 @@ test('a wish names a module object type by its name', () => play('quarry', async
 
 // No bones file is made from a level holding a module type
 // (can_make_bones()), so debug mode's "Save bones?" is not asked when the
-// hero dies on the Dungeons of Doom's third level with a leaflet in her
-// pack; without it, it is.
+// hero dies on the Dungeons of Doom's third level with a leaflet dropped
+// on its floor; without it, it is.
 for (const carry of ['', 'leaflet']) {
-    test(`bones: a death on Dlvl 3 ${carry ? 'with a leaflet asks no' : 'asks'} "Save bones?"`, () => play(null, async (g) => {
+    test(`bones: a death on Dlvl 3 ${carry ? 'beside a dropped leaflet asks no' : 'asks'} "Save bones?"`, () => play(null, async (g) => {
         await g.keys('\x163\r');
         await g.settle();
         if (carry) {
+            g.messages();
             await g.keys(`\x17${carry}\r`);
+            await g.settle();
+            const item = g.messages().match(/^([a-zA-Z]) - /m)[1];
+            await g.keys(`d${item}`);
             await g.settle();
         }
         g.messages();
