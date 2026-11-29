@@ -644,19 +644,22 @@ function render_status(state, rows, truncation_expected) {
             const column = tty_putstatusfield(state, text, x, y, style, owner);
             if (column !== null) cursor = [column, y];
         };
-        let finalxNow = null;
-        for (const field of rows[row]) {
+        // Recorder patch 007: finalx[row][NOW] starts at 0 and tracks the
+        // row's rightmost painted column as a maximum.
+        let finalxNow = 0;
+        for (const [i, field] of rows[row].entries()) {
             let x = field.x;
             const tlth = field.lth;
             if (field.redraw) {
                 if (field.kind === 'condition') {
-                    // 5036-5069: on the third row, line the conditions up
+                    // 5134-5168: on the third row, line the conditions up
                     // with BL_HUNGER on the row above, else right justify
-                    // them, else leave them where check_fields() put them.
-                    // fieldorder[row][i + 1] is BL_WEAPON, never BL_VERS, so
-                    // last_col stays cw->cols.
+                    // them, else leave them where check_fields() put them,
+                    // keeping room for a BL_VERS that follows them.
                     if (row === MAX_STATUS_ROWS - 1 && field.parts.length) {
-                        const last_col = cols;
+                        const next = rows[row][i + 1];
+                        const last_col = cols
+                            - (next?.kind === 'version' ? next.lth : 0);
                         const hunger = tty.before.get('hunger')
                             ?? { x: 0, y: 0 };
                         let cstart;
@@ -694,10 +697,16 @@ function render_status(state, rows, truncation_expected) {
                     if (x > cols) x = cols;
                 } else {
                     if (field.kind === 'version') {
-                        // 5185-5210: BL_VERS ends its row in both orders, so
-                        // it is right justified. fieldorder[row][i - 1] is
-                        // BL_TERRAIN, never BL_CONDITION, so x is not moved
-                        // to the conditions' end first.
+                        // 5287-5312: BL_VERS ends its row in both orders, so
+                        // it is right justified, starting where an indented
+                        // BL_CONDITION before it ended.
+                        const cond = tty.before.get('condition');
+                        if (i > 0 && rows[row][i - 1].kind === 'condition'
+                            && x !== cond.x + cond.lth) {
+                            x = cond.x + cond.lth;
+                            // tty_curs(WIN_STATUS, x, y)
+                            cursor = [x - 1, y];
+                        }
                         const vstart = cols - field.lth;
                         if (x < vstart) {
                             do {
@@ -718,14 +727,13 @@ function render_status(state, rows, truncation_expected) {
                 // not rendered => same text as before
                 x += tlth;
             }
-            finalxNow = x - 1;
+            if (x - 1 > finalxNow) finalxNow = x - 1;
             tty.before.set(field.key, {
                 x: field.x, y: field.y, lth: field.lth, style: field.style,
                 // The port's own: display.js _statusFlush() compares it.
                 text: field.text,
             });
         }
-        if (finalxNow === null) continue;
         const x = finalxNow;
         if ((x < tty.finalx[row] || !tty.finalx[row]) && x + 1 < cols) {
             // tty_curs(WIN_STATUS, x + 1, y); cl_end();

@@ -6053,22 +6053,20 @@ function _vitalStatusFields(u) {
 // field on a different row; `x` below is C's one-based
 // tty_status[NOW][BL_CONDITION].x; and the return is zero-based.
 //
-// C's last_col equals cw->cols here. It drops BL_VERS's width only when
-// fieldorder[row][i + 1] is BL_VERS, and threelineorder[]'s entry after
-// BL_CONDITION is BL_WEAPON.
-function _conditionIndent(nominal, length, hungerX) {
+// C's last_col is cw->cols less BL_VERS's width when fieldorder[row][i + 1]
+// is BL_VERS, as it is in threelineorder[]: `versionLength`.
+function _conditionIndent(nominal, length, hungerX, versionLength) {
     const x = nominal + 1; // tty columns are one-based
-    const lastColumn = TTY_STATUS_WIDTH + 1; // cw->cols
+    const lastColumn = TTY_STATUS_WIDTH + 1 - versionLength; // last_col
     if (hungerX !== null && x < hungerX
         && hungerX + length < lastColumn - 1) return hungerX - 1;
     if (x + length < TTY_STATUS_WIDTH) return lastColumn - length - 1;
     return nominal;
 }
 
-// C ref: wintty.c render_status() (5185-5210). BL_VERS pads with spaces from
-// its nominal column to vstart = cw->cols - lth and draws there. The padding
-// erases whatever stands between, which on a three-row status line is the
-// indented BL_CONDITION; wintty.c:5194-5196 records that as a FIXME.
+// C ref: wintty.c render_status() (5287-5312). BL_VERS pads with spaces from
+// its column to vstart = cw->cols - lth and draws there. After BL_CONDITION
+// that column is where the conditions ended, indented or not.
 function _writeVersion(row, nominal, field) {
     const start = Math.max(nominal, TTY_STATUS_WIDTH - field.text.length);
     row.clear(nominal, start);
@@ -6089,16 +6087,22 @@ function _writeVersion(row, nominal, field) {
 function _renderStatusFields(fields, hungerX = null) {
     const row = _newStatusRow();
     let nominal = 0;
-    for (const field of fields) {
+    let conditionEnd = null;
+    for (const [i, field] of fields.entries()) {
         if (field.kind === 'condition') {
-            if (field.entries.length) {
-                const start = field.indent
-                    ? _conditionIndent(nominal, field.text.length, hungerX)
-                    : nominal;
-                _writeConditions(row, start, field.entries);
+            let start = nominal;
+            if (field.entries.length && field.indent) {
+                const next = fields[i + 1];
+                start = _conditionIndent(nominal, field.text.length, hungerX,
+                    next?.kind === 'version' ? next.text.length : 0);
             }
+            if (field.entries.length)
+                _writeConditions(row, start, field.entries);
+            conditionEnd = start + field.text.length;
         } else if (field.kind === 'version') {
-            _writeVersion(row, nominal, field);
+            _writeVersion(row,
+                fields[i - 1]?.kind === 'condition' ? conditionEnd : nominal,
+                field);
         } else if (field.kind === 'title-bar') {
             let column = nominal;
             for (const { text, owner } of field.parts)
@@ -6282,11 +6286,13 @@ function _statusLine3DetailsFields() {
             _statusField(time.slice(1), _fieldOwner('time')),
         );
     }
+    // f08b2abe threelineorder[] puts the conditions after weapon, armor and
+    // terrain, so that only the version can follow them.
+    fields.push(..._optionalStatusFieldList());
     fields.push(_conditionStatusField(
         _statusConditionEntries(u, conditionLevel),
         true,
     ));
-    fields.push(..._optionalStatusFieldList());
     if (version) fields.push(_versionStatusField(version));
     return {
         fields,
