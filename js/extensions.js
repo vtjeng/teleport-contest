@@ -77,6 +77,8 @@
 
 import { game } from './gstate.js';
 import { Is_special } from './dungeon.js';
+import { dungeon_at } from './dungeon_table.js';
+import { lcase, utf8Text } from './hacklib.js';
 
 // ── The static listing (API.md, "Module identity and loading") ──
 
@@ -392,11 +394,7 @@ export function module_tree_urls(listing) {
         // Base64 of the UTF-8 bytes: a file's URL is nested inside every
         // file that imports it, and base64 grows by a third per level where
         // percent-encoding would triple each escape.
-        const bytes = new TextEncoder().encode(rewritten);
-        let binary = '';
-        for (let i = 0; i < bytes.length; i += 0x8000)
-            binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
-        const url = DATA_URL_PREFIX + globalThis.btoa(binary);
+        const url = DATA_URL_PREFIX + globalThis.btoa(utf8Text(rewritten));
         urls.set(path, url);
         return url;
     };
@@ -438,11 +436,11 @@ export function parse_mods_option(value, negated, listing) {
     const names = negated ? [] : String(value ?? '').split(/[\s+]+/)
         .filter(Boolean);
     if (!names.length) return { enabled: null, errors };
-    if (names.length === 1 && names[0].toLowerCase() === 'none')
+    if (names.length === 1 && lcase(names[0]) === 'none')
         return { enabled: [], errors };
     const chosen = [];
     for (const name of names) {
-        const module = listing.find((m) => m.id === name.toLowerCase());
+        const module = listing.find((m) => m.id === lcase(name));
         if (!module) {
             errors.push(`mods: no extension named '${name}'`);
             continue;
@@ -895,7 +893,7 @@ export function extension_level_id(uz, state = game) {
 // label of the special level `proto` in the wizard's level lists.
 export function dungeon_display_name(dnum, state = game) {
     const definition = extension_branch_definition(state);
-    const name = state.dungeons?.[dnum]?.dname;
+    const name = dungeon_at(dnum, state)?.dname;
     return definition && dnum === state.sokoban_dnum ? definition.displayName : name;
 }
 

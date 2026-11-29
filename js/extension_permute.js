@@ -21,6 +21,7 @@ import { S_corr, S_darkroom, S_litcorr, S_room, S_stone } from './symbols.js';
 import { displayPendingTtyMessageWindow } from './tty_message.js';
 import { nh_delay_output } from './hack.js';
 import { fix_wall_spines } from './mklev.js';
+import { mapseen_room } from './dungeon.js';
 import { vision_recalc_async, vision_reset } from './vision.js';
 import { note_unported } from './unported.js';
 
@@ -71,7 +72,7 @@ const inside = (r, x, y) => x >= r.x && x < r.x + r.width && y >= r.y && y < r.y
 // outside it.
 function split_reason(state, moves) {
     for (let i = 0; i < state.level.nroom; i++) {
-        const room = state.level.rooms[i];
+        const room = mapseen_room(i, state);
         for (const { from } of moves) {
             const corners = [[room.lx, room.ly], [room.hx, room.ly], [room.lx, room.hy],
                 [room.hx, room.hy]].map(([x, y]) => inside(from, x, y));

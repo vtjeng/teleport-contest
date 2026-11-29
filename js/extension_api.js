@@ -40,6 +40,7 @@ import {
 import { Blind, Hallucination } from './youprop.js';
 import { acurr } from './attrib.js';
 import { In_W_tower, on_level } from './dungeon.js';
+import { dungeon_at } from './dungeon_table.js';
 import { back_to_glyph, cmap_to_glyph, map_glyphinfo } from './display.js';
 import { glyphmap_use_color } from './display_glyphmap.js';
 import { NO_COLOR } from './terminal.js';
@@ -58,6 +59,7 @@ import { hurtle } from './dothrow.js';
 import {
     canspotmon, hero_glyph_info, mon_to_glyph, newsym_async, obj_to_glyph, show_glyph_cell,
 } from './display.js';
+import { lcase } from './hacklib.js';
 import { obj_extract_self } from './invent.js';
 import { place_object } from './mkobj.js';
 import { levltyp_to_name } from './cmd.js';
@@ -311,7 +313,7 @@ function hero_view(state, oid) {
         role: state.urole.name.m,
         inventory: [],
         amulet: Boolean(u.uhave?.amulet),
-        dungeon: state.dungeons[u.uz.dnum].dname,
+        dungeon: dungeon_at(u.uz.dnum, state).dname,
         level: extension_level_id(u.uz, state),
         place: place_of(u.uz),
         zone: In_endgame(u.uz, state) ? 'endgame'
@@ -354,7 +356,7 @@ function check_description(text, glyph, color) {
 // The defsyms index of a map-symbol name ("S_stone" .. "S_expl_br"), or -1.
 function map_symbol_index(name) {
     if (typeof name !== 'string' || !name.startsWith('S_')) return -1;
-    const index = SYMBOL_INDEX_BY_NAME[name.toLowerCase()];
+    const index = SYMBOL_INDEX_BY_NAME[lcase(name)];
     return Number.isInteger(index) && index < MAXPCHARS ? index : -1;
 }
 
@@ -684,13 +686,13 @@ function find_object(state, oid, places = ['invent', 'floor', 'buried', 'minvent
 
 // Take `obj` out of whatever holds it, as obj_extract_self() does, and
 // recompute the weight of each container it was in.
-function extract_object(state, obj) {
+async function extract_object(state, obj) {
     const boxes = [];
     for (let box = obj.ocontainer; obj.where === OBJ_CONTAINED && box; box = box.ocontainer) {
         boxes.push(box);
         if (box.where !== OBJ_CONTAINED) break;
     }
-    obj_extract_self(obj, { state });
+    await obj_extract_self(obj, { state });
     for (const box of boxes) box.owt = weight(box, { state });
 }
 
@@ -710,8 +712,8 @@ async function make_object(state, { id, quantity, spe, buc }) {
     const obj = mksobj(object_type_of(state, id), false, false, { state });
     if (quantity !== undefined) obj.quan = quantity;
     if (spe !== undefined) obj.spe = spe;
-    if (buc === 'blessed') bless(obj, { state });
-    else if (buc === 'cursed') curse(obj, { state });
+    if (buc === 'blessed') await bless(obj, { state });
+    else if (buc === 'cursed') await curse(obj, { state });
     else if (buc === 'uncursed') await uncurse(obj, { state });
     obj.owt = weight(obj, { state });
     return obj;
@@ -726,7 +728,7 @@ async function create_object(state, spec, x, y) {
     }
     if (x !== undefined) {
         check_square('api.createObject', x, y);
-        place_object(obj, x, y, { state });
+        await place_object(obj, x, y, { state });
         await newsym_async(x, y, { state });
         return object_view(obj, state);
     }
@@ -785,7 +787,7 @@ async function consume(state, oid) {
                 if (box.where !== OBJ_CONTAINED) break;
             }
         } else {
-            extract_object(state, obj);
+            await extract_object(state, obj);
             obfree(obj, null, { state });
         }
         if (place === 'invent') update_inventory({ state });
@@ -805,7 +807,7 @@ async function send_object(state, oid, levelId) {
     if (!found || on_level(dest, state.u.uz)) return false;
     const { obj, top } = found;
     const [x, y] = [top.ox, top.oy];
-    extract_object(state, obj);
+    await extract_object(state, obj);
     add_to_migration(obj, state);
     obj.ox = dest.dnum;
     obj.oy = dest.dlevel;
@@ -990,8 +992,8 @@ async function stow(state, mon, oid, containerOid) {
     const type = box && state.objects[box.otyp];
     if (!item || !box || item === box || !isContainer(box) || box.otyp === BAG_OF_TRICKS
         || type.mod?.holds === false || item.owornmask) return false;
-    obj_extract_self(item, { state });
-    add_to_container(box, item, { state });
+    await obj_extract_self(item, { state });
+    await add_to_container(box, item, { state });
     box.owt = weight(box, { state });
     await newsym_async(mon.mx, mon.my, { state });
     return true;
@@ -1003,8 +1005,8 @@ async function take(state, mon, oid) {
     const found = find_object(state, oid, ['invent', 'floor']);
     if (!found || found.obj.owornmask) return false;
     const { obj, top, place } = found;
-    if (obj === top && place === 'invent') freeinv(obj, { state });
-    else extract_object(state, obj);
+    if (obj === top && place === 'invent') await freeinv(obj, { state });
+    else await extract_object(state, obj);
     if (place === 'invent') update_inventory({ state });
     else if (top.where === OBJ_FLOOR) await newsym_async(top.ox, top.oy, { state });
     mpickobj(mon, obj, { state });
@@ -1192,8 +1194,8 @@ export function make_extension_api(state, installed) {
             || !Number.isInteger(x) || !Number.isInteger(y)
             || !ACCESSIBLE(state.level.at(x, y)?.typ ?? STONE)) return false;
         const [ox, oy] = [obj.ox, obj.oy];
-        obj_extract_self(obj, { state });
-        place_object(obj, x, y, { state });
+        await obj_extract_self(obj, { state });
+        await place_object(obj, x, y, { state });
         await newsym_async(ox, oy, { state });
         await newsym_async(x, y, { state });
         return true;
