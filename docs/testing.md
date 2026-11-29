@@ -3,7 +3,9 @@
 This page lists the checks the project runs, where their inputs live, how
 to run each one and what it compares. It also lists the cases that still
 fail. `.agents/validation.md` describes when the loop runs each check;
-this page describes the checks themselves.
+this page describes the checks themselves. `docs/deviation-detection.md`
+says which defect each check, tool and untried idea finds that plain replay
+misses, and which to use in which situation.
 
 ## Set up a fresh checkout
 
