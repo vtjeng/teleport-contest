@@ -506,7 +506,7 @@
       "rng": 2449
     },
     "allmain.c/config-errors-before-restore.session.json": {
-      "screens": 6,
+      "screens": 10,
       "rng": 3013
     },
     "allmain.c/delayed-lycanthropy-controlled-decline.session.json": {
@@ -2582,7 +2582,7 @@
       "rng": 2743
     },
     "coloratt.c/hilite-status-colors-keep-control-whitespace.session.json": {
-      "screens": 1,
+      "screens": 4,
       "rng": 2524
     },
     "coloratt.c/menu-headings-color-default-before-pick.session.json": {
@@ -2710,7 +2710,7 @@
       "rng": 2680
     },
     "detect.c/food_detect-blessed-scroll-food-only-underfoot.session.json": {
-      "screens": 9,
+      "screens": 98,
       "rng": 7664
     },
     "detect.c/furniture_detect-crystal-ball-plane-of-air-altar-symbol.session.json": {
@@ -5114,8 +5114,8 @@
       "rng": 11594
     },
     "dungeon.c/recbranch-mapseen-after-restore.session.json": {
-      "screens": 23,
-      "rng": 11110
+      "screens": 24,
+      "rng": 11252
     },
     "dungeon.c/recbranch-mapseen-independent.session.json": {
       "screens": 22,
@@ -8030,7 +8030,7 @@
       "rng": 4780
     },
     "mhitm.c/passive-acid-feedback-before-control.session.json": {
-      "screens": 3050,
+      "screens": 3051,
       "rng": 130488
     },
     "mhitm.c/passive-acid-feedback-monochrome.session.json": {
@@ -8038,7 +8038,7 @@
       "rng": 132601
     },
     "mhitm.c/passive-acid-feedback-normal.session.json": {
-      "screens": 3120,
+      "screens": 3121,
       "rng": 132601
     },
     "mhitm.c/passive-paralysis-name-before-control.session.json": {
@@ -8074,7 +8074,7 @@
       "rng": 16823
     },
     "mhitm.c/sensed-hit-name-before-control.session.json": {
-      "screens": 2700,
+      "screens": 2701,
       "rng": 117178
     },
     "mhitm.c/sensed-hit-name-monochrome.session.json": {
@@ -8082,7 +8082,7 @@
       "rng": 118923
     },
     "mhitm.c/sensed-hit-name-normal.session.json": {
-      "screens": 2760,
+      "screens": 2761,
       "rng": 118923
     },
     "mhitm.c/swing-attacker-name-before-control.session.json": {
@@ -8482,7 +8482,7 @@
       "rng": 2227
     },
     "mkmaze.c/bubble-order-air-control.session.json": {
-      "screens": 69,
+      "screens": 80,
       "rng": 5712
     },
     "mkmaze.c/bubble-order-water-variant.session.json": {
@@ -8914,7 +8914,7 @@
       "rng": 498801
     },
     "mon.c/meal-feedback-owner-before-control.session.json": {
-      "screens": 982,
+      "screens": 1001,
       "rng": 41468
     },
     "mon.c/meal-feedback-owner-monochrome.session.json": {
@@ -8922,7 +8922,7 @@
       "rng": 44413
     },
     "mon.c/meal-feedback-owner-normal.session.json": {
-      "screens": 1082,
+      "screens": 1101,
       "rng": 44413
     },
     "mon.c/meatmetal-hallucinated-redraw.session.json": {
@@ -8982,7 +8982,7 @@
       "rng": 6415
     },
     "mon.c/monkilled-name-owner-before-control.session.json": {
-      "screens": 2850,
+      "screens": 2851,
       "rng": 123538
     },
     "mon.c/monkilled-name-owner-monochrome.session.json": {
@@ -8990,7 +8990,7 @@
       "rng": 125989
     },
     "mon.c/monkilled-name-owner-normal.session.json": {
-      "screens": 2900,
+      "screens": 2901,
       "rng": 125989
     },
     "mon.c/monpolycontrol-vampire-shapes.session.json": {
@@ -9630,7 +9630,7 @@
       "rng": 3002
     },
     "mthrowu.c/breath-name-owner-before-control.session.json": {
-      "screens": 1600,
+      "screens": 1601,
       "rng": 67804
     },
     "mthrowu.c/breath-name-owner-monochrome.session.json": {
@@ -9638,7 +9638,7 @@
       "rng": 70461
     },
     "mthrowu.c/breath-name-owner-normal.session.json": {
-      "screens": 1680,
+      "screens": 1681,
       "rng": 70461
     },
     "mthrowu.c/fatal-spit-owner-before-control.session.json": {
@@ -12002,27 +12002,27 @@
       "rng": 2344
     },
     "posixregex.c/re-bad-rc-00.session.json": {
-      "screens": 0,
+      "screens": 3,
       "rng": 2344
     },
     "posixregex.c/re-bad-rc-01.session.json": {
-      "screens": 0,
+      "screens": 3,
       "rng": 2344
     },
     "posixregex.c/re-bad-rc-02.session.json": {
-      "screens": 0,
+      "screens": 3,
       "rng": 2344
     },
     "posixregex.c/re-bad-rc-03.session.json": {
-      "screens": 0,
+      "screens": 3,
       "rng": 2344
     },
     "posixregex.c/re-bad-rc-04.session.json": {
-      "screens": 0,
+      "screens": 2,
       "rng": 2344
     },
     "posixregex.c/re-bad-rc-05.session.json": {
-      "screens": 0,
+      "screens": 2,
       "rng": 2344
     },
     "posixregex.c/re-bad-rc-06.session.json": {
@@ -12122,7 +12122,7 @@
       "rng": 2344
     },
     "posixregex.c/re-match-23.session.json": {
-      "screens": 2,
+      "screens": 5,
       "rng": 2344
     },
     "posixregex.c/re-match-24.session.json": {
@@ -12142,11 +12142,11 @@
       "rng": 2351
     },
     "posixregex.c/re-match-28.session.json": {
-      "screens": 0,
+      "screens": 3,
       "rng": 2344
     },
     "posixregex.c/re-match-29.session.json": {
-      "screens": 0,
+      "screens": 3,
       "rng": 2344
     },
     "posixregex.c/re-match-30.session.json": {
@@ -12166,11 +12166,11 @@
       "rng": 2351
     },
     "posixregex.c/re-match-34.session.json": {
-      "screens": 0,
+      "screens": 3,
       "rng": 2344
     },
     "posixregex.c/re-match-35.session.json": {
-      "screens": 0,
+      "screens": 3,
       "rng": 2344
     },
     "posixregex.c/re-match-36.session.json": {
@@ -12178,7 +12178,7 @@
       "rng": 2351
     },
     "posixregex.c/re-match-37.session.json": {
-      "screens": 0,
+      "screens": 3,
       "rng": 2344
     },
     "posixregex.c/re-match-38.session.json": {
@@ -12198,7 +12198,7 @@
       "rng": 2344
     },
     "posixregex.c/re-match-42.session.json": {
-      "screens": 0,
+      "screens": 3,
       "rng": 2344
     },
     "posixregex.c/re-match-43.session.json": {
@@ -13050,7 +13050,7 @@
       "rng": 2521
     },
     "quest.c/artitouch-wizkit-startup.session.json": {
-      "screens": 1,
+      "screens": 5,
       "rng": 2182
     },
     "quest.c/finish-quest-chat-wizard-neferet-cfirst-20261011.session.json": {
@@ -13126,7 +13126,7 @@
       "rng": 2585
     },
     "questpgr.c/wizkit-own-quest-artifact-skips-pager.session.json": {
-      "screens": 1,
+      "screens": 9,
       "rng": 2255
     },
     "read.c/a83-burnt-smock-read-doread-pager-complete.session.json": {
@@ -13499,7 +13499,7 @@
     },
     "region.c/save-ages-other-level-vapor.session.json": {
       "screens": 64,
-      "rng": 5201
+      "rng": 5205
     },
     "report.c/bugreport-unable-to-send.session.json": {
       "screens": 24,
@@ -15030,7 +15030,7 @@
       "rng": 2778
     },
     "symbols.c/other-symbol-kept-by-new-symset.session.json": {
-      "screens": 8,
+      "screens": 36,
       "rng": 2496
     },
     "symbols.c/primary-symset-on-rogue-level.session.json": {
@@ -15042,19 +15042,19 @@
       "rng": 6931
     },
     "symbols.c/roguesymbols-line-empty-value.session.json": {
-      "screens": 1,
+      "screens": 6,
       "rng": 2021
     },
     "symbols.c/symbols-line-empty-value.session.json": {
-      "screens": 1,
+      "screens": 6,
       "rng": 2499
     },
     "symbols.c/symbols-line-errors.session.json": {
-      "screens": 1,
+      "screens": 11,
       "rng": 2184
     },
     "symbols.c/symbols-unicode-without-symset.session.json": {
-      "screens": 1,
+      "screens": 4,
       "rng": 2827
     },
     "symbols.c/utf8-symset-object-class-customization-on-rogue-level.session.json": {
@@ -15278,7 +15278,7 @@
       "rng": 2738
     },
     "termcap.c/gray-bold-menu-headings-menucolor-hilite.session.json": {
-      "screens": 11,
+      "screens": 12,
       "rng": 2396
     },
     "termcap.c/gray-inverse-menu-headings-set-in-game.session.json": {
@@ -15526,19 +15526,19 @@
       "rng": 4985
     },
     "timeout.c/storm-lightning.session.json": {
-      "screens": 21,
+      "screens": 80,
       "rng": 5964
     },
     "timeout.c/storm-no-strike.session.json": {
-      "screens": 21,
+      "screens": 80,
       "rng": 5900
     },
     "timeout.c/storm-silent.session.json": {
-      "screens": 21,
+      "screens": 80,
       "rng": 5964
     },
     "timeout.c/storm-thunder.session.json": {
-      "screens": 90,
+      "screens": 152,
       "rng": 12512
     },
     "timeout.c/storm-variant.session.json": {
@@ -17090,7 +17090,7 @@
       "rng": 3580
     },
     "uhitm.c/passive-acid-liquid-before-control.session.json": {
-      "screens": 2628,
+      "screens": 2651,
       "rng": 100895
     },
     "uhitm.c/passive-acid-liquid-monochrome.session.json": {
@@ -17098,7 +17098,7 @@
       "rng": 106581
     },
     "uhitm.c/passive-acid-liquid-normal.session.json": {
-      "screens": 2778,
+      "screens": 2801,
       "rng": 106581
     },
     "uhitm.c/passive-hero-blue-jelly-b107-west-corrected.session.json": {
@@ -17138,7 +17138,7 @@
       "rng": 3081
     },
     "uhitm.c/poison-feedback-before-control.session.json": {
-      "screens": 4400,
+      "screens": 4401,
       "rng": 222616
     },
     "uhitm.c/poison-feedback-monochrome.session.json": {
@@ -17146,7 +17146,7 @@
       "rng": 226591
     },
     "uhitm.c/poison-feedback-normal.session.json": {
-      "screens": 4480,
+      "screens": 4481,
       "rng": 226591
     },
     "uhitm.c/polyform-barehanded-silver-ring.session.json": {
@@ -17226,7 +17226,7 @@
       "rng": 2094
     },
     "unixmain.c/early-raw-message-restore-notice.session.json": {
-      "screens": 2,
+      "screens": 13,
       "rng": 2419
     },
     "unixmain.c/explore-restore-notice.session.json": {
@@ -17238,7 +17238,7 @@
       "rng": 3382
     },
     "unixmain.c/name-first-of-two-options.session.json": {
-      "screens": 1,
+      "screens": 4,
       "rng": 2943
     },
     "unixmain.c/name-statement-asks-who-are-you.session.json": {
@@ -17246,7 +17246,7 @@
       "rng": 2371
     },
     "unixmain.c/name-unicode-case-keyword.session.json": {
-      "screens": 1,
+      "screens": 4,
       "rng": 2452
     },
     "unixmain.c/name-unicode-space-trimmed.session.json": {
@@ -17514,7 +17514,7 @@
       "rng": 2401
     },
     "vision.c/incremental-endpoints-before-control.session.json": {
-      "screens": 152,
+      "screens": 202,
       "rng": 13017
     },
     "vision.c/incremental-endpoints-monochrome.session.json": {
@@ -17522,7 +17522,7 @@
       "rng": 24173
     },
     "vision.c/incremental-endpoints-normal.session.json": {
-      "screens": 251,
+      "screens": 301,
       "rng": 24173
     },
     "vision.c/incremental-endpoints-ordinary-control.session.json": {
@@ -19485,40 +19485,32 @@
   "tests": {
     "scripts/allmain-turn.test.mjs": 1,
     "scripts/apply-flip-coin.test.mjs": 1,
+    "scripts/apply-grease.test.mjs": 1,
     "scripts/apply-stethoscope.test.mjs": 1,
     "scripts/apply-tinning-kit.test.mjs": 1,
     "scripts/apply-trap.test.mjs": 1,
     "scripts/apply.test.mjs": 1,
-    "scripts/attributes-matrix.test.mjs": 1,
     "scripts/bhit-web.test.mjs": 3,
     "scripts/blind-surface.test.mjs": 1,
     "scripts/c-diagnostic-markers.test.mjs": 1,
-    "scripts/c-function-map.test.mjs": 1,
-    "scripts/c-message-coverage.test.mjs": 1,
-    "scripts/chat-command.test.mjs": 1,
     "scripts/check-c-constants.test.mjs": 1,
     "scripts/check-fixed-datetime.test.mjs": 1,
     "scripts/check-namespace-members.test.mjs": 1,
+    "scripts/checkpoint-checks.test.mjs": 0,
     "scripts/closed-door-autoopen.test.mjs": 4,
     "scripts/cmd-counted-movement.test.mjs": 1,
-    "scripts/column-zero-guard.test.mjs": 1,
     "scripts/conflict-resistance.test.mjs": 1,
     "scripts/corridor-runs.test.mjs": 1,
     "scripts/cure-blindness-spell.test.mjs": 1,
     "scripts/dbridge-lifesaved-crush.test.mjs": 2,
-    "scripts/deliberate-gaps.test.mjs": 1,
     "scripts/demigod-native-recovery.test.mjs": 2,
-    "scripts/detect.test.mjs": 1,
     "scripts/diagonal-doorway.test.mjs": 3,
-    "scripts/display-symbols.test.mjs": 3,
     "scripts/display-time-width-refresh.test.mjs": 1,
-    "scripts/do-name.test.mjs": 2,
     "scripts/do-wear-wielding-corpse.test.mjs": 1,
     "scripts/dog-migrate.test.mjs": 2,
     "scripts/dothrow.test.mjs": 1,
     "scripts/drawbridge-down-step.test.mjs": 1,
     "scripts/drop-command.test.mjs": 2,
-    "scripts/eat-corpse-matrix.test.mjs": 3,
     "scripts/eat-occupation.test.mjs": 1,
     "scripts/eat-one-turn.test.mjs": 4,
     "scripts/extended-command-prompt.test.mjs": 1,
@@ -19526,8 +19518,6 @@
     "scripts/front-pushed-lists.test.mjs": 1,
     "scripts/full-health-interrupt.test.mjs": 1,
     "scripts/furniture-entry.test.mjs": 3,
-    "scripts/help-command.test.mjs": 2,
-    "scripts/help-data.test.mjs": 1,
     "scripts/hero-boulder-push.test.mjs": 3,
     "scripts/hero-iron-shoes-bear.test.mjs": 1,
     "scripts/hero-polymorph-trap.test.mjs": 1,
@@ -19538,21 +19528,18 @@
     "scripts/hostile-melee-miss.test.mjs": 2,
     "scripts/impossible-sites.test.mjs": 1,
     "scripts/insight.test.mjs": 1,
-    "scripts/instance-globals.test.mjs": 1,
     "scripts/inventory-adjust-fuzz.test.mjs": 1,
-    "scripts/kick-command.test.mjs": 11,
     "scripts/kick-martial-burden-clumsiness.test.mjs": 1,
     "scripts/level-teleport-arrival.test.mjs": 1,
     "scripts/lock.test.mjs": 2,
     "scripts/longworm-migration.test.mjs": 2,
-    "scripts/map-character-string-prefix.test.mjs": 1,
+    "scripts/message-location.test.mjs": 0,
     "scripts/mklev-door-mimic.test.mjs": 1,
     "scripts/mklev-themerooms.test.mjs": 6,
     "scripts/mkmaze-span.test.mjs": 1,
     "scripts/mkroom-shop.test.mjs": 3,
     "scripts/mon-genocide.test.mjs": 1,
     "scripts/mon-kill.test.mjs": 1,
-    "scripts/monkilled-pet-golem-farewell.test.mjs": 1,
     "scripts/monster-bear-trap.test.mjs": 1,
     "scripts/monster-dig.test.mjs": 1,
     "scripts/monster-equipped-drop.test.mjs": 1,
@@ -19564,11 +19551,9 @@
     "scripts/mount-steed.test.mjs": 1,
     "scripts/mplayer-object-hooks.test.mjs": 2,
     "scripts/no-time-commands.test.mjs": 1,
-    "scripts/nomux-capture-patch.test.mjs": 1,
-    "scripts/note-unported-stale.test.mjs": 1,
     "scripts/occupied-fixed-teleport-bounded.test.mjs": 6,
     "scripts/occupied-fixed-teleport-unique-admission.test.mjs": 1,
-    "scripts/options-versinfo.test.mjs": 1,
+    "scripts/options-full-command.test.mjs": 1,
     "scripts/periodic-teleport.test.mjs": 3,
     "scripts/pet-doorway-displacement.test.mjs": 1,
     "scripts/pet-swap-pool.test.mjs": 3,
@@ -19576,14 +19561,12 @@
     "scripts/player-selection-tty.test.mjs": 1,
     "scripts/polyself-transform.test.mjs": 3,
     "scripts/potion.test.mjs": 1,
-    "scripts/pray-matrix.test.mjs": 1,
-    "scripts/priest.test.mjs": 1,
+    "scripts/putmixed-decode.test.mjs": 1,
     "scripts/pyrolisk-gaze-accessible.test.mjs": 1,
     "scripts/quest-leader-angry.test.mjs": 2,
     "scripts/quest-posthanks.test.mjs": 2,
     "scripts/queued-output-calls.test.mjs": 2,
     "scripts/queued-prayer-prompts.test.mjs": 2,
-    "scripts/random-text.test.mjs": 1,
     "scripts/read-command.test.mjs": 4,
     "scripts/read.test.mjs": 2,
     "scripts/repeated-simple-commands.test.mjs": 1,
@@ -19592,20 +19575,20 @@
     "scripts/run-segment-imports.test.mjs": 1,
     "scripts/runtime-foundation.test.mjs": 3,
     "scripts/rush-runs.test.mjs": 2,
-    "scripts/savefile-name.test.mjs": 1,
     "scripts/second-complete-turn.test.mjs": 1,
     "scripts/second-strike-interruption.test.mjs": 2,
-    "scripts/shk.test.mjs": 1,
     "scripts/shop-death-settlement.test.mjs": 4,
     "scripts/shop-floor-pricing.test.mjs": 2,
     "scripts/shop-unpaid-drop.test.mjs": 2,
-    "scripts/skipped-call-reasons.test.mjs": 1,
     "scripts/sp-lev-create-helpers.test.mjs": 1,
     "scripts/startup-floor-object.test.mjs": 1,
     "scripts/startup-map-mode.test.mjs": 5,
+    "scripts/startup-staircase-decor.test.mjs": 1,
     "scripts/startup-suppress-alert.test.mjs": 3,
+    "scripts/steed-native-handoff-recovery.test.mjs": 2,
     "scripts/sync-impossible.test.mjs": 2,
     "scripts/table-map-lighting.test.mjs": 1,
+    "scripts/teleport-monster-traps.test.mjs": 1,
     "scripts/terrain-light-bit-storage.test.mjs": 1,
     "scripts/terrain-status-compare.test.mjs": 1,
     "scripts/themed-spider-nest.test.mjs": 1,
@@ -19613,25 +19596,20 @@
     "scripts/themerooms-selection.test.mjs": 2,
     "scripts/thronemon-fill.test.mjs": 1,
     "scripts/throw-gold.test.mjs": 3,
-    "scripts/throw-sites.test.mjs": 1,
     "scripts/timeout.test.mjs": 1,
     "scripts/topten.test.mjs": 1,
-    "scripts/twoweapon-matrix.test.mjs": 1,
     "scripts/twoweapon-melee.test.mjs": 2,
     "scripts/uhitm-ad-dren.test.mjs": 1,
-    "scripts/uhitm.test.mjs": 1,
     "scripts/umber-hulk-gaze-accessible.test.mjs": 1,
     "scripts/unported-monster-actions.test.mjs": 1,
     "scripts/vampire-stone-wait.test.mjs": 1,
     "scripts/version.test.mjs": 1,
-    "scripts/visibility-predicate.test.mjs": 1,
     "scripts/vorpal-feedback-owner.test.mjs": 2,
     "scripts/wall-angle-callers.test.mjs": 1,
-    "scripts/wall-property-reset.test.mjs": 1,
     "scripts/wear-armor.test.mjs": 2,
     "scripts/werewolf-summon-accessible.test.mjs": 1,
-    "scripts/whatis-command.test.mjs": 2,
+    "scripts/whatis-command.test.mjs": 3,
     "scripts/you-feel-literal.test.mjs": 1,
-    "scripts/zap-ray.test.mjs": 1
+    "scripts/zap-ray.test.mjs": 3
   }
 }
