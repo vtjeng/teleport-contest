@@ -21,10 +21,11 @@
 //      give the same observations (phase, turn, screen, PRNG calls and
 //      animation frames) as the original game did.
 // With --strip the import reads a copy with every schema default left out.
-// With --transform=a,b+c each record is imported once per listed transform
-// of scripts/livesnap-transform.mjs (a `+` applies several in turn), as
-// another writer could encode it; `--transform=all` lists every transform
-// and the kit saves' encoding (canonical) combined with each. With
+// With --transform=none,a,b+c each record is imported once per listed
+// transform of scripts/livesnap-transform.mjs, as another writer could
+// encode it (a `+` applies several in turn; `none` imports the record as
+// exported); `--transform=all` lists every transform and the kit saves'
+// encoding (canonical) combined with each. With
 // --judge-config the import gets the config the judge passes (FIELDS.md
 // section 0, "The config of an import"): the record's own, plus
 // historyLimit, plus the session's modules when the record enables none.
@@ -75,7 +76,7 @@ function parseArgs(argv) {
                 ? [...Object.keys(TRANSFORMS), ...Object.keys(TRANSFORMS).filter((n) => n !== 'canonical')
                     .map((n) => `canonical+${n}`)]
                 : m[2].split(',');
-            options.transforms = names.map((n) => n.split('+'));
+            options.transforms = names.map((n) => (n === 'none' ? [] : n.split('+')));
         } else if (m[1] === 'judge-config') options.judgeConfig = true;
         else if (m[1] in options) options[m[1]] = true;
         else throw new Error(`unknown option ${arg}`);
@@ -205,8 +206,9 @@ async function firstPass(input, options, out) {
 
 // Wall time of every import, for the README's 10-second limit.
 const importTimes = [];
-// note_unported() hits a continuation adds that the original game did not.
-const unportedNotes = [];
+// note_unported() hits a continuation adds that the original game did not,
+// and imports slower than 5 s (the judge allows 10).
+const notes = [];
 
 // The config the judge passes with a record (FIELDS.md section 0): the
 // record's own, historyLimit in a session with undo, and the session's
@@ -236,6 +238,7 @@ async function checkSave(input, save, observations, options, transform = []) {
         opened = await importLivesnap(imported, options.judgeConfig ? judgeConfig(record, segment.config)
             : segment.config, { storage });
         importTimes.push(performance.now() - started);
+        if (importTimes.at(-1) > 5000) notes.push(`${label}: import took ${importTimes.at(-1).toFixed(0)} ms`);
     } catch (error) {
         return [`${label}: import threw ${error.stack}`];
     }
@@ -276,7 +279,7 @@ async function checkSave(input, save, observations, options, transform = []) {
             }
             const added = [...(game.unported ?? [])].filter((f) => !unported.has(f) && !save.unported.has(f));
             if (added.length) {
-                unportedNotes.push(`${label}: key ${i + 1} noted unported ${added.join(', ')}`);
+                notes.push(`${label}: key ${i + 1} noted unported ${added.join(', ')}`);
                 for (const f of added) unported.add(f);
             }
             if (got.phase === 'terminal') {
@@ -405,7 +408,7 @@ async function main() {
         checked += result.checked;
         failed += result.failed;
     }
-    for (const note of unportedNotes) console.log(`note ${note}`);
+    for (const note of notes) console.log(`note ${note}`);
     console.log(`${checked - failed}/${checked} imports passed; slowest import `
         + `${Math.max(0, ...importTimes).toFixed(0)} ms`);
     if (failed) process.exitCode = 1;

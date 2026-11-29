@@ -102,6 +102,9 @@ function matches(value, s) {
 }
 
 function expand(value, s) {
+    // A scalar has no members to fill in; returning it at once skips the
+    // union matching for each of a map's 1,680 column cells.
+    if (value === null || typeof value !== 'object') return value;
     s = deref(s);
     if (!s || typeof s !== 'object') return value;
     for (const sub of s.allOf ?? []) value = expand(value, sub);
@@ -177,12 +180,17 @@ const roomString = (ids) => Array.from({ length: 5 }, (_, i) => (ids[i] ? unroom
 // defaults expanded, since a record may leave them out.
 let GLYPHS = null;
 const glyphKey = (record) => JSON.stringify(sortKeys(expand(record, DEFS.drawnGlyph)));
+// The number of each record as written, whatever its member order or
+// elided defaults, so a map's many like cells are expanded once.
+const WRITTEN_GLYPHS = new Map();
 function glyphNumber(record) {
     if (!GLYPHS) {
         GLYPHS = new Map();
         for (let g = G.MAX_GLYPH - 1; g >= 0; g--) GLYPHS.set(glyphKey(X.drawnGlyph(g)), g);
     }
-    return GLYPHS.get(glyphKey(record)) ?? G.GLYPH_UNEXPLORED_OFF;
+    const written = JSON.stringify(record);
+    if (!WRITTEN_GLYPHS.has(written)) WRITTEN_GLYPHS.set(written, GLYPHS.get(glyphKey(record)) ?? G.GLYPH_UNEXPLORED_OFF);
+    return WRITTEN_GLYPHS.get(written);
 }
 function sortKeys(v) {
     if (Array.isArray(v)) return v.map(sortKeys);
@@ -195,7 +203,14 @@ const remembered = (record) => (record.kind === 'unexplored' ? undefined
 
 // TerrainFlagState (FIELDS 9.8): every (typ, flags) pair's record.
 let TERRAIN = null;
+// Each cell's bits as written, so like cells are looked up once.
+const WRITTEN_TERRAIN = new Map();
 function terrainBits(cell) {
+    const written = JSON.stringify(cell);
+    if (!WRITTEN_TERRAIN.has(written)) WRITTEN_TERRAIN.set(written, terrainCellBits(cell));
+    return [...WRITTEN_TERRAIN.get(written)];
+}
+function terrainCellBits(cell) {
     if (!TERRAIN) {
         TERRAIN = new Map();
         for (let typ = KEYS.terrain.length - 1; typ >= 0; typ--) {
@@ -1263,6 +1278,8 @@ function restoreLights(r, global, snaps, currentId) {
 // Rebuild the game in `state` (js/gstate.js game, which NethackGame's
 // startup has reset and given the record's options) from `record`.
 export async function import_livesnap(record, state = game) {
+    WRITTEN_GLYPHS.clear();
+    WRITTEN_TERRAIN.clear();
     const parts = expandParts(record.game);
     const global = parts.global;
     const currentId = record.game.manifest.currentLevel;
