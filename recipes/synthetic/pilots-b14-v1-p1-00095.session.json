@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1817452121,
+      "datetime": "20270516143817",
+      "nethackrc": "OPTIONS=name:Corwin,role:Valkyrie,race:human,gender:female,align:lawful\nOPTIONS=playmode:debug,!tutorial,!legacy,suppress_alert:3.4.3,showexp,mention_walls,!verbose,menucolors,autopickup,pickup_types:%([,msg_window:reversed\nAUTOPICKUP_EXCEPTION=\"<x{0}hit\"\nMSGTYPE=hide \"(potion|corpse) wand\"\nMENUCOLOR=\"\\.\\.\\.\"=cyan&underline\nMSGTYPE=stop \"hit*\"\nMSGTYPE=hide \"x*y+z?\"\nMENUCOLOR=\"[a\\-z]\"=green&inverse\nMENUCOLOR=\"ring( kill)the?\"=red&bold\n",
+      "moves": "#levelchange\n12\n           \u0017blessed +3 studded leather armor\nWe\u001617\n\u0006\u0006i\u001b_\u001b@njjjjjj._@bjj,h\u00173 potions of water\n\u0017candelabrum\n\u0017blessed +2 dagger\ni\n\u001bDdfAXePUacb\u001b\u001b, \u001b\\\n  \u001b_@jjj._@bjj._@bjj.hn16s5j\u0007jackal\nFh2s\u0010 _@jjj.jj#offer\njllkhjllnjhyhkdcun24s3j\u0007hobgoblin\nFly\u0010 bhkhk_@yykk.j\u0007gnome lord\n\u0007sewer rat\nFk Fk  Fy\u001710 arrows\ndi:,\u0010 \u0010 3s\u001bk Fk k 12s k  Fk10sun3s10j\u0007coyote\nFky\u0010 Gygki\u001bYYyf h>yqf yY4y_o.30sn12s4j\u0007kobold\nFk2s\u0010 n_d.2n30synh5s:Gl8y10s_oo.j_@yyh.n l\u00173 potions of water\n\u0017boulder\n\u0017bag of holding\n\u00176 crossbow bolts\n\u0017heavy iron ball\nDA\nhy@nyij\u001b\u001bi\u001b_o.hh_dd.  hll5ll:_<._>.>y\u0007hobgoblin\n\u0007sewer rat\nFlFh2s\u0017cockatrice egg\ndp:,\u0010 \u0010 3s13s_;5ytnh_oo.hyh_@uuLlll.l\u0017blessed figurine of an Archon\n\u0017potion of acid\n\u0017heavy iron ball\n\u00176 silver arrows\nDA\nhl@hli\u001b\u001bhlhi\u001b_>.",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/pilots-b14-v1-p1-00095/.nethackrc"
+    }
+  ],
+  "comment": "Generated game b14-v1-p1-00095 of tools/synthetic/batches.json entry pilots (family regex2), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

@@ -1,0 +1,22 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1518655874,
+      "datetime": "20060726001222",
+      "nethackrc": "OPTIONS=name:Isolde,role:Ranger,race:gnome,gender:female,align:neutral\nOPTIONS=playmode:debug,!tutorial,suppress_alert:3.4.3,showexp,lootabc,goldX,showscore,autodig,quick_farsight,menu_headings:none,msg_window:single,menustyle:full\n",
+      "moves": "  #levelchange\n14\n  \u001b\u0017blessed +3 crystal plate mail\nWg\u00162\n\u0006\u0006i\u001bNjhhB_ \u001bddd.jk_@nnl.\u0017ring of searching\nPhr1s\u0017gauntlets of fumbling\nWi1s\u0017potion of acid\n\t\t\n  i\n1suuuh ulllbul   kE- Elbereth\nh\u0017uncursed potion of oil\n1sE-\nElbereth\n1s\u0017blessed potion of oil\n1s1s\u0017cursed potion of oil\n1s   \u001b1sE-n  Elbereth\n\u0017uncursed potion of oil\nSy",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/item-knowledge-h3-00026/.nethackrc"
+    },
+    {
+      "seed": 582862560,
+      "datetime": "20060731100815",
+      "nethackrc": "OPTIONS=name:Isolde,role:Ranger,race:gnome,gender:female,align:neutral\nOPTIONS=playmode:debug,!tutorial,suppress_alert:3.4.3,showexp,lootabc,goldX,showscore,autodig,quick_farsight,menu_headings:none,msg_window:single,menustyle:full\n",
+      "moves": " n\u0010i i\u001b20sjE-n  Elbereth\nyj\u0017trapped bear trap\nkjy\u001b\u0017ring of levitation\n1s\u0017cursed 2 potions of levitation\n1sE- Elbereth\n30s      jb\u0017trapped bear trap\nub\u0017ring of levitation\n1s\u0017cursed potion of levitation\n1s5s20s10s20s10sk 20s   5s20sb5sll\njllllln_d. uuhGk_ddd. i\u001bGk:lj_x.9lh_xx._xx.Nh_xx.hlH_x.yy#enhance\ny\u001b_o. yytfn_o.f\n n_@bbh._o._d.b_X.30s_D.  yky y j FknY\n7kk kkk\u001bkk 8s\nJWg_D.yy yy yy yi\u001b11syTief 6yk_o.y _,h  h\u001bh  E- Elbereth\n5s10s10s10s10s 10s20s \u001b5s5s5s20s",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/item-knowledge-h3-00026/.nethackrc"
+    }
+  ],
+  "comment": "Generated game h3-00026 of tools/synthetic/batches.json entry item-knowledge (family eff21b), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

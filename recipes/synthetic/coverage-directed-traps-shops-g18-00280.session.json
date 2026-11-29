@@ -1,0 +1,22 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 351861971,
+      "datetime": "20120727161849",
+      "nethackrc": "OPTIONS=name:Quill,role:Archeologist,race:human,gender:male,align:neutral\nOPTIONS=playmode:debug,!tutorial,!legacy,symset:DECgraphics,suppress_alert:3.4.3,pettype:none\n",
+      "moves": "#levelchange\n8\n\u001b\u0017blessed +3 studded leather armor\nWi\u00162\n\u0006\u0006_ \u001b@kkkk.i\u001b5k\u0004k_xxx._x._@kkk.hGy_d.ok_D.ok_xx.GhkH_D.olLl\u0007tame jackal\n\u0007tame dwarf\n\u0017cursed unicorn horn\ndj\u0017skeleton key\ndk\u0017credit card\ndl\u0017pick-axe\ndm\u0017pick-axe\ndn\u0017uncursed unicorn horn\ndoyh30s30s  _@bjj.kjb\u0007tame invisible dog\n\u00176 tripe rations\ntpl1stpl1stpl1sli\u001by#terrain\n\u001b9lh\u0007tame saddled pony\n#ride\nuy1su\u0017sleeping gas trap\nbu  1s\u0004nn\u0004ny\u0004y\u0004ny\u0004y\u0004ny\u0004ny\u0004y\u0004nyhljljuhn6nr\u001buynblbjkkklybnuhuj\u0007tame gnome\n Sy",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/coverage-directed-traps-shops-g18-00280/.nethackrc"
+    },
+    {
+      "seed": 624612782,
+      "datetime": "20120805072549",
+      "nethackrc": "OPTIONS=name:Quill,role:Archeologist,race:human,gender:male,align:neutral\nOPTIONS=playmode:debug,!tutorial,!legacy,symset:DECgraphics,suppress_alert:3.4.3,pettype:none\n",
+      "moves": " yn\u0010\u0010i yhub b_x.uuk \n  lh h u\u0007hostile lichen\n3s\u001b2s\u0017spellbook of charm monster\nrj   1s\u0017scroll of taming\n\nrk \nj  FlFulhbub\nulh_X,ju_dd.i\u001bhHFh\u0007tame saddled wumpus\n#ride\n 1s#ride\nln1s#ride\nun1s#ride\n 1s#ride\nbn1s#ride\nhn1s#ride\nbn1s#ride\njnE- Elbereth\n1s#ride\nhn1sE-#ride\n 1sjE-\nElbereth\n20s   \u001b5s20s           20s\n      5s    jnnhuFnlnylhhbkk  lubhnujjhhhnuylhkljhk\u001b5s  jlbnulhj   y  j  k   k\u001bb u  n  \nknykli\u001bjBnknrj   y10s    hnk\nj ly ulnjbknyljl ynkhknkkj\nbhlylnkhl hbl",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/coverage-directed-traps-shops-g18-00280/.nethackrc"
+    }
+  ],
+  "comment": "Generated game g18-00280 of tools/synthetic/batches.json entry coverage-directed-traps-shops (family petq), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it added 37 gameplay lines that the fixed sessions, the regression recordings and the games chosen before it do not run (tools/synthetic/README.md, \"Phase II corpus\")."
+}

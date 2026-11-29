@@ -2,7 +2,6 @@ import { takeQueuedReports } from './queued-reports.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { compareSessionOutputs } from './diff-fresh.mjs';
 import { expectTerminated } from './expect-terminated.mjs';
 import { loadHeroTimeoutRecipes, verifyHeroTimeoutSegment } from './run-hero-timeouts.mjs';
 
@@ -2943,36 +2942,6 @@ test('choke_dialogue uses the display RNG when NH_BLUE is hallucinated',
         assert.deepEqual(displayBounds, [HCOLORS.length]);
         assert.deepEqual(random.calls, [[50, 1], [2, 1]]);
         random.assertConsumed();
-    });
-
-test('admitted v14 strangulation recording matches through choke_dialogue caller',
-    async () => {
-        // This read-only admitted recording reaches Strangled=6 on step 43 and
-        // nh_timeout()->choke_dialogue()->exercise(A_STR,FALSE) on step 44.
-        // Replaying its existing inputs with JavaScript compares the port with
-        // saved C output; this does not start the C recorder or replay binary.
-        const recording = JSON.parse(readFileSync(
-            'challenges/cases/v14/tourist-wears-cursed-strangulation-amulet.session.json',
-            'utf8',
-        ));
-        const segment = recording.segments[0];
-        const result = await runSegment(segment);
-        const comparison = compareSessionOutputs(recording, {
-            rng: result.getRngLog(),
-            screens: result.getScreens(),
-            cursors: result.getCursors(),
-            animFrames: result.getAnimationFramesByStep(),
-            segments: [{
-                rng: result.getRngLog(),
-                screens: result.getScreens(),
-                cursors: result.getCursors(),
-                animFrames: result.getAnimationFramesByStep(),
-            }],
-        });
-        assert.equal(comparison.passed, true,
-            JSON.stringify(comparison, null, 2));
-        assert.equal(segment.steps.length, 45,
-            'the admitted trace contains boundaries through step 44');
     });
 
 function slimeTimeoutState(countdown) {

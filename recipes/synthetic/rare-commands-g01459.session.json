@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 526646651,
+      "datetime": "20240119192111",
+      "nethackrc": "OPTIONS=name:Vesna,role:Knight,race:human,gender:male,align:lawful\nOPTIONS=playmode:debug,!tutorial,!legacy,time,symset:DECgraphics,!verbose,!implicit_uncursed,!autoopen,sortloot:none,statuslines:2,!autopickup,menustyle:traditional,runmode:teleport,color,pettype:none,catname:Tabby,paranoid_confirmation:attack\n",
+      "moves": "#levelchange\n20\n \u001b\u0017blessed +2 dwarvish mithril-coat\n Wii\u001bgu2l3lllGltajl\u0007peaceful Ixoth\ny\u0007peaceful Pelias\ny#chat\nh#chat\nj\u001b2s\u001bb jj\u0007peaceful Ixoth\ny#chat\nk  1sFk  jj\u001bE- Elbereth\n  n #wizkill\n \u001bj.\u001b#wizkill\nh.  \u001b\u0017the Orb of Detection\n aj   \n E- Elbereth\nE- Elbereth\n  n #wizkill\nh.\u001b#invoke\n*j \u0007peaceful Norn\ny#chat\ny\n yj  k_x.nl\u0017the Mitre of Holiness\n ak\n#invoke\n*k \u0007peaceful Shaman Karnov\nyE-\nad aerarium\n#chat\nb  \n20sE- Elbereth\nhE- Elbereth\n\u0007peaceful acolyte\n#chat\nu1s20s20s20s\u0007peaceful Dark One\ny1s#wizkill\nm\u001b5sEbn  Elbereth\nb\u0017boulder\nb\u0007peaceful shopkeeper\nyu#herecmdmenu\na\u001bk\u0017the Longbow of Diana\n E- Vlad was here\n#invoke\n*k  Ebn  HELP\nE-y \u001b\u0007peaceful King Arthur\ny#chat\nh20s10sE-n  Elbereth\njE-\nad aerarium\n\u0017the Eyes of the Overworld\n\n20sE-y\n\u001b#invoke\n*k  20sE-y \u001b20s20s 20s20s20s20s20s10s20sE-y \u001b20s _<.#pray\n y       \u0007peaceful Arch Priest\ny#chat\nu kby9unl ju lljl kuu u j uuukuu ujk\nulu u u j uuku jkuj k lljkjuku lu _@uull. lllj uFlbi\u001b_>.k_@jjjjj;\n bbj \nk  j k  j k  bFbjj  b kj b jE- x\n E-y\n\u001b20s  n #wizkill\nb.\u001b#wizkill\nj.\u001b#wizkill\nk.\u001bhyhly yyhy_oo.kE- Elbereth\nkkE-n\u001bElbereth\nu20sE-n\n x\n20s20s5s5sj   E- Elbereth\n10s 10s10s10s20s20s5s20s10sE-n\n Elbereth\n20s 5s20s\n 20s 20s   10s 5s",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/rare-commands-g01459/.nethackrc"
+    }
+  ],
+  "comment": "Generated game g01459 of tools/synthetic/batches.json entry rare-commands (family questx), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it added 111 gameplay lines that the fixed sessions, the regression recordings and the games chosen before it do not run (tools/synthetic/README.md, \"Phase II corpus\")."
+}

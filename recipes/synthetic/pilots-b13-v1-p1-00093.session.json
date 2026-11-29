@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 2024190320,
+      "datetime": "20020911110908",
+      "nethackrc": "OPTIONS=name:Emrys,role:Knight,race:human,gender:female,align:lawful\nOPTIONS=playmode:debug,!tutorial,symset:DECgraphics,suppress_alert:3.4.3,mention_walls,mention_decor,msg_window:single\n",
+      "moves": " i\u001bu15skk7h r\u001bEb Vlad was here\nj\u00176 shuriken\nQi\u0017crossbow\nwj\u0007newt\nfb fn2s2s5s fyu,\u0018>\n10sl#ride\nhyy10s_ \u001bx.egyk_oo.:_xxx.,tayh\u0017bag of holding\n\u00173 food rations\namiA\n\u00173 food rations\n#loot\n#tip\nm,h\u00173 potions of water\nwp\u00172 potions of water\ndq,i\u001b\u001btpl1s,k\u00176 crossbow bolts\ndr\u00176 crossbow bolts\nds\u0017potion of oil\ndt,bac\n :,j30sk\u001712 shuriken\ndu\u001712 shuriken\ndv\u0017potion of oil\ndw,ab\u001b:\u001bi>\u001bUu_oo.l\u001710 elven arrows\nQx\u0017crossbow\nwy\u0007giant rat\nf\n \u001bbflFb\u001bFbbb  b  bbbbFbbb20s12s_D._oo.Fhhhh Gn,K,_>.>lj,l_@yyk;_@nnl.\u001710 arrows\nQz\u0017bow\nwA\u0007gnome lord\nfu   fy2s2sLi>\u001bnk3j_D.nn_@yyh;hh_@nnnnnnjj,ll_>.>jnnnnnn,u#force\n\u00176 shuriken\nQB\u0017crossbow\nwC\u0007newt\nfyflFyFyyh_d.L:_dd.n\\\n  _o._@nnnnll._>.>i>\u001blk_@yhhhh.,_@lllll.\u00174 flint stones\ndD\u00174 flint stones\ndE\u0017potion of oil\ndF,ba\n :13sgu#force\nL_oo.lFyFy_@uuk.lll_@bhhhhhhh,_@uL;k_>.>klunlj_@bbHhhh._@uLllll.",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/pilots-b13-v1-p1-00093/.nethackrc"
+    }
+  ],
+  "comment": "Generated game b13-v1-p1-00093 of tools/synthetic/batches.json entry pilots (family mergex), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

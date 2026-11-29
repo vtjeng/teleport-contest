@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 210128714,
+      "datetime": "20130309042607",
+      "nethackrc": "OPTIONS=name:Isolde,role:Wizard,race:human,gender:female,align:chaotic\nOPTIONS=playmode:debug,!tutorial,!legacy,symset:DECgraphics,!autopickup,pettype:none\n",
+      "moves": "\u0017blessed +2 plate mail\n\u001bWo\u00162\n\u0006\u0006_ \u001bxx.l llli\u001b11s_._@nnnJj.qy#dip\nhyk\u001b\u0017blessed scroll of light\nrp\u0017fire horn (0:8)\ndql\u0007peaceful hill orc\n20s20s1s#wizintrinsic\n>300u\n #polyself\ngreen slime\n  FymsFymsFymsFyms#polyself\nwizard\n bk kE20sk10sqyqng\u001bljku\n\nbylujZab j\u001b\u001bn#wizkill\nh.\u001bi\u001bj_@uukkk,hrl\u001bnny_X._@yhh.j_D.ojZauull#pray\ny n  n  #wizkill\nl.\u001b#wizkill\nu.\u001bHL30slEc Elbereth\n_o.Q\u001b#tip\nn6k6j_o._oo._xx._<. _@YyyHHhhhh.ok_@nLLlllllll.lll_@Yyyyhhhhh.h_@uuLlllll;lhlhE- Elbereth\nhE-n  HELP\n  n#wizkill\nh.\u001bi\u001bb6hL_o.Zbl 20sl_@uuLlllllll._@uuLllll.< _@bhhhh.b_@hhh._@nlllll.Y_x,\u0004n_@H.yYyy_xxx.30s10sjJZah30sZakH2u_X._@uLll;okrl y LlLhhhhhi\u001b_@nlll.:#dip\nky nynUh_@yhhhhh._xxx,_x.3lh_@hhh,hGlFll#rub\n_;an\u001bzcl_@njj.30sZak",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/item-knowledge-h3-00090/.nethackrc"
+    }
+  ],
+  "comment": "Generated game h3-00090 of tools/synthetic/batches.json entry item-knowledge (family muse21d), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

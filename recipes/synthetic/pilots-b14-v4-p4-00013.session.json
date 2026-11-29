@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 2138792218,
+      "datetime": "20070716155934",
+      "nethackrc": "OPTIONS=name:Niamh,role:Archeologist,race:human,gender:male,align:lawful\nOPTIONS=playmode:debug,!tutorial,!legacy,!autopickup,suppress_alert:3.4.3,fruit:café\nMSGTYPE=show \"^see\"\nMSGTYPE=show \"doors?!\"\n",
+      "moves": " #levelchange\n16\n            \u001b\u0017blessed +3 elven mithril-coat\nWi\u001610\n   \u0006\u0006i\u001b15s_\u001b\u001bo.N_oo._@L.h#annotate\nxßy\n\u000f \u001bl\u001bllllllllE- Elbereth\n10s5s10sy#annotate\nxñy\n\u000f \u001b_x.20s20s30s10shhyk\u0017scroll labeled é\n \u001bhhj#offer\n_@ulll.olÿsnZoë s1si\u001bH_@uul.okkE- Elbereth\n10s 20s  5s5s5s20s5s20s5s  20s 10su10s20s 20s  20s  \nnkulUTcy kk \n#pray\ny n  n\n\n  #wizkill\nk. \u001bGu_<,y5l 20s\u0010Gb: _>.>\n_@yyyyyHHhhhh.  by _@bbbHHHH. \n _@bbbHHHH.  yi\u001bby30s H\nh _o.2uahi 8s10s\n h b7y 20sbrj ._@yyyyyyHhhhhhhh; h_@Yhh:ok_x._oo._@yyyyyyhhh.20sgn_@ykkk._>.okjll_@nnlllll.hlhlhlhlhhhykhi\u001bhynnyy _@yyHHHHHHh._@yHHHHHHh._@yHHHHHHh.10su_xx.30s \nNiamh\nkkkJ_.kKky_D.y_>.y\nkhbk_x.5s_x.5s_d.10sGhh10s_dd.9j_d.J#enhance\nn\u001bb_D.Gh4h30si\u001bj11sKokKGyHynn20s#untrap\nu_>.uu   u hll ll hl l E- Elbereth\nE-n\u001bElbereth\nE-y \u001b20s E-y  \u001b\u001b20s E-n  Elbereth\n20s  n #wizkill\nl.\u001b14s30s ",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/pilots-b14-v4-p4-00013/.nethackrc"
+    }
+  ],
+  "comment": "Generated game b14-v4-p4-00013 of tools/synthetic/batches.json entry pilots (family u8text), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

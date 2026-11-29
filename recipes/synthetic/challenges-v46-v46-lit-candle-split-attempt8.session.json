@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 46100104,
+      "datetime": "20561204081234",
+      "nethackrc": "OPTIONS=name:V46CandleSplit8,role:Wizard,race:human,gender=female,align=neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,!acoustics\n",
+      "moves": "#wizwish\n5 candles\nand1n",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/challenges-v46-v46-lit-candle-split-attempt8/.nethackrc"
+    }
+  ],
+  "comment": "Generated game v46-v46-lit-candle-split-attempt8 of tools/synthetic/batches.json entry challenges (family challenges), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it added 22 gameplay lines that the fixed sessions, the regression recordings and the games chosen before it do not run (tools/synthetic/README.md, \"Phase II corpus\")."
+}

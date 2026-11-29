@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1125100365,
+      "datetime": "20260125034958",
+      "nethackrc": "OPTIONS=name:Thea,role:Priest,race:human,gender:male,align:chaotic\nOPTIONS=playmode:debug,!tutorial,hitpointbar,symset:DECgraphics,rest_on_space,mention_walls,showrace,suppress_alert:3.4.3,autopickup,pickup_types:?/=%(*,runmode:crawl,dogname:Fido,disclose:yi ya yv yg yc yo,showscore,showdamage,pauper,whatis_menu,menucolors,statuslines:3,weaponstatus,pettype:none,armorstatus,terrainstatus,showexp,time\nMENUCOLOR=\" blessed \"=green\nMENUCOLOR=\"(being worn)\"=cyan&underline\nMENUCOLOR=\"(weapon in hand)\"=magenta&inverse\n",
+      "moves": "\u001b#levelchange\n20\n        \n          \u0017blessed +2 plate mail\nWa\u00163\n\u0006\u0006_ \u001b@uLllllll.qy#dip\nayi\u001b#dip\nay#sit\n_@bbh.hhGh_X,_oc\n_d\u001b3y_d y:Zlh\n h  Zhh  h\u001bh  h  Z11s  \u0017human werewolf corpse\neE-5s  E-\u0017ring of unchanging\nPcl  E-10s E-20s  n   #wizkill\nh.\u001b\u0018>\u001b\u001b5si\u001buak#polyself\nettin\n\u0017scimitar\n\u0017elven dagger\nw-wex wdX1s\u0018>\n\u001b\u0018\u001b\u001bX#polyself\npriest\ni\u001b9s_d\u001b10sR_:HHl_xxx,10sL20sh#polyself\nmarilith\n\u0017dagger\n\u0017knife\nw-wgxwfX1s\u0018\u001b\u001b\u0018\u001b\u001bX#polyself\npriest\nh7h_o\u001bJlll# a\nl\u00171s\u00171s\u00171sw-hhhZ>f\n10s_X.i\u001bkk9lk30sGku\u0017human werejackal corpse\ney   5s\u0017ring of unchanging\nPi\u0018\n\u001b7sB30sU\n _o\u001b_d\u001brC_x.kbjj#turn\n \u0017lance\nw\u0007saddled tame pony\n#ride\njy2s\u0018\n\u001b\u0017long sword\nxwX1s#ride\nunj\nk  b bjhli\u001bhhw_x.f_d\u001b_x.hub  j  _@bbj._@uuuuukkk.\u001bb\u001buuuk        \n     \n       \u001b n #wizkill\nk.\u001b#wizkill\nj.\u001b#wizkill\nu. \u001b14sU QeyKktfbGkh:U_X. \nf_x.hhx_D\u001ba\u001b5shllhii_d _xxx.Lh8l3l_x.i\u001bGl7s2hL_oj\n5k_da\nw#oc\n5sGu_xxx.l_o\u001b_xx._d\n_x.q_X.gh_xxx._@BbHHHHhhhhhhh._@BbHHHHhhhhhhh,i\u001bGhl#force\nHt_.fU#force\nLl_,_d\n>>>>>>>Gy5sU_D\u001bJ_o\u001b_o\n5s_>.>_@yHhhhhh:l_@yHhhhhh.hhhyll30s20slL7shLi\u001b30sLrbhHGhHGlL13sL",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/coverage-directed-traps-shops-g18-00621/.nethackrc"
+    }
+  ],
+  "comment": "Generated game g18-00621 of tools/synthetic/batches.json entry coverage-directed-traps-shops (family statq), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it added 52 gameplay lines that the fixed sessions, the regression recordings and the games chosen before it do not run (tools/synthetic/README.md, \"Phase II corpus\")."
+}

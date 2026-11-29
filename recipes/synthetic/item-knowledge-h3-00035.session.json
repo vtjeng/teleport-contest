@@ -1,0 +1,22 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 961344169,
+      "datetime": "20290519234757",
+      "nethackrc": "OPTIONS=name:Runa,role:Barbarian,race:orc,gender:male,align:chaotic\nOPTIONS=playmode:debug,!tutorial,symset:DECgraphics,suppress_alert:3.4.3,showexp,color,pushweapon,pettype:none,!autopickup,menustyle:full\n",
+      "moves": "\u001b#levelchange\n9\n\n       \u0017blessed +2 plate mail\nWg\u00161\n\u0006i\u001b_ \u001bxxx.b15sGyB8h9l_@HH.b_@Bbbbj.qy\u001byq6kllL_xx.i\u001bbTBUj_@bhh:5sj6bUgb_xxx.l#wizloaddes\nminetn-5\n1s\u0006\u001b\u0017blessed potion of object detection\nqh\u001b\u001b\u0014HHhhhJ.  1s\u0017bag of holding\n\u0017wand of cancellation\n\t\t\n dj,a\naiia\neagjbcidf\u001b1sh_oo.dj_@uuuuulllll._@uuuuulll:k#wizloaddes\nminetn-5\n1s\u0006\u001b\u0017blessed scroll of food detection\nrk  \u001b\u001b\u0014LLLLLllllllkkkkk.  1s\u0017bag of tricks\n\t\t\nSy",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/item-knowledge-h3-00035/.nethackrc"
+    },
+    {
+      "seed": 1119995949,
+      "datetime": "20290601033906",
+      "nethackrc": "OPTIONS=name:Runa,role:Barbarian,race:orc,gender:male,align:chaotic\nOPTIONS=playmode:debug,!tutorial,symset:DECgraphics,suppress_alert:3.4.3,showexp,color,pushweapon,pettype:none,!autopickup,menustyle:full\n",
+      "moves": " nn\u0010\u0018\nkkk\u001bkk_@yyyyyyyHHh.#wizloaddes\nminetn-5\n1s\u0006\u001b\u0017blessed potion of object detection\nqh\u001b\u001b\u0014LllllllKkkkkk.     1s\u0017sack\n\u0017large box\n \u0017emerald\n\t\t\n  ajia\nm\ndk #loot\n1si\u001b_@nnLlllllll,_@Llllllll._@Llllllll._@Llllllll._@Llllllll._@Llllllll._@uLLLLlllll.kkkkkkkkkkkkk hkkkkkkkkkkkk_@LLLLLl.   _@uuuuuuuLLll._@ULLl.u u _@UuuuLl.kn_@UuuLl._@UuLl.ku ui\u001bNhnJ#force\n  Gj_@YHHHhhhhhhh.k_@YHHhhhhhhh.k k_@yyyyyyHHHh.",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/item-knowledge-h3-00035/.nethackrc"
+    }
+  ],
+  "comment": "Generated game h3-00035 of tools/synthetic/batches.json entry item-knowledge (family pack21), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

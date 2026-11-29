@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 9402117,
+      "datetime": "20000315120000",
+      "nethackrc": "OPTIONS=name:Scoutcontainers,role:Wizard,race:human,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,showexp,time\n",
+      "moves": "i\u001b\u0017empty sack\ni \u001b\u0017empty bag of holding\n\u0017empty sack\n\u0017food ration\n\u0017potion of water\n\u0017scroll of identify\ndp#loot\nidegj\nsutr\n      i \u001b#loot\nod\na\n,i\u001bapo\u001b#tip\npq\ni \u001baqod\na\ni \u001baq: ",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/challenges-v1-containers/.nethackrc"
+    }
+  ],
+  "comment": "Generated game v1-containers of tools/synthetic/batches.json entry challenges (family challenges), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it added 15 gameplay lines that the fixed sessions, the regression recordings and the games chosen before it do not run (tools/synthetic/README.md, \"Phase II corpus\")."
+}

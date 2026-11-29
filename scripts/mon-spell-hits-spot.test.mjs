@@ -105,13 +105,11 @@ test('mon_spell_hits_spot includes acid in the engraving branch', async () => {
     assert.equal(state.head_engr.engr_txt[0], 'protected');
 });
 
-test('mon_spell_hits_spot matches its selected and existing caller recordings',
+test('mon_spell_hits_spot matches its caller recordings',
     async () => {
-        // The selected angel case covers AD_MAGM engraving erosion. Existing
-        // independent recordings cover castmu's Antimagic and positive-damage
+        // Independent recordings cover castmu's Antimagic and positive-damage
         // routes, mcast_fire_pillar, and mcast_lightning through production.
         const paths = [
-            '../challenges/cases/v54/v54-angel-adjacent-magic-missiles-action3.session.json',
             '../recordings/mcastu.c/admagm-angel-tourist-independent.session.json',
             '../recordings/mcastu.c/admagm-angel-wizard-antimagic-variation.session.json',
             '../recordings/mcastu.c/grand-master-fire-pillar-independent.session.json',

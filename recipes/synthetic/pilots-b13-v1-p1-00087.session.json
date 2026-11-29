@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1339861627,
+      "datetime": "20181104042921",
+      "nethackrc": "OPTIONS=name:Jory,role:Healer,race:human,gender:female,align:neutral\nOPTIONS=playmode:debug,!tutorial,!legacy,statushilites:20,hitpointbar,autoquiver,implicit_uncursed,!confirm,statuslines:2,!autopickup,pettype:none,fruit:mango,accessiblemsg,whatis_coord:compass,mention_walls,menustyle:traditional,autodescribe,mention_map,spot_monsters\nOPTIONS=hilite_status:carrying-capacity/Burdened/yellow&blink\nOPTIONS=hilite_status:hitpoints/100%/gray&normal\nOPTIONS=hilite_status:wisdom/down/red/up/green\nOPTIONS=hilite_status:alignment/Chaotic/red\nOPTIONS=hilite_status:title/up/bright-blue\nOPTIONS=hilite_status:hitpoints/<100%/green&normal\nOPTIONS=hilite_status:experience-level/up/green\n",
+      "moves": "  #levelchange\n10\n \u001b\u0017blessed +2 plate mail\nWli\u001bly30sNYgny_ \u001bd._@nnl:y\u0007gecko\n\u0007sewer rat\n#wizintrinsic\n>12v\n  7s\u001b\u0017towel\nPm\u001b3s  R   3s Fh j l\u001buubkj llbluynjbjnhun\u0007soldier\n\u0007gnome\n14s b    _X. \n Ea Elbereth\n     E-     E-   b \n  n \n#wizkill\nb.\u001b#wizkill\nk.\u001bi\u001bl_o._,2hYkk\u0017blessed scroll of light\nrn 2sk7k h_X.ktj>rh nykj_x._o.jb_@ukkkk._xxx. _@bbbj; n_dd.oj_@nnll.nj  _@ullll.  j  j \u0007kobold\n\u0007gnome lord\n#wizintrinsic\n>>>\u001b   9s\n \n\u0017blindfold\nPo 3s\u001bR \n3s Za \u001b\u0017wand of digging\nzpl\n  1sZbj   k k  \u001bEm   5s    E- ad aerarium\nE-n  Elbereth\n   \n\u0017wand of digging\nzqn1s  5s\n   i>\u001b20s         b20s      Gn\u001b20s\nE- Elbereth\n     E-n  Elbereth\n E-y \u001b5s \n   5s   E-y \u001bu     E- Elbereth\n  \u0007hobgoblin\n\u0007hobgoblin\n#wizintrinsic\n>>>\u001b   5s    \n   \u0017blindfold\nPr3sR    \n 3s   Zc\u001bn  #wizkill\nh.\u001b#wizkill\nl.\u001blh \u0006__,_>:  _<. _<;     1sZc Zc    Zb   \nh\n  J kZc j  Zaj  u \nZb  b \nh\nb b \n   Fb  b bi>\u001b13sl20s\nl l  E- Vlad was here\n",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/pilots-b13-v1-p1-00087/.nethackrc"
+    }
+  ],
+  "comment": "Generated game b13-v1-p1-00087 of tools/synthetic/batches.json entry pilots (family visionx), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

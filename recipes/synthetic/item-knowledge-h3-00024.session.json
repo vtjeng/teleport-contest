@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1371477931,
+      "datetime": "20290511010132",
+      "nethackrc": "OPTIONS=name:Niamh,role:Healer,race:gnome,gender:male,align:neutral\nOPTIONS=playmode:normal,!tutorial,!legacy,symset:DECgraphics,!autopickup,color,!tips,disclose:+i +a +v +g +c +o\nAUTOPICKUP_EXCEPTION=\"corpse.*You\"\n",
+      "moves": "i\u001btkk_@ulllll: _o._d. _D.\u001bb_x.kkKhhl10shnyjJkk_X.\u0018\u001bac.qd\u0018\u001b#conduct\n #overview\n\n_@kkk.k8knkl_X.H_o.#quit\ny\n   \n\n",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/item-knowledge-h3-00024/.nethackrc"
+    }
+  ],
+  "comment": "Generated game h3-00024 of tools/synthetic/batches.json entry item-knowledge (family name21e), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

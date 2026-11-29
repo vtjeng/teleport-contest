@@ -1,0 +1,38 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1451011230,
+      "datetime": "20170114160449",
+      "nethackrc": "OPTIONS=name:Nimue,role:Healer,race:human,gender:male,align:neutral\nOPTIONS=!tutorial,symset:DECgraphics,!autopickup,time,lit_corridor\n",
+      "moves": "\n i\u001b5sy hhri ni\u001bh_\u001b\u001bxx.hUuyGbbhhGyqd_xxx.Fbl l2n_xxx.10sh\u001bl klljn_o._.u6nJkk10s_x.y_x._x.jk10syouh_@nnlll.5si\u001bukJ 15skK_o._x,yyy_X.y   ny  ny y\n  ",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/bot-long-play-g02776/.nethackrc"
+    },
+    {
+      "seed": 780485879,
+      "datetime": "20170116135810",
+      "nethackrc": "OPTIONS=name:Nimue,role:Healer,race:human,gender:male,align:neutral\nOPTIONS=!tutorial,symset:DECgraphics,!autopickup,time,lit_corridor\n",
+      "moves": " i\u001b_ \u001bx.KlLyyyyyyyyyyyyyqeyyyyyyyyyyyyyyqe  yyyyyyyGhyyyyKj4hlli\u001bl_@ulll.H_@lll.h_x.khHllllGlhuknGkaclYn_xxx.UbbnkjNhh_oo.lly_xx.4ub_d.5sll_xxx.Za.4hi\u001bllFlqdlllE-\nElbereth\n5s5s5s20s Gk10s5sE-n  Vlad was here\n10s10s#pray\ny \nFlnlllE-n  Elbereth\nZaj10s20s  q",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/bot-long-play-g02776/.nethackrc"
+    },
+    {
+      "seed": 1051181909,
+      "datetime": "20170118180158",
+      "nethackrc": "OPTIONS=name:Nimue,role:Healer,race:human,gender:male,align:neutral\nOPTIONS=!tutorial,symset:DECgraphics,!autopickup,time,lit_corridor\n",
+      "moves": " yi\u001b_\n\u001b@bbbbhhhhhhh.l9yk_@ullll.#dip\nfy y    nnnn  ",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/bot-long-play-g02776/.nethackrc"
+    },
+    {
+      "seed": 1309559193,
+      "datetime": "20170119131753",
+      "nethackrc": "OPTIONS=name:Nimue,role:Healer,race:human,gender:male,align:neutral\nOPTIONS=!tutorial,symset:DECgraphics,!autopickup,time,lit_corridor\n",
+      "moves": " _ \u001bx.li\u001bh_@hhhhhhh;Thrj yl\ny Zay hy_X. k_@bbH.J2l_@LLll._@nLllllll.:#dip\nhyy\u001by   nq",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/bot-long-play-g02776/.nethackrc"
+    }
+  ],
+  "comment": "Generated game g02776 of tools/synthetic/batches.json entry bot-long-play (family calendar), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

@@ -1,0 +1,22 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 985147508,
+      "datetime": "20090215162513",
+      "nethackrc": "OPTIONS=name:Eowyn,role:Caveman,race:human,gender:female,align:neutral\nOPTIONS=playmode:debug,!tutorial,!legacy,autopickup,pickup_types:/=+(*[,pickup_thrown,menustyle:traditional,rest_on_space,symset:DECgraphics,time,showexp,statuslines:2,msg_window:single,!color,hitpointbar\n",
+      "moves": "#levelchange\n9\n  \n  \n  \u0017blessed +2 silver dragon scale mail\n\u0017blessed +2 cloak of magic resistance\n\u0017blessed +2 helm of brilliance\ni\u001bjWh5shhh_ \u001boo.h_xxx.bJlk klllk20sb_@ukk._d._@bbbhhhh,_@yhhh._oo._@bbHH.lkllkWfklbJn_@bbbhhhh.yWgji\u001bKhhh_dd.B_@yykkkk._xxx.30shhwb hh_@nllllll.hjUhhnnn5s3nnnyn_ddd.YlljuKNnnnnni\u001bNwa n_o.lhLWiyhy_o.hyykkkkkk2k_X,_@N.Gbkl_@yhh:_x.jhjhjhh_dd.lk_X.jhuli\u001bLhhh_@bhhhh.kl_@bhh._@ulllll,_X.kj6bWjwa_@njj.10skj_@ukkkk._@bbbbbbhhh._@uuuuuullll._x.jhlkkL_xxx.Lokkuuuuuuuhyi\u001bYy_.Yyky lh 10sll 9lhnnNbNbbk5s_oo.L20sh 10sL h _>.> u_<.u, _@bhhh:j_@ull.< i\u001bk_x.kh5sn_xx.hh::::by nlhy ny n y ny ny _xx.ny ny\nny _xx,ny ny ni\u001b_xxx,8lhn_xxx.Jjj_xxx.Khh_@nnll.H_@nnll.l_xx.llll_o._@bhhhhhh.hh20sjj_xx.jhhh_o.5sGjjk_@yyyhhh,li\u001b_xxx.l  ll_@nnll.ll_x.ljjjjl_X.KbGb_>.>\u001b_X.ll_o.lljl_xxx,nkhlnjjj30sjjjnhi\u001blllhl_o.U_@nlllll. kkUjb jjjjh_x._@jjj:j_@kkkk.uhjk_x.kuubh_@nll._.hbkjjbjejjki\u001b_@uuuuuulll.llhllLl_>.>hll_@bH.:15s_@uL.h_o._@uuuuuuulllllll._@lllll.#pray\ny\u001bn  _@llll.15s_@bhhhhh.hh  h hFyjFkFk15s_@hhhhhh.20s_@Bjjjjjj;k_@bbbbbj._>.>_@bbbb.i\u001b_@bbbh.Sy",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/bot-long-natural-short-s22-00005/.nethackrc"
+    },
+    {
+      "seed": 696388263,
+      "datetime": "20090216081928",
+      "nethackrc": "OPTIONS=name:Eowyn,role:Caveman,race:human,gender:female,align:neutral\nOPTIONS=playmode:debug,!tutorial,!legacy,autopickup,pickup_types:/=+(*[,pickup_thrown,menustyle:traditional,rest_on_space,symset:DECgraphics,time,showexp,statuslines:2,msg_window:single,!color,hitpointbar\n",
+      "moves": "\nyi\u001buFyl_oo.l_o.wa_oo.lkWfkwb kWiFul_@ukk.jjhj10s u_ddd.jGkkjkkkkkkk   6l30s    h \nj k \nlk_xx.i\u001bkkLlujWj_>.>jjWljjjj_@uuuuuuu.hlll_@bbbbbbb.lj_@yyk.k5s_@nnjj.jjjwbn_@llll:  \n_@yyyyyyyk.  hhh_>.>i\u001b_@nnnnnnn.buk_@nnj.lkkkkwa _@yyyyyhhhhh._@uuuuullll.l_@BbbbHh.kkkylyhhkh_@hhh.ll_>.>_@nnnnLLlllll.k\u001b_@Lllllll.k k  _@uuuu.kj20sjjLi\u001b2n_@nnnnnnl.10sj_@uuu.15skkkklkk_@uLl.:bj h_>.>nkj_@yyyyhhhhhh._@nnnnnL.l_@uuuuuuukkkkkk.llFlh_@nnnnnL.u_@yyyyhhhhhh._@nnnnnnlll. kjjFjj jjji\u001bjb_@nnlll.hlu_>.>kkklkklkklklbbbjbjjjbyy_@nnl.lei\u001blh_>.lllll_@YyyyHh.  \nx\nlhhhbhkhhhjjj #pray\ny y _@nnnnnnnLLL.ll_@llllll.hlnun  b_>.>hl\n   \n  _@YyyyyHhh;n_@YyyyyHh.i\u001b_@nLLl.lkkln_@HHhhhhh.  _@nnl._@uuuuuLLlllllll;h_@nnnnnnnLLll._@nnnnnnnLLl.h h lhb  \u001bl\u001bhl E- Elbereth\n20s\u001b10s           5s5s5s10s5s20sk_>.b b b_@bbbbbHHhhhhhhh. 20s20s \n  k10s_@nnnnnnnLLl.j_@yyyyykkkk.u _@nLll.jji\u001b_@yhhhhhhh.jljjllkkl_@nnjjjjjj.lll_>.>_@yyyyyk.",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/bot-long-natural-short-s22-00005/.nethackrc"
+    }
+  ],
+  "comment": "Generated game s22-00005 of tools/synthetic/batches.json entry bot-long-natural-short (family boost22-few), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because drawn at random from its entry (tools/synthetic/README.md, \"Phase II corpus\")."
+}

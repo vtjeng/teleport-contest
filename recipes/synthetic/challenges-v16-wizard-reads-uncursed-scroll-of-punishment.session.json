@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 54933177,
+      "datetime": "20680420113000",
+      "nethackrc": "OPTIONS=name:V16Punishment,role:Wizard,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
+      "moves": " #wizwish\nuncursed scroll of punishment\nro ",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/challenges-v16-wizard-reads-uncursed-scroll-of-punishment/.nethackrc"
+    }
+  ],
+  "comment": "Generated game v16-wizard-reads-uncursed-scroll-of-punishment of tools/synthetic/batches.json entry challenges (family challenges), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because drawn at random from its entry (tools/synthetic/README.md, \"Phase II corpus\")."
+}

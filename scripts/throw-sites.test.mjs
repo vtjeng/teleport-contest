@@ -45,8 +45,11 @@ const CLASSES = new Set(['panic', 'lua-error', 'guard', 'invariant', 'unported']
 // (undo-history invariants); sp_lev_object.js normalizeSpecification()'s
 // throw went with the dat/Tou-strt.lua port. 674 under 670 keys with the
 // Livesnap import's refusal of a record whose module identities differ from
-// the configured modules (js/livesnap_import.js, phase2/README.md).
-const LIST_PINS = { entries: 670, sites: 674 };
+// the configured modules (js/livesnap_import.js, phase2/README.md). 677
+// under 673 keys with its three refusals of a record whose command
+// bindings, autocompletions or rule patterns this build cannot hold
+// (FIELDS 4.6).
+const LIST_PINS = { entries: 673, sites: 677 };
 
 test('every throw in js/ is on the list with a class and a reason', () => {
     const current = scanThrowSites(readJsSources());

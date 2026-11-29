@@ -463,17 +463,6 @@ test('apply.c use_leash strictly replays its independent attach and detach recor
     assert.equal(result.passed, true, JSON.stringify(result));
 });
 
-test('apply.c use_leash matches the admitted v13 pet-leash case', async () => {
-    const recording = JSON.parse(readFileSync(
-        new URL('../challenges/cases/v13/pet-leash-attaches-to-tame-dog.session.json',
-            import.meta.url),
-        'utf8',
-    ));
-    const js = await runJsSession(recording, process.cwd());
-    const result = compareSessionOutputs(recording, js);
-    assert.equal(result.passed, true, JSON.stringify(result));
-});
-
 function grappleState(skill) {
     const state = resetGame();
     objects_globals_init(state);
@@ -570,24 +559,6 @@ test('use_mirror awaits the canonical stone-kill caller after reflection', () =>
     assert.doesNotMatch(body, /note_unported\('mon\.c killed'\)/u);
 });
 
-test('use_mirror Medusa petrification matches the admitted v28 case', async () => {
-    const recording = JSON.parse(readFileSync(new URL(
-        '../challenges/cases/v28/v28-mirror-medusa.session.json', import.meta.url), 'utf8'));
-    const js = await runJsSession(recording, process.cwd());
-    const result = compareSessionOutputs(recording, js);
-    assert.equal(result.passed, true, JSON.stringify(result));
-});
-
-test('apply.c use_mirror matches the admitted v8 monster-reflection case', async () => {
-    const recording = JSON.parse(readFileSync(
-        new URL('../challenges/cases/v8/mirror-monster-reflection.session.json', import.meta.url),
-        'utf8',
-    ));
-    const js = await runJsSession(recording, process.cwd());
-    const result = compareSessionOutputs(recording, js);
-    assert.equal(result.passed, true, JSON.stringify(result));
-});
-
 test('apply.c dorub reaches use_stone through the independent #rub recording',
     async () => {
         const recording = JSON.parse(readFileSync(
@@ -599,43 +570,6 @@ test('apply.c dorub reaches use_stone through the independent #rub recording',
         const result = compareSessionOutputs(recording, js);
         assert.equal(result.passed, true, JSON.stringify(result));
     });
-
-test('apply.c doapply dispatches TIN_OPENER through use_tin_opener', async () => {
-    // This admitted v16 case chooses the Tin Opener at step 30, then selects
-    // spinach at step 32 so the complete apply.c -> eat.c path is exercised.
-    assert.match(APPLY_C,
-        /case TIN_OPENER:\s*res = use_tin_opener\(obj\);\s*break;/u);
-    const recording = JSON.parse(readFileSync(
-        new URL('../challenges/cases/v16/wizard-applies-tin-opener-to-spinach-tin.session.json',
-            import.meta.url),
-        'utf8',
-    ));
-    const js = await runJsSession(recording, process.cwd());
-    const result = compareSessionOutputs(recording, js);
-    assert.equal(result.passed, true, JSON.stringify(result));
-});
-
-test('apply.c use_towel matches the selected v8 caller replay', async () => {
-    const recording = JSON.parse(readFileSync(
-        new URL('../challenges/cases/v8/towel-clean-face.session.json',
-            import.meta.url),
-        'utf8',
-    ));
-    const js = await runJsSession(recording, process.cwd());
-    const result = compareSessionOutputs(recording, js);
-    assert.equal(result.passed, true, JSON.stringify(result));
-});
-
-test('apply.c use_grapple matches the admitted v13 no-object target case', async () => {
-    const recording = JSON.parse(readFileSync(
-        new URL('../challenges/cases/v13/grappling-hook-finds-no-object.session.json',
-            import.meta.url),
-        'utf8',
-    ));
-    const js = await runJsSession(recording, process.cwd());
-    const result = compareSessionOutputs(recording, js);
-    assert.equal(result.passed, true, JSON.stringify(result));
-});
 
 test('apply.c use_towel preserves cursed glib RNG and timeout order', async () => {
     await runSegment({

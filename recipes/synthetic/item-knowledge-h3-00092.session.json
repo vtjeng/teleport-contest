@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1536791794,
+      "datetime": "20201225021303",
+      "nethackrc": "OPTIONS=name:Runa,role:Archeologist,race:dwarf,gender:female,align:lawful\nOPTIONS=playmode:debug,!tutorial,!legacy,statushilites:5,showexp,mention_walls,pushweapon,autoquiver,sortloot:none,runmode:crawl,!color,msghistory:20,pettype:none,!autopickup,menustyle:full,pickup_burden:u,accessiblemsg,mention_decor,msg_window:full\nOPTIONS=hilite_status:title/up/bright-blue\nOPTIONS=hilite_status:wisdom/down/red/up/green\nOPTIONS=hilite_status:experience-level/up/green\nOPTIONS=hilite_status:hitpoints/<15%/red&inverse\nOPTIONS=hilite_status:hitpoints/<=30%/bright-magenta/normal\nOPTIONS=hilite_status:gold/up/yellow/down/brown\nAUTOPICKUP_EXCEPTION=\"(feel|corpse) gold\"\nAUTOPICKUP_EXCEPTION=\"<x{0}stone\"\n",
+      "moves": " #levelchange\n19\n\n   \n          \u001b\u0017blessed +2 plate mail\n\u00163\n\u0006\u0006i\u001bK,_ \u001b<.gu_D._oo.u,_:15s_dd._D.r\u001b_ddd._o.20s Runa\n  ll9llll llllll yy\ny kh Eg\nElbereth\n20s \nn\n#wizkill\nh.\u001b\u001780 scrolls of scare monster\n\u001b,n Runa\n  ,y 1sll llll J h \u0017blessed 280 scrolls of scare monster\n,a\n,1sii15s_X.10qh\nhE- Vlad was here\n  n#wizkill\nh.\u001b_d._d.i\u001byN _oo.rj J_ddd.15sH_d.30s_<._>.>h20s Runa\n  l lll\u001blll\u001bkkkE-n  Elbereth\n  n#wizkill\nk.\u001b20sglgh10sy_xx.end\n 20s3l\n Y,cfabged y   y _xxx,_xxx.5s_D._>.>15su_xx.i>\u001b_dd.8nB5j10s Runa\n  ll lll  h h E- HELP\n#pray\ny n  n  \nn    n #wizkill\nh.\u001b8sou_o.5sLYGj 20sGnrj _>.>jH_x._X.rj _d.30s_d.10s15s_xxx.YdgGy15sYK30si\u001bu15s_._D.: 20sU_oo.7bGh_>.>_xxx,_xxx,15s  \n i\u001b_xxx._xxx.Jgu: h3jH_o.10s Runa\n \nl l\u001b",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/item-knowledge-h3-00092/.nethackrc"
+    }
+  ],
+  "comment": "Generated game h3-00092 of tools/synthetic/batches.json entry item-knowledge (family pack21d), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1333140710,
+      "datetime": "20271107034015",
+      "nethackrc": "OPTIONS=name:Ansel,role:Archeologist,race:gnome,gender:male,align:neutral\nOPTIONS=playmode:debug,!tutorial,suppress_alert:3.4.3,time,pushweapon,msg_window:single,menustyle:combination\n",
+      "moves": " #levelchange\n20\n       \n\u001b\u0017blessed +2 dwarvish mithril-coat\nWji\u001b_ \u001bxx._xxx.h_@nnnnj.\u0007Olog-hai\n\u0017wand of death\nzkk39s,13sk\u001bjj\u0017figurine of a giant ant\n\u0017potion of oil\n\u0017troll corpse\nalk\u001bdg dj  dm  89s ,acb\u001b40s  \u001b\u0007ice troll\n\u0017wand of death\nzok   51s ,bca\u001b42s    n #wizkill\nj.\u001bj 5sk\nkK10sJ\n\n\u00172 black naga eggs\ndp162s 53s j E- Elbereth\nE-n \u001bElbereth\n5s i\u001b10s5s 30s\n\u001b n#wizkill\nj.\u001bj jK GkTbwakGj\nJ k\nj _dd.\njj _xx.j\njjj Fj\nE- Elbereth\n 5s    \nn#wizkill\nj.\u001blzo.\n nk,#tip\niaoy 30sy_@uul._xxx.n E- Elbereth\n20s #pray\ny n  n \n\n#wizkill\nj.\u001b_@hhh:hHli\u001b_x._@nnl.wa_dd.lllh5s_d.ddae_xxx.Fj j Fjj E- Elbereth\n5s5s 5s20s  30s\n9sE-n  Elbereth\n20s\n\nE-y \u001b10s   n #wizkill\nj.\u001bYkkkai_@njjjj._@jjjj._@jjj.jFn n\u001bE- Elbereth\n10s20s E-y \u001b10s E-n  Elbereth\n10s5s10s10sn Eay \u001b5s E-y \u001b10s\u001bE-y \n20s  n #wizkill\nk.\u001b#wizkill\nn.\u001byi\u001bjlnnlnn#force\ngl_oo._>.>",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/pilots-b13-v1-p1-00049/.nethackrc"
+    }
+  ],
+  "comment": "Generated game b13-v1-p1-00049 of tools/synthetic/batches.json entry pilots (family timersx), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

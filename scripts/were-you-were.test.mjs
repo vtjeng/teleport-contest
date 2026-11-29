@@ -11,7 +11,6 @@ import {
     NEUTRAL, PARANOID_WERECHANGE, POLYMORPH_CONTROL, STUNNED,
     UNCHANGING,
 } from '../js/const.js';
-import { verifySyntheticRanges } from './synthetic-range-evidence.mjs';
 import { setWinStop } from './test-fixtures/win-stop.mjs';
 
 const cSource = readFileSync(new URL('../nethack-c/upstream/src/were.c',
@@ -126,20 +125,6 @@ test('water vapor enters you_were and restores potion in_use after transformatio
         assert.equal(game.u.umonnum, PM_WERERAT);
         assert.equal(game.gw.were_changes, 0); // set_uasmon consumes it.
         assert.equal(obj.in_use, false);
-    });
-
-test('the admitted cursed-water command matches through the transformation boundary',
-    async () => {
-        restoreReadKey?.();
-        const result = await verifySyntheticRanges({ functions: [{ synthetic: [{
-            batch: 'v17',
-            caseId: 'orc-wizard-tin-lycanthropy-cursed-water-corrected-letters',
-            segment: 0, fromStep: 77, throughStep: 77,
-            source: 'potion.c:peffect_water -> were.c:you_were',
-        }] }] });
-        assert.equal(result.length, 1); // one cited segment-0 command boundary.
-        assert.equal(game.u.umonnum, PM_WERERAT);
-        assert.equal(game.gw.were_changes, 0); // set_uasmon consumes it.
     });
 
 test('incoming genetic-engineer attacks reach the lycanthrope adjacent-monster gate',

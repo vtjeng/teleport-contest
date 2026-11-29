@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 479211865,
+      "datetime": "20021126114519",
+      "nethackrc": "OPTIONS=name:Vesna,role:Monk,race:human,gender:male,align:lawful\nOPTIONS=playmode:debug,!tutorial,!legacy,symset:DECgraphics,!autopickup,autodescribe,herecmd_menu,!menu_overlay,!safe_wait,!tips,pile_limit:10,menuinvertmode:1,reroll\nAUTOCOMPLETE=pray,!pray,!sit\nOPTIONS=pettype:none\n",
+      "moves": " y\u001bn#levelchange\n16\n        \n\u001b\u0017blessed +3 elven mithril-coat\nWk\u00162\n\u0006_@ull.i\u001b_@uuLlll._@ulllllll.Za\u001bl_@ullllll.de#chat\n\u001b_d.kuglU_@bbbbbbjjj.:#offer\nde\nci\u001bl#conduct\n \u001b#pr\u001b\n1sh #chat\n\u001bglnjdadjdgTb_oo.:\u001bHhkk#conduct\n \u001b\u0018\u001b\u001b#pr\u001b\n1sh7khH LllllhY bbblnKl#loot\ni\u001bl5jLkl_D.10sKok_<.oh_@bHhh.oh_@nLllllll._@HHhhhhhhh.< \u0006bWbhhh_x._xxx.h10sHZa ZaFhlgh4hy_x,7nW\u001bkny_xxx.\\  h5h_@llll.Gli\u001b_@hhhh.Gh_@nlll.l_@HHhh.Hoh\u0004hh_X.Gy10sh#dip\nfd6lhh10sZaZahHl_.lr\u001bjjjWkNlai\u001bh_X.K#sit\n J9l_o.#dip\nfdB20s:GhGyll2b2j_xx.15s_dd.  y  15s y\n\ny yy \nyj_D.olL:,lGlhHl_dd._@hhh,qdhr\u001bGl_@hhhh.6lji\u001br\u001bGbqdghBlqi\u001bl_oo.bjgbhh_o._D.ojTbj_x._@bjj.jon5j_X.hUaGli\u001b_X.b_x,5s_@bbj._x._x.lou_X,6u_@uuuuuullll.L_xxx._xx,T8h_xx.k_xx.15sai\u001bYLydkk30s#loot\nh20s_D.l l l ll_<._d._@bhhhhhhh.",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/coverage-directed-late-game-g20-01354/.nethackrc"
+    }
+  ],
+  "comment": "Generated game g20-01354 of tools/synthetic/batches.json entry coverage-directed-late-game (family cmd20), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

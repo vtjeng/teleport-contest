@@ -1,0 +1,54 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 2073269622,
+      "datetime": "20261118144819",
+      "nethackrc": "OPTIONS=name:Vesna,role:Monk,race:human,gender:female,align:lawful\nOPTIONS=playmode:debug,!tutorial,symset:DECgraphics,time,color,showscore,verbose,!tips,autounlock:kick,menuinvertmode:0,msg_window:full,autodescribe\n",
+      "moves": " \u0017blessed +3 elven mithril-coat\nWk\u0016?\ne\u0006i\u001b_xx._xxx.n5s jl\u001b\n  E- Elbereth\nk\u0016?\n>D\u0006_<._<._<._<._<._<._<._<._<._<._<._<._<._<._<._<._<._<._<._<._<._<._<._<._<.<1s_<._<._<._<._<._<._<._<._<._<._<.Sy",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/pilots-b14-v1-p1-00019/.nethackrc"
+    },
+    {
+      "seed": 2052250946,
+      "datetime": "20261120120708",
+      "nethackrc": "OPTIONS=name:Vesna,role:Monk,race:human,gender:female,align:lawful\nOPTIONS=playmode:debug,!tutorial,symset:DECgraphics,time,color,showscore,verbose,!tips,autounlock:kick,menuinvertmode:0,msg_window:full,autodescribe\n",
+      "moves": " ny\u0010 \u0010 i\u001b_ddd.i\u001bGy30su\u0007invisible giant mimic\n\u0007peaceful asleep Cyclops\n ntame kitten\n ajackal\n ptame kitten\n enewt\n3sZa.   n #wizkill\nu.\n\u001b14s30s_D.2nGu10sHgjYKGb3lTa_xx.Sy",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/pilots-b14-v1-p1-00019/.nethackrc"
+    },
+    {
+      "seed": 1421299039,
+      "datetime": "20261205070716",
+      "nethackrc": "OPTIONS=name:Vesna,role:Monk,race:human,gender:female,align:lawful\nOPTIONS=playmode:debug,!tutorial,symset:DECgraphics,time,color,showscore,verbose,!tips,autounlock:kick,menuinvertmode:0,msg_window:full,autodescribe\n",
+      "moves": " nn\u0010 \u0010 i\ni\u001bGh u\u00166\n\u00062s7h_xxx.8b_x.yU15s10s GjGl6lj20sBr\u001bLgjGj#chat\njH,20sl8n_oo.10sJ6slB15sk_dd.bb#chat\nhKrc \u001bn_D.i\u001bB_xx.10s_xxx,kUy_D._dd.BGbYh_xxx.Sy",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/pilots-b14-v1-p1-00019/.nethackrc"
+    },
+    {
+      "seed": 2092289717,
+      "datetime": "20261206132749",
+      "nethackrc": "OPTIONS=name:Vesna,role:Monk,race:human,gender:female,align:lawful\nOPTIONS=playmode:debug,!tutorial,symset:DECgraphics,time,color,showscore,verbose,!tips,autounlock:kick,menuinvertmode:0,msg_window:full,autodescribe\n",
+      "moves": " ny\u0010 i\u001bi\u001b_X,j_xxx.yl\u0017wand of striking\nEhel l\no  wo r l d\n:\u0007sewer rat\n7s  _X.h    Za. h   h  GhYJi\u001bgl5sY\u00161\n\u0006_<._<._<._<._<._<._<._<._<._<._<._<._<._<._<._<._<._<._<._<._<._<._<._<._<.<2solol10sSy",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/pilots-b14-v1-p1-00019/.nethackrc"
+    },
+    {
+      "seed": 954705656,
+      "datetime": "20261221012655",
+      "nethackrc": "OPTIONS=name:Vesna,role:Monk,race:human,gender:female,align:lawful\nOPTIONS=playmode:debug,!tutorial,symset:DECgraphics,time,color,showscore,verbose,!tips,autounlock:kick,menuinvertmode:0,msg_window:full,autodescribe\n",
+      "moves": " yn\u0010 \u0010 i\u001b\u0018>\u001bi\u001bLbBBl\u0017lava\n    nh\u0017boulder\ny\u0017boulder\nn2s_xxx._dd._X.hdi c_d.i\u001b_x.l\u0016?\n>>\u001b\u0006#wizwhere\n   \u001b_<._<._<._<._<._<._<._<._<._<._<._<._<._<._<._<._<._<._<._<._<._<._<._<._<.<1s#overview\n\nSy\u001by",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/pilots-b14-v1-p1-00019/.nethackrc"
+    },
+    {
+      "seed": 1011023411,
+      "datetime": "20270106155524",
+      "nethackrc": "OPTIONS=name:Vesna,role:Monk,race:human,gender:female,align:lawful\nOPTIONS=playmode:debug,!tutorial,symset:DECgraphics,time,color,showscore,verbose,!tips,autounlock:kick,menuinvertmode:0,msg_window:full,autodescribe\n",
+      "moves": " nn\u0010 \u0010 i\u001bi\u001bhhGudkghLW6yi\u001b30s2kh_xxx.\u0007rock troll\n\u0017wand of death\nzal\u001bn#wizkill\nh.\u001b26s,46s  n #wizkill\nl. \u001bbHBukLB_o.bYyn5s_@uuuuu.U_;_xx,",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/pilots-b14-v1-p1-00019/.nethackrc"
+    }
+  ],
+  "comment": "Generated game b14-v1-p1-00019 of tools/synthetic/batches.json entry pilots (family longsave), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

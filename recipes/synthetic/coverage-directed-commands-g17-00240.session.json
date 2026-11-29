@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 203688675,
+      "datetime": "20070730140835",
+      "nethackrc": "OPTIONS=name:Ansel,role:Archeologist,race:human,gender:female,align:lawful\nOPTIONS=playmode:debug,!tutorial,!legacy,statushilites:0,showexp,time,rest_on_space,hilite_pet,!implicit_uncursed,showrace,!sortpack,statuslines:3,!autopickup,menustyle:traditional,mention_walls,autodescribe\n",
+      "moves": " #levelchange\n13\n \u001b\u0017blessed +3 elven mithril-coat\nWj\u00161\n\u0006i\u001b10sL 30s\\ _ \u001boo.r\u001b10s\u0017novel\n\u0007peaceful Death\ny#chat\nh#chat\nh#chat\nh #chat\nkhkb_@uuul.glh\u0016?\n>y  \u0006\u0006\u0007Lord Carnarvon\ny\u0017Orb of Detection\n \u001b#chat\nl\n\n1stll \u001b     1s#chat\nk \u0017Amulet of Yendor\n  magic marker\n#chat\nb_@yyHhhhhhhh:uu#polyself\nchickatrice\n  \u0007hostile fog cloud\n1s1s1s1s1s#polyself\narcheologist\n h  Fuhk h i\u001b_@bbbHh.\u0016?\n>y\u0006.\u0007Lord Carnarvon\nyy  \u001b\u0017Orb of Detection\n#chat\n1s  toj \u001b1s  #chat\n\u0017Amulet of Yendor\n   #chat\n20s   10s   20s \n  _@bbbHh. \n10s   AU\u001bU\ny   1s\n A\u0017ring of searching\nP*\u001b\u0017ring of warning\nP*\u001b\u0017ring of adornment\n\u0007hostile incubus\n1s\n 1s .1s \n1s   \n E- HELP\n   \n  \n\n    \u001bE-y \n20s\n     n     #wizkill\nb.\u001b#wizkill\nu.\u001b#wizkill\ny. \u001bj\n   j  h_@bbbHh.j  nn   \u001bb   E- Elbereth\n 5s  nnny  k  E- Elbereth\n 5s\n\n5s20s       10s  20s  \n       10s           20s               \n \n    \n  \n\n \u001bj5sjl  b E- Elbereth\n E-n  Elbereth\n 20s\n\n       \n  \n    ",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/coverage-directed-commands-g17-00240/.nethackrc"
+    }
+  ],
+  "comment": "Generated game g17-00240 of tools/synthetic/batches.json entry coverage-directed-commands (family soundz), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it added 79 gameplay lines that the fixed sessions, the regression recordings and the games chosen before it do not run (tools/synthetic/README.md, \"Phase II corpus\")."
+}

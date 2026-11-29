@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1979911426,
+      "datetime": "20170423054356",
+      "nethackrc": "OPTIONS=name:Thea,role:Priest,race:human,gender:male,align:neutral\nOPTIONS=playmode:debug,!tutorial,symset:DECgraphics,!autopickup,suppress_alert:3.4.3,showexp,pettype:none,!whatis_menu,!whatis_moveskip,mention_decor,menustyle:partial,msghistory:20\n",
+      "moves": " #levelchange\n20\n  \n \n    \n         \u0017blessed +2 plate mail\n Wj\u00162\n\u0006\u0006Hu _\n\u001b@yyhh:_xx._xx.h7lFli\u001b_dd.Zb\u001bu _@bhh.Zb\u001bFuZb.Fuu\nny\u001b_xxx.W\u001b_@njj.y 4ny yFn#wizintrinsic\n>100i\n \u0017bullwhip\nwkj\u0017wall of water\nkakjakjn _@nnnnjjjjjj.y _@nnnnjjjjjj.k\u0007tame dwarf lord\nu\u0017rust trap\nbj\u0017rust trap\nkh\u0017rust trap\nlj\u0017rust trap\nk\u0017brass lantern\naldlhmsmsmsmsmsmsmsmsmsmsmsmsmsmsl kmsmsmsmsmsmsmsmsmsmsmsmsmsj yy_@nnJj.  #enhance\nyh \n\u001b#enhance\nyh \n\u001b\u0017blessed +2 glaive\nwm\u0007sleeping gecko\n\u0007sleeping jackal\nyam1sam1samnl\u001bh\n \nlqy\nnylZa.jkjZb.ZakZa.Za.ububuZa.Za.uji\u001bqy yY_xx.yhhhteyj_@ulll.Za.u  rh y  b_x.uubl k bubublZa.Za.Zakl_D.\u0012b l\u0010hhWjjk_@kkk.Kj_o. obj j j  Zb.j j\n j j j  j Fj Zb. j\nj Za.  j Za.j  j\nZahj  \n Zaj  Fj  Zb\u001b Zb.j Fj    Za. ",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/coverage-directed-late-game-g20-00722/.nethackrc"
+    }
+  ],
+  "comment": "Generated game g20-00722 of tools/synthetic/batches.json entry coverage-directed-late-game (family apply20), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

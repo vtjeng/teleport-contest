@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1089497500,
+      "datetime": "20290907191837",
+      "nethackrc": "OPTIONS=name:Florian,role:Valkyrie,race:human,gender:female,align:lawful\nOPTIONS=!autopickup,!legacy,!tutorial,disclose:-i -a -v -g -c -o,suppress_alert:3.4.3,symset:DECgraphics\n",
+      "moves": " klbhyyhhjjjbnjjjjjhhhb>   hbbhhbhhhhbbbhhhhhhyhhhbbhhkkkulukkssssssssssssssssssss.bjhhkkkkulussssssssssssssssssss.llukkkkhhyhhhbhhhhbjbhhhhhjjjnllnjjFl Fl Fl Fl Fl Fl Fl ",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/session-keys-g01363/.nethackrc"
+    }
+  ],
+  "comment": "Generated game g01363 of tools/synthetic/batches.json entry session-keys (family verbatim), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because drawn at random from its entry (tools/synthetic/README.md, \"Phase II corpus\")."
+}

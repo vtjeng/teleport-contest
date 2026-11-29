@@ -565,18 +565,18 @@ function restoreFlags(state, gf, player) {
 // over the ones the rc file gave: they are authoritative under the
 // continuous policy, so an exception, rule or binding changed in play comes
 // back. Each list is in head-first order (js/livesnap.js gameplayFlags()).
-function restoreRules(state, gf) {
+function restoreRules(state, saved) {
     // FIELDS 4.6: a reader compiles every pattern and rejects an invalid one.
     const rules = (list, fields) => list.reduceRight((next, rule) => {
         const regex = regex_init();
         if (!regex_compile(rule.pattern, regex)) throw new TypeError(`invalid pattern ${JSON.stringify(rule.pattern)}`);
         return { ...fields(rule), pattern: rule.pattern, regex, next };
     }, null);
-    state.ga.apelist = rules(gf.autopickupExceptions, (r) => ({ grab: r.action === 'always pick up' }));
-    state.gp.plinemsg_types = rules(gf.messageRules, (r) => ({ msgtype: at(X.MSGTYPE_ACTIONS, r.action) }));
+    state.ga.apelist = rules(saved.autopickupExceptions, (r) => ({ grab: r.action === 'always pick up' }));
+    state.gp.plinemsg_types = rules(saved.messageRules, (r) => ({ msgtype: at(X.MSGTYPE_ACTIONS, r.action) }));
     // AUTOCOMP_ADJ marks a row whose autocompletion differs from extcmdlist[].
     const flags = state.extcmdFlags = initialExtcmdFlags();
-    for (const { command, enabled } of gf.commandAutocompletions) {
+    for (const { command, enabled } of saved.commandAutocompletions) {
         const i = extcmdlist.findIndex((e) => e.ef_txt === command);
         if (i < 0) throw new TypeError(`unknown command ${command}`);
         flags[i] = (enabled ? flags[i] | AUTOCOMPLETE : flags[i] & ~AUTOCOMPLETE) | AUTOCOMP_ADJ;
@@ -601,9 +601,9 @@ function restoreRules(state, gf) {
     const sameLayout = !model || (model.numPad === Boolean(pad) && model.swapYZ === (Boolean(mode & 1) && !pad)
         && model.pcHack === (Boolean(mode & 1) && Boolean(pad)) && model.phone === (Boolean(mode & 2) && Boolean(pad)));
     if (sameLayout && changed_key_binds(state).map(([k, c]) => keyText({ key: key2txt(k), command: c })).join()
-        === gf.commandBindings.map(keyText).join()) return;
+        === saved.commandBindings.map(keyText).join()) return;
     const named = { '<space>': 32, '<esc>': 27, '<enter>': 10, '<del>': 127 };
-    const binds = [...gf.commandBindings].reverse().map((b) => {
+    const binds = [...saved.commandBindings].reverse().map((b) => {
         const key = named[b.key] ?? commandKeyCode(b.key);
         const name = lcase(b.command.replace(/\(.*$/su, ''));
         if (!key || (name !== 'nothing' && !extcmdlist.some((e) => lcase(e.ef_txt) === name)))

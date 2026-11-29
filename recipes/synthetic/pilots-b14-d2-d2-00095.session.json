@@ -1,0 +1,22 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1928631264,
+      "datetime": "20190507154652",
+      "nethackrc": "OPTIONS=name:Isolde,role:Caveman,race:gnome,gender:male,align:neutral\nOPTIONS=playmode:debug,!tutorial,symset:DECgraphics,!autopickup,disclose:yi ya yv yg yc yo,accessiblemsg,whatis_coord:screen,mention_walls,menustyle:combination\n",
+      "moves": " #levelchange\n19\n       \n \n \n      \u001612\n  \n \u0006\u00064jGll l j bb\n h\u001bb\u001bE-\nElbereth\n  h10s E-y \n10s10s    n#wizkill\n \u001by.\u001bh\u0017-6 dagger\nwf\n \t\u001b#wizintrinsic\n15i\n \u0017cursed scroll of enchant weapon\nrgi\u001b6s   YfJYrgH 8b\nq10si\u001by\u0017dwarvish mattock\n\u0016?\nk\u001b\u0006\u0006\u0017bear trap\n lhah3s: j_xxx._D.h\n\u001b\u0017drum of earthquake (0:30)\nu\u0017sink\nb\u0017fountain\nn\u001b\u0017pool\nk   \u00074 newts\n\n  \u0017pit\nu \u001bb \u001baj      aj  aj   \n   \n      #pray\ny y   n      #wizkill\nl.\u001b#wizkill\nu.\u001b#wizkill\nk.\u001bb      u       E-\nElbereth\n  \n   E-n  Elbereth\n  n\n\n       \u0017long worm tail corpse\n \u0017\u001b\u0017\u001b\u0017\u001b10s 20s  20s\n  yy\u001by \n y y y\u001b  ",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/pilots-b14-d2-d2-00095/.nethackrc"
+    },
+    {
+      "seed": 857132554,
+      "datetime": "20190509072725",
+      "nethackrc": "OPTIONS=name:Isolde,role:Caveman,race:gnome,gender:male,align:neutral\nOPTIONS=playmode:debug,!tutorial,symset:DECgraphics,!autopickup,disclose:yi ya yv yg yc yo,accessiblemsg,whatis_coord:screen,mention_walls,menustyle:combination\n",
+      "moves": " #levelchange\n19\n     \u001b\u001612\n\u0006\u0006i\u001boh_ \u001b@yyyyyHHhhhhh. _@yyhhhhhhh._@yyhhhhhhh._@yyhhhhhhh;_@yyhhhhhhh.j\u0017-6 dagger\nwf\tf\n#wizintrinsic\n15i\n \u0017cursed scroll of enchant weapon\nrg_@yyyhhhhhh._@yyhhhhhhh.n\u0017dwarvish mattock\n\u0016?\nl   \u0006\u0017bear trap\n\nhlah3s  _@bHHHHHHHhhhhhh. _@bHHHHHHHhhhhhh.b\u0017drum of earthquake (0:30)\nb\u0017sink\nk\u0017fountain\nh \u0017pool\nj  \u001b\u00074 newts\n   \u0017pit\nh \u001bl    x\n      aj     aj     aj  \u001by Fk     \u0017long worm tail corpse\n\u0017\u001b\u0017\u001b\u0017\u001bk\u001bk     kk      yy\u001by   y y y\ny  ",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/pilots-b14-d2-d2-00095/.nethackrc"
+    }
+  ],
+  "comment": "Generated game b14-d2-d2-00095 of tools/synthetic/batches.json entry pilots (family digx), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it added 101 gameplay lines that the fixed sessions, the regression recordings and the games chosen before it do not run (tools/synthetic/README.md, \"Phase II corpus\")."
+}

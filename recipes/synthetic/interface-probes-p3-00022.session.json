@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1698032448,
+      "datetime": "20151010110226",
+      "nethackrc": "OPTIONS=name:Ilse,role:random,race:human,gender:!female,align:!neutral,player_selection:dialog\nOPTIONS=!tutorial,!legacy,autopickup,pickup_types:?\"+*,runmode:run,suppress_alert:3.4.3,silent,disclose:yi ya yv yg yc yo,menustyle:full,statuslines:3,showscore,symset:DECgraphics,!color,menu_headings:blink,!dark_room,showrace,implicit_uncursed,pile_limit:0,menu_objsyms:none,statushilites:1,menucolors\nOPTIONS=hilite_status:hitpoints/criticalhp/red&inverse\nMSGTYPE=stop \"Welcome to .*\"\nMSGTYPE=show \"There is a .*\"\nMSGTYPE=stop \"Welcome to .*\"\nMSGTYPE=norep \"You find .*\"\nMENUCOLOR=\" uncursed \"=cyan\nMENUCOLOR=\"gold\"=yellow\nMENUCOLOR=\" uncursed \"=cyan\nMENUCOLOR=\" blessed \"=green\nSYMBOLS=S_strange_obj:]\nSYMBOLS=S_nosuchsym:x\nSYMBOLS=S_upstair:<,S_dnstair:>\n",
+      "moves": "\nyi\u001b_ \u001b@yyh.\u001b yu?m       l_@llllll.nO^>^<|\u0006\u001bjki<>|f\njGj   O>o\n  >\u001b1sj& \u000fjjkk::jwa:njjO>b\n1sjluuk15sb#optionsfull\n>>>>>l\n$?\n1suki\u001bGj;m,_@nnnj.&pl_@Yk.k#optionsfull\n>>>>>>\u001b1sjjjk#annotate\nFido\n\u000f<>\u001b_@kkk;h#optionsfull\n>>>>>>\u001b1s_@Nnjj.bh\u0010\u0010\u0010\u0010\u001b\u001by\u0004\u001bs_@ull.k?n  \u001bkkkjCi*\u001b_xxx.l#terrain\n\n>.lO\u0019\n\u001bLlhlO>\u001b1si\u001bhn&×l\u0010\u0010\u0010\u0010\u0010\u001byh:b#annotate\n\u0015trap!\u001bmiéÿö  ne\nkkwb nv #annotate\nZZ top\n\u000f^^<^ ?o\n_@nnnnLll. y:i|ü><\u001bhlhi^\u001bn5s_x.?\u001b#achievements\nkku klll",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/interface-probes-p3-00022/.nethackrc"
+    }
+  ],
+  "comment": "Generated game p3-00022 of tools/synthetic/batches.json entry interface-probes (family start24), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because drawn at random from its entry (tools/synthetic/README.md, \"Phase II corpus\")."
+}

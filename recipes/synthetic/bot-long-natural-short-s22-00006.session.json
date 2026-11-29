@@ -1,0 +1,38 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 681500123,
+      "datetime": "20000621201257",
+      "nethackrc": "OPTIONS=name:Sabra,role:Healer,race:gnome,gender:male,align:neutral\nOPTIONS=playmode:debug,!tutorial,!legacy,!autopickup,menustyle:traditional,rest_on_space,!autoopen,autodig,suppress_alert:3.4.3,catname:Tabby,disclose:+i +a +v +g +c +o,symset:DECgraphics,time,showexp,!color,hitpointbar,statushilites:5\nOPTIONS=hilite_status:hitpoints/<100%/green&normal\nOPTIONS=hilite_status:armor-class/down/green/up/red\nOPTIONS=hilite_status:hitpoints/<15%/red&inverse\n",
+      "moves": "#levelchange\n7\n     \u0017blessed +3 dwarvish mithril-coat\n\u0017blessed +2 cloak of protection\n\u0017blessed +2 high boots\ni>\u001bjjWnjjhhhhhohohhhohh_\n\u001b@uuu._@bbbh.Woh_@uuuk,15s kWmkhhkwakklh20skkkokkoki>\u001b_@ykk.13s5sll\nyy5syYqehkUy_x.Ghb5s b\u001bGj_xx.jjhh_@uuu.kkEh Elbereth\nhb_ddd. hl lj_d.10s\u001byi\u001b15s_@hhh;hhKj_xxx.hhh10shGhjjnlll_@yhhh._@uuuuLll:nbullGhL_@yyyh,jU ac.jjjkb10suk_xxx,i\u001bkj kuri y\u001b_@bbbjj.k_@bbbhhhhhhh.B_@yyyhhhh.jyhK_xx._@hhhhhhh. K_x.hhhohhhhyhynnacy_xxx,Sy",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/bot-long-natural-short-s22-00006/.nethackrc"
+    },
+    {
+      "seed": 1418701482,
+      "datetime": "20000625182920",
+      "nethackrc": "OPTIONS=name:Sabra,role:Healer,race:gnome,gender:male,align:neutral\nOPTIONS=playmode:debug,!tutorial,!legacy,!autopickup,menustyle:traditional,rest_on_space,!autoopen,autodig,suppress_alert:3.4.3,catname:Tabby,disclose:+i +a +v +g +c +o,symset:DECgraphics,time,showexp,!color,hitpointbar,statushilites:5\nOPTIONS=hilite_status:hitpoints/<100%/green&normal\nOPTIONS=hilite_status:armor-class/down/green/up/red\nOPTIONS=hilite_status:hitpoints/<15%/red&inverse\n",
+      "moves": " yji\u001bjjll_oo.lllll lkuukb_@bbbh. hk_@yykk.kkk_@bbhh._._.20sGu_@bHh.bbbbb bbwabjlllli\u001b#enhance\nya a a a a a a a a a a a a a\na a a a a\u001ba a a a a a a a a a4h_@lll.llll Eh\nElbereth\nljjhj:jjWmjn_@ukk.5sUjhhqfhhk_@uuullll._@uuu:_@uuu._@bbbbbbbhhhhhh. h15slyykki\u001bkk4k_xxx.y:Sy y",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/bot-long-natural-short-s22-00006/.nethackrc"
+    },
+    {
+      "seed": 813084206,
+      "datetime": "20000626132443",
+      "nethackrc": "OPTIONS=name:Sabra,role:Healer,race:gnome,gender:male,align:neutral\nOPTIONS=playmode:debug,!tutorial,!legacy,!autopickup,menustyle:traditional,rest_on_space,!autoopen,autodig,suppress_alert:3.4.3,catname:Tabby,disclose:+i +a +v +g +c +o,symset:DECgraphics,time,showexp,!color,hitpointbar,statushilites:5\nOPTIONS=hilite_status:hitpoints/<100%/green&normal\nOPTIONS=hilite_status:armor-class/down/green/up/red\nOPTIONS=hilite_status:hitpoints/<15%/red&inverse\n",
+      "moves": "\u001byi\u001bjjjj5ljkhnkkhbjjj5kjylbllhk::::_@nnj.k6jGnyljwaylyhi\u001blyjkk_x.Ukb20slbkjkWmjjjkjjjjkjjJkj_@nnnllllll.j k jjjk _@nnnnnnjjjjjj._@nnnnjjjjj.jj_@nnnnjjjj.> i\u001b_@bjj.j_o.\u0010l_xx._xxx,ll_@hhhhh.hhhykhubhhqd_oo.khhjjjj6nhey yqdqdhbelbji\u001bj_x.hhk_@uul.::_@njj.jhlujlBkk_@bbj.   Sy\ny",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/bot-long-natural-short-s22-00006/.nethackrc"
+    },
+    {
+      "seed": 1896836340,
+      "datetime": "20000629192040",
+      "nethackrc": "OPTIONS=name:Sabra,role:Healer,race:gnome,gender:male,align:neutral\nOPTIONS=playmode:debug,!tutorial,!legacy,!autopickup,menustyle:traditional,rest_on_space,!autoopen,autodig,suppress_alert:3.4.3,catname:Tabby,disclose:+i +a +v +g +c +o,symset:DECgraphics,time,showexp,!color,hitpointbar,statushilites:5\nOPTIONS=hilite_status:hitpoints/<100%/green&normal\nOPTIONS=hilite_status:armor-class/down/green/up/red\nOPTIONS=hilite_status:hitpoints/<15%/red&inverse\n",
+      "moves": " n i\u001b_@Kkk.el_@yykkkkk.\u001b:el:::el_@jjj.elhN#pray\ny y\u001bLhkHju10skhh_oo.Gub_@ukkkkk._@hhhh:qf_xx.2uJhhUhgnlli\u001bjllLWmhhhhhh_o.hL3lhh h10sGhbqfjri njrj y j_>.bbb_@ull.ukhllbbbbbbb_@llll.i\u001bk_@nnnnnnjj._@nll. yyyyyyyhhyyhhhyyyyyy_>.>l_@yyyyyHHh._@LLlllll.10s_@bbjjjj.llkk_@yyHHhhhhhhh.kEh Elbereth\n_@uL.lll_@uuullll.i\u001buj_@yHHHhh._@uuuulllll._@bbHHhhhhhhh.h hh hhhh h_>.>20s30skhhhrk nhhhhukh30sky_@nnnLLLllllll._@yyyyhhhhhh.qghbbjji\u001b_@uLLLLll.bj_>.>h_@uLLLLll.hhhh_@uLLLLlllll.b_@uuLLLLl.b_@yyh.kkk_@nnjjjj.jhhj_x.h> _@nnnll.nljnj15sjj20sjjjNH_@nnnjjjjjj.i\u001b_xxx.h10skhnnl5s_oo.h4nHgykoul_dd._x._<.15s_ddd.l_ddd._X._;10shhJJ_x._dd._ddd.7j_dd.5shu10si\u001bYu20s _oo.gh_xxx.#terrain\n\u001bh5y_D.el_x.kk4b10sguN_dd.5s_xxx._xxx,10s10shLH_dd.el_D._xx,U5sGj_o._oo._d.U_xx.6hi\u001b_xxx._xx,5sGh\u0010_oo.acjj_o.10s30sJGh_d._oo.el10s_ddd.5s9j_X.bU2n10s_o.5sJJGnnbel10s_>.14sh2jojJ5si\u001b_D._@bbbh:hhhhhjj_@nnnnnnLl.el_@Nlllll;15s_@yyyyyyHh._@bbbbbhhhhh.20sejoji\u001bojjojkjjjjjjjjjjjjjei\u001b_>.>j_@njjj.llllh10s_@uuuukkkkkkk.15s#pray\ny\u001by\n:_@bbbbbbbjj.10s_@yK.10sGu6n20s_oo._X.10s_xx._xx.5j12s_D.N_d.10suH_ddd._>.>10s2k7y_o.B15s20si\u001b4k_d.15s_D._dd._X,_x.",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/bot-long-natural-short-s22-00006/.nethackrc"
+    }
+  ],
+  "comment": "Generated game s22-00006 of tools/synthetic/batches.json entry bot-long-natural-short (family boost22-many), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because drawn at random from its entry (tools/synthetic/README.md, \"Phase II corpus\")."
+}

@@ -1,0 +1,22 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 872555937,
+      "datetime": "20281013172926",
+      "nethackrc": "OPTIONS=name:Lorcan,role:Ranger,race:gnome,gender:male,align:neutral\nOPTIONS=playmode:debug,!tutorial,!legacy,showexp,time,hitpointbar,symset:DECgraphics,lit_corridor,!safe_pet,!cmdassist,statuslines:2,!autopickup,msg_window:single,color,fruit:slime mold\nMENUCOLOR=\"(kill).*\\1\"=bright-blue\nMENUCOLOR=\"[[:space:]]hit$\"=red&bold\n",
+      "moves": " \u0017blessed +3 elven mithril-coat\nWg\u0016?\n>>\u001b\u0006_\u001b\u001bxx.i\u001b_@nnnnnnnLlllll._@nnnnnnnLllllll._@nnnnnnLL.hnn_@nLLlll.hnn_@nLLll.hnn\u0007werejackal\n\u00173 cursed potions of water\nthy  \u001bthy  \u001bthy \n\u001by_@LLl.ynnynnynn_@uuuLlll.h\u0017sink\n\u0017ring of polymorph control\ndi  \u001b\u0017ring of hunger\ndj \u001b\u0017ring of see invisible\ndk \u001b\u0017ring of slow digestion\ndl \u001bkY6yngkHi\u001bH5s\u0017potion of confusion\n\u0017potion of gain level\nSy",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/coverage-directed-early-g00341/.nethackrc"
+    },
+    {
+      "seed": 1316512245,
+      "datetime": "20281019020938",
+      "nethackrc": "OPTIONS=name:Lorcan,role:Ranger,race:gnome,gender:male,align:neutral\nOPTIONS=playmode:debug,!tutorial,!legacy,showexp,time,hitpointbar,symset:DECgraphics,lit_corridor,!safe_pet,!cmdassist,statuslines:2,!autopickup,msg_window:single,color,fruit:slime mold\nMENUCOLOR=\"(kill).*\\1\"=bright-blue\nMENUCOLOR=\"[[:space:]]hit$\"=red&bold\n",
+      "moves": " n\u0010\u0010i a\u001bi\u001b_@nLLlll. lllny_@uuulllll.\u0017sink\n\u0017ring of polymorph control\ndh  \u001b\u0017ring of hunger\ndi \u001b\u0017+2 ring of gain strength\ndj\n \u001b\u0017ring of stealth\ndk  \u001b\u0017ring of levitation\ndl  \u001b \u0017+1 ring of increase accuracy\ndo \u001b\u0017ring of polymorph\ndp  \u001b_@uuulllll.\u0017sink\n\u0017potion of water\n#dip\nqy \u0017potion of gain level\n#dip\nny \u0017potion of booze\n#dip\nry\u001b\u001bu _@uuull:_@uull,  n#wizkill\nu. \u001b\u0017fountain\n\u0017long sword\n#dip\nsy#dip\nsy#dip\nsy #dip\nsy#dip\nsy\ny",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/coverage-directed-early-g00341/.nethackrc"
+    }
+  ],
+  "comment": "Generated game g00341 of tools/synthetic/batches.json entry coverage-directed-early (family alchemy), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it added 80 gameplay lines that the fixed sessions, the regression recordings and the games chosen before it do not run (tools/synthetic/README.md, \"Phase II corpus\")."
+}

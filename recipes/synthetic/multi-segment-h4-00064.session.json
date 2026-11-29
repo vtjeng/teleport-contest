@@ -1,0 +1,38 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1140799025,
+      "datetime": "20031203224030",
+      "nethackrc": "OPTIONS=name:Petra,role:Archeologist,race:human,gender:female,align:lawful\nOPTIONS=playmode:debug,!tutorial,!legacy,symset:DECgraphics,!autopickup,suppress_alert:3.4.3,!whatis_menu,!whatis_moveskip\n",
+      "moves": "#levelchange\n8\n  \u001b\u00164\n\u0006\u0006i\u001bzh_ \u001bxx.l\u0017blessed spellbook of haste self\nrj\u0017blessed spellbook of detect monsters\nrk Za\u001b_@hhh.Sy",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/multi-segment-h4-00064/.nethackrc"
+    },
+    {
+      "seed": 1833997747,
+      "datetime": "20150213155724",
+      "nethackrc": "OPTIONS=name:Petra,role:Archeologist,race:human,gender:female,align:lawful\nOPTIONS=playmode:debug,!tutorial,symset:DECgraphics,!whatis_menu,!whatis_moveskip,autopickup,pile_limit:10,sparkle\nOPTIONS=hilite_status:wisdom/down/red/up/green\nOPTIONS=hilite_status:hunger/Hungry/yellow\n",
+      "moves": "\ny\u0010i\u001bhh_dd.h\u000f\u001b\u001b\\ \u001b2s59s 166s    8slGuh#sit\nH\u00166\n\u0006\u00061s\u0017cursed figurine of a jackal\ndl\u0007tame kitten\n\u0007hill orc\n\u00168\n\u00061suSy\ny",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/multi-segment-h4-00064/.nethackrc"
+    },
+    {
+      "seed": 1081208065,
+      "datetime": "20150226184846",
+      "nethackrc": "OPTIONS=name:Petra,role:Archeologist,race:human,gender:female,align:lawful\nOPTIONS=playmode:debug,!tutorial,symset:DECgraphics,!whatis_menu,!whatis_moveskip,autopickup,pile_limit:10,sparkle\nOPTIONS=hilite_status:wisdom/down/red/up/green\nOPTIONS=hilite_status:hunger/Hungry/yellow\n",
+      "moves": " nn\u0010\u0010i\u001b\u000f\nub y n\nhl l lhknli\u001bhi\u001b\u001b11s  ybjGkbl  lk,jcbkjn_x.n8y\u00166\n\u0006\u00069s\u0006\u001b24s\u001byrl\n 20s10s_@nnjjjj.20s\n k\u0017pit\nyn1s20s   Sy",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/multi-segment-h4-00064/.nethackrc"
+    },
+    {
+      "seed": 683022647,
+      "datetime": "20090628004014",
+      "nethackrc": "OPTIONS=name:Petra,role:Archeologist,race:human,gender:female,align:lawful\nOPTIONS=playmode:debug,!tutorial,symset:DECgraphics,!autopickup,!whatis_menu,!whatis_moveskip,pile_limit:10,sparkle,msg_window:reversed\nOPTIONS=hilite_status:wisdom/down/red/up/green\nOPTIONS=hilite_status:hunger/Hungry/yellow\nMENUCOLOR=\"wand of\"=bright-blue\n",
+      "moves": "\nyn\u0010 i\u001b20s  ojjojojojoj\u0018 >\u001b\u001bi\u001b\u001b11s  49s162s20s30s30s#pray\ny y\n k\u0017Amulet of Yendor\n\n magic marker\n\u0016?\n>J    \u00061sH HGb#invoke\ni_@bbbbbHHHH. _@bbbbbbbHHHhhhhh.\n _@BbHHhhhhhhh. 10s    n _@BbHHhhhhhh:   n _@BbHHhhhhhh.\n  n_@BbHHhhhhhh.  \n\n n  10s    n  _@BbHHhhhhhh.  n    20s   n  l  nO\u001b_D.  \n  n af  z10s\n  10s \u001b \nn\n   10s  n n \u001bi\u001bGb    n \n\u001b_@bJjjjj; 20s \n10s  n\n     n  _@bJjjjj:_@bJjjjj.  \u001bn  _@bJjjjj.  \nn 20s\n\u001b n _@bJjjjj.  \u001bn  _@bJjjjj.   n _@bJjjjj.    n  _@NnLLllll. \n n   Fluffy\n",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/multi-segment-h4-00064/.nethackrc"
+    }
+  ],
+  "comment": "Generated game h4-00064 of tools/synthetic/batches.json entry multi-segment (family svmid), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because drawn at random from its entry (tools/synthetic/README.md, \"Phase II corpus\")."
+}

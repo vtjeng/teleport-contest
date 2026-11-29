@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1156478959,
+      "datetime": "20050909190408",
+      "nethackrc": "OPTIONS=name:Thea,role:Ranger,race:human,gender:female,align:chaotic\nOPTIONS=playmode:debug,!tutorial,!legacy,statushilites:0,showexp,hilite_pet,hilite_pile,showrace,suppress_alert:3.4.3,autopickup,pickup_types:$?=+[,menustyle:partial,msg_window:reversed,runmode:walk,color,fruit:kumquat,disclose:yi ya yv yg yc yo,boulder:0,pettype:none\n",
+      "moves": "\u0017blessed +2 dwarvish mithril-coat\nWg\u00161\n\u0006_ \u001b@Yyyyyhhhhh,hi\u001b_@Yyyyyyhh.#dip\nay#dip\ndy\u0007large mimic\n\u0007trapper\n\u0017wand of probing\n;h.\u001b\u001b;j.\u001b\u001b;k.\u001b\u001b;l.\u001b\u001b\u001b;y.\u001b\u001b;u.\u001b\u001b;b.\u001b\u001b;n.\u001b\u001bzhj 1s\u0017stethoscope\naijj 20sk_d.Gu20s 20s #pray\ny n   n\n  #wizkill\nj.\u001bl#wizintrinsic\n>300q\n \u0017wand of probing (0:30)\n\u0007Wizard of Yendor\ny2s  \nzjl \u001b  E- Elbereth\n  n   #wizkill\nj. \u001b2s\nzjb 2szjy2s     zjb    2s    E-y \u001bzjk     n     #wizkill\nh. \u001b2szjj       n\u001bE-n  Elbereth\n2s   n\n\u001b#wizkill\nj. \u001b#wizkill\nu.\u001b#wizkill\nn. \u001bzjj\n2s    nzjjkNi\u001b_D. _o.  n \n10s\n n u   #wizintrinsic\n>300q\n \u0017wand of probing (0:30)\n\u0007Wizard of Yendor\ny2s    n#wizkill\nb. \u001b#wizkill\nj. \u001bzkn \u001b \n 2szkn \u001b 2szkn    \nn#wizkill\nn. \u001b2szkn    E- Elbereth\n  n2s  \nzkn a\n   n 2s zkj a\u001b 2s\n n #wizkill\nl.\u001b#wizkill\nj.\u001bzkn  2s \n10s \u001bn #wizkill\nn.\u001bzkyb\u001bn\u001bn   30s E-n  Elbereth\n \n  n _dd.Fn \n  n    Eb Elbereth\n\n  n\n#wizkill\nj.\u001b#wizkill\ny.\u001b#wizkill\nl.\u001b#wizkill\nb.\u001b#wizkill\nn.\u001bj 6n k  \n    n  #wizkill\nj.\u001b#wizkill\nk.\u001b#wizkill\nu.\u001bn k       n\n#wizkill\nk.\u001b#wizkill\ny. \u001b#wizkill\nn.\u001bu     n #wizkill\ny.\u001b#wizkill\nu.\u001bi\u001bl30s    Gn  \u001b n   E- Elbereth\n \n\u001bn   #wizkill\nk.\u001b#wizkill\nn.\u001b#wizkill\nu.\u001b10s\u001b n #wizkill\nj.\u001b#wizkill\nu.\u001b#wizkill\nk.\u001byJ   \n\u001bn t_oo.    E- Elbereth\n E-n  Elbereth\n  n\u001b",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/item-knowledge-h3-00047/.nethackrc"
+    }
+  ],
+  "comment": "Generated game h3-00047 of tools/synthetic/batches.json entry item-knowledge (family look21b), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because drawn at random from its entry (tools/synthetic/README.md, \"Phase II corpus\")."
+}

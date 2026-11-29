@@ -1,0 +1,30 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 385800014,
+      "datetime": "20160811153913",
+      "nethackrc": "OPTIONS=name:Hrothgar,role:Wizard,race:gnome,gender:male,align:neutral\nOPTIONS=!tutorial,!legacy,!autopickup,suppress_alert:3.4.3,color,!dark_room,herecmd_menu,quick_farsight,safe_wait,!sounds,!bones,!tips,autounlock:kick,!whatis_menu,!whatis_moveskip,accessiblemsg,whatis_coord:none,mention_walls,msg_window:reversed,menustyle:partial\n",
+      "moves": "nji\u001bj_d.qh_xxx.l_oo._oo.10srj _@yykk.n\u0018\u001b\u001byqf      j  nny n\n ",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/multi-segment-h4-00002/.nethackrc"
+    },
+    {
+      "seed": 2067007160,
+      "datetime": "20160825080323",
+      "nethackrc": "OPTIONS=name:Bo,role:Barbarian,race:orc,gender:male,align:chaotic\nOPTIONS=playmode:normal,!tutorial,!legacy,!autopickup,suppress_alert:3.4.3,color,!dark_room,herecmd_menu,quick_farsight,safe_wait,!sounds,!bones,!tips,autounlock:kick,!whatis_menu,!whatis_moveskip,accessiblemsg,whatis_coord:none,mention_walls,msg_window:reversed,menustyle:partial,disclose:-i -a -v -g -c -o\n",
+      "moves": "yi\u001bgy _@lllllll._.b_xxx._@yhhhhhhh, _o._@hhh.lL _@hhhh._@uLll:n#conduct\n \u001bH _@hhhhh._@uuLll. J_d._@hhhh.\u000f\u001b\u001bGl10sh_xx.khnjed \u0010\n\u001b_xx.htdj30s5bu ,hl_dd.15si\u001bqi\u001blhjulSy",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/multi-segment-h4-00002/.nethackrc"
+    },
+    {
+      "seed": 684173278,
+      "datetime": "20160829013811",
+      "nethackrc": "OPTIONS=name:Bo,role:Ranger,race:orc,gender:female,align:chaotic\nOPTIONS=!tutorial,!legacy,!autopickup,suppress_alert:3.4.3,color,!dark_room,herecmd_menu,quick_farsight,safe_wait,!sounds,!bones,!tips,autounlock:kick,!whatis_menu,!whatis_moveskip,accessiblemsg,whatis_coord:none,mention_walls,msg_window:reversed,menustyle:partial,implicit_uncursed,verbose\n",
+      "moves": "i\u001b_d.utdy_o.N  u15sGnkGkl9y,k_@bbbhh.\u001b\n_@hhh.#sit\nyyqy y:qy.Gku_:Gn\u001b A\u001b_oo.hi\n\u001bu,\n_xxx,E-\nElbereth\n_xx.jj E- Elbereth\n20s#pray\ny       #chronicle\n \u001bji\u001bHkGk2hab\u001b>HnhL ll5sCmm..Mog\n\u001b_@hhh. 4hcb_o. afghh_xxx. _@yyhhhh._.ok y_@bbjjj. _@bbbbhhhh:",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/multi-segment-h4-00002/.nethackrc"
+    }
+  ],
+  "comment": "Generated game h4-00002 of tools/synthetic/batches.json entry multi-segment (family names19), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

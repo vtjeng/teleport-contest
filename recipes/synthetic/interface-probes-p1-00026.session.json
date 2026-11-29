@@ -1,0 +1,22 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1369956292,
+      "datetime": "20210825092610",
+      "nethackrc": "OPTIONS=name:Dagny,role:Priest,race:human,gender:female,align:neutral\nOPTIONS=!tutorial,!autopickup,runmode:walk,disclose:i a v g c o,menustyle:full,msg_window:single,msghistory:60,!color,lootabc,hilite_pet,statushilites:0\nOPTIONS=perminv_mode:gold\nOPTIONS=fruit:\nOPTIONS=autopickup:yes\nOPTIONS=hilite_status:power/=0/red\nSYMBOLS=S_weapon:)\nSYMBOLS=S_pool:\\x7e\n",
+      "moves": "\n  i\u001b_ \u001b@ykk.k_d.yk:kwa_@kkk;y#optionsfull\n>>>>>>e\nc1s\u0012O>i\n>|<\u001b1s\u0012O>i\n>>>\u001b1s\u0012#optionsfull\n>>>>>>e\nbu1s\u0012k;tKLx,/Tbj_o.;o#\nn./ohohu\u0012bhh_@nnjjjj._@kkk.#terrain\nbzzydZZ;ku;bylAHl,/tBji\u001b_xx.O>i\n>>><\u001b1s\u0012_@jjjj.O>i\n> 1s\u0012;Tx./y>|\u001bojojlO>n\n>|<\u001b1sGu20s:h_<.1s_<.#herecmdmenu\nannh;\"O./TO>i\n\u001b1s\u0012#optionsfull\n>>>>>s\nb1sbO>i\n\u0017|< f\n1s\u0012uD\u001b:7buSy",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/interface-probes-p1-00026/.nethackrc"
+    },
+    {
+      "seed": 1146799438,
+      "datetime": "20210828162912",
+      "nethackrc": "OPTIONS=name:Dagny,role:Priest,race:human,gender:female,align:neutral\nOPTIONS=!tutorial,!autopickup,runmode:walk,disclose:i a v g c o,menustyle:traditional,msg_window:reversed,msghistory:60,showexp,time,hitpointbar,color,menu_headings:dim,!sortpack,lit_corridor,force_invmenu,showrace,!verbose,sortloot:none,scores:5 top/2 around\nMSGTYPE=norep \"You hear .*\"\nMSGTYPE=norep \"You see no objects here\\.\"\nSYMBOLS=S_ndoor:.,S_vodoor:-,S_hodoor:|\nSYMBOLS=S_darkroom:\\x20\nSYMBOLS=S_weapon:)\n",
+      "moves": "\u0010\n  \u0010 \n i\u001b5yn_@ykkkk.hefk\u0018 \u001bO>i\n^<^ k\u001b\u001b1sj\u0012lO>i\n<>^<\ny1s\u0012jllhkjl#optionsfull\n>>>>>>e\nj1shljy\u0012V\nO>i\n><>\nk1s\u0012nyni^|^\nni\u001b;hmx: \n/TUq^^|\u001bi>>c\u001bwa",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/interface-probes-p1-00026/.nethackrc"
+    }
+  ],
+  "comment": "Generated game p1-00026 of tools/synthetic/batches.json entry interface-probes (family sym24), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

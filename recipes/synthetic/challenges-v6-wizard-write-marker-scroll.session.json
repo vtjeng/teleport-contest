@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 60626036,
+      "datetime": "20260925113000",
+      "nethackrc": "OPTIONS=name:Velawizard-wr,role:Wizard,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,showexp,time\n",
+      "moves": "\u0017magic marker\n\u0017blank scroll\naopscroll of identify\n",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/challenges-v6-wizard-write-marker-scroll/.nethackrc"
+    }
+  ],
+  "comment": "Generated game v6-wizard-write-marker-scroll of tools/synthetic/batches.json entry challenges (family challenges), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it added 22 gameplay lines that the fixed sessions, the regression recordings and the games chosen before it do not run (tools/synthetic/README.md, \"Phase II corpus\")."
+}

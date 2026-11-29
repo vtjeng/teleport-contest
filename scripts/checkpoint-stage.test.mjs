@@ -118,3 +118,14 @@ test('a failed-job retry reuses earlier successful jobs only from the same workf
     invalidAttempt[1].run.attempt = '0';
     assert.throws(() => combineStages(invalidAttempt, COMMIT, retry), /different/u);
 });
+
+test('the Checkpoint workflow runs one stage job per checkpoint group', async () => {
+    // The stage matrix of .github/workflows/checkpoint-trial.yml is written
+    // out by hand; combineStages() refuses a run that lacks a group, so a
+    // shard count changed in one place and not the other would fail every
+    // hosted run. Each matrix entry is a "- group: <name>" line.
+    const { readFileSync } = await import('node:fs');
+    const workflow = readFileSync(new URL('../.github/workflows/checkpoint-trial.yml', import.meta.url), 'utf8');
+    const listed = [...workflow.matchAll(/^\s*- group: (\S+)$/gmu)].map((match) => match[1]);
+    assert.deepEqual([...listed].sort(), Object.keys(trialGroups()).sort());
+});

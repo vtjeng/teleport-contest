@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1446712787,
+      "datetime": "20230927174638",
+      "nethackrc": "OPTIONS=name:Vesna,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=playmode:debug,!tutorial,!legacy,showexp\n",
+      "moves": "#levelchange\n20\n   \n       \n       i\u001b_ \u001bxxx.\u001bojgjj\u0012Gk\u001612\n\u0006j\u0007tame saddled pony\n#ride\nun_o. 3s\u001bBU3s         l _o. 3s \u001bk   k 3s k  \u001bk3s   kFy3sy9s\n  3s_o.L   3sU N 3s    _.l\u0007tame pony\n#wizmakemap\n_>.  \u001b#wizfliplevel\n0l  \u001b_oo.Eb10s   u y E- Elbereth\n  n \n   #wizkill\nn.\u001b#wizkill\ny.\u001b#wizkill\nu.\u001b#wizfliplevel\n0\u000f\u001bFkFl   h E-n  Elbereth\n\n E-y \u001b5sl  #pray\ny n   \u001b n   #wizkill\ny.\u001b#wizkill\nu.\u001b#wizkill\nh.\u001bl  b   j\u0017figurine of a jackal\nnEa Elbereth\n \nE-\n   E- \n qdfE-     n  #wizkill\nk.\u001b#wizkill\ny.\u001b#wizkill\nu.\u001b#wizfliplevel\n0i\u001b_@yyyyHHhhhhhhh,bbbb  b E- Elbereth\n10s\nhE-y \u001b5sE-n  x\n \u001bE-n  x\n20s   n #wizkill\nb.\u001b#wizkill\nh.\u001b#wizkill\ny.\u001b#wizfliplevel\n3h _x.  \u001by nuu\u001buu u\u001bu   l  FuuEb Elbereth\n  10s      u10sE-  \n   kE-\u001b_<.   n\u001b#wizkill\ny.\u001b#wizkill\nu.\u001b#wizkill\nk.\u001b<Gj_,        \nk\u0016?\nm\u0006\u0006#wizmakemap\n_>.<l_d.kh jkbyuk_d.kuji\u001bta.h_o.y9j7s5s30s\n u: \u001bU: \u001b20s  14sbbbb  _ddd.bb E- Elbereth\n",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/level-loading-g00516/.nethackrc"
+    }
+  ],
+  "comment": "Generated game g00516 of tools/synthetic/batches.json entry level-loading (family flipmake), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it added 175 gameplay lines that the fixed sessions, the regression recordings and the games chosen before it do not run (tools/synthetic/README.md, \"Phase II corpus\")."
+}

@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 464279415,
+      "datetime": "20040308141640",
+      "nethackrc": "OPTIONS=name:Fenna,role:Caveman,race:human,gender:male,align:neutral\nOPTIONS=playmode:debug,!tutorial,!legacy,symset:DECgraphics,!autopickup,time,accessiblemsg,whatis_coord:map,msg_window:full,autodescribe,menucolors\nMENUCOLOR=\".{2,30}\"=bright-blue\nMSGTYPE=hide \"[[:space:]]kill$\"\n",
+      "moves": " \u0017blessed +2 plate mail\n WfKi\u001bn\u0017sink\ny \u0004y \u0004 y1sGu20s_ \u001b@yyyh.y\u0017scroll of light\ndg,\u0007hill orc\nFb \u001bFhFj\u0010 \u0010\ni\u001b\u001bjGn _D.k rgjy\u0017potion of object detection\nqh.\u001b1s_@nlllll.n#optionsfull\n>>>>>>d\nA\u001b\u001b\u0017apple\ndh c ,\u001byli\u001bh#dip\niy\u0006_<,_<.1suGy_@bbhhhhhh.\u0007hill orc\n\u0007coyote\n#wizintrinsic\n>>>\u001b4s  \u0017towel\nPj 3s20s 20s  n R 3s hl h30stib_:h h_oo. Ghh_@hhh.hh hHhh_xx.hhhGy_dd.hi\u001b_x.YjJbN Hulb2k ulaj5s5yk8ulBuyGu#offer\nj7bf d\n  nUb_X.5jhB_dd._@bhhh.  h \n_ddd.B \nbGnhh_oo.U#adjust\na\u001bni\u001b15sbUl lwa lll10sjzLhhi\u001b_D.h_@nlll;l_X,LhghhhLl_@bbjjjj.h_xx,#rub\ncfgh_@yhhhhh:j_X.yhhh hhojj:Gh_dd.h8b5ny5snL lLH_@lll.2h L_<.  lgyi\u001bhlGhGn_@yyyHHhh.ohh_X.Hu_@bbh.BFb_o._@hhh._@yyyHHhhhhh.hl_@yHHhhhhh.> \u0006hHjjj7jhhluul6n_d.kGlh5s_@bbjjjj.:,#name\nd _@hhhh.6hkFkk#sit\n4k",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/pilots-b13-v2-p2-00074/.nethackrc"
+    }
+  ],
+  "comment": "Generated game b13-v2-p2-00074 of tools/synthetic/batches.json entry pilots (family cfgerr), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

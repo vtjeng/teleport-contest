@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 2134291248,
+      "datetime": "20271116001518",
+      "nethackrc": "OPTIONS=name:Runa,role:Ranger,race:orc,gender:male,align:chaotic\nOPTIONS=playmode:debug,!tutorial,!legacy,symset:DECgraphics,!autopickup,time,disclose:-i -a -v -g -c -o,pettype:none\n",
+      "moves": "\u0017blessed +3 elven mithril-coat\nWi\u00163\n\u0006_ \u001bxxx.#sit\ni\u001b_xxx._@yhhh.l#wizintrinsic\n>>m\n #polyself\npurple worm\n\n \u0007hostile hill orc\nFlFh  Fh2s2s2smsmsmsms#polyself\nranger\nny 9yta cki\u001bh_.hhhh_x,h_xx.h#wizintrinsic\n>>100h\n\u001b#polyself\ntitan\n\u00071 hostile purple worm\n\u0007hostile Death\nymsms ms\u001b  10s  n #wizkill\nl. \u001bmsms   n\n  n#wizkill\nl.\u001bmsmsmsmsms#polyself\nranger\nl HL     n#wizkill\nl.\u001bj#wizintrinsic\n>>100h\n #polyself\nettin\n\u00071 hostile purple worm\n\u0007hostile Death\nymsms     n  \n n\u001b#wizkill\nu. \u001b#wizkill\nk. \u001bmsmsmsmsmsms     n  #wizkill\nu.\u001b#wizkill\nk.\u001bmsmsmsms#polyself\nranger\ni\u001b11s  k       n  \nn#wizkill\nk.\u001b#wizkill\nu.\u001b5hl10sll   n   n#wizkill\nl.\u001bl    n   n#wizkill\nl.\u001buJ k10s b  \nn\n  #wizkill\nj.\u001b#wizkill\nb.\u001bKlL    j  n  #wizkill\nj.\u001bkkKl  n\n\n\nn#wizkill\nl.\u001bl l5l     n#wizkill\nj.\u001bhnjKy",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/coverage-directed-late-game-g20-01108/.nethackrc"
+    }
+  ],
+  "comment": "Generated game g20-01108 of tools/synthetic/batches.json entry coverage-directed-late-game (family hit20c), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

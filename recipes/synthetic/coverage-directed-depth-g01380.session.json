@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 232470822,
+      "datetime": "20160609083449",
+      "nethackrc": "OPTIONS=name:Brigid,role:Priest,race:human,gender:male,align:lawful\nOPTIONS=playmode:debug,!tutorial,!legacy,symset:DECgraphics,!autopickup,suppress_alert:3.4.3,autodescribe,showscore,menu_objsyms,quick_farsight,whatis_moveskip,sortdiscoveries:o,menuinvertmode:2,menucolors\nMENUCOLOR=\"spellbook\"=brown\nMENUCOLOR=\" cursed \"=red&bold\nMENUCOLOR=\"(weapon in hand)\"=magenta&inverse\nMENUCOLOR=\"gold|\"=red\nAUTOPICKUP_EXCEPTION=\">(miss).*\\1\"\n",
+      "moves": "#levelchange\n13\n  \n \n    \n \u00169\n\u0006\u0006_ \u001bddd.i\u001b10sJl_o.ykgk15sk_@hhhhhh.5yae_@nnnnnLLLLLLLlllll.ll _@nLLLLLLL.E-l\nE-5s #pray\ny y\n \u001by\n\u00173 potions of oil\nai \nai  u u E-20s E-10s  n #wizkill\nl.\u001b#wizkill\nu.\u001b\u0007peaceful Juiblex\nyCmm..Croesus\n\u001b#name\nmm..\n\u001b_@nLLLLLLL.l   h  \u0007hostile purple worm\nssssssssssss\u0017glob of gray ooze\ndl   2s   i\u001b_@nLLLLLLll. \u0007peaceful white unicorn\n\u0017ruby\ntml \u0007peaceful white unicorn\n\u0017rock\ntnj  n      #wizkill\nl.\u001b#wizkill\nn.\u001b#wizkill\nb.\u001b\u0007peaceful black unicorn\n\u0017diamond named bling\ntol  hhl b\n _@LLLLLLllll.lh#levelchange\n17\n \n  #wizintrinsic\n>>>\u001b#teleport\n.1s#teleport\n.nynZa_@uLLLLllll._@uLLLlll,\nh#polyself\nblack naga\n \n\u0007hostile floating eye\n#monster\nh#monster\nl#monster\nj#polyself\npriest\nFh  \n  \u001b#polyself\nxorn\nnl#wizintrinsic\n>>3c\n #wizintrinsic\n3r\n #wizintrinsic\n>>3h\n #wizintrinsic\n>>3u\n 8s\n4s#polyself\npriest\ny        \u001by \u001bunZb.Zay\u001byee y                    y   \n   \nef yeeeey    \n n#wizkill\ny.\u001b_@Yyyhhhhhh.hi\u001b_@Yyhhhhhh._@Yyhhhhhh;_@Yyhhhhhh._@Yyhhhhhh;",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/coverage-directed-depth-g01380/.nethackrc"
+    }
+  ],
+  "comment": "Generated game g01380 of tools/synthetic/batches.json entry coverage-directed-depth (family oddx), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it added 135 gameplay lines that the fixed sessions, the regression recordings and the games chosen before it do not run (tools/synthetic/README.md, \"Phase II corpus\")."
+}

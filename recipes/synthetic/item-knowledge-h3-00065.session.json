@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 673137352,
+      "datetime": "20000306035626",
+      "nethackrc": "OPTIONS=name:Petra,role:Monk,race:human,gender:female,align:chaotic\nOPTIONS=playmode:debug,!tutorial,!legacy,!autopickup,time,color,pettype:none\n",
+      "moves": " #levelchange\n15\n \n            \n  \u0017blessed +2 dwarvish mithril-coat\nWj\u00164\n\u0006i\u001b_ \u001b@njj.5b_X,ltg._xx._X.y_o.hh_xxx.\u0017cursed scroll of punishment\nrk\n1s#wizbury\n1s#polyself\nwood nymph\n #monster\n1s\u0018\u001b\u001b\u001b#polyself\nmonk\nyTa30s_ddd.\n Kqd_oo.jh\u0017blessed scroll of stinking cloud\nrl\u001b1s#\u001bpolyself\n3s#polyself\n_X, _<.\n _xx.Hnykj\u0017falling rock trap\nk#polyself\nstalker\n12smj 1s#polyself\nmonk\nl l l lE- Elbereth\n 10s20s10s20s  n\ni\u001bu_;_<.   l E- Elbereth\n5s E-y  \n10s \u001b n #wizkill\nl.\u001b_@uuuLLlllll.Za.Flh: ,_@bbbbHHh._@bbbbbHhhhhhhh:_@bbbbHhhhhh._@uuuLLLll:_@uuuLLL:_@bbbbHHh.j#offer\nk_>.l#pray\ny y b_@uuuuLLLl.u,un_@yyykk.llnlllllllki\u001bk_@yyyyhhhh,k_@yyyy._@bhhhhh._@ykkkk.h\u001b _@bhhhh.\u001by   _@ull.dc_>.>_@njj.#offer\nda:#offer\nybju:dfb_@uuuuukkk,kkklbdjdddbull_@bbbjj.jj_@bbj.b_>.>_@bbbjjj.i\u001bbb_@uuuuuuukk.n_@bbbjj._@uuuuuuukkk._@yyyyyh._@yyyyyh._@yyhhhhh._@yyhhhh.j#offer\n_@uull._@bhhhhhh.n: ,_@bhhhhh;b_@bhh.oh\u0004hl#offer\n_@bbbh,oh\u0004h_>.Za.b_@bbb.bbjj_@uuul.b#offer\n#offer\n#offer\n_@bbjjj.jhhhji\u001bjjh_@uuuuuuul.",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/item-knowledge-h3-00065/.nethackrc"
+    }
+  ],
+  "comment": "Generated game h3-00065 of tools/synthetic/batches.json entry item-knowledge (family poly21), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

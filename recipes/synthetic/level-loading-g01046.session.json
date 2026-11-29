@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 782808006,
+      "datetime": "20200720152528",
+      "nethackrc": "OPTIONS=name:Emrys,role:Wizard,race:orc,gender:male,align:chaotic\nOPTIONS=playmode:debug,!tutorial,symset:DECgraphics,!autopickup,suppress_alert:3.4.3\n",
+      "moves": "\u001b #levelchange\n11\n\u001b\u0017blessed +3 elven mithril-coat\nWoi\u001bhBPdl_ \u001b@uuukk.n#wizmakemap\n2s2sj_xxx._dd.ojjGyGy2y5s#loot\nY_.15s yrj\n_oo.nnW\u001bgnLjZaj_@yhhhhhhh:_x._xxx.JLb7bBR_x.Zby nglri\u001bhi\u001b\u001629\n    \n\u0006#wizloaddes\nmedusa-2\n\u0012_>.\u0004uhjn h#wizloaddes\nthemerms\n\u001b\u001b\u001b\u00123s\u000f\u001bb10s\u001624\n  \u0006\u00062sj10sGhjn   E- Elbereth\nZak  k _@ukkkk.lE- Elbereth\n#wizloaddes\nbigrm-9\n\n   \n   \n     \u0012_>.uE- Elbereth\n  2s\n#pray\ny n  n \u001b_@yHHHhhhhhh._@yyHHHhh.  _@yyHHHh. _@yyHHHh._@yyHHHh. _@yyHHHh. Y  20s\ny20s i\u001b20s 20s 10s 10s    10s     \n n  \n n Y      k\u001220s  \n   10s    10s   \n   20s \u001b   n\n   u     : nzc.bb \u001b   20s   \n20s  \nn     b:     #sit\n  #sit\n  nW\u001b30s\u001by    30s   n k  \u001b n 10s   n_@nllll,   _@nllll.   n_@nllll.\n_@nllll.    n _@nllll. 20s \u001b n _@nllll.     n n_@nllll.   20s20s  n  20s20s   n k    20s\n  n  ",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/level-loading-g01046/.nethackrc"
+    }
+  ],
+  "comment": "Generated game g01046 of tools/synthetic/batches.json entry level-loading (family luadesx), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it added 48 gameplay lines that the fixed sessions, the regression recordings and the games chosen before it do not run (tools/synthetic/README.md, \"Phase II corpus\")."
+}

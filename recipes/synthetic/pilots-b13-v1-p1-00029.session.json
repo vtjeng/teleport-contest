@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 247939661,
+      "datetime": "20080105034222",
+      "nethackrc": "OPTIONS=name:Niamh,role:Healer,race:human,gender:male,align:neutral\nOPTIONS=playmode:debug,!tutorial,showexp,time,rest_on_space,hilite_pet,mention_decor,statuslines:3,!autopickup,msg_window:single,!color,goldX,menu_objsyms,menu_overlay,showdamage,verbose,menucolors,accessiblemsg,whatis_coord:compass,mention_walls,fruit:ŝŝŝŝŝŝŝŝŝŝŝŝŝŝŝŝŝŝ,catname:Fífí,horsename:Пёс\nMENUCOLOR=\"spellbook\"=brown\nMENUCOLOR=\" blessed \"=green\nMENUCOLOR=\"jalapeño\"=bright-blue\n",
+      "moves": " #levelchange\n12\n          i\u001bu_ \u001bxxx.bulGhh\u0017blessed slime mold\n \ni\n\u001bdl:,e*a2shbuny3l _<.\nu\u0007tame kitten\n7s #chat\nb;m..\u0007hobgoblin\nFlFl  2sjl\u001b_o. h\u00173 slime molds\n \u001bi\u001b\u001bdm:,e*m2sJgyUi>\u001b8b \u00172 cursed slime molds\n \ni\u001b\u001bdn: ,e*m2s khhl\u0018>>\u001b\u001b#attributes\n\u001b\u001b#optionsfull\n>>>>>>m\n3\n2s n  yEg\u001bElbereth\n\nh\u0017cockatrice egg\ndo l #wizintrinsic\n>>>\u001b\u0004l1s1soyh \nh\u00172 cursed slime molds\n\n \u001b\u001bi\u001b\u001bdp:,e*m2sh#adjust\nc\u001b\u0007tame horse\n3s#chat\nl;m..\u0007giant rat\nFlFhFlZa.Fhh l 6s  ll h,lLh \u001bi>\u001bqf_@ulllllll.    h hl_xxx. \u001bZa. h\n_:.H ljn _xxx,u_@kkk,jkn ynynrp\n \u001bjlyk_X.  nb ab30s      h_@ykk,nkhlhlghlhlhlhli>\u001b_dd. l_xxx. j  jlljlkhj nu  hl hlZcu  y  \u001blZck\n n#wizkill\ny. \u001b#wizkill\nk.\u001b_@yyyy.:_@ullllll.ghhhkU_X.bjh_. h,_x, _:6k#terrain\n\n.okjK",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/pilots-b13-v1-p1-00029/.nethackrc"
+    }
+  ],
+  "comment": "Generated game b13-v1-p1-00029 of tools/synthetic/batches.json entry pilots (family utf8x), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

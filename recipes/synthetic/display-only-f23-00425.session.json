@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 460951345,
+      "datetime": "20230806102048",
+      "nethackrc": "OPTIONS=name:Joram,role:Monk,race:human,gender:female,align:lawful\nOPTIONS=!tutorial,!legacy,number_pad:1,!autopickup,suppress_alert:3.4.3,menustyle:full,msghistory:8,statuslines:3,showexp,time,menu_headings:inverse,perm_invent,!menu_overlay,sortloot:full,!fixinv,autodescribe,hilite_pet,force_invmenu,menu_objsyms:headings\n",
+      "moves": "i\u001b66G44 49888qdG828625224?p>\u001b9589222; >\u001b|^^\n28_x. 8#?\n^>|\u001b\n\u001b88ö\u001b2?k>\n2?a  2\u000f^\u001b2i\u001b2G288#name\n\u001b8572v 2222?o\n2n20s2#?\n>>>\n\n\u001b232n5s8\u0010\u0010\u001b4?j       3;^KybLo.2_x.o4/En20s6?i  n5s?\u001b_xxx.98;?\u001b:   i\u001b",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/display-only-f23-00425/.nethackrc"
+    }
+  ],
+  "comment": "Generated game f23-00425 of tools/synthetic/batches.json entry display-only (family help23), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

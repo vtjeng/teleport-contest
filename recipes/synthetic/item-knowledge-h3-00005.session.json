@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 2074336933,
+      "datetime": "20120602160454",
+      "nethackrc": "OPTIONS=name:Soren,role:Wizard,race:gnome,gender:female,align:neutral\nOPTIONS=playmode:debug,!tutorial,!legacy,!autopickup,showexp,accessiblemsg,whatis_coord:compass,msg_window:single,msghistory:60\n",
+      "moves": "\u00161\n\u0006_ \u001b@yhhhhh.ZayGygyi\u001bhhqf30sGjq\u001b_@BbbHHh.k_@bbbbbHhhhhhh.y\u0017uncursed +0 long sword\nwo\u001b1s\u0017uncursed scroll of enchant weapon\n\t\t\n #wizintrinsic\n30g\n rp  1s_@bbHh.yA.\n\u001bssssss \u0017cursed low boots\nWq s\nssss\u0017blessed scroll of destroy armor\nrr  1sZalyykkyl_@bH.l_@bbhhhhhh.h\u00173 cursed scrolls of light\n\u0007hostile ice vortex\nsrs srs  srs 20s  #pray\ny\ny     \n 1sl\ni\u001b_@bbhhhh, 20s  _<.   n  #wizkill\nl.\u001b\u001b\u00173 cursed scrolls of light\n\u0007hostile ochre jelly\nsrt srt srt 1slllllll lZal l_@bbhhhhh,_._x._o.15s _xxx._@uulll.lh_@lllllll. _xxx._x.\u0018\u001b_@hhhh._@uuulllll._o._@uuu.l_x,u_o._X.i\u001b_x,_@ulll.l15sjGukZak 10skgbBy8bUBol7blnGjHh15shgkn_o.rk y y10s 15s_@uulll.lllll_xxx._x.5slN_d. k E-\nElbereth\n5s  20s i\u001b20sE-n  Elbereth\n5s5s10s  5s20s  10s20s20s\n 5s10s 5s10s 20s \n n_o.Cd>\nu#enhance\ny>\u001bu20sLj#tip\nm_X._x.10sb u3lkyh_x._@lll.n_xxx.bjBlak W\u001b_xxx.rk y\nhqg \u001bi\u001b_X.:glllZallrl nyGlL_@bbbbh.kB,20sH_@jjjjj._@bHhhh.nZbn7l \u001b,uB\u0010ri   \nbu",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/item-knowledge-h3-00005/.nethackrc"
+    }
+  ],
+  "comment": "Generated game h3-00005 of tools/synthetic/batches.json entry item-knowledge (family eff21), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

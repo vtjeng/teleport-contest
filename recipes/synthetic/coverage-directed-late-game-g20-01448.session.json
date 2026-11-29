@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1770385584,
+      "datetime": "20081121221900",
+      "nethackrc": "OPTIONS=name:Ulric,role:Ranger,race:elf,gender:female,align:chaotic\nOPTIONS=playmode:debug,!tutorial,symset:DECgraphics,suppress_alert:3.4.3,!menu_overlay,showdamage,menuinvertmode:2,menucolors,pettype:none,!autopickup,menustyle:full\nMENUCOLOR=\" cursed \"=red&bold\n",
+      "moves": " #levelchange\n19\n   \n \u001b\u0017blessed +3 elven mithril-coat\nWg\u00162\n\u0006yi\u001bgukhhl   \u001bl \nl  l  \n l \n\n\nll \n\n\u0017blessed 20 darts\nihI2\n?\n \u001bcn10s 20s30s   20s20s11s  20s h\u0017T-shirt\nii\u001b20sE- ad aerarium\n E-y \u001bh\u0017blessed 20 darts\nihI2\n! !\n! ! !\u001b10s20s 30s_\n\u001boo.\u0017neutral altar\n\u0017cheap plastic imitation of the Amulet of Yendor\nikOE-\u001b1s20s 20s 10s 30s   Eb\u001bFh i\u001b30s   E- 10s y#pray\ny y 10s 10s 10s  E-\n20s   20s\u001b n   #wizkill\nh.\u001b11s h5sHll10s_@yyyyH. \u001b_@yyyyHhhhhhh._@yyyyHhhhhhhh.  b   _@yyyyyHH,  \nb \n E- Elbereth\n20s 10s20s5s E-n  Elbereth\n5s20s 20s 10s20s  20s  5s5s20s 5s_@yyyyyHH,l    l  l  l    E- Elbereth\n5s E-n \u001bElbereth\n5s20s   5s 5s20s 5s20s20s10s_@yyyyyyHhhhhhh._@yyyh._dd.guh8ui\u001bf \nbk\u0004k_x,ai\u001b_@njjj.10sllLl\nl E- Elbereth\n10s20s lGh20s20s E- HELP\nE-y \u001bl E-y  \u001b\u001b20s l\n \u001bn#wizkill\nl.\u001bGb10s     ",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/coverage-directed-late-game-g20-01448/.nethackrc"
+    }
+  ],
+  "comment": "Generated game g20-01448 of tools/synthetic/batches.json entry coverage-directed-late-game (family inv20), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it added 37 gameplay lines that the fixed sessions, the regression recordings and the games chosen before it do not run (tools/synthetic/README.md, \"Phase II corpus\")."
+}

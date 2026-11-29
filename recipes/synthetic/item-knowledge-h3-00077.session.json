@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 763191899,
+      "datetime": "20280213115839",
+      "nethackrc": "OPTIONS=name:Gawain,role:Ranger,race:orc,gender:female,align:chaotic\nOPTIONS=playmode:debug,!tutorial,!legacy,symset:DECgraphics,!autopickup,time,disclose:-i -a -v -g -c -o\n",
+      "moves": "#levelchange\n12\n     \n     \u00164\n\u0006\u0006i\u001btglokokok_ \u001b@BbbbbHHh.h   h\n\u001bFh    h        l    h     E-\nHELP\n    E-n  Elbereth\nn\u0017uncursed 2 potions of restore ability\n\u0017blessed 2 potions of levitation\n\u0017cursed potion of speed\n\u0007peaceful wood nymph\nE- Elbereth\n#wizintrinsic\n12i\n tih \u001b1stjl \n\u001b1stky  \u001b  n1ssssssss20s  n sssssssy\n   E-y \u001bj   \u0017cursed potion of blindness\nE- Elbereth\n\u0017blessed potion of polymorph\n\u0017cursed 2 potions of gain energy\n\u0007peaceful hill orc\ntll  1stmn\n\u001b1stnk  \u001b1s5s E-n  HELP\n20s  n #wizkill\nl.\u001b#wizkill\nk.\u001bu\u0017uncursed potion of polymorph\n\u0017cursed potion of sickness\n\u0017uncursed 2 potions of fruit juice\n\u0007hostile dingo\n#wizintrinsic\n12i\n tou  heal\n1stph\u001bFluffy\n1stqh \u001b\u001b1s       s \u001bs       s\n  \u001bs       20s      \n10s    E- HELP\n\n n  \u001b#wizkill\nu.\u001b#wizkill\nl.\u001b#wizkill\nn. \u001bsssssssssshhhFllhl lE- Elbereth\n",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/item-knowledge-h3-00077/.nethackrc"
+    }
+  ],
+  "comment": "Generated game h3-00077 of tools/synthetic/batches.json entry item-knowledge (family eff21e), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

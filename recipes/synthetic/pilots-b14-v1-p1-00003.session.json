@@ -1,0 +1,38 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 153599403,
+      "datetime": "20200202165404",
+      "nethackrc": "OPTIONS=name:Vesna,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=playmode:debug,!tutorial,!legacy,statushilites:20,hitpointbar,lit_corridor,hilite_pile,pushweapon,autoquiver,standout,sortloot:none,!autopickup,msg_window:combination,!dark_room,lootabc,menu_objsyms\nOPTIONS=hilite_status:gold/up/yellow/down/brown\n",
+      "moves": "#levelchange\n10\n      \u001b\u0017blessed +3 studded leather armor\nWfi\u001b_ \u001bd._X.juuunk3k8kK_oo._xx._dd.ubh_@llllll.lguk_xxx.h#name\nfFluffy\n_o.30sol5hk_x._@Llll.j#annotate\ndangerous\n\u0016?\nh\u0006#annotate\nx\n#overview\n\u001b\u001b#wizwhere\n   \u001b_@hhh._@bbhh.jK j#annotate\n\n\u0016?\nj\u0006#annotate\nmy long annotation text that runs on\nSy",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/pilots-b14-v1-p1-00003/.nethackrc"
+    },
+    {
+      "seed": 1932288485,
+      "datetime": "20200211123104",
+      "nethackrc": "OPTIONS=name:Vesna,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=playmode:debug,!tutorial,!legacy,statushilites:20,hitpointbar,lit_corridor,hilite_pile,pushweapon,autoquiver,standout,sortloot:none,!autopickup,msg_window:combination,!dark_room,lootabc,menu_objsyms\nOPTIONS=hilite_status:gold/up/yellow/down/brown\n",
+      "moves": "  yn\u0010\u0010ibd\n\u0018>>>>\u001bj   j y  E- Elbereth\nkE- Elbereth\n 10s    n #wizkill\nh.\u001b#wizkill\nj. \u001b\u0016?\n>E\u0006_<._<._<._<._<._<._<._<._<._<._<._<._<._<._<._<._<._<._<._<._<._<._<._<._<.<1s_<._<._<._<._<._<._<._<._<._<._<._<._<._<._<._<._<._<._<._<._<._<._<._<._<.<1s\u000f\u001bSy y",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/pilots-b14-v1-p1-00003/.nethackrc"
+    },
+    {
+      "seed": 34902134,
+      "datetime": "20200224220731",
+      "nethackrc": "OPTIONS=name:Vesna,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=playmode:debug,!tutorial,!legacy,statushilites:20,hitpointbar,lit_corridor,hilite_pile,pushweapon,autoquiver,standout,sortloot:none,!autopickup,msg_window:combination,!dark_room,lootabc,menu_objsyms\nOPTIONS=hilite_status:gold/up/yellow/down/brown\n",
+      "moves": " n\u0010\u0018\n8ui\u001b30s_xxx.k\u0016?\n>>\u001b\u0006j\u0017magic portal\nkh2s\u000f\n\u001bGy_ddd._dd.i\u001bu_<. ny   nq",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/pilots-b14-v1-p1-00003/.nethackrc"
+    },
+    {
+      "seed": 702176085,
+      "datetime": "20200225071300",
+      "nethackrc": "OPTIONS=name:Vesna,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=playmode:debug,!tutorial,!legacy,statushilites:20,hitpointbar,lit_corridor,hilite_pile,pushweapon,autoquiver,standout,sortloot:none,!autopickup,msg_window:combination,!dark_room,lootabc,menu_objsyms\nOPTIONS=hilite_status:gold/up/yellow/down/brown\n",
+      "moves": " \u0010\u0010i\u001b:i\u001bHu#annotate\n\n\u00165\n\u0006#annotate\nstash\n#overview\n\n\u001b#wizwhere\n   \u001ba13si\u001b_ \u001bD._ddd.Gj#untrap\njGuBn\u00163\n\u0006\u0006\u0006_>._>._>._>._>._>._>._>._>._>._>._>._>._>._>._>._>._>._>._>._>._>._>._>._>.>1s#wizwhere\n  \n\u001b_<._<._<._<._<._<._<._<._<._<._<._<._<._<._<._<._<._<._<._<._<._<._<._<._<.<E- Elbereth\n1s5s20s10s10s10slli\u001bi\u001bqi\u001bN8hlukGuGl_x.hhlukk_xxx.Guhpll_@hhh.i\u001b15sGlEd\nElbereth\nhh_@hhh:h7hh_X.hh_x,r\u001bf ur\u001bhBr\u001bkj6nLh5sHhhhhhh8h#name\nf\u001b",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/pilots-b14-v1-p1-00003/.nethackrc"
+    }
+  ],
+  "comment": "Generated game b14-v1-p1-00003 of tools/synthetic/batches.json entry pilots (family branchsv), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

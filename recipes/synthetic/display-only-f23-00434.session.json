@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1237013542,
+      "datetime": "20020510143652",
+      "nethackrc": "OPTIONS=name:Dagny,role:Wizard,race:elf,gender:female,align:chaotic\nOPTIONS=!tutorial,!legacy,!autopickup,runmode:walk,menustyle:partial,msg_window:full,statuslines:2,showexp,time,showscore,symset:DECgraphics,whatis_coord:screen,autodescribe,statushilites:5\nOPTIONS=hilite_status:condition/blind/white&inverse\nOPTIONS=hilite_status:hitpoints/<66%/yellow&normal\nOPTIONS=hilite_status:dungeon-level/changed/cyan&underline\nOPTIONS=hilite_status:characteristics/up/green/down/red\nOPTIONS=hilite_status:hunger/Satiated/green\n",
+      "moves": "i\u001bll\u001bllGh¿\u001bll_ \u001bx.ö  laonADEDG\nhçlllV j#terrain\n\na:y\\  _@lll;jçyb_@llllll.nv bbEc  Elbereth\nb`^^^|\n_oo.rl\ny\u001bl¿|^>\u001bbb_o.\u0018><>>\u001bnh5shö \u001bl\\  ni\u001bjjjjö  _@uuuullll.n\\  Ö y`|><<\u001brk rk i:i\u001bknlln",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/display-only-f23-00434/.nethackrc"
+    }
+  ],
+  "comment": "Generated game f23-00434 of tools/synthetic/batches.json entry display-only (family info23), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

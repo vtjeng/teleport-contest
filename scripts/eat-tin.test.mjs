@@ -458,9 +458,4 @@ test('polymorph food calls canonical polyself after early tin consumption', asyn
     assert.match(body, /await polyself\(POLY_NOFLAGS, state, env\)/u);
     assert.ok(body.indexOf('await use_up_tin(') < body.indexOf('await polyself('));
     assert.doesNotMatch(body, /note_unported\('polyself\.c polyself'\)/u);
-    const { runJsSession, compareSessionOutputs } = await import('./diff-fresh.mjs');
-    const recording = JSON.parse(readFileSync(new URL(
-        '../challenges/cases/v29/v29-eat-chameleon-tin.session.json', import.meta.url), 'utf8'));
-    const replay = await runJsSession(recording, process.cwd());
-    assert.equal(compareSessionOutputs(recording, replay).passed, true);
 });

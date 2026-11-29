@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1224966987,
+      "datetime": "20301213123352",
+      "nethackrc": "OPTIONS=name:Emrys,role:Ranger,race:gnome,gender:male,align:neutral\nOPTIONS=playmode:debug,!tutorial,symset:DECgraphics,!autopickup,disclose:-i -a -v -g -c -o,!spot_monsters,showdamage,pile_limit:1,menucolors,msghistory:20\nMENUCOLOR=\"spellbook\"=brown\nMENUCOLOR=\" uncursed \"=yellow\nMSGTYPE=hide \"For what do you wish.*\"\nMSGTYPE=show \".*gold.*\"\nMSGTYPE=hide \".*\"\nMSGTYPE=hide \"\\((west|east|north|south)\\): .*\"\n",
+      "moves": " \u0017blessed +3 crystal plate mail\ni\u001b_\u001b@bhhhhh.\u00174 knives\n\u0017bag of holding\nDA\n,:i\u001b\u001bhlGnl23.53\u001bn5s2sdfuu_xx.hHhh20shhhhhGhlhhlhl_x,nhnk_@llll.b10si\u001baioa\u001bulkjbbjk10slkjylyb_xxx.lkblhhlkKkk15sll_x._o.u30sbJ_o.\u00078 newt\n4sjhFnnE-Elbereth\n#pray\nyynb\u001710 arrows\n#adjust\n1*jY#adjust\n*jci\nkFuuuu\u001710 elven arrows\n\u0017crossbow\n\u0007hobgoblin\nfbfnFuFubuukkbukb_ddd.lcbhlu_>.>u_@ukkk.ji\u001bkynyhhnynl,hnkjkjhhh\u00173 eggs\n\u0017acid blob corpse\nDA\n,:i\u001b\u001bh\u0007coyote\nFhFl\u0010\u0010\u0010\u0010\u0010\u001bl_>.>_@hhh.hh\u00175 spears\n\u0017gold piece\nDA\n,:i\u001b\u001b7slhhi\u001b_ddd.28s65\u001bn3sE-Elbereth\n2s5s10s20sl\u0017glob of green slime\n\u0017glob of green slime\n\u0017glob of green slime\n,i\u001b\u001b40se\u001bllh20s_>.l_@H.5s10sh_@nnnnllll.l_@nnnnll.h_@nnL;uE-Elbereth\n10s5s10s10s_@njj;ublbhi\u001b>\u0006ulluGhk_@LLLLLlllllll.qyynb#dip\nhyynqyyn#dip\ngyyn_o.b_X.h\u0010h5sh_xx.k5kJ_@yyh._dd.9h_xxx.kywa_o.aiba \u001bwd3jtll_xxx.BHi\u001b_<.",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/pilots-b13-v1-p1-00073/.nethackrc"
+    }
+  ],
+  "comment": "Generated game b13-v1-p1-00073 of tools/synthetic/batches.json entry pilots (family msgtypex), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

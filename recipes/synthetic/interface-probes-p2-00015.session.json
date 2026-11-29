@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1461543239,
+      "datetime": "20240425122857",
+      "nethackrc": "OPTIONS=name:Kerys,role:Rogue,race:human,gender:male,align:chaotic\nOPTIONS=!tutorial,!autopickup,runmode:crawl,pushweapon,catname:Mog,paranoid_confirmation:quit die,menustyle:combination,msg_window:full,showexp,time,menu_headings:inverse,perm_invent,autodescribe,implicit_uncursed,whatis_coord:screen,statushilites:10\nOPTIONS=menustyle:x\nOPTIONS=menu_tab_sep\nOPTIONS=hilite_status:condition/blind+deaf+stun+conf+hallu+lev+fly+ride+stone+slime+strngl+foodpois+termill+barehanded+busy+glowhands/red\nOPTIONS=hilite_status:Dexterity/<10/red\nOPTIONS=hilite_status:condition/lev/cyan\nOPTIONS=hilite_status:Intelligence/changed/yellow\nOPTIONS=hilite_status:condition/foodpois/magenta\nOPTIONS=hilite_status:title/Plunderer/yellow\nOPTIONS=hilite_status:dungeon-level/<2/green\nOPTIONS=hilite_status:hitpoints/<50%/orange&normal\nOPTIONS=hilite_status:condition/minor/yellow&underline\nOPTIONS=hilite_status:experience-level/up/green\nOPTIONS=hilite_status:hitpoints/always/red\nOPTIONS=!hilite_status:x\nMSGTYPE=norep \"You see no objects here\\.\"\n",
+      "moves": "\n  i\u001b_ \u001bx.h_@lllll.u\u0004\u001bV V _xx.ukO>n\n\u001b1sk#herecmdmenu\ng\u001bbGll#optionsfull\n>>>>>>o\nen100%\n\naee\n ^| \u001b1sd22a \u001b\u001bl#optionsfull\n>>>>>>o\nmn\u001b|^><\u001b >\u001b1sO>\u001b1s#vñ\u001b\nhh\u0010  \u0010  \u0010  \u001bllujjglO>n\n^<ñ>\u001b1sy?i  l#therecmdmenu\nkklbi\u001by_@jjjj._._o.O>n\n>\n1s_@jjjj.u#optionsfull\n>>>>>>o\noa<^|>\u001b\u001b\u001b1s30sjbjulkljhlwalj5s\u0018<>^> O>n\n>|\u001b1s20sjjyb& :YBj_x.O>\u001b1slui\u001bllkb_@yhh.KhjJnnhjjjhhh_@nll.jjgjkjj10skh _@yyyyhhhh.\u0012#pray\n b#optionsfull\n>>>>>>o\ntcafd\n ^<\u001bb\u001b>fcbeadg\n\n\u001b\u001b1s u:dfl_@njj.k#optionsfull\n>>>>>>o\nragc\n |<\u001bbt\u001b\n\u001b1sjqyjO>n\n<^>^ b\u001b1ski\u001b:::ubbb_xx.h_o.lukh10su3khGn_@yyh.Kjl\u0012#therecmdmenu\nlNnkhh_@yyyh.y#optionsfull\n>>>>>>o\nba|<>\u001b\u001btXZa\n\u001b>> 1sO>n\n|> 1s10suN_,#optionsfull\n>>>>>>o\npn<=5\nadge\n ^^>>\u001b\u001b1s_@nnnnl.nÁmine\n\u000f\u001bi\u001bqdlqqqqqnqjqlhb#optionsfull\n>>>>>>o\ntcafdf\n ^\u001b\u001b1si\u001b20sy_@lll. l_@yyyhh._@bbjjjj.\u0018>|^<\u001bO>n\n\u0005<\n1sh",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/interface-probes-p2-00015/.nethackrc"
+    }
+  ],
+  "comment": "Generated game p2-00015 of tools/synthetic/batches.json entry interface-probes (family hl24), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it added 39 gameplay lines that the fixed sessions, the regression recordings and the games chosen before it do not run (tools/synthetic/README.md, \"Phase II corpus\")."
+}

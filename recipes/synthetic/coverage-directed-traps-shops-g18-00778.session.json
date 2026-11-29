@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1252578488,
+      "datetime": "20230901233756",
+      "nethackrc": "OPTIONS=name:Soren,role:Priest,race:human,gender:female,align:lawful\nOPTIONS=playmode:debug,!tutorial,statushilites:10,showexp,time,hitpointbar,symset:DECgraphics,!verbose,standout,!autopickup,runmode:run,!color,dogname:Fido,disclose:+i +a +v +g +c +o,msghistory:20,pettype:none,monpolycontrol\nOPTIONS=hilite_status:alignment/Chaotic/red\nOPTIONS=hilite_status:hunger/Weak/red&bold\nOPTIONS=hilite_status:condition/major/orange&inverse\n",
+      "moves": "\n #levelchange\n13\n\n          \u0017blessed +3 studded leather armor\nWj\u00164\n\u0006\u0006i\u001bn_ \u001b@nnj,hZaZL3 0sFh h#polyself\nan\n\n the\n  or other\n\n xyzzy\n  gnome lords\n\n\u001b\u001b\u001b#polyself\npriestess\nEa Elbereth\n#polyself\npriestess\n5s20s5s20s5s20s  5sk#levelchange\n25\n   \n        \u0017blessed +7 silver saber\nwk\u0017wand of undead turning (0:8)\n\u0007tame gold dragon\n\u0017wand of death (0:8)\nzml FbFbFyFbFlzlhzljzlkzll zlyzluzlbzlnmsFkFyFuFlFyFlFuFyl i\u001b15s_x,u#levelchange\n24\n\u0017blessed +7 silver saber\nwn\n\u0017wand of undead turning (0:8)\n\u0007tame baby gold dragon\n\u0017wand of death (0:8)\nzpb FbFhFyFuFjzohzojzokzolzoyzouzob zonmsFlFhFhFhFhFlFbFl7s_dd._o._oo.#levelchange\n25\n\u0017blessed +7 silver saber\nwq\u0017wand of undead turning (0:8)\n\u0007tame baby gold dragon\n\u0017wand of death (0:8)\nzsb  FnFjFuFhFhFhzrhzrj",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/coverage-directed-traps-shops-g18-00778/.nethackrc"
+    }
+  ],
+  "comment": "Generated game g18-00778 of tools/synthetic/batches.json entry coverage-directed-traps-shops (family mstateq), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

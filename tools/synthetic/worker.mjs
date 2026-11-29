@@ -54,13 +54,31 @@ let recorded = false; let cError = null;
 // replay reruns (for re-ranking a newer commit against the same games). It
 // never records: a game without a recording fails as 'cfail'.
 const JS_ONLY = process.env.JS_ONLY === '1';
+// SYNTH_PROFILE_DIR, with a coverage recorder (tools/instrumented-recorder
+// build.sh coverage) in NETHACK_INSTALL and NETHACK_BINARY, gives each game
+// its own C profile, <dir>/<id>-%c%m.profraw: every NetHack process of the
+// game counts into that one file (continuous mode, as
+// tools/coverage-map/covrun.mjs runs it).
+const recordEnv = process.env.SYNTH_PROFILE_DIR
+    ? { LLVM_PROFILE_FILE: path.join(path.resolve(process.env.SYNTH_PROFILE_DIR), `${game.id}-%c%m.profraw`) } : {};
+// A segment's configfile_path names the recorder's HOME
+// (scripts/record-session.mjs), shared by the game's segments. Start the
+// game from an empty one, as scripts/record-many.mjs does: only under
+// /tmp/nhrc/, where the corpus puts them (scripts/corpus-inputs.test.mjs).
+for (const seg of game.bot ? game.segments : game.recipe.segments) {
+    const home = typeof seg.configfile_path === 'string' ? path.dirname(seg.configfile_path) : null;
+    if (home && !JS_ONLY && !fs.existsSync(recPath)) {
+        if (!home.startsWith('/tmp/nhrc/')) throw new Error(`configfile_path ${seg.configfile_path} is not under /tmp/nhrc/`);
+        fs.rmSync(home, { recursive: true, force: true });
+    }
+}
 if (JS_ONLY || fs.existsSync(recPath)) {
     if (fs.existsSync(recPath)) recorded = true; else cError = 'no recording from the earlier run (JS_ONLY=1 never records)';
 } else if (game.bot) {
     // The bot (bot/play.mjs, or SYNTH_BOT=strong-bot/play.mjs for the
     // strong-bot generator's games) chooses each key from C's screen and
     // makes its own install copy.
-    const r = await run(process.execPath, [path.join(TOOLS, process.env.SYNTH_BOT || 'bot/play.mjs'), '-', recPath, '--recipe', recipePath], { timeout: RECORD_TIMEOUT_MS, input: JSON.stringify(game) });
+    const r = await run(process.execPath, [path.join(TOOLS, process.env.SYNTH_BOT || 'bot/play.mjs'), '-', recPath, '--recipe', recipePath], { timeout: RECORD_TIMEOUT_MS, input: JSON.stringify(game), env: recordEnv });
     const i = r.stdout.lastIndexOf('__BOT__');
     if (i >= 0) result.bot = JSON.parse(r.stdout.slice(i + 7).split('\n')[0]);
     attempts.push({ ms: r.ms, code: r.code, timedOut: r.timedOut, fail: r.code === 0 ? null : (r.stderr || '').slice(-600) });
@@ -73,7 +91,7 @@ if (JS_ONLY || fs.existsSync(recPath)) {
     for (const seg of recipe.segments) if (!Number.isInteger(seg.tzOffset)) seg.tzOffset = DEFAULT_TZ_OFFSET;
     fs.writeFileSync(recipePath, JSON.stringify(recipe));
     const r = await withPrivateInstall((dir) => run(process.execPath, [path.join(TOOLS, 'record-session.mjs'), recipePath, recPath],
-        { timeout: RECORD_TIMEOUT_MS, env: { NETHACK_INSTALL: dir, NETHACK_BINARY: path.join(dir, 'nethack') } }));
+        { timeout: RECORD_TIMEOUT_MS, env: { NETHACK_INSTALL: dir, NETHACK_BINARY: path.join(dir, 'nethack'), ...recordEnv } }));
     const failLine = (r.stderr.match(/\[fail\][^\n]*/gu) || []).at(-1) || null;
     attempts.push({ ms: r.ms, code: r.code, timedOut: r.timedOut, fail: failLine });
     if (r.code === 0 && !r.timedOut && fs.existsSync(recPath)) {
@@ -125,6 +143,13 @@ if (!recorded) {
     for (const e of earlyEnd) e.how = result.cEnd[e.segment]?.how ?? null;
     const early = rec.segments.slice(0, 3).flatMap((s) => s.steps.slice(0, 3)).map((st) => screenText(st.screen).join('\n')).join('\n');
     result.cfgError = /nh-rec-|Unknown option|bad option|config file error|error.{0,40}line [0-9]/iu.test(early) || null;
+    result.cBytes = fs.statSync(recPath).size;
+}
+// SYNTH_C_ONLY=1 records and stops: the row's status is 'recorded', and the
+// port is not run (a coverage pass, or recordings scored elsewhere).
+if (recorded && process.env.SYNTH_C_ONLY === '1') {
+    result.status = 'recorded';
+} else if (recorded) {
     const js = await run(process.execPath, [path.join(TOOLS, 'js-replay.mjs'), recPath, normalRoot], { timeout: JS_TIMEOUT_MS });
     result.jsWallMs = js.ms;
     const jr = parseResult(js.stdout);

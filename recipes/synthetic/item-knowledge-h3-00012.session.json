@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1317369386,
+      "datetime": "20241112174152",
+      "nethackrc": "OPTIONS=name:Ansel,role:Monk,race:human,gender:male,align:chaotic\nOPTIONS=playmode:debug,!tutorial,pushweapon,!verbose,pettype:none,!autopickup,accessiblemsg,whatis_coord:screen,mention_decor,menustyle:combination\n",
+      "moves": " #levelchange\n10\n \n\u001b\u0017blessed +3 elven mithril-coat\nWk\u00161\n\u0006h_\n\u001b@hhhhh.i\u001bh_xx.oh15sjJthuk_@yyhhh.u\u0017ice box\n\u0017lichen corpse\n#loot\n\u001b1s#loot\n\u001b1sbhhghL_@bbbHhh.\u0017bag of tricks\n\u0017bag of holding\n\t\t\n  #tip\nn\u001b1sao\n1shqy u_xxx.nck10s_xx._@uuuuLLLLLlllllll.h\u0017blessed +0 knife\nwpx\u0017blessed +1 short sword\nwq#twoweapon\n)\u001b1si\u001b_@uuuLLLLLLl.l_@uLLLll.Fkk_@uuuuu.h_@uuuu.qne#dip\ne fy yi\u001bq\u001b2b30s3yJl:K_X.onh10s7jpjgh_x.bkbkbn_x._o.L_xx._@ykkkk._dd.6k_xx._D.\ncydfLWkllolololn:gk5suL lgki\u001b_x.gy#name\na\u001bLZagubbbZa bZa Za ZabbbK4h5sb_;HlGl15s_x,bTbhthyHkl,ju_@ulll.4h_x._d._oo. lZa llli\u001b15sbbouGl#name\nm:LGlhhL_@hhhh:_@Lll.\u0004l_x._x.LZa n\u001bZaGhrj y  Flll Za lZaFllLgl5s_o.LZaZaup_o.H lUhbhhi\u001b_x.ju_x.30slu_@nnnn,kGnk_xxx.yy_o.hB_xx.8jnglGbGjk_@yyyyHhh.>\u0006U_@nnnnLll. lllZaZalllFluZaZaluZalui\u001bH_:_@bbbHHHhhhhhhh. \u001b_@bbbbbH._@bbbbbH._@bbbbbH._@bbbbbH._@bbbbbH._@bbbbbH.ojoj15sJ_ddd.",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/item-knowledge-h3-00012/.nethackrc"
+    }
+  ],
+  "comment": "Generated game h3-00012 of tools/synthetic/batches.json entry item-knowledge (family pack21c), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

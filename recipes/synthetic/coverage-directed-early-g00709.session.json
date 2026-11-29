@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1585235557,
+      "datetime": "20000710040110",
+      "nethackrc": "OPTIONS=name:Quill,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=playmode:debug,!tutorial,symset:DECgraphics,!autopickup,time,accessiblemsg,mention_decor,msg_window:combination,menustyle:combination\n",
+      "moves": " #levelchange\n17\n\u001b\u00169\n\u0006\u0006i\u001bjjhh hhh_ \u001b@ULLLlllllll._@ULLLlllllll._@ULLLlllllll._@ULLLlllllll._@ULLLlllllll._@ULLLlllllll.k#polyself\nxorn\n\u0017amulet of change\nen \u0017ring of fire resistance\ne\u0017+2 ring of adornment\nep\u0017+2 ring of increase damage\ne\u0017ring of invisibility\ner  #polyself\nwizard\n_@uuuuuuuLLLL.i\u001bk\u0017tengu corpse\nes\n6j ,_;#loot\n\u001bol_@uuuLLLLLLlllllll.\u0017cockatrice egg\n\u0017blessed scroll of food detection\nru \u001b\u001betn_@uuuLLLLLLlllllll.#polyself\nmind flayer\n \u0007ghost\n2s2s2s2s2s#polyself\nwizard\n_@uuuLLLLLLlllllll.y#wizintrinsic\n3d\n e4s_@uuLLLLLLLl.y n\u0017glob of green slime\n\u0017blessed scroll of food detection\nrw  .ev_@NnnnnnnLLLllllll;\u001bl#polyself\nmind flayer\n\n\u0007hill orc\nFk     \nFk \n2s2s2s#polyself\nwizard\n_@uuuLLLLLLl._@uuuLLLLLlllll.#polyself\nmind flayer\n \u0007jackal\nFj2s2s2s2s#polyself\nwizard\nol\u0004li>\u001b15sglL30sh#chat\nyUFkjB,Lqf_@Yyyyk._@Yyykk._@Yykk.#sit\n#sit\nqyqybh3kjJguJ_x._@nnnnnnll._@nnnnnnll._@nnnnnnll:_@nnnnnnll._@nnnnnnll._@nnnnnnll._@nnnnnnll.7sHjGj10s Zbjjjjj .i\u001by,>\u001b\u0006_@nnnjjjjjj:#offer\n_@ulll.6lrl y \u001b_xxx._oo.olol_@Yyk. #chat\n\u001bdv6b_@hhh.:jj10sZbk\nFkkk\u001bZj:jlj_xx,_x.jqgj_xxx.10s_oo._.6l \u001bh_oo.\u001b\u0018\u001b3h\u001b_xxx._o.i\u001b_o.jFkjGjh_xx.h y yZby\ny 5s",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/coverage-directed-early-g00709/.nethackrc"
+    }
+  ],
+  "comment": "Generated game g00709 of tools/synthetic/batches.json entry coverage-directed-early (family eatx), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it added 68 gameplay lines that the fixed sessions, the regression recordings and the games chosen before it do not run (tools/synthetic/README.md, \"Phase II corpus\")."
+}
