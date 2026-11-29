@@ -311,7 +311,7 @@ function kitInputs(options) {
     ];
 }
 
-async function checkSession(path, spec, options, given = null) {
+export async function checkSession(path, spec, options, given = null) {
     const input = given ?? sessionInput(path, spec);
     if (options.modules) {
         const quendor = kitModule({ id: 'quendor', entry: 'index.mjs', source: 'extensions/quendor/' });

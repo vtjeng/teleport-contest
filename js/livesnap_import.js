@@ -61,10 +61,15 @@ import {
     OBJ_DELETED, OBJ_FLOOR, OBJ_FREE, OBJ_INVENT, OBJ_MIGRATING, OBJ_MINVENT, OBJ_ONBILL,
     ROOMOFFSET, SDOOR, TIMER_LEVEL, TIMER_OBJECT, TOPLINE_EMPTY, TOPLINE_NEED_MORE, TOPLINE_NON_EMPTY,
     VISITED,
-    I_SPECIAL, MV_KNOWS_EGG, G_GENOD, G_EXTINCT, MAX_TYPE, SHOPBASE,
+    I_SPECIAL, MV_KNOWS_EGG, NHCORE_ENTER_TUTORIAL, NHCORE_LEAVE_TUTORIAL, NUM_NHCORE_CALLS, G_GENOD, G_EXTINCT, MAX_TYPE, SHOPBASE,
 } from './const.js';
 import { GEM_CLASS, SPBOOK_CLASS, WAND_CLASS } from './objects.js';
 import { S_cloud, S_poisoncloud } from './symbols.js';
+import { regex_compile, regex_init } from './posixregex.js';
+import { changed_key_binds, key2txt } from './cmd.js';
+import { commandKeyCode } from './command_bindings.js';
+import { initialExtcmdFlags } from './cmd_autocomplete.js';
+import { AUTOCOMP_ADJ, AUTOCOMPLETE, extcmdlist } from './extcmdlist_data.js';
 import * as G from './glyph_offsets.js';
 
 // ── Schema defaults (FIELDS 1) ──
@@ -545,6 +550,7 @@ function restoreFlags(state, gf, player) {
     if (layout.startsWith('phone')) state.iflags.num_pad_mode |= 2;
     state.iflags.menuinvertmode = at(X.MENU_INVERT, gf.menuInvertBehavior, 1);
     state.iflags.prevmsg_window = flip(X.PREVMSG).get(gf.previousMessageDisplay);
+    restoreRules(state, gf);
     // PlayerIdentity (FIELDS 4.5): what role_init() and u_init read.
     f.initrole = ix('role', player.role);
     f.initrace = ix('race', player.race);
@@ -553,6 +559,61 @@ function restoreFlags(state, gf, player) {
     f.female = player.gender === 'female';
     state.wizard = f.debug;
     state.discover = f.explore;
+}
+
+// The rule chains and key bindings (FIELDS 4.6 "Ordered continuous rules"),
+// over the ones the rc file gave: they are authoritative under the
+// continuous policy, so an exception, rule or binding changed in play comes
+// back. Each list is in head-first order (js/livesnap.js gameplayFlags()).
+function restoreRules(state, gf) {
+    // FIELDS 4.6: a reader compiles every pattern and rejects an invalid one.
+    const rules = (list, fields) => list.reduceRight((next, rule) => {
+        const regex = regex_init();
+        if (!regex_compile(rule.pattern, regex)) throw new TypeError(`invalid pattern ${JSON.stringify(rule.pattern)}`);
+        return { ...fields(rule), pattern: rule.pattern, regex, next };
+    }, null);
+    state.ga.apelist = rules(gf.autopickupExceptions, (r) => ({ grab: r.action === 'always pick up' }));
+    state.gp.plinemsg_types = rules(gf.messageRules, (r) => ({ msgtype: at(X.MSGTYPE_ACTIONS, r.action) }));
+    // AUTOCOMP_ADJ marks a row whose autocompletion differs from extcmdlist[].
+    const flags = state.extcmdFlags = initialExtcmdFlags();
+    for (const { command, enabled } of gf.commandAutocompletions) {
+        const i = extcmdlist.findIndex((e) => e.ef_txt === command);
+        if (i < 0) throw new TypeError(`unknown command ${command}`);
+        flags[i] = (enabled ? flags[i] | AUTOCOMPLETE : flags[i] & ~AUTOCOMPLETE) | AUTOCOMP_ADJ;
+    }
+    // FIELDS 4.6: a reader rebuilds the default command table with the saved
+    // layout and rest_on_space, then installs the overrides. The live table
+    // (js/command_bindings.js) is built from the rc file's commandOperations,
+    // so when the record has another layout (number_pad changed in play) or
+    // lists other overrides than that table has, those operations become the
+    // record's: rest_on_space, each binding oldest first
+    // (get_changed_key_binds() lists newest first), then the layout. A layout
+    // other than the rc file's was set in play, after the rc file's BINDs,
+    // and the reset_commands() it runs then picks gc.Cmd.extcmd_char from
+    // the bound table (recordings/cmd.c/extcmd-prompt-char-live-number-pad).
+    // The rc file's special-key rows stay, since FIELDS records only commands.
+    // The table keeps the rc file's rest_on_space binding: C restores a saved
+    // rest_on_space without rebinding Space
+    // (recordings/restore.c/rest-on-space-bound-by-rc-saved-flag-off).
+    const keyText = (b) => `${b.key}\0${b.command}`;
+    const model = state.commandBindings;
+    const { num_pad: pad, num_pad_mode: mode } = state.iflags;
+    const sameLayout = !model || (model.numPad === Boolean(pad) && model.swapYZ === (Boolean(mode & 1) && !pad)
+        && model.pcHack === (Boolean(mode & 1) && Boolean(pad)) && model.phone === (Boolean(mode & 2) && Boolean(pad)));
+    if (sameLayout && changed_key_binds(state).map(([k, c]) => keyText({ key: key2txt(k), command: c })).join()
+        === gf.commandBindings.map(keyText).join()) return;
+    const named = { '<space>': 32, '<esc>': 27, '<enter>': 10, '<del>': 127 };
+    const binds = [...gf.commandBindings].reverse().map((b) => {
+        const key = named[b.key] ?? commandKeyCode(b.key);
+        const name = lcase(b.command.replace(/\(.*$/su, ''));
+        if (!key || (name !== 'nothing' && !extcmdlist.some((e) => lcase(e.ef_txt) === name)))
+            throw new TypeError(`bad binding ${b.key}:${b.command}`);
+        return { type: 'bind', key, command: lcase(b.command) };
+    });
+    state.commandOperations = [...(state.commandOperations ?? []).filter((o) => o.type === 'special_key'),
+        { type: 'rest_on_space', enabled: state.flags.rest_on_space }, ...binds,
+        { type: 'number_pad', enabled: state.iflags.num_pad, mode: state.iflags.num_pad_mode }];
+    state.commandBindings = undefined; // rebuilt on first use, as cmd.js commandBindings() does
 }
 
 // role.c aligns[]: lawful, neutral, chaotic.
@@ -770,6 +831,9 @@ function restoreContext(r, cc, moves) {
     s.wailmsg = num(cc.lastWarningWailMove);
     s.gf.followmsg = num(cc.lastShopkeeperFollowMessageMove);
     s.shk_pickmovetime = num(cc.lastShopkeeperPickComplaintMove);
+    // do.c cmd_safety_prevention()'s counters (js/livesnap.js commandContext()).
+    s.did_nothing_flag = cc.unsafeWaitWarningCount;
+    s.already_found_flag = cc.unsafeSearchWarningCount;
     s.iflags.defer_decor = cc.deferredDecorPending;
     if (cc.monsterAlignmentCacheMove !== '0' || cc.monsterAlignmentCacheSpecialLevel) {
         s.align_shift_static = { oldmoves: num(cc.monsterAlignmentCacheMove),
@@ -1348,6 +1412,12 @@ export async function import_livesnap(record, state = game) {
     restoreHistory(state, global.history);
     // questpgr.c's static Lua state: once made, the pager draws nothing.
     if (global.scriptState.data.questTextLoaded) state.questlua = ['law', 'neutral', 'chaos'];
+    // nhlua.c tutorial()'s two gates change together (FIELDS 11.5).
+    if (!global.scriptState.data.tutorialTransitionAvailable) {
+        state.gl.nhcore_call_available ??= Array(NUM_NHCORE_CALLS).fill(true);
+        state.gl.nhcore_call_available[NHCORE_ENTER_TUTORIAL] = false;
+        state.gl.nhcore_call_available[NHCORE_LEAVE_TUTORIAL] = false;
+    }
     const cb = global.scriptState.data.callbacks;
     if (cb.commandBefore.length || cb.endTurn.length) {
         // js/nhlua.js tutorial_enter().

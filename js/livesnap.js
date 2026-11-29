@@ -52,10 +52,12 @@ import { enabled_extension_records, extension_save_identity } from './extensions
 import { init_oracles } from './rumors.js';
 import { RANDOM_TEXT_FILES } from './random_text_data.js';
 import { lcase } from './hacklib.js';
+import { changed_key_binds, key2txt } from './cmd.js';
+import { AUTOCOMP_ADJ, AUTOCOMPLETE, extcmdlist } from './extcmdlist_data.js';
 import {
     ALTAR, DBWALL, DOOR, DRAWBRIDGE_DOWN, DRAWBRIDGE_UP, FOUNTAIN, G_EXTINCT, G_GENOD,
     GRAVE, I_SPECIAL, ICE, IRONBARS, LADDER, LS_OBJECT, MGIVENNAME, MV_KNOWS_EGG,
-    NON_PM, OBJ_BURIED, OBJ_CONTAINED, OBJ_DELETED, OBJ_FLOOR, OBJ_INVENT, OBJ_MIGRATING,
+    NHCORE_ENTER_TUTORIAL, NON_PM, OBJ_BURIED, OBJ_CONTAINED, OBJ_DELETED, OBJ_FLOOR, OBJ_INVENT, OBJ_MIGRATING,
     OBJ_MINVENT, OBJ_ONBILL, ORACLEFILE, ROOMOFFSET, SDOOR, SHOPBASE, SINK, STONE,
     THRONE, TIMER_LEVEL, TOPLINE_EMPTY, TOPLINE_NEED_MORE, TREE, VISITED,
 } from './const.js';
@@ -402,6 +404,9 @@ function directionKeyLayout(iflags) {
 const MENU_INVERT = ['toggle every row', 'skip protected rows when selecting',
     'never toggle protected rows'];
 const PREVMSG = { s: 'single message', c: 'combination', f: 'full history', r: 'reversed history' };
+// MSGTYP_NORMAL 0, NOREP 1, NOSHOW 2, STOP 3 (hack.h). A rule is negative
+// only inside hide_unhide_msgtypes()'s bracket, never at a command boundary.
+export const MSGTYPE_ACTIONS = ['show', 'suppress repeats', 'hide', 'stop for acknowledgement'];
 
 function gameplayFlags(w) {
     const s = w.state;
@@ -439,13 +444,24 @@ function gameplayFlags(w) {
         directionKeyLayout: directionKeyLayout(s.iflags),
         menuInvertBehavior: MENU_INVERT[s.iflags.menuinvertmode],
         previousMessageDisplay: PREVMSG[s.iflags.prevmsg_window] ?? 'single message',
-        // The rule chains and key bindings: options.c apelist, the MSGTYPE
-        // chain and non-default BIND/AUTOCOMPLETE entries. Not yet mapped
-        // from the port's tables; empty means no per-game overrides.
-        autopickupExceptions: [],
-        messageRules: [],
-        commandBindings: [],
-        commandAutocompletions: [],
+        // ga.apelist (AUTOPICKUP_EXCEPTION, options.c): C prepends each new
+        // exception and check_autopickup_exceptions() takes the first match
+        // from the head, so list order is FIELDS 4.6's rule-test order.
+        autopickupExceptions: chain(s.ga?.apelist, 'next').map((ape) => ({
+            pattern: ape.pattern, action: ape.grab ? 'always pick up' : 'never pick up' })),
+        // gp.plinemsg_types (MSGTYPE): likewise prepended, and msgtype_type()
+        // returns the first match from the head, FIELDS 4.6's first-match order.
+        messageRules: chain(s.gp?.plinemsg_types, 'next').map((rule) => ({
+            pattern: rule.pattern, action: MSGTYPE_ACTIONS[Math.abs(rule.msgtype)] })),
+        // The non-default bindings exactly as cmd.c get_changed_key_binds()
+        // lists them for #saveoptions: the player's BINDs off their
+        // compiled-in key, then `nothing` for each unbound default key. The
+        // key is cmd.c key2txt()'s spelling, which is FIELDS 4.6's.
+        commandBindings: changed_key_binds(s).map(([k, command]) => ({ key: key2txt(k), command })),
+        // cmd.c all_options_autocomplete(): every extcmdlist[] row whose
+        // autocompletion the player changed (AUTOCOMP_ADJ), in table order.
+        commandAutocompletions: (s.extcmdFlags ?? []).flatMap((fl, i) => (fl & AUTOCOMP_ADJ
+            ? [{ command: extcmdlist[i].ef_txt, enabled: Boolean(fl & AUTOCOMPLETE) }] : [])),
     });
 }
 
@@ -769,8 +785,7 @@ function commandContext(w) {
         lastMonsterCombatNoiseWasFar: Boolean(s.gf?.far_noise),
         lastWarningWailMove: int64(s.wailmsg),
         lastShopkeeperFollowMessageMove: int64(s.gf?.followmsg),
-        // shk.c's static pickmovetime, which branch p2-undo moves from a
-        // js/shk.js binding to state.shk_pickmovetime; 0 until then.
+        // shk.c pick_pick()'s static pickmovetime (js/shk.js).
         lastShopkeeperPickComplaintMove: int64(s.shk_pickmovetime),
         deferredDecorPending: Boolean(s.iflags.defer_decor),
         monsterAlignmentCacheMove: int64(align?.oldmoves),
@@ -779,9 +794,12 @@ function commandContext(w) {
         inventoryLetterCursor: s.lastinvnr,
         // iflags.travelcc; x 0 is C's "no remembered target".
         rememberedTravelTarget: travelcc?.x ? xy(travelcc) : null,
-        // No such counters in the port's C source.
-        unsafeWaitWarningCount: 0,
-        unsafeSearchWarningCount: 0,
+        // The int counters do.c cmd_safety_prevention() bumps while
+        // cmdassist is off and a monster or danger refuses the command:
+        // gd.did_nothing_flag for donull(), ga.already_found_flag for
+        // dosearch() (js/cmd.js cmdSafetyPrevention()).
+        unsafeWaitWarningCount: s.did_nothing_flag ?? 0,
+        unsafeSearchWarningCount: s.already_found_flag ?? 0,
         lastHitPosition: [s.gb.bhitpos.x, s.gb.bhitpos.y],
         lastMonsterCorpseDestroyed: Boolean(s.gd?.disintegested),
         // eat.c's statics save_hs / saved_hs.
@@ -866,7 +884,9 @@ function scriptState(w) {
                 levelEnter: [], levelLeave: [],
                 endTurn: cb?.end_turn ? ['tutorial turn'] : [],
             },
-            tutorialTransitionAvailable: true,
+            // nhlua.c tutorial() clears both nhcore_call_available[] gates
+            // on leaving the tutorial (js/nhlua.js tutorial()).
+            tutorialTransitionAvailable: w.state.gl?.nhcore_call_available?.[NHCORE_ENTER_TUTORIAL] !== false,
             // The quest pager's cached script state (js/questpgr.js
             // initializeQuestPagerLua() keeps it in state.questlua).
             questTextLoaded: Boolean(w.state.questlua),
@@ -2395,7 +2415,10 @@ export function presentationDocument(w) {
             petHighlightAttribute: ATTRS[i.wc2_petattr] ?? 'inverse',
         },
         // Symbol, custom-glyph, status-highlight and menu-color overrides are
-        // left at their defaults (see the report in the commit message).
+        // left at their defaults: FIELDS 0 drops parts.presentation from the
+        // compared record, and an import reads them again from the record's
+        // own rc file (SYMBOLS, MENUCOLOR, HILITE_STATUS), so only a change
+        // made in play is lost.
         displayOptions: {
             useColor: Boolean(i.wc_color), useInverse: Boolean(i.wc_inverse),
             customColors: Boolean(i.customcolors), customSymbols: Boolean(i.customsymbols),
