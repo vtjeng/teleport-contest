@@ -68,14 +68,14 @@ const wordAt = (t, p) => p >= 0 && p < t.length && isWord(t.charCodeAt(p));
 // A set of the bytes `test` accepts, complemented when `negate` is set.
 function byteSet(test, negate = false) {
     const set = new Uint8Array(256);
-    for (let c = 0; c < 256; c++) set[c] = Number(Boolean(test(c)) !== negate);
+    for (let b = 0; b < 256; b++) set[b] = Number(Boolean(test(b)) !== negate);
     return set;
 }
 
 // build_charclass(): REG_ECTYPE for a name that is not a C class.
 function charClass(name) {
     if (!Object.hasOwn(CLASSES, name)) fail(4);
-    return (c) => c < 128 && CLASSES[name].test(String.fromCharCode(c));
+    return (b) => b < 128 && CLASSES[name].test(String.fromCharCode(b));
 }
 
 // The parse tree: null matches the empty string; otherwise an array whose
@@ -169,7 +169,7 @@ function parser(pattern) {
             // build_charclass_op(): \w is [[:alnum:]_], \s is [[:space:]].
             const word = c.toLowerCase() === 'w';
             const cls = charClass(word ? 'alnum' : 'space');
-            tree = ['set', byteSet((b) => cls(b) || (word && b === 95), c < 'a')];
+            tree = ['set', byteSet((b) => cls(b) || (word && b === 95), 'WS'.includes(c))];
         } else if (type === BACK_SLASH) {
             fail(5);
         } else {
