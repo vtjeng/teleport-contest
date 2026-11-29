@@ -508,6 +508,12 @@ test('wizard ^G makes a module monster by its name', () => play('quarry', async 
     assert.ok(grue);
 }));
 
+test('a wish names a module object type by its name', () => play('quarry', async (g) => {
+    await g.keys('\x17leaflet\r');
+    await g.settle();
+    assert.match(g.messages(), /e - a leaflet\./);
+}));
+
 // ── The host's map record (js/extension_api.js getmap) ──
 
 // nhlua.c nhl_getmap: each terrain's flag bits, read from levl[x][y].flags.

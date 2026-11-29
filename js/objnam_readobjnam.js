@@ -1148,7 +1148,11 @@ export function rnd_otyp_by_namedesc(name, oclass, xtra_prob, env = {}) {
         hi = bases[oclass + 1] - 1;
     } else {
         lo = MAXOCLASSES; /* STRANGE_OBJECT + 1; */
-        hi = NUM_OBJECTS - 1;
+        // phase2/extensions/API.md, "Never random, never genocided, no
+        // bones": with no class word the search runs to the end of the
+        // table, so a wish names a module object type (numbered after the
+        // native table) by its name. C stops at NUM_OBJECTS - 1.
+        hi = objects.length - 1;
     }
     /* FIXME:
      * When this spans classes (the !oclass case), the item
