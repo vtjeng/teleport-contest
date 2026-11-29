@@ -6,7 +6,7 @@
       "seed": 4470051,
       "datetime": "20261129141500",
       "tzOffset": 0,
-      "configfile_path": "/tmp/tp2-delta-home/.nethackrc",
+      "configfile_path": "/tmp/nhrc/recipes/save.c/idle-time-survives-save/.nethackrc",
       "nethackrc": "OPTIONS=name:Idler,role:Priest,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!acoustics,pettype:cat,!tips\n",
       "moves": "\u00162\n300s  Sy"
     },
@@ -14,7 +14,7 @@
       "seed": 4470052,
       "datetime": "20261129151500",
       "tzOffset": 0,
-      "configfile_path": "/tmp/tp2-delta-home/.nethackrc",
+      "configfile_path": "/tmp/nhrc/recipes/save.c/idle-time-survives-save/.nethackrc",
       "nethackrc": "OPTIONS=name:Idler,role:Priest,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!acoustics,pettype:cat,!tips\n",
       "moves": "  \u00161\n  "
     }

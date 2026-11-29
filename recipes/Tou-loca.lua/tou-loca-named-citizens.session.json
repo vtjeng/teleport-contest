@@ -6,7 +6,7 @@
       "seed": 4490071,
       "datetime": "20261129201500",
       "tzOffset": 0,
-      "configfile_path": "/tmp/tp2-delta-home/.nethackrc",
+      "configfile_path": "/tmp/nhrc/recipes/Tou-loca.lua/tou-loca-named-citizens/.nethackrc",
       "nethackrc": "OPTIONS=name:Twoflower,role:Tourist,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!acoustics,pettype:none,!tips\n",
       "moves": "\u0016loca\n 10s"
     }

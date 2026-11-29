@@ -6,7 +6,7 @@
       "seed": 4440017,
       "datetime": "20261129111500",
       "tzOffset": 0,
-      "configfile_path": "/tmp/tp2-delta-home/.nethackrc",
+      "configfile_path": "/tmp/nhrc/recipes/explode.c/unseen-gas-spore-killer-name/.nethackrc",
       "nethackrc": "OPTIONS=name:Sporer,role:Tourist,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!acoustics,pettype:none,!tips\n",
       "moves": "\u0007gas spore\n\u0017blindfold\nPmFnFnFnFnFnFnFn ynnnnnn "
     }

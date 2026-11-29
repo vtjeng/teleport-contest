@@ -6,7 +6,7 @@
       "seed": 4480061,
       "datetime": "20261129161500",
       "tzOffset": 0,
-      "configfile_path": "/tmp/tp2-delta-home/.nethackrc",
+      "configfile_path": "/tmp/nhrc/recipes/save.c/mimic-disguise-survives-save/.nethackrc",
       "nethackrc": "OPTIONS=name:Mimicker,role:Wizard,race:elf,gender:male,align:chaotic,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!acoustics,pettype:none,!tips\n",
       "moves": "#polyself\ngiant mimic\n     #monster\n  Sy"
     },
@@ -14,7 +14,7 @@
       "seed": 4480062,
       "datetime": "20261129171500",
       "tzOffset": 0,
-      "configfile_path": "/tmp/tp2-delta-home/.nethackrc",
+      "configfile_path": "/tmp/nhrc/recipes/save.c/mimic-disguise-survives-save/.nethackrc",
       "nethackrc": "OPTIONS=name:Mimicker,role:Wizard,race:elf,gender:male,align:chaotic,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!acoustics,pettype:none,!tips\n",
       "moves": "   "
     }

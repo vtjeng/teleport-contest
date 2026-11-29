@@ -8,7 +8,7 @@
       "nethackrc": "OPTIONS=name:Rosamund,role:Healer,race:gnome,gender:female,align:neutral\nOPTIONS=!autopickup,!tutorial,!legacy,!tips,pettype:none\n",
       "moves": "lE-\nsphinx of black quartz judge my vow sphinx of black quartz judge my vow sphinx o\n\u001b\u001bE-y\nf black quartz judge my vow sphinx of black quartz judge my vow sphinx of blackz\n\u001b\u001bE-y\nquartz judge my vow sphinx of black quartz judge my vow sphinx ofz\n\u001b\u001bdlh/e ",
       "tzOffset": 0,
-      "configfile_path": "/tmp/tp2-delta-home/.nethackrc"
+      "configfile_path": "/tmp/nhrc/recipes/pager.c/engraving-list-long-text-obscured/.nethackrc"
     }
   ]
 }
