@@ -5146,6 +5146,13 @@ const EXTCMD_FUNCTIONS = new Map(Object.entries({
     doddrop: (key, state) => failClosedCommand(key, state, () => doddrop(state)),
     dopickup: (key, state) => runPickupCommand(key, state),
     dopay: (key, state) => failClosedCommand(key, state, () => dopay(state)),
+    // C ref: shk.c ia_buy(), queued by iactions.c IA_BUY_OBJ. Until shk.c
+    // ia_buy() and pay_for() are ported, #altbuy runs dopay() as #pay did.
+    ia_buy: (key, state) => failClosedCommand(key, state, () => dopay(state)),
+    // C ref: recorder patch 007 cmd.c doundo() and doredo(), which keep no
+    // history and return ECMD_OK.
+    doundo: () => ECMD_OK,
+    doredo: () => ECMD_OK,
     doloot: (key, state) => runLootCommand(key, state),
     doopen: (key, state) => runOpenCommand(key, state),
     dotogglepickup: async (key, state) => {
