@@ -15,7 +15,6 @@ import {
     version_id_string,
 } from './mdlib.js';
 import { atoi } from './hacklib.js';
-import { nhlL_newstate, nhl_init } from './nhlua.js';
 import { ttyPline } from './tty_message.js';
 
 export const VI_NUMBER = 1;
@@ -112,24 +111,20 @@ export async function doversion(state, {
     return 0; // C: ECMD_OK.
 }
 
-// C ref: nhlua.c get_lua_version(). gl.lua_ver caches the version string
-// after the first nhl_init(), whose nhlib.lua load shuffles. gl is
-// process-global and is not saved, so a restored game shuffles again on its
-// first version display.
-function get_lua_version(state, random) {
+// C ref: nhlua.c get_lua_version() (f08b2abe nhlua.c:2426). gl.lua_ver
+// caches the version string, which the reference formats from Lua's
+// version macros without starting a Lua state, so it draws no random
+// number. (5.0.0 ran nhl_init() here, whose nhlib.lua load shuffled.)
+function get_lua_version(state) {
     state.gl ??= {};
-    if (!state.gl.lua_ver) {
-        nhlL_newstate(state);
-        nhl_init(random);
-        state.gl.lua_ver = LUA_VERSION;
-    }
+    if (!state.gl.lua_ver) state.gl.lua_ver = LUA_VERSION;
     return state.gl.lua_ver;
 }
 
 // C ref: version.c insert_rtoption(). It initializes Lua for every first
 // colon-bearing line, even when that line only substitutes the regex token.
 function insert_rtoption(line, state, random) {
-    const luaVersion = get_lua_version(state, random);
+    const luaVersion = get_lua_version(state);
     return line
         .replace(':PATMATCH:', 'posixregex')
         .replace(':LUAVERSION:', luaVersion)
