@@ -6703,10 +6703,9 @@ function _statusFieldData(field, valueSnapshot = null) {
         return botl_vital(raw);
     }
     case 'experience-level':
-        return {
-            value: u?.ulevel ?? 1,
-            percent: _statusExperiencePercentage(u),
-        };
+        // f08b2abe initblstats[]: Xp's idxmax is BL_XP itself, so its
+        // percentage is percentage(Xp, Xp), 100.
+        return { value: u?.ulevel ?? 1, percent: 100 };
     case 'armor-class': return { value: u?.uac ?? 10 };
     // C ref: botl.c line 1086: `Upolyd ? (int) mons[u.umonnum].mlevel : 0`.
     case 'hd': return {
@@ -6736,16 +6735,11 @@ function _statusFieldData(field, valueSnapshot = null) {
             value: u?.uexp ?? 0,
             percent: _statusExperiencePercentage(u),
         };
-    case 'version':
-        // compare_blstats() compares this row by flags.versinfo, not by its
-        // text; see the BL_TERRAIN note in _collectStatusHilites().
-        return {
-            text: status_version(game.flags),
-            compareValue: game.flags.versinfo,
-        };
+    case 'version': return { text: status_version(game.flags) };
     case 'weapon': return { text: weapon_status(game) };
     case 'armor': return { text: armor_status(game) };
-    case 'terrain': return { text: _terrainStatus(game) };
+    // compare_blstats() compares BL_TERRAIN by its a_int, terrain_typ.
+    case 'terrain': return { text: _terrainStatus(game), compareValue: game.bl_terrain.a_int };
     default: return { text: '' };
     }
 }
@@ -7199,21 +7193,7 @@ function _collectStatusHilites(layouts, onlyField = null) {
         // code-unit order is strcmp()'s unsigned byte order. The sign of a
         // string change is not visible: parse_status_hl2() makes 'up' and
         // 'down' on a string field 'changed' rules, and tty_status_update()
-        // ignores chg. BL_TERRAIN compares as a string too, though
-        // compare_blstats() (botl.c 1828-1831) means to compare its
-        // terrain_typ number: init_blstats() (1774) copies initblstats[j]
-        // into blstats[][j], and initblstats[] (703-741) lists version,
-        // weapon, armor, terrain where the enum has weapon, armor, terrain,
-        // version, so blstats[][BL_TERRAIN] is the armor entry, its fld is
-        // BL_ARMOR and the cheat never fires. Moving between wall types,
-        // which all read "Wall", is therefore no change
-        // (recordings/botl.c/terrain-wall-change;
-        // scripts/terrain-status-compare.test.mjs). The same shift puts
-        // terrain's entry, fld BL_TERRAIN, in blstats[][BL_VERS], so the
-        // cheat fires there instead: the version compares flags.versinfo
-        // as an int, and a versinfo change that leaves the text alone, such
-        // as adding the unavailable branch bit, is still a change
-        // (recordings/botl.c/version-change-same-text).
+        // ignores chg. BL_TERRAIN compares its terrain_typ number instead.
         let change = previousCompareValue == null || compareValue == null
             ? 0 : Math.sign(compareValue - previousCompareValue);
         if (compareValue == null && text != null && previousText != null

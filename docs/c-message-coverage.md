@@ -23,15 +23,15 @@ ported by design (`scripts/not-ported-by-design.mjs`), or
 command-line option or a file-system error. Exempt messages are listed
 at the end, not under Missing.
 
-Message literals of 14 or more characters: 4984.
+Message literals of 14 or more characters: 5057.
 Of these, 70 have no fixed piece of 6 or more characters and are not checked.
 
 | Kind | Checked | Found in `js/` | Exempt | Missing |
 | --- | ---: | ---: | ---: | ---: |
-| gameplay | 4068 | 4007 | 61 | 0 |
-| diagnostic | 726 | 597 | 6 | 123 |
-| debug | 120 | 4 | 0 | 116 |
-| total | 4914 | 4608 | 67 | 239 |
+| gameplay | 4077 | 4016 | 61 | 0 |
+| diagnostic | 789 | 599 | 6 | 184 |
+| debug | 121 | 4 | 0 | 117 |
+| total | 4987 | 4619 | 67 | 301 |
 
 ## Missing by C file
 
@@ -43,59 +43,70 @@ The JS module column says whether `js/` has a module with the C file's name.
 | src/attrib.c | yes | 0 | 0 | 10 |
 | src/bones.c | yes | 0 | 0 | 2 |
 | src/botl.c | no | 0 | 6 | 0 |
-| src/cfgfiles.c | yes | 0 | 0 | 2 |
-| src/cmd.c | yes | 0 | 1 | 0 |
-| src/dbridge.c | yes | 0 | 0 | 17 |
+| src/cfgfiles.c | yes | 0 | 2 | 2 |
+| src/cmd.c | yes | 0 | 3 | 0 |
+| src/dbridge.c | yes | 0 | 1 | 17 |
 | src/dig.c | yes | 0 | 0 | 3 |
 | src/display.c | yes | 0 | 2 | 0 |
-| src/dungeon.c | yes | 0 | 12 | 7 |
+| src/dogmove.c | yes | 0 | 1 | 0 |
+| src/dokick.c | yes | 0 | 1 | 0 |
+| src/dothrow.c | yes | 0 | 1 | 0 |
+| src/dungeon.c | yes | 0 | 16 | 7 |
 | src/eat.c | yes | 0 | 0 | 36 |
 | src/end.c | yes | 0 | 1 | 1 |
 | src/engrave.c | yes | 0 | 1 | 2 |
-| src/files.c | yes | 0 | 3 | 1 |
-| src/glyphs.c | yes | 0 | 1 | 0 |
+| src/files.c | yes | 0 | 4 | 1 |
+| src/hack.c | yes | 0 | 2 | 0 |
 | src/insight.c | yes | 0 | 1 | 0 |
 | src/invent.c | yes | 0 | 1 | 0 |
 | src/light.c | yes | 0 | 3 | 0 |
-| src/mail.c | no | 0 | 0 | 1 |
-| src/makemon.c | yes | 0 | 0 | 4 |
+| src/mail.c | no | 0 | 2 | 1 |
+| src/makemon.c | yes | 0 | 0 | 5 |
 | src/mcastu.c | yes | 0 | 0 | 1 |
+| src/mhitm.c | yes | 0 | 3 | 0 |
+| src/mhitu.c | yes | 0 | 2 | 0 |
 | src/minion.c | yes | 0 | 1 | 0 |
 | src/mklev.c | yes | 0 | 0 | 2 |
 | src/mkmap.c | no | 0 | 1 | 0 |
-| src/mkmaze.c | yes | 0 | 4 | 2 |
+| src/mkmaze.c | yes | 0 | 7 | 2 |
 | src/mkobj.c | yes | 0 | 11 | 4 |
-| src/mon.c | yes | 0 | 2 | 2 |
-| src/nhlua.c | yes | 0 | 12 | 0 |
+| src/mon.c | yes | 0 | 3 | 2 |
+| src/monmove.c | yes | 0 | 2 | 0 |
+| src/muse.c | yes | 0 | 3 | 0 |
+| src/nhlua.c | yes | 0 | 14 | 0 |
 | src/o_init.c | yes | 0 | 2 | 0 |
 | src/objnam.c | yes | 0 | 2 | 0 |
-| src/options.c | yes | 0 | 4 | 0 |
+| src/options.c | yes | 0 | 5 | 0 |
 | src/pager.c | yes | 0 | 3 | 0 |
 | src/pickup.c | yes | 0 | 0 | 1 |
 | src/pline.c | yes | 0 | 2 | 0 |
+| src/polyself.c | yes | 0 | 1 | 0 |
+| src/priest.c | yes | 0 | 1 | 0 |
 | src/questpgr.c | yes | 0 | 3 | 0 |
 | src/rect.c | yes | 0 | 1 | 0 |
-| src/restore.c | yes | 0 | 6 | 1 |
+| src/restore.c | yes | 0 | 11 | 1 |
 | src/rnd.c | yes | 0 | 1 | 0 |
 | src/role.c | no | 0 | 3 | 0 |
 | src/rumors.c | yes | 0 | 2 | 0 |
-| src/save.c | yes | 0 | 2 | 1 |
+| src/save.c | yes | 0 | 3 | 1 |
 | src/selvar.c | yes | 0 | 1 | 0 |
-| src/shk.c | yes | 0 | 3 | 1 |
+| src/shk.c | yes | 0 | 4 | 1 |
 | src/shknam.c | yes | 0 | 2 | 0 |
-| src/sp_lev.c | yes | 0 | 2 | 3 |
+| src/sp_lev.c | yes | 0 | 4 | 3 |
 | src/steal.c | yes | 0 | 0 | 1 |
-| src/steed.c | yes | 0 | 0 | 1 |
+| src/steed.c | yes | 0 | 1 | 1 |
 | src/sys.c | no | 0 | 1 | 0 |
-| src/teleport.c | yes | 0 | 0 | 3 |
+| src/teleport.c | yes | 0 | 1 | 3 |
 | src/timeout.c | yes | 0 | 4 | 0 |
 | src/topten.c | yes | 0 | 1 | 0 |
 | src/track.c | yes | 0 | 1 | 0 |
 | src/trap.c | yes | 0 | 0 | 1 |
 | src/u_init.c | yes | 0 | 1 | 1 |
-| src/vault.c | yes | 0 | 1 | 2 |
+| src/vault.c | yes | 0 | 4 | 2 |
+| src/version.c | yes | 0 | 1 | 0 |
 | src/windows.c | yes | 0 | 2 | 1 |
-| src/worm.c | yes | 0 | 1 | 0 |
+| src/worm.c | yes | 0 | 11 | 0 |
+| src/worn.c | yes | 0 | 1 | 0 |
 | src/zap.c | yes | 0 | 0 | 1 |
 | win/tty/topl.c | yes | 0 | 1 | 0 |
 | win/tty/wintty.c | yes | 0 | 3 | 1 |
@@ -143,16 +154,46 @@ Each line gives the C line, the message function, and the fragment searched for.
 - `percentage()`
   - 1989 impossible: `percentage: bad istat pointer`
 
+### src/cfgfiles.c
+
+- `vconfig_error_add()`
+  - 1917 panic: `: truncation of buffer at`
+  - 1918 panic: `config_error_add`
+
 ### src/cmd.c
 
+- `extcmd_via_menu()`
+  - 793 impossible: `extended commands in doextcmd() menu; 'extmenu' disabled.`
+  - 870 impossible: `) entered in extcmd_via_menu()`
+
 - `get_count()`
-  - 5066 impossible: `get_count: cmdcount_nht`
+  - 5111 impossible: `get_count: cmdcount_nht`
+
+### src/dbridge.c
+
+- `do_entity()`
+  - 694 impossible: `no monster to remove`
 
 ### src/display.c
 
 - `show_glyph()`
-  - 1993 impossible: `show_glyph:  bad pos <`
-  - 1998 impossible: `show_glyph:  bad glyph`
+  - 2034 impossible: `show_glyph:  bad pos <`
+  - 2039 impossible: `show_glyph:  bad glyph`
+
+### src/dogmove.c
+
+- `dog_move()`
+  - 1298 impossible: `no monster to remove`
+
+### src/dokick.c
+
+- `kickdmg()`
+  - 105 impossible: `no monster to remove`
+
+### src/dothrow.c
+
+- `mhurtle_step()`
+  - 1004 impossible: `no monster to remove`
 
 ### src/dungeon.c
 
@@ -163,26 +204,30 @@ Each line gives the C line, the message function, and the fragment searched for.
   - 292 panic: `Couldn't resolve dungeon number for name "`
 
 - `get_dgn_flags()`
-  - 769 impossible: `] is not a string`
-  - 774 impossible: `flags is not an array or string`
+  - 788 impossible: `] is not a string`
+  - 793 impossible: `flags is not an array or string`
 
 - `init_dungeon_levels()`
-  - 858 panic: `] is not a hash`
+  - 882 panic: `] is not a hash`
 
 - `init_dungeon_branches()`
-  - 924 panic: `] is not a hash`
+  - 950 panic: `] is not a hash`
 
 - `init_dungeon_dungeons()`
-  - 1038 panic: `].levels is not an array of hashes`
-  - 1047 panic: `].branches is not an array of hashes`
+  - 1062 panic: `].levels is not an array of hashes`
+  - 1071 panic: `].branches is not an array of hashes`
+  - 1086 panic: `fill_lvl too long for dungeon`
+  - 1090 panic: `dname too long for dungeon`
+  - 1094 panic: `proto too long for dungeon`
+  - 1098 panic: `themerms too long for dungeon`
 
 - `init_dungeons()`
-  - 1218 panic: `'nhl_init' failed; can't continue.`
-  - 1256 panic: `dungeon is not a lua table`
-  - 1281 panic: `] is not a lua table`
+  - 1253 panic: `'nhl_init' failed; can't continue.`
+  - 1291 panic: `dungeon is not a lua table`
+  - 1316 panic: `] is not a lua table`
 
 - `dungeon_branch()`
-  - 1883 panic: `dgn_entrance: can't find entrance to`
+  - 1918 panic: `dgn_entrance: can't find entrance to`
 
 ### src/end.c
 
@@ -192,26 +237,32 @@ Each line gives the C line, the message function, and the fragment searched for.
 ### src/engrave.c
 
 - `del_engr()`
-  - 1658 impossible: `Error in del_engr?`
+  - 1691 impossible: `Error in del_engr?`
 
 ### src/files.c
 
 - `init_nhfile()`
-  - 465 impossible: `Warning - Unclosed structlevel file being reinitialized`
-  - 470 impossible: `Warning - Unclosed fieldlevel file being reinitialized`
+  - 461 impossible: `Warning - Unclosed structlevel file being reinitialized`
+  - 466 impossible: `Warning - Unclosed fieldlevel file being reinitialized`
+
+- `set_savefile_name()`
+  - 1114 impossible: `set_savefile_name() couldn't complete without overflow`
 
 - `lock_file()`
-  - 2265 impossible: `TRIED TO NEST LOCKS`
+  - 2278 impossible: `TRIED TO NEST LOCKS`
 
-### src/glyphs.c
+### src/hack.c
 
-- `parse_id()`
-  - 1109 panic: `parse_id: buf[0] overflowed`
+- `domove_swap_with_pet()`
+  - 2164 impossible: `no monster to remove`
+
+- `domove_core()`
+  - 2892 impossible: `no monster to remove`
 
 ### src/insight.c
 
 - `status_enlightenment()`
-  - 1081 impossible: `Punished without uball?`
+  - 1082 impossible: `Punished without uball?`
 
 ### src/invent.c
 
@@ -229,10 +280,35 @@ Each line gives the C line, the message function, and the fragment searched for.
 - `relink_light_sources()`
   - 555 panic: `relink_light_sources: can't find`
 
+### src/mail.c
+
+- `md_rush()`
+  - 302 impossible: `no monster to remove`
+  - 356 impossible: `place_worm_seg over mon`
+
+### src/mhitm.c
+
+- `mdisplacem()`
+  - 246 impossible: `no monster to remove`
+
+- `gulpmm()`
+  - 903 impossible: `no monster to remove`
+
+- `mdamagem()`
+  - 1076 impossible: `no monster to remove`
+
+### src/mhitu.c
+
+- `mattacku()`
+  - 564 impossible: `no monster to remove`
+
+- `gulpmu()`
+  - 1310 impossible: `no monster to remove`
+
 ### src/minion.c
 
 - `gain_guardian_angel()`
-  - 553 panic: `merged weapon?`
+  - 552 panic: `merged weapon?`
 
 ### src/mkmap.c
 
@@ -240,6 +316,15 @@ Each line gives the C line, the message function, and the fragment searched for.
   - 395 impossible: `regular room in joined map`
 
 ### src/mkmaze.c
+
+- `set_levltyp()`
+  - 114 impossible: `set_levltyp(`
+
+- `set_levltyp_lit()`
+  - 133 impossible: `set_levltyp_lit(`
+
+- `movebubbles()`
+  - 1616 impossible: `no monster to remove`
 
 - `restore_waterlevel()`
   - 1789 impossible: `to restore?`
@@ -261,68 +346,92 @@ Each line gives the C line, the message function, and the fragment searched for.
   - 1167 panic: `mksobj tried to make type`
 
 - `place_object()`
-  - 2324 panic: `place_object: obj "`
+  - 2339 panic: `place_object: obj "`
 
 - `remove_object()`
-  - 2514 panic: `remove_object: obj where=`
+  - 2532 panic: `remove_object: obj where=`
 
 - `obj_extract_self()`
-  - 2589 panic: `obj_extract_self, where=`
+  - 2607 panic: `obj_extract_self, where=`
 
 - `add_to_minv()`
-  - 2653 panic: `add_to_minv: obj where=`
+  - 2671 panic: `add_to_minv: obj where=`
 
 - `add_to_container()`
-  - 2681 panic: `add_to_container: obj where=`
+  - 2699 panic: `add_to_container: obj where=`
 
 - `add_to_buried()`
-  - 2723 panic: `add_to_buried: obj where=`
+  - 2741 panic: `add_to_buried: obj where=`
 
 - `dealloc_obj()`
-  - 2753 panic: `dealloc_obj: obj not free (type=`
+  - 2771 panic: `dealloc_obj: obj not free (type=`
 
 - `dobjsfree()`
-  - 2839 panic: `dobjsfree: obj where=`
+  - 2859 panic: `dobjsfree: obj where=`
 
 ### src/mon.c
 
 - `relmon()`
-  - 2583 panic: `relmon: mon not in list.`
+  - 2596 panic: `relmon: mon not in list.`
 
 - `dealloc_monst()`
-  - 2683 panic: `dealloc_monst with nmon on`
+  - 2696 panic: `dealloc_monst with nmon on`
+
+- `mon_leaving_level()`
+  - 2723 impossible: `no monster to remove`
+
+### src/monmove.c
+
+- `postmov()`
+  - 1492 impossible: `no monster to remove`
+
+- `m_move()`
+  - 2053 impossible: `no monster to remove`
+
+### src/muse.c
+
+- `use_defensive()`
+  - 1055 impossible: `no monster to remove`
+
+- `use_misc()`
+  - 2535 impossible: `no monster to remove`
+
+- `muse_unslime()`
+  - 3128 impossible: `no monster to remove`
 
 ### src/nhlua.c
 
 - `l_nhcore_init()`
-  - 155 impossible: `l_nhcore_init failed`
+  - 149 impossible: `l_nhcore_init failed`
 
 - `nhl_variable()`
-  - 1228 panic: `nh luacore not inited`
-  - 1235 impossible: `nh_lua_variables is not a lua table`
+  - 1222 panic: `nh luacore not inited`
+  - 1229 impossible: `nh_lua_variables is not a lua table`
 
 - `get_nh_lua_variables()`
-  - 1302 panic: `nh luacore not inited`
+  - 1296 panic: `nh luacore not inited`
 
 - `nhl_callback()`
-  - 1672 panic: `nh luacore not inited`
-  - 1695 impossible: `nh.callback counts are wrong`
+  - 1666 panic: `nh luacore not inited`
+  - 1689 impossible: `nh.callback counts are wrong`
 
 - `nhl_pcall()`
-  - 2130 panic: `Lua time exceeded`
+  - 2134 panic: `Lua time exceeded`
 
 - `nhl_loadlua()`
-  - 2262 impossible: `) line too long`
+  - 2273 impossible: `) line too long`
 
 - `nhl_init()`
-  - 2310 panic: `sandbox doesn't know this Lua version: this=`
+  - 2314 panic: `!= expected=`
+  - 2314 panic: `sandbox doesn't know this Lua version:`
+  - 2317 panic: `, but expected`
 
 - `nhl_panic()`
-  - 2998 panic: `unprotected error in call to Lua API (`
+  - 2973 panic: `unprotected error in call to Lua API (`
 
 - `nhlL_newstate()`
-  - 3072 panic: `NULL lua_newstate`
-  - 3083 impossible: `steps and perpcall both non-zero`
+  - 3046 panic: `NULL lua_newstate`
+  - 3055 impossible: `steps and perpcall both non-zero`
 
 ### src/o_init.c
 
@@ -339,16 +448,19 @@ Each line gives the C line, the message function, and the fragment searched for.
 ### src/options.c
 
 - `getoptstr()`
-  - 752 panic: `bad index roleoptvals[`
+  - 754 panic: `bad index roleoptvals[`
+
+- `allopt_array_init()`
+  - 7446 impossible: `conflicting option init for`
 
 - `set_option_mod_status()`
-  - 9860 impossible: `set_option_mod_status: status out of range`
+  - 9903 impossible: `set_option_mod_status: status out of range`
 
 - `set_wc_option_mod_status()`
-  - 9886 impossible: `set_wc_option_mod_status: status out of range`
+  - 9929 impossible: `set_wc_option_mod_status: status out of range`
 
 - `set_wc2_option_mod_status()`
-  - 9940 impossible: `set_wc2_option_mod_status: status out of range`
+  - 9983 impossible: `set_wc2_option_mod_status: status out of range`
 
 ### src/pager.c
 
@@ -365,14 +477,24 @@ Each line gives the C line, the message function, and the fragment searched for.
 - `nhassert_failed()`
   - 715 impossible: `) failed in file '`
 
+### src/polyself.c
+
+- `note_uasmon_install()`
+  - 42 panic: `hero form generation overflow`
+
+### src/priest.c
+
+- `move_special()`
+  - 122 impossible: `no monster to remove`
+
 ### src/questpgr.c
 
 - `convert_line()`
-  - 416 panic: `convert_line: overflow`
+  - 418 panic: `convert_line: overflow`
 
 - `com_pager_core()`
-  - 490 impossible: `com_pager: nhl_init() failed`
-  - 504 impossible: `com_pager: questtext in`
+  - 494 impossible: `com_pager: nhl_init() failed`
+  - 511 impossible: `com_pager: questtext in`
 
 ### src/rect.c
 
@@ -382,22 +504,29 @@ Each line gives the C line, the message function, and the fragment searched for.
 ### src/restore.c
 
 - `restobjchn()`
-  - 296 impossible: `Restobjchn: error reading objchn.`
+  - 297 impossible: `Restobjchn: error reading objchn.`
 
 - `restmonchn()`
-  - 460 impossible: `Restmonchn: error reading monchn.`
+  - 469 impossible: `Restmonchn: error reading monchn.`
 
 - `restlevelfile()`
-  - 764 panic: `restlevelfile:`
+  - 784 panic: `restlevelfile:`
 
 - `dorecover()`
-  - 911 impossible: `restgamestate: lost ball & chain`
+  - 940 impossible: `restgamestate: lost ball & chain`
+
+- `plnabort()`
+  - 1483 panic: `caller failed to provide PL_NSIZ_PLUS buffer`
+  - 1487 panic: `invalid plname size read`
+  - 1491 panic: `unexpected trailing plname indicator read`
+  - 1495 panic: `badly-formed plname read`
+  - 1500 panic: `unspecified error to plnabort`
 
 - `restore_gamelog()`
-  - 1401 panic: `restore_gamelog: msg too big (`
+  - 1540 panic: `restore_gamelog: msg too big (`
 
 - `restore_msghistory()`
-  - 1428 panic: `restore_msghistory: msg too big (`
+  - 1567 panic: `restore_msghistory: msg too big (`
 
 ### src/rnd.c
 
@@ -421,27 +550,31 @@ Each line gives the C line, the message function, and the fragment searched for.
   - 325 impossible: `can't create temporary window`
 
 - `couldnt_open_file()`
-  - 780 impossible: `Can't open '`
+  - 781 impossible: `Can't open '`
 
 ### src/save.c
 
 - `savelev()`
-  - 440 panic: `savelev: where are we?`
+  - 478 panic: `savelev: where are we?`
 
 - `savelev_core()`
-  - 463 panic: `Save on bad file!`
+  - 502 panic: `Save on bad file!`
+
+- `savemonchn()`
+  - 946 impossible: `Dead monster still has minvent`
 
 ### src/selvar.c
 
 - `selection_do_gradient()`
-  - 591 impossible: `Unrecognized gradient type! Defaulting to radial...`
+  - 602 impossible: `Unrecognized gradient type! Defaulting to radial...`
 
 ### src/shk.c
 
 - `shop_keeper()`
-  - 1065 impossible: `? (rmno=`
-  - 1066 impossible: `shopkeeper career change`
-  - 1067 impossible: `shop resident not shopkeeper`
+  - 1066 impossible: `? (rmno=`
+  - 1067 impossible: `shopkeeper career change`
+  - 1068 impossible: `shop resident not shopkeeper`
+  - 1092 impossible: `debug: untrustworthy null shkp; level_status.shkready is FALSE (`
 
 ### src/shknam.c
 
@@ -454,27 +587,43 @@ Each line gives the C line, the message function, and the fragment searched for.
 ### src/sp_lev.c
 
 - `get_room_loc()`
-  - 1369 panic: `get_room_loc : can't find a place!`
+  - 1386 panic: `get_room_loc : can't find a place!`
 
 - `get_free_room_loc()`
-  - 1401 panic: `get_free_room_loc:  can't find a place!`
+  - 1418 panic: `get_free_room_loc:  can't find a place!`
+
+- `create_monster()`
+  - 2063 impossible: `no monster to remove`
+
+- `sel_set_feature()`
+  - 4666 impossible: `sel_set_feature(`
+
+### src/steed.c
+
+- `mount_steed()`
+  - 379 impossible: `no monster to remove`
 
 ### src/sys.c
 
 - `sys_early_init()`
-  - 74 panic: `config error: PERS_IS_UID must be either 0 or 1`
+  - 75 panic: `config error: PERS_IS_UID must be either 0 or 1`
+
+### src/teleport.c
+
+- `rloc_to_core()`
+  - 1684 impossible: `no monster to remove`
 
 ### src/timeout.c
 
 - `cleanup_burn()`
-  - 1833 impossible: `cleanup_burn: obj`
+  - 1831 impossible: `cleanup_burn: obj`
 
 - `obj_move_timers()`
-  - 2351 panic: `obj_move_timers`
+  - 2349 panic: `obj_move_timers`
 
 - `relink_timers()`
-  - 2761 panic: `relink_timers 1`
-  - 2771 panic: `relink_timers 2`
+  - 2759 panic: `relink_timers 1`
+  - 2769 panic: `relink_timers 2`
 
 ### src/topten.c
 
@@ -493,35 +642,76 @@ Each line gives the C line, the message function, and the fragment searched for.
 
 ### src/vault.c
 
+- `parkguard()`
+  - 163 impossible: `no monster to remove`
+
 - `gd_pick_corridor_gold()`
-  - 766 impossible: `vault guard: no gold at hero's feet?`
+  - 770 impossible: `vault guard: no gold at hero's feet?`
+  - 794 impossible: `no monster to remove`
+
+- `gd_move()`
+  - 1192 impossible: `no monster to remove`
+
+### src/version.c
+
+- `check_version()`
+  - 383 impossible: `check_version() called with 'complain'=True but 'filename'=Null`
 
 ### src/windows.c
 
 - `choose_classes_menu()`
-  - 1673 panic: `choose_classes_menu: invalid monclass '`
-  - 1693 panic: `choose_classes_menu: invalid category`
+  - 1674 panic: `choose_classes_menu: invalid monclass '`
+  - 1694 panic: `choose_classes_menu: invalid category`
 
 ### src/worm.c
+
+- `toss_wsegs()`
+  - 156 impossible: `no monster to remove`
+
+- `worm_move()`
+  - 205 impossible: `place_worm_seg over mon`
+
+- `cutworm()`
+  - 429 impossible: `no monster to remove`
+  - 438 impossible: `place_worm_seg over mon`
+
+- `place_wsegs()`
+  - 624 impossible: `no monster to remove`
+  - 630 impossible: `place_worm_seg over mon`
+
+- `wormno_sanity_check()`
+  - 698 impossible: `phantom worm tail #0 [head=`
+
+- `remove_worm()`
+  - 720 impossible: `no monster to remove`
+
+- `place_worm_tail_randomly()`
+  - 758 impossible: `no monster to remove`
+  - 778 impossible: `place_worm_seg over mon`
 
 - `worm_cross()`
   - 914 impossible: `worm_cross checking for non-adjacent location?`
 
+### src/worn.c
+
+- `check_wornmask_slots()`
+  - 466 impossible: `Two-weapon insanity:`
+
 ### win/tty/topl.c
 
 - `topl_putsym()`
-  - 310 panic: `Putsym window MESSAGE nonexistent`
+  - 313 panic: `Putsym window MESSAGE nonexistent`
 
 ### win/tty/wintty.c
 
 - `process_menu_window()`
-  - 1404 panic: `bad menu screen page #`
+  - 1407 panic: `bad menu screen page #`
 
 - `tty_putstatusfield()`
-  - 4810 panic: `tty_putstatusfield: Invalid WinDesc`
+  - 4815 panic: `tty_putstatusfield: Invalid WinDesc`
 
 - `render_status()`
-  - 5090 impossible: `Unexpected condition placement overflow for "`
+  - 5095 impossible: `Unexpected condition placement overflow for "`
 
 ## Missing debug traces (debugpline)
 
@@ -548,14 +738,14 @@ Each line gives the C line, the message function, and the fragment searched for.
 ### src/bones.c
 
 - `getbones()`
-  - 685 pline: `Abandoning bones ,`
-  - 721 pline: `Removing defunct monster`
+  - 690 pline: `Abandoning bones ,`
+  - 726 pline: `Removing defunct monster`
 
 ### src/cfgfiles.c
 
 - `handle_config_section()`
-  - 566 pline: `set config section: '`
-  - 570 pline: `unset config section`
+  - 570 pline: `set config section: '`
+  - 574 pline: `unset config section`
 
 ### src/dbridge.c
 
@@ -578,13 +768,13 @@ Each line gives the C line, the message function, and the fragment searched for.
   - 660 pline: `New square is occupied by`
   - 668 pline: `Checking existence of`
   - 673 pline: `moved or died in recursion somewhere`
-  - 696 pline: `Final disposition of`
-  - 701 pline: `in portcullis chamber`
-  - 724 pline: `on drawbridge square`
-  - 736 pline: `cannot survive on the drawbridge square`
+  - 708 pline: `Final disposition of`
+  - 713 pline: `in portcullis chamber`
+  - 736 pline: `on drawbridge square`
+  - 748 pline: `cannot survive on the drawbridge square`
 
 - `destroy_drawbridge()`
-  - 1004 pline: `from shrapnel`
+  - 1016 pline: `from shrapnel`
 
 ### src/dig.c
 
@@ -600,19 +790,19 @@ Each line gives the C line, the message function, and the fragment searched for.
 ### src/dungeon.c
 
 - `init_dungeon_levels()`
-  - 830 pline: `LEVEL[`
-  - 843 pline: `CHAINLEVEL:`
-  - 845 pline: `checking(`
+  - 854 pline: `LEVEL[`
+  - 867 pline: `CHAINLEVEL:`
+  - 869 pline: `checking(`
 
 - `init_dungeon_branches()`
-  - 903 pline: `BRANCH[`
-  - 912 pline: `CHAINBRANCH:`
+  - 929 pline: `BRANCH[`
+  - 938 pline: `CHAINBRANCH:`
 
 - `init_dungeon_dungeons()`
-  - 1019 pline: `DUNGEON[`
+  - 1043 pline: `DUNGEON[`
 
 - `init_dungeons()`
-  - 1309 pline: `init_dungeon lua DONE (n_levs=`
+  - 1344 pline: `init_dungeon lua DONE (n_levs=`
 
 ### src/eat.c
 
@@ -622,53 +812,53 @@ Each line gives the C line, the message function, and the fragment searched for.
   - 304 pline: `New weight =`
 
 - `do_reset_eat()`
-  - 424 pline: `do_reset_eat...`
+  - 429 pline: `do_reset_eat...`
 
 - `intrinsic_possible()`
-  - 906 pline: `can get fire resistance`
-  - 910 pline: `can get sleep resistance`
-  - 914 pline: `can get cold resistance`
-  - 918 pline: `can get disintegration resistance`
-  - 922 pline: `can get shock resistance`
-  - 926 pline: `can get poison resistance`
-  - 930 pline: `can get acid resistance temporarily`
-  - 934 pline: `can get stoning resistance temporarily`
-  - 938 pline: `can get teleport`
-  - 942 pline: `can get teleport control`
-  - 946 pline: `can get telepathy`
+  - 911 pline: `can get fire resistance`
+  - 915 pline: `can get sleep resistance`
+  - 919 pline: `can get cold resistance`
+  - 923 pline: `can get disintegration resistance`
+  - 927 pline: `can get shock resistance`
+  - 931 pline: `can get poison resistance`
+  - 935 pline: `can get acid resistance temporarily`
+  - 939 pline: `can get stoning resistance temporarily`
+  - 943 pline: `can get teleport`
+  - 947 pline: `can get teleport control`
+  - 951 pline: `can get telepathy`
 
 - `givit()`
-  - 1005 pline: `Attempting to give intrinsic`
-  - 1012 pline: `Trying to give fire resistance`
-  - 1019 pline: `Trying to give sleep resistance`
-  - 1026 pline: `Trying to give cold resistance`
-  - 1033 pline: `Trying to give disintegration resistance`
-  - 1040 pline: `Trying to give shock resistance`
-  - 1050 pline: `Trying to give poison resistance`
-  - 1057 pline: `Trying to give teleport`
-  - 1064 pline: `Trying to give teleport control`
-  - 1072 pline: `Trying to give telepathy`
-  - 1083 pline: `Giving timed acid resistance`
-  - 1090 pline: `Giving timed stoning resistance`
-  - 1097 pline: `Tried to give an impossible intrinsic`
+  - 1010 pline: `Attempting to give intrinsic`
+  - 1017 pline: `Trying to give fire resistance`
+  - 1024 pline: `Trying to give sleep resistance`
+  - 1031 pline: `Trying to give cold resistance`
+  - 1038 pline: `Trying to give disintegration resistance`
+  - 1045 pline: `Trying to give shock resistance`
+  - 1055 pline: `Trying to give poison resistance`
+  - 1062 pline: `Trying to give teleport`
+  - 1069 pline: `Trying to give teleport control`
+  - 1077 pline: `Trying to give telepathy`
+  - 1088 pline: `Giving timed acid resistance`
+  - 1095 pline: `Giving timed stoning resistance`
+  - 1102 pline: `Tried to give an impossible intrinsic`
 
 - `cpostfx()`
-  - 1273 pline: `using attrcurse to strip an intrinsic`
+  - 1278 pline: `using attrcurse to strip an intrinsic`
 
 - `corpse_intrinsic()`
-  - 1353 pline: `"Intrinsic" strength,`
-  - 1364 pline: `Intrinsic`
+  - 1358 pline: `"Intrinsic" strength,`
+  - 1369 pline: `Intrinsic`
 
 - `start_eating()`
-  - 2027 pline: `start_eating:`
-  - 2034 pline: `(original reqtime =`
+  - 2032 pline: `start_eating:`
+  - 2039 pline: `(original reqtime =`
 
 - `doeat()`
-  - 3052 pline: `before rounddiv: victual.reqtime ==`
-  - 3061 pline: `after rounddiv: victual.reqtime ==`
+  - 3057 pline: `before rounddiv: victual.reqtime ==`
+  - 3066 pline: `after rounddiv: victual.reqtime ==`
 
 - `lesshungry()`
-  - 3294 pline: `lesshungry(`
+  - 3299 pline: `lesshungry(`
 
 ### src/end.c
 
@@ -678,13 +868,13 @@ Each line gives the C line, the message function, and the fragment searched for.
 ### src/engrave.c
 
 - `wipe_engr_at()`
-  - 277 pline: `asked to erode`
-  - 281 pline: `actually eroding`
+  - 278 pline: `asked to erode`
+  - 282 pline: `actually eroding`
 
 ### src/files.c
 
 - `read_tribute()`
-  - 3590 pline: `tribute file error: bad`
+  - 3603 pline: `tribute file error: bad`
 
 ### src/mail.c
 
@@ -703,6 +893,9 @@ Each line gives the C line, the message function, and the fragment searched for.
 - `rndmonst_adj()`
   - 1727 pline: `rndmonst returning Null [uncommon 'mndx'=#`
 
+- `check_mongen_order()`
+  - 1789 pline: `changed:`
+
 ### src/mcastu.c
 
 - `castmu()`
@@ -711,10 +904,10 @@ Each line gives the C line, the message function, and the fragment searched for.
 ### src/mklev.c
 
 - `makelevel()`
-  - 1319 pline: `trying to make a vault...`
+  - 1323 pline: `trying to make a vault...`
 
 - `mk_knox_portal()`
-  - 2657 pline: `Made knox portal.`
+  - 2663 pline: `Made knox portal.`
 
 ### src/mkmaze.c
 
@@ -727,49 +920,49 @@ Each line gives the C line, the message function, and the fragment searched for.
 ### src/mkobj.c
 
 - `peek_at_iced_corpse_age()`
-  - 2431 pline: `age has ice modifications: otmp->age =`
-  - 2434 pline: `Effective age of corpse:`
+  - 2449 pline: `age has ice modifications: otmp->age =`
+  - 2452 pline: `Effective age of corpse:`
 
 - `obj_timer_checks()`
-  - 2463 pline: `is now on ice at <`
-  - 2489 pline: `is no longer on ice at <`
+  - 2481 pline: `is now on ice at <`
+  - 2507 pline: `is no longer on ice at <`
 
 ### src/mon.c
 
 - `deal_with_overcrowding()`
-  - 3989 pline: `overcrowding: elemental_clog on`
-  - 3992 pline: `overcrowding: sending`
+  - 4005 pline: `overcrowding: elemental_clog on`
+  - 4008 pline: `overcrowding: sending`
 
 ### src/pickup.c
 
 - `query_category()`
-  - 1300 pline: `query_category: no single object match`
+  - 1307 pline: `query_category: no single object match`
 
 ### src/restore.c
 
 - `restore_msghistory()`
-  - 1439 pline: `messages from savefile.`
+  - 1578 pline: `messages from savefile.`
 
 ### src/save.c
 
 - `save_msghistory()`
-  - 1054 pline: `messages into savefile.`
+  - 1108 pline: `messages into savefile.`
 
 ### src/shk.c
 
-- `dopay()`
-  - 1852 pline: `dopay: null shkp.`
+- `pay_for()`
+  - 1913 pline: `dopay: null shkp.`
 
 ### src/sp_lev.c
 
 - `check_room()`
-  - 1453 pline: `] in check_room.`
+  - 1470 pline: `] in check_room.`
 
 - `create_room()`
-  - 1538 pline: `No more rects...`
+  - 1555 pline: `No more rects...`
 
 - `dig_corridor()`
-  - 2567 pline: `dig_corridor: bad coords <`
+  - 2587 pline: `dig_corridor: bad coords <`
 
 ### src/steal.c
 
@@ -793,7 +986,7 @@ Each line gives the C line, the message function, and the fragment searched for.
 ### src/trap.c
 
 - `lava_effects()`
-  - 6803 pline: `Skipping recursive lava_effects().`
+  - 6826 pline: `Skipping recursive lava_effects().`
 
 ### src/u_init.c
 
@@ -803,25 +996,25 @@ Each line gives the C line, the message function, and the fragment searched for.
 ### src/vault.c
 
 - `gd_move_cleanup()`
-  - 857 pline: `gd_move_cleanup:`
+  - 861 pline: `gd_move_cleanup:`
 
 - `gd_move()`
-  - 908 pline: `gd_move:`
+  - 912 pline: `gd_move:`
 
 ### src/windows.c
 
 - `add_menu()`
-  - 1799 pline: `add_menu(Null)`
+  - 1800 pline: `add_menu(Null)`
 
 ### src/zap.c
 
 - `zhitm()`
-  - 4394 pline: `zapped monster hp =`
+  - 4440 pline: `zapped monster hp =`
 
 ### win/tty/wintty.c
 
 - `tty_curs()`
-  - 2106 pline: `tty_curs: bad positioning win`
+  - 2109 pline: `tty_curs: bad positioning win`
 
 ## Exempt messages
 
@@ -831,77 +1024,77 @@ it gives the C line, the message function, and the fragment.
 ### src/bones.c
 
 - `getbones()`: needs validate() to reject a bones file outside debug mode; every bones file a session can make comes from this build, so it is always current (approved: Vincent, 2026-11-13)
-  - 665 pline: `Discarding unusable bones; no need to panic...`
+  - 670 pline: `Discarding unusable bones; no need to panic...`
 
 ### src/cfgfiles.c
 
 - `do_write_config_file()`: #saveoptions reports a short fwrite() of the config file, which only a full or failing disk causes (approved: Vincent, 2026-11-13)
-  - 206 pline: `An error occurred, wrote only partial data (`
+  - 210 pline: `An error occurred, wrote only partial data (`
 
 - `fopen_config_file()`: a config file named by --nethackrc (NETHACKOPTIONS="@file" is not set by the recorder either); reachable only through a player name that starts with '-', which the recorder refuses (record-session.mjs recorderPlayerName()) (approved: Vincent, 2026-11-13)
-  - 271 raw_printf: `Couldn't open requested config file`
+  - 275 raw_printf: `Couldn't open requested config file`
 
 - `fopen_config_file()`: opening $HOME/.nethackrc failed with an errno other than ENOENT; the recorder writes that file before it starts NetHack (approved: Vincent, 2026-11-13)
-  - 365 raw_printf: `Couldn't open default config file`
+  - 369 raw_printf: `Couldn't open default config file`
 
 - `config_erradd()`: the prefix prints only for an option error outside config_error_init() before windows exist; sysconf (options.c initoptions()), the nethackrc and NETHACKOPTIONS (cfgfiles.c rcfile()) and the command line are each read inside config_error_init() (approved: Vincent, 2026-11-13)
-  - 1560 pline: `config_error_add:`
+  - 1578 pline: `config_error_add:`
 
 - `assure_syscf_file()`: the sysconf file is missing from the playground, which only the -d option can move away from the one the recorder installs; reachable only through a player name that starts with '-', which the recorder refuses (record-session.mjs recorderPlayerName()) (approved: Vincent, 2026-11-13)
-  - 2066 raw_printf: `Unable to open SYSCF_FILE.`
+  - 2238 raw_printf: `Unable to open SYSCF_FILE.`
 
 ### src/decl.c
 
 - `decl_globals_init()`: MAGICCHECK self-check of the global initializers at start-up; only a miscompiled build fails it (approved: Vincent, 2026-11-13)
-  - 1142 raw_printf: `.havestate not True.`
+  - 1165 raw_printf: `.havestate not True.`
 
 ### src/earlyarg.c
 
 Whole file not ported by design: it parses NetHack's command line; the recorder's only argument is "-u <name>", and record-session.mjs refuses a name that starts with '-' (approved: Vincent, 2026-11-13)
 
 - `argcheck()`
-  - 515 raw_printf: `version can only be extended with -`
+  - 594 raw_printf: `version can only be extended with -`
 
 ### src/files.c
 
 - `commit_bonesfile()`: debug mode reports a failed rename() of the temporary bones file within its own directory, a filesystem error (approved: Vincent, 2026-11-13)
-  - 936 pline: `couldn't rename`
+  - 932 pline: `couldn't rename`
 
 - `docompress_file()`: the external compressor process failed (wait() error or nonzero exit status); no game input controls it (approved: Vincent, 2026-11-13)
-  - 1727 raw_printf: `compressing`
-  - 1751 raw_printf: `Unable to uncompress`
+  - 1740 raw_printf: `compressing`
+  - 1764 raw_printf: `Unable to uncompress`
 
 - `lock_file()`: the locked file is missing from the installation or another NetHack process holds its lock; no game input causes either (approved: Vincent, 2026-11-13)
-  - 2279 raw_printf: `.  Is NetHack installed correctly?`
-  - 2304 raw_printf: `Waiting for release of fcntl lock on`
-  - 2310 raw_printf: `Some other process has an unnatural grip on`
+  - 2292 raw_printf: `.  Is NetHack installed correctly?`
+  - 2317 raw_printf: `Waiting for release of fcntl lock on`
+  - 2323 raw_printf: `Some other process has an unnatural grip on`
 
 - `unlock_file()`: fcntl(F_UNLCK) failed on a descriptor the game holds, an operating-system error (approved: Vincent, 2026-11-13)
-  - 2428 raw_printf: `Can't remove fcntl lock on`
+  - 2441 raw_printf: `Can't remove fcntl lock on`
 
 - `fopen_wizkit_file()`: needs a WIZKIT path where access(R_OK) succeeds but fopen("r") fails, such as a socket like /dev/log; which paths do that depends on the host machine, not the game (Vincent chose to exempt it, 2026-11-13) (approved: Vincent, 2026-11-13)
-  - 2497 raw_printf: `Couldn't open requested wizkit file`
+  - 2510 raw_printf: `Couldn't open requested wizkit file`
 
 - `check_recordfile()`: start-up check (unixmain.c) that the record file can be created; it fails only in a playground chosen with the -d option; reachable only through a player name that starts with '-', which the recorder refuses (record-session.mjs recorderPlayerName()) (approved: Vincent, 2026-11-13)
-  - 2714 raw_printf: `Warning: cannot write scoreboard file '`
+  - 2727 raw_printf: `Warning: cannot write scoreboard file '`
 
 - `reveal_paths()`: output of the --showpaths option (files.c do_deferred_showpaths()); reachable only through a player name that starts with '-', which the recorder refuses (record-session.mjs recorderPlayerName()) (approved: Vincent, 2026-11-13)
-  - 3216 raw_printf: `system configuration file`
-  - 3229 raw_printf: `above is missing or inaccessible!`
-  - 3300 raw_printf: `are in many separate files.`
-  - 3360 raw_printf: `Your personal configuration file`
+  - 3229 raw_printf: `system configuration file`
+  - 3242 raw_printf: `above is missing or inaccessible!`
+  - 3313 raw_printf: `are in many separate files.`
+  - 3373 raw_printf: `Your personal configuration file`
 
 - `read_tribute()`: needs dlb_fopen(TRIBUTEFILE) to fail; the recorder install ships the tribute file (approved: Vincent, 2026-11-13)
-  - 3506 You_feel: `too overwhelmed to continue!`
+  - 3519 You_feel: `too overwhelmed to continue!`
 
 - `livelog_add()`: needs sysconf LIVELOG, which the recorder's sysconf leaves commented out, so sysopt.livelog is 0 and livelog_add() returns first (approved: Vincent, 2026-11-13)
-  - 3678 pline: `Cannot open live log file!`
+  - 3691 pline: `Cannot open live log file!`
 
 ### src/invent.c
 
 - `sync_perminvent()`: only tty_ctrl_nhwindow() under TTY_PERM_INVENT reports a too-small terminal, and config.h leaves TTY_PERM_INVENT commented out (approved: Vincent, 2026-11-13)
-  - 5631 pline: `could not be enabled.`
-  - 5632 pline: `needs a terminal that is at least`
+  - 5682 pline: `could not be enabled.`
+  - 5683 pline: `needs a terminal that is at least`
 
 ### src/mail.c
 
@@ -919,7 +1112,7 @@ Whole file not ported by design: it parses NetHack's command line; the recorder'
 ### src/nhlua.c
 
 - `nhl_test()`: the Lua binding nh.test(), which no dat/*.lua program calls (approved: Vincent, 2026-11-13)
-  - 1414 pline: `TEST:{ x=`
+  - 1408 pline: `TEST:{ x=`
 
 ### src/o_init.c
 
@@ -929,13 +1122,13 @@ Whole file not ported by design: it parses NetHack's command line; the recorder'
 ### src/options.c
 
 - `handler_msg_window()`: PREV_MSGS is 1 under TTY_GRAPHICS (options.c), and the window port is always tty (approved: Vincent, 2026-11-13)
-  - 5887 pline: `' option is not supported for '`
+  - 5903 pline: `' option is not supported for '`
 
 - `rejectoption()`: needs string_for_env_opt() after start-up; every option that calls it is start-up only or set in game through a handler, which bypasses it (approved: Vincent, 2026-11-13)
-  - 6817 pline: `can be set only from NETHACKOPTIONS or`
+  - 6833 pline: `can be set only from NETHACKOPTIONS or`
 
 - `initoptions_finish()`: STATUS_HILITES is defined (config.h), so tty advertises WC2_HILITE_STATUS (approved: Vincent, 2026-11-13)
-  - 7359 raw_printf: `Status highlighting not supported for`
+  - 7385 raw_printf: `Status highlighting not supported for`
 
 ### src/pager.c
 
@@ -948,7 +1141,7 @@ Whole file not ported by design: it parses NetHack's command line; the recorder'
 ### src/pickup.c
 
 - `query_objlist()`: needs INCLUDE_HERO with a pick; its only callers (display_minventory() from invent.c and zap.c) pass PICK_NONE (approved: Vincent, 2026-11-13)
-  - 1182 You_cant: `pick yourself up!`
+  - 1189 You_cant: `pick yourself up!`
 
 ### src/pline.c
 
@@ -958,41 +1151,41 @@ Whole file not ported by design: it parses NetHack's command line; the recorder'
 ### src/restore.c
 
 - `inven_inuse()`: needs objects still marked in_use in a save file; potion.c potion_dip() can leave a potion marked (a worn amulet dipped into polymorph that becomes an amulet of change), but save.c dosave0() calls done_object_cleanup() (end.c), which uses up every marked object before writing, and a segment otherwise ends without saving (EOF reads as ESC; SIGTERM is not trapped) (approved: Vincent, 2026-11-13)
-  - 121 pline: `Finishing off`
+  - 122 pline: `Finishing off`
 
 - `restgamestate()`: sysconf CHECK_SAVE_UID and a save file written by another user ID; every segment of a recording runs as the same user (approved: Vincent, 2026-11-13)
-  - 547 pline: `Saved game was not yours.`
+  - 556 pline: `Saved game was not yours.`
 
 - `restgamestate()`: a save file written with u.uhp <= 0, which only a hangup during death leaves; the S command saves a living hero (approved: Vincent, 2026-11-13)
-  - 633 You: `were not healthy enough to survive restoration.`
+  - 645 You: `were not healthy enough to survive restoration.`
 
 - `trickery()`: a level or bones file whose stored PID, level number or bones ID differs from the file it was read as (restore.c getlev(), bones.c getbones()); only a tampered or swapped file does that (approved: Vincent, 2026-11-13)
-  - 1037 pline: `Strange, this map is not as I remember it.`
-  - 1038 pline: `Somebody is trying some trickery here...`
-  - 1039 pline: `This game is void.`
+  - 1085 pline: `Strange, this map is not as I remember it.`
+  - 1086 pline: `Somebody is trying some trickery here...`
+  - 1087 pline: `This game is void.`
 
 ### src/save.c
 
 - `tricked_fileremoved()`: a level file the game wrote is gone when it reopens it; only another process deleting it does that (approved: Vincent, 2026-11-13)
-  - 341 pline: `Probably someone removed it.`
+  - 376 pline: `Probably someone removed it.`
 
 ### src/sfstruct.c
 
 Whole file not ported by design: the port keeps game state between segments through input.storage, not NetHack's save-file format (approved: Vincent, 2026-11-13)
 
 - `bufon()`
-  - 423 panic: `buffering already enabled`
-  - 426 panic: `buffering of file`
+  - 433 panic: `buffering already enabled`
+  - 437 panic: `buffering of file`
 
 - `bflush()`
-  - 486 panic: `flush of savefile failed!`
+  - 501 panic: `flush of savefile failed!`
 
 - `bwrite()`
-  - 540 panic: `bytes to file #`
-  - 543 impossible: `fd not in list (`
+  - 555 panic: `bytes to file #`
+  - 558 impossible: `fd not in list (`
 
 - `mread()`
-  - 588 panic: `Error reading level file.`
+  - 603 panic: `Error reading level file.`
 
 ### src/shknam.c
 
@@ -1003,8 +1196,8 @@ Whole file not ported by design: the port keeps game state between segments thro
 ### src/symbols.c
 
 - `do_symset()`: needs the installed symbols file to be missing or to hold no sets; the recorder install has one with 14 sets (approved: Vincent, 2026-11-13)
-  - 1042 pline: `Unable to access "`
-  - 1046 There: `were no symbol sets found in "`
+  - 1132 pline: `Unable to access "`
+  - 1136 There: `were no symbol sets found in "`
 
 ### src/topten.c
 
@@ -1031,7 +1224,7 @@ Whole file not ported by design: the port keeps game state between segments thro
 ### src/windows.c
 
 - `choose_windows()`: build check that some window port is compiled in; the recorder build has tty (approved: Vincent, 2026-11-13)
-  - 296 raw_printf: `No window types supported?`
+  - 297 raw_printf: `No window types supported?`
 
 ### sys/share/ioctl.c
 
@@ -1041,4 +1234,4 @@ Whole file not ported by design: the port keeps game state between segments thro
 ### sys/unix/unixunix.c
 
 - `child()`: fork() failed when starting a shell or mail reader; the operating system decides that, not game input (approved: Vincent, 2026-11-13)
-  - 390 pline: `Fork failed.  Try again.`
+  - 394 pline: `Fork failed.  Try again.`

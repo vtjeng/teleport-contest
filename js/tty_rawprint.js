@@ -149,14 +149,14 @@ export function tty_raw_print_bold(state, str) {
 }
 
 // C ref: recorder patch 006 nomux_get_cursor(), which the capture writes at
-// every input boundary.  Nothing clears nomux_raw_active, so once raw output
-// has been written the recorded cursor is this one for the rest of the
-// process even though the shadow screen keeps being repainted normally.
+// every input boundary, while raw output is active; term_clear_screen()'s
+// nomux_reset_raw_mode() ends it and keeps its cursor as the last one.
 export function nomux_get_cursor(display) {
     const raw = display?.nomuxRaw;
     if (raw?.active) return [raw.col, raw.row];
-    // `ttyDisplay ? ttyDisplay->curx : 0`: tty_exit_nhwindows() freed it.
-    if (display?.ttyDisplayFreed) return [0, 0];
+    // `ttyDisplay ? ttyDisplay->curx : nomux_raw_last_col`:
+    // tty_exit_nhwindows() freed it.
+    if (display?.ttyDisplayFreed) return [raw?.lastCol ?? 0, raw?.lastRow ?? 0];
     return [display?.cursorCol ?? 0, display?.cursorRow ?? 0];
 }
 

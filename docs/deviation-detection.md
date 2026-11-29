@@ -47,7 +47,7 @@ script.
 | You found one defect and suspect its class | A [directed hunt](#directed-hunts) over many fresh C recordings |
 | The defect comes from a convention the port follows in many places | A [convention check](#convention-checks) that fails when the convention returns |
 | You ported or changed a C function | [Per-function sequence comparisons](#per-function-sequence-comparisons), [call-graph edge diff](#call-graph-edge-diff) (idea), [C diagnostic markers](#per-function-sequence-comparisons) |
-| The C reference changed (Phase II) | [Reference-delta audit](#reference-delta-audit) (idea), [generated tables](#generated-tables-from-source), [C constants](#c-constants-checked-by-the-compiler) |
+| The C reference changed (Phase II) | [Reference-delta audit](#reference-delta-audit), [generated tables](#generated-tables-from-source), [C constants](#c-constants-checked-by-the-compiler) |
 | A recording made on Linux may not match the judge's macOS host | [Host-parity recordings](#host-parity-recordings), [overflow sites](#overflow-sites), [C-library oracle programs](#c-library-oracle-programs) |
 | Code keeps running after the game ends, or runs out of order | [Discarded promises](#discarded-promises), [runtime termination and queued-output guards](#runtime-termination-and-queued-output-guards) |
 | Hidden state (hit points, tameness, timers) differs without showing yet | [Hidden-state oracle](#hidden-state-oracle) (idea), [Livesnap round trip and invariants](#livesnap-round-trip-and-invariant-checks) (idea) |
@@ -774,7 +774,11 @@ from `scripts/c-functions.mjs`), map each one to its JS function through
 in the coverage map. Each entry is then compared with the new C, and
 `phase2/BUGFIXES.md` explains the intent of most changes.
 
-**Status.** Idea only.
+**Status.** Built: `tools/reference-delta/audit.mjs` (README beside it)
+attributes every changed line to its unit, excludes header comments,
+comment-only changes and code the Unix tty build drops, and classifies the
+rest from `tools/reference-delta/verdicts.mjs`; `audit.txt` is its output.
+It does not rank units by coverage.
 
 **Phase II.** New in Phase II.
 

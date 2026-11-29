@@ -165,8 +165,13 @@ function assertWaitCadence(replay, entry) {
                 + expectedCount,
         );
     }
-    const expectedCursor = entry.errors ? [0, 27, 1] : [6, 9, 1];
-    for (const cursor of replay.getCursors()) {
+    // The error wait (the first screen) keeps the raw-print cursor; once the
+    // game clears the screen, patch 006's nomux_reset_raw_mode() gives the
+    // windows' cursor back, as on a game without errors.
+    const cursors = replay.getCursors();
+    for (const [index, cursor] of cursors.entries()) {
+        const expectedCursor = entry.errors && index === 0
+            ? [0, 27, 1] : [6, 9, 1];
         if (JSON.stringify(cursor) !== JSON.stringify(expectedCursor)) {
             throw new Error(
                 `${entry.label} recorded cursor ${JSON.stringify(cursor)}, not `

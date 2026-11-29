@@ -313,7 +313,7 @@ import {
     doquickwhatis,
     dowhatis,
 } from './pager.js';
-import { dopay } from './shk.js';
+import { dopay, ia_buy } from './shk.js';
 import { dofire, dothrow } from './dothrow.js';
 import { dosit } from './sit.js';
 import { clear_kickedloc, dokick } from './dokick.js';
@@ -346,7 +346,7 @@ import {
 } from './hack.js';
 import { nhgetch } from './input.js';
 import { doride } from './steed.js';
-import { NH_abort, done2, nh_terminate } from './end.js';
+import { done2, nh_terminate } from './end.js';
 import { doread } from './read.js';
 import {
     dobreathe, dogaze, dohide, domindblast,
@@ -1681,7 +1681,7 @@ export async function getdir(s, state = game) {
     if (queued?.typ === CMDQ_DIR) {
         const index = queued.dz
             ? (queued.dz > 0 ? 8 : 9)
-            : xytodir(queued.dx, queued.dy);
+            : xytodir(sgn(queued.dx), sgn(queued.dy));
         dirsym = cmd_dirchars(state).charCodeAt(index);
     } else if (queued?.typ === CMDQ_KEY) {
         dirsym = queued.key;
@@ -2693,8 +2693,6 @@ export async function dolookaround(state = game) {
         const messages = collectLookaroundMessages(state);
         for (const message of messages)
             await ttyPline(message, state);
-        // pager.c do_screen_description() ended the process at a square.
-        if (messages.aborted) await NH_abort(state);
     } finally {
         state.iflags.getloc_filter = oldFilter;
         if (oldAccessible === undefined) delete state.a11y.accessiblemsg;
@@ -5194,9 +5192,8 @@ const EXTCMD_FUNCTIONS = new Map(Object.entries({
     doddrop: (key, state) => failClosedCommand(key, state, () => doddrop(state)),
     dopickup: (key, state) => runPickupCommand(key, state),
     dopay: (key, state) => failClosedCommand(key, state, () => dopay(state)),
-    // C ref: shk.c ia_buy(), queued by iactions.c IA_BUY_OBJ. Until shk.c
-    // ia_buy() and pay_for() are ported, #altbuy runs dopay() as #pay did.
-    ia_buy: (key, state) => failClosedCommand(key, state, () => dopay(state)),
+    // C ref: shk.c ia_buy(), queued by iactions.c IA_BUY_OBJ.
+    ia_buy: (key, state) => failClosedCommand(key, state, () => ia_buy(state)),
     doundo: (key, state) => doundo(state),
     doredo: (key, state) => doredo(state),
     doloot: (key, state) => runLootCommand(key, state),

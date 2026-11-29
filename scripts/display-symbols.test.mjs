@@ -8000,6 +8000,10 @@ test('tty carrying-capacity vocabulary matches every source row', () => {
 
 test('two-line capacity shrinking uses strict 79-column overflow edges',
     async () => {
+        // f08b2abe's version field, "5.0.1-0", is two characters longer than
+        // 5.0.0's, so each case gives up two columns elsewhere (T:999 to T:9,
+        // T:1000 to T:10, HP:16(16) to HP:6(6), HP:16(999) to HP:6(99)) to
+        // keep the line at the same overflow edge as before.
         const cases = [
             {
                 name: 'full capacity form',
@@ -8013,10 +8017,10 @@ test('two-line capacity shrinking uses strict 79-column overflow edges',
                     state.flags.weaponstatus = true;
                     state.flags.armorstatus = true;
                     state.flags.terrainstatus = true;
-                    state.moves = 999;
+                    state.moves = 9;
                 },
-                expected: 'Dlvl:1 $:0 HP:16(16) Pw:4(6) AC:8 Xp:1 T:999'
-                    + ' Strained Spear Shield Stairs 5.0.0',
+                expected: 'Dlvl:1 $:0 HP:16(16) Pw:4(6) AC:8 Xp:1 T:9'
+                    + ' Strained Spear Shield Stairs 5.0.1-0',
             },
             {
                 name: 'first shortened capacity form',
@@ -8032,9 +8036,11 @@ test('two-line capacity shrinking uses strict 79-column overflow edges',
                     state.flags.terrainstatus = true;
                     state.flags.showexp = true;
                     state.moves = 99;
+                    state.u.uhp = 6;
+                    state.u.uhpmax = 6;
                 },
-                expected: 'Dlvl:1 $:0 HP:16(16) Pw:4(6) AC:8 Xp:1/42 T:99'
-                    + ' Strain Spear Shield Stairs 5.0.0',
+                expected: 'Dlvl:1 $:0 HP:6(6) Pw:4(6) AC:8 Xp:1/42 T:99'
+                    + ' Strain Spear Shield Stairs 5.0.1-0',
             },
             {
                 name: 'second shortened capacity form',
@@ -8050,10 +8056,11 @@ test('two-line capacity shrinking uses strict 79-column overflow edges',
                     state.flags.terrainstatus = true;
                     state.flags.showexp = true;
                     state.moves = 99;
-                    state.u.uhpmax = 999;
+                    state.u.uhp = 6;
+                    state.u.uhpmax = 99;
                 },
-                expected: 'Dlvl:1 $:0 HP:16(999) Pw:4(6) AC:8 Xp:1/42 T:99'
-                    + ' Strn Spear Shield Stairs  5.0.0',
+                expected: 'Dlvl:1 $:0 HP:6(99) Pw:4(6) AC:8 Xp:1/42 T:99'
+                    + ' Strn Spear Shield Stairs  5.0.1-0',
             },
             {
                 name: 'conditions shorten before capacity',
@@ -8067,12 +8074,12 @@ test('two-line capacity shrinking uses strict 79-column overflow edges',
                     state.flags.weaponstatus = true;
                     state.flags.armorstatus = true;
                     state.flags.terrainstatus = false;
-                    state.moves = 999;
+                    state.moves = 9;
                     state.u.usick_type = SICK_VOMITABLE;
                     state.u.uprops[SICK] = { intrinsic: 1 };
                 },
-                expected: 'Dlvl:1 $:0 HP:16(16) Pw:4(6) AC:8 Xp:1 T:999'
-                    + ' Strained Fpois Spear Shield  5.0.0',
+                expected: 'Dlvl:1 $:0 HP:16(16) Pw:4(6) AC:8 Xp:1 T:9'
+                    + ' Strained Fpois Spear Shield  5.0.1-0',
             },
             {
                 name: 'capacity shortens after conditions reach shortest form',
@@ -8087,12 +8094,12 @@ test('two-line capacity shrinking uses strict 79-column overflow edges',
                     state.flags.armorstatus = true;
                     state.flags.terrainstatus = true;
                     state.flags.showexp = true;
-                    state.moves = 999;
+                    state.moves = 9;
                     state.u.usick_type = SICK_VOMITABLE;
                     state.u.uprops[SICK] = { intrinsic: 1 };
                 },
-                expected: 'Dl:1 $:0 HP:16(16) Pw:4(6) AC:8 Xp:1/42 T:999'
-                    + ' Strn Poi Spear Shield Stairs 5.0.',
+                expected: 'Dl:1 $:0 HP:16(16) Pw:4(6) AC:8 Xp:1/42 T:9'
+                    + ' Strn Poi Spear Shield Stairs 5.0.1-',
             },
             {
                 name: 'empty capacity padding',
@@ -8103,13 +8110,13 @@ test('two-line capacity shrinking uses strict 79-column overflow edges',
                     state.flags.armorstatus = true;
                     state.flags.terrainstatus = true;
                     state.flags.showexp = true;
-                    state.moves = 1000;
+                    state.moves = 10;
                     state.u.uhpmax = 999999;
                 },
                 // botl.c caps HPMAX at 9999; tty keeps the version aligned
                 // by padding the empty capacity field with the saved columns.
                 expected: 'Dlvl:1 $:50 HP:16(9999) Pw:4(6) AC:8 Xp:1/42'
-                    + ' T:1000 Spear Shield Stairs   5.0.0',
+                    + ' T:10 Spear Shield Stairs   5.0.1-0',
             },
         ];
 
@@ -8238,7 +8245,9 @@ test('tutorial overflow shrinking preserves complete status grids and attributes
         3: [
             'Hero the Plunderer             St:18 Dx:15 Co:16 In:13 Wi:14 Ch:17',
             'Chaotic $:50 HP:16(16) Pw:4(6) AC:8 Xp:1/42',
-            'Dl:1 T:7                         Str Poi Slm Sto Ill Bl Bare-hnds Shield Ice 5.',
+            // f08b2abe threelineorder[]: weapon, armor and terrain come
+            // before the conditions (see the three-line test below).
+            'Dl:1 T:7 Bare-hnds Shield Ice Str Poi Slm Sto Ill Bl Cf Df Fl Hl Lv St Bh Ic 5.',
         ],
     };
 
@@ -8444,7 +8453,12 @@ test('conditions stay where they fall once right justifying would not fit',
         assert.equal(terminalRow(state, 23).trimEnd().length, 78);
     });
 
-test('initial three-line status keeps the tty overlap until the forced refresh', async () => {
+// f08b2abe's wintty.c threelineorder[] (cd2f5acbf, BUGFIXES #27) puts the
+// weapon, armor and terrain fields before the conditions, so the indented
+// conditions no longer overlap them and the forced refresh draws the same
+// row. The Phase II recordings recordings/wintty.c/status-row3-* match the
+// port on every screen.
+test('initial three-line status draws the optional fields before the conditions', async () => {
     const state = statusRenderingState();
     state.uwep = null;
     state.uarms = null;
@@ -8476,10 +8490,11 @@ test('initial three-line status keeps the tty overlap until the forced refresh',
     await bot();
 
     // The condition starts at the preceding row's hunger slot (column 45),
-    // while the right-justified version starts at column 75.
-    const initialRow = 'Dlvl:1 T:7'.padEnd(44)
-        + 'Blind'.padEnd(30)
-        + '5.0.0';
+    // after the optional fields, while the right-justified seven-character
+    // version starts at column 73.
+    const initialRow = 'Dlvl:1 T:7 Bare-hnds Naked Stairs'.padEnd(44)
+        + 'Blind Deaf Bare'.padEnd(28)
+        + '5.0.1-0';
     assert.equal(terminalRow(state, 23), initialRow.padEnd(80));
     assertCellRange(
         state,
@@ -8487,23 +8502,23 @@ test('initial three-line status keeps the tty overlap until the forced refresh',
         44,
         5,
         { color: CLR_RED, attr: ATR_BOLD },
-        'initial overlapping Blind condition',
+        'initial Blind condition',
     );
     assertCellRange(
         state,
         23,
         49,
-        25,
+        23,
         { color: NO_COLOR, attr: ATR_NONE },
-        'initial condition-to-version gap',
+        'initial plain conditions and the gap to the version',
     );
     assertCellRange(
         state,
         23,
-        74,
-        5,
+        72,
+        7,
         { color: CLR_BRIGHT_BLUE, attr: ATR_NONE },
-        'initial overlapping version',
+        'initial version',
     );
 
     state.disp.botlx = false;
@@ -8516,17 +8531,14 @@ test('initial three-line status keeps the tty overlap until the forced refresh',
     state.program_state.in_moveloop = 1;
     await flush_screen(1);
 
-    // On the forced steady-state pass, the first optional value begins at
-    // its nominal column 28 and overwrites the indented conditions.
-    const refreshedRow = 'Dlvl:1 T:7'.padEnd(27)
-        + 'Bare-hnds Naked Stairs'.padEnd(47)
-        + '5.0.0';
+    // The forced steady-state pass draws the same row.
+    const refreshedRow = initialRow;
     assert.equal(terminalRow(state, 23), refreshedRow.padEnd(80));
     assertCellRange(
         state,
         23,
-        74,
-        5,
+        72,
+        7,
         { color: CLR_BRIGHT_BLUE, attr: ATR_NONE },
         'steady-state version',
     );

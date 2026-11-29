@@ -106,9 +106,9 @@ let liveSession = null;
 // cells below are what decoding it gives, except where Phase II tells colours
 // apart that Phase I's decoder merged:
 //
-// - A row's cells before its first and after its last visible cell, and every
-//   run of five or more spaces with one colour and attribute, are written as
-//   cursor movement, which decodes as plain blanks.
+// - A row's cells after its last cell that is not a plain default space, and
+//   every run of five or more spaces with one colour and attribute, are
+//   written as cursor movement, which decodes as plain blanks.
 // - Patch 006 nomux_set_fg() records CLR_BLACK as 8, bright black, when
 //   use_darkgray (iflags.wc2_darkgray) is on, and nomux_capture_screen() turns
 //   any other 0 and CLR_GRAY (7) into the default colour. The grid keeps
@@ -127,17 +127,14 @@ function blankCell() {
     return { ch: ' ', color: 'default', attr: 0 };
 }
 
-// A space shows only with inverse video or underline, as in
-// js/game_display.js visibleCell().
-function isVisible(cell) {
-    return cell.ch !== ' ' || (cell.attr & 5) !== 0;
-}
-
+// Patch 006 nomux_capture_screen() writes a row from column 0 through its
+// last cell that is not a space with no attribute and the default colour,
+// so a short run of bold or coloured spaces at either end keeps its look.
 function observedRow(row, darkgray) {
     const cells = Array.from({ length: COLS }, blankCell);
-    const first = row.findIndex(isVisible);
-    const last = row.findLastIndex(isVisible);
-    for (let col = first; first >= 0 && col <= last; col++) {
+    const last = row.findLastIndex((cell) => cell.ch !== ' ' || (cell.attr & 7) !== 0
+        || observedColor(cell.color, darkgray) !== 'default');
+    for (let col = 0; col <= last; col++) {
         const color = observedColor(row[col].color, darkgray);
         const attr = row[col].attr & 7;
         if (row[col].ch === ' ') {

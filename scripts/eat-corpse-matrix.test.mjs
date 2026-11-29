@@ -58,12 +58,12 @@ test('the corpse matrix carries replay inputs only', () => {
 
 test('the corpse matrix reaches both sides of the diet tests, not between',
     () => {
-    // eat.c:1870 and :1877 ask vegan() and vegetarian() about the corpse, and
-    // :1985 asks whether the hero's own form is herbivorous or carnivorous.
+    // eat.c:1875 and :1882 ask vegan() and vegetarian() about the corpse, and
+    // :1990 asks whether the hero's own form is herbivorous or carnivorous.
     // The first two decide the conducts and violated_vegetarian(); the third
     // decides `palatable`.
-    assert.match(eatLine(1870), /^if \(!vegan\(&mons\[mnum\]\)\)$/u);
-    assert.match(eatLine(1877), /^if \(!vegetarian\(&mons\[mnum\]\)\) \{$/u);
+    assert.match(eatLine(1875), /^if \(!vegan\(&mons\[mnum\]\)\)$/u);
+    assert.match(eatLine(1882), /^if \(!vegetarian\(&mons\[mnum\]\)\) \{$/u);
 
     const diets = CORPSE_CASES.map(({ corpsenm }) => [
         vegan(speciesOf(corpsenm)),
@@ -93,14 +93,14 @@ test('the corpse matrix reaches both sides of the diet tests, not between',
 });
 
 test('the corpse matrix covers both sides of the rot and poison arms', () => {
-    // eat.c:1884 gates the rn2(20) rot draw, :1928 is the poison arm, and
-    // :1949 gates the rn2(7) that would reach rottenfood(). All three read
+    // eat.c:1889 gates the rn2(20) rot draw, :1933 is the poison arm, and
+    // :1954 gates the rn2(7) that would reach rottenfood(). All three read
     // the same nonrotting_corpse() or species flag, so one case on each side
     // of each is what separates them.
-    assert.match(eatLine(1884), /^if \(!nonrotting_corpse\(mnum\)\) \{$/u);
-    assert.match(eatLine(1928),
+    assert.match(eatLine(1889), /^if \(!nonrotting_corpse\(mnum\)\) \{$/u);
+    assert.match(eatLine(1933),
         /^\} else if \(poisonous\(&mons\[mnum\]\) && rn2\(5\)\) \{$/u);
-    assert.match(eatLine(1949),
+    assert.match(eatLine(1954),
         /^if \(!tp && !nonrotting_corpse\(mnum\).*rn2\(7\)\)\) \{$/u);
 
     const rots = CORPSE_CASES.map(
@@ -119,23 +119,23 @@ test('the corpse matrix covers both sides of the rot and poison arms', () => {
     // recipes/attrib.c/ carry the hero who does not resist.
     assert.match(poisons[0].character, /^role:Barbarian,/u);
 
-    // Two cases wait between the kill and the meal. eat.c:1887 divides the
+    // Two cases wait between the kill and the meal. eat.c:1892 divides the
     // elapsed turns by 10 + rn2(20), so 34 turns leave `rotted` at 1 or more
-    // whatever that draw is, which is what makes :1989's extra draw reachable.
+    // whatever that draw is, which is what makes :1994's extra draw reachable.
     const waited = CORPSE_CASES.filter(({ moves }) => moves.includes('ss'));
     assert.equal(waited.length, 2);
     assert.ok(waited.every(({ moves }) => /,s{34}e/u.test(moves)));
-    assert.match(eatLine(1989),
+    assert.match(eatLine(1994),
         /^&& \(rotted < 1 \|\| !rn2\(\(int\) rotted \+ 1\)\)\);$/u);
 });
 
 test('the corpse matrix reaches both sides of CANNIBAL_ALLOWED', () => {
-    // eat.c:51 is the macro and :770 is maybe_cannibal()'s use of it. An
+    // eat.c:51 is the macro and :775 is maybe_cannibal()'s use of it. An
     // orcish hero eating a goblin makes your_race() true, so that hero's
     // CANNIBAL_ALLOWED() is the only reason the penalty does not run.
     assert.match(eatLine(51),
         /^#define CANNIBAL_ALLOWED\(\) \(Role_if\(PM_CAVE_DWELLER\)/u);
-    assert.match(eatLine(770), /^if \(!CANNIBAL_ALLOWED\(\)$/u);
+    assert.match(eatLine(775), /^if \(!CANNIBAL_ALLOWED\(\)$/u);
 
     const orcs = CORPSE_CASES.filter(
         ({ character }) => character.includes('race:orc'),

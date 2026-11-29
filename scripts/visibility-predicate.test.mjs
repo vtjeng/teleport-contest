@@ -83,14 +83,17 @@ test('same-named C and JS functions test the same visibility predicates', () => 
         assert.ok(reason?.length > 20, `${key} needs a reason`);
     assert.deepEqual(result.unported, UNPORTED);
     assert.deepEqual(result.outside, OUTSIDE);
-    // 1033 predicate sites in 473 C functions at the pinned C revision, of
-    // which 381 functions match token for token. A large drop means the
-    // scan stopped reading one side.
-    assert.equal(result.sites, 1033);
+    // 1038 predicate sites in 473 C functions at the pinned C revision
+    // (f08b2abe), of which 384 functions match token for token. A large
+    // drop means the scan stopped reading one side. 5.0.0 had 1033: f08b2abe
+    // adds three cansee() to display.c tmp_at() and one to dothrow.c
+    // throwit(), and moves shk.c dopay()'s five sites into pay_for(), which
+    // tests six.
+    assert.equal(result.sites, 1038);
     assert.equal(result.functions, 473);
     assert.equal(result.same + result.differing.size + result.unported.length,
         result.functions);
-    assert.ok(result.same >= 381, `only ${result.same} functions match`);
+    assert.ok(result.same >= 384, `only ${result.same} functions match`);
 });
 
 test('the scan tells a swapped predicate from the same one', () => {

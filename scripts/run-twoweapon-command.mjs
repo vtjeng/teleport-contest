@@ -13,7 +13,7 @@
 //   comparison appeared, including the equal case that separates `>` from
 //   `>=`.
 // - SWITCH_CASES issue the command twice, so the toggle-off arm at
-//   wield.c:847-853 runs after the success path that armed it.
+//   wield.c:852-858 runs after the success path that armed it.
 // - REFUSAL_CASES reach one arm of wield.c can_twoweapon() each. Which arm a
 //   role reaches is fixed by its u_init.c starting inventory and by
 //   mondata.h could_twoweap() over its monst.c role monster, so a role
@@ -61,7 +61,7 @@ const TWOWEAPON = '#twoweapon\n';
 const INVENTORY = 'i\x1b';
 // cmd.c:1884 binds 'x' to "swap", which is wield.c doswapweapon(). It prints
 // two object names in one turn -- ready_weapon()'s prinv() at wield.c:226 for
-// the new primary and :492's for the new secondary -- so the first waits
+// the new primary and :497's for the new secondary -- so the first waits
 // behind a --More-- that the space dismisses. Without the space the ten
 // letters of "#twoweapon" are swallowed by that prompt and never reach rhack().
 const SWAP = 'x ';
@@ -73,15 +73,15 @@ const ATTRIBUTES_KEY = '\x18';
 const ATTRIBUTES = `${ATTRIBUTES_KEY} \x1b`;
 
 // Recorded C results for each seed: the rnd(20) the C log attributes to
-// dotwoweapon(wield.c:861), and the Dexterity its status line shows. `costs`
-// restates wield.c:861 rather than an observation, so a seed whose draw
+// dotwoweapon(wield.c:866), and the Dexterity its status line shows. `costs`
+// restates wield.c:866 rather than an observation, so a seed whose draw
 // changed would fail the verifier rather than silently agree with it.
 export const TIME_COST_CASES = [
     // Draw above Dexterity: the command costs a move. The C step logs the
     // whole following turn (18 calls) instead of the draw alone.
     { seed: 7710001, draw: 20, dexterity: 13 },
     // Draw equal to Dexterity: `>` is false, so the command is free. This is
-    // the only case that distinguishes wield.c:861 from `>=`.
+    // the only case that distinguishes wield.c:866 from `>=`.
     { seed: 7710002, draw: 15, dexterity: 15 },
     // Draw below Dexterity: the ordinary free switch.
     { seed: 7710003, draw: 11, dexterity: 14 },
@@ -91,8 +91,8 @@ export const TIME_COST_CASES = [
 
 // role.c fixes which race, gender and alignment each role admits, and
 // u_init.c fixes the loadout that follows. Only roles whose loadout can be
-// reached from a fresh start appear here; wield.c:791 (an artifact in the
-// secondary slot) and wield.c:797 (slippery fingers or a cursed secondary)
+// reached from a fresh start appear here; wield.c:796 (an artifact in the
+// secondary slot) and wield.c:802 (slippery fingers or a cursed secondary)
 // have no such role, because u_init.c:1310 asks mksobj() for no artifact and
 // u_init.c:1223 clears cursed on every starting object.
 const ROLES = {
@@ -111,7 +111,7 @@ const ROLES = {
     // could_twoweap() is false however the hands are filled.
     wizard: { role: 'Wizard', race: 'human', gender: 'male',
               align: 'neutral' },
-    // monsters.h:3363 likewise. role.c:113 names both forms, and wield.c:770
+    // monsters.h:3363 likewise. role.c:113 names both forms, and wield.c:775
     // reads the female one only when flags.female is set, so the same arm
     // prints "Cavemen" for one gender and "Cavewomen" for the other.
     caveman: { role: 'Caveman', race: 'human', gender: 'male',
@@ -238,30 +238,30 @@ export const SKILL_CASES = [
 // verifyRefusal() checks the state against the port before the differential
 // compares C's message with the port's.
 //
-// Three roles reach wield.c:765, and two of them differ inside it: :770-771
+// Three roles reach wield.c:770, and two of them differ inside it: :775-776
 // takes urole.name.f over urole.name.m only when flags.female is set.
 //
-// wield.c:780-785, the unsuitable-weapon arm, has no case here, and no role
+// wield.c:785-790, the unsuitable-weapon arm, has no case here, and no role
 // could give it one. Replaying every role's start at REFUSAL_SEED shows that
 // the only two whose u_init.c loadout puts a launcher in a hand -- the
 // Caveman's sling and the Ranger's bow -- are also roles whose monst.c role
-// monster has a single AT_WEAP attack, so wield.c:765 refuses first; every
-// role that clears :765 holds only objects TWOWEAPOK() admits.
+// monster has a single AT_WEAP attack, so wield.c:770 refuses first; every
+// role that clears :770 holds only objects TWOWEAPOK() admits.
 // scripts/twoweapon.test.mjs pins that arm from constructed states instead.
 export const REFUSAL_CASES = [
-    { who: 'wizard', seed: REFUSAL_SEED, arm: 'wield.c:765 !could_twoweap()',
+    { who: 'wizard', seed: REFUSAL_SEED, arm: 'wield.c:770 !could_twoweap()',
       reaches: () => !could_twoweap(game.youmonst.data) },
     { who: 'caveman', seed: REFUSAL_SEED,
-      arm: 'wield.c:765 !could_twoweap() with a male role name',
+      arm: 'wield.c:770 !could_twoweap() with a male role name',
       reaches: () => !could_twoweap(game.youmonst.data) && !game.flags.female },
     { who: 'cavewoman', seed: REFUSAL_SEED,
-      arm: 'wield.c:765 !could_twoweap() with a female role name',
+      arm: 'wield.c:770 !could_twoweap() with a female role name',
       reaches: () => !could_twoweap(game.youmonst.data) && game.flags.female },
-    { who: 'tourist', seed: REFUSAL_SEED, arm: 'wield.c:772 !uwep||!uswapwep',
+    { who: 'tourist', seed: REFUSAL_SEED, arm: 'wield.c:777 !uwep||!uswapwep',
       reaches: () => !game.uwep && !game.uswapwep },
-    { who: 'barbarian', seed: REFUSAL_SEED, arm: 'wield.c:786 bimanual()',
+    { who: 'barbarian', seed: REFUSAL_SEED, arm: 'wield.c:791 bimanual()',
       reaches: () => bimanual(game.uwep) },
-    { who: 'valkyrie', seed: REFUSAL_SEED, arm: 'wield.c:789 uarms',
+    { who: 'valkyrie', seed: REFUSAL_SEED, arm: 'wield.c:794 uarms',
       reaches: () => Boolean(game.uarms) },
 ];
 
@@ -401,7 +401,7 @@ async function verifyTimeCost(recipeSegment) {
     );
     if (!found) throw new Error(`no case for seed ${recipeSegment.seed}`);
     const { draw, dexterity } = found;
-    // wield.c:861. Restated here so the expectation is the C comparison, not
+    // wield.c:866. Restated here so the expectation is the C comparison, not
     // a remembered outcome.
     const costsAMove = draw > dexterity;
 
@@ -446,7 +446,7 @@ async function verifySwitch(recipeSegment) {
     if (!game.u.twoweap)
         throw new Error(`${who} did not enter two-weapon combat`);
 
-    // wield.c:850 sets u.twoweap back to FALSE, and :852 returns ECMD_OK, so
+    // wield.c:855 sets u.twoweap back to FALSE, and :857 returns ECMD_OK, so
     // the second command always ends the turn where the first one left it.
     const movesBefore = game.moves;
     await runSegment({
@@ -468,7 +468,7 @@ async function verifyRefusal(recipeSegment) {
         throw new Error(`the ${who} start does not reach ${arm}`);
     const movesBefore = game.moves;
 
-    // wield.c:863 returns ECMD_OK for every refusal, so the command is free
+    // wield.c:868 returns ECMD_OK for every refusal, so the command is free
     // and two-weapon combat stays off.
     await runSegment({ ...recipeSegment, moves: `${WAIT}${TWOWEAPON}` });
     if (game.u.twoweap)

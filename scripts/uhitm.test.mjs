@@ -389,12 +389,16 @@ test('the natural pet-swap arrival replay pins the TTY handoff',
         // Since the "Shall I pick ..." question goes through
         // tty_yn_function(), six more blank cells on screen 10 store color 7
         // instead of 8; the judge-format screens still match the C recording.
-        // The startup banner's third line reads "MacOS", the recorder's
-        // PORT_ID, since copyright_banner_line() builds it; with "Unix" the
-        // digest was da303c8a...
+        // The startup banner's third line is mdlib.c bannerc_string():
+        // "Version 5.0.1-0 Teleport Work-in-progress, built May  2 2026
+        // 12:00:00.", since f08b2abe's patchlevel.h sets PATCHLEVEL 1 and
+        // NH_STATUS_WIP and recorder patch 009 pins PORT_ID to "Teleport".
+        // With the 5.0.0 line "Version 5.0.0 MacOS, built ..." and every
+        // other cell unchanged, the digest was 88b5dcb3...; with "Unix" it
+        // was da303c8a...
         assert.equal(
             digest(replay.getScreens()),
-            '88b5dcb3e4598f565050738812861eb169c19f1990174c1fe4f4afd9bff59e44',
+            'ad181fc4247d753a9d6834cc05cd8b175c605089be0c69069dda4cb41f19570c',
         );
         assert.equal(
             digest(replay.getCursors()),

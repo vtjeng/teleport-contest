@@ -39,7 +39,7 @@
     "js/apply.js | use_tinning_kit | `tinning kit: invalid corpse species ${corpse.corpsenm}`": {
       "count": 1,
       "class": "guard",
-      "c": "src/apply.c:2196",
+      "c": "src/apply.c:2199",
       "reason": "C reads &mons[corpse->corpsenm] directly; a corpse always carries a valid species."
     },
     "js/artifact.js | artifact_defends | `artifact defense requires artifact ${obj.oartifact} data`": {
@@ -177,19 +177,19 @@
     "js/bones.js | restoreBonesLevel | 'getlev: need portal but none found'": {
       "count": 1,
       "class": "panic",
-      "c": "src/restore.c:1283",
+      "c": "src/restore.c:1360",
       "reason": "C getlev() panics when a bones level with a portal branch has no magic portal."
     },
     "js/bones.js | restoreBonesLevel | 'relink_timers: no monster timer implemented'": {
       "count": 1,
       "class": "panic",
-      "c": "src/timeout.c:2769",
+      "c": "src/timeout.c:2767",
       "reason": "C relink_timers() panics on a monster timer needing fixup."
     },
     "js/bones.js | restoreBonesLevel | `can't find o_id ${saved.arg}`": {
       "count": 1,
       "class": "panic",
-      "c": "src/timeout.c:2766",
+      "c": "src/timeout.c:2764",
       "reason": "C relink_timers() panics when a timer's saved object id has no object."
     },
     "js/bury.js | burialEnvironment | `burial random injection requires ${name}()`": {
@@ -261,7 +261,7 @@
     "js/corpstat.js | specialCorpse | `mkcorpstat corpse species ${index}`": {
       "count": 1,
       "class": "guard",
-      "c": "src/mkobj.c:2110",
+      "c": "src/mkobj.c:2125",
       "reason": "C reads mons[] by corpsenm directly; corpsenm is always a valid species."
     },
     "js/corpstat.js | speciesIndex | 'mkcorpstat requires a species index or record'": {
@@ -273,7 +273,7 @@
     "js/corpstat.js | speciesIndex | `mkcorpstat species ${species}`": {
       "count": 1,
       "class": "guard",
-      "c": "src/mkobj.c:2104",
+      "c": "src/mkobj.c:2119",
       "reason": "C takes a permonst pointer, which is always a valid species."
     },
     "js/detect.js | artifactSearchAbility | `automatic search cannot resolve artifact ${object.oartifact": {
@@ -405,7 +405,7 @@
     "js/display.js | map_glyphinfo | `map_glyphinfo() has no arm for glyph ${glyph}`": {
       "count": 1,
       "class": "guard",
-      "c": "src/display.c:2594",
+      "c": "src/display.c:2635",
       "reason": "C indexes glyphmap[] directly; every caller passes a glyph inside MAX_GLYPH."
     },
     "js/display.js | map_invisible | 'map_invisible() draws to the global game'": {
@@ -549,7 +549,7 @@
     "js/display.js | tmp_at | 'tmp_at: tglyph not initialized'": {
       "count": 1,
       "class": "panic",
-      "c": "src/display.c:1211",
+      "c": "src/display.c:1213",
       "reason": "C tmp_at() panics when a display call arrives before DISP_BEAM, DISP_FLASH or another start call made the glyph stack; the function is async, but the throw stays, as in flooreffects()."
     },
     "js/display.js | wormTailGlyphInfo | 'worm-tail detection requires the complete monster catalog'": {
@@ -657,7 +657,7 @@
     "js/dog.js | levelMonsterPredecessor | 'migrate_to_level: monster is not on the level chain'": {
       "count": 1,
       "class": "guard",
-      "c": "src/dog.c:887",
+      "c": "src/dog.c:896",
       "reason": "C migrate_to_level() unlinks the monster from fmon without searching; a limbo monster is on the list."
     },
     "js/dog.js | migrate_to_level | 'migrate_to_level requires an integer destination coordinate": {
@@ -675,13 +675,13 @@
     "js/dog.js | migrate_to_level | 'migrate_to_level: monster is not on the map'": {
       "count": 1,
       "class": "guard",
-      "c": "src/dog.c:887",
+      "c": "src/dog.c:896",
       "reason": "C migrate_to_level() does not check; callers pass a monster on the map or parked in limbo."
     },
     "js/dog.js | mon_catchup_elapsed_time | 'catchup from future time?'": {
       "count": 1,
       "class": "panic",
-      "c": "src/dog.c:636",
+      "c": "src/dog.c:645",
       "reason": "C panics on a negative elapsed time; patchlevel.h defines DEBUG, so the check is compiled in, and the function is synchronous."
     },
     "js/dog.js | newedog | 'newedog requires a monster instance'": {
@@ -711,7 +711,7 @@
     "js/dog.js | see_monster_closeup | `see_monster_closeup requires mvitals[${mndx}]`": {
       "count": 1,
       "class": "guard",
-      "c": "src/mon.c:5971",
+      "c": "src/mon.c:6059",
       "reason": "C indexes svm.mvitals[] directly; the species index is always valid."
     },
     "js/dog.js | tamedog | 'tamedog requires monster data'": {
@@ -753,7 +753,7 @@
     "js/dogmove.js | dog_invent | 'dog_invent requires positive apport'": {
       "count": 1,
       "class": "guard",
-      "c": "src/dogmove.c:445",
+      "c": "src/dogmove.c:447",
       "reason": "C calls rn2(edog->apport); apport starts at the hero's Charisma and dogmove.c only decrements it while above 1."
     },
     "js/dogmove.js | dog_invent | 'dog_invent splitting requires rn2, rnd, rn1, and rne'": {
@@ -813,13 +813,13 @@
     "js/dungeon.js | dungeon_branch | `dungeon_branch: can't find entrance to ${dname}`": {
       "count": 1,
       "class": "panic",
-      "c": "src/dungeon.c:1883",
+      "c": "src/dungeon.c:1918",
       "reason": "C dungeon_branch() panics when no branch enters the named dungeon."
     },
     "js/dungeon.js | ledger_to_dnum | ledger_range_panic_message(ledger)": {
       "count": 1,
       "class": "panic",
-      "c": "src/dungeon.c:1413",
+      "c": "src/dungeon.c:1448",
       "reason": "C ledger_to_dnum() panics on a ledger no dungeon holds; ledger_to_dnum_async() reaches js/end.js panic() for callers that can wait."
     },
     "js/dungeon.js | level_difficulty_steps | 'level_difficulty requires initialized dungeon state'": {
@@ -861,7 +861,7 @@
     "js/eat.js | eatcorpse | `eatcorpse: corpsenm ${mnum} is not a monster`": {
       "count": 1,
       "class": "guard",
-      "c": "src/eat.c:1865",
+      "c": "src/eat.c:1870",
       "reason": "C assert(ismnum(...)) calls abort() (include/cstd.h includes <assert.h> without NDEBUG), ending the game as the throw does; every corpse carries a valid corpsenm."
     },
     "js/eat.js | gethungry | 'gethungry random injection requires rn2'": {
@@ -1011,8 +1011,8 @@
     "js/glyphs.js | add_glyph_to_cache | 'glyphid_cache full'": {
       "count": 1,
       "class": "panic",
-      "c": "src/glyphs.c:391",
-      "reason": "C panic(\"glyphid_cache full\"); synchronous function."
+      "c": "src/glyphs.c:add_glyph_to_cache() (16ff59115 line 391)",
+      "reason": "C panic(\"glyphid_cache full\"); synchronous function. f08b2abe replaced C's glyph ID cache with a sorted hash index and removed this function; the port keeps the cache by design (tools/reference-delta/verdicts.mjs, src/glyphs.c add_glyph_to_cache), so the reference is to 5.0.0."
     },
     "js/glyphs.js | numeric_glyph_customization | `glyph ${glyph} is outside MAX_GLYPH`": {
       "count": 1,
@@ -1041,7 +1041,7 @@
     "js/hack.js | rounddiv | 'division by zero in rounddiv'": {
       "count": 1,
       "class": "panic",
-      "c": "src/hack.c:4557",
+      "c": "src/hack.c:4558",
       "reason": "C panic(\"division by zero in rounddiv\"); synchronous function."
     },
     "js/hacklib.js | bytesText | `bytesText(): ${byte} is not a byte`": {
@@ -1071,7 +1071,7 @@
     "js/invent.js | add_to_buried | `add_to_buried: object where=${obj.where}, expected OBJ_FREE": {
       "count": 1,
       "class": "panic",
-      "c": "src/mkobj.c:2723",
+      "c": "src/mkobj.c:2741",
       "reason": "C panic(\"add_to_buried: obj where=%d, not free\"); synchronous function."
     },
     "js/invent.js | add_to_container | 'add_to_container: free object retains a chain link'": {
@@ -1083,7 +1083,7 @@
     "js/invent.js | add_to_container | `add_to_container: object where=${obj.where}, expected OBJ_F": {
       "count": 1,
       "class": "panic",
-      "c": "src/mkobj.c:2681",
+      "c": "src/mkobj.c:2699",
       "reason": "C panic(\"add_to_container: obj where=%d, not free\"); the throw ends the game as panic() does."
     },
     "js/invent.js | add_to_minv | 'add_to_minv requires a monster'": {
@@ -1095,7 +1095,7 @@
     "js/invent.js | add_to_minv | `add_to_minv: object where=${obj.where}, expected OBJ_FREE`": {
       "count": 1,
       "class": "panic",
-      "c": "src/mkobj.c:2653",
+      "c": "src/mkobj.c:2671",
       "reason": "C panic(\"add_to_minv: obj where=%d, not free\"); the throw ends the game as panic() does."
     },
     "js/invent.js | addToContainerRuntime | 'addToContainerRuntime: free object retains a chain link'": {
@@ -1107,7 +1107,7 @@
     "js/invent.js | addToContainerRuntime | `addToContainerRuntime: object where=${obj.where}, expected ": {
       "count": 1,
       "class": "panic",
-      "c": "src/mkobj.c:2681",
+      "c": "src/mkobj.c:2699",
       "reason": "C panic(\"add_to_container: obj where=%d, not free\"); the throw ends the game as panic() does."
     },
     "js/invent.js | addToMinvRuntime | 'addToMinvRuntime requires a monster'": {
@@ -1119,7 +1119,7 @@
     "js/invent.js | addToMinvRuntime | `addToMinvRuntime: object where=${obj.where}, expected OBJ_F": {
       "count": 1,
       "class": "panic",
-      "c": "src/mkobj.c:2653",
+      "c": "src/mkobj.c:2671",
       "reason": "C panic(\"add_to_minv: obj where=%d, not free\"); the throw ends the game as panic() does."
     },
     "js/invent.js | beginAddinv | 'addinv: free object retains a chain link'": {
@@ -1245,7 +1245,7 @@
     "js/invent.js | obj_extract_self | `obj_extract_self: invalid where=${obj.where}`": {
       "count": 1,
       "class": "panic",
-      "c": "src/mkobj.c:2589",
+      "c": "src/mkobj.c:2607",
       "reason": "C panic(\"obj_extract_self, where=%d\"); synchronous function."
     },
     "js/invent.js | preflightContainedExtraction | 'obj_extract_self: contained container has no parent'": {
@@ -1263,7 +1263,7 @@
     "js/invent.js | preflightContainedExtraction | 'obj_extract_self: object is not in its container'": {
       "count": 1,
       "class": "panic",
-      "c": "src/mkobj.c:2611",
+      "c": "src/mkobj.c:2629",
       "reason": "C extract_nobj() panics \"extract_nobj: object lost\" when the object is not on the chain; checked before mutation."
     },
     "js/invent.js | preflightMerged | 'merged(): a glob merge must use mergedRuntime()'": {
@@ -1287,7 +1287,7 @@
     "js/invent.js | useupall | 'useupall requires an inventory object'": {
       "count": 1,
       "class": "panic",
-      "c": "src/mkobj.c:2611",
+      "c": "src/mkobj.c:2629",
       "reason": "An object not in inventory makes C freeinv()'s extract_nobj() panic \"extract_nobj: object lost\"."
     },
     "js/invent.js | validateBuriedChain | 'buried object chain has invalid ownership'": {
@@ -1551,7 +1551,7 @@
     "js/minion.js | gain_guardian_angel | 'gain_guardian_angel: merged weapon'": {
       "count": 1,
       "class": "panic",
-      "c": "src/minion.c:553",
+      "c": "src/minion.c:552",
       "reason": "C panic(\"merged weapon?\"); kept as a throw rather than importing js/end.js panic() into minion.js."
     },
     "js/minion.js | newemin | 'newemin requires a monster instance'": {
@@ -1599,13 +1599,13 @@
     "js/mklev.js | get_table_mapchr | 'Erroneous map char'": {
       "count": 1,
       "class": "lua-error",
-      "c": "src/nhlua.c:249",
+      "c": "src/nhlua.c:244",
       "reason": "Port of a C Lua error raise, which unwinds the level script as the throw does; the shipped dat/*.lua never trigger it."
     },
     "js/mklev.js | get_table_mapchr_opt | 'Erroneous map char'": {
       "count": 1,
       "class": "lua-error",
-      "c": "src/nhlua.c:265",
+      "c": "src/nhlua.c:260",
       "reason": "Port of a C Lua error raise, which unwinds the level script as the throw does; the shipped dat/*.lua never trigger it."
     },
     "js/mklev.js | luathemes_at | 'gl.luathemes[-1] reads gl.light_base as a Lua state'": {
@@ -1617,7 +1617,7 @@
     "js/mklev.js | mausoleum | 'Mausoleum could not resolve a human corpse species'": {
       "count": 1,
       "class": "lua-error",
-      "c": "src/sp_lev.c:3704",
+      "c": "src/sp_lev.c:3732",
       "reason": "Port of a C Lua error raise, which unwinds the level script as the throw does; the shipped dat/*.lua never trigger it."
     },
     "js/mklev.js | wall_cleanup | `wall_cleanup: bad bounds (${x1},${y1}) to (${x2},${y2})`": {
@@ -1671,7 +1671,7 @@
     "js/mon.js | dealloc_monst | 'dealloc_monst with nmon still linked'": {
       "count": 1,
       "class": "panic",
-      "c": "src/mon.c:2683",
+      "c": "src/mon.c:2696",
       "reason": "dealloc_monst() panics while the monster is still linked; the function is synchronous."
     },
     "js/mon.js | distressRandom | `monster distress random injection requires ${name}`": {
@@ -1725,7 +1725,7 @@
     "js/mon.js | relmon | 'relmon: monster is not in the list'": {
       "count": 1,
       "class": "panic",
-      "c": "src/mon.c:2583",
+      "c": "src/mon.c:2596",
       "reason": "relmon() panics when the monster is not on fmon."
     },
     "js/mon.js | validvamp | 'validvamp requires an mndx reference'": {
@@ -2013,49 +2013,49 @@
     "js/nhlua.js | get_table_boolean | 'Expected a boolean'": {
       "count": 1,
       "class": "lua-error",
-      "c": "src/nhlua.c:225",
+      "c": "src/nhlua.c:220",
       "reason": "The port of a luaL_check*() failure, lua_rawset() on a non-table, or an nhl_error() raise in nhlua.c."
     },
     "js/nhlua.js | get_table_str_opt | 'get_table_str_opt: no string'": {
       "count": 1,
       "class": "lua-error",
-      "c": "src/nhlua.c:225",
+      "c": "src/nhlua.c:220",
       "reason": "The port of a luaL_check*() failure, lua_rawset() on a non-table, or an nhl_error() raise in nhlua.c."
     },
     "js/nhlua.js | lcheck_param_table | `table expected, got ${luaL_typename(table)}`": {
       "count": 1,
       "class": "lua-error",
-      "c": "src/nhlua.c:225",
+      "c": "src/nhlua.c:220",
       "reason": "The port of a luaL_check*() failure, lua_rawset() on a non-table, or an nhl_error() raise in nhlua.c."
     },
     "js/nhlua.js | luaL_checkinteger | `number has no integer representation: ${String(value)}`": {
       "count": 1,
       "class": "lua-error",
-      "c": "src/nhlua.c:225",
+      "c": "src/nhlua.c:220",
       "reason": "The port of a luaL_check*() failure, lua_rawset() on a non-table, or an nhl_error() raise in nhlua.c."
     },
     "js/nhlua.js | luaL_checkoption | `invalid option '${cName}'`": {
       "count": 1,
       "class": "lua-error",
-      "c": "src/nhlua.c:225",
+      "c": "src/nhlua.c:220",
       "reason": "The port of a luaL_check*() failure, lua_rawset() on a non-table, or an nhl_error() raise in nhlua.c."
     },
     "js/nhlua.js | luaL_checkoption | `string expected, got ${luaL_typename(value)}`": {
       "count": 1,
       "class": "lua-error",
-      "c": "src/nhlua.c:225",
+      "c": "src/nhlua.c:220",
       "reason": "The port of a luaL_check*() failure, lua_rawset() on a non-table, or an nhl_error() raise in nhlua.c."
     },
     "js/nhlua.js | luaL_checkstring | `string expected, got ${luaL_typename(value)}`": {
       "count": 1,
       "class": "lua-error",
-      "c": "src/nhlua.c:225",
+      "c": "src/nhlua.c:220",
       "reason": "The port of a luaL_check*() failure, lua_rawset() on a non-table, or an nhl_error() raise in nhlua.c."
     },
     "js/nhlua.js | rawSetTableEntry | `table expected, got ${luaL_typename(table)}`": {
       "count": 1,
       "class": "lua-error",
-      "c": "src/nhlua.c:225",
+      "c": "src/nhlua.c:220",
       "reason": "The port of a luaL_check*() failure, lua_rawset() on a non-table, or an nhl_error() raise in nhlua.c."
     },
     "js/o_init.js | discover_object | 'discover_object exercise requires rn2'": {
@@ -2103,19 +2103,19 @@
     "js/mkobj.js | add_to_migration_steps | `add_to_migration: obj where=${obj.where}, not free`": {
       "count": 1,
       "class": "panic",
-      "c": "src/mkobj.c:2701",
+      "c": "src/mkobj.c:2719",
       "reason": "add_to_migration() panics on an object that is not free."
     },
     "js/mkobj.js | dealloc_obj | 'dealloc_obj with cobj'": {
       "count": 1,
       "class": "panic",
-      "c": "src/mkobj.c:2759",
+      "c": "src/mkobj.c:2777",
       "reason": "dealloc_obj() panics on an object whose cobj is set."
     },
     "js/mkobj.js | dealloc_obj | 'dealloc_obj with nobj'": {
       "count": 1,
       "class": "panic",
-      "c": "src/mkobj.c:2757",
+      "c": "src/mkobj.c:2775",
       "reason": "dealloc_obj() panics on an object whose nobj is set."
     },
     "js/mkobj.js | dealloc_obj | 'stopObjectTimers must clear obj.timed'": {
@@ -2127,19 +2127,19 @@
     "js/mkobj.js | dealloc_obj | `dealloc_obj: object where=${obj.where}, expected free`": {
       "count": 1,
       "class": "panic",
-      "c": "src/mkobj.c:2753",
+      "c": "src/mkobj.c:2771",
       "reason": "dealloc_obj() panics on an object that is neither free nor Lua-free (one already deleted is reported through impossible() instead)."
     },
     "js/mkobj.js | extract_nexthere | 'extract_nexthere: object lost'": {
       "count": 1,
       "class": "panic",
-      "c": "src/mkobj.c:2638",
+      "c": "src/mkobj.c:2656",
       "reason": "extract_nexthere() panics when the object is not on the chain."
     },
     "js/mkobj.js | extract_nobj | 'extract_nobj: object lost'": {
       "count": 1,
       "class": "panic",
-      "c": "src/mkobj.c:2611",
+      "c": "src/mkobj.c:2629",
       "reason": "extract_nobj() panics when the object is not on the chain."
     },
     "js/mkobj.js | floorObjectGrid | 'floor object operations require a GameMap object grid'": {
@@ -2187,13 +2187,13 @@
     "js/mkobj.js | place_object | `place_object: object where=${obj.where}, expected free`": {
       "count": 1,
       "class": "panic",
-      "c": "src/mkobj.c:2324",
+      "c": "src/mkobj.c:2339",
       "reason": "place_object() panics on an object that is not free."
     },
     "js/mkobj.js | place_object | `place_object: off-map location <${x},${y}>`": {
       "count": 1,
       "class": "panic",
-      "c": "src/mkobj.c:2312",
+      "c": "src/mkobj.c:2327",
       "reason": "place_object() panics on a spot outside the level arrays (column 0 is reported through impossible() and placed)."
     },
     "js/mkobj.js | randomObjectClass | 'mkobj: random class probabilities did not total 100'": {
@@ -2211,7 +2211,7 @@
     "js/mkobj.js | remove_object | `remove_object: object where=${obj.where}, expected floor`": {
       "count": 1,
       "class": "panic",
-      "c": "src/mkobj.c:2514",
+      "c": "src/mkobj.c:2532",
       "reason": "remove_object() panics on an object that is not on the floor."
     },
     "js/mkobj.js | remove_object | `remove_object: off-map location <${x},${y}>`": {
@@ -2277,7 +2277,7 @@
     "js/objnam.js | doname_base | 'doname: long object description overflow.'": {
       "count": 1,
       "class": "panic",
-      "c": "src/objnam.c:1732",
+      "c": "src/objnam.c:1742",
       "reason": "doname() panics on a description longer than BUFSZ - 1."
     },
     "js/objnam.js | xcalled | `xcalled: not enough room for prefix (${pfxlen} > ${bufsiz})": {
@@ -2301,7 +2301,7 @@
     "js/options.js | getoptstr | `invalid option phase ${phase}`": {
       "count": 1,
       "class": "panic",
-      "c": "src/options.c:752",
+      "c": "src/options.c:754",
       "reason": "getoptstr() panics on an option phase outside the table."
     },
     "js/options.js | optionError | `nethackrc line ${lineNumber}: ${message}`": {
@@ -2331,13 +2331,13 @@
     "js/pickup.js | delta_cwt | 'delta_cwt: obj not inside container?'": {
       "count": 1,
       "class": "panic",
-      "c": "src/pickup.c:1558",
+      "c": "src/pickup.c:1565",
       "reason": "C delta_cwt() panics when the object is not in the container's contents; the synchronous port cannot await panic()."
     },
     "js/pickup.js | menu_loot | '<menu_loot> no gc.current_container?'": {
       "count": 1,
       "class": "guard",
-      "c": "src/pickup.c:3287",
+      "c": "src/pickup.c:3302",
       "reason": "C dereferences gc.current_container without a check; use_container() sets it before both menu_loot() calls."
     },
     "js/pickup.js | preflight_projected_random_arrival_pickup | 'preflight_projected_random_arrival_pickup requires projecte": {
@@ -2493,7 +2493,7 @@
     "js/region.js | create_gas_cloud_selection | `invalid gas-cloud damage ${damage}`": {
       "count": 1,
       "class": "guard",
-      "c": "src/sp_lev.c:4955",
+      "c": "src/sp_lev.c:4984",
       "reason": "C takes the damage unchecked; lspo_gas_cloud() passes the Lua value, which themerms.lua never makes negative."
     },
     "js/region.js | in_out_region | 'in_out_region requires an initialized region list'": {
@@ -2619,13 +2619,13 @@
     "js/room_coordinates.js | get_free_room_loc | \"get_free_room_loc: can't find a place!\"": {
       "count": 1,
       "class": "panic",
-      "c": "src/sp_lev.c:1401",
+      "c": "src/sp_lev.c:1418",
       "reason": "C panics after 100 failed tries; the function is synchronous."
     },
     "js/room_coordinates.js | get_room_loc | \"get_room_loc: can't find a place!\"": {
       "count": 1,
       "class": "panic",
-      "c": "src/sp_lev.c:1369",
+      "c": "src/sp_lev.c:1386",
       "reason": "C panics when somexy() finds no square; the function is synchronous."
     },
     "js/room_coordinates.js | locationFrame | 'special-level map coordinates require an injected map frame": {
@@ -2661,7 +2661,7 @@
     "js/shk.js | add_to_billobjs | 'add_to_billobjs: obj not free'": {
       "count": 1,
       "class": "panic",
-      "c": "src/shk.c:3369",
+      "c": "src/shk.c:3452",
       "reason": "C panics for an object that is not free; the function is synchronous."
     },
     "js/shk.js | u_entered_shop | 'u_entered_shop requires direct dochug for should_block'": {
@@ -2721,19 +2721,19 @@
     "js/sounds.js | activate_chosen_soundlib | `activate_chosen_soundlib: invalid soundlib (${idx})`": {
       "count": 1,
       "class": "panic",
-      "c": "src/sounds.c:1784",
+      "c": "src/sounds.c:1793",
       "reason": "C activate_chosen_soundlib() panics on an index outside soundlib_choices[]; the function is synchronous."
     },
     "js/sounds.js | assign_soundlib | `assign_soundlib: invalid soundlib (${index})`": {
       "count": 1,
       "class": "panic",
-      "c": "src/sounds.c:1801",
+      "c": "src/sounds.c:1810",
       "reason": "C assign_soundlib() panics on an index outside soundlib_choices[]; the function is synchronous."
     },
     "js/sounds.js | get_soundlib_name | `get_soundlib_name: invalid active_soundlib (${idx})`": {
       "count": 1,
       "class": "panic",
-      "c": "src/sounds.c:1871",
+      "c": "src/sounds.c:1880",
       "reason": "C get_soundlib_name() panics on an active_soundlib outside soundlib_choices[]; the function is synchronous."
     },
     "js/sp_lev_object.js | achievementTracking | 'special-level achievement objects require initialized achie": {
@@ -2745,7 +2745,7 @@
     "js/sp_lev_object.js | constructObject | 'create_object: unexpected object class ' + `'${specificatio": {
       "count": 1,
       "class": "panic",
-      "c": "src/sp_lev.c:2221",
+      "c": "src/sp_lev.c:2239",
       "reason": "C create_object() panics on a class character that names no object class; synchronous object creation."
     },
     "js/sp_lev_object.js | normalizeSpecification | 'special-level object contents must be a function'": {
@@ -2793,73 +2793,73 @@
     "js/sp_lev.js | map | 'Map data error'": {
       "count": 1,
       "class": "lua-error",
-      "c": "src/sp_lev.c:6134",
+      "c": "src/sp_lev.c:6163",
       "reason": "Port of a C Lua error raise, which unwinds the level script as the throw does; the shipped dat/*.lua never trigger it."
     },
     "js/sp_lev.js | map | 'Map requires either x,y or halign,valign params'": {
       "count": 1,
       "class": "lua-error",
-      "c": "src/sp_lev.c:6187",
+      "c": "src/sp_lev.c:6216",
       "reason": "Port of a C Lua error raise, which unwinds the level script as the throw does; the shipped dat/*.lua never trigger it."
     },
     "js/sp_lev.js | object | 'Unknown montype'": {
       "count": 1,
       "class": "lua-error",
-      "c": "src/sp_lev.c:3704",
+      "c": "src/sp_lev.c:3732",
       "reason": "Port of a C Lua error raise, which unwinds the level script as the throw does; the shipped dat/*.lua never trigger it."
     },
     "js/sp_lev.js | find_objtype | 'Unknown object id'": {
       "count": 1,
       "class": "lua-error",
-      "c": "src/sp_lev.c:3533",
+      "c": "src/sp_lev.c:3553",
       "reason": "Port of a C Lua error raise, which unwinds the level script as the throw does; the shipped dat/*.lua never trigger it."
     },
     "js/sp_lev.js | get_coord | 'non-table coord specified'": {
       "count": 1,
       "class": "lua-error",
-      "c": "src/sp_lev.c:5363",
+      "c": "src/sp_lev.c:5392",
       "reason": "Port of a C Lua error raise, which unwinds the level script as the throw does; the shipped dat/*.lua never trigger it."
     },
     "js/sp_lev.js | get_coord | 'Not a coordinate'": {
       "count": 2,
       "class": "lua-error",
-      "c": "src/sp_lev.c:5342",
+      "c": "src/sp_lev.c:5371",
       "reason": "Port of a C Lua error raise, which unwinds the level script as the throw does; the shipped dat/*.lua never trigger it."
     },
     "js/sp_lev.js | get_table_align | `unknown special-level alignment ${spec.align}`": {
       "count": 1,
       "class": "lua-error",
-      "c": "src/nhlua.c:1130",
+      "c": "src/nhlua.c:1124",
       "reason": "Port of a C Lua error raise, which unwinds the level script as the throw does; the shipped dat/*.lua never trigger it."
     },
     "js/sp_lev.js | get_table_int_or_random | `Expected integer or \"random\" for \"${name}\", got ` + (tmp ? ": {
       "count": 1,
       "class": "lua-error",
-      "c": "src/sp_lev.c:3429",
+      "c": "src/sp_lev.c:3449",
       "reason": "Port of a C Lua error raise, which unwinds the level script as the throw does; the shipped dat/*.lua never trigger it."
     },
     "js/sp_lev.js | get_table_intarray_entry | `Array entry #1 is ${luaL_typename(value)}, expected number`": {
       "count": 1,
       "class": "lua-error",
-      "c": "src/sp_lev.c:5275",
+      "c": "src/sp_lev.c:5304",
       "reason": "Port of a C Lua error raise, which unwinds the level script as the throw does; the shipped dat/*.lua never trigger it."
     },
     "js/sp_lev.js | get_table_montype | 'Unknown monster id'": {
       "count": 1,
       "class": "lua-error",
-      "c": "src/sp_lev.c:3176",
+      "c": "src/sp_lev.c:3196",
       "reason": "Port of a C Lua error raise, which unwinds the level script as the throw does; the shipped dat/*.lua never trigger it."
     },
     "js/sp_lev.js | get_table_region | 'Not a region'": {
       "count": 1,
       "class": "lua-error",
-      "c": "src/sp_lev.c:5303",
+      "c": "src/sp_lev.c:5332",
       "reason": "Port of a C Lua error raise, which unwinds the level script as the throw does; the shipped dat/*.lua never trigger it."
     },
     "js/sp_lev.js | get_table_region | `table expected, got ${luaL_typename(value)}`": {
       "count": 1,
       "class": "lua-error",
-      "c": "src/sp_lev.c:5297",
+      "c": "src/sp_lev.c:5326",
       "reason": "Port of a C Lua error raise, which unwinds the level script as the throw does; the shipped dat/*.lua never trigger it."
     },
     "js/sp_lev.js | l_selection_check | 'Selection error'": {
@@ -2871,103 +2871,103 @@
     "js/sp_lev.js | lspo_engraving | 'Wrong parameters'": {
       "count": 1,
       "class": "lua-error",
-      "c": "src/sp_lev.c:3919",
+      "c": "src/sp_lev.c:3948",
       "reason": "Port of a C Lua error raise, which unwinds the level script as the throw does; the shipped dat/*.lua never trigger it."
     },
     "js/sp_lev.js | lspo_gas_cloud | 'wrong parameters'": {
       "count": 1,
       "class": "lua-error",
-      "c": "src/sp_lev.c:4961",
+      "c": "src/sp_lev.c:4990",
       "reason": "Port of a C Lua error raise, which unwinds the level script as the throw does; the shipped dat/*.lua never trigger it."
     },
     "js/sp_lev.js | lspo_gold | 'Wrong parameters'": {
       "count": 1,
       "class": "lua-error",
-      "c": "src/sp_lev.c:4506",
+      "c": "src/sp_lev.c:4535",
       "reason": "Port of a C Lua error raise, which unwinds the level script as the throw does; the shipped dat/*.lua never trigger it."
     },
     "js/sp_lev.js | lspo_level_flags | 'expected string params'": {
       "count": 1,
       "class": "lua-error",
-      "c": "src/sp_lev.c:3767",
+      "c": "src/sp_lev.c:3796",
       "reason": "Port of a C Lua error raise, which unwinds the level script as the throw does; the shipped dat/*.lua never trigger it."
     },
     "js/sp_lev.js | lspo_level_flags | `Unknown level flag ${s}`": {
       "count": 1,
       "class": "lua-error",
-      "c": "src/sp_lev.c:3826",
+      "c": "src/sp_lev.c:3855",
       "reason": "Port of a C Lua error raise, which unwinds the level script as the throw does; the shipped dat/*.lua never trigger it."
     },
     "js/sp_lev.js | lspo_message | 'Wrong parameters'": {
       "count": 1,
       "class": "lua-error",
-      "c": "src/sp_lev.c:3085",
+      "c": "src/sp_lev.c:3105",
       "reason": "Port of a C Lua error raise, which unwinds the level script as the throw does; the shipped dat/*.lua never trigger it."
     },
     "js/sp_lev.js | lspo_monster | 'Unknown appear_as type'": {
       "count": 1,
       "class": "lua-error",
-      "c": "src/sp_lev.c:3335",
+      "c": "src/sp_lev.c:3355",
       "reason": "Port of a C Lua error raise, which unwinds the level script as the throw does; the shipped dat/*.lua never trigger it."
     },
     "js/sp_lev.js | lspo_region | 'region needs region'": {
       "count": 1,
       "class": "lua-error",
-      "c": "src/sp_lev.c:5610",
+      "c": "src/sp_lev.c:5639",
       "reason": "Port of a C Lua error raise, which unwinds the level script as the throw does; the shipped dat/*.lua never trigger it."
     },
     "js/sp_lev.js | lspo_region | 'Wrong parameters'": {
       "count": 1,
       "class": "lua-error",
-      "c": "src/sp_lev.c:5633",
+      "c": "src/sp_lev.c:5662",
       "reason": "Port of a C Lua error raise, which unwinds the level script as the throw does; the shipped dat/*.lua never trigger it."
     },
     "js/sp_lev.js | lspo_replace_terrain | err": {
       "count": 1,
       "class": "lua-error",
-      "c": "src/sp_lev.c:5081",
+      "c": "src/sp_lev.c:5110",
       "reason": "Port of a C Lua error raise, which unwinds the level script as the throw does; the shipped dat/*.lua never trigger it."
     },
     "js/sp_lev.js | lspo_room | 'Room must have both w and h'": {
       "count": 1,
       "class": "lua-error",
-      "c": "src/sp_lev.c:4066",
+      "c": "src/sp_lev.c:4095",
       "reason": "Port of a C Lua error raise, which unwinds the level script as the throw does; the shipped dat/*.lua never trigger it."
     },
     "js/sp_lev.js | lspo_room | 'Room must have both x and y'": {
       "count": 1,
       "class": "lua-error",
-      "c": "src/sp_lev.c:4060",
+      "c": "src/sp_lev.c:4089",
       "reason": "Port of a C Lua error raise, which unwinds the level script as the throw does; the shipped dat/*.lua never trigger it."
     },
     "js/sp_lev.js | lspo_room | 'Too deeply nested rooms?!'": {
       "count": 1,
       "class": "panic",
-      "c": "src/sp_lev.c:4038",
+      "c": "src/sp_lev.c:4067",
       "reason": "C panic(\"Too deeply nested rooms?!\"); synchronous level creation."
     },
     "js/sp_lev.js | lspo_terrain | 'Erroneous map char'": {
       "count": 1,
       "class": "lua-error",
-      "c": "src/sp_lev.c:5022",
+      "c": "src/sp_lev.c:5051",
       "reason": "Port of a C Lua error raise, which unwinds the level script as the throw does; the shipped dat/*.lua never trigger it."
     },
     "js/sp_lev.js | lspo_terrain | 'wrong parameters'": {
       "count": 1,
       "class": "lua-error",
-      "c": "src/sp_lev.c:5018",
+      "c": "src/sp_lev.c:5047",
       "reason": "Port of a C Lua error raise, which unwinds the level script as the throw does; the shipped dat/*.lua never trigger it."
     },
     "js/sp_lev.js | lspo_trap | 'Unknown trap type'": {
       "count": 1,
       "class": "lua-error",
-      "c": "src/sp_lev.c:4459",
+      "c": "src/sp_lev.c:4488",
       "reason": "Port of a C Lua error raise, which unwinds the level script as the throw does; the shipped dat/*.lua never trigger it."
     },
     "js/sp_lev.js | mapfrag_get | `outside mapfrag (${mf.wid},${mf.hei}), wanted (${x},${y})`": {
       "count": 1,
       "class": "panic",
-      "c": "src/sp_lev.c:269",
+      "c": "src/sp_lev.c:286",
       "reason": "C panic(\"outside mapfrag ...\"); synchronous level creation."
     },
     "js/sp_lev.js | mapFromRows | 'special-level map rows must have equal width'": {
@@ -2979,13 +2979,13 @@
     "js/sp_lev.js | nhl_abs_coord | 'nhl_abs_coord: Wrong args'": {
       "count": 1,
       "class": "lua-error",
-      "c": "src/sp_lev.c:4832",
+      "c": "src/sp_lev.c:4861",
       "reason": "Port of a C Lua error raise, which unwinds the level script as the throw does; the shipped dat/*.lua never trigger it."
     },
     "js/sp_lev.js | search_door | 'search_door: Bad wall!'": {
       "count": 1,
       "class": "panic",
-      "c": "src/sp_lev.c:2526",
+      "c": "src/sp_lev.c:2546",
       "reason": "C panic(\"search_door: Bad wall!\"); synchronous level creation."
     },
     "js/spell.js | deadbook | 'successful Book of the Dead invocation requires d'": {
@@ -3219,7 +3219,7 @@
     "js/themeroom_fill.js | createMonsterBody | `create_monster: unknown monster class '${m.class}'`": {
       "count": 1,
       "class": "panic",
-      "c": "src/sp_lev.c:1941",
+      "c": "src/sp_lev.c:1958",
       "reason": "C panics on a monster class no symbol owns; the function is synchronous."
     },
     "js/themeroom_fill.js | fillEnvironment | `themed-room fill random injection requires ${name}`": {
@@ -3255,7 +3255,7 @@
     "js/themerooms.js | SEL_FLOOD | 'floodfill stack overrun'": {
       "count": 1,
       "class": "panic",
-      "c": "src/selvar.c:409",
+      "c": "src/selvar.c:420",
       "reason": "SEL_FLOOD_STACK overflow panics in C; selection_floodfill() is synchronous."
     },
     "js/themerooms.js | select_themeroom_fill | 'themeroom fill selection requires boolean room.lit'": {
@@ -3291,7 +3291,7 @@
     "js/timeout.js | begin_burn | `begin_burn: invalid candle age ${obj.age}`": {
       "count": 1,
       "class": "guard",
-      "c": "src/timeout.c:1718",
+      "c": "src/timeout.c:1716",
       "reason": "C uses a negative fuel age as the timer length unchecked; no source of fuel ages makes one negative."
     },
     "js/timeout.js | corpseTimerEnv | `corpse timer random injection requires ${name}`": {
@@ -3303,7 +3303,7 @@
     "js/timeout.js | obj_is_local | `obj_is_local: object where=${obj.where}`": {
       "count": 1,
       "class": "panic",
-      "c": "src/timeout.c:2574",
+      "c": "src/timeout.c:2572",
       "reason": "C panics for an object location the switch does not handle; the function is synchronous."
     },
     "js/timeout.js | start_corpse_timeout | 'start_corpse_timeout requires a complete monster catalog'": {
@@ -3315,7 +3315,7 @@
     "js/timeout.js | start_timer | `start_timer (${kind_name(kind)}: ${Math.trunc(funcIndex)})`": {
       "count": 1,
       "class": "panic",
-      "c": "src/timeout.c:2257",
+      "c": "src/timeout.c:2255",
       "reason": "C panics on a timer kind or function index out of range; start_timer() is synchronous."
     },
     "js/timeout.js | timeoutEnv | 'timeout random injection requires rn2 and rnd'": {
@@ -3327,7 +3327,7 @@
     "js/timeout.js | timer_is_local | `timer_is_local: timer kind ${timer.kind}`": {
       "count": 1,
       "class": "panic",
-      "c": "src/timeout.c:2615",
+      "c": "src/timeout.c:2613",
       "reason": "C panics for an unknown timer kind; the function is synchronous."
     },
     "js/timeout.js | timerGlobals | 'timer queue requires timeout_globals_init()'": {
@@ -3387,7 +3387,7 @@
     "js/trap.js | deltrap | 'deltrap: no preceding trap!'": {
       "count": 1,
       "class": "panic",
-      "c": "src/trap.c:6543",
+      "c": "src/trap.c:6565",
       "reason": "C panics when the trap is not on the level chain; deltrap() is synchronous."
     },
     "js/trap.js | hole_destination | 'hole_destination requires initialized dungeon state'": {
@@ -3615,31 +3615,31 @@
     "js/windows.js | choose_classes_menu | `choose_classes_menu: invalid objclass '${sym}'`": {
       "count": 1,
       "class": "panic",
-      "c": "src/windows.c:1684",
+      "c": "src/windows.c:1685",
       "reason": "C panics on a character no object class owns; kept as a throw because scripts/options-toggle.test.mjs pins the report and js/end.js panic() never settles in a unit test."
     },
     "js/wintty.js | tty_create_nhwindow | 'No window slots!'": {
       "count": 1,
       "class": "panic",
-      "c": "win/tty/wintty.c:860",
+      "c": "win/tty/wintty.c:863",
       "reason": "C panics when all MAXWIN slots are in use; the function is synchronous."
     },
     "js/wintty.js | tty_create_nhwindow | 'tty_create_nhwindow() only ports the NHW_MESSAGE and NHW_MA": {
       "count": 1,
       "class": "unported",
-      "c": "win/tty/wintty.c:850",
+      "c": "win/tty/wintty.c:853",
       "reason": "Refuses the NHW_STATUS branch of wintty.c tty_create_nhwindow(), which the port has not ported; no JavaScript caller asks for it."
     },
     "js/wintty.js | tty_create_nhwindow | `Tried to create window type ${type}\\n`": {
       "count": 1,
       "class": "panic",
-      "c": "win/tty/wintty.c:934",
+      "c": "win/tty/wintty.c:937",
       "reason": "C panics on a window type with no case, NHW_PERMINVENT included; the function is synchronous."
     },
     "js/wintty.js | tty_curs | 'tty_curs() received an invalid window'": {
       "count": 1,
       "class": "panic",
-      "c": "win/tty/wintty.c:2068",
+      "c": "win/tty/wintty.c:2071",
       "reason": "C ttywindowpanic()s for WIN_ERR or an unallocated window; the function is synchronous."
     },
     "js/wizard.js | clonewiz | 'clonewiz requires the Wizard monster record'": {
@@ -3729,7 +3729,7 @@
     "js/zap.js | blank_novel | 'blank_novel requires a blank spellbook'": {
       "count": 1,
       "class": "panic",
-      "c": "src/zap.c:1369",
+      "c": "src/zap.c:1389",
       "reason": "C assert()s the blank-paper type, which aborts the program; every caller sets otyp to SPE_BLANK_PAPER first."
     },
     "js/zap.js | do_osshock | 'do_osshock requires an object'": {

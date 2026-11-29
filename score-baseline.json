@@ -96,7 +96,7 @@
       "rng": 3465
     },
     "seed0030-ten-diverse-deaths.session.json": {
-      "screens": 1948,
+      "screens": 1953,
       "rng": 100509
     },
     "seed0077-rogue-chargen.session.json": {
@@ -416,6 +416,10 @@
     "Tou-loca.lua/tou-loca-direct-male-independent.session.json": {
       "screens": 29,
       "rng": 10810
+    },
+    "Tou-loca.lua/tou-loca-named-citizens.session.json": {
+      "screens": 11,
+      "rng": 8377
     },
     "Tou-strt.lua/tou-strt-direct-independent.session.json": {
       "screens": 43,
@@ -1770,7 +1774,7 @@
       "rng": 2742
     },
     "botl.c/hilite-status-names-keep-control-whitespace.session.json": {
-      "screens": 1,
+      "screens": 4,
       "rng": 2809
     },
     "botl.c/hilite-text-values-keep-table-spelling.session.json": {
@@ -1930,11 +1934,11 @@
       "rng": 4924
     },
     "botl.c/terrain-wall-change.session.json": {
-      "screens": 30,
+      "screens": 32,
       "rng": 3696
     },
     "botl.c/terrain-wall-types-share-text.session.json": {
-      "screens": 60,
+      "screens": 96,
       "rng": 2930
     },
     "botl.c/terrainstatus-blank-after-restore.session.json": {
@@ -1978,12 +1982,12 @@
       "rng": 3232
     },
     "botl.c/version-change-new-text.session.json": {
-      "screens": 27,
-      "rng": 2592
+      "screens": 31,
+      "rng": 2614
     },
     "botl.c/version-change-same-text.session.json": {
-      "screens": 27,
-      "rng": 2592
+      "screens": 31,
+      "rng": 2614
     },
     "botl.c/wounded-status-bear.session.json": {
       "screens": 55,
@@ -2014,11 +2018,11 @@
       "rng": 2752
     },
     "cfgfiles.c/config-error-control-byte-option-barbarian.session.json": {
-      "screens": 1,
+      "screens": 4,
       "rng": 2140
     },
     "cfgfiles.c/config-error-long-utf8-line-col80-split.session.json": {
-      "screens": 1,
+      "screens": 5,
       "rng": 3227
     },
     "cfgfiles.c/directory-qt-and-dogname-statements.session.json": {
@@ -2026,11 +2030,11 @@
       "rng": 2118
     },
     "cfgfiles.c/first-line-too-long.session.json": {
-      "screens": 1,
+      "screens": 2,
       "rng": 2454
     },
     "cfgfiles.c/symbols-error-long-definition.session.json": {
-      "screens": 1,
+      "screens": 4,
       "rng": 2494
     },
     "cmd.c/altmeta-esc-in-menu.session.json": {
@@ -2414,7 +2418,7 @@
       "rng": 3177
     },
     "cmd.c/rc-bind-param-errors-list-null.session.json": {
-      "screens": 1,
+      "screens": 29,
       "rng": 2694
     },
     "cmd.c/repeat-after-count-prefix-and-named-command.session.json": {
@@ -2470,7 +2474,7 @@
       "rng": 2776
     },
     "cmd.c/suspend-unavailable-without-shellers.session.json": {
-      "screens": 13,
+      "screens": 11,
       "rng": 3367
     },
     "cmd.c/therecmdmenu-here-clicklook-reset.session.json": {
@@ -2570,7 +2574,7 @@
       "rng": 2535
     },
     "cmd.c/undo-redo-rows-do-nothing.session.json": {
-      "screens": 20,
+      "screens": 18,
       "rng": 2347
     },
     "cmd.c/yn-query-truncated-long-corpse-name.session.json": {
@@ -3282,7 +3286,7 @@
       "rng": 2556
     },
     "display.c/rogue-epyx-glyph-colors.session.json": {
-      "screens": 1,
+      "screens": 27,
       "rng": 2724
     },
     "display.c/rogue-level-ignores-utf8-customization.session.json": {
@@ -3302,11 +3306,11 @@
       "rng": 3268
     },
     "display.c/rogue-level-no-colour-roguesymset-unknown-showrace.session.json": {
-      "screens": 1,
+      "screens": 12,
       "rng": 2617
     },
     "display.c/rogue-level-no-colour-roguesymset-valid-then-unknown.session.json": {
-      "screens": 1,
+      "screens": 12,
       "rng": 2907
     },
     "display.c/rogue-level-showrace-hero-corner-menu.session.json": {
@@ -5426,11 +5430,11 @@
       "rng": 3275
     },
     "end.c/exit-nhwindows-clear-after-config-error-escape.session.json": {
-      "screens": 1,
+      "screens": 12,
       "rng": 2434
     },
     "end.c/exit-nhwindows-clear-after-config-error.session.json": {
-      "screens": 1,
+      "screens": 10,
       "rng": 2739
     },
     "end.c/inven-inuse-lit-oil-quaff-death.session.json": {
@@ -5470,7 +5474,7 @@
       "rng": 2557
     },
     "end.c/quit-topten-after-config-error.session.json": {
-      "screens": 1,
+      "screens": 14,
       "rng": 4366
     },
     "end.c/really-done-body-rises-no-bones.session.json": {
@@ -5738,7 +5742,7 @@
       "rng": 2303
     },
     "explode.c/mixed-fire-blind-fatal.session.json": {
-      "screens": 76,
+      "screens": 77,
       "rng": 3205
     },
     "explode.c/monster-striking-debris-hits-hero.session.json": {
@@ -5761,8 +5765,12 @@
       "screens": 44,
       "rng": 2760
     },
+    "explode.c/unseen-gas-spore-killer-name.session.json": {
+      "screens": 48,
+      "rng": 3281
+    },
     "explode.c/unseen-gas-spore-killer.session.json": {
-      "screens": 33,
+      "screens": 34,
       "rng": 2841
     },
     "explode.c/wand-strike-caveman.session.json": {
@@ -5814,7 +5822,7 @@
       "rng": 2709
     },
     "files.c/decgraphics-boolean-forgets-choose.session.json": {
-      "screens": 1,
+      "screens": 7,
       "rng": 2171
     },
     "files.c/novel-history-before-control.session.json": {
@@ -5834,7 +5842,7 @@
       "rng": 4605
     },
     "files.c/roguesymset-before-sections-forgets-choose.session.json": {
-      "screens": 1,
+      "screens": 7,
       "rng": 2783
     },
     "files.c/save-restore-name-accent-case.session.json": {
@@ -5858,15 +5866,15 @@
       "rng": 7825
     },
     "files.c/symset-in-chosen-section-forgets-choose.session.json": {
-      "screens": 1,
+      "screens": 7,
       "rng": 4157
     },
     "files.c/symset-unknown-name-forgets-choose.session.json": {
-      "screens": 1,
+      "screens": 7,
       "rng": 2743
     },
     "files.c/wizkit-absolute-path-home-fallback.session.json": {
-      "screens": 1,
+      "screens": 12,
       "rng": 2300
     },
     "files.c/wizkit-absolute-path-missing-root-entry.session.json": {
@@ -5874,7 +5882,7 @@
       "rng": 4540
     },
     "files.c/wizkit-after-config-error.session.json": {
-      "screens": 1,
+      "screens": 12,
       "rng": 3129
     },
     "files.c/wizkit-dev-null-not-directory.session.json": {
@@ -5902,19 +5910,19 @@
       "rng": 2622
     },
     "files.c/wizkit-home-config-choose.session.json": {
-      "screens": 1,
+      "screens": 12,
       "rng": 2569
     },
     "files.c/wizkit-home-config-priest.session.json": {
-      "screens": 1,
+      "screens": 12,
       "rng": 2681
     },
     "files.c/wizkit-home-config-upper-case.session.json": {
-      "screens": 1,
+      "screens": 4,
       "rng": 2513
     },
     "files.c/wizkit-home-config-wishes.session.json": {
-      "screens": 1,
+      "screens": 12,
       "rng": 1988
     },
     "files.c/wizkit-home-not-directory.session.json": {
@@ -6094,7 +6102,7 @@
       "rng": 3038
     },
     "getline.c/menu-search-after-config-error-raw-print.session.json": {
-      "screens": 18,
+      "screens": 19,
       "rng": 2876
     },
     "getline.c/menu-search-before-message-window.session.json": {
@@ -10202,7 +10210,7 @@
       "rng": 2447
     },
     "options.c/alignment-option-unknown-after-valid.session.json": {
-      "screens": 1,
+      "screens": 11,
       "rng": 2327
     },
     "options.c/autopickup-exception-regex-errors.session.json": {
@@ -10242,7 +10250,7 @@
       "rng": 4123
     },
     "options.c/bind-key-spellings.session.json": {
-      "screens": 1,
+      "screens": 15,
       "rng": 2859
     },
     "options.c/boulder-live-cancel.session.json": {
@@ -10346,7 +10354,7 @@
       "rng": 2571
     },
     "options.c/decgraphics-after-symset-fails.session.json": {
-      "screens": 1,
+      "screens": 7,
       "rng": 2341
     },
     "options.c/dogname-control-farlook-pet-caveman.session.json": {
@@ -10490,11 +10498,11 @@
       "rng": 2737
     },
     "options.c/menu-attributes-startup-simple.session.json": {
-      "screens": 5,
+      "screens": 15,
       "rng": 2761
     },
     "options.c/menu-cmd-alias-overflow.session.json": {
-      "screens": 1,
+      "screens": 4,
       "rng": 2954
     },
     "options.c/menu-color-add-remove.session.json": {
@@ -10594,7 +10602,7 @@
       "rng": 2301
     },
     "options.c/othropt-names-and-value-errors.session.json": {
-      "screens": 1,
+      "screens": 3,
       "rng": 2961
     },
     "options.c/othropt-names-set-in-config.session.json": {
@@ -10630,11 +10638,11 @@
       "rng": 5837
     },
     "options.c/petattr-first-pick-redraws-pet.session.json": {
-      "screens": 25,
+      "screens": 27,
       "rng": 2389
     },
     "options.c/petattr-none-clears-pet-highlight.session.json": {
-      "screens": 24,
+      "screens": 26,
       "rng": 2726
     },
     "options.c/pickup-types-combination-menu.session.json": {
@@ -10686,11 +10694,11 @@
       "rng": 2755
     },
     "options.c/rc-key-text-utf8-bytes.session.json": {
-      "screens": 1,
+      "screens": 4,
       "rng": 2246
     },
     "options.c/role-option-unknown-after-valid.session.json": {
-      "screens": 1,
+      "screens": 10,
       "rng": 2151
     },
     "options.c/runmode-handler-crawl.session.json": {
@@ -10774,7 +10782,7 @@
       "rng": 2315
     },
     "options.c/status-gold-S-option-after-Blank-symset.session.json": {
-      "screens": 0,
+      "screens": 10,
       "rng": 4566
     },
     "options.c/status-gold-S-option-after-control-coin-symset.session.json": {
@@ -10910,7 +10918,7 @@
       "rng": 2728
     },
     "options.c/symbol-option-delimiter-errors.session.json": {
-      "screens": 1,
+      "screens": 10,
       "rng": 3454
     },
     "options.c/traps-option-saveoptions.session.json": {
@@ -10926,7 +10934,7 @@
       "rng": 2844
     },
     "options.c/versinfo-handler-game.session.json": {
-      "screens": 27,
+      "screens": 28,
       "rng": 2836
     },
     "options.c/versinfo-handler-menu.session.json": {
@@ -10934,7 +10942,7 @@
       "rng": 2836
     },
     "options.c/versinfo-menu-digit-group-accelerator.session.json": {
-      "screens": 24,
+      "screens": 25,
       "rng": 3154
     },
     "options.c/versinfo-startup-control.session.json": {
@@ -11030,12 +11038,12 @@
       "rng": 2755
     },
     "pager.c/do_screen_description-engraving-text-218.session.json": {
-      "screens": 250,
+      "screens": 251,
       "rng": 2521
     },
-    "pager.c/do_screen_description-engraving-text-226-aborts.session.json": {
+    "pager.c/do_screen_description-engraving-text-226-truncated.session.json": {
       "screens": 253,
-      "rng": 5986
+      "rng": 3185
     },
     "pager.c/do_screen_description-symbol-overrides.session.json": {
       "screens": 62,
@@ -11048,6 +11056,10 @@
     "pager.c/engraving-list-ibm-symbol-width.session.json": {
       "screens": 20,
       "rng": 2100
+    },
+    "pager.c/engraving-list-long-text-obscured.session.json": {
+      "screens": 254,
+      "rng": 3198
     },
     "pager.c/engraving-list-whatis-coordinate-modes.session.json": {
       "screens": 66,
@@ -11298,15 +11310,15 @@
       "rng": 2462
     },
     "pickup.c/deferred-decor-fumble-independent.session.json": {
-      "screens": 45,
+      "screens": 47,
       "rng": 3277
     },
     "pickup.c/deferred-decor-fumble-variation.session.json": {
-      "screens": 45,
+      "screens": 47,
       "rng": 3458
     },
     "pickup.c/describe-decor-door-fresh.session.json": {
-      "screens": 6,
+      "screens": 10,
       "rng": 7957
     },
     "pickup.c/describe-decor-stone-fresh.session.json": {
@@ -13554,8 +13566,12 @@
       "rng": 2716
     },
     "restore.c/no-charge-cleared-by-restore.session.json": {
-      "screens": 43,
+      "screens": 44,
       "rng": 6907
+    },
+    "restore.c/no-charge-kept-across-save.session.json": {
+      "screens": 18,
+      "rng": 4287
     },
     "restore.c/pet-left-behind-hunger-clock.session.json": {
       "screens": 213,
@@ -13826,8 +13842,8 @@
       "rng": 3236
     },
     "save.c/floor-meal-resumed-after-level-change-and-restore.session.json": {
-      "screens": 27,
-      "rng": 5176
+      "screens": 28,
+      "rng": 5199
     },
     "save.c/fruit-chain-kept-across-restore.session.json": {
       "screens": 44,
@@ -13837,9 +13853,17 @@
       "screens": 41,
       "rng": 2361
     },
+    "save.c/idle-time-survives-save.session.json": {
+      "screens": 20,
+      "rng": 10008
+    },
     "save.c/meal-and-study-resumed-after-restore.session.json": {
       "screens": 63,
       "rng": 2026
+    },
+    "save.c/mimic-disguise-survives-save.session.json": {
+      "screens": 45,
+      "rng": 1993
     },
     "save.c/old-save-file-kept-then-overwritten.session.json": {
       "screens": 31,
@@ -13850,15 +13874,15 @@
       "rng": 21042
     },
     "save.c/other-levels-timestamp-at-save.session.json": {
-      "screens": 18,
-      "rng": 7818
+      "screens": 23,
+      "rng": 7856
     },
     "save.c/polearm-target-kept-after-restore-and-level-return.session.json": {
       "screens": 88,
       "rng": 5287
     },
     "save.c/save-after-rc-error-clears-screen.session.json": {
-      "screens": 1,
+      "screens": 5,
       "rng": 2503
     },
     "save.c/save-migrating-wizard.session.json": {
@@ -14008,6 +14032,10 @@
     "shk.c/hallucinated-price-quote-and-credit-report.session.json": {
       "screens": 84,
       "rng": 5050
+    },
+    "shk.c/ia-buy-selected-item.session.json": {
+      "screens": 21,
+      "rng": 4323
     },
     "shk.c/interrupted-pick-box-burns-in-lava.session.json": {
       "screens": 90,
@@ -14194,11 +14222,11 @@
       "rng": 9499
     },
     "shk.c/unpaid-death-normal-mode-keeper-adjacent.session.json": {
-      "screens": 53,
+      "screens": 54,
       "rng": 5555
     },
     "shk.c/unpaid-death-normal-mode-keeper-away.session.json": {
-      "screens": 60,
+      "screens": 61,
       "rng": 5758
     },
     "shk.c/usage-fee-ahem-unpaid-wand.session.json": {
@@ -15730,7 +15758,7 @@
       "rng": 4078
     },
     "topten.c/config-error-high-bytes-then-score-list.session.json": {
-      "screens": 1,
+      "screens": 11,
       "rng": 6084
     },
     "topten.c/encode_extended_achievements-oracle-sokoban-prize.session.json": {
@@ -15738,7 +15766,7 @@
       "rng": 8900
     },
     "topten.c/medusa-statue-score-entry.session.json": {
-      "screens": 27,
+      "screens": 28,
       "rng": 12248
     },
     "topten.c/name-ending-a0-byte-score-list.session.json": {
@@ -15754,7 +15782,7 @@
       "rng": 2057
     },
     "topten.c/persmax-per-uid-role-across-segments.session.json": {
-      "screens": 230,
+      "screens": 235,
       "rng": 45857
     },
     "topten.c/score-line-utf8-name-namsz-cut.session.json": {
@@ -19190,7 +19218,7 @@
       "rng": 2583
     },
     "zap.c/inventory-destruction-name-before-control.session.json": {
-      "screens": 4078,
+      "screens": 4101,
       "rng": 280237
     },
     "zap.c/inventory-destruction-name-monochrome.session.json": {
@@ -19198,11 +19226,11 @@
       "rng": 303536
     },
     "zap.c/inventory-destruction-name-normal.session.json": {
-      "screens": 4228,
+      "screens": 4251,
       "rng": 303536
     },
     "zap.c/latin1-eof-byte-suspends-wish.session.json": {
-      "screens": 9,
+      "screens": 11,
       "rng": 2891
     },
     "zap.c/lightning-bounce-hits-steed.session.json": {
