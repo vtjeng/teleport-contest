@@ -45,9 +45,13 @@ export function quest_info(typ, state = game) {
 }
 
 // C refs: questpgr.c com_pager_core(), nhlua.c nhl_init(), dat/nhlib.lua.
-// Every pager owns a fresh Lua state; loading nhlib shuffles its private
+// The first pager creates the static questlua state, which lasts until the
+// process exits (free_questpager()); loading nhlib shuffles its private
 // three-entry alignment table even when the selected quest text is fixed.
+// state.questlua stands for that static: not saved, so a restored game
+// creates it again.
 export function initializeQuestPagerLua(random = rn2, state = game) {
+    if (state.questlua) return state.questlua;
     nhlL_newstate(state);
     const align = ['law', 'neutral', 'chaos'];
     for (let index = align.length; index > 1; --index) {
@@ -56,7 +60,7 @@ export function initializeQuestPagerLua(random = rn2, state = game) {
             align[selected], align[index - 1],
         ];
     }
-    return align;
+    return (state.questlua = align);
 }
 
 // C ref: questpgr.c skip_pager(boolean common UNUSED). The wizard-kit setup
