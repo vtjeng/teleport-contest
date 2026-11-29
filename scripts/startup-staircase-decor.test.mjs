@@ -12,7 +12,8 @@ test('startup staircase recipe crosses calendar and autopickup partitions',
         // Version 5 stores replay inputs and contains no recorded C answers.
         assert.equal(version, 5);
         // The matrix crosses quiet/maximal calendars, autopickup, and the
-        // source's terse describe_decor() wording.
+        // source's terse describe_decor() wording, which startup no longer
+        // reaches (scripts/run-startup-staircase-decor.mjs).
         assert.equal(segments.length, 3);
         assert.ok(segments.every(
             (segment) => !Object.hasOwn(segment, 'steps'),
@@ -26,32 +27,32 @@ test('startup staircase recipe crosses calendar and autopickup partitions',
                     ? 'terse' : 'verbose',
             })),
             [
-                // One key dismisses welcome on the ordinary calendar date.
+                // The welcome line needs no --More-- on the ordinary date.
                 {
                     datetime: '20340117112233',
                     autopickup: false,
-                    inputCount: 1,
+                    inputCount: 0,
                     wording: 'verbose',
                 },
-                // Three keys dismiss welcome, full moon, and Friday messages.
+                // Two keys dismiss welcome and full moon; Friday stays.
                 {
                     datetime: '20300913120000',
                     autopickup: true,
-                    inputCount: 3,
+                    inputCount: 2,
                     wording: 'verbose',
                 },
                 // The third route is the ordinary-calendar terse complement.
                 {
                     datetime: '20340117112233',
                     autopickup: false,
-                    inputCount: 1,
+                    inputCount: 0,
                     wording: 'terse',
                 },
             ],
         );
     });
 
-test('all three startup routes stop at the first command with decor remembered',
+test('all three startup routes stop at the first command with decor deferred',
     async () => {
         for (const segment of loadStartupStaircaseDecorRecipe().segments)
             await verifyStartupStaircaseDecorSegment(segment);

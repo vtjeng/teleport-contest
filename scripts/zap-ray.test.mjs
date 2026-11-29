@@ -7,6 +7,7 @@
 // `type`, zap_hit()'s `ac`, and the 10/20/75 bounce selector no horizontal
 // bolt can reach.
 
+import { acknowledgeTopline } from './acknowledge-topline.mjs';
 import { takeQueuedReports } from './queued-reports.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -136,7 +137,7 @@ import { compareSessionOutputs, runJsSession } from './diff-fresh.mjs';
 import { burnarmor, erode_obj } from '../js/trap_erode_obj.js';
 import { initUnported } from '../js/unported.js';
 import {
-    CLR_BRIGHT_BLUE, CLR_GREEN, CLR_ORANGE, CLR_WHITE, CLR_YELLOW, NO_COLOR,
+    CLR_BLACK, CLR_BRIGHT_BLUE, CLR_GREEN, CLR_ORANGE, CLR_WHITE, CLR_YELLOW,
 } from '../js/terminal.js';
 import {
     adtyp_to_prop,
@@ -524,7 +525,7 @@ test('the zap glyph arm reads S_vbeam and zapcolors by its two fields',
     await runSegment({
         ...raySegment(0), moves: movesThroughWish(RAY_CASES[0]),
     });
-    // display.c reset_glyphmap()'s GLYPH_ZAP_OFF arm (2877-2883):
+    // display.c reset_glyphmap()'s GLYPH_ZAP_OFF arm (2918-2924):
     // `gmap->sym.symidx = (S_vbeam + (offset & 0x3)) + SYM_OFF_P` and
     // `zap_color((offset >> 2))`.
     for (const [direction, name] of [
@@ -544,7 +545,7 @@ test('the zap glyph arm reads S_vbeam and zapcolors by its two fields',
     const lslant = map_glyphinfo(GLYPH_ZAP_OFF + 6, game);
     assert.equal(lslant.ch, '\\');
     assert.equal(lslant.dec, false);
-    // display.c zapcolors[] (2661-2665) over display.h enum zap_colors
+    // display.c zapcolors[] (2702-2706) over display.h enum zap_colors
     // (279-288), every entry, read from C's enum rather than from what the
     // port answers: HI_ZAP is CLR_BRIGHT_BLUE (color.h:55) for magic missile
     // and sleep, fire is CLR_ORANGE, frost and lightning are CLR_WHITE, death
@@ -556,14 +557,11 @@ test('the zap glyph arm reads S_vbeam and zapcolors by its two fields',
     // from a wand, since BZ_OFS_WAN yields 0 through 5, and are asserted here
     // because the table is transcribed whole and no mutant of any kind can
     // reach a constant.
-    // One entry is asserted through the recorder's own normalization rather
-    // than at face value: js/display.js recorderMapColor() folds CLR_BLACK and
-    // CLR_GRAY onto NO_COLOR, because that is what recorder patch 006
-    // serializes. So entry 4's assertion pins it against every colour except
-    // CLR_GRAY, which is the one substitution no recorded screen can show.
+    // No entry is CLR_GRAY, the one colour js/display.js recorderMapColor()
+    // folds onto NO_COLOR, so every entry is asserted at face value.
     const expectedZapColors = [
         CLR_BRIGHT_BLUE, CLR_ORANGE, CLR_WHITE, CLR_BRIGHT_BLUE,
-        NO_COLOR, CLR_WHITE, CLR_GREEN, CLR_YELLOW,
+        CLR_BLACK, CLR_WHITE, CLR_GREEN, CLR_YELLOW,
     ];
     for (const [type, color] of expectedZapColors.entries()) {
         assert.equal(
@@ -2024,6 +2022,9 @@ test('hit() prints "The <str> hits <mon><force>" with verbose detail',
     game.gb.bhitpos = { x: monster.mx, y: monster.my };
     game.flags ??= {};
     game.flags.verbose = true;
+    // The direct call stands in for the command key C would read next, which
+    // clears TOPLINE_NEED_MORE in tty_nhgetch() (wintty.c:4101-4102).
+    acknowledgeTopline(game);
 
     game._ttyToplines = '';
     await hit('bolt of cold', monster, '!', game);
@@ -2044,6 +2045,9 @@ test('miss() prints "The <str> misses <mon>." with verbose detail',
     game.gb.bhitpos = { x: monster.mx, y: monster.my };
     game.flags ??= {};
     game.flags.verbose = true;
+    // The direct call stands in for the command key C would read next, which
+    // clears TOPLINE_NEED_MORE in tty_nhgetch() (wintty.c:4101-4102).
+    acknowledgeTopline(game);
 
     game._ttyToplines = '';
     await miss('bolt of cold', monster, game);

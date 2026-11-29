@@ -19485,7 +19485,6 @@
   "tests": {
     "scripts/allmain-turn.test.mjs": 1,
     "scripts/apply-flip-coin.test.mjs": 1,
-    "scripts/apply-grease.test.mjs": 1,
     "scripts/apply-stethoscope.test.mjs": 1,
     "scripts/apply-tinning-kit.test.mjs": 1,
     "scripts/apply-trap.test.mjs": 1,
@@ -19553,7 +19552,6 @@
     "scripts/no-time-commands.test.mjs": 1,
     "scripts/occupied-fixed-teleport-bounded.test.mjs": 6,
     "scripts/occupied-fixed-teleport-unique-admission.test.mjs": 1,
-    "scripts/options-full-command.test.mjs": 1,
     "scripts/periodic-teleport.test.mjs": 3,
     "scripts/pet-doorway-displacement.test.mjs": 1,
     "scripts/pet-swap-pool.test.mjs": 3,
@@ -19561,7 +19559,6 @@
     "scripts/player-selection-tty.test.mjs": 1,
     "scripts/polyself-transform.test.mjs": 3,
     "scripts/potion.test.mjs": 1,
-    "scripts/putmixed-decode.test.mjs": 1,
     "scripts/pyrolisk-gaze-accessible.test.mjs": 1,
     "scripts/quest-leader-angry.test.mjs": 2,
     "scripts/quest-posthanks.test.mjs": 2,
@@ -19583,12 +19580,9 @@
     "scripts/sp-lev-create-helpers.test.mjs": 1,
     "scripts/startup-floor-object.test.mjs": 1,
     "scripts/startup-map-mode.test.mjs": 5,
-    "scripts/startup-staircase-decor.test.mjs": 1,
     "scripts/startup-suppress-alert.test.mjs": 3,
-    "scripts/steed-native-handoff-recovery.test.mjs": 2,
     "scripts/sync-impossible.test.mjs": 2,
     "scripts/table-map-lighting.test.mjs": 1,
-    "scripts/teleport-monster-traps.test.mjs": 1,
     "scripts/terrain-light-bit-storage.test.mjs": 1,
     "scripts/terrain-status-compare.test.mjs": 1,
     "scripts/themed-spider-nest.test.mjs": 1,
@@ -19608,8 +19602,6 @@
     "scripts/wall-angle-callers.test.mjs": 1,
     "scripts/wear-armor.test.mjs": 2,
     "scripts/werewolf-summon-accessible.test.mjs": 1,
-    "scripts/whatis-command.test.mjs": 3,
-    "scripts/you-feel-literal.test.mjs": 1,
-    "scripts/zap-ray.test.mjs": 3
+    "scripts/you-feel-literal.test.mjs": 1
   }
 }

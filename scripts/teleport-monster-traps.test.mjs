@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
+import { acknowledgeTopline } from './acknowledge-topline.mjs';
+
 import {
     BOLT_LIM,
     COLNO,
@@ -620,6 +622,11 @@ test('a home elemental is refused silently at an endgame portal',
 test('hero magic portals schedule a portal transition',
     async () => {
         await initializedMonster(PORTAL_HERO_SEED, 'PortalHero');
+        // trapeffect_selector() stands in for the command key C would read
+        // next, which clears TOPLINE_NEED_MORE in tty_nhgetch()
+        // (wintty.c:4101-4102), so domagicportal()'s message starts a new
+        // top line instead of asking for --More--.
+        acknowledgeTopline(game);
 
         const trap = {
             dst: { dnum: 0, dlevel: 1 },

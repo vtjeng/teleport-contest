@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
+import { acknowledgeTopline } from './acknowledge-topline.mjs';
 import { M_ATTK_HIT } from '../js/const.js';
 import { game } from '../js/gstate.js';
 import { runSegmentStrict as runSegment } from '../js/jsmain.js';
@@ -28,6 +29,9 @@ async function mountedAttackState() {
         moves,
     });
     assert.ok(game.u.usteed);
+    // makemon_runtime() stands in for the command key C would read next,
+    // which clears TOPLINE_NEED_MORE in tty_nhgetch() (wintty.c:4101-4102).
+    acknowledgeTopline(game);
     const giant = await makemon_runtime(game.mons[PM_FIRE_GIANT],
         game.u.ux, game.u.uy - 1, 0, { state: game });
     assert.ok(giant);
