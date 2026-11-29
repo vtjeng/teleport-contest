@@ -27,6 +27,7 @@
 // before it waits (in_parse, the flush, the message window's WIN_STOP) was
 // already done when the point was captured.
 
+import { restore_extension_reflections } from './extensions.js';
 import { GameDisplay } from './game_display.js';
 import { game } from './gstate.js';
 import { neverSettles } from './rng.js';
@@ -52,7 +53,9 @@ import { liveVisionBufferViews, transparencyIndexViews } from './vision.js';
 // installed modules' listeners and `api` objects, js/extensions.js) belongs to
 // the installation, not to a move. Extension modules' own state is in the
 // enumerable game.extensions.moduleState and each level's mapDescriptions, so
-// it is restored with the rest. Frozen objects other than Maps and Sets cannot
+// it is restored with the rest; the one runtime part a move changes, the
+// current level's reflection overlays, is rebuilt from that state after each
+// travel (UndoHistory.travel()). Frozen objects other than Maps and Sets cannot
 // change, so they get no record, though their children are walked;
 // js/display.js shares frozen presentations, remembered glyphs and status
 // cells so that redrawing an unchanged screen makes nothing new to record.
@@ -314,8 +317,10 @@ export class Snapshots {
         this.firstId = 0;
         // The point the game now matches, or firstId - 1 before the first.
         this.current = -1;
-        // Parked-level entries walked at an earlier capture.
+        // Parked-level entries walked at an earlier capture, and per kept
+        // point the entries first walked there.
         this.parkedSeen = new WeakSet();
+        this.parkedAt = [];
         this.epoch = 0;
     }
 
@@ -358,7 +363,8 @@ export class Snapshots {
     // and following the children of the record it returns. Parked levels go
     // last, so that an object a parked level shares with the live game is
     // reached through the live game. A parked entry is marked as reached but
-    // walked only when `walkParked` is set and no earlier capture walked it.
+    // walked only when `walkParked` (a list for the entries walked) is given
+    // and no earlier capture walked it.
     walk(visit, walkParked) {
         const epoch = ++this.epoch;
         const stack = [];
@@ -387,6 +393,7 @@ export class Snapshots {
             entry.seen = epoch;
             if (walkParked && !this.parkedSeen.has(entry.obj)) {
                 this.parkedSeen.add(entry.obj);
+                walkParked.push(entry.obj);
                 stack.push(entry);
             }
         }
@@ -399,6 +406,7 @@ export class Snapshots {
             throw new Error('Snapshots.capture() with points ahead of the current one');
         const id = this.lastId + 1;
         const changed = [];
+        const parked = [];
         this.walk((h) => {
             if (h.frozen) return h.frozen;
             const recs = h.recs;
@@ -410,7 +418,7 @@ export class Snapshots {
             recs.push(rec);
             changed.push(h);
             return rec;
-        }, true);
+        }, parked);
         // Dropped: an object the current point reached and this capture did
         // not. A move can change an object and then let go of it, and an
         // undo that reattaches it must still write it back, so it joins this
@@ -437,6 +445,7 @@ export class Snapshots {
             if (rec) for (const k of rec.kids) drop(k);
         }
         this.changed.push(changed);
+        this.parkedAt.push(parked);
         this.current = id;
     }
 
@@ -454,7 +463,7 @@ export class Snapshots {
             const rec = h.at(id);
             if (!matches(h.obj, rec)) writeRecord(h.obj, rec);
             return rec;
-        }, false);
+        }, null);
     }
 
     // Make the game match point `target`, from the current point: write
@@ -481,11 +490,11 @@ export class Snapshots {
     // Drop the points after the current one.
     truncate() {
         const keep = this.current;
-        // A parked level first walked at a dropped point lost the records
-        // that walk made, so walk every parked level again next time.
-        if (this.lastId > keep) this.parkedSeen = new WeakSet();
         while (this.lastId > keep) {
             const id = this.lastId;
+            // A parked level first walked at a dropped point loses the
+            // records that walk made, so it is walked again when next seen.
+            for (const entry of this.parkedAt.pop()) this.parkedSeen.delete(entry);
             for (const h of this.changed.pop()) {
                 while (h.ids.length && h.ids[h.ids.length - 1] === id) {
                     h.ids.pop();
@@ -511,6 +520,7 @@ export class Snapshots {
     prune(first) {
         while (this.firstId < first) {
             this.changed.shift();
+            this.parkedAt.shift();
             this.firstId++;
             for (const h of this.changed[0]) {
                 let i = 0;
@@ -649,6 +659,9 @@ export class UndoHistory {
         this.#traveling = true;
         this.#snapshots.revert();
         this.#snapshots.restore(id);
+        // A restore rebuilds the reflection overlays from the module state
+        // (js/extensions.js), with no module code run and no PRNG call.
+        restore_extension_reflections(game);
     }
 
     // For tests and the benchmark.

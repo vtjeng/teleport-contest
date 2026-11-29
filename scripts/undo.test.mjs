@@ -443,10 +443,10 @@ test('a finished game reads no more keys, undo included', async () => {
     await g.close();
 });
 
-test("the kit's Quendor example undoes the Mirror Box move and redoes it as the reference shows", async () => {
-    // phase2/example/session.json's third game: Quendor, a Mirror Box lever
-    // pulled with `y` (which animates), then ^Z and #redo. Its module is
-    // passed as the judge passes it, module.json and the .mjs files verbatim.
+// phase2/example/session.json's third game: Quendor, a Mirror Box lever
+// pulled with `y` (which animates), then ^Z and #redo. Its module is passed as
+// the judge passes it, module.json and the .mjs files verbatim.
+async function quendorExample() {
     const example = JSON.parse(await readFile(new URL('../phase2/example/session.json', import.meta.url), 'utf8'));
     const { config, keys } = example.segments[2];
     const files = {};
@@ -460,9 +460,12 @@ test("the kit's Quendor example undoes the Mirror Box move and redoes it as the 
         }
     };
     await walk(root, '');
-    const { session, observation } = await createSession({
-        ...config, jsModules: [{ id: 'quendor', entry: 'index.mjs', files }],
-    });
+    return { example, keys, config: { ...config, jsModules: [{ id: 'quendor', entry: 'index.mjs', files }] } };
+}
+
+test("the kit's Quendor example undoes the Mirror Box move and redoes it as the reference shows", async () => {
+    const { example, keys, config } = await quendorExample();
+    const { session, observation } = await createSession(config);
     const obs = [observation];
     for (const key of keys) obs.push(await session.step(key));
     await session.close();
@@ -482,4 +485,29 @@ test("the kit's Quendor example undoes the Mirror Box move and redoes it as the 
     const undoScreen = ref.indexOf(JSON.stringify(obs[undoAt].screen.cells), leverScreen + 1);
     assert.ok(undoScreen > leverScreen);
     assert.ok(ref.indexOf(JSON.stringify(obs.at(-1).screen.cells), undoScreen + 1) > undoScreen);
+});
+
+test('in the Quendor example, pulling the lever, undoing and pulling it again plays as pulling it once', async () => {
+    // The spec's equivalence on an extension's move: the lever's `l y` moves
+    // the Mirror Box (module state, map descriptions and reflection
+    // overlays) with an animation. Undoing it and playing `l y` again must
+    // show the same frames, screens and PRNG calls and leave the same state,
+    // the undo conduct aside.
+    const { keys, config } = await quendorExample();
+    const prefix = keys.slice(0, keys.indexOf(CTRL_Z) - 2);
+    const play = async (moves) => {
+        const { session } = await createSession(config);
+        for (const key of prefix) await session.step(key);
+        const obs = [];
+        for (const key of moves) obs.push(await session.step(key));
+        return { session, obs };
+    };
+    const once = await play(['l', 'y']);
+    const onceState = fingerprint();
+    await once.session.close();
+    const again = await play(['l', 'y', CTRL_Z, 'l', 'y']);
+    assert.deepEqual(again.obs.slice(3), once.obs);
+    assert.ok(once.obs[1].animationFrames.length > 0);
+    assert.equal(differs(fingerprint(0), onceState), null);
+    await again.session.close();
 });
