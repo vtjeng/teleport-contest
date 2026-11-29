@@ -240,15 +240,16 @@ const arrival = (d = {}) => ({ area: rect(d.lx, d.ly, d.hx, d.hy),
 
 // ── Rooms (FIELDS 8.3) ──
 //
-// svr.rooms[0..nroom) then subrooms[0..nsubroom); room:<n> is the rooms[]
-// slot, subrooms from MAXNROFROOMS + 1. A saved level keeps no subroom
+// svr.rooms[0..nroom) then gs.subrooms[] in slot order; room:<n> is the
+// rooms[] slot, a subroom's from MAXNROFROOMS + 1, which the port keeps in
+// roomnoidx (js/dungeon.js ROOM_INDEX()). A saved level keeps no subroom
 // array of its own, so its subrooms are gathered from the rooms' sbrooms.
 function roomList(state, lev) {
     const main = lev.level.rooms.slice(0, lev.level.nroom);
     const subs = lev.current ? (state.subrooms ?? []).slice(0, state.nsubroom ?? 0)
-        : main.flatMap((r) => r.sbrooms ?? []);
+        : main.flatMap((r) => r.sbrooms ?? []).sort((a, b) => a.roomnoidx - b.roomnoidx);
     return [...main.map((r, i) => [`room:${i}`, r]),
-        ...subs.map((r, i) => [`room:${MAXNROFROOMS + 1 + i}`, r])];
+        ...subs.map((r, i) => [`room:${r.roomnoidx ?? MAXNROFROOMS + 1 + i}`, r])];
 }
 
 function roomRecord(w, id, r, ids) {
