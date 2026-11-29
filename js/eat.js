@@ -3548,10 +3548,8 @@ async function fprefx(otmp, state, env = {}) {
         } else if (otmp.otyp === APPLE && otmp.cursed
             && !Sleep_resistance(state.u)) {
             // C defers this flavor feedback to fpostfx().
-        } else if (otmp.otyp === APPLE) {
-            // The recorded reference compiles MACOS before the UNIX arm.
-            await message('Delicious!  Must be a Macintosh!', state);
-        } else if (otmp.otyp === PEAR) {
+        } else if (otmp.otyp === APPLE || otmp.otyp === PEAR) {
+            // The recorder's patch 008 compiles out the MACOS apple arm.
             if (!Hallucination(state.u)) await message('Core dumped.', state);
             else {
                 const roll = random.rnd(100);
