@@ -37,8 +37,9 @@ function resolve(schema) {
         const name = schema.$ref.replace(/^#\/\$defs\//, '');
         const target = SCHEMA.$defs[name];
         if (!target) throw new Error(`unknown $ref ${schema.$ref}`);
-        // A $ref beside other keywords applies both; the schema uses $ref
-        // alone, so following it is enough.
+        // Beside a $ref the schema puts only `default` and x-livesnap-*
+        // annotations, which validation ignores; expand() reads `default`
+        // before resolving.
         schema = target;
     }
     return schema;
@@ -238,13 +239,20 @@ function expand(value, schema) {
             out[name] = sub ? expand(member, sub) : member;
         }
         for (const [name, sub] of Object.entries(properties)) {
-            const resolved = resolve(sub);
-            if (!(name in out) && resolved && 'default' in resolved)
-                out[name] = expand(structuredClone(resolved.default), resolved);
+            // A default sits beside a $ref (61 properties) or in the target.
+            const holder = sub && 'default' in sub ? sub : resolve(sub);
+            if (!(name in out) && holder && 'default' in holder)
+                out[name] = expand(structuredClone(holder.default), sub);
         }
         return out;
     }
     return value;
+}
+
+// One record of schema definition `defName` with its defaults expanded and
+// its keys sorted, for comparing parts of a record.
+export function canonicalValue(value, defName) {
+    return sortKeys(expand(structuredClone(value), { $ref: `#/$defs/${defName}` }));
 }
 
 // Drop every map column whose cells all equal its declared column default;
