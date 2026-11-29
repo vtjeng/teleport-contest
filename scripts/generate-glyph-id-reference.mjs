@@ -40,7 +40,8 @@ if (!existsSync(executable)) {
         `${executable} is missing; build the patched recorder before regenerating`,
     );
 }
-const dump = execFileSync(executable, ['--dumpglyphids']);
+// earlyarg.c's --dumpglyphnames, which f08b2abe renamed from --dumpglyphids.
+const dump = execFileSync(executable, ['--dumpglyphnames']);
 const output = gzipSync(dump, { level: 9, mtime: 0 });
 if (checkOnly) {
     const existing = readFileSync(OUTPUT_PATH);

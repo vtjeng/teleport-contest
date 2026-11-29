@@ -27,20 +27,18 @@ function configured() {
 test('glyph cache preserves C rotate/xor hash, first duplicate and lifecycle', () => {
     assert.equal(typeof glyphs.fill_glyphid_cache, 'function');
     // glyphs.c glyph_hash: rotate0, xor ASCII lowercase 'g', then rotate103 xor '_'.
-    assert.equal(glyphs.glyph_hash('G_'), (103 << 1) ^ 95);
+    assert.equal(glyphs.glyph_hash('G_'), (103 << 5) ^ 95);
     assert.equal(glyphs.glyph_hash('G_MALE_HEALER'), glyphs.glyph_hash('g_male_healer'));
     // UTF8 é bytes C3 A9 promote signed chars -61/-87 before XOR.
-    assert.equal(glyphs.glyph_hash(utf8Text('é')), (((-61 << 1) | (-61 >>> 31)) ^ -87) >>> 0);
+    assert.equal(glyphs.glyph_hash(utf8Text('é')), (((-61 << 5) | (-61 >>> 27)) ^ -87) >>> 0);
     const state = {};
     assert.equal(glyphs.glyphid_cache_status(state), false);
     glyphs.fill_glyphid_cache(state);
     const found = { findtype: 0 }; // source find_nothing enum value.
     assert.equal(glyphs.parse_id('G_generic_weapon', found, state), 1);
-    // First normal generic object precedes the duplicate piletop ID in C enum order.
     assert.equal(found.val, sourceGlyphNumber('G_generic_weapon'));
-    assert.equal(glyphs.find_glyphid_in_cache_by_glyphnum(found.val, state), 'G_generic_weapon');
     for (const [glyph, id] of SOURCE_GLYPH_IDS.entries()) {
-        if (id) assert.equal(glyphs.find_glyphid_in_cache_by_glyphnum(glyph, state), id);
+        if (id) assert.equal(glyphs.find_glyph_in_cache(id, state), glyph);
     }
     glyphs.free_glyphid_cache(state);
     assert.equal(glyphs.glyphid_cache_status(state), false);
@@ -51,8 +49,8 @@ test('parse_id pins C class fenceposts, early miss and explicit dump mode', () =
     assert.equal(typeof glyphs.parse_id, 'function');
     const state = {};
     const found = { findtype: 0 };
-    assert.equal(glyphs.parse_id('S_nothing', found, state), 1);
-    assert.equal(found.findtype, 1); // find_pm, inclusive pm_count loop in parse_id.
+    // parse_id()'s permonst loop stops at pm_count, before S_nothing.
+    assert.equal(glyphs.parse_id('S_nothing', found, state), 0);
     assert.equal(glyphs.parse_id('S_unexplored', found, state), 0);
     assert.deepEqual(found, { findtype: 0, val: 0, loadsyms_offset: 0 });
     // C strcmpi folds ASCII only. Unicode Kelvin sign is not ASCII 'k'.
@@ -74,7 +72,7 @@ test('wizcustom callback prints raw base fields and C UTF8 byte diagnostics', ()
     // Healer is the '@' human class (byte64) and C mons[] HI_DOMESTIC=15.
     // customcolor prints eleven lowercase hex digits; UTF8 snowman is E2 98 83.
     assert.deepEqual(items, [{ value: glyph + 1,
-        label: `[${String(glyph).padStart(4, '0')}] ${'G_male_healer'.padEnd(44)} '\\064' 15 00000010203 U+2603 <226> <152> <131>`,
+        label: `[${String(glyph).padStart(4, '0')}] ${'G_male_healer'.padEnd(45)} '\\064' 15 00000010203 U+2603 <226> <152> <131>`,
         color: 8, attr: 0 }]); // NO_COLOR=8; source row uses ATR_NONE.
     state.gg.glyph_customizations[glyph] = { nhcolor: NH_BASIC_COLOR };
     const black = [];
@@ -147,25 +145,25 @@ test('cache miss preserves C early-return result fields and rejects wrong fill p
 test('parse_id dump sink emits every row of the compiled C glyph catalog', () => {
     const rows = [];
     glyphs.parse_id(null, { findtype: 0, restype: 1, reserved: row => rows.push(row) }, {});
-    // Existing reference is the patched C -dumpglyphids output, including the
-    // empty piletop venom row and no rows for skipped unnamed object glyphs.
+    // The reference is the patched C --dumpglyphnames output, with no rows
+    // for unnamed glyphs.
     const source = gunzipSync(readFileSync(new URL('./glyph-id-reference.txt.gz', import.meta.url))).toString('utf8');
     assert.equal(rows.join(''), source);
 });
 
 
-test('diagnostic enum traversal preserves the empty-ID piletop venom pointer', () => {
+test('diagnostic enum traversal names the piletop venom glyph', () => {
     const state = configured();
-    glyphs.fill_glyphid_cache(state);
-    // display.h excludes the generic piletop venom slot from glyph_is_object;
-    // parse_id still inserts its empty string and C tests the nonnull pointer.
+    // compose_glyph_name() tests glyph_is_piletop_generic_obj(), which covers
+    // generic venom, so the slot has a name like every other generic.
     const glyph = GLYPH_OBJ_PILETOP_OFF + VENOM_CLASS;
-    assert.equal(glyphs.find_glyphid_in_cache_by_glyphnum(glyph, state), '');
     let visited = false;
     glyphs.wizcustom_glyphids([], (_win, number, id) => {
-        if (number === glyph) { visited = true; assert.equal(id, ''); }
+        if (number === glyph) {
+            visited = true;
+            assert.equal(id, 'G_piletop_generic_venom');
+        }
     }, state);
     assert.equal(visited, true);
     assert.ok(Number.isInteger(glyphmap_base_fields(glyph, state).ttychar));
-    glyphs.free_glyphid_cache(state);
 });

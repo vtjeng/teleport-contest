@@ -1438,7 +1438,7 @@ export function wizcustom_callback(items, glyphnum, id, state = game) {
     const base = glyphmap_base_fields(glyphnum, state);
     const unicode = custom?.displayCh ?? base.unicode;
     if (!unicode && !custom?.nhcolor) return;
-    const bufa = `[${String(glyphnum).padStart(4, '0')}] ${id.padEnd(44)}`;
+    const bufa = `[${String(glyphnum).padStart(4, '0')}] ${id.padEnd(45)}`;
     const bufb = `'\\${String(base.ttychar).padStart(3, '0')}' ${String(base.color).padStart(2, '0')}`;
     const bufc = ((custom?.nhcolor ?? 0) >>> 0).toString(16).padStart(11, '0');
     let bufu = '';

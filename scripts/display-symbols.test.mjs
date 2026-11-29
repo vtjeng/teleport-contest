@@ -7188,7 +7188,7 @@ test('standalone SYMBOLS validates but does not apply G_* customizations', () =>
         'G_unaligned_altar',
         'G_trapped_chest',
         'G_missile_zap_vbeam',
-        'G_swallow_giant_ant_top_left',
+        'G_swallow_ochre_jelly_top_left',
         'G_dark_expl_tl',
         'G_warning5',
         'G_statue_of_female_apprentice',
@@ -7201,11 +7201,16 @@ test('standalone SYMBOLS validates but does not apply G_* customizations', () =>
             symbolsErrors(`SYMBOLS=${glyphId}:U+2603`), [], glyphId,
         );
     }
+    // compose_glyph_name() prefixes pile-top generic objects; the swallow
+    // glyphs of a monster without AT_ENGL have no name.
     assert.deepEqual(
-        symbolsErrors('SYMBOLS=G_piletop_generic_weapon:U+2603'),
+        symbolsErrors('SYMBOLS=G_piletop_generic_weapon:U+2603'), [],
+    );
+    assert.deepEqual(
+        symbolsErrors('SYMBOLS=G_swallow_giant_ant_top_left:U+2603'),
         [
-            '\nSYMBOLS=G_piletop_generic_weapon:U+2603',
-            " * Line 1: Error in SYMBOLS definition 'G_piletop_generic_weapon'.",
+            '\nSYMBOLS=G_swallow_giant_ant_top_left:U+2603',
+            " * Line 1: Error in SYMBOLS definition 'G_swallow_giant_ant_top_left'.",
         ],
     );
 
