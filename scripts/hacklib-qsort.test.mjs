@@ -22,6 +22,7 @@ import { test } from 'node:test';
 
 import { casesText } from '../experiments/host-parity/qsort-oracle/make-cases.mjs';
 import { nh_deterministic_qsort } from '../js/hacklib.js';
+import { recorderHost } from '../js/recorder_host.js';
 
 const ORACLE = new URL('../experiments/host-parity/qsort-oracle/', import.meta.url);
 
@@ -112,4 +113,28 @@ test('the port makes the comparator calls a macOS host logged, for every case', 
         assert.deepEqual(result.order, stable, `case ${index + 1} is sorted stably`);
     });
     assert.ok(calls > 0);
+});
+
+// results/linux-calls.txt is the same log from a Linux host with glibc 2.39
+// (results/linux-host.txt), the C library nethack-c/build-recorder.sh links
+// the Phase II recorder against. js/recorder_host.js 'linux' sorts with
+// hacklib.js msort(), glibc's msort_with_tmp().
+test('with qsort set to linux, the port makes the calls a glibc 2.39 host logged', () => {
+    const cases = readFileSync(new URL('cases.txt', ORACLE), 'utf8')
+        .trimEnd().split('\n').map((line) => line.split(' ').map(Number));
+    const logged = readFileSync(new URL('results/linux-calls.txt', ORACLE), 'utf8')
+        .trimEnd().split('\n');
+    assert.equal(logged.length, cases.length);
+    assert.match(readFileSync(new URL('results/linux-host.txt', ORACLE), 'utf8'),
+        /GLIBC 2\.39/u);
+    const saved = recorderHost.qsort;
+    recorderHost.qsort = 'linux';
+    try {
+        cases.forEach((keys, index) => {
+            assert.equal(oracleLine(traced(keys)), logged[index],
+                `case ${index + 1} (n = ${keys.length}, keys ${keys.join(' ')})`);
+        });
+    } finally {
+        recorderHost.qsort = saved;
+    }
 });

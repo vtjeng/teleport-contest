@@ -4,6 +4,7 @@
 import { recordArgumentMisuse } from './gstate.js';
 import { signed_char } from './global.js';
 import { qsort } from './qsort.js';
+import { recorderHost } from './recorder_host.js';
 
 const utf8Encoder = new TextEncoder();
 
@@ -593,6 +594,28 @@ export function swapbits(val, bita, bitb) {
     return val ^ ((tmp << bita) | (tmp << bitb));
 }
 
+// glibc 2.39 qsort() (stdlib/qsort.c, the recorder's libc.so.6) for
+// nh_deterministic_qsort()'s int index array. __qsort_r() sorts with
+// msort_with_tmp(), using a 1,024-byte stack buffer or a malloc()ed one;
+// only a failed malloc() falls back to heapsort. msort_with_tmp() sorts the
+// first n / 2 elements, then the rest, then merges them into the buffer,
+// taking the left element while cmp() returns <= 0, and copies back the
+// merged prefix; what remains of the right run is already in place.
+// scripts/hacklib-qsort.test.mjs pins it to a glibc 2.39 log.
+export function msort(b, cmp, lo = 0, n = b.length) {
+    if (n <= 1) return;
+    let n1 = n >> 1, n2 = n - n1, b1 = lo, b2 = lo + n1;
+    msort(b, cmp, b1, n1);
+    msort(b, cmp, b2, n2);
+    const tmp = [];
+    while (n1 > 0 && n2 > 0) {
+        if (cmp(b[b1], b[b2]) <= 0) { tmp.push(b[b1++]); --n1; }
+        else { tmp.push(b[b2++]); --n2; }
+    }
+    while (n1-- > 0) tmp.push(b[b1++]);
+    for (let i = 0; i < tmp.length; ++i) b[lo + i] = tmp[i];
+}
+
 // C ref: nethack-c/patches/002-deterministic-qsort.patch, hacklib.c
 // nh_deterministic_qsort() and nh_qsort_idx_cmp(). The patched program
 // replaces every qsort() with this wrapper: it sorts an array of element
@@ -600,10 +623,10 @@ export function swapbits(val, bita, bitb) {
 // original index, then permutes the elements. The result is the same on
 // every host, but the order of the comparator calls is the library's, and
 // a comparator with a side effect shows it: invent.c sortloot_cmp()'s lazy
-// loot_classify() marks objects encountered. The judge's recorder ran on
-// macOS, so the library sort is Apple Libc's qsort() (js/qsort.js), not
-// glibc's merge sort, which a Linux recorder uses (docs/testing.md, "The
-// qsort() call order"). Sorts `array` in place and returns it.
+// loot_classify() marks objects encountered. js/recorder_host.js picks the
+// library: Apple Libc's qsort() (js/qsort.js) or glibc's merge sort
+// (msort() below; docs/testing.md, "The qsort() call order"). Sorts `array`
+// in place and returns it.
 export function nh_deterministic_qsort(array, compar) {
     const nmemb = array.length;
     if (nmemb < 2) return array;
@@ -614,7 +637,7 @@ export function nh_deterministic_qsort(array, compar) {
         if (a < b) return -1;
         return a > b ? 1 : 0;
     };
-    qsort(order, nh_qsort_idx_cmp);
+    (recorderHost.qsort === 'linux' ? msort : qsort)(order, nh_qsort_idx_cmp);
     const tmp = order.map((idx) => array[idx]);
     for (let i = 0; i < nmemb; ++i) array[i] = tmp[i];
     return array;
