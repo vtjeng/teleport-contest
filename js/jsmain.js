@@ -87,7 +87,6 @@ import {
 } from './wintty.js';
 import { LL_NONE, NHW_MESSAGE, REST_CURRENT_LEVEL, Upolyd } from './const.js';
 import { dorestore } from './restore.js';
-import { import_livesnap } from './livesnap_import.js';
 import {
     check_panic_save, chmod_savefile, delete_savefile, playgroundReadFile,
     playgroundWriteFile, restore_saved_game,
@@ -656,8 +655,14 @@ export class NethackGame {
         // iflags.window_inited, so pline() stops raw_print()ing from here.
         await displayPendingTtyMessageWindow(g);
 
-        // A Livesnap import takes the place of the branch below.
-        if (this._livesnap) return import_livesnap(this._livesnap, g);
+        // A Livesnap import takes the place of the branch below. The importer
+        // loads here, not at the top, because it reads the kit's JSON from
+        // ../phase2/state/: an ordinary game then loads from js/ alone, as
+        // index.html and any host serving only js/ need.
+        if (this._livesnap) {
+            const { import_livesnap } = await import('./livesnap_import.js');
+            return import_livesnap(this._livesnap, g);
+        }
 
         // ── Branch: restore saved game or start new one ──
         // C ref: unixmain.c nethack_main() checks for a save file between
