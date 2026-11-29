@@ -29,7 +29,8 @@
 // A game that ends goes through js/end.js nh_terminate(), which marks the
 // game terminated, calls the same hook for its final screen and never
 // returns; the loop in drive() then stops, and that capture is the
-// 'terminal' observation.
+// 'terminal' observation. An engine error ends the game too, without
+// throwing to the caller (see #settle()).
 //
 // Process-wide engine state
 // -------------------------
@@ -185,13 +186,17 @@ class Phase2Session {
     #frames = [];
     // How much of js/rng.js's log earlier observations reported.
     #rngReported = 0;
-    // The caller waiting for the next observation: { resolve, reject }.
-    #waiter = null;
+    // The caller waiting for the next observation.
+    #resolve = null;
     // moveloop_core() passes since the last key, for the runaway guard.
     #passes = 0;
     #ended = false;
-    #failure = null;
     #closed = false;
+    // The engine error that ended the game, as { name, message, stack }, or
+    // null. js/jsmain.js runSegment() keeps the same record as
+    // game.segmentError; nothing in an observation reports it, so it is
+    // here for local diagnosis.
+    segmentError = null;
 
     constructor(config, storage) {
         this.#display = new GameDisplay(null);
@@ -260,29 +265,40 @@ class Phase2Session {
                 }
             }
         } catch (error) {
-            this.#failure = error;
+            // An engine error, an unported path's Unsupported*Error included,
+            // ends the game the way js/jsmain.js runSegment() ends a segment:
+            // the caller gets what was captured before it, and nothing
+            // throws. In Phase I a runSegment() that threw cost the judge
+            // that segment and every later one.
+            this.segmentError = {
+                name: error instanceof Error ? error.name : typeof error,
+                message: String(error instanceof Error ? error.message : error),
+                stack: error instanceof Error ? error.stack ?? null : null,
+            };
         }
         this.#ended = true;
         this.#settle();
     }
 
     #next() {
-        return new Promise((resolve, reject) => {
-            this.#waiter = { resolve, reject };
-        });
+        return new Promise((resolve) => { this.#resolve = resolve; });
     }
 
-    // Answer the waiting caller. An engine error (an unported path's
-    // Unsupported*Error included) rejects, as js/jsmain.js runSegment()
-    // ends a segment there, and every later step() rejects with it too.
+    // Answer the waiting caller with the boundary the hook captured last, and
+    // the PRNG calls and animation frames since the previous observation.
+    //
+    // Once the game has ended, by termination or by an engine error, the
+    // phase is 'terminal'. After an error the screen is the last one
+    // captured before it, as runSegment() keeps only captured screens; the
+    // observation still carries the calls and frames up to the error.
+    // 'terminal' is the phase for a game that reads no more keys, so the
+    // judge stops sending them instead of comparing a frozen screen with
+    // the rest of the recording. Every later step() answers with the same
+    // screen and no calls or frames.
     #settle() {
-        const waiter = this.#waiter;
-        if (!waiter) return;
-        this.#waiter = null;
-        if (this.#failure) {
-            waiter.reject(this.#failure);
-            return;
-        }
+        const resolve = this.#resolve;
+        if (!resolve) return;
+        this.#resolve = null;
         const log = getRngLog();
         const rng = log.slice(this.#rngReported).filter((e) => RNG_CALL.test(e));
         this.#rngReported = log.length;
@@ -295,7 +311,7 @@ class Phase2Session {
             turn: 0,
             screen: observedScreen(this.#display),
         };
-        waiter.resolve({
+        resolve({
             phase: this.#ended ? 'terminal' : boundary.phase,
             turn: boundary.turn,
             screen: boundary.screen,
@@ -321,7 +337,6 @@ class Phase2Session {
             : recordedInputCodes(String(key));
         if (codes.length !== 1 || !Number.isInteger(codes[0]))
             throw new TypeError(`step() takes one key, not ${JSON.stringify(key)}`);
-        if (this.#failure) throw this.#failure;
         const next = this.#next();
         if (this.#ended) {
             // After the game ends, a key changes nothing.
@@ -342,7 +357,7 @@ class Phase2Session {
     // now resume.
     async close() {
         this.#closed = true;
-        this.#waiter = null;
+        this.#resolve = null;
         this.#display = null;
         this.#nh = null;
         if (liveSession === this) liveSession = null;

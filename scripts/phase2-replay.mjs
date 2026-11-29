@@ -24,7 +24,8 @@
 // process, one after another, as the Phase II judge runs them; each session's
 // segments share one storage object. Every segment is one createSession(),
 // one step() per key of its `moves`, and close(). A segment stops at the
-// first 'terminal' observation or at a step() that rejects.
+// first 'terminal' observation, which an engine error also gives (the
+// adapter's session.segmentError then holds the error).
 //
 // Two scores are reported for each session:
 //
@@ -298,6 +299,7 @@ async function replaySegment(segment, storage, options) {
     const observations = [];
     let error = null;
     let session = null;
+    let crashed = false;
     try {
         const opened = await createSession(
             launchConfig(segment, options), { storage });
@@ -307,12 +309,16 @@ async function replaySegment(segment, storage, options) {
             if (observations.at(-1).phase === 'terminal') break;
             observations.push(await session.step(key));
         }
+        if (session.segmentError) {
+            crashed = true;
+            error = session.segmentError.message;
+        }
     } catch (caught) {
         error = caught;
     } finally {
         await session?.close();
     }
-    return { observations, error };
+    return { observations, error, crashed };
 }
 
 async function replaySession(path, options) {
@@ -325,7 +331,7 @@ async function replaySession(path, options) {
     const phases = { command: 0, prompt: 0, terminal: 0 };
     const errors = [];
     for (const segment of segments) {
-        const { observations, error } = await replaySegment(
+        const { observations, error, crashed } = await replaySegment(
             segment, storage, options);
         if (error) errors.push(String(error?.message ?? error));
         for (const step of segment.steps) {
@@ -337,16 +343,20 @@ async function replaySession(path, options) {
             }
             c.frames.push(step.animation_frames || []);
         }
-        for (const observation of observations) {
+        observations.forEach((observation, i) => {
             digest.update(JSON.stringify(observation));
             phases[observation.phase]++;
             js.rng.push(...observation.rng);
+            // runSegment() captures nothing at an engine error, so for the
+            // Phase I score the observation that reports one adds only its
+            // PRNG calls.
+            if (crashed && i === observations.length - 1) return;
             if (!isBlank(observation.screen)) {
                 js.screens.push(observation.screen.cells);
                 js.cursors.push(observation.screen.cursor);
             }
             js.frames.push(observation.animationFrames);
-        }
+        });
         // Phase II: observation i answers recorded step i.
         segment.steps.forEach((step, i) => {
             const observation = observations[i];
