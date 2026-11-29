@@ -764,6 +764,22 @@ test('a wish names a module object type by its name', () => play('quarry', async
     assert.match(g.messages(), /e - a leaflet\./);
 }));
 
+// ── Float support (API.md, `level.floatState`) ──
+
+// extension_water_support_at() is pure: it reads the level's floatState key.
+// A pair at the square supports it; anything else, a longer array included
+// ("non-pair"), does not.
+test('floatState: only an [x, y] pair supports its square', () => play('flood-dam-3', async (g) => {
+    const { extension_water_support_at } = await import('../js/extension_api.js');
+    g.state.dam_raft = [60, 10];
+    assert.equal(extension_water_support_at(60, 10, g.game), true);
+    assert.equal(extension_water_support_at(61, 10, g.game), false);
+    g.state.dam_raft = [60, 10, 0];
+    assert.equal(extension_water_support_at(60, 10, g.game), false);
+    g.state.dam_raft = null;
+    assert.equal(extension_water_support_at(60, 10, g.game), false);
+}));
+
 // ── The host's map record (js/extension_api.js getmap) ──
 
 // nhlua.c nhl_getmap: each terrain's flag bits, read from levl[x][y].flags.

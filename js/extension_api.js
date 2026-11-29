@@ -912,13 +912,15 @@ function level_by_name(state, name) {
 }
 
 // API.md, `level.floatState`: whether the current level's float square,
-// [x, y] in its module's state, is (x, y).
+// [x, y] in its module's state, is (x, y). Only a pair supports: "Any other
+// value (null, undefined, non-pair) provides no support." (x, y) is a map
+// square, so a pair equal to it is in range.
 export function extension_water_support_at(x, y, state = game) {
     const runtime = extension_runtime(state);
     const id = runtime?.branch && extension_level_id(state.u.uz, state);
     const key = id && runtime.branch.namespace.definition.levels.find((l) => l.id === id)?.floatState;
     const at = key && state.extensions.moduleState[runtime.branch.module.id]?.[key];
-    return Array.isArray(at) && at[0] === x && at[1] === y;
+    return Array.isArray(at) && at.length === 2 && at[0] === x && at[1] === y;
 }
 
 // A hero landing square API.md's teleport and transfer accept: open
