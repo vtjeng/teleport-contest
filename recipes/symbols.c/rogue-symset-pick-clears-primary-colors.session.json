@@ -5,6 +5,8 @@
     {
       "seed": 61803,
       "datetime": "20260514101500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/symbols.c/rogue-symset-pick-clears-primary-colors/.nethackrc",
       "nethackrc": "OPTIONS=name:Bertil,role:Priest,race:human,gender:male,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips,symset:DECgraphics,color\n",
       "moves": " #wizlevelport\n?\n>B\n #optionsfull\n>>>>>>c\nbs"
     }

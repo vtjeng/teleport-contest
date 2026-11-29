@@ -5,6 +5,8 @@
     {
       "seed": 6271903,
       "datetime": "20350914170500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dig.c/dig-check-magic-portal-and-water-plane/.nethackrc",
       "nethackrc": "OPTIONS=name:Odo,role:Archeologist,race:dwarf,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,suppress_alert:3.7.0\n",
       "moves": "l\u0017magic portal\nae  >ae>\u0017wand of digging\n\u0016?\n>>K      nothing\naiy      n  "
     }

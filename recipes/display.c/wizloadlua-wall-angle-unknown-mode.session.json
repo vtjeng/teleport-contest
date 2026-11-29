@@ -5,6 +5,8 @@
     {
       "seed": 27705196,
       "datetime": "20570612081530",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/display.c/wizloadlua-wall-angle-unknown-mode/.nethackrc",
       "nethackrc": "OPTIONS=name:Mapper,role:Tourist,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": "  #wizloadlua\nknox\n\u0006                                   :"
     }

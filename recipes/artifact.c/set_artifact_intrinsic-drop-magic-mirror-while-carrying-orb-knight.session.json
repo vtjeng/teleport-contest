@@ -5,6 +5,8 @@
     {
       "seed": 6248815,
       "datetime": "20370822194500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/artifact.c/set_artifact_intrinsic-drop-magic-mirror-while-carrying-orb-knight/.nethackrc",
       "nethackrc": "OPTIONS=name:Gawen,role:Knight,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none",
       "moves": " \u00172 blessed potions of full healing\nqiqi\u0017Magic Mirror of Merlin\n\n\u0017Orb of Detection\n  dj "
     }

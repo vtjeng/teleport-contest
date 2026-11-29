@@ -4,6 +4,8 @@
     {
       "seed": 21879,
       "datetime": "20280418093000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/invent.c/getobj-count-drop-repeat-potions-noverbose-healer/.nethackrc",
       "nethackrc": "OPTIONS=name:Asclepia,role:Healer,race:gnome,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!verbose\n",
       "moves": "d2d\u0001d3k\u00012s\u0001i"
     }

@@ -4,6 +4,8 @@
     {
       "seed": 850075,
       "datetime": "20330402112233",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/counted-inventory-shown-once/.nethackrc",
       "nethackrc": "OPTIONS=name:CountProbe,role:Archeologist,race:gnome,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none\n",
       "moves": " 4i\u001b:"
     }

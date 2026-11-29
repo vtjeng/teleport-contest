@@ -5,6 +5,8 @@
     {
       "seed": 1402804,
       "datetime": "20491112131415",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/engrave.c/nodir-create-monster/.nethackrc",
       "nethackrc": "OPTIONS=name:Engrave1402804,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!acoustics,!autopickup\n",
       "moves": ".\u0017uncursed wand of create monster (0:3)\nEepeaceful newt\n     Life\n    ."
     }

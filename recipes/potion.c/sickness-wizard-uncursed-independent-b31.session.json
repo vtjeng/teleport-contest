@@ -5,6 +5,8 @@
     {
       "seed": 927315041,
       "datetime": "20370914182736",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/potion.c/sickness-wizard-uncursed-independent-b31/.nethackrc",
       "nethackrc": "OPTIONS=name:SickIndependent,role:Wizard,race:gnome,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen\n",
       "moves": " \u0017uncursed potion of sickness\nqp"
     }

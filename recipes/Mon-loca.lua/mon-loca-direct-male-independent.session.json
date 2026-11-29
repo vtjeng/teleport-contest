@@ -5,6 +5,8 @@
     {
       "seed": 17209103,
       "datetime": "20581009174211",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/Mon-loca.lua/mon-loca-direct-male-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:MonLocaProbe,role:Monk,race:human,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "  #wizloaddes\nMon-loca.lua\n "
     }

@@ -5,6 +5,8 @@
     {
       "seed": 68492935,
       "datetime": "21151018153400",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/eat.c/cpostfx-human-wererat-retouch-equipment-v39/.nethackrc",
       "nethackrc": "OPTIONS=name:EatRetouch,role:Wizard,race:human,gender=female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!acoustics,!safe_wait,pettype:none\n",
       "moves": " \u0017human wererat corpse\ney "
     }

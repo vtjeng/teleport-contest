@@ -5,6 +5,8 @@
     {
       "seed": 4410287,
       "datetime": "20330217201500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/end.c/quit-topten-after-config-error/.nethackrc",
       "nethackrc": "OPTIONS=name:Quill,role:Rogue,race:orc,gender:male,align:chaotic,!legacy,!tutorial,!splash_screen,!autopickup,!tips\nOPTIONS=frobnicate\n",
       "moves": "\n#quit\nynnnn "
     }

@@ -5,6 +5,8 @@
     {
       "seed": 63010248,
       "datetime": "20431003101100",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/teleport.c/a83-teleds-ice-current-square-cfirst-pager-corrected/.nethackrc",
       "nethackrc": "OPTIONS=name:A83IceLanding,role:Wizard,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": "\u0017ice\n\u0017uncursed scroll of teleportation\nrp ."
     }

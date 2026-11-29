@@ -4,6 +4,8 @@
     {
       "seed": 840113,
       "datetime": "20300716223500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/unixmain.c/name-unicode-case-keyword/.nethackrc",
       "nethackrc": "optionſ=name:Wendeline,role:Tourist,race:human,gender:female,align:neutral\nOPTIONS=role:Tourist,race:human,gender:female,align:neutral,!tutorial,!splash_screen,pettype:none,!autopickup,!legacy\n",
       "moves": "\n\u0018\u001b"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 7730415,
       "datetime": "20360422190811",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/read.c/litroom-darkness-forgets-distant-ball/.nethackrc",
       "nethackrc": "OPTIONS=name:Darkling,role:Wizard,race:gnome,gender:female,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
       "moves": ".\u0017cursed scroll of punishment\nro \u0017cursed scroll of light\nllrp ..h:"
     }

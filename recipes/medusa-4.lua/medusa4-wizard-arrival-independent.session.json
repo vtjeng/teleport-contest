@@ -5,6 +5,8 @@
     {
       "seed": 19710108,
       "datetime": "20440617173022",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/medusa-4.lua/medusa4-wizard-arrival-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:MedusaProbe,role:Wizard,race:elf,gender:male,align:chaotic,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": ".#wizlevelport\n?\nh#wizmap\n"
     }

@@ -4,6 +4,8 @@
     {
       "seed": 51873,
       "datetime": "20210304101112",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/symbols.c/symbols-line-empty-value/.nethackrc",
       "nethackrc": "SYMBOLS=\nOPTIONS=name:Odile,role:Valkyrie,race:dwarf,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,pettype:none,!autopickup\n",
       "moves": "\rs:ll"
     }

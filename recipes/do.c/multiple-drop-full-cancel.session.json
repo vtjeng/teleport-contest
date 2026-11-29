@@ -4,6 +4,8 @@
     {
       "seed": 13226006,
       "datetime": "20800406121500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/do.c/multiple-drop-full-cancel/.nethackrc",
       "nethackrc": "OPTIONS=name:MultiDrop5,role:Valkyrie,race:human,gender:female,align:lawful,!legacy,!tutorial,!splash_screen,pettype:none,!acoustics,!autopickup,menustyle:full\n",
       "moves": " D\u001b."
     }

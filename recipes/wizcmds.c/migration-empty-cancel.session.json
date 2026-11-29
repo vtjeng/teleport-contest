@@ -4,6 +4,8 @@
     {
       "seed": 9248103,
       "datetime": "20370312121700",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wizcmds.c/migration-empty-cancel/.nethackrc",
       "nethackrc": "OPTIONS=name:MigrationProbe,role:Tourist,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!acoustics,pettype:none,!debug_mongen,playmode:debug\n",
       "moves": ".#migratemons\n \u001b#migratemons\n nothing\n#migratemons\n \n"
     }

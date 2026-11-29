@@ -6,6 +6,8 @@
     {
       "seed": 30917748,
       "datetime": "20270316091500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/bind-command-first-live/.nethackrc",
       "nethackrc": "OPTIONS=name:Kenji,role:Samurai,race:human,gender:male,align:lawful,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "#optionsfull\n      h\nb:pray:\n@\u001b\u001b@\u001b"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 6630022,
       "datetime": "20380311090000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/mhitu.c/life-saved-flaming-sphere-explodes-at-hero/.nethackrc",
       "nethackrc": "OPTIONS=name:Boomer,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time,!tips,monpolycontrol\n",
       "moves": "\u0017amulet of life saving\n\u0017wand of polymorph\n\u0017ring of conflict\n\u0007tame djinni\ndehhh\u001bszflflaming sphere\nPgrs      n"
     }

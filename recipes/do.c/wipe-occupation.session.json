@@ -4,6 +4,8 @@
     {
       "seed": 7100006,
       "datetime": "20330203111213",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/do.c/wipe-occupation/.nethackrc",
       "nethackrc": "OPTIONS=name:Wiper,role:Rogue,race:human,gender:female,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!acoustics,!autopickup,time,showexp\n",
       "moves": "\u0017cream pie\nah #wipe\n."
     }

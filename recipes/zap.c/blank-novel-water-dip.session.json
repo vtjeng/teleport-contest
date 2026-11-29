@@ -4,6 +4,8 @@
     {
       "seed": 91410131,
       "datetime": "21330517101500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/zap.c/blank-novel-water-dip/.nethackrc",
       "nethackrc": "OPTIONS=name:NovelBlank,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": "  .\u0017novel\n\u0017uncursed potion of water\n#dip\nef \n.i "
     }

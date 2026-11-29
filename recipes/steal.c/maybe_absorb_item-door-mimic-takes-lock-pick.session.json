@@ -5,6 +5,8 @@
     {
       "seed": 4418021,
       "datetime": "20290208201000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/steal.c/maybe_absorb_item-door-mimic-takes-lock-pick/.nethackrc",
       "nethackrc": "OPTIONS=name:Corvin,role:Rogue,race:human,gender:male,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time\n",
       "moves": "\u001b..kkk8\u0007small mimic\n\u001bweaek\r\r"
     }

@@ -4,6 +4,8 @@
     {
       "seed": 7715,
       "datetime": "20310516134455",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dungeon.c/overview-annotation-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:OverviewAnnotateProbe,role:Knight,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none\n",
       "moves": "\u0016#overview\na\u001b"
     }

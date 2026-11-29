@@ -5,6 +5,8 @@
     {
       "seed": 5772156,
       "datetime": "20600921171245",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/display.c/wizloadlua-blind-feel-wall-angle/.nethackrc",
       "nethackrc": "OPTIONS=name:Groper,role:Valkyrie,race:human,gender:female,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!tips\n",
       "moves": "  #wizloadlua\nknox\n\u0017blindfold\nPekk  j"
     }

@@ -4,6 +4,8 @@
     {
       "seed": 68119365,
       "datetime": "20460421113422",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/hack.c/pet-swap-pool-68119365/.nethackrc",
       "nethackrc": "OPTIONS=name:PoolSwapProbe,role:Wizard,race:human,gender:male,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!acoustics,!debug_mongen,paranoid_confirm:-swim\n",
       "moves": " #wizintrinsic\n>h\n \u0017pool\nl\u0007tame water elemental\nh"
     }

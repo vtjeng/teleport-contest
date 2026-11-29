@@ -5,6 +5,8 @@
     {
       "seed": 6612075,
       "datetime": "20360214081245",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/dungeon.c/earth-sense-teleport-onto-buried-dagger/.nethackrc",
       "nethackrc": "OPTIONS=name:Brokk,role:Valkyrie,race:dwarf,gender:male,align:lawful,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
       "moves": "ldb\u0017pit\n\u0017boulder\nl\u0014h. lh.."
     }

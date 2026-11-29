@@ -5,6 +5,8 @@
     {
       "seed": 3303,
       "datetime": "20380311120000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/wintty.c/hitpointbar-padding-beside-menu/.nethackrc",
       "nethackrc": "OPTIONS=name:Halvar,role:Wizard,race:elf,gender:male,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!tips,hitpointbar\n",
       "moves": "i"
     }

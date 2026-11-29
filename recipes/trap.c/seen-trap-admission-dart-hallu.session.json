@@ -5,6 +5,8 @@
     {
       "seed": 8432266,
       "datetime": "20270627100000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/seen-trap-admission-dart-hallu/.nethackrc",
       "nethackrc": "OPTIONS=name:SeenTrapProbe,role:Wizard,race:human,gender:female,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!tips\n",
       "moves": "  l    #wizintrinsic\n800h\n                \u0017dart trap\n        h        l        h        ly        "
     }

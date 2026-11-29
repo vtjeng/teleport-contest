@@ -4,6 +4,8 @@
     {
       "seed": 22092623,
       "datetime": "20260926101500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/spell.c/wizcast-stone-to-flesh-self-cure-bound-c22/.nethackrc",
       "nethackrc": "OPTIONS=name:C22BoundCast,role:Wizard,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none\nBINDINGS=x:wizcast\n",
       "moves": " #wizintrinsic\nb\n x>s."
     }

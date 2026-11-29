@@ -5,6 +5,8 @@
     {
       "seed": 7400101,
       "datetime": "20410312101500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/weapon.c/weapon_hit_bonus-twoweapon-skilled-samurai/.nethackrc",
       "nethackrc": "OPTIONS=name:Akane,role:Samurai,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time",
       "moves": "#enhance\nyb\nb\nh\n\u001bX\u0007gnome lord\nFbFbFb "
     }

@@ -5,6 +5,8 @@
     {
       "seed": 2481905,
       "datetime": "20371130060000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/engrave.c/doengrave_sfx_item-engrave-with-wished-acid-venom-monk/.nethackrc",
       "nethackrc": "OPTIONS=name:Bao,role:Monk,race:human,gender:male,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none",
       "moves": " \u0017splash of acid venom\nEj  Hiss\n: "
     }

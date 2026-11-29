@@ -5,6 +5,8 @@
     {
       "seed": 91370723,
       "datetime": "21210215101700",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/do_wear.c/helmet-dexterity-gloves/.nethackrc",
       "nethackrc": "OPTIONS=name:Helmet,role:Knight,race:human,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen,!safe_wait\n",
       "moves": " \u0017uncursed +2 gauntlets of dexterity\n  Tf  Wi..  Ti..  "
     }

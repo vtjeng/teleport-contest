@@ -4,6 +4,8 @@
     {
       "seed": 6614203,
       "datetime": "20380921140733",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/polyself.c/eat-wielded-chameleon-corpse-newt/.nethackrc",
       "nethackrc": "OPTIONS=name:Hallr,role:Valkyrie,race:dwarf,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!tips\n",
       "moves": "\u0017chameleon corpse\n\u0017ring of polymorph control\nPfrwe\nee\n\n\nnewt\n\n\n\n"
     }

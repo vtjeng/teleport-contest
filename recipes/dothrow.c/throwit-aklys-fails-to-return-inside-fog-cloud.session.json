@@ -5,6 +5,8 @@
     {
       "seed": 7400118,
       "datetime": "20420117143000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/dothrow.c/throwit-aklys-fails-to-return-inside-fog-cloud/.nethackrc",
       "nethackrc": "OPTIONS=name:Bede,role:Priest,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time,!tips",
       "moves": "\u0017uncursed aklys\nwimsmsmsmsmsmsmsmsmsmsmsmsmsms\u0007hostile fog cloud\nmsmsmsmsmsmsmsmsmsmsmsmsms til  "
     }

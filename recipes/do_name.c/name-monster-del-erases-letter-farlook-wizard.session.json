@@ -4,6 +4,8 @@
     {
       "seed": 82634,
       "datetime": "20300214120000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/do_name.c/name-monster-del-erases-letter-farlook-wizard/.nethackrc",
       "nethackrc": "OPTIONS=name:Nimue,role:Wizard,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:cat\n",
       "moves": "#name\nm  m.XyzMög\n;m. "
     }

@@ -5,6 +5,8 @@
     {
       "seed": 43050187,
       "datetime": "20530517115900",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/quest.c/v43-quest-nemesis-archeologist-fumes-cfirst/.nethackrc",
       "nethackrc": "OPTIONS=name:V43Fumes,role:Archeologist,race:human,gender:female,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,!acoustics\n",
       "moves": " \u0017wand of death\n\u0007hostile Dark One\nyzjh "
     }

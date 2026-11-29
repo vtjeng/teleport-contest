@@ -4,6 +4,8 @@
     {
       "seed": 660133,
       "datetime": "20250720050607",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/display.c/rogue-level-no-colour-roguesymset-valid-then-unknown/.nethackrc",
       "nethackrc": "OPTIONS=name:Ylva,role:Valkyrie,race:dwarf,gender:female,align:lawful\nOPTIONS=playmode:debug,!legacy,!tutorial,!autopickup,color\nOPTIONS=roguesymset:RogueEpyx\nOPTIONS=roguesymset:whatever\n",
       "moves": "\r\u001616\n\u0006shk:s"
     }

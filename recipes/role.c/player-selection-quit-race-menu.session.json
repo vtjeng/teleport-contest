@@ -5,6 +5,8 @@
     {
       "seed": 4719330,
       "datetime": "20270111074500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/role.c/player-selection-quit-race-menu/.nethackrc",
       "nethackrc": "OPTIONS=name:Cassia,role:wizard,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
       "moves": "n\u001b"
     }

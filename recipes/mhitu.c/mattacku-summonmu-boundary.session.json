@@ -5,6 +5,8 @@
     {
       "seed": 7710601,
       "datetime": "20270318143000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mhitu.c/mattacku-summonmu-boundary/.nethackrc",
       "nethackrc": "OPTIONS=name:SummonBoundary,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!acoustics\n",
       "moves": " #wizgenesis\nwererat\n."
     }

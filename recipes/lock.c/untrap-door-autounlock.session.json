@@ -5,6 +5,8 @@
     {
       "seed": 1442907,
       "datetime": "20580409103011",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/lock.c/untrap-door-autounlock/.nethackrc",
       "nethackrc": "OPTIONS=name:Untrap1442907,role:Ranger,race:human,gender:male,align:chaotic,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen,time\nOPTIONS=autounlock:untrap\n",
       "moves": " hh\u0017locked trapped door\n l\u0017uncursed skeleton key\n  aghy y      ."
     }

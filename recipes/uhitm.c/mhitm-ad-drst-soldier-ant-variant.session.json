@@ -5,6 +5,8 @@
     {
       "seed": 662234,
       "datetime": "20360918122334",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/mhitm-ad-drst-soldier-ant-variant/.nethackrc",
       "nethackrc": "OPTIONS=name:VenomVariant,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!acoustics,!safe_wait\n",
       "moves": " \u0007soldier ant\n. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . "
     }

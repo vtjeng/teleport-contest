@@ -5,6 +5,8 @@
     {
       "seed": 51207408,
       "datetime": "20260214093000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/vault.c/strained-gnome-guard-move-along/.nethackrc",
       "nethackrc": "OPTIONS=name:Tarsus,role:Monk,race:human,gender:female,align:lawful\nOPTIONS=playmode:debug,!legacy,!tutorial,!autopickup,!splash_screen,pettype:none,time\n",
       "moves": "\u0014  LJjjjj. \u0017heavy iron ball\n#polyself\ngnome\n 60s Tarsus\nssss"
     }

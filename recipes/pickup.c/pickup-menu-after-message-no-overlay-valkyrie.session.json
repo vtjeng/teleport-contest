@@ -4,6 +4,8 @@
     {
       "seed": 32468,
       "datetime": "20300101010100",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/pickup.c/pickup-menu-after-message-no-overlay-valkyrie/.nethackrc",
       "nethackrc": "OPTIONS=name:Gudrun,role:Valkyrie,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,!menu_overlay,pettype:none\n",
       "moves": "dbdd,b\ni "
     }

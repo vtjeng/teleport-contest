@@ -4,6 +4,8 @@
     {
       "seed": 918273,
       "datetime": "20240709161500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/getline.c/getlin-high-input-bytes/.nethackrc",
       "nethackrc": "OPTIONS=name:Tomoe,role:Samurai,race:human,gender:female,align:lawful,pettype:none,!legacy,!tutorial,!splash_screen,!tips,!autopickup\n",
       "moves": "E- Nöé\n: "
     }

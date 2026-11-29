@@ -4,6 +4,8 @@
     {
       "seed": 9306404,
       "datetime": "20300102030405",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/mhitm-ad-curs-gremlin-monster-hero-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:CurseProbe,role:Wizard,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!acoustics,!safe_wait\n",
       "moves": " #wizgenesis\nhostile gremlin\n. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . "
     }

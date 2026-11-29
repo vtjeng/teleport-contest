@@ -5,18 +5,24 @@
     {
       "seed": 27730913,
       "datetime": "20460909051500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/unixmain.c/kept-save-restored-twice/.nethackrc",
       "nethackrc": "OPTIONS=name:Rosalind,role:Ranger,race:gnome,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!autopickup\n",
       "moves": " lljj4sSy"
     },
     {
       "seed": 27730919,
       "datetime": "20460910051500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/unixmain.c/kept-save-restored-twice/.nethackrc",
       "nethackrc": "OPTIONS=name:Rosalind,role:Ranger,race:gnome,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!autopickup\n",
       "moves": " y kkhh2s"
     },
     {
       "seed": 27730921,
       "datetime": "20460911051500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/unixmain.c/kept-save-restored-twice/.nethackrc",
       "nethackrc": "OPTIONS=name:Rosalind,role:Ranger,race:gnome,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!autopickup\nOPTIONS=time,showexp\n",
       "moves": " n\u0010\u0010jj"
     }

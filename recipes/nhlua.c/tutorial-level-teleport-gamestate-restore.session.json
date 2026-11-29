@@ -4,6 +4,8 @@
     {
       "seed": 84217,
       "datetime": "20340930110500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/nhlua.c/tutorial-level-teleport-gamestate-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:Brynja,role:Valkyrie,race:dwarf,gender:female,align:lawful\nOPTIONS=!legacy,!splash_screen,playmode:debug,pettype:none,time\n",
       "moves": " y   5s\u0016?\na i s"
     }

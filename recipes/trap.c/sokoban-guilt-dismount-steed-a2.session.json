@@ -4,6 +4,8 @@
   "segments": [{
     "seed": 76832105,
     "datetime": "20590102120000",
+    "tzOffset": 300,
+    "configfile_path": "/tmp/nhrc/recipes/trap.c/sokoban-guilt-dismount-steed-a2/.nethackrc",
     "nethackrc": "OPTIONS=name:SteedGuilt,role:Wizard,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!safe_wait,pettype:none\n",
     "moves": "  #wizlevelport\n?\n>B\n   \u0017boulder\n#wizgenesis\nsaddled tame horse\n#ride\nnyk#polyself\nstone giant\n\n#conduct\n"
   }]

@@ -5,6 +5,8 @@
     {
       "seed": 9600622,
       "datetime": "20341223134000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/acid-damage-passivemm-acid-blob-conflict/.nethackrc",
       "nethackrc": "OPTIONS=name:AcidPair,role:Wizard,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!autopickup,!acoustics,!safe_wait\n",
       "moves": "#levelchange\n30\n                              #wizintrinsic\n>>h\n #wizgenesis\nhostile acid blob\n #wizgenesis\nhostile dwarf\n . . . . . . . . . ."
     }

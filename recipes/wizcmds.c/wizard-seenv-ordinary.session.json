@@ -5,6 +5,8 @@
     {
       "seed": 16040011,
       "datetime": "20521018130000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wizcmds.c/wizard-seenv-ordinary/.nethackrc",
       "nethackrc": "OPTIONS=name:Seenv16040011,role:Barbarian,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "  .#wizseenv\n l#wizseenv\n "
     }

@@ -5,6 +5,8 @@
     {
       "seed": 78122127,
       "datetime": "20961006113500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/display.c/b122-underwater-adjacent-move/.nethackrc",
       "nethackrc": "OPTIONS=name:QuietWater,role:Wizard,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": " #wizintrinsic\n>g\n \u0017pool\nh\u0017pool\nm.       l"
     }

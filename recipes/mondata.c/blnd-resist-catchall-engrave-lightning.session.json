@@ -5,6 +5,8 @@
     {
       "seed": 5150,
       "datetime": "20330914093000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mondata.c/blnd-resist-catchall-engrave-lightning/.nethackrc",
       "nethackrc": "OPTIONS=name:Etcher,role:Archeologist,race:dwarf,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug,!autopickup\n",
       "moves": "#wizintrinsic\n>r\n\n\u0017wand of lightning\nEi  x\n  "
     }

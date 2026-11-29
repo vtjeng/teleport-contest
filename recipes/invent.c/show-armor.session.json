@@ -3,6 +3,8 @@
   "segments": [{
     "seed": 450180,
     "datetime": "20310405060715",
+    "tzOffset": 240,
+    "configfile_path": "/tmp/nhrc/recipes/invent.c/show-armor/.nethackrc",
     "nethackrc": "OPTIONS=name:ArmorReporter,role:Monk,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!acoustics\n",
     "moves": ".[",
     "comment": "Reaches invent.c noarmor() through #seearmor."

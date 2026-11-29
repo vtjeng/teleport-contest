@@ -5,6 +5,8 @@
     {
       "seed": 7731409,
       "datetime": "20310807220314",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/othropt-abbreviated-names-in-config/.nethackrc",
       "nethackrc": "OPTIONS=name:Bindra,role:Wizard,race:elf,gender:male,align:chaotic,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\nOPTIONS=bind,menu colo:x,status highlight\n",
       "moves": "s"
     }

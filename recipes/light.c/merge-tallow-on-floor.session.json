@@ -5,6 +5,8 @@
     {
       "seed": 13827019,
       "datetime": "20841123160500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/light.c/merge-tallow-on-floor/.nethackrc",
       "nethackrc": "OPTIONS=name:CandleField,role:Samurai,race:human,gender:female,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": " \u00178 uncursed tallow candles\nafdf\u0017uncursed tallow candle\nagdg"
     }

@@ -4,6 +4,8 @@
     {
       "seed": 66324,
       "datetime": "20271020081500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/iactions.c/itemaction-helmet-gloves-eat-noverbose-knight/.nethackrc",
       "nethackrc": "OPTIONS=name:Perceval,role:Knight,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!verbose\n",
       "moves": "idTifTigeifW"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 71239017,
       "datetime": "20281101123456",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/potion.c/see-invisible-blessed-intrinsic-b42/.nethackrc",
       "nethackrc": "OPTIONS=name:B42Seer,role:Wizard,race:gnome,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none\n",
       "moves": " \u0017blessed potion of see invisible\nqo \n"
     }

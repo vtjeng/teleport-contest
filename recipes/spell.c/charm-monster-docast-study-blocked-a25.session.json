@@ -5,6 +5,8 @@
     {
       "seed": 512072094,
       "datetime": "20270818121500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/spell.c/charm-monster-docast-study-blocked-a25/.nethackrc",
       "nethackrc": "OPTIONS=name:CharmDocast,role:Wizard,race:human,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none\n",
       "moves": " #wizwish\nblessed spellbook of charm monster\nro. . . . . . . . . . . . #wizgenesis\nhostile newt\nZc"
     }

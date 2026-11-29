@@ -5,6 +5,8 @@
     {
       "seed": 551821,
       "datetime": "20541120163000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/hack.c/swap-with-pet-on-plane-of-air/.nethackrc",
       "nethackrc": "OPTIONS=name:Skyward,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug,pettype:cat,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,!tips\n",
       "moves": " #wizwish\nring of levitation\n Per #wizlevelport\n?\n>>M      nothing\n k j "
     }

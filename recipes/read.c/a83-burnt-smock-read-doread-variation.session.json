@@ -5,6 +5,8 @@
     {
       "seed": 87242027,
       "datetime": "20460317112000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/read.c/a83-burnt-smock-read-doread-variation/.nethackrc",
       "nethackrc": "OPTIONS=name:BurntSmockProbe,role:Wizard,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen\n",
       "moves": "\u0017burnt alchemy smock\nro"
     }

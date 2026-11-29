@@ -4,6 +4,8 @@
     {
       "seed": 912363,
       "datetime": "20380422110912",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mcastu.c/lich-spell-order-variation/.nethackrc",
       "nethackrc": "OPTIONS=name:SpellOrderVariation,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!acoustics\n",
       "moves": " #wizintrinsic\ni\n #wizgenesis\nmaster lich\nm. m. m. m. m."
     }

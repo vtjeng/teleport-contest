@@ -5,6 +5,8 @@
     {
       "seed": 159372846,
       "datetime": "20211224170052",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/statuslines-two-three-same-blind-optionsfull/.nethackrc",
       "nethackrc": "OPTIONS=name:Corvin,role:Archeologist,race:dwarf,gender:male,align:lawful,playmode:debug,!legacy,!tutorial,pettype:none,!autopickup\nOPTIONS=terrainstatus,statuslines:2\n",
       "moves": "\u0017blindfold\nPi#optionsfull\n:statuslines\n\n3\n\u001bs#optionsfull\n:statuslines\n\n3\n\u001bs:\n\ns"
     }

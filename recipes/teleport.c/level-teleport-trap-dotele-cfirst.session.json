@@ -5,6 +5,8 @@
     {
       "seed": 47101919,
       "datetime": "20550823104911",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/teleport.c/level-teleport-trap-dotele-cfirst/.nethackrc",
       "nethackrc": "OPTIONS=name:LevelCommandProbe,role:Wizard,race:human,gender:female,align:neutral,playmode:debug,pettype:none\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!acoustics\n",
       "moves": " #wizmap\nl#wizwish\nlevel teleporter\n#wizmap\n#teleport\ny 2\n "
     }

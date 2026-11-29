@@ -5,6 +5,8 @@
   {
    "seed": 8822013,
    "datetime": "20450721090000",
+   "tzOffset": 240,
+   "configfile_path": "/tmp/nhrc/recipes/read.c/create_particular_parse-count-past-2-to-the-32-makes-two-newts/.nethackrc",
    "nethackrc": "OPTIONS=name:Census,role:Priest,race:human,gender:female,align:neutral\nOPTIONS=playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup\n",
    "moves": " \u00074294967298 newts\n"
   }

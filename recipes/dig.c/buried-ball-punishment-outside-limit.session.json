@@ -5,6 +5,8 @@
     {
       "seed": 1430807,
       "datetime": "20531118094713",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/dig.c/buried-ball-punishment-outside-limit/.nethackrc",
       "nethackrc": "OPTIONS=name:FreeBall1430801,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": "  l\u0017uncursed scroll of punishment\nrf    #wizbury\n  \u0017uncursed wand of digging\nzg>        "
     }

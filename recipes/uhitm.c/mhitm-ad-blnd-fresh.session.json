@@ -5,6 +5,8 @@
     {
       "seed": 9654321,
       "datetime": "20330714112233",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/mhitm-ad-blnd-fresh/.nethackrc",
       "nethackrc": "OPTIONS=name:BlindProbe,role:Monk,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!acoustics,rest_on_space,!safe_wait\n",
       "moves": " \u0007raven\nj "
     }

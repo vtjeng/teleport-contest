@@ -5,6 +5,8 @@
     {
       "seed": 1502912,
       "datetime": "20590723123941",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/do_wear.c/eyewear-nymph-forced-removal/.nethackrc",
       "nethackrc": "OPTIONS=name:EyewearCaller,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips\nOPTIONS=playmode:debug,pettype:none,!acoustics,!autopickup,!safe_wait\n",
       "moves": "   T    w-    da    db    dc    dd    \u0017uncursed blindfold\nPf    \u0017uncursed tin whistle\n    \u0007hostile water nymph\n    ag    .    .    .    .    .    .    .    .    .    .    .    .    .    .    ."
     }

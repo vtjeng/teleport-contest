@@ -5,6 +5,8 @@
     {
       "seed": 79041004,
       "datetime": "20410316091530",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/detect.c/clairvoyance-spell-wizcast-wizard-expert-c79/.nethackrc",
       "nethackrc": "OPTIONS=name:C79Expert,role:Wizard,race:human,gender=male,align=neutral,playmode=debug,!legacy,!tutorial,!splash_screen,showexp,time,pettype:none,!autopickup\n",
       "moves": " #wizcast\nt\u001b"
     }

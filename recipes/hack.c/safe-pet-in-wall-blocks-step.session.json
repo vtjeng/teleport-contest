@@ -5,6 +5,8 @@
     {
       "seed": 9920010,
       "datetime": "20370715203000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/hack.c/safe-pet-in-wall-blocks-step/.nethackrc",
       "nethackrc": "OPTIONS=name:WallPet,role:Archeologist,race:dwarf,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": " \u0007tame xorn\nys"
     }

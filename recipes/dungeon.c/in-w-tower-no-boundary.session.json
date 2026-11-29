@@ -5,6 +5,8 @@
     {
       "seed": 64402871,
       "datetime": "20480713211044",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dungeon.c/in-w-tower-no-boundary/.nethackrc",
       "nethackrc": "OPTIONS=name:Towerless,role:Wizard,race:elf,gender:male,align:chaotic,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "  #wizlevelport\n?\np    #wizloaddes\nminefill\n   #wizmakemap\n    "
     }

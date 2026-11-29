@@ -4,6 +4,8 @@
     {
       "seed": 10456,
       "datetime": "20280911170000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/pickup.c/objsyms-both-red-inverse-drop-multipage-wizard/.nethackrc",
       "nethackrc": "OPTIONS=name:Petrel,role:Wizard,race:elf,gender:female,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,menu_objsyms:both,menu_headings:red&inverse\n",
       "moves": "Da\n><>\u001b"
     }

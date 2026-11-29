@@ -5,6 +5,8 @@
     {
       "seed": 1462941,
       "datetime": "20910617121314",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dokick.c/kick-context-menu-natural-door/.nethackrc",
       "nethackrc": "OPTIONS=name:KickFamily,role:Valkyrie,race:human,gender:female,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips,!verbose,!autopickup,!acoustics,!debug_mongen,pettype:none\n",
       "moves": " hhhhhhhhhj#therecmdmenu\nhc     ."
     }

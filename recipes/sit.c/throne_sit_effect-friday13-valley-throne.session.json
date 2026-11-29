@@ -5,6 +5,8 @@
     {
       "seed": 3318807,
       "datetime": "20371113220500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/sit.c/throne_sit_effect-friday13-valley-throne/.nethackrc",
       "nethackrc": "OPTIONS=name:Regent,role:Priest,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time\n",
       "moves": " \u0017throne\n#sit\n#sit\n 6\n nothing\n#sit\n#sit\n#sit\n#sit\n \u001b\u001b#sit\n 6\n \u001bhhh#polyself\ngray ooze\n h\u0017throne\n#sit\n 10\n\u0016?\nk   \u0017throne\n#sit\n \u001b\u001b#sit\n  #sit\n \u001b#sit\n \u001b #sit\n #sit\n 10\n  \u001b"
     }

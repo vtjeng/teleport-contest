@@ -5,6 +5,8 @@
     {
       "seed": 77310452,
       "datetime": "20480305141522",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/portal-nowhere-hero-jingle-overview/.nethackrc",
       "nethackrc": "OPTIONS=name:Porter,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!tips\n",
       "moves": "\u0017wooden flute\naey#wizloadlua\ntut-1\n\u0014 LLlllk.  jy       s\u000f "
     }

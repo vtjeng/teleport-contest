@@ -5,12 +5,16 @@
     {
       "seed": 77301954,
       "datetime": "20330826113000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/rest-on-space-unbound-by-rc-saved-flag-on/.nethackrc",
       "nethackrc": "OPTIONS=name:Odalric,role:Priest,race:human,gender:male,align:neutral,!legacy,!tutorial,!autopickup,pettype:none\nOPTIONS=time,rest_on_space\n",
       "moves": "  3sSy"
     },
     {
       "seed": 77301960,
       "datetime": "20330827050500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/rest-on-space-unbound-by-rc-saved-flag-on/.nethackrc",
       "nethackrc": "OPTIONS=name:Odalric,role:Priest,race:human,gender:male,align:neutral,!legacy,!tutorial,!autopickup,pettype:none\nOPTIONS=time,!rest_on_space\n",
       "moves": "  &  s"
     }

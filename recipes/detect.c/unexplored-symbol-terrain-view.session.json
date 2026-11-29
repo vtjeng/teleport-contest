@@ -5,6 +5,8 @@
     {
       "seed": 4418093,
       "datetime": "20290611201500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/detect.c/unexplored-symbol-terrain-view/.nethackrc",
       "nethackrc": "OPTIONS=name:Toru,role:Samurai,race:human,gender:male,align:lawful,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\nSYMBOLS=S_unexplored:x\n",
       "moves": " #terrain\na\u001b\u001b"
     }

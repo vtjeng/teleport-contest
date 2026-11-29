@@ -5,6 +5,8 @@
     {
       "seed": 72014531,
       "datetime": "20550718131941",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/Tou-strt.lua/tou-strt-male-arrival-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:Toumale,role:Tourist,race:human,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": ".#wizlevelport\n?\n>y    #wizmap\n   "
     }

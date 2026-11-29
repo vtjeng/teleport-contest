@@ -5,6 +5,8 @@
     {
       "seed": 8300051,
       "datetime": "20350711141500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/zap.c/backfire-death-no-useupall-after-done/.nethackrc",
       "nethackrc": "OPTIONS=name:BackfireRogue,role:Rogue,race:human,gender:female,align:chaotic,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": "s\u0017cursed wand of light\nzg  yqn"
     }

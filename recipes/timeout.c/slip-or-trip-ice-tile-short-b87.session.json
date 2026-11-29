@@ -5,6 +5,8 @@
     {
       "seed": 712387,
       "datetime": "20520322113000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/timeout.c/slip-or-trip-ice-tile-short-b87/.nethackrc",
       "nethackrc": "OPTIONS=name:B87IceShort,role:Monk,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!acoustics,!autopickup,!debug_mongen\n",
       "moves": " #wizwish\nice\nl"
     }

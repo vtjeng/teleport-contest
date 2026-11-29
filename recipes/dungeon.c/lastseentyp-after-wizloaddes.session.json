@@ -5,6 +5,8 @@
     {
       "seed": 38870245,
       "datetime": "20570119140911",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/dungeon.c/lastseentyp-after-wizloaddes/.nethackrc",
       "nethackrc": "OPTIONS=name:Memory,role:Ranger,race:elf,gender:female,align:chaotic,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": "  #wizloaddes\nsoko4-1\n   #terrain\nb    "
     }

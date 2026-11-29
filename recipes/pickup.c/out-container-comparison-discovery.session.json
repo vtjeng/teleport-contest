@@ -5,6 +5,8 @@
     {
       "seed": 66204417,
       "datetime": "20230722143000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/pickup.c/out-container-comparison-discovery/.nethackrc",
       "nethackrc": "OPTIONS=name:Sigrun,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!autopickup,pettype:none\n",
       "moves": "\u0017sack\nafsd\u0017food ration\nafoa\n "
     }

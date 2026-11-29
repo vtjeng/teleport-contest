@@ -4,6 +4,8 @@
     {
       "seed": 47047219,
       "datetime": "20591011131415",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wizard.c/wizdeadorgone-live-level-replacement-cfirst-c1/.nethackrc",
       "nethackrc": "OPTIONS=name:C47Live,role:Wizard,race:human,gender:male,align:chaotic,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "#wizgenesis\nhostile Wizard of Yendor\ny#wizmakemap\n",
       "recorderIsDst": true

@@ -5,6 +5,8 @@
     {
       "seed": 9930006,
       "datetime": "20380302114500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/apply.c/mounted-set-beartrap-drops/.nethackrc",
       "nethackrc": "OPTIONS=name:TrapRider,role:Samurai,race:human,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": " \u0007tame saddled pony\n#ride\nyy\u001b\u0017uncursed beartrap\nag y:"
     }

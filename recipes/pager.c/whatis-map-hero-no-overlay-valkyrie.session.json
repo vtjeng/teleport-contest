@@ -4,6 +4,8 @@
     {
       "seed": 13579,
       "datetime": "20290817113000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/pager.c/whatis-map-hero-no-overlay-valkyrie/.nethackrc",
       "nethackrc": "OPTIONS=name:Thyra,role:Valkyrie,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,!menu_overlay,pettype:none\n",
       "moves": "//   .  "
     }

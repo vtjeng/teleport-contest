@@ -5,6 +5,8 @@
     {
       "seed": 10875932,
       "datetime": "20540620123000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/b110-mindflayer-monster-to-monster-wolf-cfirst/.nethackrc",
       "nethackrc": "OPTIONS=name:BrainPairProbe2,role:Wizard,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!autopickup,!acoustics,!safe_wait\n",
       "moves": " #levelchange\n30\n                             #wizintrinsic\n>>h\n #wizgenesis\n3 hostile wolf\n#wizgenesis\nhostile mind flayer\n.. "
     }

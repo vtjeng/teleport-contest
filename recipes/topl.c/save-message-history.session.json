@@ -5,6 +5,8 @@
     {
       "seed": 17471068,
       "datetime": "20640520102133",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/topl.c/save-message-history/.nethackrc",
       "nethackrc": "OPTIONS=name:HistorySave,role:Tourist,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "#save\ny ",
       "recorderIsDst": true

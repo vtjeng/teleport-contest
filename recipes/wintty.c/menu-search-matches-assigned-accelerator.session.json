@@ -5,6 +5,8 @@
     {
       "seed": 48213907,
       "datetime": "20231104214530",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wintty.c/menu-search-matches-assigned-accelerator/.nethackrc",
       "nethackrc": "OPTIONS=name:Peregrin,role:Healer,race:gnome,gender:male,align:neutral,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": " O:a - \nkiwi\n:j - c\n\u001bi\u001b"
     }

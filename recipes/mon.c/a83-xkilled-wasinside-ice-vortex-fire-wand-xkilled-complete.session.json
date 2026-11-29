@@ -5,6 +5,8 @@
     {
       "seed": 77482063,
       "datetime": "20261002210000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mon.c/a83-xkilled-wasinside-ice-vortex-fire-wand-xkilled-complete/.nethackrc",
       "nethackrc": "OPTIONS=name:A83SwallowedFire,role:Wizard,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!acoustics,!safe_wait\nOPTIONS=pettype:none,time\n",
       "moves": ". \u0017wand of fire\n#wizgenesis\n1 hostile ice vortex\n.. z?oh  "
     }

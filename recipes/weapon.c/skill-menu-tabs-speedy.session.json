@@ -5,6 +5,8 @@
     {
       "seed": 17160084,
       "datetime": "20591216151500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/weapon.c/skill-menu-tabs-speedy/.nethackrc",
       "nethackrc": "OPTIONS=name:Tabs171speedy,role:Knight,race:human,gender:male,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,menu_tab_sep,!debug_mongen\n",
       "moves": "  #enhance\ny\u001b "
     }

@@ -5,6 +5,8 @@
     {
       "seed": 7740318,
       "datetime": "20480203154500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/pickup.c/loot-menu-escape-beside-pet/.nethackrc",
       "nethackrc": "OPTIONS=name:Lootless,role:Wizard,race:elf,gender:female,align:chaotic,playmode:debug,pettype:cat\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup\n",
       "moves": "\u0017sack\n\u0017large box\n dpdq#loot\na\u001b#loot\n\u001b"
     }

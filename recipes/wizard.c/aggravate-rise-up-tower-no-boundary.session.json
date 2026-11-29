@@ -5,6 +5,8 @@
     {
       "seed": 803316475,
       "datetime": "20220227084512",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/wizard.c/aggravate-rise-up-tower-no-boundary/.nethackrc",
       "nethackrc": "OPTIONS=name:Ceilingward,role:Priest,race:human,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "  #wizlevelport\n?\nq #wizloaddes\noracle\n   \u0017cursed potion of invisibility\n\u0017cursed potion of gain level\nqj                            qk      \u001b  "
     }

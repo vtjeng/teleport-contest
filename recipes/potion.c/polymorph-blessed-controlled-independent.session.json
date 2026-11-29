@@ -5,6 +5,8 @@
     {
       "seed": 9304147,
       "datetime": "20380422113729",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/potion.c/polymorph-blessed-controlled-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:PolymorphBene,role:Wizard,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen\n",
       "moves": "\u0017ring of polymorph control\n\u0017blessed potion of polymorph\nPorqp giant rat\n"
     }

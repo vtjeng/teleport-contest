@@ -4,6 +4,8 @@
     {
       "seed": 41155,
       "datetime": "20450809090909",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dog.c/migrate-leashed-pet-pulls-free/.nethackrc",
       "nethackrc": "OPTIONS=name:Rover,role:Caveman,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:dog,playmode:debug,suppress_alert:3.7.0,!autopickup\n",
       "moves": "\u0017leash\nafk#migratemons\n\n-1\ns"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 3358816,
       "datetime": "20261212101000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/wintty.c/status-row3-condition-appears-disappears-lev/.nethackrc",
       "nethackrc": "OPTIONS=name:Griet,role:Knight,race:human,gender:female,align:lawful\nOPTIONS=playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!tips\nOPTIONS=weaponstatus,armorstatus,terrainstatus,statuslines:3\n",
       "moves": "\u0017uncursed ring of levitation\n\u0017uncursed blindfold\nPiri\u001bsPji\u001bO\u001bRisi\u001bRi\u001bs"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 5538207,
       "datetime": "20460611132209",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/preselected-menus-clear-own-selector-escape/.nethackrc",
       "nethackrc": "OPTIONS=name:Wenna,role:Priest,race:human,gender:female,align:lawful,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,query_menu\n",
       "moves": "#optionsfull\n:menustyle\n\n-\n#optionsfull\n:msg_window\n\ns#optionsfull\n:sortloot\n\n\u001b#optionsfull\n:whatis_coord\n\n\n#optionsfull\n:whatis_filter\n\n\n#optionsfull\n:whatis_coord\n\nm#optionsfull\n:whatis_filter\n\na#pray\nn#pray\n\n#optionsfull\n>>>>>>\u001bs"
     }

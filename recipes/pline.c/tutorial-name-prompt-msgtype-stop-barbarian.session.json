@@ -4,6 +4,8 @@
     {
       "seed": 58146,
       "datetime": "20280808180000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/pline.c/tutorial-name-prompt-msgtype-stop-barbarian/.nethackrc",
       "nethackrc": "OPTIONS=role:Barbarian,race:orc,gender:female,align:chaotic\nOPTIONS=!legacy,!splash_screen,pettype:none\nMSGTYPE=stop \"Entering the tutorial.\"\n",
       "moves": "Urga\n y    hhhy    "
     }

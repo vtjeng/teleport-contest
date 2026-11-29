@@ -5,6 +5,8 @@
     {
       "seed": 2770417,
       "datetime": "20370522174500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dig.c/dig-fumbling-rider-welded-pick/.nethackrc",
       "nethackrc": "OPTIONS=name:Gareth,role:Knight,race:human,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!tips,time\n",
       "moves": "\u001b\u0017uncursed fumble boots\n  \u0017cursed pick-axe\n  db  Wi  #ride\nly  aj k  ajk  ajk  "
     }

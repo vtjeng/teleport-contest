@@ -5,6 +5,8 @@
     {
       "seed": 5118276,
       "datetime": "20410502190000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mkmaze.c/wizloaddes-on-water-keeps-bubbles/.nethackrc",
       "nethackrc": "OPTIONS=name:Bubbler,role:Valkyrie,race:dwarf,gender:female,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": "\u001b\u0016?\n>>K\u001b\u001bnothing\n\u001b\u001b#wizloaddes\nminefill\n\u001b\u001b5s\u001b"
     }

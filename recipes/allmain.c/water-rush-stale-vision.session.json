@@ -5,6 +5,8 @@
     {
       "seed": 6620415,
       "datetime": "20301207101500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/allmain.c/water-rush-stale-vision/.nethackrc",
       "nethackrc": "OPTIONS=name:Wade,role:Valkyrie,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,playmode:debug\nOPTIONS=!autopickup,time\n",
       "moves": "\u0016?\n>>K\u001b\u001b\u001bL\u001b\u001b\u001bH\u001b\u001b\u001b"
     }

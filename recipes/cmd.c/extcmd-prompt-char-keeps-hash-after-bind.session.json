@@ -5,6 +5,8 @@
     {
       "seed": 61804417,
       "datetime": "20410922101500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/extcmd-prompt-char-keeps-hash-after-bind/.nethackrc",
       "nethackrc": "OPTIONS=name:Odalys,role:Archeologist,race:gnome,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\nBIND=!:#\n",
       "moves": " !pr\u001b\u001b#pr\u001b\u001bi"
     }

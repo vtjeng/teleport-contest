@@ -5,6 +5,8 @@
   {
    "seed": 15083,
    "datetime": "20130910120000",
+   "tzOffset": 240,
+   "configfile_path": "/tmp/nhrc/recipes/getline.c/text-window-escape-arms-ctrl-a-reversed/.nethackrc",
    "nethackrc": "OPTIONS=name:Brunhoff,role:Barbarian,race:orc,gender:male,align:chaotic\nOPTIONS=!autopickup,!legacy,!tutorial,pushweapon,showexp,time,color,lit_corridor\nOPTIONS=suppress_alert:3.3.1\nOPTIONS=msg_window:reversed\n",
    "moves": "E-\u001b\u001b\\\u0010\u0001\u001b\u0010 \\\u0001 \u001b  "
   }

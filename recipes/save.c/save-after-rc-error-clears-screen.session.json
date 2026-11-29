@@ -5,6 +5,8 @@
     {
       "seed": 5583012,
       "datetime": "20360119143000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/save.c/save-after-rc-error-clears-screen/.nethackrc",
       "nethackrc": "OPTIONS=name:Twice,role:Samurai,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,verbose,!verbose\n",
       "moves": "\n Sy"
     }

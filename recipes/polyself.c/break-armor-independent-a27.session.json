@@ -5,6 +5,8 @@
     {
       "seed": 8302701,
       "datetime": "20310421091500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/polyself.c/break-armor-independent-a27/.nethackrc",
       "nethackrc": "OPTIONS=name:Armorform,role:Knight,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug\n",
       "moves": " #polyself\nbrown mold\n      "
     }

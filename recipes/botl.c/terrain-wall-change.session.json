@@ -4,6 +4,8 @@
     {
       "seed": 61822141,
       "datetime": "20470605143000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/botl.c/terrain-wall-change/.nethackrc",
       "nethackrc": "OPTIONS=name:Ilse,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,color,terrainstatus,statushilites:2\nOPTIONS=hilite_status:terrain/changed/red\n",
       "moves": " #polyself\nxorn\nhjjjlllllllllll"
     }

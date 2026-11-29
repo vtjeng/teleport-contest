@@ -5,6 +5,8 @@
     {
       "seed": 4418263,
       "datetime": "20270119203300",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/botl.c/hilite-status-names-keep-control-whitespace/.nethackrc",
       "nethackrc": "OPTIONS=name:Ilse,role:Healer,race:gnome,gender:female,align:neutral,!legacy,!tutorial,!splash_screen,!autopickup\nOPTIONS=hilite_status:\tgold\t/always/yellow\nOPTIONS=hilite_status:Hit_Points/always/green&bold\nOPTIONS=hilite_status:Experience-Points/always/cyan\nOPTIONS=hilite_status:condition/deaf\f+blind/red\nOPTIONS=hilite_status:condition/Food-Pois/magenta\n",
       "moves": "\n\ns"
     }

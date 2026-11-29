@@ -5,18 +5,24 @@
     {
       "seed": 51927733,
       "datetime": "20410322093015",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/save.c/old-save-file-kept-then-overwritten/.nethackrc",
       "nethackrc": "OPTIONS=name:Brenna,role:Valkyrie,race:dwarf,gender:female,align:lawful,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,time\n",
       "moves": "\nssSy"
     },
     {
       "seed": 51927733,
       "datetime": "20410322093015",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/save.c/old-save-file-kept-then-overwritten/.nethackrc",
       "nethackrc": "OPTIONS=name:Brenna,role:Valkyrie,race:dwarf,gender:female,align:lawful,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,time\n",
       "moves": "\nysSy n\u0010\u0010\u0010sSy y"
     },
     {
       "seed": 51927733,
       "datetime": "20410322093015",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/save.c/old-save-file-kept-then-overwritten/.nethackrc",
       "nethackrc": "OPTIONS=name:Brenna,role:Valkyrie,race:dwarf,gender:female,align:lawful,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,time\n",
       "moves": "\nn\u0010\u0010\u0010\u0010\u0010s"
     }

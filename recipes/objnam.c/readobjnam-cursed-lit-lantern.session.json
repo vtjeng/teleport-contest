@@ -4,6 +4,8 @@
     {
       "seed": 8562112,
       "datetime": "20261002101500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/objnam.c/readobjnam-cursed-lit-lantern/.nethackrc",
       "nethackrc": "OPTIONS=name:CurseLit,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug\n",
       "moves": "\u0017cursed lit brass lantern\n."
     }

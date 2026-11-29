@@ -4,6 +4,8 @@
     {
       "seed": 559302,
       "datetime": "20271118220433",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/acid-splash-kills-hero/.nethackrc",
       "nethackrc": "OPTIONS=name:Splashed,role:Tourist,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,playmode:debug,!autopickup,!tips\n",
       "moves": " \u0007ochre jelly\n\u001bFuFuFuFuFuFuFu  yq "
     }

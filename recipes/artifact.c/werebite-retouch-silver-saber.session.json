@@ -5,6 +5,8 @@
     {
       "seed": 77310452,
       "datetime": "20710604143000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/artifact.c/werebite-retouch-silver-saber/.nethackrc",
       "nethackrc": "OPTIONS=name:Hrefna,role:Valkyrie,race:human,gender:female,align:lawful,playmode:debug,pettype:none\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
       "moves": "\u0017blessed silver saber\nwe\u0007hostile werejackal\nms\u001bms\u001bms\u001bms\u001bms\u001bms\u001bms\u001bms\u001bms\u001bms\u001bms\u001bms\u001bms\u001bms\u001bms\u001bms\u001bms\u001bms\u001bms\u001bms\u001bms\u001bms\u001bms\u001bms\u001bms\u001bms\u001bms\u001bms\u001bms\u001bms\u001bms\u001bms\u001bms\u001bms\u001bms\u001bms\u001bms\u001bms\u001bms\u001bms\u001b"
     }

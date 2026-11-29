@@ -5,6 +5,8 @@
     {
       "seed": 19336117,
       "datetime": "20571108123045",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/Ran-strt.lua/start-human-arrival/.nethackrc",
       "nethackrc": "OPTIONS=name:ForestSiege,role:Ranger,race:human,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "   #wizlevelport\n?\n>y                #wizmap\n                "
     }

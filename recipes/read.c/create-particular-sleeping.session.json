@@ -5,6 +5,8 @@
     {
       "seed": 9631048,
       "datetime": "20340825172133",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/read.c/create-particular-sleeping/.nethackrc",
       "nethackrc": "OPTIONS=name:QualifierProbe,role:Ranger,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug\nOPTIONS=pettype:none,!acoustics,rest_on_space,!safe_wait\n",
       "moves": " \u0007sleeping newt\n"
     }

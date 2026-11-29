@@ -5,6 +5,8 @@
     {
       "seed": 48009123,
       "datetime": "20550823104711",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/hero-level-teleport-trap-walk-cfirst/.nethackrc",
       "nethackrc": "OPTIONS=name:LevelPortValk,role:Valkyrie,race:human,gender:female,align:lawful,playmode:debug,pettype:none\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!acoustics\n",
       "moves": " #wizmap\nl#wizwish\nlevel teleporter\n#wizmap\nhly 2\n "
     }

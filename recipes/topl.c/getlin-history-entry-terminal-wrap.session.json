@@ -4,6 +4,8 @@
     {
       "seed": 3305718,
       "datetime": "20360601190045",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/topl.c/getlin-history-entry-terminal-wrap/.nethackrc",
       "nethackrc": "OPTIONS=name:Hopper,role:Rogue,race:orc,gender:male,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips,!autopickup,pettype:none,playmode:debug\n",
       "moves": "\u0016qzx\nmabcdq\nrst\u0010   \u001b\u001b\u001b"
     }

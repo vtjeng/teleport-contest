@@ -5,6 +5,8 @@
     {
       "seed": 9701162,
       "datetime": "20490417141500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/zap/lava-spore-wand-fatal/.nethackrc",
       "nethackrc": "OPTIONS=name:LavaMoveProbe,role:Wizard,race:human,gender:male,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,!acoustics\nOPTIONS=runmode:teleport\n",
       "moves": " l\u0017uncursed ring of fire resistance\n Pnr\u0017wand of death\n\u0017lava\n hlh\u0007gas spore\nzok  y        "
     }

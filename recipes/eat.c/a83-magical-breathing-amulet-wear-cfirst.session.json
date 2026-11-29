@@ -5,6 +5,8 @@
     {
       "seed": 34918304,
       "datetime": "20261003165000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/eat.c/a83-magical-breathing-amulet-wear-cfirst/.nethackrc",
       "nethackrc": "OPTIONS=name:A83VomitDragon,role:Wizard,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": "\u0017blessed amulet of magical breathing\nP?o"
     }

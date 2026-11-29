@@ -5,6 +5,8 @@
     {
       "seed": 8830124,
       "datetime": "20310603091500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dig.c/dig-down-in-bear-trap-wearing-boots/.nethackrc",
       "nethackrc": "OPTIONS=name:Digger,role:Valkyrie,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!autopickup\n",
       "moves": "#levelchange\n10\n\u001b\u0017uncursed +0 low boots\nWe\u0017uncursed +0 pick-axe\nk\u0017trapped bear trap\njkaf >    "
     }

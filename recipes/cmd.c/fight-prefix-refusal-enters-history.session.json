@@ -4,6 +4,8 @@
     {
       "seed": 2709351,
       "datetime": "20381127203000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/fight-prefix-refusal-enters-history/.nethackrc",
       "nethackrc": "OPTIONS=name:Prefixed,role:Samurai,race:human,gender:female,align:lawful\nOPTIONS=pettype:none,!legacy,!tutorial,!splash_screen,msg_window:reversed\n",
       "moves": " F:\u0010"
     }

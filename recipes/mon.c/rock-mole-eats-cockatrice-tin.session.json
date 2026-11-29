@@ -5,6 +5,8 @@
     {
       "seed": 6620,
       "datetime": "20261101143000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/mon.c/rock-mole-eats-cockatrice-tin/.nethackrc",
       "nethackrc": "OPTIONS=name:Archer,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug\nOPTIONS=pettype:none,!autopickup,!tips\n",
       "moves": " \u0017tin of cockatrice meat\nhhhkdf\u0007rock mole\n\u0014k.s s s s s s s s s s "
     }

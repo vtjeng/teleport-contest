@@ -4,6 +4,8 @@
     {
       "seed": 73901283,
       "datetime": "20360929113600",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/apply.c/magic-whistle-cursed-dog-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:VibrationProbe,role=Wizard,race=human,gender=male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:dog,!autopickup,!acoustics\n",
       "moves": "\u0017cursed magic whistle\nao"
     }

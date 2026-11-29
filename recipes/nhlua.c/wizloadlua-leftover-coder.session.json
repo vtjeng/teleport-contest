@@ -5,6 +5,8 @@
     {
       "seed": 66103379,
       "datetime": "20540908213305",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/nhlua.c/wizloadlua-leftover-coder/.nethackrc",
       "nethackrc": "OPTIONS=name:Leftover,role:Caveman,race:dwarf,gender:female,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": "  #wizloadlua\nsoko4-1\n   #wizloaddes\nminefill\n   ssss"
     }

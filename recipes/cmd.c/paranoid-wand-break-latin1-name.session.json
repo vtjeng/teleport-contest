@@ -5,6 +5,8 @@
     {
       "seed": 27183103,
       "datetime": "20570707140528",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/paranoid-wand-break-latin1-name/.nethackrc",
       "nethackrc": "OPTIONS=name:Brynja,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics,!tips,paranoid_confirmation:wand-break\n",
       "moves": "\u0017wand of striking\n#name\nieéééééééééééééééééééééééééééééé\nae\u001b"
     }

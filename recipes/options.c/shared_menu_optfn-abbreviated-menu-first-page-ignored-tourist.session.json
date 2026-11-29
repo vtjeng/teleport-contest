@@ -5,6 +5,8 @@
     {
       "seed": 23950761,
       "datetime": "20390827155214",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/shared_menu_optfn-abbreviated-menu-first-page-ignored-tourist/.nethackrc",
       "nethackrc": "OPTIONS=name:Osgood,role:Tourist,race:human,gender:male,align:neutral,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\nOPTIONS=menu_first_pa:{\nOPTIONS=menu_last_page:}\n",
       "moves": "\n?l  l"
     }

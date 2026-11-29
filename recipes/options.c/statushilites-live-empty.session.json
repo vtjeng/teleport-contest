@@ -5,6 +5,8 @@
     {
       "seed": 46198720,
       "datetime": "20510829140933",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/statushilites-live-empty/.nethackrc",
       "nethackrc": "OPTIONS=name:Vex,role:Rogue,race:orc,gender:male,align:chaotic,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": " #optionsfull\n:statushilites\n\n\nll"
     }

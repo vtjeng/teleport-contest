@@ -5,6 +5,8 @@
     {
       "seed": 5150302,
       "datetime": "20361002101500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/vault.c/guard-parked-counted-escort/.nethackrc",
       "nethackrc": "OPTIONS=name:Tamsin,role:Samurai,race:human,gender:male,align:lawful,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,!tips\n",
       "moves": "\u0014 Jjjlllllll. 40s Tamsin\rlsskk9l9k9u9l9u      "
     }

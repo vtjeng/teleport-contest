@@ -5,6 +5,8 @@
     {
       "seed": 14228017,
       "datetime": "20530709151617",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wizcmds.c/wizard-smell-golem/.nethackrc",
       "nethackrc": "OPTIONS=name:Smellgolem,role:Barbarian,race:human,gender:male,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug\nOPTIONS=pettype:none,!acoustics,!tips,!verbose\n",
       "moves": " #polyself\npaper golem\n #wizsmell\n  "
     }

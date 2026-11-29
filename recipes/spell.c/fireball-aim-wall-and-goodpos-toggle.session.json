@@ -5,6 +5,8 @@
     {
       "seed": 4410923,
       "datetime": "20380211093000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/spell.c/fireball-aim-wall-and-goodpos-toggle/.nethackrc",
       "nethackrc": "OPTIONS=name:Ember,role:Wizard,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time,!tips\n",
       "moves": "#enhance\nyp\np\n\u001b\u0017blessed spellbook of fireball\n\u00173 blessed potions of gain energy\nrp\nqqqqqq\u0014H.\u0007red mold\n\u0014L.#wizintrinsic\nt\n\u001bZc$$$m.\u001b"
     }

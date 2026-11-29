@@ -5,6 +5,8 @@
     {
       "seed": 119026101,
       "datetime": "21040909130000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/artifact.c/c119-blinding-ray-self/.nethackrc",
       "nethackrc": "OPTIONS=name:RayInvoke,role:Knight,race:human,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen,!safe_wait\n",
       "moves": " \u0017uncursed Sunsword\n#invoke\ni."
     }

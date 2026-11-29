@@ -5,6 +5,8 @@
     {
       "seed": 61927304,
       "datetime": "20380226184409",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/potion.c/dip-mixture-hallucinated-color/.nethackrc",
       "nethackrc": "OPTIONS=name:Runa,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,time\n",
       "moves": "\n\u0017potion of hallucination\nqe\u0017uncursed potion of healing\n\u0017uncursed potion of speed\n#dip\nfg\n\n"
     }

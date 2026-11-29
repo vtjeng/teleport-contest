@@ -5,6 +5,8 @@
     {
       "seed": 92671003,
       "datetime": "20780113140500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/dig.c/burial-required-unleash-eaten-leash/.nethackrc",
       "nethackrc": "OPTIONS=name:LeashUnlink,role:Healer,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:dog,!autopickup,!acoustics,!debug_mongen\n",
       "moves": " \u0017uncursed leash\nalk#polyself\ngelatinous cube\n enl"
     }

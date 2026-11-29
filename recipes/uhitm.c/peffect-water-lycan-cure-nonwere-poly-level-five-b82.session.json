@@ -5,6 +5,8 @@
     {
       "seed": 10274321,
       "datetime": "20310908131500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/peffect-water-lycan-cure-nonwere-poly-level-five-b82/.nethackrc",
       "nethackrc": "OPTIONS=name:FormCureTwo,role:Wizard,race:orc,gender:female,align:chaotic,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": "#levelchange\n5\n   #polyself\nhill orc\n #wizwish\nblessed homemade tin of human wererat meat\neg  y \u0017blessed potion of full healing\nqh \u0017blessed potion of water\nqi"
     }

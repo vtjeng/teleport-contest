@@ -5,6 +5,8 @@
     {
       "seed": 8000535,
       "datetime": "20310203040506",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/monster-statue-trap/.nethackrc",
       "nethackrc": "OPTIONS=name:StatueProbe,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,time\n",
       "moves": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss"
     }

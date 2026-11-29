@@ -5,6 +5,8 @@
     {
       "seed": 7780101,
       "datetime": "20261110100000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/dothrow.c/monster-missile-drop-mulching/.nethackrc",
       "nethackrc": "OPTIONS=name:MulchProbe,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug\n",
       "moves": "  qh               \u0007kobold\nkyhhhhhhhhhh...................."
     }

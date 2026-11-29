@@ -4,6 +4,8 @@
     {
       "seed": 66403,
       "datetime": "20250206224500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/wintty.c/latin1-key-ignored-at-yn-prompt/.nethackrc",
       "nethackrc": "OPTIONS=name:Tobiah,role:Priest,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup\n",
       "moves": "ðýn"
     }

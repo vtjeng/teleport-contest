@@ -5,6 +5,8 @@
     {
       "seed": 6652388,
       "datetime": "20400104083000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/monmove.c/monflee-gremlin-flees-lit-gold-dragon-scale-mail-healer/.nethackrc",
       "nethackrc": "OPTIONS=name:Astrid,role:Healer,race:gnome,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time",
       "moves": " \u0017gold dragon scale mail\nWk \u0007gremlin\nmsms   "
     }

@@ -5,6 +5,8 @@
     {
       "seed": 9241775,
       "datetime": "20400101123456",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/hack.c/switch-terrain-flight-wall-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:WallFlight,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!acoustics\n",
       "moves": "  #wizintrinsic\n>f\n #wizintrinsic\n>>k\n hhhhhhhhhl."
     }

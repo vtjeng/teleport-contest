@@ -5,6 +5,8 @@
     {
       "seed": 351992813,
       "datetime": "20281206120300",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/mounted-lance-joust-a35-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:JoustProbeA35,role:Knight,race:human,gender:male,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen\nOPTIONS=!autopickup\n",
       "moves": "\u0007tame pony\n\u0017saddle\n aiu#ride\nuy\u0007hostile newt\nwb l"
     }

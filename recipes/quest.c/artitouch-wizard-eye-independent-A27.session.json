@@ -4,6 +4,8 @@
     {
       "seed": 83026027,
       "datetime": "20320927114500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/quest.c/artitouch-wizard-eye-independent-A27/.nethackrc",
       "nethackrc": "OPTIONS=name:QuestTouchA27,role:Wizard,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,showexp,time,pettype:none\n",
       "moves": "\n#wizwish\nThe Eye of the Aethiopica\ni"
     }

@@ -4,6 +4,8 @@
     {
       "seed": 9020102,
       "datetime": "20270115101010",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/pickup.c/describe-decor-stone-fresh/.nethackrc",
       "nethackrc": "OPTIONS=name:DecorProbe,role:Healer,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!splash_screen,pettype:none,!acoustics\n",
       "moves": " y   y"
     }

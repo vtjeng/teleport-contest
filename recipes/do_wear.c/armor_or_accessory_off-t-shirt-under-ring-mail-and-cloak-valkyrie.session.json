@@ -5,6 +5,8 @@
     {
       "seed": 3203871,
       "datetime": "20381203113000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/do_wear.c/armor_or_accessory_off-t-shirt-under-ring-mail-and-cloak-valkyrie/.nethackrc",
       "nethackrc": "OPTIONS=name:Sif,role:Valkyrie,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none",
       "moves": " \u0017T-shirt\n\u0017ring mail\n\u0017dwarvish cloak\nWeWfWgTe"
     }

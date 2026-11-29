@@ -5,6 +5,8 @@
     {
       "seed": 7321994,
       "datetime": "20330605143000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/engrave.c/engrave-dagger-stack-splits-one/.nethackrc",
       "nethackrc": "OPTIONS=name:DullDagger,role:Rogue,race:human,gender:female,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": "Eb x\n"
     }

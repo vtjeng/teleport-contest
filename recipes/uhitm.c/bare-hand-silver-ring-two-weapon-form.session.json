@@ -4,6 +4,8 @@
     {
       "seed": 5130427,
       "datetime": "20261124093000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/bare-hand-silver-ring-two-weapon-form/.nethackrc",
       "nethackrc": "OPTIONS=name:Ringer,role:Wizard,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!autopickup,!acoustics,!safe_wait\n",
       "moves": " w-#wizwish\nsilver ring\nPol#polyself\ndwarf lord\n#wizgenesis\nhostile sleeping manes\nFy  "
     }

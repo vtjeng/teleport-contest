@@ -5,6 +5,8 @@
     {
       "seed": 61027793,
       "datetime": "20340102074501",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/botl.c/hilite-title-long-typed-name/.nethackrc",
       "nethackrc": "OPTIONS=role:Wizard,race:elf,gender:female,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,color,time,statushilites:2\nOPTIONS=hilite_status:title/always/bright-magenta\nOPTIONS=hilite_status:power/down/red\n",
       "moves": "Mirabel_of_the_9_Towers_Bay\n Zahsss"
     }

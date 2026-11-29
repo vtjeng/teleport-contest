@@ -5,6 +5,8 @@
     {
       "seed": 29514063,
       "datetime": "20490917061254",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/getlev-mimic-rehides/.nethackrc",
       "nethackrc": "OPTIONS=name:Odile,role:Archeologist,race:human,gender:female,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,time\n",
       "moves": "\n\u0007small mimic\nss\u00162\n12s\u00161\nss"
     }

@@ -4,6 +4,8 @@
     {
       "seed": 61094,
       "datetime": "20330219174208",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/dungeon.c/levtele-menu-endgame-dummy-letter/.nethackrc",
       "nethackrc": "OPTIONS=name:Planes,role:Valkyrie,race:dwarf,gender:female,align:lawful,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
       "moves": "\u0016?\n  N      \u001b\u001b\u0016?\nf:\u001b"
     }

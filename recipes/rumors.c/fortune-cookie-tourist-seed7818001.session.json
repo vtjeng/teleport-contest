@@ -4,6 +4,8 @@
     {
       "seed": 7818001,
       "datetime": "20320101090000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/rumors.c/fortune-cookie-tourist-seed7818001/.nethackrc",
       "nethackrc": "OPTIONS=name:RumorScout,role:Tourist,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!acoustics,pettype:none\n",
       "moves": ".ee  "
     }

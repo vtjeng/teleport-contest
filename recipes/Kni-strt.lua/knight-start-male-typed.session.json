@@ -5,6 +5,8 @@
     {
       "seed": 24091009,
       "datetime": "20461009123456",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/Kni-strt.lua/knight-start-male-typed/.nethackrc",
       "nethackrc": "OPTIONS=name:KnightTyped,role:Knight,race:human,gender:male,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": ".#wizlevelport\n?\n>y                #wizmap\n                "
     }

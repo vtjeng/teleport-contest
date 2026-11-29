@@ -5,6 +5,8 @@
     {
       "seed": 8614211,
       "datetime": "20330912144531",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/potion.c/extra-healing-blessed-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:ExtraBlessed,role:Barbarian,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen\n",
       "moves": ".\u0017blessed potion of extra healing\nqe"
     }

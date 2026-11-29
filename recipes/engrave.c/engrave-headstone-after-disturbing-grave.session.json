@@ -5,6 +5,8 @@
     {
       "seed": 4471902,
       "datetime": "20360219080000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/engrave.c/engrave-headstone-after-disturbing-grave/.nethackrc",
       "nethackrc": "OPTIONS=name:Brynja,role:Valkyrie,race:dwarf,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none\n",
       "moves": "\u001bl\u0017grave\nEbEb\rOdin\n\u001b\u001b"
     }

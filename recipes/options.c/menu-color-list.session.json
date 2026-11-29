@@ -5,6 +5,8 @@
     {
       "seed": 18032041,
       "datetime": "20561117132435",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/menu-color-list/.nethackrc",
       "nethackrc": "OPTIONS=name:Lysa,role:Healer,race:human,gender:female,align:neutral,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\nMENUCOLOR=\"Lysa\"=blue&bold\n",
       "moves": ".#optionsfull\n:menu colors\n\nl xr."
     }

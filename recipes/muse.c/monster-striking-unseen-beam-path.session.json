@@ -5,6 +5,8 @@
     {
       "seed": 5170331,
       "datetime": "20261103091500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/muse.c/monster-striking-unseen-beam-path/.nethackrc",
       "nethackrc": "OPTIONS=name:Probe,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
       "moves": "\u0017wand of striking\n\u0017wand of striking\ndflllldehh\u0007sleeping invisible newt\n\u0007sleeping invisible newt\n\u0007sleeping invisible newt\n\u0007sleeping invisible newt\n\u0007sleeping invisible newt\n\u0007sleeping invisible newt\n\u0007sleeping invisible newt\n\u0007sleeping invisible newt\n\u0007hostile hill orc\n. . . . . . . . . . . . . . "
     }

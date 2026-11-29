@@ -4,6 +4,8 @@
     {
       "seed": 48003177,
       "datetime": "20261002164000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/eat.c/green-slime-tin-opener-homemade-a79/.nethackrc",
       "nethackrc": "OPTIONS=name:SlimeTinA79Home,role:Wizard,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none\n",
       "moves": " #wizintrinsic\ng\n \u0017blessed tin opener\n\u0017blessed homemade tin of green slime meat\napqy"
     }

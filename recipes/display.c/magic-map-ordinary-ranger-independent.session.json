@@ -5,6 +5,8 @@
     {
       "seed": 19135003,
       "datetime": "20401011135623",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/display.c/magic-map-ordinary-ranger-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:Rogue19135003,role:Ranger,race:elf,gender:female,align:chaotic,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics,!tips,!verbose\n",
       "moves": ".#wizmap\n     "
     }

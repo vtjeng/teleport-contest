@@ -5,6 +5,8 @@
     {
       "seed": 72061103,
       "datetime": "20461011113000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/teleport.c/dotelecmd-extended-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:DoteleExt,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!acoustics\n",
       "moves": "#teleport\n   h."
     }

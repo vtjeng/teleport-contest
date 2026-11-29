@@ -5,6 +5,8 @@
     {
       "seed": 71093501,
       "datetime": "20620905191500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mhitu.c/doseduce-incubus-declined-shield-valkyrie/.nethackrc",
       "nethackrc": "OPTIONS=name:Courted,role:Valkyrie,race:dwarf,gender:female,align:lawful,playmode:debug\nOPTIONS=!autopickup,!legacy,!tutorial,!splash_screen,!acoustics,pettype:none\n",
       "moves": "\u001b\u0007incubus\n ms\u001b\u001bms\u001b\u001bms\u001b\u001bms\u001b\u001bms\u001b\u001bms\u001b\u001b"
     }

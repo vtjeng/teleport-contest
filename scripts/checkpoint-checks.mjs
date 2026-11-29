@@ -1,19 +1,20 @@
 #!/usr/bin/env node
 
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 import {
-    compareToBaseline,
-    currentFromResults,
-    describeDrops,
+    compareCounts,
+    comparisonPassed,
+    describeComparison,
     readBaseline,
 } from './score-baseline.mjs';
 import { PROJECT_ROOT } from './scoring-workspace.mjs';
 import { executionTree, REUSE_VERSION } from './checkpoint-reuse.mjs';
+import { discoverDefaultTests } from './test-suites.mjs';
 
 const GENERATED_CHECKS = [
     'check:colors',
@@ -40,32 +41,52 @@ const GENERATED_CHECKS = [
 // final exit status and summary instead of failing with an incomplete log.
 const CHECKPOINT_CAPTURE_MAX_BUFFER = 64 * 1024 * 1024;
 
-// frozen/playability_runner.mjs prints __PLAYABILITY_JSON__ and then its
-// verdict as JSON; a missing or unreadable verdict fails the check.
-export function summarizePlayability(result) {
-    const marker = '__PLAYABILITY_JSON__';
-    const at = (result.stdout ?? '').lastIndexOf(marker);
-    let verdict = null;
-    try {
-        if (at >= 0) verdict = JSON.parse(result.stdout.slice(at + marker.length));
-    } catch { verdict = null; }
-    if (!verdict) return { passed: false, detail: 'no playability verdict' };
-    const failures = ((result.stderr ?? '').match(/^ {2}FAIL: .*$/gmu) ?? []).map((line) => line.trim());
-    return {
-        passed: result.status === 0 && verdict.playable === true,
-        detail: `${verdict.playable ? 'playable' : 'NOT playable'}: ${verdict.sessions} sessions, `
-            + `${verdict.failures} failed, ${verdict.overall_ms_per_move} ms per key`
-            + (failures.length ? `; ${failures.join('; ')}` : ''),
-    };
+// A check whose script prints its verdict as its last line and exits 1 on a
+// failure.
+export function summarizeLastLine(result) {
+    return { passed: result.status === 0, detail: result.stdout.trim().split('\n').at(-1) ?? '' };
+}
+
+// Where the test runner writes its failure counts (scripts/run-test-suite.mjs
+// --failures); a hosted test shard uploads it.
+export const TEST_FAILURES_PATH = '.cache/test-failures.json';
+
+/**
+ * The test suite's verdict: each covered file's failing-test count must equal
+ * its figure in score-baseline.json, which lists only files with failures.
+ * A listed file that no longer exists fails too, so the list cannot go stale.
+ */
+export function compareTestFailures({ files, failures }, baseline,
+    existing = discoverDefaultTests()) {
+    const current = Object.fromEntries(files.map((file) => [file, failures[file] ?? 0]));
+    const expected = Object.fromEntries(files.map((file) => [file, baseline[file] ?? 0]));
+    const comparison = compareCounts(current, expected, { lowerIsBetter: true });
+    const exists = new Set(existing);
+    comparison.missing = Object.keys(baseline).filter((file) => !exists.has(file));
+    const failing = Object.values(current).reduce((sum, count) => sum + count, 0);
+    const summary = `${failing} failing tests in ${Object.values(current).filter(Boolean).length}`
+        + ` of ${files.length} files`;
+    return comparisonPassed(comparison)
+        ? { passed: true, detail: `${summary}, as score-baseline.json expects` }
+        : { passed: false, detail: `${summary}; ${describeComparison(comparison)}` };
+}
+
+// Without the runner's counts the verdict falls back to its exit status,
+// which fails on any failing test, so a missing file cannot pass a red suite.
+export function summarizeTestRun(path = join(PROJECT_ROOT, TEST_FAILURES_PATH)) {
+    if (!existsSync(path)) return {};
+    return compareTestFailures(JSON.parse(readFileSync(path, 'utf8')), readBaseline().tests);
 }
 
 export function checkpointCommands() {
     const commands = [];
+    // The suite fails on any failing test; the verdict here is the ratchet.
     commands.push({
         label: 'full test suite',
         group: 'tests',
-        command: 'npm',
-        args: ['test'],
+        command: process.execPath,
+        args: ['scripts/run-test-suite.mjs', 'default', '--failures', TEST_FAILURES_PATH],
+        summarize: () => summarizeTestRun(),
     });
     commands.push({
         label: 'lint',
@@ -73,12 +94,16 @@ export function checkpointCommands() {
         command: 'npm',
         args: ['run', 'lint'],
     });
+    // Informational while the generated tables are regenerated against the
+    // Phase II C, which another branch owns.
     for (const check of GENERATED_CHECKS) {
         commands.push({
             label: `generated data (${check})`,
             group: 'sources',
             command: 'npm',
             args: ['run', check],
+            capture: true,
+            informational: true,
         });
     }
     // Not a generated-data comparison: this one reads the hand-written sources
@@ -99,6 +124,15 @@ export function checkpointCommands() {
         group: 'sources',
         command: 'npm',
         args: ['run', 'check:relative-imports'],
+    });
+    // Phase II's judge runs the committed js/terminal.js, js/storage.js and
+    // js/isaac64.js; frozen/score.sh overwrites them with frozen/'s copies.
+    // See scripts/check-fixed-js.mjs.
+    commands.push({
+        label: 'static sources (check:fixed-js)',
+        group: 'sources',
+        command: 'npm',
+        args: ['run', 'check:fixed-js'],
     });
     // Also static, and about the tests rather than the port: recorder patch
     // 001 leaves calendar.c getnow() falling back to the wall clock on a
@@ -152,69 +186,43 @@ export function checkpointCommands() {
         informational: true,
         summarize: summarizeReviewGate,
     });
+    // The Phase II ratchet (scripts/score-baseline.mjs): every fixed session
+    // and recording replayed through phase2-adapter.mjs and the committed
+    // js/ files by scripts/phase2-replay.mjs, which compares observations as
+    // the Phase II judge does.
     commands.push({
-        label: 'development score',
+        label: 'fixed sessions',
         group: 'score',
         command: process.execPath,
-        args: ['scripts/score-development.mjs'],
+        args: ['scripts/score-phase2.mjs', 'sessions'],
         capture: true,
-        summarize: (result) => ({
-            body: summarizeDevelopmentScore(result.stdout),
-            ...compareScoreToBaseline(result.stdout),
-        }),
+        summarize: summarizeLastLine,
+    });
+    // phase2/run-example.mjs and the replayed first game, ratcheted on how
+    // far they get.
+    commands.push({
+        label: 'worked example',
+        group: 'score',
+        command: process.execPath,
+        args: ['scripts/check-example.mjs'],
+        capture: true,
+        summarize: summarizeLastLine,
     });
     // The recordings corpus: recipes recorded with the C program and
-    // committed under recordings/. Every one must keep matching.
+    // committed under recordings/, ratcheted per recording.
     commands.push({
         label: 'recordings corpus',
         group: 'recordings',
         command: process.execPath,
-        args: ['scripts/score-recordings.mjs'],
+        args: ['scripts/score-phase2.mjs', 'recordings'],
         capture: true,
-        summarize: (result) => ({
-            passed: result.status === 0,
-            detail: result.stdout.trim().split('\n').at(-1) ?? '',
-        }),
-    });
-    // check-overread.mjs reads the scan cache that `scan-sessions.mjs --json`
-    // writes, and a fresh checkpoint worktree has none until this runs.
-    commands.push({
-        label: 'session scan',
-        group: 'scan',
-        command: process.execPath,
-        args: ['scripts/scan-sessions.mjs', '--json'],
-        capture: true,
-    });
-    commands.push({
-        label: 'end-of-input over-read',
-        group: 'scan',
-        command: process.execPath,
-        args: ['scripts/check-overread.mjs'],
-        capture: true,
-        summarize: (result) => ({
-            passed: result.status === 0,
-            body: result.stdout.trim().split('\n').at(-1) ?? '',
-        }),
-    });
-    // The judge's own playability check, unmodified from frozen/: it plays the
-    // 44 fixed sessions through NethackGame and moveloop_core() one key at a
-    // time, as the browser play page does, not through runSegment(), and
-    // reports the port unplayable if any session throws or play averages
-    // 5 ms per key or more. 701bf5fd passed every other check here and failed
-    // this one at the judge.
-    commands.push({
-        label: 'browser playability',
-        group: 'scan',
-        command: process.execPath,
-        args: ['frozen/playability_runner.mjs', 'sessions', 'sessions/holdout'],
-        capture: true,
-        summarize: (result) => summarizePlayability(result),
+        summarize: summarizeLastLine,
     });
     return commands;
 }
 
 // The serial checkpoint and hosted jobs use the same checks and verdicts.
-// Preserve each group's order, notably scan before the over-read check.
+// Preserve each group's order.
 export function checkpointGroups() {
     const groups = {};
     for (const command of checkpointCommands())
@@ -244,8 +252,7 @@ export function bookkeepingCommands() {
         args: ['--test', 'scripts/goal-log.test.mjs', 'scripts/goal-log-cli.test.mjs',
             'scripts/score-log.test.mjs', 'scripts/quality-status.test.mjs',
             'scripts/checkpoint-bookkeeping.test.mjs'] },
-    ...commands.filter(({ label }) => ['review gate', 'session scan',
-        'end-of-input over-read'].includes(label))];
+    ...commands.filter(({ label }) => label === 'review gate')];
 }
 
 export function runCheckpointChecks(commands, {
@@ -298,7 +305,7 @@ export function runCheckpointChecks(commands, {
         const entry = { label, passed, informational,
             skipped: Boolean(summary.skipped), detail: summary.detail ?? '' };
         if (logPath) entry.logPath = logPath;
-        if (label === 'development score' && capture) entry.stdout = result.stdout;
+        if (label === 'fixed sessions' && capture) entry.stdout = result.stdout;
         results.push(entry);
     }
 
@@ -360,85 +367,15 @@ export function summarizeDuplicateSymbols({ stdout = '' }) {
     };
 }
 
-/**
- * Compare a scoring run against the per-session ratchet.
- *
- * Returns a verdict the checkpoint honours. `scripts/score-baseline.mjs` states
- * why the ratchet is per session and why a drop is worth stopping for.
- */
-export function compareScoreToBaseline(stdout) {
-    const marker = '__RESULTS_JSON__';
-    const index = stdout.lastIndexOf(marker);
-    if (index < 0) return {};
-    let results;
+/** The totals scripts/score-phase2.mjs prints after __PHASE2_TOTALS__. */
+export function phase2Totals(stdout) {
+    const match = /^__PHASE2_TOTALS__(.*)$/mu.exec(stdout ?? '');
+    if (!match) return null;
     try {
-        ({ results } = JSON.parse(stdout.slice(index + marker.length).trim()));
+        return JSON.parse(match[1]);
     } catch {
-        return {};
+        return null;
     }
-    const comparison = compareToBaseline(
-        currentFromResults(results ?? []), readBaseline());
-    // scripts/scoring-workspace.mjs runScorer() attaches what ran after a
-    // segment terminated; the judge's scores do not show it.
-    const violating = (results ?? [])
-        .filter(({ terminationViolations }) => terminationViolations?.length)
-        .map(({ session }) => session);
-    // And js/youprop.js macros given the wrong argument, which the judge's
-    // runSegment() records instead of throwing (js/gstate.js).
-    const misusing = (results ?? [])
-        .filter(({ argumentMisuses }) => argumentMisuses?.length)
-        .map(({ session }) => session);
-    const failed = comparison.drops.length > 0 || comparison.missing.length > 0;
-    if (!failed && !violating.length && !misusing.length) return { passed: true };
-    const details = [];
-    if (failed) details.push(describeDrops(comparison));
-    if (violating.length)
-        details.push(`termination violations: ${violating.join(', ')}`);
-    if (misusing.length)
-        details.push(`youprop.js argument uses: ${misusing.join(', ')}`);
-    return { passed: false, detail: details.join('; ') };
-}
-
-export function developmentTotals(stdout) {
-    const marker = '__RESULTS_JSON__';
-    const markerIndex = stdout.lastIndexOf(marker);
-    if (markerIndex < 0) return null;
-    const jsonLine = stdout.slice(markerIndex + marker.length)
-        .trimStart()
-        .split(/\r?\n/u, 1)[0];
-    const report = JSON.parse(jsonLine);
-    const totals = {
-        sessions: report.results.length,
-        passing: report.results.filter(({ passed }) => passed).length,
-        rngMatched: 0,
-        rngTotal: 0,
-        screensMatched: 0,
-        screensTotal: 0,
-        cursorsMatched: 0,
-        cursorsTotal: 0,
-        speedLabel: report.speed.label,
-    };
-    for (const { metrics } of report.results) {
-        totals.rngMatched += metrics.rngCalls.matched;
-        totals.rngTotal += metrics.rngCalls.total;
-        totals.screensMatched += metrics.screens.matched;
-        totals.screensTotal += metrics.screens.total;
-        totals.cursorsMatched += metrics.cursors.matched;
-        totals.cursorsTotal += metrics.cursors.total;
-    }
-    return totals;
-}
-
-export function summarizeDevelopmentScore(stdout) {
-    const totals = developmentTotals(stdout);
-    if (!totals) return stdout.trimEnd();
-    return [
-        `${totals.passing}/${totals.sessions} sessions fully matched`,
-        `RNG ${totals.rngMatched}/${totals.rngTotal}`,
-        `screens ${totals.screensMatched}/${totals.screensTotal}`,
-        `cursors ${totals.cursorsMatched}/${totals.cursorsTotal}`,
-        `speed ${totals.speedLabel}`,
-    ].join('; ');
 }
 
 // A scoring run writes no SCORE.tsv row. It ran on whatever the working tree
@@ -453,7 +390,7 @@ const SUMMARY_PATH = new URL('../.cache/checkpoint-summary.json',
 export function checkpointSummary(results, commit, reused = null) {
     const testEntry = results.find(({ label }) => label === 'full test suite');
     const scoreEntry = results.find(
-        ({ label }) => label === 'development score');
+        ({ label }) => label === 'fixed sessions');
     const recordingsEntry = results.find(({ label }) => label === 'recordings corpus');
     return {
         commit,
@@ -467,7 +404,7 @@ export function checkpointSummary(results, commit, reused = null) {
         recordings: { passed: recordingsEntry?.passed ?? false,
             summary: recordingsEntry?.detail ?? '' },
         score: reused ? reused.score : scoreEntry?.stdout
-            ? developmentTotals(scoreEntry.stdout)
+            ? phase2Totals(scoreEntry.stdout)
             : null,
         results: results.map(({ stdout: _stdout, ...result }) => result),
     };

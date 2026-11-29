@@ -5,6 +5,8 @@
     {
       "seed": 6100569,
       "datetime": "20420501120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/makemon.c/clone_mon-shopkeeper-gremlin-multiplies-in-water/.nethackrc",
       "nethackrc": "OPTIONS=name:Ari,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,monpolycontrol\n",
       "moves": "\u00163\n #levelchange\n30\n                             \u0017wand of polymorph\n\u00173 potions of water\nzelgremlin\n tfl  \u001b  tfl  \u001b"
     }

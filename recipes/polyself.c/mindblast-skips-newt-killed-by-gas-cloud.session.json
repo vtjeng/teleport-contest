@@ -5,6 +5,8 @@
     {
       "seed": 6620417,
       "datetime": "20381103201000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/polyself.c/mindblast-skips-newt-killed-by-gas-cloud/.nethackrc",
       "nethackrc": "OPTIONS=name:Blaster,role:Wizard,race:elf,gender:male,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time,!tips\n",
       "moves": "\u0017blessed potion of gain energy\n\u0017cursed scroll of stinking cloud\nqp#polyself\nmind flayer\n \u0007sleeping newt\nullllrq  m.#monster\n "
     }

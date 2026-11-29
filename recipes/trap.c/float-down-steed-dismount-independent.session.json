@@ -4,6 +4,8 @@
     {
       "seed": 95112025,
       "datetime": "20421224113527",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/float-down-steed-dismount-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:LandingRide,role:Knight,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=!acoustics\n",
       "moves": ".#ride\nj#ride\n."
     }

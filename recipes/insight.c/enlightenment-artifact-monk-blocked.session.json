@@ -5,6 +5,8 @@
     {
       "seed": 93371006,
       "datetime": "20790317130911",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/insight.c/enlightenment-artifact-monk-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:Knowledge,role:Monk,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": " \u0017The Eyes of the Overworld\n      #polyself\nhill giant\n      #invoke\nj        "
     }

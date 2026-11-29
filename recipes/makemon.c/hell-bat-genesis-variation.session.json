@@ -5,6 +5,8 @@
     {
       "seed": 9400042,
       "datetime": "20380918113000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/makemon.c/hell-bat-genesis-variation/.nethackrc",
       "nethackrc": "OPTIONS=name:BatVariation,role:Valkyrie,race:dwarf,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!acoustics,rest_on_space,!safe_wait\n",
       "moves": " \u001630\n \u0007vampire bat\n"
     }

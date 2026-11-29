@@ -4,6 +4,8 @@
     {
       "seed": 13527021,
       "datetime": "20910609183000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/detect.c/object-detect-potion-blessed-a135/.nethackrc",
       "nethackrc": "OPTIONS=name:PotionBrowse,role:Wizard,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": " \u0017blessed potion of object detection\nqo  . "
     }

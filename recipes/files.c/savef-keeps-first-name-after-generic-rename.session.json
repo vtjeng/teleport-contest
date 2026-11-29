@@ -4,18 +4,24 @@
     {
       "seed": 15527,
       "datetime": "20210408161500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/files.c/savef-keeps-first-name-after-generic-rename/.nethackrc",
       "nethackrc": "OPTIONS=role:Caveman,race:dwarf,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "nethack\rgame\r\u001b\u001bSy"
     },
     {
       "seed": 15528,
       "datetime": "20210409161500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/files.c/savef-keeps-first-name-after-generic-rename/.nethackrc",
       "nethackrc": "OPTIONS=role:Caveman,race:dwarf,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "anZoe\r\u001b\u001bSy nSy y"
     },
     {
       "seed": 15529,
       "datetime": "20210410161500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/files.c/savef-keeps-first-name-after-generic-rename/.nethackrc",
       "nethackrc": "OPTIONS=!selectsaved\nOPTIONS=role:Caveman,race:dwarf,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "nethack\r\u001b\u001bi\u001b"
     }

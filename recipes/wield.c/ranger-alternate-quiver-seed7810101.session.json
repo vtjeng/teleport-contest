@@ -4,6 +4,8 @@
     {
       "seed": 7810101,
       "datetime": "20000110090000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/wield.c/ranger-alternate-quiver-seed7810101/.nethackrc",
       "nethackrc": "OPTIONS=name:QuiverProbe,role:Ranger,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics\n",
       "moves": "  nQby"
     }

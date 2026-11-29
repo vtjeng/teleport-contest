@@ -5,6 +5,8 @@
     {
       "seed": 710902,
       "datetime": "20320416101500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/mhitm-ad-slee-monster-hero-tourist-variation/.nethackrc",
       "nethackrc": "OPTIONS=name:SleepVariant,role:Tourist,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!acoustics,!safe_wait\n",
       "moves": "#wizgenesis\nhostile homunculus\n. ........."
     }

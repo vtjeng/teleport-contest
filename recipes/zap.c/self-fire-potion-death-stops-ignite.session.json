@@ -5,6 +5,8 @@
     {
       "seed": 71001,
       "datetime": "20220309111500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/zap.c/self-fire-potion-death-stops-ignite/.nethackrc",
       "nethackrc": "OPTIONS=name:Ember,role:Healer,race:gnome,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!autopickup,pettype:none\n",
       "moves": "#wizintrinsic\n>i\n \u0017wand of fire\n\u0017wax candle\n\u00173 potions of water\n\u00173 potions of fruit juice\nzk.     \u001b \u001b y qn"
     }

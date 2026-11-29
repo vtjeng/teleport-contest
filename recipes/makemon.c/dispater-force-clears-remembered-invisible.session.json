@@ -4,6 +4,8 @@
     {
       "seed": 6495,
       "datetime": "20060917120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/makemon.c/dispater-force-clears-remembered-invisible/.nethackrc",
       "nethackrc": "OPTIONS=name:Lorn,role:Priest,race:human,gender:male,align:chaotic,pettype:none,!legacy,!tutorial,!splash_screen,playmode:debug\n",
       "moves": "\u0007invisible hostile jackal\nssssju\u0007Dispater\nys"
     }

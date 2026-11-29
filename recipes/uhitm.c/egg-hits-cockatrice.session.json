@@ -5,6 +5,8 @@
     {
       "seed": 1957320,
       "datetime": "20370611101000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/egg-hits-cockatrice/.nethackrc",
       "nethackrc": "OPTIONS=name:Eggman,role:Samurai,race:human,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "\u001b\u001b#levelchange\n14\n\u001b\u001b#wizwish\n3 uncursed eggs\n\u001b\u001b\u0007cockatrice\n\u001b\u001bwf\u001bFj\u001b\u001b#wizwish\n2 uncursed eggs\n\u001b\u001btgj\u001b\u001btgj\u001b\u001b"
     }

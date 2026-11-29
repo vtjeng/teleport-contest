@@ -4,6 +4,8 @@
     {
       "seed": 27740319,
       "datetime": "20460608173055",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/therecmdmenu-rename-named-pet/.nethackrc",
       "nethackrc": "OPTIONS=name:RenamePet,role:Wizard,race:orc,gender:male,align:chaotic,pettype:cat,catname:Mittens,!legacy,!tutorial,!splash_screen,!autopickup\n",
       "moves": "#therecmdmenu\nhcTabby\n#therecmdmenu\nh\u001b#therecmdmenu\nb\u001b"
     }

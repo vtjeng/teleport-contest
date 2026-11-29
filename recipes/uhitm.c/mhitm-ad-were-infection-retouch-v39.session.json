@@ -5,6 +5,8 @@
     {
       "seed": 47509123,
       "datetime": "20430714101500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/mhitm-ad-were-infection-retouch-v39/.nethackrc",
       "nethackrc": "OPTIONS=name:RetouchBite,role:Barbarian,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!safe_wait\n",
       "moves": "#wizgenesis\nhostile werejackal\n..."
     }

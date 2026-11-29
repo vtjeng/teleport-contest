@@ -5,6 +5,8 @@
     {
       "seed": 81726354,
       "datetime": "20240229101000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/display.c/showrace-hero-on-rogue-level/.nethackrc",
       "nethackrc": "OPTIONS=name:Thrain,role:Archeologist,race:dwarf,gender:male,align:lawful\nOPTIONS=playmode:debug,!legacy,!tutorial,!autopickup,!splash_screen,pettype:none,showrace\n",
       "moves": "\u0016?\ng ss"
     }

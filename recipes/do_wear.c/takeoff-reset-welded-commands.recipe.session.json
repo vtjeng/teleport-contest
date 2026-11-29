@@ -4,6 +4,8 @@
     {
       "seed": 134383,
       "datetime": "20811115130500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/do_wear.c/takeoff-reset-welded-commands.recipe/.nethackrc",
       "nethackrc": "OPTIONS=name:ReadyProbe,role:Wizard,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": " \u0017cursed battle-axe\nwo w- Qo   ."
     }

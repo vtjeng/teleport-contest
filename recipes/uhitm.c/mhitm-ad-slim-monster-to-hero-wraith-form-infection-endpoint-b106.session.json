@@ -5,6 +5,8 @@
     {
       "seed": 884207,
       "datetime": "20320407094512",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/mhitm-ad-slim-monster-to-hero-wraith-form-infection-endpoint-b106/.nethackrc",
       "nethackrc": "OPTIONS=name:WraithWitness,role:Wizard,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!acoustics,!safe_wait\n",
       "moves": "#polyself\nwraith\n #wizgenesis\nhostile green slime\n..."
     }

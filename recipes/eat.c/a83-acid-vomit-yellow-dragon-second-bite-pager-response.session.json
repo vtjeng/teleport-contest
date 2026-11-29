@@ -5,6 +5,8 @@
     {
       "seed": 34918304,
       "datetime": "20261003165000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/eat.c/a83-acid-vomit-yellow-dragon-second-bite-pager-response/.nethackrc",
       "nethackrc": "OPTIONS=name:A83VomitDragon,role:Wizard,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": "#polyself\nyellow dragon\n   \u0017ice\n\u0017food ration\n\u0017food ration\n\u0017food ration\n\u0017food ration\ne? o eo "
     }

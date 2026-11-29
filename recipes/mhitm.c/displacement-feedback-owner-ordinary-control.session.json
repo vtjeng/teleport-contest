@@ -5,6 +5,8 @@
     {
       "seed": 8432308,
       "datetime": "20270809100000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mhitm.c/displacement-feedback-owner-ordinary-control/.nethackrc",
       "nethackrc": "OPTIONS=name:SeenTrapProbe,role:Wizard,race:human,gender:female,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!tips\n",
       "moves": "  l        h        l        "
     }

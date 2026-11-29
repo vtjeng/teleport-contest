@@ -5,6 +5,8 @@
     {
       "seed": 116261203,
       "datetime": "20910519151100",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/timeout.c/c116-phaze-three-turn-variation/.nethackrc",
       "nethackrc": "OPTIONS=name:PhazeWatch,role:Ranger,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": " #wizintrinsic\n>3f\n ."
     }

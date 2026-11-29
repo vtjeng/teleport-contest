@@ -5,6 +5,8 @@
     {
       "seed": 60931774,
       "datetime": "20240817153012",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/invent.c/wizidentify-all-identified-menu-search/.nethackrc",
       "nethackrc": "OPTIONS=name:Idun,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "  \t:sword\n:\u001b:\n.,-@12\u001b\u001bi\u001b"
     }

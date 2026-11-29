@@ -4,6 +4,8 @@
     {
       "seed": 318845,
       "datetime": "20450410150000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/do.c/level-return-timer-notice-old-gbuf/.nethackrc",
       "nethackrc": "OPTIONS=name:Kenji,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips,!autopickup,pettype:none,playmode:debug,mention_map\n",
       "moves": "\u001b\u0017troll corpse\n\u001bdf\u00162\n\u001bssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss\u001b\u00161\n  "
     }

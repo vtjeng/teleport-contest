@@ -5,6 +5,8 @@
     {
       "seed": 58031701,
       "datetime": "20580317101500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/pray.c/angrygods-lightning-death-samurai/.nethackrc",
       "nethackrc": "OPTIONS=name:Smitten,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=!autopickup,!legacy,!tutorial,!splash_screen,!acoustics,pettype:none\nOPTIONS=disclose:-i -a -v -g -c -o\n",
       "moves": "#pray\ny        #pray\ny        #pray\ny     "
     }

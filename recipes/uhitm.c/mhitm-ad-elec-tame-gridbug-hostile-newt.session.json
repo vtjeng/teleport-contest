@@ -5,6 +5,8 @@
     {
       "seed": 12473801,
       "datetime": "20440214120000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/mhitm-ad-elec-tame-gridbug-hostile-newt/.nethackrc",
       "nethackrc": "OPTIONS=name:ShockPair,role:Wizard,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!safe_wait\n",
       "moves": " #wizgenesis\ntame grid bug\n #wizgenesis\nhostile newt\n. . . . . . . . . . . . . ."
     }

@@ -5,6 +5,8 @@
     {
       "seed": 4472906,
       "datetime": "20270114160000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/wizcmds.c/stats-delayed-killer-row/.nethackrc",
       "nethackrc": "OPTIONS=name:Hesper,role:Priest,race:elf,gender:male,align:chaotic,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips\nOPTIONS=playmode:debug\n",
       "moves": "\n#wizintrinsic\nb\n\u001b\u001b#wizgenesis\nAngel\n\u001b\u001b#stats\n "
     }

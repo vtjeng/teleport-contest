@@ -5,6 +5,8 @@
     {
       "seed": 7721169,
       "datetime": "20260519091600",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/fall-through-hero-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:VelaTest,role:Valkyrie,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,playmode:debug\n",
       "moves": " h#wizwish\ntrap door\nlh "
     }

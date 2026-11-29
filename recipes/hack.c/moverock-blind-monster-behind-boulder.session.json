@@ -5,6 +5,8 @@
     {
       "seed": 5310980,
       "datetime": "20370514162300",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/hack.c/moverock-blind-monster-behind-boulder/.nethackrc",
       "nethackrc": "OPTIONS=name:Feeler,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
       "moves": " k#wizwish\nblessed scroll of earth\n#wizwish\nblindfold\n\u000724 brown mold\nPfre   hh kk yy "
     }

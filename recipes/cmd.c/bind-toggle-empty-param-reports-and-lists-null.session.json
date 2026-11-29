@@ -5,6 +5,8 @@
     {
       "seed": 51150504,
       "datetime": "20570214091530",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/bind-toggle-empty-param-reports-and-lists-null/.nethackrc",
       "nethackrc": "OPTIONS=name:Brynja,role:Valkyrie,race:human,gender:female,align:lawful,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": ".#optionsfull\n      h\na~:toggle:\n\n c \u001b\u001b."
     }

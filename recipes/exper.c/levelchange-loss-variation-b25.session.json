@@ -5,6 +5,8 @@
     {
       "seed": 8820252,
       "datetime": "20310203040506",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/exper.c/levelchange-loss-variation-b25/.nethackrc",
       "nethackrc": "OPTIONS=name:LossVariation,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!acoustics,showexp\n",
       "moves": ".#levelchange\n2\n   #levelchange\n1\n   ."
     }

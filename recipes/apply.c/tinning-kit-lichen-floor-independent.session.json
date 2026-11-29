@@ -4,6 +4,8 @@
     {
       "seed": 81720419,
       "datetime": "20260817094500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/apply.c/tinning-kit-lichen-floor-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:TinTester,role:Wizard,race:human,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,showexp,time\n",
       "moves": "\u0017tinning kit\n\u0017corpse of lichen\nano"
     }

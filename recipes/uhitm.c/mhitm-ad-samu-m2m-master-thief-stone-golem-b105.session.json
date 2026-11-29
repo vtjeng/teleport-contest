@@ -5,6 +5,8 @@
     {
       "seed": 6634105,
       "datetime": "20341005091000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/mhitm-ad-samu-m2m-master-thief-stone-golem-b105/.nethackrc",
       "nethackrc": "OPTIONS=name:SamuPairGnome,role:Wizard,race:gnome,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!acoustics,!safe_wait\n",
       "moves": "#wizintrinsic\n>>h\n \n#wizgenesis\nhostile Master of Thieves\n#wizgenesis\nhostile stone golem\n. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
     }

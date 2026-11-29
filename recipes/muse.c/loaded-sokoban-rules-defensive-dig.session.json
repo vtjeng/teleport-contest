@@ -5,6 +5,8 @@
     {
       "seed": 5517093,
       "datetime": "20290706171500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/muse.c/loaded-sokoban-rules-defensive-dig/.nethackrc",
       "nethackrc": "OPTIONS=name:BoulderClerk,role:Priest,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!autopickup\n",
       "moves": "#wizloaddes\nsoko4-1\n30\u0007arch-lich\n"
     }

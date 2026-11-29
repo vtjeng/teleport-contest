@@ -4,6 +4,8 @@
     {
       "seed": 52093322,
       "datetime": "20481013122536",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/hack.c/mounted-beartrap-escape-52093322/.nethackrc",
       "nethackrc": "OPTIONS=name:MountedTrapProbe,role:Knight,race:human,gender:male,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,!autopickup,!acoustics,!debug_mongen\n",
       "moves": ".#ride\nky\u0017bear trap trap\njkjbbbbb"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 15941023,
       "datetime": "20560220114031",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/fruit-option-startup-silent/.nethackrc",
       "nethackrc": "OPTIONS=name:Fay,role:Barbarian,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics, fruit:moonberries\n",
       "moves": ".#optionsfull\n\u001b."
     }

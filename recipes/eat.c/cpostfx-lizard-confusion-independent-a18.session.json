@@ -4,6 +4,8 @@
     {
       "seed": 71180427,
       "datetime": "20260927094500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/eat.c/cpostfx-lizard-confusion-independent-a18/.nethackrc",
       "nethackrc": "OPTIONS=name:ConfusedEaterA18,role:Wizard,race:elf,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none\n",
       "moves": " #wizintrinsic\ng\n \u0017lizard corpse\nep "
     }

@@ -4,6 +4,8 @@
   "segments": [{
     "seed": 17032033,
     "datetime": "20490719140217",
+    "tzOffset": 240,
+    "configfile_path": "/tmp/nhrc/recipes/cmd.c/in-use-direct-counted-blocked/.nethackrc",
     "nethackrc": "OPTIONS=name:InUseCount,role:Barbarian,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!tips,!debug_mongen\n",
     "moves": "  2(  ."
   }]

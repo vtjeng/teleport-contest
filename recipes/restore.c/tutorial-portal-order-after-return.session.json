@@ -4,12 +4,16 @@
     {
       "seed": 5517203,
       "datetime": "20340719081522",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/tutorial-portal-order-after-return/.nethackrc",
       "nethackrc": "OPTIONS=name:PortalOrder,role:Samurai,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!splash_screen,!tips\nOPTIONS=pettype:none,!acoustics,playmode:debug\n",
       "moves": " y\u001b\u001b\u00162\n\u001b\u00161\n\u001b#wizwhere\n   \u001b"
     },
     {
       "seed": 3390761,
       "datetime": "20311125170944",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/tutorial-portal-order-after-return/.nethackrc",
       "nethackrc": "OPTIONS=name:StairReturn,role:Valkyrie,race:dwarf,gender:female,align:lawful\nOPTIONS=!legacy,!splash_screen,!tips\nOPTIONS=pettype:none,!acoustics,playmode:debug\n",
       "moves": " y\u001b\u001b\u00162\n\u001b_<.<\u001b#wizwhere\n   \u001b"
     }

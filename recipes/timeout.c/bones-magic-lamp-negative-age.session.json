@@ -5,12 +5,16 @@
     {
       "seed": 31877402,
       "datetime": "20520611200000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/timeout.c/bones-magic-lamp-negative-age/.nethackrc",
       "nethackrc": "OPTIONS=name:Lampwick,role:Archeologist,race:dwarf,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,time,bones\n",
       "moves": " \u0017magic lamp\n300s\u00165\n\u0017scroll of magic mapping\n rj\u0014  <.di\u0017wand of death\nzk.  ynnnny  "
     },
     {
       "seed": 6640219,
       "datetime": "20520612090000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/timeout.c/bones-magic-lamp-negative-age/.nethackrc",
       "nethackrc": "OPTIONS=name:Lampwick,role:Priest,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,time,bones\n",
       "moves": " \u00165\nyy\u0017scroll of magic mapping\nri\u0014  <l.#wizkill\n<. \u001bh,h\najajajajaj"
     }

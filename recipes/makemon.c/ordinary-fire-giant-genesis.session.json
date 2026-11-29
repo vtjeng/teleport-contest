@@ -5,6 +5,8 @@
     {
       "seed": 14028013,
       "datetime": "20510509101112",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/makemon.c/ordinary-fire-giant-genesis/.nethackrc",
       "nethackrc": "OPTIONS=name:GiantProbe,role:Barbarian,race:human,gender:female,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug\nOPTIONS=pettype:none,!acoustics,rest_on_space,!safe_wait\n",
       "moves": " \u0007fire giant\n"
     }

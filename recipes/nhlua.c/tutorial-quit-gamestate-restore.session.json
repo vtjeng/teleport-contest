@@ -4,6 +4,8 @@
     {
       "seed": 73095,
       "datetime": "20320508201500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/nhlua.c/tutorial-quit-gamestate-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:Ysolde,role:Wizard,race:elf,gender:female,align:chaotic\nOPTIONS=!legacy,!splash_screen,pettype:none,time\n",
       "moves": " y   10s#quit\ny i +\u001bs"
     }

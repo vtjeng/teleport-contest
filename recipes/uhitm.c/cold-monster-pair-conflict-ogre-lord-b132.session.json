@@ -5,6 +5,8 @@
     {
       "seed": 7132104,
       "datetime": "20381019113000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/cold-monster-pair-conflict-ogre-lord-b132/.nethackrc",
       "nethackrc": "OPTIONS=name:ColdB132,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!acoustics,!safe_wait,!debug_mongen\n",
       "moves": "#wizintrinsic\na>>h\n \n#wizgenesis\nhostile ogre lord\n #wizgenesis\nhostile ice troll\n. . . . . . "
     }

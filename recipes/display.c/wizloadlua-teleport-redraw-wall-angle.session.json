@@ -5,6 +5,8 @@
     {
       "seed": 4142135,
       "datetime": "20590214103005",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/display.c/wizloadlua-teleport-redraw-wall-angle/.nethackrc",
       "nethackrc": "OPTIONS=name:Jumper,role:Priest,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!tips\n",
       "moves": "  #wizloadlua\nknox\n\u0014 LLljjjjjj.    \u0012  "
     }

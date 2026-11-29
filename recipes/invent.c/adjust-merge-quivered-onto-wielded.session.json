@@ -5,6 +5,8 @@
     {
       "seed": 5528104,
       "datetime": "20510903081200",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/invent.c/adjust-merge-quivered-onto-wielded/.nethackrc",
       "nethackrc": "OPTIONS=name:Knives,role:Rogue,race:orc,gender:female,align:chaotic,playmode:debug,pauper,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,!acoustics,!safe_wait\n",
       "moves": "\u00174 uncursed +0 daggers\n#adjust\n2abwaQb#adjust\nbai"
     }

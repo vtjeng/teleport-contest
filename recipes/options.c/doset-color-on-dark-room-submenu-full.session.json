@@ -5,6 +5,8 @@
     {
       "seed": 83306,
       "datetime": "20250217101112",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/doset-color-on-dark-room-submenu-full/.nethackrc",
       "nethackrc": "OPTIONS=name:Ilse,role:Healer,race:gnome,gender:female,align:neutral,!legacy,!tutorial,!splash_screen,!autopickup,!color\n",
       "moves": "#optionsfull\n>lp>>>>g\r \u001b i\u001b"
     }

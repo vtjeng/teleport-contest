@@ -4,6 +4,8 @@
     {
       "seed": 61043987,
       "datetime": "20461104090000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/apply.c/leash-starting-pet-attach-detach-b56/.nethackrc",
       "nethackrc": "OPTIONS=name:StartingLeashDetachB56,role:Healer,race:human,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:dog,!autopickup\n",
       "moves": "\u0017leash\nambamb"
     }

@@ -4,6 +4,8 @@
     {
       "seed": 5520917,
       "datetime": "20390604181040",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/read.c/charging-wished-wishing-wand-three-charges-explodes/.nethackrc",
       "nethackrc": "OPTIONS=name:Corvin,role:Valkyrie,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!tips\n",
       "moves": "\u0017wand of wishing (0:3)\n\u0017scroll of charging\nrg\nf\n\n\n\n"
     }

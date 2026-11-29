@@ -5,6 +5,8 @@
     {
       "seed": 50108,
       "datetime": "20490210161244",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/sp_lev.c/wizloadlua-random-corridors-smeq/.nethackrc",
       "nethackrc": "OPTIONS=name:Joiner,role:Archeologist,race:dwarf,gender:male,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "#wizloadlua\nminetn-7\n\u001b\u0006\u001b"
     }

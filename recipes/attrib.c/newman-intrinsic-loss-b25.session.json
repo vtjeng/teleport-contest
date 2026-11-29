@@ -5,6 +5,8 @@
     {
       "seed": 8820255,
       "datetime": "20310203040506",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/attrib.c/newman-intrinsic-loss-b25/.nethackrc",
       "nethackrc": "OPTIONS=name:LossPolymorph,role:Archeologist,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!acoustics,showexp\n",
       "moves": ".#levelchange\n5\n     #polyself\narcheologist\n        ."
     }

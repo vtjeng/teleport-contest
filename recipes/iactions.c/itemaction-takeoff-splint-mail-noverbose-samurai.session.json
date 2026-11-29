@@ -4,6 +4,8 @@
     {
       "seed": 44102,
       "datetime": "20280911170000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/iactions.c/itemaction-takeoff-splint-mail-noverbose-samurai/.nethackrc",
       "nethackrc": "OPTIONS=name:Takeda,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!verbose,time\n",
       "moves": "ieTibw idtl"
     }

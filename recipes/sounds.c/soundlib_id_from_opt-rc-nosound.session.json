@@ -5,6 +5,8 @@
     {
       "seed": 144023,
       "datetime": "20311105120000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/sounds.c/soundlib_id_from_opt-rc-nosound/.nethackrc",
       "nethackrc": "OPTIONS=name:Lark,role:Healer,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,soundlib:nosound,pettype:none\n",
       "moves": "O\u001b"
     }

@@ -4,6 +4,8 @@
     {
       "seed": 4410873,
       "datetime": "20290304101530",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/muse.c/tame-drinker-cursed-invisibility-aggravates/.nethackrc",
       "nethackrc": "OPTIONS=name:Minder,role:Wizard,race:gnome,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": " \u0017blessed potion of see invisible\n  \u0017scroll of taming\n\u0017cursed potion of invisibility\nqfdp\u0007hostile gnome lord\nhsro s     "
     }

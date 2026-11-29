@@ -5,6 +5,8 @@
     {
       "seed": 5520417,
       "datetime": "20461112093000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/bones.c/drop-upon-death-mummy-merges-partly-eaten/.nethackrc",
       "nethackrc": "OPTIONS=name:MummyBones,role:Valkyrie,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug\n",
       "moves": "\u0017blessed partly eaten food ration\n\u0017cursed partly eaten food ration\n\u0007human mummy\nmsmsms\n\nyqy"
     }

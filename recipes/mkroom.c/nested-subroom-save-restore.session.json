@@ -5,12 +5,16 @@
     {
       "seed": 4170006,
       "datetime": "20270305141500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/mkroom.c/nested-subroom-save-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:Nester,role:Archeologist,race:dwarf,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug\n",
       "moves": "\u001bSy"
     },
     {
       "seed": 4170007,
       "datetime": "20270305150000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/mkroom.c/nested-subroom-save-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:Nester,role:Archeologist,race:dwarf,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug\n",
       "moves": "\u001bnss"
     }

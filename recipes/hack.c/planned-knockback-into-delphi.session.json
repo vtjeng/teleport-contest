@@ -5,6 +5,8 @@
   {
    "seed": 9140217,
    "datetime": "20261210140000",
+   "tzOffset": 300,
+   "configfile_path": "/tmp/nhrc/recipes/hack.c/planned-knockback-into-delphi/.nethackrc",
    "nethackrc": "OPTIONS=name:Probe,role:Valkyrie,race:dwarf,gender:female,align:lawful,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
    "moves": "\u001b#wizlevelport\n?\nc #levelchange\n14\n\u001b\u0006_llllll.sssss\u0007ettin zombie\n\u0007ettin zombie\nms   ms   ms   ms   ms   ms   ms   ms   ms   ms   ms   ms   ms   ms   ms   ms   ms   ms   ms   ms   ms   ms   ms   ms   ms   ms   ms   ms   ms   ms   "
   }

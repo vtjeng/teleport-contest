@@ -4,6 +4,8 @@
     {
       "seed": 902344,
       "datetime": "20140718093000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/getpos.c/high-byte-key-ends-terrain-browse/.nethackrc",
       "nethackrc": "OPTIONS=name:Maren,role:Tourist,race:human,gender:female,align:neutral\nOPTIONS=!autopickup,!legacy,!tutorial\nOPTIONS=symset:DECgraphics\n",
       "moves": " #terrain\na\n þ #terrain\naç s"
     }

@@ -3,6 +3,8 @@
   "segments": [{
     "seed": 7710063,
     "datetime": "20370102030407",
+    "tzOffset": 300,
+    "configfile_path": "/tmp/nhrc/recipes/uhitm.c/mhitm-ad-ston-monster-variation/.nethackrc",
     "nethackrc": "OPTIONS=name:StoneMonVar,role:Valkyrie,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!acoustics,!safe_wait\n",
     "moves": " #wizgenesis\ncockatrice\n........"
   }],

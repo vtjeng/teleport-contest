@@ -4,6 +4,8 @@
     {
       "seed": 93617823,
       "datetime": "20370704100000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dothrow.c/wet-towel-throw-c80-cfirst/.nethackrc",
       "nethackrc": "OPTIONS=name:C80TowelToss,role:Wizard,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!acoustics,!autopickup\n",
       "moves": "\u0017wet towel\ntoh"
     }

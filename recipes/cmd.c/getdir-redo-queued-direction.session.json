@@ -5,6 +5,8 @@
     {
       "seed": 9034411,
       "datetime": "20360707120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/getdir-redo-queued-direction/.nethackrc",
       "nethackrc": "OPTIONS=name:Brokk,role:Valkyrie,race:dwarf,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "\u001b\u0004j\u0001\u0004k\u0001s"
     }

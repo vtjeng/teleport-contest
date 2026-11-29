@@ -5,6 +5,8 @@
     {
       "seed": 14128013,
       "datetime": "20520708131415",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dig.c/axe-tree-orc/.nethackrc",
       "nethackrc": "OPTIONS=name:Axeorc,role:Barbarian,race:orc,gender:male,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug\nOPTIONS=pettype:none,!acoustics,!autopickup\n",
       "moves": " \u0017uncursed +2 axe\nwg \u0017tree\nlagh................ "
     }

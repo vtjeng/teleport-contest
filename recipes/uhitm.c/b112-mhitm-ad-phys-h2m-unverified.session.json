@@ -5,6 +5,8 @@
     {
       "seed": 12841034,
       "datetime": "20550309141600",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/b112-mhitm-ad-phys-h2m-unverified/.nethackrc",
       "nethackrc": "OPTIONS=name:B112HeroHit,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!autopickup,!acoustics,!safe_wait\n",
       "moves": "#wizwish\nlong sword\n#wizgenesis\nhostile newt\nFh\n"
     }

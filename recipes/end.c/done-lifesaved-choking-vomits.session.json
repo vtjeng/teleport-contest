@@ -5,6 +5,8 @@
     {
       "seed": 5520733,
       "datetime": "20310905123000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/end.c/done-lifesaved-choking-vomits/.nethackrc",
       "nethackrc": "OPTIONS=playmode:debug,name:Glutton,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,time\n",
       "moves": "\u0017blessed amulet of life saving\n\u00174 food rations\nPfeg eg y   "
     }

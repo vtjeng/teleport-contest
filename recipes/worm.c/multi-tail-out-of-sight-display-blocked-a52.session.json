@@ -4,6 +4,8 @@
     {
       "seed": 31047913,
       "datetime": "20531020182745",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/worm.c/multi-tail-out-of-sight-display-blocked-a52/.nethackrc",
       "nethackrc": "OPTIONS=name:WormNoteA52,role:Healer,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,!autopickup,time,playmode:debug\n",
       "moves": "  .\u0007long worm\nach"
     }

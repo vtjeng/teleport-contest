@@ -4,6 +4,8 @@
     {
       "seed": 8431210,
       "datetime": "20291003064515",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/status-gold-S-option-after-Blank-symset/.nethackrc",
       "nethackrc": "OPTIONS=name:Eskil,role:Barbarian,race:orc,gender:male,align:chaotic\nOPTIONS=playmode:debug,!legacy,!tutorial,pettype:none,!autopickup,color,symset:Blank\nOPTIONS=S_orc:o\n",
       "moves": "s\u00162\ns\u00161\ns"
     }

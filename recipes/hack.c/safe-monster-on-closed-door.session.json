@@ -5,6 +5,8 @@
     {
       "seed": 5150302,
       "datetime": "20370405164500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/hack.c/safe-monster-on-closed-door/.nethackrc",
       "nethackrc": "OPTIONS=name:Odile,role:Healer,race:gnome,gender:female,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,!tips\n",
       "moves": "\u0014 KkkkkkkHHhhhhhh. \u0007tame fog cloud\n\u0007tame fog cloud\nhhh"
     }

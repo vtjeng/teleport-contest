@@ -5,6 +5,8 @@
     {
       "seed": 7310455,
       "datetime": "20261103101500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/allmain.c/polymorph-unburdened-slow-allocation/.nethackrc",
       "nethackrc": "OPTIONS=name:Shapeshift,role:Wizard,race:human,gender:male,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!safe_wait,time\n",
       "moves": "\u0017plate mail\n\u001b\u0017large shield\n\u001b\u00176 blessed potions of gain level\n\u001bqq\u001bqq\u001bqq\u001bqq\u001bqq\u001bqq\u001bT\u001bWo\u001bw-\u001bWp\u001bdb\u001b\u0007genetic engineer\n\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001b"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 63340027,
       "datetime": "20490101000500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/unixunix.c/panic-save-question-space-takes-default/.nethackrc",
       "nethackrc": "OPTIONS=name:Hildegard,role:Wizard,race:elf,gender:female,align:chaotic,playmode:debug,!legacy,!tutorial,!autopickup,pettype:none\n",
       "moves": " #panic\nyes\n\n",
       "terminalInputKey": "\n",
@@ -13,6 +15,8 @@
     {
       "seed": 63340031,
       "datetime": "20490102000500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/unixunix.c/panic-save-question-space-takes-default/.nethackrc",
       "nethackrc": "OPTIONS=name:Hildegard,role:Wizard,race:elf,gender:female,align:chaotic,playmode:debug,!legacy,!tutorial,!autopickup,pettype:none\n",
       "moves": "   "
     }

@@ -5,6 +5,8 @@
     {
       "seed": 8420141,
       "datetime": "20261023210000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/display.c/detected-space-blessed/.nethackrc",
       "nethackrc": "OPTIONS=name:GhostSight,role:Healer,race:human,gender:male,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!acoustics,!debug_mongen,!autopickup,!tips\n",
       "moves": " #wizlevelport\nvalley\n   \u0017blessed potion of monster detection\n   ql   "
     }

@@ -5,6 +5,8 @@
     {
       "seed": 8810062,
       "datetime": "20410214120000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/shk.c/getcad-deaf-hero-breaks-shop-door-from-afar-archeologist/.nethackrc",
       "nethackrc": "OPTIONS=name:Ari,role:Archeologist,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none",
       "moves": "\u00163\n  \u0014 \nhhhhk.  h\u0017leather drum\naj\u0017wand of striking\nzkl "
     }

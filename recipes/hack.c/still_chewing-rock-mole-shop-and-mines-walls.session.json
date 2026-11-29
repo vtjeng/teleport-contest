@@ -5,6 +5,8 @@
     {
       "seed": 611207,
       "datetime": "20391012141500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/hack.c/still_chewing-rock-mole-shop-and-mines-walls/.nethackrc",
       "nethackrc": "OPTIONS=name:Chewer,role:Caveman,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips\nOPTIONS=playmode:debug,pettype:none,!autopickup,time\n",
       "moves": " \u0016?\n>wDAa\n  \u0017400 gold pieces\n#polyself\nrock mole\n\u0014HHhhjjjjjjj.   hhhh y    \u00164\njjjj"
     }

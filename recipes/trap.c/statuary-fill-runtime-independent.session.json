@@ -4,6 +4,8 @@
     {
       "seed": 133,
       "datetime": "20260928101200",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/statuary-fill-runtime-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:StatueTrace,role:Healer,race:human,gender:male,align:neutral\n",
       "moves": " "
     }

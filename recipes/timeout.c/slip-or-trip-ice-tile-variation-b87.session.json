@@ -5,6 +5,8 @@
     {
       "seed": 346901,
       "datetime": "20510214092741",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/timeout.c/slip-or-trip-ice-tile-variation-b87/.nethackrc",
       "nethackrc": "OPTIONS=name:B87IceFumbleVariation,role:Samurai,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!acoustics,!autopickup,!debug_mongen\n",
       "moves": " #wizwish\nice\nl#wizintrinsic\n>1s\n h"
     }

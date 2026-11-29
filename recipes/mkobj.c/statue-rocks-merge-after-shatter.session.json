@@ -5,6 +5,8 @@
     {
       "seed": 730115,
       "datetime": "20390611141500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mkobj.c/statue-rocks-merge-after-shatter/.nethackrc",
       "nethackrc": "OPTIONS=name:Stacker,role:Valkyrie,race:human,gender:female,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen\n",
       "moves": "h\u0017statue trap\n\u0017uncursed wand of striking\n,kdfze>,a\n\u0017uncursed rock\n"
     }

@@ -4,6 +4,8 @@
     {
       "seed": 56565,
       "datetime": "20330707171700",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/invent.c/objsyms-conditional-blink-apply-menu-priest/.nethackrc",
       "nethackrc": "OPTIONS=name:Eadric,role:Priest,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,menu_objsyms:conditional,menu_headings:blink\n",
       "moves": "a?\u001bi "
     }

@@ -4,6 +4,8 @@
     {
       "seed": 6610726,
       "datetime": "20350712084512",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/invent.c/getobj-repeat-count-and-loadstone/.nethackrc",
       "nethackrc": "OPTIONS=name:Getter,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,playmode:debug,!autopickup,suppress_alert:3.4.3\n",
       "moves": " w-\u0001z\u001b\u001b\u001710 darts\n\u001b\u001bd3e\u0001\u001b\u001b\u00172 cursed loadstones\n\u001b\u001bd1f\u001b\u001b"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 130070202,
       "datetime": "20950920141013",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/eat.c/prefx-golem-tin-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:CorpsePrefx,role:Wizard,race:gnome,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,!autopickup,!acoustics,!debug_mongen,pettype:none\n",
       "moves": " \u0017blessed tin opener\n    \u0017blessed tin of homemade cockatrice\n    #polyself\nflesh golem\n            an o y        ...."
     }

@@ -5,6 +5,8 @@
     {
       "seed": 58010808,
       "datetime": "20651013113749",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/zap.c/castle-updown-drawbridge-open-close-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:BUpDownBridge,role:Wizard,race:human,gender:female,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,debug_mongen,!acoustics\n",
       "moves": "     #levelchange\n20\n                    \u0017uncursed wooden flute\n                    \u0017uncursed wand of opening (0:8)\n                    \u0017uncursed wand of locking (0:8)\n #wizwish\nblessed scroll of genocide\n#wizlevelport\n?\nj\nrr\n\n*\n\n#wizintrinsic\n500q\n\n#wizintrinsic\n>9f\n\n#wizmap\nlllllllkkzp>zq>"
     }

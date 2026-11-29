@@ -5,6 +5,8 @@
     {
       "seed": 1618003,
       "datetime": "20290101000100",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/pickup.c/menu_loot-justpicked-count-above-2-53-human-samurai/.nethackrc",
       "nethackrc": "OPTIONS=name:Tomoe,role:Samurai,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\nOPTIONS=playmode:debug\n",
       "moves": "\ndf\u001b,\u001b\u0017sack\n\u001bagi9007199254741022P\nf\n\u001b\u001bi"
     }

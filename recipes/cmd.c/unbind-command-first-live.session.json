@@ -6,6 +6,8 @@
     {
       "seed": 30917749,
       "datetime": "20270412163000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/unbind-command-first-live/.nethackrc",
       "nethackrc": "OPTIONS=name:Ilse,role:Priest,race:human,gender:female,align:neutral,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "#optionsfull\n      h\nbav\u001b\u001bv\u001b"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 81726617,
       "datetime": "20400416123139",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wizcmds.c/terrain-nonwizard-menu-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:TerrainProbe,role:Valkyrie,race:human,gender:female,align:neutral,playmode:normal\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics,showexp,time\n",
       "moves": ".#terrain\nf\u001b   "
     }

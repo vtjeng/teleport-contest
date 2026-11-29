@@ -5,6 +5,8 @@
     {
       "seed": 19561117,
       "datetime": "20471117113527",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/Hea-loca.lua/hea-loca-gnome-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:HeaLocagnome,role:Healer,race:gnome,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "    .\u0016?\n>z    #wizmap\n    "
     }

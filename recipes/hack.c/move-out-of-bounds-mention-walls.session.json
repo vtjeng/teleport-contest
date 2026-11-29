@@ -5,6 +5,8 @@
     {
       "seed": 3108851,
       "datetime": "20350308074500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/hack.c/move-out-of-bounds-mention-walls/.nethackrc",
       "nethackrc": "OPTIONS=name:Edgewalker,role:Samurai,race:human,gender:female,align:lawful,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips,mention_walls\n",
       "moves": "  #wizlevelport\n?\nm\u001b\u001b\u0006\u0014>Kkkkh.\u001bkyu"
     }

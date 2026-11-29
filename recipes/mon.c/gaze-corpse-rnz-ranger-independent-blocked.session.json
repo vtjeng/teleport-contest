@@ -5,6 +5,8 @@
     {
       "seed": 16307012,
       "datetime": "20371023124507",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mon.c/gaze-corpse-rnz-ranger-independent-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:CorpseProbe,role:Ranger,race:human,gender:male,align:chaotic,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "    #levelchange\n15\n                                #polyself\npyrolisk\n     \u0007peaceful goblin\n#monster\ny     #monster\ny     ."
     }

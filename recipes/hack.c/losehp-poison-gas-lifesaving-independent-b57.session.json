@@ -5,6 +5,8 @@
     {
       "seed": 37029141,
       "datetime": "20430618121933",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/hack.c/losehp-poison-gas-lifesaving-independent-b57/.nethackrc",
       "nethackrc": "OPTIONS=name:GasSaveB57,role:Wizard,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!acoustics,!autopickup\n",
       "moves": " .\u0017amulet of life saving\nWo\u0017scroll of stinking cloud\nrp    .    .    "
     }

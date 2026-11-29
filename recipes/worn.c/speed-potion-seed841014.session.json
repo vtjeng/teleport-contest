@@ -5,6 +5,8 @@
     {
       "seed": 841014,
       "datetime": "20370718110319",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/worn.c/speed-potion-seed841014/.nethackrc",
       "nethackrc": "OPTIONS=name:QuickWitness,role:Barbarian,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,!autopickup,!debug_mongen,playmode:debug\n",
       "moves": ".\u0007captain\nm.m. "
     }

@@ -5,6 +5,8 @@
     {
       "seed": 482631,
       "datetime": "20381024101422",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dothrow.c/toss-up-blindness-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:UpBlindness,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug\n",
       "moves": ".#wizwish\npotion of blindness\ntp<"
     }

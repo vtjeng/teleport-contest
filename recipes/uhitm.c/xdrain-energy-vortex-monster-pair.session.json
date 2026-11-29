@@ -4,6 +4,8 @@
     {
       "seed": 47002118,
       "datetime": "20570615161718",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/xdrain-energy-vortex-monster-pair/.nethackrc",
       "nethackrc": "OPTIONS=name:DrainPetPair,role:Wizard,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!safe_wait\n",
       "moves": " #wizgenesis\nhostile kobold shaman\n#wizgenesis\ntame energy vortex\n. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . "
     }

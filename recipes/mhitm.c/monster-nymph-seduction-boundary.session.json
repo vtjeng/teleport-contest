@@ -4,6 +4,8 @@
     {
       "seed": 7710054,
       "datetime": "20270401090000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mhitm.c/monster-nymph-seduction-boundary/.nethackrc",
       "nethackrc": "OPTIONS=name:MhitmSeduce,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,rest_on_space,!safe_wait\n",
       "moves": " \u0007water nymph\n                    "
     }

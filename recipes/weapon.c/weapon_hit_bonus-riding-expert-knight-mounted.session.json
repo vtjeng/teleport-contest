@@ -5,6 +5,8 @@
     {
       "seed": 7400102,
       "datetime": "20410419083000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/weapon.c/weapon_hit_bonus-riding-expert-knight-mounted/.nethackrc",
       "nethackrc": "OPTIONS=name:Galen,role:Knight,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,time",
       "moves": "#enhance\nyc\nc\n\u001b#ride\nny\u0007gnome lord\nFyFyFy"
     }

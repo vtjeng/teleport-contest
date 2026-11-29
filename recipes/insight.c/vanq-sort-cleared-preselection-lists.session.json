@@ -5,12 +5,16 @@
     {
       "seed": 61730245,
       "datetime": "20450214111500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/insight.c/vanq-sort-cleared-preselection-lists/.nethackrc",
       "nethackrc": "OPTIONS=name:Tallykeep,role:Samurai,race:human,gender:female,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips,pettype:none,!autopickup,disclose:-i -a yv -g -c -o\n",
       "moves": "\u0007newt\n\u0007jackal\n#wizkill\nm.m.\u001b#quit\nyna-\n"
     },
     {
       "seed": 61730246,
       "datetime": "20450215162000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/insight.c/vanq-sort-cleared-preselection-lists/.nethackrc",
       "nethackrc": "OPTIONS=name:Tallykeep,role:Samurai,race:human,gender:female,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips,pettype:none,!autopickup,disclose:-i -a yv -g -c -o\n",
       "moves": "\u0007newt\n\u0007jackal\n#wizkill\nm.m.\u001b#quit\nynat"
     }

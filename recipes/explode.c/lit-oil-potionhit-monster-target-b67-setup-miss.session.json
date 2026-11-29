@@ -5,6 +5,8 @@
     {
       "seed": 84630217,
       "datetime": "20391116140822",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/explode.c/lit-oil-potionhit-monster-target-b67-setup-miss/.nethackrc",
       "nethackrc": "OPTIONS=name:OilHitBug,role:Wizard,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug\n",
       "moves": ".#wizwish\nlit potion of oil\n\u0007grid bug\ntnh  \r"
     }

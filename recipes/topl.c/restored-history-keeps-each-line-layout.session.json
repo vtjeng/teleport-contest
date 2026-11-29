@@ -5,6 +5,8 @@
   {
    "seed": 3306917,
    "datetime": "20290918081500",
+   "tzOffset": 240,
+   "configfile_path": "/tmp/nhrc/recipes/topl.c/restored-history-keeps-each-line-layout/.nethackrc",
    "nethackrc": "OPTIONS=name:Keeper,role:Valkyrie,race:dwarf,gender:male,align:lawful,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
    "moves": " \u0017lembas wafer named Abcdefghijklmnopqrstuvwxyz Zyxwvutsrqponmlkjihgfedcba Mno\n \u0016?\n>y  #save\ny",
    "terminalInputKey": "y"
@@ -12,6 +14,8 @@
   {
    "seed": 3306917,
    "datetime": "20290918081500",
+   "tzOffset": 240,
+   "configfile_path": "/tmp/nhrc/recipes/topl.c/restored-history-keeps-each-line-layout/.nethackrc",
    "nethackrc": "OPTIONS=name:Keeper,role:Valkyrie,race:dwarf,gender:male,align:lawful,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
    "moves": " \u0010\u0010\u0010\u0010\u0010\u0010\u0010\u0010"
   }

@@ -5,6 +5,8 @@
     {
       "seed": 83008301,
       "datetime": "20421002090100",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/spell.c/object-detection-wizcast-b83-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:B83Spell,role:Wizard,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none\n",
       "moves": " #wizcast\n>h"
     }

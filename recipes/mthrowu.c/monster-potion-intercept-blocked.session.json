@@ -5,6 +5,8 @@
     {
       "seed": 771113,
       "datetime": "20381105122700",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mthrowu.c/monster-potion-intercept-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:InterceptProbe2,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug\n",
       "moves": ".\u0007gnome king\n\u0007gnome king\n\u0007gnome king\n\u0007gnome king\nh.m.m.m.   "
     }

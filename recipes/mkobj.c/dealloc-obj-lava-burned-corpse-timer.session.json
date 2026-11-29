@@ -5,6 +5,8 @@
     {
       "seed": 4418276,
       "datetime": "20331019203347",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mkobj.c/dealloc-obj-lava-burned-corpse-timer/.nethackrc",
       "nethackrc": "OPTIONS=name:Ember,role:Priest,race:human,gender:male,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
       "moves": "\u0017newt corpse\n\u0017lava\n     ......"
     }

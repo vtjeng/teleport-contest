@@ -5,6 +5,8 @@
     {
       "seed": 364277,
       "datetime": "20540705080000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/timeout.c/slip-or-trip-ice-tile-short-variation-b87/.nethackrc",
       "nethackrc": "OPTIONS=name:B87IceShortVariation,role:Valkyrie,race:human,gender:female,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!acoustics,!autopickup,!debug_mongen\n",
       "moves": " #wizwish\nice\nl"
     }

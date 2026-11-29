@@ -5,6 +5,8 @@
     {
       "seed": 4471203,
       "datetime": "20330917141500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/dokeylist-count-prefix-bound-to-movement-key/.nethackrc",
       "nethackrc": "OPTIONS=name:Keyer,role:Priest,race:elf,gender:female,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,number_pad:1,pettype:none\nBIND=^C:count\n",
       "moves": "?j\u001b"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 87123017,
       "datetime": "20310817093000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/sounds.c/doseduce-succubus-male-wizard-c87-no-worn-armor/.nethackrc",
       "nethackrc": "OPTIONS=name:SourceTest,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!acoustics\n",
       "moves": " i b T#wizgenesis\nfemale succubus\n#chat\nh\u0020\u0020\u0020\u0020\u0020"
     }

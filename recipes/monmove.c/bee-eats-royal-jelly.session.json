@@ -5,6 +5,8 @@
     {
       "seed": 7770003,
       "datetime": "20261015100000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/monmove.c/bee-eats-royal-jelly/.nethackrc",
       "nethackrc": "OPTIONS=name:Bee,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug\n",
       "moves": "  #wizwish\nlump of royal jelly\ndol\u0007killer bee\n..............................   "
     }

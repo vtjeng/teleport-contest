@@ -5,6 +5,8 @@
     {
       "seed": 5400005,
       "datetime": "20330815101500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/potion.c/dopotion-sickness-death-no-useup-after-done/.nethackrc",
       "nethackrc": "OPTIONS=name:SickRogue,role:Rogue,race:human,gender:female,align:chaotic,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": "s\u0017cursed potion of sickness\nqg  yqn"
     }

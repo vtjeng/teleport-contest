@@ -5,6 +5,8 @@
     {
       "seed": 61107410,
       "datetime": "20850312101500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/hack.c/safe-pet-in-moat-step/.nethackrc",
       "nethackrc": "OPTIONS=name:Moatswap,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,paranoid_confirmation:swim\n",
       "moves": " \u0017ring of levitation\nPfr \u0017moat\nk\u0007tame giant eel\nR j j"
     }

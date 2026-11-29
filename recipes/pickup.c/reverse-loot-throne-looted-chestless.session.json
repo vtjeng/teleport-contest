@@ -5,6 +5,8 @@
     {
       "seed": 15630104,
       "datetime": "20400618141900",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/pickup.c/reverse-loot-throne-looted-chestless/.nethackrc",
       "nethackrc": "OPTIONS=name:Reverse15630034,role:Barbarian,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!acoustics,!autopickup\n",
       "moves": ".\u0017looted throne\n\u0017171 gold pieces\n\u0017uncursed potion of confusion\nqe  #loot\n  #loot\n  #loot\n  #loot\n  "
     }

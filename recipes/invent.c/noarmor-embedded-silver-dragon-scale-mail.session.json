@@ -5,6 +5,8 @@
     {
       "seed": 1189359,
       "datetime": "20261114111500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/invent.c/noarmor-embedded-silver-dragon-scale-mail/.nethackrc",
       "nethackrc": "OPTIONS=name:Mailed,role:Healer,race:human,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "\u0017silver dragon scale mail\nWl#polyself\nsilver dragon\n\u001b["
     }

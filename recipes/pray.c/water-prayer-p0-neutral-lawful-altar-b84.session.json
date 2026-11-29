@@ -4,6 +4,8 @@
     {
       "seed": 72648103,
       "datetime": "21380617112200",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/pray.c/water-prayer-p0-neutral-lawful-altar-b84/.nethackrc",
       "nethackrc": "OPTIONS=name:B84WaterDelay,role:Barbarian,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": " \u0017lawful altar\n\u0017uncursed potion of water\nde#pray\ny n  #pray\ny n  "
     }

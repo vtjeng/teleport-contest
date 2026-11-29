@@ -5,6 +5,8 @@
     {
       "seed": 681109,
       "datetime": "20911006123000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/were.c/a106-mon-poly-lycan/.nethackrc",
       "nethackrc": "OPTIONS=name:A106Engineer,role:Wizard,race:human,gender:male,align:neutral,pauper,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!safe_wait\n",
       "moves": "\n\u0017blessed tin opener\n\u0017blessed homemade tin of human wererat meat\nwa eb y \u0007hostile genetic engineer\n..        .        .        "
     }

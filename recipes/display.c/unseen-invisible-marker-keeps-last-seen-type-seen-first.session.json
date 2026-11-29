@@ -4,6 +4,8 @@
     {
       "seed": 3307711,
       "datetime": "20410505120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/display.c/unseen-invisible-marker-keeps-last-seen-type-seen-first/.nethackrc",
       "nethackrc": "OPTIONS=name:Vale,role:Samurai,race:human,gender:female,align:lawful,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
       "moves": "\u0017blindfold\nPf\u0014Jjjll.R\u0007invisible newt\n...#terrain\n\n\u001b"
     }

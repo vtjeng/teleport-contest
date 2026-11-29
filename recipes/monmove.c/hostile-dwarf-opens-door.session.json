@@ -5,6 +5,8 @@
     {
       "seed": 61833002,
       "datetime": "20260718161500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/monmove.c/hostile-dwarf-opens-door/.nethackrc",
       "nethackrc": "OPTIONS=name:Ugrut,role:Barbarian,race:orc,gender:male,align:chaotic\nOPTIONS=playmode:debug,!legacy,!tutorial,!autopickup,!splash_screen,pettype:none,time\n",
       "moves": "\u0014  hhhhjj. \u0007dwarf\n \u0014ll.ssssssssssssss"
     }

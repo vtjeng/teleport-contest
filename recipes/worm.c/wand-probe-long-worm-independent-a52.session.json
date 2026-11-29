@@ -4,6 +4,8 @@
   "segments": [{
     "seed": 71029304,
     "datetime": "20531020182746",
+    "tzOffset": 240,
+    "configfile_path": "/tmp/nhrc/recipes/worm.c/wand-probe-long-worm-independent-a52/.nethackrc",
     "nethackrc": "OPTIONS=name:WormProbeA52,role:Healer,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,!autopickup,time,playmode:debug\n",
     "moves": "  .\u0007long worm\n\u0017wand of probing\nzll"
   }]

@@ -5,6 +5,8 @@
     {
       "seed": 78121004,
       "datetime": "20791007090300",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/artifact.c/b121-magic-mirror-speech/.nethackrc",
       "nethackrc": "OPTIONS=name:ReadyProbe,role:Knight,race:human,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": " \u0017cursed Magic Mirror of Merlin\n wi  "
     }

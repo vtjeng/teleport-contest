@@ -4,6 +4,8 @@
     {
       "seed": 32980,
       "datetime": "20330815213000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/iactions.c/itemaction-count-in-inventory-menu-noverbose-tourist/.nethackrc",
       "nethackrc": "OPTIONS=name:Hal,role:Tourist,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!verbose\n",
       "moves": "i2cdi3fdi"
     }

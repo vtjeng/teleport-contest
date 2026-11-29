@@ -5,6 +5,8 @@
     {
       "seed": 9631047,
       "datetime": "20340825172133",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/makemon.c/minotaur-genesis-fresh/.nethackrc",
       "nethackrc": "OPTIONS=name:MinotaurProbe,role:Ranger,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug\nOPTIONS=pettype:none,!acoustics,rest_on_space,!safe_wait\n",
       "moves": " \u0007minotaur\n"
     }

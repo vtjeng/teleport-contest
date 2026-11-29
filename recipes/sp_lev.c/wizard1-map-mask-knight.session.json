@@ -5,6 +5,8 @@
     {
       "seed": 16591013,
       "datetime": "20581018192023",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/sp_lev.c/wizard1-map-mask-knight/.nethackrc",
       "nethackrc": "OPTIONS=name:TowerMask,role:Knight,race:human,gender:male,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "  #wizlevelport\nvalley\n   #wizlevelport\nwizard1\n   #wizmap\n"
     }

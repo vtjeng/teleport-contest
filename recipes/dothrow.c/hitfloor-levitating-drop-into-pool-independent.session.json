@@ -5,6 +5,8 @@
     {
       "seed": 46102938,
       "datetime": "20640229131500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/dothrow.c/hitfloor-levitating-drop-into-pool-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:Vapour,role:Samurai,race:human,gender:female,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips,pettype:none\n",
       "moves": " \u0017ring of levitation\nPfr \u0017pool\ndb ms"
     }

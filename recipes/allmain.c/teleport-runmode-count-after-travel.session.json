@@ -5,6 +5,8 @@
     {
       "seed": 5180263,
       "datetime": "20350809201245",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/allmain.c/teleport-runmode-count-after-travel/.nethackrc",
       "nethackrc": "OPTIONS=name:Waiter,role:Healer,race:gnome,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!tips,time,runmode:teleport\n",
       "moves": "_ll.15s"
     }

@@ -4,6 +4,8 @@
     {
       "seed": 731338,
       "datetime": "20330517112233",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/hack.c/test-move-sdoor-fresh/.nethackrc",
       "nethackrc": "OPTIONS=name:MoveFresh,role:Valkyrie,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none\n",
       "moves": "u."
     }

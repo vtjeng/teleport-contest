@@ -5,6 +5,8 @@
     {
       "seed": 2750981,
       "datetime": "20330309071840",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/trapname-hallucinating-cavewoman-polymorphed-into-keystone-kop/.nethackrc",
       "nethackrc": "OPTIONS=name:Odda,role:Caveman,race:dwarf,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,playmode:debug,!autopickup\n",
       "moves": "#polyself\nKeystone Kop\n\u0017potion of hallucination\nqfl\u0017squeaky board\nhl^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^."
     }

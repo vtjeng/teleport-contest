@@ -5,6 +5,8 @@
     {
       "seed": 611,
       "datetime": "20261104120000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/zap.c/fire-trap-burns-floor-items-xname/.nethackrc",
       "nethackrc": "OPTIONS=name:Wizard,role:Wizard,race:human,gender:female,align:neutral\nOPTIONS=playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,time\n",
       "moves": " l\u0017fire trap\ndldmdidkhly  "
     }

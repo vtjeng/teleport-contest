@@ -5,6 +5,8 @@
     {
       "seed": 7910052,
       "datetime": "20381022150744",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/potion-blindness-melee-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:BlindMelee2,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug\n",
       "moves": ".#wizwish\npotion of blindness\ni wo\u0007grid bug\nl\r"
     }

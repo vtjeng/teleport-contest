@@ -5,6 +5,8 @@
     {
       "seed": 4417313,
       "datetime": "20711114093015",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/monmove.c/rock-mole-eats-shop-stock/.nethackrc",
       "nethackrc": "OPTIONS=name:Mender,role:Valkyrie,race:human,gender:female,align:lawful,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,!acoustics\n",
       "moves": " \u00164\n  \u0007peaceful rock mole\n  m.  m.  m.  m.  m.  m.  m.  m.  m.  m.  m.  m.  m.  m.  m.  m.  m.  m.  m.  m.  m.  m.  m.  m.  m.  m.  m.  m.  m.  m.  "
     }

@@ -5,12 +5,16 @@
     {
       "seed": 20261183,
       "datetime": "20400802143000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/role.c/pick4u-prompt-wraps-at-last-column/.nethackrc",
       "nethackrc": "OPTIONS=name:Ottilie,role:Priest,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "xa"
     },
     {
       "seed": 20261184,
       "datetime": "20400803091500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/role.c/pick4u-prompt-wraps-at-last-column/.nethackrc",
       "nethackrc": "OPTIONS=name:Brokk,role:Caveman,race:human,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "xa"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 71230411,
       "datetime": "20641103101530",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/nhlua.c/wizloadlua-library-files/.nethackrc",
       "nethackrc": "OPTIONS=name:LuaLibs,role:Priest,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": "  #wizloadlua\nthemerms\n#wizloadlua\nnhcore\n#wizloadlua\nquest\n#wizloadlua\ndungeon\n#wizloadlua\nnosuch\n    "
     }

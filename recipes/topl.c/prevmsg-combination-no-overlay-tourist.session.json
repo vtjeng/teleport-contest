@@ -4,6 +4,8 @@
     {
       "seed": 21357,
       "datetime": "20290412091200",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/topl.c/prevmsg-combination-no-overlay-tourist/.nethackrc",
       "nethackrc": "OPTIONS=name:Mabel,role:Tourist,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,!menu_overlay,pettype:none,msg_window:combination\n",
       "moves": "da,\u0010\u0010\u0010  "
     }

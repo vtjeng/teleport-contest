@@ -5,6 +5,8 @@
     {
       "seed": 63018245,
       "datetime": "20590404161500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/zap.c/healer-heals-pet-gains-level/.nethackrc",
       "nethackrc": "OPTIONS=name:MendingHand,role:Healer,race:gnome,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": " #levelchange\n2\n #levelchange\n1\n \u0007tame violet fungus\n Fj Fj Fj Fj Zaj  "
     }

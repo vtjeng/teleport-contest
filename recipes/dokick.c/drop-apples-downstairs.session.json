@@ -5,6 +5,8 @@
     {
       "seed": 8450001,
       "datetime": "20320415101723",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dokick.c/drop-apples-downstairs/.nethackrc",
       "nethackrc": "OPTIONS=name:MissileImpact,role:Healer,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug\nOPTIONS=pettype:none,!autopickup,!debug_mongen,!acoustics,!safe_wait\n",
       "moves": ".\u0014  llllllllllllllllllllljjjjjjjjjj.....dj"
     }

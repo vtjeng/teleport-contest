@@ -5,6 +5,8 @@
     {
       "seed": 7310265,
       "datetime": "20460517220841",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/display.c/wall-wish-turns-closed-door-wall-into-tee/.nethackrc",
       "nethackrc": "OPTIONS=name:Anselm,role:Priest,race:human,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!tips,suppress_alert:3.7.0\n",
       "moves": "  #wizloadlua\nknox\n\u0014 LLLllllllljjjjj.       \u0017wall\n\u0006                                      "
     }

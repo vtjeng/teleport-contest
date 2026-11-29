@@ -5,6 +5,8 @@
     {
       "seed": 94271093,
       "datetime": "20420927101010",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/potion.c/hallucination-drinksink-independent-b38/.nethackrc",
       "nethackrc": "OPTIONS=name:HallSinkB38,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!acoustics,!autopickup\n",
       "moves": "\u0017sink\nqy "
     }

@@ -5,6 +5,8 @@
     {
       "seed": 4492067,
       "datetime": "20410128213000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/end.c/really-done-body-rises-save-bones/.nethackrc",
       "nethackrc": "OPTIONS=name:Nightfall,role:Tourist,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics\n",
       "moves": "\u0007barrow wight\nms ms ms ms ms  ynnnn y  "
     }

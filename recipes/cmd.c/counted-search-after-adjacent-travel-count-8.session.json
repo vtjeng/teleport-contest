@@ -4,6 +4,8 @@
     {
       "seed": 5512034,
       "datetime": "20410618093000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/counted-search-after-adjacent-travel-count-8/.nethackrc",
       "nethackrc": "OPTIONS=name:Odila,role:Priest,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!autopickup,time,runmode:teleport\n",
       "moves": "uul_\n\nb.8s"
     }

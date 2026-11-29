@@ -5,6 +5,8 @@
     {
       "seed": 7310391,
       "datetime": "20320813101500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/objnam.c/readobjnam-djinni-wish-wand-of-wishing/.nethackrc",
       "nethackrc": "OPTIONS=name:Sela,role:Healer,race:gnome,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup\n",
       "moves": " qd\r\r\rblinding venom\n\r+3 wand of wishing\n"
     }

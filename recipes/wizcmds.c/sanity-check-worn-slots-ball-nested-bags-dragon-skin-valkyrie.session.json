@@ -5,6 +5,8 @@
     {
       "seed": 771001,
       "datetime": "20290611143000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wizcmds.c/sanity-check-worn-slots-ball-nested-bags-dragon-skin-valkyrie/.nethackrc",
       "nethackrc": "OPTIONS=name:Probe,role:Valkyrie,race:human,gender:female,align:neutral,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\nOPTIONS=playmode:debug,sanity_check\n",
       "moves": "\n\u0017cursed scroll of punishment\n\u001bre\u001b\u001b\u0017amulet of ESP\n\u001bPf\u001b\u0017ring of protection\n\u001bPgl\u001b\u0017blindfold\n\u001bPh\u001bRh\u001b\u0017speed boots\n\u001bWi\u001bs\u001b,\u001bwj\u001bs\u001b\u0017sack\n\u001b\u0017oilskin sack\n\u001b\u0017glob of gray ooze\n\u001bakia\nm\n\u001balia\nk\n\u001bs\u001bs\u001b\u0017blessed gray dragon scale mail\n\u001bwb\u001bWn\u001bs\u001bs\u001bs\u001bs\u001bs\u001b#polyself\ngray dragon\n\u001b\u001bs\u001bs\u001b"
     }

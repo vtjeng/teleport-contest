@@ -4,6 +4,8 @@
     {
       "seed": 662253,
       "datetime": "20361004154752",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/monmove.c/dochug-conflict-variant-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:ConflictVariant,role:Wizard,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!acoustics,!safe_wait\n",
       "moves": " #wizintrinsic\n>>i\n  #wizintrinsic\n>>h\n \u0007water moccasin\n \u0007water moccasin\n \u0007water moccasin\n. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . "
     }

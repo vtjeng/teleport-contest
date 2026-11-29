@@ -4,6 +4,8 @@
     {
       "seed": 4100027,
       "datetime": "20260615143000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mklev.c/twin-businesses-natural-valkyrie-4100027/.nethackrc",
       "nethackrc": "OPTIONS=name:TwinShopScan,role:Valkyrie,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug\n",
       "moves": " \u00164\n"
     }

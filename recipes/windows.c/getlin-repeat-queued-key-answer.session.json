@@ -5,6 +5,8 @@
     {
       "seed": 9027716,
       "datetime": "20370418213005",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/windows.c/getlin-repeat-queued-key-answer/.nethackrc",
       "nethackrc": "OPTIONS=name:Brann,role:Healer,race:gnome,gender:male,align:neutral,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "Ef x\nEfn  \n\u0001   :"
     }

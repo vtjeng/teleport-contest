@@ -5,6 +5,8 @@
     {
       "seed": 731502,
       "datetime": "20550314093000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/zap.c/door-death-ray-unseen-vibrations/.nethackrc",
       "nethackrc": "OPTIONS=name:Ozma,role:Wizard,race:elf,gender:female,align:chaotic,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
       "moves": " \u0017wand of death\n\u0017blindfold\nPrzqh  "
     }

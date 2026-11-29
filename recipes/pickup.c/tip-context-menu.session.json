@@ -4,6 +4,8 @@
   "segments": [{
     "seed": 19760930,
     "datetime": "20060930143100",
+    "tzOffset": 240,
+    "configfile_path": "/tmp/nhrc/recipes/pickup.c/tip-context-menu/.nethackrc",
     "nethackrc": "OPTIONS=name:TipContextProbe,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!acoustics\n",
     "moves": "  #wizwish\nlarge box\ndo#therecmdmenu\n.d-"
   }]

@@ -5,6 +5,8 @@
     {
       "seed": 771003,
       "datetime": "20290611143000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wizcmds.c/sanity-check-riding-migrating-monsters-knight/.nethackrc",
       "nethackrc": "OPTIONS=name:Probe,role:Knight,race:human,gender:male,align:lawful,!legacy,!tutorial,!splash_screen,!autopickup\nOPTIONS=playmode:debug,sanity_check\n",
       "moves": "\n#ride\nb\u001b\u001bs\u001bj\u001bk\u001b#migratemons\n\n4\n\u001bs\u001bs\u001b#migratemons\n\nn\u001b\n\u001b#migratemons\n\nc\u001b\n\u001b#stats\n\u001b\u001b"
     }

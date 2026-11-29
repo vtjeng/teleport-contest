@@ -5,6 +5,8 @@
     {
       "seed": 48120773,
       "datetime": "20430905083000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/pickup.c/tip-target-cleared-floor-row-tips-to-floor/.nethackrc",
       "nethackrc": "OPTIONS=name:Tipwell,role:Wizard,race:elf,gender:male,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!acoustics,!autopickup\n",
       "moves": "  #wizwish\nsack\n#wizwish\nsack\n#tip\np\\\n"
     }

@@ -4,6 +4,8 @@
     {
       "seed": 4471012,
       "datetime": "20291105071500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/pager.c/object-map-farlook-wish-drop/.nethackrc",
       "nethackrc": "OPTIONS=name:StatueProbe,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!autopickup,!acoustics,playmode:debug,symset:DECgraphics\n",
       "moves": ".\u0017magic lamp\ndo l// h.   ."
     }

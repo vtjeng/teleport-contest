@@ -5,6 +5,8 @@
     {
       "seed": 18634012,
       "datetime": "20591015112131",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/extended-list-help-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:ListReader,role:Priest,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!acoustics,!tips,pettype:none\n",
       "moves": ".?k:  SPELL  \nsas\u001b."
     }

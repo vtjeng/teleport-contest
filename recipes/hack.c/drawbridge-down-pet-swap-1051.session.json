@@ -4,6 +4,8 @@
     {
       "seed": 1051,
       "datetime": "20470402153011",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/hack.c/drawbridge-down-pet-swap-1051/.nethackrc",
       "nethackrc": "OPTIONS=name:Bridgekeeper,role:Valkyrie,race:dwarf,gender:female,align:lawful,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,!acoustics\n",
       "moves": " \u0016?\n>A  \u0014  hhhhhhhhhhhhhhhhhhhhhhjjjjj.k\u001b\u0007tame kitten\nj\u001bk\u001b"
     }

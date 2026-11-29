@@ -5,6 +5,8 @@
     {
       "seed": 15429011,
       "datetime": "20730412151816",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/vision.c/eyes-apply-toggle/.nethackrc",
       "nethackrc": "OPTIONS=name:XrayWitness,role:Monk,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips\nOPTIONS=playmode:debug,pettype:none,!acoustics,!autopickup\n",
       "moves": "   \u0017uncursed Eyes of the Overworld\n    ak    ak    ."
     }

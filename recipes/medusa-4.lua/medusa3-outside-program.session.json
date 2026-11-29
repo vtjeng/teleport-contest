@@ -5,6 +5,8 @@
     {
       "seed": 19710043,
       "datetime": "20440617173022",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/medusa-4.lua/medusa3-outside-program/.nethackrc",
       "nethackrc": "OPTIONS=name:MedusaOther,role:Monk,race:human,gender:male,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": ".#wizloaddes\nmedusa-3.lua\n            #wizmap\n        "
     }

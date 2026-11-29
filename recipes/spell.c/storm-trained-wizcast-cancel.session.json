@@ -5,6 +5,8 @@
     {
       "seed": 1452914,
       "datetime": "20590417113521",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/spell.c/storm-trained-wizcast-cancel/.nethackrc",
       "nethackrc": "OPTIONS=name:StormC145,role:Wizard,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!tips\n",
       "moves": " #enhance\nyp \u001b#wizcast\nc   $$\u001b     "
     }

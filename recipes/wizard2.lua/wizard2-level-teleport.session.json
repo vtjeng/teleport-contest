@@ -4,6 +4,8 @@
     {
       "seed": 811223,
       "datetime": "20450910112233",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wizard2.lua/wizard2-level-teleport/.nethackrc",
       "nethackrc": "OPTIONS=name:Wiz2Probe,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none\n",
       "moves": " \u0016?\nr."
     }

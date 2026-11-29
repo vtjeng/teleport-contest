@@ -5,6 +5,8 @@
     {
       "seed": 63801724,
       "datetime": "20261107131500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/music.c/magic-harp-charms-jackal-seed-63801724/.nethackrc",
       "nethackrc": "OPTIONS=name:B80J1724,role:Barbarian,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": " \u0017uncursed magic harp (0:2)\n\u0007hostile jackal\naey "
     }

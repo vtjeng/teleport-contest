@@ -5,6 +5,8 @@
     {
       "seed": 15641017,
       "datetime": "20560120101433",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/scores-live-none/.nethackrc",
       "nethackrc": "OPTIONS=name:Holt,role:Ranger,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics, scores:9top/8around/own\n",
       "moves": ".#optionsfull\n:scores\n\nnone\n#optionsfull\n:scores\n\u001b\u001b."
     }

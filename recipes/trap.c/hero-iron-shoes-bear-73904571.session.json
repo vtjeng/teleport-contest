@@ -5,6 +5,8 @@
     {
       "seed": 73904571,
       "datetime": "20461021123456",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/hero-iron-shoes-bear-73904571/.nethackrc",
       "nethackrc": "OPTIONS=name:IronBear739,role:Wizard,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": " \u0017iron shoes\nWnlj\u0017trapped bear trap\nkj "
     }

@@ -5,6 +5,8 @@
     {
       "seed": 17270012,
       "datetime": "20610112114500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/wizcmds.c/wizard-custom-glyphs-ibm/.nethackrc",
       "nethackrc": "OPTIONS=name:Glyphibm,role:Priest,race:human,gender:male,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\nOPTIONS=symset:IBMgraphics\nOPTIONS=glyph:G_male_giant_ant/black\n",
       "moves": "  #wizcustom\n\u001b "
     }

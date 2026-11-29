@@ -5,6 +5,8 @@
     {
       "seed": 9038215,
       "datetime": "20330926201110",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/pickup.c/in_or_out_menu-next-then-escape-with-lootabc-three-sacks/.nethackrc",
       "nethackrc": "OPTIONS=name:Pim,role:Wizard,race:gnome,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,playmode:debug,!autopickup,lootabc\n",
       "moves": "\r\u0017sack\ndp\u0017sack\ndq\u0017sack\ndr#loot\nabc\nn\u001b"
     }

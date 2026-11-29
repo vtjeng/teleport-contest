@@ -5,6 +5,8 @@
     {
       "seed": 8420131,
       "datetime": "20261023190000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dog.c/special-accessibility-subset/.nethackrc",
       "nethackrc": "OPTIONS=name:PriestAway,role:Healer,race:human,gender:male,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!acoustics,!debug_mongen,!autopickup\n",
       "moves": " #wizlevelport\n?\n w   #migratemons\n -2\n   #wizlevelport\n7\n   #wizlevelport\n1\n   #migratemons\n a 0\n   "
     }

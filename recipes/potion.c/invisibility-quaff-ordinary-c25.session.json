@@ -5,6 +5,8 @@
     {
       "seed": 260927251,
       "datetime": "20260927141623",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/potion.c/invisibility-quaff-ordinary-c25/.nethackrc",
       "nethackrc": "OPTIONS=name:ShadeSip,role:Wizard,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none\n",
       "moves": " \u0017uncursed potion of invisibility\nqk"
     }

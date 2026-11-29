@@ -5,6 +5,8 @@
     {
       "seed": 12841035,
       "datetime": "20550309141700",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/b112-do-stone-u-m2h-unverified/.nethackrc",
       "nethackrc": "OPTIONS=name:B112StoneHero,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!autopickup,!acoustics,!safe_wait\n",
       "moves": "#wizintrinsic\n>>h\n #wizwish\ncockatrice corpse\nh\u0004l#wizgenesis\nhostile sandestin\n........\n"
     }

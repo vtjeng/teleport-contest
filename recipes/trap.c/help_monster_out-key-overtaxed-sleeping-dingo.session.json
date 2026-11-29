@@ -5,6 +5,8 @@
     {
       "seed": 7302215,
       "datetime": "20351104201500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/help_monster_out-key-overtaxed-sleeping-dingo/.nethackrc",
       "nethackrc": "OPTIONS=name:Brynja,role:Rogue,race:human,gender:female,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time\n",
       "moves": "\u001b#levelchange\n14\n\u001b\u0017Master Key of Thievery\n\u001b\u0017magic flute\n\u001bhh\u0017pit trap\n#wizgenesis\nhostile dingo\nj.\u0017heavy iron ball\n\u001b\u0017heavy iron ball\n\u001b\u0017heavy iron ball\n\u001b\u0017heavy iron ball\n\u001b\u0017heavy iron ball\n\u001b,,\ny\ry\ry\r\u001b#invoke\ngk\u001bdi\u001bdj\u001bdl\u001bdm\u001bahy\u001b#untrap\nk\u001bahy\u001bahy\u001bahy\u001b#untrap\nk\u001b"
     }

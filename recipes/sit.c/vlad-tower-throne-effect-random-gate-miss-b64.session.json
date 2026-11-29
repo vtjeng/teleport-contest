@@ -5,6 +5,8 @@
     {
       "seed": 45421189,
       "datetime": "20260913123200",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/sit.c/vlad-tower-throne-effect-random-gate-miss-b64/.nethackrc",
       "nethackrc": "OPTIONS=name:B64VladReach,role:Rogue,race:human,gender:female,align:chaotic,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!autopickup,!acoustics\n",
       "moves": " \u0016?\n>Gk\u0017throne\n#sit\n 7\n"
     }

@@ -4,6 +4,8 @@
     {
       "seed": 9700006,
       "datetime": "20390927141723",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/sounds.c/shk-price-quote-generated-bookstore/.nethackrc",
       "nethackrc": "OPTIONS=name:ShopPriceQuote,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug\n",
       "moves": ".\u00165\n  #chat\n",
       "_comment": "Independent generated D:5 bookstore probe. The wizard lands on priced stock and the source dochat path calls price_quote, including shk_embellish for a single-item quote."

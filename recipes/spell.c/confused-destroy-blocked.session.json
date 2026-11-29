@@ -4,6 +4,8 @@
     {
       "seed": 821004,
       "datetime": "20300714122600",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/spell.c/confused-destroy-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:ConfusedStudy,role:Knight,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug\n",
       "moves": " #wizintrinsic\ng\n \u0017blessed spellbook of detect monsters\nri  "
     }

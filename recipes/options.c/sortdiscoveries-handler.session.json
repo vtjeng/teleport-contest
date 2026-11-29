@@ -5,6 +5,8 @@
     {
       "seed": 31867029,
       "datetime": "20581104121700",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/sortdiscoveries-handler/.nethackrc",
       "nethackrc": "OPTIONS=name:MenuSortProbe,role:Valkyrie,race:human,gender=female,align=neutral,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": " mO:sortdiscoveries\r\ra\\"
     }

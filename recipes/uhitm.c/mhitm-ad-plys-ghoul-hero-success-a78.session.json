@@ -5,6 +5,8 @@
     {
       "seed": 8806601,
       "datetime": "20311010101010",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/mhitm-ad-plys-ghoul-hero-success-a78/.nethackrc",
       "nethackrc": "OPTIONS=name:PlysWizard,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!acoustics,!safe_wait\n",
       "moves": "#wizgenesis\nhostile ghoul\n.........."
     }

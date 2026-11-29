@@ -5,6 +5,8 @@
     {
       "seed": 32032621,
       "datetime": "20420304083000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/read.c/amnesia-blessed-healer-independent-c32/.nethackrc",
       "nethackrc": "OPTIONS=name:C32Blessed,role:Healer,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen\n",
       "moves": " \u0017blessed scroll of amnesia\nrl "
     }

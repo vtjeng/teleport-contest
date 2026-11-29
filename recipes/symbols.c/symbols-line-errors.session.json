@@ -5,6 +5,8 @@
     {
       "seed": 29031177,
       "datetime": "20520908201530",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/symbols.c/symbols-line-errors/.nethackrc",
       "nethackrc": "OPTIONS=name:Bertil,role:Archeologist,race:dwarf,gender:male,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\nSYMBOLS=S_hwall\nSYMBOLS=S_vwall=\nSYMBOLS=S_flarp : Z,S_room:~\nROGUESYMBOLS=S_xyzzy:q\nSYMBOLS=S_tree:#,S_nope=1\n",
       "moves": "\nss:      "
     }

@@ -5,6 +5,8 @@
     {
       "seed": 8240018,
       "datetime": "20340522143000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/detect.c/trap_detect-buried-box-trapped-door/.nethackrc",
       "nethackrc": "OPTIONS=name:Ogg,role:Caveman,race:dwarf,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time\n",
       "moves": "\u001b\u00173 cursed scrolls of gold detection\nllll\u0017trapped door\nrf\r\u001bhhh\u0017trapped large box\n\rdg\u0017pit\nl\u0017boulder\nlhrf\r\u001b\u001b\u001b\u001bhrf\r\u001b\u001b\u001b"
     }

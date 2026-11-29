@@ -5,6 +5,8 @@
     {
       "seed": 61730492,
       "datetime": "20240611094500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/questpgr.c/legacy-synopsis-history/.nethackrc",
       "nethackrc": "OPTIONS=name:Hildra,role:Valkyrie,race:dwarf,gender:female,align:lawful\nOPTIONS=!tutorial,!autopickup,msg_window:full\n",
       "moves": " \u0010 "
     }

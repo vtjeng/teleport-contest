@@ -5,6 +5,8 @@
     {
       "seed": 71029568,
       "datetime": "20420506070809",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/worm.c/wand-teleports-long-worm-independent-a52/.nethackrc",
       "nethackrc": "OPTIONS=name:A52WormTeleport,role:Wizard,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen\n",
       "moves": "  .\u0007long worm\n\u0017wand of teleportation\nzpl"
     }

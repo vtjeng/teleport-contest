@@ -5,6 +5,8 @@
     {
       "seed": 18935015,
       "datetime": "20571015133445",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/pager.c/showtrap-getdir-redraw-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:TrapRedrawLimit,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": " ^\u0012\u001b."
     }

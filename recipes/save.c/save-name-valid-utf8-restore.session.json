@@ -5,12 +5,16 @@
     {
       "seed": 6650112,
       "datetime": "20410307090000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/save.c/save-name-valid-utf8-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:Ἀθηνᾶ,role:Wizard,race:elf,gender:female,align:chaotic,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "  s Sy"
     },
     {
       "seed": 6650113,
       "datetime": "20410307091500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/save.c/save-name-valid-utf8-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:Ἀθηνᾶ,role:Wizard,race:elf,gender:female,align:chaotic,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "  s:"
     }

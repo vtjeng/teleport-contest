@@ -5,6 +5,8 @@
     {
       "seed": 37719604,
       "datetime": "20210917183000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/end.c/exit-nhwindows-clear-after-config-error/.nethackrc",
       "nethackrc": "OPTIONS=name:Ugga,role:Caveman,race:dwarf,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!autopickup,!autopickup\n",
       "moves": "\n#quit\nyq"
     }

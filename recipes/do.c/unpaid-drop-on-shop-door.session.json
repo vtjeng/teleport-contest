@@ -5,6 +5,8 @@
     {
       "seed": 8510310,
       "datetime": "20350108141619",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/do.c/unpaid-drop-on-shop-door/.nethackrc",
       "nethackrc": "OPTIONS=name:Absent,role:Healer,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug,!autopickup,!debug_mongen,!tips\n",
       "moves": "  \u00165\n   , \u0014 lljjj. dk  s,  s"
     }

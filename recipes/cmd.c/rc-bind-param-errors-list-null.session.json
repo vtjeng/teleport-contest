@@ -5,6 +5,8 @@
     {
       "seed": 51150612,
       "datetime": "20570214091530",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/rc-bind-param-errors-list-null/.nethackrc",
       "nethackrc": "OPTIONS=name:Brynja,role:Valkyrie,race:human,gender:female,align:lawful,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\nBIND=~:toggle()\nBIND=^:toggle\n",
       "moves": "\n.#optionsfull\n      h\nc \u001b\u001b."
     }

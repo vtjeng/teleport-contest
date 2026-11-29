@@ -5,6 +5,8 @@
     {
       "seed": 7310053,
       "datetime": "20310405171800",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/eat.c/eat-ring-adornment-strength-xorn/.nethackrc",
       "nethackrc": "OPTIONS=name:RingEater,role:Samurai,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!autopickup,time\n",
       "moves": "\u0017uncursed +2 ring of adornment\n\u0017uncursed -3 ring of gain strength\n#polyself\nxorn\nef  eg  "
     }

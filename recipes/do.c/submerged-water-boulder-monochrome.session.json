@@ -5,6 +5,8 @@
     {
       "seed": 8432208,
       "datetime": "20270523100000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/do.c/submerged-water-boulder-monochrome/.nethackrc",
       "nethackrc": "OPTIONS=name:WetBoulderProbe,role:Knight,race:human,gender:male,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,acoustics,!autopickup,!tips\nOPTIONS:!color\n",
       "moves": "  \u0017uncursed amulet of magical breathing\nPi    #wizlevelport\n?\n>>K                        nothing\n    #teleport\n yhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhkkkkkkkkkkkkkkkkkkkkkj.        \u0017uncursed boulder\n        "
     }

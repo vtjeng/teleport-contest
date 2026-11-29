@@ -5,6 +5,8 @@
     {
       "seed": 6610324,
       "datetime": "20320614101500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/lookaround-guess-dark-room-from-perimeter/.nethackrc",
       "nethackrc": "OPTIONS=playmode:debug,name:Looker,role:Ranger,race:human,gender:female,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,time\n",
       "moves": "\u001620\nhhjjjjllllllkkkkhhh#lookaround\n "
     }

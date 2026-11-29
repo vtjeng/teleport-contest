@@ -5,6 +5,8 @@
     {
       "seed": 6640913,
       "datetime": "20381019143000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/pager.c/mhidden_description-probed-pet-dog-masquerading-as-kitten/.nethackrc",
       "nethackrc": "OPTIONS=name:Kenji,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:dog,time",
       "moves": " \u0017small mimic corpse\ndfj  \u0017wand of probing\nzgk "
     }

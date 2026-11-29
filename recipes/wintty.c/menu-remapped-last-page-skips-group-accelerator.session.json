@@ -5,6 +5,8 @@
     {
       "seed": 30517267,
       "datetime": "20330215083000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/wintty.c/menu-remapped-last-page-skips-group-accelerator/.nethackrc",
       "nethackrc": "OPTIONS=name:Ilse,role:Monk,race:human,gender:male,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\nOPTIONS=menu_last_page:&,menu_next_page:^\n",
       "moves": " /&^ i"
     }

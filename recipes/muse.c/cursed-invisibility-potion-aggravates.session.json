@@ -4,6 +4,8 @@
     {
       "seed": 7724519,
       "datetime": "20310917153020",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/muse.c/cursed-invisibility-potion-aggravates/.nethackrc",
       "nethackrc": "OPTIONS=name:Jolted,role:Valkyrie,race:dwarf,gender:female,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": " \u0017cursed potion of invisibility\nde\u0007hostile gnome lord\nllllll    msms"
     }

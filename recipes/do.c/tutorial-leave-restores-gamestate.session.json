@@ -4,6 +4,8 @@
     {
       "seed": 40917,
       "datetime": "20320508201133",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/do.c/tutorial-leave-restores-gamestate/.nethackrc",
       "nethackrc": "OPTIONS=name:Leaver,role:Ranger,race:gnome,gender:female,align:neutral\nOPTIONS=playmode:debug,!legacy,!splash_screen,pettype:none,time\n",
       "moves": " y   ssss\u0016?\nb  i"
     }

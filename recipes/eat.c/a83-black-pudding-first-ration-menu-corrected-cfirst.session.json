@@ -5,6 +5,8 @@
     {
       "seed": 45317920,
       "datetime": "20280115140620",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/eat.c/a83-black-pudding-first-ration-menu-corrected-cfirst/.nethackrc",
       "nethackrc": "OPTIONS=name:A83VomitBlackPudding3,role:Wizard,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": "\u0017ice\n\u0017food ration\n\u0017food ration\n\u0017food ration\n\u0017food ration\n#polyself\nblack pudding\n ep"
     }

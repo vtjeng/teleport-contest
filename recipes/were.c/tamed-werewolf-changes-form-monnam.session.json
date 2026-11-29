@@ -5,6 +5,8 @@
     {
       "seed": 20261185,
       "datetime": "20400611133000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/were.c/tamed-werewolf-changes-form-monnam/.nethackrc",
       "nethackrc": "OPTIONS=name:Lupa,role:Valkyrie,race:human,gender:female,align:neutral,playmode=debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!tips\n",
       "moves": " #levelchange\n14\n\u001b\u0007werewolf\n\u0017uncursed scroll of taming\nrems ms ms ms ms ms ms ms ms ms ms ms ms ms ms ms ms ms ms "
     }

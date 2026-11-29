@@ -4,6 +4,8 @@
     {
       "seed": 80933,
       "datetime": "20161219180000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/getpos.c/latin1-key-unknown-direction/.nethackrc",
       "nethackrc": "OPTIONS=name:Rudi,role:Archeologist,race:gnome,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips,!autopickup\n",
       "moves": ";éll."
     }

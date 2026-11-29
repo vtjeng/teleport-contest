@@ -5,6 +5,8 @@
     {
       "seed": 72061101,
       "datetime": "20461011104500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/teleport.c/drown-teleport-attempt-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:DrownTeleport,role:Valkyrie,race:human,gender:female,align:lawful\nOPTIONS=playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!acoustics\n",
       "moves": " #levelchange\n16\n               #wizintrinsic\no\n \u0017pool\n.    h."
     }

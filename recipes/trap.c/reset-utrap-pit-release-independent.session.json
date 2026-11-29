@@ -5,6 +5,8 @@
     {
       "seed": 9200103,
       "datetime": "20391103091515",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/reset-utrap-pit-release-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:UtrapRelease,role:Wizard,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!acoustics,!autopickup,time\n",
       "moves": ". \u0017ring of levitation\n#wizmap\nhhhhhhhhhhhhhhhhkhhhhhhhhhhhhjy"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 711116,
       "datetime": "20320515103000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/mhitm-ad-slee-hero-monster-pauper-lichen-first-attack/.nethackrc",
       "nethackrc": "OPTIONS=name:SleepFighter16,role:Wizard,race:human,gender:female,align:neutral,pauper\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!acoustics,!safe_wait\n",
       "moves": "\n#wizgenesis\nhostile lichen\n#polyself\nhomunculus\nk"
     }

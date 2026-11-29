@@ -4,6 +4,8 @@
   "segments": [{
     "seed": 9714613,
     "datetime": "20350918121500",
+    "tzOffset": 240,
+    "configfile_path": "/tmp/nhrc/recipes/uhitm.c/mhitm-ad-legs-hostile-xan-independent/.nethackrc",
     "nethackrc": "OPTIONS=name:LegProbe,role:Monk,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug\n",
     "moves": " #wizgenesis\nhostile xan\ny m. m. m. m."
   }]

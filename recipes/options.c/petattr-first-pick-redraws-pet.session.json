@@ -5,6 +5,8 @@
     {
       "seed": 51830417,
       "datetime": "20290314093012",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/petattr-first-pick-redraws-pet/.nethackrc",
       "nethackrc": "OPTIONS=name:Ottilie,role:Wizard,race:elf,gender:female,align:chaotic,!legacy,!tutorial,!splash_screen,!autopickup\n",
       "moves": "#optionsfull\n:petattr\n\nbss"
     }

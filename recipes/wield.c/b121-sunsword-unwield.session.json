@@ -5,6 +5,8 @@
     {
       "seed": 78121008,
       "datetime": "20791007090700",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wield.c/b121-sunsword-unwield/.nethackrc",
       "nethackrc": "OPTIONS=name:ReadyProbe,role:Knight,race:human,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": " \u0017blessed Sunsword\nwi w-"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 7302215,
       "datetime": "20400322193000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/mhitm_ad_sedu-cancelled-nymph-seduces-male-monk-under-eyes-of-overworld/.nethackrc",
       "nethackrc": "OPTIONS=name:Hiroshi,role:Monk,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time",
       "moves": " \u0017Eyes of the Overworld\n\u001b\u0017potion of blindness\n\u001b\u0017wand of cancellation\n\u001bPj\u001bqk\u001b\u0007mountain nymph\n\u001bzll\u001bms\u001bms\u001bms\u001b"
     }

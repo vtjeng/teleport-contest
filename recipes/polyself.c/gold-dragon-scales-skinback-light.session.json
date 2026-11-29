@@ -5,6 +5,8 @@
     {
       "seed": 7350007,
       "datetime": "20311108195500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/polyself.c/gold-dragon-scales-skinback-light/.nethackrc",
       "nethackrc": "OPTIONS=name:ScaleHealer,role:Healer,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!autopickup,time\n",
       "moves": "\u0017blessed gold dragon scales\nWl #polyself\ngold dragon\n    #polyself\nhuman\n  "
     }

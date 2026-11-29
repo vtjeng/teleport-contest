@@ -5,6 +5,8 @@
     {
       "seed": 52361,
       "datetime": "20361104121500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/lava-two-items-in-use-destroy-armor/.nethackrc",
       "nethackrc": "OPTIONS=name:LavaProbe,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!autopickup,suppress_alert:3.4.3\n",
       "moves": " T\u0017uncursed levitation boots\n\u0017cursed scroll of destroy armor\nWo\u0017lava\nrp        "
     }

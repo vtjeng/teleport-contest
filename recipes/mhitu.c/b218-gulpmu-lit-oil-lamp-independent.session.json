@@ -5,6 +5,8 @@
     {
       "seed": 5172938,
       "datetime": "20480809142500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mhitu.c/b218-gulpmu-lit-oil-lamp-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:SnuffWormB218,role:Barbarian,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!acoustics,!tips,!verbose,!debug_mongen,!safe_wait\n",
       "moves": " \u0017lit oil lamp\n\u0007hostile purple worm\n m. m. "
     }

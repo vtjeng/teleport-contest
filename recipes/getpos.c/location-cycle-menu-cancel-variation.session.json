@@ -4,6 +4,8 @@
     {
       "seed": 842739,
       "datetime": "20370409111213",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/getpos.c/location-cycle-menu-cancel-variation/.nethackrc",
       "nethackrc": "OPTIONS=name:MenuCycleCancel,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips,!autopickup,pettype:none,playmode:debug,whatis_menu\n",
       "moves": " \u0014  D\u001b."
     }

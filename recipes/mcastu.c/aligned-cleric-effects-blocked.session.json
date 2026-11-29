@@ -5,6 +5,8 @@
     {
       "seed": 942423,
       "datetime": "20360101120000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/mcastu.c/aligned-cleric-effects-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:EffectProbeAlt,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!acoustics\n",
       "moves": " #polyself\nxorn\n #wizgenesis\naligned cleric\nym."
     }

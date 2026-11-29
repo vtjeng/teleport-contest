@@ -4,6 +4,8 @@
     {
       "seed": 27715,
       "datetime": "20290101080000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/dogname-control-farlook-pet-caveman/.nethackrc",
       "nethackrc": "OPTIONS=name:Ugg,role:Caveman,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:dog,dogname:Fi\u0001do\n",
       "moves": " ;  m. "
     }

@@ -5,6 +5,8 @@
     {
       "seed": 16932011,
       "datetime": "20490617140123",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/do.c/inert-trap-drop-gem-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:TrapDrop,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!tips,!debug_mongen\n",
       "moves": " h\u0017pit\n  hl  \u0017neutral altar\n  \u0017blessed ruby\n   de    ."
     }

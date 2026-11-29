@@ -5,6 +5,8 @@
     {
       "seed": 7720931,
       "datetime": "20420714101500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mhitm.c/pet-kills-gas-spore-fatal-blast/.nethackrc",
       "nethackrc": "OPTIONS=name:Pell,role:Healer,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!tips,time,pettype:none\n",
       "moves": " \u0007tame titanothere\n\u0007gas spore\nsss s s s s  yqy"
     }

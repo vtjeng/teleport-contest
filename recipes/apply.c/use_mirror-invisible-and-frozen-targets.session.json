@@ -5,6 +5,8 @@
     {
       "seed": 7340218,
       "datetime": "20340317091500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/apply.c/use_mirror-invisible-and-frozen-targets/.nethackrc",
       "nethackrc": "OPTIONS=name:Lirael,role:Wizard,race:elf,gender:female,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time\n",
       "moves": "\u001b\u0017uncursed mirror\n\u0017wand of make invisible\n\u0017wand of sleep\n\u0017uncursed blindfold\nzrjPsapjR\u0007peaceful Woodland-elf\nzqyapy"
     }

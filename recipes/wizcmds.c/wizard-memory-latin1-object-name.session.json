@@ -5,6 +5,8 @@
     {
       "seed": 27183077,
       "datetime": "20570705201544",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wizcmds.c/wizard-memory-latin1-object-name/.nethackrc",
       "nethackrc": "OPTIONS=name:Runa,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": " #name\niaééé\n#stats\n    "
     }

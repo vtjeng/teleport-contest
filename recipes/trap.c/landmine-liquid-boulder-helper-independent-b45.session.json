@@ -4,6 +4,8 @@
     {
       "seed": 71103372,
       "datetime": "20311107091543",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/landmine-liquid-boulder-helper-independent-b45/.nethackrc",
       "nethackrc": "OPTIONS=name:B45MineProbe,role:Wizard,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,showexp,time,pettype:none,!acoustics,!autopickup\n",
       "moves": "#wizwish\nboulder\ndo#wizwish\nboulder\ndo#wizwish\nland mine\nl#wizwish\npool\nh"
     }

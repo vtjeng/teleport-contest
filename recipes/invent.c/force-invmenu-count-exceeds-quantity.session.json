@@ -4,6 +4,8 @@
     {
       "seed": 6620417,
       "datetime": "20280917113045",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/invent.c/force-invmenu-count-exceeds-quantity/.nethackrc",
       "nethackrc": "OPTIONS=name:Ilse,role:Healer,race:gnome,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!tips,force_invmenu\n",
       "moves": "d9k : d2et*5f lss"
     }

@@ -4,12 +4,16 @@
     {
       "seed": 97,
       "datetime": "20001017090000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/terrain-known-map-projection-fresh/.nethackrc",
       "nethackrc": "OPTIONS=name:MapViewer,role:Rogue,race:human,gender:male,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen\n",
       "moves": "   Sy"
     },
     {
       "seed": 123457,
       "datetime": "20001118120000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/terrain-known-map-projection-fresh/.nethackrc",
       "nethackrc": "OPTIONS=name:MapViewer,role:Rogue,race:human,gender:male,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen\n",
       "moves": "\u007f "
     }

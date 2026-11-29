@@ -5,6 +5,8 @@
     {
       "seed": 7310477,
       "datetime": "20450311093015",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/makemon.c/stone-flesh-figurine-purple-worm/.nethackrc",
       "nethackrc": "OPTIONS=name:Figura,role:Healer,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen\n",
       "moves": "\u0017figurine of a purple worm\n\u00178 uncursed potions of gain level\nqlqlqlqlqlqlqlqldkhZclss"
     }

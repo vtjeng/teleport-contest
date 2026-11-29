@@ -5,6 +5,8 @@
     {
       "seed": 3301457,
       "datetime": "20381201120000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/teleport.c/safe-teleds-falls-back-to-trap-spot/.nethackrc",
       "nethackrc": "OPTIONS=name:Filler,role:Priest,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time,!tips\n",
       "moves": "\u0016?\n>G\u0017squeaky board\n\u00070 yellow mold\n#wizkill\nk.\u001bk\u0017squeaky board\n\u0014k. "
     }

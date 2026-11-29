@@ -4,6 +4,8 @@
     {
       "seed": 8431208,
       "datetime": "20291003064513",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/status-gold-S-option-before-control-coin-symset/.nethackrc",
       "nethackrc": "OPTIONS=name:Corwin,role:Wizard,race:gnome,gender:male,align:neutral\nOPTIONS=playmode:debug,!legacy,!tutorial,pettype:none,!autopickup,color\nOPTIONS=S_boulder:0\nOPTIONS=symset:RogueEpyx,S_dog:D\n",
       "moves": "s\u00163\ns\u00161\ns"
     }

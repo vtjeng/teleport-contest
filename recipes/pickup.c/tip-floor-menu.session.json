@@ -3,6 +3,8 @@
   "segments": [{
     "seed": 19750321,
     "datetime": "20050321153100",
+    "tzOffset": 300,
+    "configfile_path": "/tmp/nhrc/recipes/pickup.c/tip-floor-menu/.nethackrc",
     "nethackrc": "OPTIONS=name:wizard,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!acoustics\n",
     "moves": "  #wizwish\nchest\n#wizwish\nchest\n#wizwish\nfood ration\ndo#tip\niq"
   }]

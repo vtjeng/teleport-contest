@@ -5,6 +5,8 @@
     {
       "seed": 3307719,
       "datetime": "20350118074500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/topl.c/more-standout-message-menu/.nethackrc",
       "nethackrc": "OPTIONS=name:Anselm,role:Priest,race:human,gender:male,align:lawful,standout,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
       "moves": "q? \u001bs"
     }

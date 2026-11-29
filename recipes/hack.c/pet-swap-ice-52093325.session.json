@@ -4,6 +4,8 @@
     {
       "seed": 52093325,
       "datetime": "20481013122536",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/hack.c/pet-swap-ice-52093325/.nethackrc",
       "nethackrc": "OPTIONS=name:PetSwapIceProbe,role:Knight,race:human,gender:male,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,!autopickup,!acoustics,!debug_mongen\n",
       "moves": " l\u0017ice\nh...l"
     }

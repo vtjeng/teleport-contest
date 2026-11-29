@@ -5,6 +5,8 @@
     {
       "seed": 19561113,
       "datetime": "20471116113527",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/Hea-loca.lua/hea-loca-human-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:HeaLocahuman,role:Healer,race:human,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": ".#wizlevelport\n?\n>z    #wizmap\n    "
     }

@@ -5,6 +5,8 @@
     {
       "seed": 5172093,
       "datetime": "20460718142233",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/ball.c/litter-swapped-iron-ball/.nethackrc",
       "nethackrc": "OPTIONS=name:Litter,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,pushweapon\n",
       "moves": " \u0017uncursed heavy iron ball\nwe\u0017uncursed scroll of punishment\nrf , wgi \u0006\u0014  >.>    i "
     }

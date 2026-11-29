@@ -4,6 +4,8 @@
     {
       "seed": 530117,
       "datetime": "20470922130415",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wizard.c/nasty-genocided-substitute-530117/.nethackrc",
       "nethackrc": "OPTIONS=name:Genocider,role:Priest,race:human,gender:female,align:lawful,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,!acoustics\n",
       "moves": " \u00175 blessed scrolls of genocide\nri  D\n\u001bri H\n\u001bri c\n\u001bri Y\n\u001bri X\n\u001bE- Elbereth\n\u001b\u0007arch-lich\n\u001bmsms\u001bms\u001b\u001b.\u001bms\u001b.\u001bms\u001b.\u001bms\u001b.\u001b\u001bn\u001bms\u001b.\u001bms\u001b\u001bn\u001bms\u001b\u001bn\u001bn\u001b\u001bn\u001bms\u001bn\u001bms\u001bn\u001bms\u001bn\u001bms\u001bn\u001bms\u001b\u001bn\u001bn\u001bms\u001bn\u001bms\u001bn\u001bms\u001bn\u001b\u001bn\u001bms\u001bn\u001b\u001bn\u001bnms\u001b\u001bn\u001bms\u001bn\u001bms\u001bn\u001b\u001bn\u001bn\u001bms\u001b\u001bn\u001b\u001bn\u001bms\u001bn\u001b\u001bnms\u001bn\u001bms\u001b\u001bn\u001bms\u001bn\u001bn\u001bms\u001bn\u001b\u001bn\u001bms\u001bms\u001bn\u001b"
     }

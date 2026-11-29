@@ -5,6 +5,8 @@
     {
       "seed": 5520499,
       "datetime": "20310322081500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/end.c/done-lifesaved-genocide-human-valkyrie/.nethackrc",
       "nethackrc": "OPTIONS=playmode:debug,name:Shieldy,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,time\n",
       "moves": "\u0017blessed amulet of life saving\n\u0017uncursed scroll of genocide\nPerf  human\n   n"
     }

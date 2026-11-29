@@ -4,6 +4,8 @@
     {
       "seed": 71103374,
       "datetime": "20311107091545",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/apply.c/broken-wand-of-digging-maybe-dunk-independent-b45/.nethackrc",
       "nethackrc": "OPTIONS=name:B45DigProbe,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,showexp,time,pettype:none,!acoustics,!autopickup\n",
       "moves": "\u0017wand of digging\nafy        "
     }

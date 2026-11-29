@@ -5,6 +5,8 @@
     {
       "seed": 4167259,
       "datetime": "20390515123300",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/zap.c/a95-acid-wand-syntax-blocked-setup/.nethackrc",
       "nethackrc": "OPTIONS=name:A95AcidRay,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug,rest_on_space\n",
       "moves": " #levelchange\n30\n                             \u0017blessed +7 wand of acid\n\u0007hostile sergeant\ni"
     }

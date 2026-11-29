@@ -5,6 +5,8 @@
     {
       "seed": 50318827,
       "datetime": "20231116201500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/questpgr.c/pauper-legacy-synopsis-history/.nethackrc",
       "nethackrc": "OPTIONS=name:Ysolde,role:Priest,race:human,gender:female,align:chaotic\nOPTIONS=!tutorial,!autopickup,pauper,msg_window:reverse\n",
       "moves": " \u0010 "
     }

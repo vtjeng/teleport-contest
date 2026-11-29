@@ -5,6 +5,8 @@
     {
       "seed": 4417203,
       "datetime": "20340318091500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/openholdingtrap-steed-in-bear-trap/.nethackrc",
       "nethackrc": "OPTIONS=name:Lancelot,role:Knight,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,time\n",
       "moves": "\u001b#ride\nly\u0017wand of opening\nj\u0017trapped bear trap\nkjzi."
     }

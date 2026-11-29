@@ -4,6 +4,8 @@
     {
       "seed": 22981,
       "datetime": "20300214120000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/iactions.c/itemaction-puton-remove-ring-noverbose-wizard/.nethackrc",
       "nethackrc": "OPTIONS=name:Wendel,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!verbose\n",
       "moves": "idPridRiePlieR"
     }

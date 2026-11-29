@@ -5,6 +5,8 @@
     {
       "seed": 20466131,
       "datetime": "20580722154210",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/sortloot-handler-full/.nethackrc",
       "nethackrc": "OPTIONS=name:Sigrun,role:Valkyrie,race:human,gender:female,align:neutral,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": " #optionsfull\n:sortloot\n\nfi\u001b"
     }

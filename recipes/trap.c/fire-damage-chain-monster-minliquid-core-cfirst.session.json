@@ -5,6 +5,8 @@
     {
       "seed": 90227813,
       "datetime": "20520618081247",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/fire-damage-chain-monster-minliquid-core-cfirst/.nethackrc",
       "nethackrc": "OPTIONS=name:LavaMonFlow,role:Barbarian,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "#wizintrinsic\na\n #wizintrinsic\nq\n j#wizgenesis\npeaceful fire giant\n#wizwish\nwand of digging\n#wizwish\nlava\nafy      "
     }

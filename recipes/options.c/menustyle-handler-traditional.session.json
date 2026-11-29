@@ -5,6 +5,8 @@
     {
       "seed": 58114027,
       "datetime": "20480622194311",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/menustyle-handler-traditional/.nethackrc",
       "nethackrc": "OPTIONS=name:Isolde,role:Priest,race:elf,gender:female,align:chaotic,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": " #optionsfull\n:menustyle\n\nth#optionsfull\n:menustyle\n\np."
     }

@@ -5,6 +5,8 @@
   {
    "seed": 8822024,
    "datetime": "20450722094500",
+   "tzOffset": 240,
+   "configfile_path": "/tmp/nhrc/recipes/options.c/optfn_boolean-time-value-past-2-to-the-32-is-true/.nethackrc",
    "nethackrc": "OPTIONS=name:Timer,role:Healer,race:gnome,gender:male,align:neutral\nOPTIONS=playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup\nOPTIONS=time:4294967297\n",
    "moves": " i\u001b"
   }

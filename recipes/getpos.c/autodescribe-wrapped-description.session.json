@@ -5,6 +5,8 @@
     {
       "seed": 8826341,
       "datetime": "20370512130000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/getpos.c/autodescribe-wrapped-description/.nethackrc",
       "nethackrc": "OPTIONS=name:Rosamund,role:Tourist,race:human,gender:female,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
       "moves": " \u0017combat boots named Seventeen Lighthouses Fortnightly Restorative Walking Shoe\n dl h;l\u001bs"
     }

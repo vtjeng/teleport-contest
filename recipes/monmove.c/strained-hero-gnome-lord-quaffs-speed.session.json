@@ -5,6 +5,8 @@
     {
       "seed": 9130004,
       "datetime": "20261102093000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/monmove.c/strained-hero-gnome-lord-quaffs-speed/.nethackrc",
       "nethackrc": "OPTIONS=name:Quaffer,role:Samurai,race:human,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "\u0017uncursed potion of speed\ndf\u0017uncursed chain mail\n \u0017uncursed chain mail\n \u0017uncursed chain mail\n \u0017uncursed chain mail\n \u0007hostile gnome lord\nj\u001bj\u001bj\u001bj\u001bms\u001bms\u001bms\u001bms\u001b"
     }

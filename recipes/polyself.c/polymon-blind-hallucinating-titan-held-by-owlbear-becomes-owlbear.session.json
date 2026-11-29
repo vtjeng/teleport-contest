@@ -5,6 +5,8 @@
     {
       "seed": 8102244,
       "datetime": "20610505200000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/polyself.c/polymon-blind-hallucinating-titan-held-by-owlbear-becomes-owlbear/.nethackrc",
       "nethackrc": "OPTIONS=name:Vela,role:Wizard,race:elf,gender:female,align:chaotic,playmode:debug,time\nOPTIONS=!autopickup,!legacy,!tutorial,!splash_screen,!acoustics,pettype:none\n",
       "moves": "\u001b\u001b#polyself\ntitan\n\u001b\u001b\u001b\u0007hostile owlbear\n\u001bms\u001bms\u001bms\u001bms\u001bms\u001bms\u001bms\u001bms\u001b\u0017blessed potion of monster detection\n\u001bqq\u001b\u001b\u001b\u0017potion of hallucination\n\u001bqr\u001b\u001b\u001bPo\u001b\u001b\u001b#polyself\nowlbear\n\n\n\n"
     }

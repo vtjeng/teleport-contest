@@ -4,6 +4,8 @@
   "segments": [{
     "seed": 9131009,
     "datetime": "20261017130000",
+    "tzOffset": 240,
+    "configfile_path": "/tmp/nhrc/recipes/mon.c/doppelganger-distress-wizard-male/.nethackrc",
     "nethackrc": "OPTIONS=name:DoppelDistressB,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!acoustics\n",
     "moves": " \u0007doppelganger\nm."
   }]

@@ -4,6 +4,8 @@
     {
       "seed": 640213,
       "datetime": "20310418093012",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wintty.c/control-byte-map-symbols/.nethackrc",
       "nethackrc": "OPTIONS=name:Brynja,role:Valkyrie,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,playmode:debug,suppress_alert:3.4.3,!autopickup,symset:AmigaFont\nSYMBOLS=S_room:^A,S_upstair:\\x1b\n",
       "moves": "  llllkkkhhhjjjs"
     }

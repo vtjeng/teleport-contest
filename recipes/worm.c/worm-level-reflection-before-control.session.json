@@ -5,6 +5,8 @@
     {
       "seed": 8432004,
       "datetime": "20261029153000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/worm.c/worm-level-reflection-before-control/.nethackrc",
       "nethackrc": "OPTIONS=name:HearingAstral,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,acoustics,!autopickup,!tips\n",
       "moves": "  \u0017uncursed +0 helm of opposite alignment\n    #wizlevelport\n?\n>J     nothing\n    We       \u0012"
     }

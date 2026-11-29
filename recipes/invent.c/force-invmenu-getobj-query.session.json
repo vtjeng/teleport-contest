@@ -4,6 +4,8 @@
     {
       "seed": 917354,
       "datetime": "20270415141522",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/invent.c/force-invmenu-getobj-query/.nethackrc",
       "nethackrc": "OPTIONS=name:Menuist,role:Valkyrie,race:dwarf,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!tips,force_invmenu\n",
       "moves": " e\u001bw*\u001bt\u001b"
     }

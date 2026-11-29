@@ -6,6 +6,8 @@
     {
       "seed": 5208833,
       "datetime": "20390714061500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/files.c/wizloadlua-case-variant-files/.nethackrc",
       "nethackrc": "OPTIONS=name:Caser,role:Wizard,race:gnome,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips,!autopickup,pettype:none,suppress_alert:3.4.3\n",
       "moves": " #wizloadlua\n./Rumors\n  #wizloadlua\nSAVE/../NhLib.Lua\n:"
     }

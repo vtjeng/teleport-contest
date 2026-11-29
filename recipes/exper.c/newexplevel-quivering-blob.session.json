@@ -4,6 +4,8 @@
     {
       "seed": 640217,
       "datetime": "20470918114600",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/exper.c/newexplevel-quivering-blob/.nethackrc",
       "nethackrc": "OPTIONS=name:ExperKillProbe,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!acoustics\n",
       "moves": "#levelchange\n2\n#wizgenesis\nquivering blob\nFuFuFuFuFuFu "
     }

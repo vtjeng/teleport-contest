@@ -5,6 +5,8 @@
     {
       "seed": 30917755,
       "datetime": "20610922083015",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mkmaze.c/baalz-fixup-other-level-file/.nethackrc",
       "nethackrc": "OPTIONS=name:Bughack,role:Valkyrie,race:human,gender:female,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "  #wizlevelport\n?\nn    #wizloaddes\nminefill\n    ssss"
     }

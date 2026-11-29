@@ -4,6 +4,8 @@
     {
       "seed": 43579,
       "datetime": "20311107230000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/wintty.c/inventory-after-pending-message-no-overlay-monk/.nethackrc",
       "nethackrc": "OPTIONS=name:Tenzin,role:Monk,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,!menu_overlay,pettype:none\n",
       "moves": "dfi Da\n\u001b"
     }

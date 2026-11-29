@@ -5,6 +5,8 @@
     {
       "seed": 18541031,
       "datetime": "20490315101533",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/spell.c/jumping-adjacent-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:JumpWitness,role:Wizard,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics,!tips\n",
       "moves": "#wizcast\n rl."
     }

@@ -5,6 +5,8 @@
     {
       "seed": 17332013,
       "datetime": "20541217102133",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/options-full-rebound-key-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:Iris,role:Wizard,race:human,gender:female,align:neutral,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\nBIND=x:optionsfull\n",
       "moves": ".x\u001b."
     }

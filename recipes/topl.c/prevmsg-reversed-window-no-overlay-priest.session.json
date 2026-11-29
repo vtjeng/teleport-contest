@@ -4,6 +4,8 @@
     {
       "seed": 10246,
       "datetime": "20330707171700",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/topl.c/prevmsg-reversed-window-no-overlay-priest/.nethackrc",
       "nethackrc": "OPTIONS=name:Benedikt,role:Priest,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,!menu_overlay,pettype:none,msg_window:reversed\n",
       "moves": "dedf: \u0010  "
     }

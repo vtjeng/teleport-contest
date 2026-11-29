@@ -5,6 +5,8 @@
     {
       "seed": 7340001,
       "datetime": "20310603121000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/steal.c/leprechaun-large-purse-somegold/.nethackrc",
       "nethackrc": "OPTIONS=name:FatPurse,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!autopickup,time\n",
       "moves": "\u0017tin whistle\n\u001780000 gold pieces\n \u0007hostile leprechaun\naf  s"
     }

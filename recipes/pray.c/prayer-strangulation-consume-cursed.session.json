@@ -5,6 +5,8 @@
     {
       "seed": 15820023,
       "datetime": "20370817202931",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/pray.c/prayer-strangulation-consume-cursed/.nethackrc",
       "nethackrc": "OPTIONS=name:Breathing,role:Valkyrie,race:human,gender:female,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "\u0017cursed amulet of strangulation\nPe #pray\ny y              i      ."
     }

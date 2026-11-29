@@ -4,6 +4,8 @@
     {
       "seed": 47109321,
       "datetime": "20420317112233",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wield.c/curse-secondary-confused-scroll-a67/.nethackrc",
       "nethackrc": "OPTIONS=name:CurseSwapA67,role:Samurai,race:human,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!acoustics\n",
       "moves": " #twoweapon\n #wizintrinsic\ng\n \u0017uncursed scroll of remove curse\nrg   \u001b"
     }

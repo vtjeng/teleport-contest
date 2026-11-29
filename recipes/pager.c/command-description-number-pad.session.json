@@ -5,6 +5,8 @@
     {
       "seed": 15533023,
       "datetime": "20541107213243",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/pager.c/command-description-number-pad/.nethackrc",
       "nethackrc": "OPTIONS=name:Lex,role:Tourist,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics,number_pad:1\n",
       "moves": ".& 5   &1   &0   ."
     }

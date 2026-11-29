@@ -5,6 +5,8 @@
     {
       "seed": 5120343,
       "datetime": "20410825191000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/eat.c/eataccessory-invisible-xorn-eats-ring-of-see-invisible/.nethackrc",
       "nethackrc": "OPTIONS=name:Rolf,role:Healer,race:gnome,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none",
       "moves": " \u0017potion of invisibility\nql#polyself\nxorn\n\u0017ring of see invisible\nem\u0017ring of see invisible\nen\u0017ring of see invisible\neo  "
     }

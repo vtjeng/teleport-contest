@@ -5,6 +5,8 @@
     {
       "seed": 98104723,
       "datetime": "20440609120130",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/mhitm-ad-ssex-monster-to-monster-amorous-demon-conflict-two-waits-c87-cfirst/.nethackrc",
       "nethackrc": "OPTIONS=name:C87SsexPair,role:Wizard,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!acoustics,!safe_wait,!autopickup\n",
       "moves": "#wizintrinsic\n>>h\n #wizgenesis\nhostile goblin\n #wizgenesis\nhostile amorous demon\n.."
     }

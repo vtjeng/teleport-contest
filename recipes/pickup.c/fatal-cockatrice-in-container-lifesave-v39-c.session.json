@@ -5,6 +5,8 @@
     {
       "seed": 6120729,
       "datetime": "20350709081200",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/pickup.c/fatal-cockatrice-in-container-lifesave-v39-c/.nethackrc",
       "nethackrc": "OPTIONS=name:InBoxProbe,role:Wizard,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": " \u0017uncursed gauntlets of dexterity\nWo\u0017uncursed amulet of life saving\nPp\u0017unlocked large box\n dq\u0017uncursed cockatrice corpse\n#loot\nsr     "
     }

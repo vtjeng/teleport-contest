@@ -13,25 +13,16 @@
 // splitobj(); a single item draws nothing at all; and a food older than thirty
 // turns reaches doeat()'s rn2(7) rot test.
 //
-// An apple's message is chosen at compile time. eat.c fprefx() (2179-2190)
-// answers an apple from its `#if defined(MACOS9) || defined(MACOS)` arm, and
-// include/config1.h:43-45 defines MACOS from clang's __APPLE__ and __MACH__
-// alone, so the judge's Darwin-built recorder printed "Delicious!  Must be a
-// Macintosh!" and a recorder built by build-recorder.sh's Linux branch prints
-// the Unix arm's "Core dumped." instead. On a Linux host the matrix
-// substitutes the judge's line for the host's before comparison. No recipe
-// here eats a pear, which prints "Core dumped." on both hosts.
+// An apple's message is chosen at compile time. eat.c fprefx() answers an
+// apple from its `#if defined(MACOS9) || defined(MACOS)` arm, and
+// include/config1.h defines MACOS from clang's __APPLE__ and __MACH__ alone,
+// so the judge's Linux recorder prints the Unix arm's "Core dumped.".
 
 import { validateCleanRecipe } from './diff-fresh.mjs';
 import {
-    runDifferentialAcceptingHostStrings,
     runFreshMatrix,
     runMatrixCli,
 } from './fresh-matrix.mjs';
-
-const runDifferentialFn = runDifferentialAcceptingHostStrings([
-    ['Core dumped.', 'Delicious!  Must be a Macintosh!'],
-]);
 
 const DATETIME = '20310203040506';
 
@@ -111,7 +102,7 @@ export function loadEatOneTurnRecipe() {
         version: 5,
         segments: [
             // One apple out of a stack: touchfood() splits it, which draws
-            // rnd(2), and fprefx() takes the apple's MACOS arm. 900
+            // rnd(2), and fprefx() takes the apple's Unix arm. 900
             // nutrition plus 50 stays inside NOT_HUNGRY, so the status line
             // does not move.
             segment(4510001, `${EAT_KEY}${HEALER_APPLES}`),
@@ -174,7 +165,6 @@ export async function runEatOneTurnMatrix() {
         }],
         summaryLabel: 'EAT ONE-TURN FOOD',
         chunkLimit: 6,
-        runDifferentialFn,
     });
     if (!ordinary.passed) return ordinary;
     return runFreshMatrix({
@@ -184,7 +174,6 @@ export async function runEatOneTurnMatrix() {
         }],
         summaryLabel: 'EAT ONE-TURN FOOD (OPTION VARIATIONS)',
         chunkLimit: 2,
-        runDifferentialFn,
     });
 }
 

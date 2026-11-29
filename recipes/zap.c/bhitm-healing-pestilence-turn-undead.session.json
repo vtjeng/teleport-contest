@@ -5,6 +5,8 @@
     {
       "seed": 2861094,
       "datetime": "20350721153000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/zap.c/bhitm-healing-pestilence-turn-undead/.nethackrc",
       "nethackrc": "OPTIONS=name:Mirela,role:Priest,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time\n",
       "moves": "\u001b#levelchange\n30\n\u001b\u0017blessed spellbook of turn undead\n\u001b\u0017blessed spellbook of healing\n\u001bri\u001b\u001b\u001brj\u001b\u001b\u001b#wizgenesis\nhostile ettin zombie\n\u001bZcj\u001bZcj\u001bZcj\u001bZcj\u001bZcj\u001bZcj\u001bZcj\u001bZcj\u001bZcj\u001bZcj\u001b\u001b#wizgenesis\nPestilence\ny\u001bZdu\u001b"
     }

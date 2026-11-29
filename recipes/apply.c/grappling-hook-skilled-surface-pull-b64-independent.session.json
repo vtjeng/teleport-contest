@@ -5,6 +5,8 @@
     {
       "seed": 48733129,
       "datetime": "20350807093000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/apply.c/grappling-hook-skilled-surface-pull-b64-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:HookRangerB64,role:Ranger,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!tips\n",
       "moves": " #wizwish\ngrappling hook\nap $l.c"
     }

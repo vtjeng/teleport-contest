@@ -5,6 +5,8 @@
     {
       "seed": 71230423,
       "datetime": "20641104163005",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/nhlua.c/wizloaddes-quest-text/.nethackrc",
       "nethackrc": "OPTIONS=name:DesQuest,role:Archeologist,race:dwarf,gender:female,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": "  #wizloaddes\nquest.lua\n                        "
     }

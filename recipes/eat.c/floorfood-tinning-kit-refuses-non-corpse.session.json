@@ -5,6 +5,8 @@
     {
       "seed": 3092214,
       "datetime": "20380126190000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/eat.c/floorfood-tinning-kit-refuses-non-corpse/.nethackrc",
       "nethackrc": "OPTIONS=name:Canner,role:Archeologist,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time\n",
       "moves": " \u0017newt corpse\nafd"
     }

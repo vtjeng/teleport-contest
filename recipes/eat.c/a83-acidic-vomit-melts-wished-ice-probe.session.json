@@ -5,6 +5,8 @@
     {
       "seed": 21974305,
       "datetime": "20261003100000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/eat.c/a83-acidic-vomit-melts-wished-ice-probe/.nethackrc",
       "nethackrc": "OPTIONS=name:A83AcidVomit,role:Wizard,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": "#polyself\nacid blob\n.\u0017ice\n\u0017food ration\n\u0017food ration\ned edy  "
     }

@@ -5,6 +5,8 @@
     {
       "seed": 81402256,
       "datetime": "20480222174401",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/alignment-option-unknown-after-valid/.nethackrc",
       "nethackrc": "OPTIONS=name:Odric,role:Priest,race:human,gender:female,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\nOPTIONS=align:crooked\n",
       "moves": "\nncy      "
     }

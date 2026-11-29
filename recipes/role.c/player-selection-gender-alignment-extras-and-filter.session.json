@@ -5,6 +5,8 @@
     {
       "seed": 20864391,
       "datetime": "20320207051918",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/role.c/player-selection-gender-alignment-extras-and-filter/.nethackrc",
       "nethackrc": "OPTIONS=!tutorial,!autopickup,!legacy,showexp\n",
       "moves": "Aldous\rn\"[?\"/\"~\u001bmpen[~\nnhgfyhjkl"
     }

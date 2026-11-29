@@ -5,6 +5,8 @@
     {
       "seed": 6100831,
       "datetime": "20421011154500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mon.c/newcham-cancelled-chameleon-uncancelled-by-polymorph/.nethackrc",
       "nethackrc": "OPTIONS=name:Lio,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none\n",
       "moves": "#levelchange\n30\n                             \u0017wand of cancellation\n\u0017wand of polymorph\n\u0007chameleon\nzfbzgb"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 61940277,
       "datetime": "20480923151204",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mkmap.c/wizloadlua-join-map-stale-irregular-room/.nethackrc",
       "nethackrc": "OPTIONS=name:Joiner,role:Priest,race:human,gender:female,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": "  #wizloadlua\nfakewiz1\n#wizloadlua\nminefill\n                 :"
     }

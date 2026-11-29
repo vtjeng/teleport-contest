@@ -4,6 +4,8 @@
     {
       "seed": 99657,
       "datetime": "20310412110000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/iactions.c/itemaction-takeoff-shield-verbose-valkyrie/.nethackrc",
       "nethackrc": "OPTIONS=name:Brynja,role:Valkyrie,race:dwarf,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none\n",
       "moves": "icTicWib-"
     }

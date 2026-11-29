@@ -5,6 +5,8 @@
     {
       "seed": 260927237,
       "datetime": "20260927040001",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/potion.c/gain-level-cursed-ascent-c23/.nethackrc",
       "nethackrc": "OPTIONS=name:GainAscent,role:Healer,race:human,gender:female,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none\n",
       "moves": " \u00162\n \u0017cursed potion of gain level\nqk"
     }

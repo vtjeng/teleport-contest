@@ -4,6 +4,8 @@
     {
       "seed": 4410377,
       "datetime": "20260814121530",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/pager.c/look-lists-control-byte-ROGUESYMBOLS-rogue-level/.nethackrc",
       "nethackrc": "OPTIONS=name:Pim,role:Tourist,race:human,gender:male,align:neutral\nOPTIONS=playmode:debug,!legacy,!tutorial,!autopickup,pettype:dog,!tips\nROGUESYMBOLS=S_human:^A,S_dog:^E,S_food:^R\n",
       "moves": "\n\u001617\n\n/m\u001bdd/o\u001bl/M\u001b/O\u001b;h.\u00161\n\n/m\u001bs"
     }

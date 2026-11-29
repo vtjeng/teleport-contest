@@ -4,6 +4,8 @@
   "segments": [{
     "seed": 8440031,
     "datetime": "20320415101723",
+    "tzOffset": 240,
+    "configfile_path": "/tmp/nhrc/recipes/timeout.c/hallucination-expiry-gas-region/.nethackrc",
     "nethackrc": "OPTIONS=name:TimeoutPilot,role:Healer,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen\n",
     "moves": ".#wizintrinsic\n1h\n ."
   }]

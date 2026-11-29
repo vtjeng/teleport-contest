@@ -6,6 +6,8 @@
     {
       "seed": 480055,
       "datetime": "20380316060000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/invent.c/sortloot-order-inventory-mixed-monk/.nethackrc",
       "nethackrc": "OPTIONS=name:Tenzin,role:Monk,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!autopickup,!legacy,!tutorial\nOPTIONS=disclose:-i -a -v -g -c -o\nOPTIONS=suppress_alert:3.4.3\nOPTIONS=symset:DECgraphics\n",
       "moves": "\u0017blindfold\nPj\u0017ring of regeneration\n\u0017ring of searching\n\u0017amulet of life saving\n\u0017amulet versus poison\n\u0017ruby\n\u0017jade\n\u0017amethyst\nRi\u001b\\  "
     }

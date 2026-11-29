@@ -3,6 +3,8 @@
   "segments": [
     {
       "datetime": "20380102101522",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/mkroom.c/shop-entry-seed9701133/.nethackrc",
       "nethackrc": "OPTIONS=name:RoomProof,role:Ranger,race:elf,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug\n",
       "moves": ".\u00165\n .",
       "seed": 9701133,

@@ -5,6 +5,8 @@
     {
       "seed": 31870246,
       "datetime": "20250302071544",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/invent.c/wizidentify-all-identified-menu-search-priest-partial/.nethackrc",
       "nethackrc": "OPTIONS=name:Vesper,role:Priest,race:elf,gender:female,align:chaotic,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,menustyle:partial,!menu_overlay\n",
       "moves": "  \t:\u001b:a\n>\ni\u001b"
     }

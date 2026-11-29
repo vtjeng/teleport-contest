@@ -4,6 +4,8 @@
     {
       "seed": 583122,
       "datetime": "20320518070000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/keyed-movement-calls-row-function/.nethackrc",
       "nethackrc": "OPTIONS=name:Odo,role:Monk,race:human,gender:male,align:neutral\nOPTIONS=!autopickup,!legacy,!tutorial\nOPTIONS=suppress_alert:3.4.3\nOPTIONS=symset:DECgraphics\n",
       "moves": "l3h\u001bmjFygl\u001bGymm\bL\u001b#movewest\n2#moveeast\n\u0001\u001bm#movesouth\nF#:#runeast\n\u001b#rushwest\n\u0001\u001b:"
     }

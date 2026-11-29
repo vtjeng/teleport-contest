@@ -5,6 +5,8 @@
     {
       "seed": 6640021,
       "datetime": "20610922161500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mhitu.c/doseduce-levitation-boots-removed-over-trap-door-knight/.nethackrc",
       "nethackrc": "OPTIONS=name:Ines,role:Knight,race:human,gender:female,align:lawful,playmode:debug\nOPTIONS=!autopickup,!legacy,!tutorial,!splash_screen,!acoustics,pettype:none\n",
       "moves": "j\u0017levitation boots\n\u001bWi\u001b\u001b\u001b\u0017trap door\n\u001b\u0007hostile incubus\n\u001bms\u001b\u001bms\u001b\u001bms\u001b\u001bny\u001b\u001b\u001bs"
     }

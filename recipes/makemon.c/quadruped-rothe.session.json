@@ -5,6 +5,8 @@
     {
       "seed": 8420292,
       "datetime": "20261024083000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/makemon.c/quadruped-rothe/.nethackrc",
       "nethackrc": "OPTIONS=name:QuadCreate,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!acoustics,!debug_mongen,!autopickup,!tips\n",
       "moves": "  \u0007peaceful rothe\n    m. m. m. \u0012"
     }

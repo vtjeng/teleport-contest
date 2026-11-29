@@ -5,6 +5,8 @@
     {
       "seed": 40917263,
       "datetime": "20710308093000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/light.c/snuff-floor-candles-cursed-light/.nethackrc",
       "nethackrc": "OPTIONS=name:Snuffer,role:Samurai,race:human,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": " \u0017uncursed wax candle\nag\u0017uncursed tallow candle\nahdgdh\u0017cursed scroll of light\nri : "
     }

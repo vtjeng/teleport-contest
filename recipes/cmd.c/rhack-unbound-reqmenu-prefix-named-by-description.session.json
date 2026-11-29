@@ -4,6 +4,8 @@
     {
       "seed": 9182736,
       "datetime": "20420115120000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/rhack-unbound-reqmenu-prefix-named-by-description/.nethackrc",
       "nethackrc": "OPTIONS=name:Rebinder,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=pettype:none,!legacy,!tutorial,!splash_screen\nBIND=m:pray\n",
       "moves": " #reqmenu\nx "
     }

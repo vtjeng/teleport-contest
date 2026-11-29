@@ -5,6 +5,8 @@
     {
       "seed": 10834921,
       "datetime": "20320804131500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/peffect-water-lycan-cure-nonwere-poly-dwarf-corrected-b82/.nethackrc",
       "nethackrc": "OPTIONS=name:DwarfCure,role:Wizard,race:orc,gender:male,align:chaotic,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": "#levelchange\n5\n   #polyself\ndwarf\n#wizwish\nblessed homemade tin of human wererat meat\neo  y  \u0017blessed potion of full healing\nqp \u0017blessed potion of water\nqq"
     }

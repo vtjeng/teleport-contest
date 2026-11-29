@@ -5,6 +5,8 @@
     {
       "seed": 7770004,
       "datetime": "20261015100000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/monmove.c/gelcube-digests-organic/.nethackrc",
       "nethackrc": "OPTIONS=name:Gel,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug\n",
       "moves": "  #wizwish\nfood ration\ndol\u0007gelatinous cube\n..............................   "
     }

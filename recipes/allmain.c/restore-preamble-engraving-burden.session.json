@@ -4,12 +4,16 @@
     {
       "seed": 83025,
       "datetime": "20350719201144",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/allmain.c/restore-preamble-engraving-burden/.nethackrc",
       "nethackrc": "OPTIONS=name:Lugger,role:Healer,race:gnome,gender:male,align:neutral\nOPTIONS=playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,time\n",
       "moves": " E- Elbereth\n\u0017heavy iron ball\n sSy"
     },
     {
       "seed": 83026,
       "datetime": "20350719213058",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/allmain.c/restore-preamble-engraving-burden/.nethackrc",
       "nethackrc": "OPTIONS=name:Lugger,role:Healer,race:gnome,gender:male,align:neutral\nOPTIONS=playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,time\n",
       "moves": " n   ss"
     }

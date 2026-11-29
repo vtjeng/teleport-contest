@@ -5,6 +5,8 @@
     {
       "seed": 91000,
       "datetime": "20261109120000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/vault.c/guard-death-ball-on-corridor/.nethackrc",
       "nethackrc": "OPTIONS=name:Ballast,role:Priest,race:human,gender:male,align:lawful,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup\n",
       "moves": " #wizwish\nscroll of punishment\nrj \u0014  LLLLlkk.  40s Ballast\rshhhjj#wizkill\nbh.\u001b\u001b\u001bssss"
     }

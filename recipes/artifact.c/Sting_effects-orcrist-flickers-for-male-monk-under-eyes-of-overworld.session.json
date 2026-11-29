@@ -5,6 +5,8 @@
     {
       "seed": 9014462,
       "datetime": "20400831071000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/artifact.c/Sting_effects-orcrist-flickers-for-male-monk-under-eyes-of-overworld/.nethackrc",
       "nethackrc": "OPTIONS=name:Kenji,role:Monk,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time",
       "moves": " \u0017Eyes of the Overworld\n\u001b\u0017potion of blindness\n\u001b\u0017Orcrist\n\u001bPk\u001bql\u001bwm\u001b\u0007Mordor orc\n\u001bs\u001b"
     }

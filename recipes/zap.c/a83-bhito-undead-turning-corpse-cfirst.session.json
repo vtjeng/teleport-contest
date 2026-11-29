@@ -4,6 +4,8 @@
   "segments": [{
     "seed": 83207011,
     "datetime": "20520304110917",
+    "tzOffset": 300,
+    "configfile_path": "/tmp/nhrc/recipes/zap.c/a83-bhito-undead-turning-corpse-cfirst/.nethackrc",
     "nethackrc": "OPTIONS=name:A83BhitoTroll,role:Wizard,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!acoustics,pettype:none\n",
     "moves": " \u0017wand of undead turning\n\u0017troll corpse\ndpz?o>"
   }]

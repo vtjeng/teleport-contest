@@ -5,6 +5,8 @@
     {
       "seed": 17432013,
       "datetime": "20500504122134",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/pager.c/hallucinatory-whatis-map-lookup-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:MenuProbe17432013,role:Barbarian,race:human,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": ".\u0017uncursed potion of hallucination\nqf      /y\u001b."
     }

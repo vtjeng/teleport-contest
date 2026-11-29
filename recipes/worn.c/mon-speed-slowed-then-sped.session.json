@@ -5,6 +5,8 @@
     {
       "seed": 60417733,
       "datetime": "20450612141516",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/worn.c/mon-speed-slowed-then-sped/.nethackrc",
       "nethackrc": "OPTIONS=name:Odran,role:Wizard,race:elf,gender:male,align:chaotic,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": "\u001b#wizwish\nwand of slow monster\n#wizwish\nwand of speed monster\n#wizgenesis\nhill orc\nzpkzqk"
     }

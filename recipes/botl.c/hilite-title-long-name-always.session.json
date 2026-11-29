@@ -5,6 +5,8 @@
     {
       "seed": 58201377,
       "datetime": "20330914160522",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/botl.c/hilite-title-long-name-always/.nethackrc",
       "nethackrc": "OPTIONS=name:Qwertyuiopasdfghjklzxcvbnm,role:Ranger,race:human,gender:female,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,color,statushilites:3\nOPTIONS=hilite_status:title/always/bright-blue\nOPTIONS=hilite_status:alignment/always/white&dim\n",
       "moves": "ss"
     }

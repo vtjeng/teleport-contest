@@ -4,12 +4,16 @@
     {
       "seed": 66203,
       "datetime": "20170903101000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/restgamestate-role_init-name-suffix-replaces-saved-role/.nethackrc",
       "nethackrc": "OPTIONS=role:Tourist,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "games\rnethacker\r\u001b\u001bSy"
     },
     {
       "seed": 66204,
       "datetime": "20170904101000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/restgamestate-role_init-name-suffix-replaces-saved-role/.nethackrc",
       "nethackrc": "OPTIONS=!selectsaved\nOPTIONS=role:Tourist,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "games\rUma-Sam-Fem\r\u001b\u001b\u0018\u001bi\u001b"
     }

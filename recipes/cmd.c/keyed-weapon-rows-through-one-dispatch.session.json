@@ -4,6 +4,8 @@
     {
       "seed": 583121,
       "datetime": "20320518064500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/keyed-weapon-rows-through-one-dispatch/.nethackrc",
       "nethackrc": "OPTIONS=name:Ingrid,role:Valkyrie,race:dwarf,gender:female,align:lawful\nOPTIONS=!autopickup,!legacy,!tutorial\nOPTIONS=suppress_alert:3.4.3\nOPTIONS=symset:DECgraphics\n",
       "moves": "wb \u0001f\u001b\u001btal#throw\n\u001bA\u001b#takeoffall\n\u001bx#swap\n \u0001w-#wield\nb :i\u001b"
     }

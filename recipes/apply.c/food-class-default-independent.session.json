@@ -5,6 +5,8 @@
     {
       "seed": 9032601,
       "datetime": "20360925103000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/apply.c/food-class-default-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:FoodBranch,role:Wizard,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,showexp,time\n",
       "moves": "\u0017food ration\nao"
     }

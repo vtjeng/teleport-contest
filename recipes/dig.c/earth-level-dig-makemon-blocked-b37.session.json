@@ -4,6 +4,8 @@
     {
       "seed": 8137464,
       "datetime": "20310917111500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dig.c/earth-level-dig-makemon-blocked-b37/.nethackrc",
       "nethackrc": "OPTIONS=name:EarthDig,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!acoustics\n",
       "moves": "  #wizlevelport\n?\n>>N       #wizwish\nblessed +7 pick-axe\nwoaoh ............"
     }

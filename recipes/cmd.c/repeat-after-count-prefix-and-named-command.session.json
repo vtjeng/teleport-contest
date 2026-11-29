@@ -5,6 +5,8 @@
     {
       "seed": 77213,
       "datetime": "20230408091500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/repeat-after-count-prefix-and-named-command/.nethackrc",
       "nethackrc": "OPTIONS=name:Ignatius,role:Wizard,race:gnome,gender:male,align:neutral\nOPTIONS=!autopickup\nOPTIONS=suppress_alert:3.4.3\nOPTIONS=symset:DECgraphics\n",
       "moves": "  n3\\\u001b\u0001\u001bm\\a\u001b\u0001\u001b\u001b#known\r\u001b\u0001\u001b#close\rj\u0001\u00014s\u0001i\u001b\u0001\u001b"
     }

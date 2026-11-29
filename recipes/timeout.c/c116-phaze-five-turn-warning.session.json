@@ -5,6 +5,8 @@
     {
       "seed": 116261201,
       "datetime": "20900418141000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/timeout.c/c116-phaze-five-turn-warning/.nethackrc",
       "nethackrc": "OPTIONS=name:PhazeWatch,role:Monk,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": " #wizintrinsic\n>5f\n ......"
     }

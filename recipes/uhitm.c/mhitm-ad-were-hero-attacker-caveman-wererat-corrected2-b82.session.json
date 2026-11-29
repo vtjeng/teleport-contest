@@ -4,6 +4,8 @@
   "segments": [{
     "seed": 7983552,
     "datetime": "20360315082910",
+    "tzOffset": 240,
+    "configfile_path": "/tmp/nhrc/recipes/uhitm.c/mhitm-ad-were-hero-attacker-caveman-wererat-corrected2-b82/.nethackrc",
     "nethackrc": "OPTIONS=name:B82CaveLycan,role:Caveman,race:human,gender:male,align:chaotic,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!safe_wait\n",
     "moves": "#levelchange\n5\n   \u0017blessed homemade tin of human wererat meat\nef y  #polyself\nwererat\n#wizgenesis\nhostile newt\nhhhhhhhhhh"
   }]

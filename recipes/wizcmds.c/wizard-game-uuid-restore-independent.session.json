@@ -5,12 +5,16 @@
     {
       "seed": 18634043,
       "datetime": "20441119103333",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/wizcmds.c/wizard-game-uuid-restore-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:UuidPersistent,role:Knight,race:human,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,blind,!acoustics,!tips,!verbose,!debug_mongen,pettype:none\n",
       "moves": " .#wizshownhuuid\nSy"
     },
     {
       "seed": 18634043,
       "datetime": "20441119103333",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/wizcmds.c/wizard-game-uuid-restore-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:UuidPersistent,role:Knight,race:human,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,blind,!acoustics,!tips,!verbose,!debug_mongen,pettype:none\n",
       "moves": " n #wizshownhuuid\n."
     }

@@ -5,6 +5,8 @@
     {
       "seed": 8049273,
       "datetime": "20260419190000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wintty.c/status-row3-text-window-armor-deaf/.nethackrc",
       "nethackrc": "OPTIONS=name:Kaede,role:Samurai,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!tips\nOPTIONS=armorstatus,terrainstatus,statuslines:3,deaf\n",
       "moves": "\nl?b \u001bh?\u001bs"
     }

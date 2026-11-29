@@ -5,6 +5,8 @@
     {
       "seed": 5520001,
       "datetime": "20410311100000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/detect.c/food_detect-blessed-scroll-food-only-underfoot/.nethackrc",
       "nethackrc": "OPTIONS=name:Sniffer,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time\n",
       "moves": " \u0016?\n>>M      nothing\n\u0017blessed scroll of food detection\n\u0017blessed scroll of food detection\nddrf    "
     }

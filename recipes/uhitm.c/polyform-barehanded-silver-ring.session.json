@@ -5,6 +5,8 @@
     {
       "seed": 7203145,
       "datetime": "20410314101500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/polyform-barehanded-silver-ring/.nethackrc",
       "nethackrc": "OPTIONS=name:Punchy,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!safe_wait\n",
       "moves": "\u0017silver ring\nPerw-#polyself\nhill giant\n\u0007lemure\nFj Fj"
     }

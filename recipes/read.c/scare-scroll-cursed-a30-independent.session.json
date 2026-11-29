@@ -5,6 +5,8 @@
     {
       "seed": 730092702,
       "datetime": "20300927131416",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/read.c/scare-scroll-cursed-a30-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:ScareA30,role:Wizard,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen\n",
       "moves": " \u0017cursed scroll of scare monster\n rm."
     }

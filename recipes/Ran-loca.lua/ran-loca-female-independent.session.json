@@ -5,6 +5,8 @@
     {
       "seed": 30109131,
       "datetime": "20661009173011",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/Ran-loca.lua/ran-loca-female-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:RanLocaProbe,role:Ranger,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": ".\n#wizloaddes\nRan-loca.lua\n"
     }

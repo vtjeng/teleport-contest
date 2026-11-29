@@ -5,6 +5,8 @@
     {
       "seed": 8040562,
       "datetime": "20400909111100",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/zap.c/polyuse-golem-pile-with-ball-artifact-and-mail/.nethackrc",
       "nethackrc": "OPTIONS=name:Smelter,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time\n",
       "moves": " \u0017cursed scroll of punishment\nre \u0017Sting\n\u0017scroll of mail\n\u0017100 daggers\n \u0017Bell of Opening\ndhdgdfdi\u0017wand of polymorph\nzj> "
     }

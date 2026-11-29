@@ -5,6 +5,8 @@
     {
       "seed": 8421105,
       "datetime": "20480826103841",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/zap.c/potionbreathe-fire-zapyourself-sickness-intrinsic-c54-wand-pager-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:IntrinsZap,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!acoustics,menustyle:traditional\n",
       "moves": " #wizintrinsic\n>i\n #wizwish\npotion of sickness\n#wizwish\nwand of fire\nzo. "
     }

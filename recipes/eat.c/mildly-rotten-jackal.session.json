@@ -5,6 +5,8 @@
     {
       "seed": 9940354,
       "datetime": "20261210100000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/eat.c/mildly-rotten-jackal/.nethackrc",
       "nethackrc": "OPTIONS=name:CadaverSpan,role:Barbarian,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!autopickup,!acoustics\n",
       "moves": "  nFll l,ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssee    "
     }

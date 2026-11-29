@@ -5,6 +5,8 @@
     {
       "seed": 150915,
       "datetime": "20300101120000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/numpad-loot-direct-key/.nethackrc",
       "nethackrc": "OPTIONS=name:Bok,role:Barbarian,race:orc,gender:male,align:chaotic,number_pad:1,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "l"
     }

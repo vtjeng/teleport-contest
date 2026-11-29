@@ -5,6 +5,8 @@
     {
       "seed": 1730458,
       "datetime": "20371204094500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/pickup.c/take-heavy-gold-out-of-bag-of-holding/.nethackrc",
       "nethackrc": "OPTIONS=name:Midas,role:Valkyrie,race:dwarf,gender:female,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "\u001b\u001b#wizwish\nblessed bag of holding\n\u001b\u001b#wizwish\n30000 gold pieces\n\u001b\u001baes$\u001b\u001b#wizwish\n30000 gold pieces\n\u001b\u001baes$\u001b\u001b#wizwish\n30000 gold pieces\n\u001b\u001baes$\u001b\u001b#wizwish\n30000 gold pieces\n\u001b\u001baes$\u001b\u001b#wizwish\n30000 gold pieces\n\u001b\u001baes$\u001b\u001b#wizwish\n30000 gold pieces\n\u001b\u001baes$\u001b\u001b#wizwish\n30000 gold pieces\n\u001b\u001baes$\u001b\u001b#wizwish\n30000 gold pieces\n\u001b\u001baes$\u001b\u001b#wizwish\n30000 gold pieces\n\u001b\u001baes$\u001b\u001b#wizwish\n30000 gold pieces\n\u001b\u001baes$\u001b\u001b#wizwish\n30000 gold pieces\n\u001b\u001baes$\u001b\u001b#wizwish\n30000 gold pieces\n\u001b\u001baes$\u001b\u001baeob\n$\n\u001b\u001b\u001b"
     }

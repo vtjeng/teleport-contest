@@ -5,6 +5,8 @@
     {
       "seed": 7780020,
       "datetime": "20261015100000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mthrowu.c/cobra-spits-venom/.nethackrc",
       "nethackrc": "OPTIONS=name:Tester,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug\n",
       "moves": "  qh               \u0007cobra\nkyhhhhhhhhhh...................."
     }

@@ -5,6 +5,8 @@
     {
       "seed": 17132013,
       "datetime": "20520919122434",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/history-outside-optionsfull-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:Clio,role:Barbarian,race:human,gender:female,align:neutral,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": ".#optionsfull\n\u001b."
     }

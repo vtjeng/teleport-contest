@@ -5,6 +5,8 @@
     {
       "seed": 8302901,
       "datetime": "20310422091500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mhitu.c/mdamageu-marilith-independent-a29/.nethackrc",
       "nethackrc": "OPTIONS=name:DamageProbe,role:Barbarian,race:human,gender:male,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug,showdamage\n",
       "moves": " #polyself\nmarilith\n   #wizgenesis\nnewt\nm.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m.     "
     }

@@ -4,6 +4,8 @@
     {
       "seed": 61407,
       "datetime": "20330214181500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/apply.c/break-wand-fire-fatal-explosion/.nethackrc",
       "nethackrc": "OPTIONS=name:Ember,role:Tourist,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": " \u0017wand of fire\namy       y qn"
     }

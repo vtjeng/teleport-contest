@@ -5,6 +5,8 @@
     {
       "seed": 94271042,
       "datetime": "20420808101114",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/potion.c/gain-ability-sink-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:B32Sink,role:Wizard,race:human,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none\n",
       "moves": "\u0017sink\nqy"
     }

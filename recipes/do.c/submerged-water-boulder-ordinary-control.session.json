@@ -5,6 +5,8 @@
     {
       "seed": 8432214,
       "datetime": "20270529100000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/do.c/submerged-water-boulder-ordinary-control/.nethackrc",
       "nethackrc": "OPTIONS=name:DryBoulderControl,role:Knight,race:human,gender:male,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,acoustics,!autopickup,!tips\n",
       "moves": "  \u0017uncursed boulder\n        "
     }

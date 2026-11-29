@@ -5,6 +5,8 @@
     {
       "seed": 93271022,
       "datetime": "20781113130709",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/insight.c/hiding-trapper-attributes-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:Hiding,role:Monk,race:human,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": "h#polyself\ntrapper\n  #monster\n #monster\n \u0018          "
     }

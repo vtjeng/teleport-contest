@@ -5,6 +5,8 @@
     {
       "seed": 8411045,
       "datetime": "20261022130000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/second-strike-stormbringer-terse/.nethackrc",
       "nethackrc": "OPTIONS=name:StormStrike,role:Rogue,race:human,gender:male,align:chaotic,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!acoustics,!debug_mongen\nOPTIONS=!verbose\n",
       "moves": " #wizwish\nStormbringer\nwg   #twoweapon\n   #wizgenesis\npeaceful stone golem\nl     "
     }

@@ -4,6 +4,8 @@
     {
       "seed": 914117,
       "datetime": "20310102083945",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/potion.c/paralysis-quaff-seed914117/.nethackrc",
       "nethackrc": "OPTIONS=name:ParalysisPort,role:Valkyrie,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!autopickup,!acoustics\n",
       "moves": " \u0017uncursed potion of paralysis\nhqe"
     }

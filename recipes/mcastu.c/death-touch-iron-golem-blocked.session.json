@@ -5,6 +5,8 @@
     {
       "seed": 17681327,
       "datetime": "20710719112344",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mcastu.c/death-touch-iron-golem-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:DeathForm,role:Valkyrie,race:human,gender:female,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": " #polyself\niron golem\n      #wizgenesis\nDeath\ny m. n   m. n   m. n   m. n   m. n   m. n   m. n   m. n   m. n   m. n               "
     }

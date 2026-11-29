@@ -5,6 +5,8 @@
     {
       "seed": 15741004,
       "datetime": "20510319101300",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/do.c/zombify-mon-blocked-carried-no-form/.nethackrc",
       "nethackrc": "OPTIONS=name:ZombieFallback,role:Knight,race:human,gender:male,align:lawful,playmode:debug,pauper,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,!acoustics,!safe_wait\n",
       "moves": "\u0017zombifying lichen corpse\n  m.   m.   m.   m.   m.   m.   m.   m.   m.   m.   m.   m.   m.   m.   m.   m.   m.   m.   m.   m.   "
     }

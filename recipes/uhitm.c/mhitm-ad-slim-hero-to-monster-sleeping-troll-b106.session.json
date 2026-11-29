@@ -5,6 +5,8 @@
     {
       "seed": 884208,
       "datetime": "20320408094512",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/mhitm-ad-slim-hero-to-monster-sleeping-troll-b106/.nethackrc",
       "nethackrc": "OPTIONS=name:SlimeAttacker,role:Wizard,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!acoustics,!safe_wait\n",
       "moves": "#polyself\ngreen slime\n #wizgenesis\nhostile sleeping troll\nFh"
     }

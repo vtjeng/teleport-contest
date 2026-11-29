@@ -5,6 +5,8 @@
     {
       "seed": 38190273,
       "datetime": "20450928101910",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/read.c/remove-curse-confused-cloak-c38-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:C38ConfusedCloak,role:Wizard,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": " \u0017uncursed potion of confusion\n \u0017uncursed scroll of remove curse\nqprq   \u001b"
     }

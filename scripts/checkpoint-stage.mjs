@@ -7,14 +7,17 @@ import { join, relative, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
 import { checkpointGroups, checkpointSummary, requireCleanCheckpointTree,
-    runCheckpointChecks } from './checkpoint-checks.mjs';
+    runCheckpointChecks, TEST_FAILURES_PATH } from './checkpoint-checks.mjs';
 import { PROJECT_ROOT } from './scoring-workspace.mjs';
-import { digest } from './checkpoint-reuse.mjs';
+import { CHECKPOINT_ARTIFACTS, digest } from './checkpoint-reuse.mjs';
 
 const VERSION = 1;
 export const TEST_SHARDS = 4; // Separate the three known slow files and leave one general shard.
 export const RECORDING_SHARDS = 4; // Trial: divide the six-minute replay stage without duplicating setup per recording.
-const ARTIFACTS = { score: ['development-standing.json', 'session-results.json'], scan: ['scan-cache.json'] };
+const ARTIFACTS = { score: CHECKPOINT_ARTIFACTS };
+// Each shard's figures for scripts/score-baseline.mjs update. They stay in the
+// shard's own directory, since every shard writes a file of the same name.
+const SHARD_ARTIFACTS = { tests: ['test-failures.json'], recordings: ['phase2-recordings.json'] };
 const USAGE = `Usage:
   node scripts/checkpoint-stage.mjs --list
   node scripts/checkpoint-stage.mjs run <group> <output-directory>
@@ -36,7 +39,8 @@ export function trialGroups(registry = checkpointGroups()) {
     return { ...Object.fromEntries(Array.from({ length: TEST_SHARDS }, (_, index) => {
         const shard = `${index + 1}/${TEST_SHARDS}`;
         return [`tests-${index + 1}`, [{ ...tests, label: `test shard ${shard}`,
-            command: process.execPath, args: ['scripts/run-test-suite.mjs', 'default', '--shard', shard] }]];
+            command: process.execPath, args: ['scripts/run-test-suite.mjs', 'default', '--shard', shard,
+                '--failures', TEST_FAILURES_PATH] }]];
     })), ...Object.fromEntries(Array.from({ length: RECORDING_SHARDS }, (_, index) => {
         const shard = `${index + 1}/${RECORDING_SHARDS}`;
         return [`recordings-${index + 1}`, [{ ...recordings, label: `recordings batch ${shard}`,
@@ -73,8 +77,7 @@ export function combineStages(stages, commit, run) {
             check(result.label === expected[index].label
                 && result.informational === Boolean(expected[index].informational)
                 && typeof result.passed === 'boolean' && typeof result.skipped === 'boolean'
-                && (!result.skipped || expected[index].informational
-                    || result.label === 'end-of-input over-read'),
+                && (!result.skipped || expected[index].informational),
             'checkpoint stage checks or verdicts differ from the registry');
         }
         byGroup.set(stage.group, stage);
@@ -120,7 +123,7 @@ export function runStage(group, output) {
     requireCleanCheckpointTree();
     check(head() === commit, 'HEAD changed during checkpoint stage');
     const artifacts = {};
-    for (const name of ARTIFACTS[group] ?? []) {
+    for (const name of ARTIFACTS[group] ?? SHARD_ARTIFACTS[group.replace(/-\d+$/u, '')] ?? []) {
         const source = join(PROJECT_ROOT, '.cache', name);
         if (existsSync(source)) {
             copyFileSync(source, join(directory, name));

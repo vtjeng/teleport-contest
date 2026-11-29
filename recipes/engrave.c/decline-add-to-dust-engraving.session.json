@@ -5,6 +5,8 @@
     {
       "seed": 4417203,
       "datetime": "20410608093011",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/engrave.c/decline-add-to-dust-engraving/.nethackrc",
       "nethackrc": "OPTIONS=name:Tadashi,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "E-\nAbc\nE-n\n\nXyz\nE-q.."
     }

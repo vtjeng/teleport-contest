@@ -4,6 +4,8 @@
     {
       "seed": 47001074,
       "datetime": "20580914172111",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/mhitm-ad-dise-monster-pair-scorpius-stone-golem-v47/.nethackrc",
       "nethackrc": "OPTIONS=name:B47ScorpiusDise,role:Healer,race:human,gender=male,align=neutral,playmode:debug,pettype:none\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,!acoustics,!safe_wait\n",
       "moves": " #levelchange\n30\n                             #wizintrinsic\na>>h\n 4#wizgenesis\nhostile stone golem\n#wizgenesis\nhostile Scorpius\ny#wizmap\nl................\n"
     }

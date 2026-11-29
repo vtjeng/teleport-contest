@@ -5,6 +5,8 @@
     {
       "seed": 731204,
       "datetime": "20270413131500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/chronicle-direct-key/.nethackrc",
       "nethackrc": "OPTIONS=name:Ren,role:Knight,race:human,gender:male,align:lawful,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "v \u0001 "
     }

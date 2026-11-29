@@ -5,6 +5,8 @@
     {
       "seed": 6100541,
       "datetime": "20420501120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/steal.c/stealamulet-wizard-takes-unpaid-quest-artifact-in-shop/.nethackrc",
       "nethackrc": "OPTIONS=name:Ari,role:Priest,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none\n",
       "moves": "\u00163\n  #levelchange\n30\n                             \u0017Mitre of Holiness\n dj y,a\n \u0007Wizard of Yendor\nymsms   ms  ms  ms  ms   "
     }

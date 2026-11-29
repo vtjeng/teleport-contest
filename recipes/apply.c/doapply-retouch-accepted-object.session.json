@@ -5,6 +5,8 @@
     {
       "seed": 20384761,
       "datetime": "20411112123000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/apply.c/doapply-retouch-accepted-object/.nethackrc",
       "nethackrc": "OPTIONS=name:OrbRetouch,role:Wizard,race:human,gender:female,align:chaotic,playmode:debug,!legacy,!tutorial,!splash_screen,showexp,time,pettype:none\n",
       "moves": " \u0017Grimtooth\na*n"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 83517024,
       "datetime": "20410605091800",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/mhitm-ad-dcay-hero-to-monster-wood-golem-effect-through-step85-c83/.nethackrc",
       "nethackrc": "OPTIONS=name:C83DecayHero,role:Wizard,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!autopickup,!acoustics,!safe_wait\n",
       "moves": " #polyself\nbrown pudding\n   #wizintrinsic\na>>h\n #wizgenesis\nhostile wood golem\n Fh Fj"
     }

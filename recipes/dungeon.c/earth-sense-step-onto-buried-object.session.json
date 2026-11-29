@@ -5,6 +5,8 @@
     {
       "seed": 58831208,
       "datetime": "20240214101500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/dungeon.c/earth-sense-step-onto-buried-object/.nethackrc",
       "nethackrc": "OPTIONS=name:Thyra,role:Valkyrie,race:dwarf,gender:female,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!autopickup,pettype:none\n",
       "moves": "ldd#wizbury\nhl"
     }

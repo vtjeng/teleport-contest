@@ -5,6 +5,8 @@
     {
       "seed": 51840277,
       "datetime": "20690822191500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mail.c/readmail-killed-mail-daemon/.nethackrc",
       "nethackrc": "OPTIONS=name:MailReader,role:Priest,race:human,gender:female,align:lawful,pauper,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!debug_mongen,!autopickup,!acoustics,!tips\n",
       "moves": "\u0007mail daemon\n#wizkill\nm.\u001bn ,a\nray     s s s"
     }

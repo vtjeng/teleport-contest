@@ -5,6 +5,8 @@
     {
       "seed": 15640001,
       "datetime": "20601202113401",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/pickup.c/reverse-loot-levitating/.nethackrc",
       "nethackrc": "OPTIONS=name:ReverseFloat,role:Barbarian,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!acoustics,!autopickup\n",
       "moves": ".\u0017uncursed ring of levitation\n\u0017127 gold pieces\n\u0017uncursed potion of confusion\nPel  qf  #loot\n  #loot\n  #loot\n  #loot\n  "
     }

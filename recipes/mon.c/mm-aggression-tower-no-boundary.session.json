@@ -5,6 +5,8 @@
     {
       "seed": 7310524,
       "datetime": "20510304093015",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/mon.c/mm-aggression-tower-no-boundary/.nethackrc",
       "nethackrc": "OPTIONS=name:Kenji,role:Samurai,race:human,gender:male,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!safe_wait\n",
       "moves": "  #wizlevelport\n?\nq    #wizloaddes\ntut-2\n    \u0007newt\n\u0007newt\nnl                  "
     }

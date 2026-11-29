@@ -5,6 +5,8 @@
     {
       "seed": 5120877,
       "datetime": "20381019201500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/timeout.c/die-of-illness-from-unique-monster-corpse/.nethackrc",
       "nethackrc": "OPTIONS=name:Brakka,role:Valkyrie,race:dwarf,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time,!tips\n",
       "moves": "\u0017cursed Oracle corpse\n\u001bde130s#wizkill\nm.\u001b130sey\u001b\u001b25s\u001b\u001b\u001b\u001b"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 202610061132,
       "datetime": "20261006131200",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dog.c/c112-object-fed-pet-food-routes-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:C112TameFood,role:Wizard,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none\n",
       "moves": "#wizgenesis dog\n#wizwish\nfood ration\n........"
     }

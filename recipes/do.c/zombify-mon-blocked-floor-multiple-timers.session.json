@@ -5,6 +5,8 @@
     {
       "seed": 15741003,
       "datetime": "20510319101300",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/do.c/zombify-mon-blocked-floor-multiple-timers/.nethackrc",
       "nethackrc": "OPTIONS=name:ZombieFallback,role:Knight,race:human,gender:male,align:lawful,playmode:debug,pauper,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,!acoustics,!safe_wait\n",
       "moves": "\u0017zombifying newt corpse\n  da   m.   m.   m.   m.   m.   m.   m.   m.   m.   m.   m.   m.   m.   m.   m.   m.   m.   m.   m.   m.   "
     }

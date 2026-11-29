@@ -5,6 +5,8 @@
     {
       "seed": 4417093,
       "datetime": "20600921174233",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/do_wear.c/takeoffall-interrupted-then-wear-clears-what/.nethackrc",
       "nethackrc": "OPTIONS=name:Dresser,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips\nOPTIONS=playmode:debug,pettype:none,!autopickup\n",
       "moves": "\u0007hostile jackal\nAc\ne\n\u0017elven leather helm\nWgi"
     }

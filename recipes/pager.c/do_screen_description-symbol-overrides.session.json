@@ -5,6 +5,8 @@
     {
       "seed": 8125530,
       "datetime": "20310729163000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/pager.c/do_screen_description-symbol-overrides/.nethackrc",
       "nethackrc": "OPTIONS=name:Tamsin,role:Healer,race:gnome,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:cat,!tips\nSYMBOLS=S_pet_override:7,S_unexplored:#,S_boulder:I,S_venom:8,S_fountain:8\n",
       "moves": "\u001b#name\nickit (spare)\n/ic /?I\n/?7\n// HH. \u001b\u001b\u0017fountain\nl// h. \u001b\u001b"
     }

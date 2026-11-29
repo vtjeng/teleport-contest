@@ -5,6 +5,8 @@
     {
       "seed": 9130030,
       "datetime": "20301122161000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/mkobj.c/maze-corpse-timer-rnz-log/.nethackrc",
       "nethackrc": "OPTIONS=name:Mazer,role:Priest,race:elf,gender:female,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,playmode:debug\nOPTIONS=!autopickup\n",
       "moves": "\u001622\n\u001b\u001b\u001b\u001623\n\u001b\u001b\u001624\n\u001b\u001b"
     }

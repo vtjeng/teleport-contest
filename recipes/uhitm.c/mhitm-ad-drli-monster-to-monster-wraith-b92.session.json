@@ -5,6 +5,8 @@
     {
       "seed": 9347165,
       "datetime": "20390313093000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/mhitm-ad-drli-monster-to-monster-wraith-b92/.nethackrc",
       "nethackrc": "OPTIONS=name:DrainPairProbe,role:Wizard,race:human,gender=female,align=neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!acoustics,!safe_wait\n",
       "moves": " #levelchange\n5\n   #wizintrinsic\n>>h\n   #wizgenesis\nhostile newt\n #wizgenesis\nhostile wraith\nn. . . ."
     }

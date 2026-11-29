@@ -5,6 +5,8 @@
     {
       "seed": 91391017,
       "datetime": "21210315101700",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/zap.c/spell-ray-missile-odd-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:SpellRayProbe,role:Wizard,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": " #levelchange\n7\n     #wizcast\nbl     "
     }

@@ -5,6 +5,8 @@
     {
       "seed": 60841391,
       "datetime": "20260817101400",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/read.c/a83-tourist-cornuthaum-simple-name-variation-cfirst/.nethackrc",
       "nethackrc": "OPTIONS=name:CornCapProbe,role:Tourist,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen\n",
       "moves": "\u0017cornuthaum\nrm"
     }

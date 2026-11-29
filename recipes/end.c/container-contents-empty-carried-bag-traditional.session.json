@@ -5,6 +5,8 @@
     {
       "seed": 6620391,
       "datetime": "20360714121500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/end.c/container-contents-empty-carried-bag-traditional/.nethackrc",
       "nethackrc": "OPTIONS=name:Pouchy,role:Samurai,race:human,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,menustyle:traditional\n",
       "moves": "\u0017empty sack\nag: qi"
     }

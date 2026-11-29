@@ -5,6 +5,8 @@
     {
       "seed": 73295103,
       "datetime": "20371022153600",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/music.c/magic-flute-sleep-monsters-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:MusicProbe,role:Barbarian,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "\u0017uncursed magic flute (0:6)\n\u0007grid bug\naey"
     }

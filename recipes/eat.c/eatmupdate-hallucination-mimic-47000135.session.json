@@ -5,6 +5,8 @@
     {
       "seed": 47000135,
       "datetime": "20571112111214",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/eat.c/eatmupdate-hallucination-mimic-47000135/.nethackrc",
       "nethackrc": "OPTIONS=name:EatMimicTimeoutProbe,role:Wizard,race:human,gender=male,align=neutral,playmode=debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,!acoustics\n",
       "moves": " #wizwish\nsmall mimic corpse\n#wizintrinsic\n11h\n ep  \u001b "
     }

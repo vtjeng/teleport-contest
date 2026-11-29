@@ -5,6 +5,8 @@
     {
       "seed": 7302261,
       "datetime": "20301104091500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/timeout.c/restored-level-timer-order-glob/.nethackrc",
       "nethackrc": "OPTIONS=name:Sigrun,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,playmode:debug\nOPTIONS=!autopickup,time\n",
       "moves": "#wizwish\nglob of gray ooze\n#wizwish\nnewt corpse\ndf\u00162\n\u00161\nmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsms"
     }

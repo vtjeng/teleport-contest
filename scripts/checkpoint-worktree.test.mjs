@@ -45,8 +45,8 @@ writeFileSync('.cache/checkpoint-summary.json', JSON.stringify({ commit,
     results: [{ label: 'fixture', passed }],
     timestamp: new Date().toISOString(), allPassed: passed,
     tests: { passed }, recordings: { passed }, score: { fixture: true } }));
-writeFileSync('.cache/development-standing.json', JSON.stringify({ score: { sha: reused?.executionCommit ?? commit } }));
-writeFileSync('.cache/session-results.json', JSON.stringify({ results: [] }));
+writeFileSync('.cache/phase2-sessions.json', JSON.stringify({ sha: reused?.executionCommit ?? commit }));
+writeFileSync('.cache/example-result.json', JSON.stringify({ adapter: 'present' }));
 process.exitCode = passed ? 0 : 1;
 `;
 
@@ -148,9 +148,9 @@ test('checkpoint ignores dirty origin files and uses committed local C', (t) => 
     assert.equal(summary.allPassed, true);
     assert.equal(readFileSync(join(f.root, 'tracked.txt'), 'utf8'), 'uncommitted input\n');
     assert.equal(readFileSync(join(f.root, 'nethack-c/upstream/input.c'), 'utf8'), 'uncommitted C\n');
-    assert.deepEqual(JSON.parse(readFileSync(join(summary.artifacts, 'session-results.json'))), { results: [] });
-    assert.equal(existsSync(join(f.root, '.cache/session-results.json')), false);
-    assert.equal(JSON.parse(readFileSync(join(f.root, '.cache/development-standing.json'))).score.sha, f.commit);
+    assert.deepEqual(JSON.parse(readFileSync(join(summary.artifacts, 'example-result.json'))), { adapter: 'present' });
+    assert.equal(existsSync(join(f.root, '.cache/example-result.json')), false);
+    assert.equal(JSON.parse(readFileSync(join(summary.artifacts, 'phase2-sessions.json'))).sha, f.commit);
 });
 
 test('advancing origin HEAD does not fail or relabel a successful checkpoint', (t) => {
@@ -296,7 +296,7 @@ test('bookkeeping commits reuse execution and preserve its measured SHA', (t) =>
     assert.equal(f.latest().commit, f.git(f.root, 'rev-parse', 'HEAD'));
     assert.equal(f.latest().executionCommit, original.commit);
     assert.equal(JSON.parse(readFileSync(join(f.latest().artifacts,
-        'development-standing.json'))).score.sha, original.commit);
+        'phase2-sessions.json'))).sha, original.commit);
     const forced = f.run({}, ['--force']);
     assert.match(forced.stdout, /FULL_EXECUTION/u);
     assert.equal(f.latest().executionCommit, f.latest().commit);
@@ -316,10 +316,10 @@ test('changed non-bookkeeping inputs and environment require full execution', (t
 test('missing or corrupted artifacts require full execution', (t) => {
     const f = fixture(t);
     assert.equal(f.run().status, 0);
-    rmSync(join(f.latest().artifacts, 'session-results.json'));
+    rmSync(join(f.latest().artifacts, 'phase2-sessions.json'));
     assert.match(f.run().stdout, /FULL_EXECUTION/u);
     // Valid JSON is insufficient: it must match the archived artifact digest.
-    writeFileSync(join(f.latest().artifacts, 'session-results.json'), '{}');
+    writeFileSync(join(f.latest().artifacts, 'phase2-sessions.json'), '{}');
     assert.match(f.run().stdout, /FULL_EXECUTION/u);
 });
 

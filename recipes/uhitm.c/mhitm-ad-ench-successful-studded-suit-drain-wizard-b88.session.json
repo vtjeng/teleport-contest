@@ -5,6 +5,8 @@
     {
       "seed": 8294015,
       "datetime": "20430519104700",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/mhitm-ad-ench-successful-studded-suit-drain-wizard-b88/.nethackrc",
       "nethackrc": "OPTIONS=name:ArmorDrainSuit,role:Wizard,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!acoustics,!safe_wait,!autopickup\n",
       "moves": "#wizintrinsic\n100a\n \u0017+3 studded leather armor\nTWo#wizgenesis\nhostile disenchanter\n. . . "
     }

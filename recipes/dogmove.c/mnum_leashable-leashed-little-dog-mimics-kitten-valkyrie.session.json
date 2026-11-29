@@ -5,6 +5,8 @@
     {
       "seed": 6641533,
       "datetime": "20390712201000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dogmove.c/mnum_leashable-leashed-little-dog-mimics-kitten-valkyrie/.nethackrc",
       "nethackrc": "OPTIONS=name:Sigrun,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:dog,time",
       "moves": " \u0017leash\naeh\u0017small mimic corpse\ndf l   s"
     }

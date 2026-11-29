@@ -4,6 +4,8 @@
     {
       "seed": 710365,
       "datetime": "20311103074212",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/counted-kick-first-command-repeats/.nethackrc",
       "nethackrc": "OPTIONS=name:Quillon,role:Monk,race:human,gender:male,align:lawful\nOPTIONS=!autopickup,!legacy,!tutorial\nOPTIONS=suppress_alert:3.4.3\nOPTIONS=symset:DECgraphics\n",
       "moves": "6\u0004l l k l \u0001\u0001j:"
     }

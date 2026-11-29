@@ -5,6 +5,8 @@
     {
       "seed": 7400104,
       "datetime": "20410607180000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/ball.c/drag_ball-teleport-beside-ball-past-tree/.nethackrc",
       "nethackrc": "OPTIONS=name:Bram,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time,!tips",
       "moves": "\u0017uncursed scroll of punishment\nkllllll\u0017tree\nhre hh\u0014 llll.  "
     }

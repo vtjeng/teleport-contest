@@ -4,6 +4,8 @@
     {
       "seed": 9020117,
       "datetime": "20270216112233",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/dig.c/watch-dig-fresh/.nethackrc",
       "nethackrc": "OPTIONS=name:WatchProbe,role:Wizard,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!acoustics,!autopickup\n",
       "moves": "\u0017wand of digging\nzol"
     }

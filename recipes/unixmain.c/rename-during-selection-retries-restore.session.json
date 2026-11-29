@@ -4,24 +4,32 @@
     {
       "seed": 28657,
       "datetime": "20180514221000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/unixmain.c/rename-during-selection-retries-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:Vic,role:Wizard,race:elf,gender:female,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "s\u001b\u001bSy"
     },
     {
       "seed": 28658,
       "datetime": "20180515221000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/unixmain.c/rename-during-selection-retries-restore/.nethackrc",
       "nethackrc": "OPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "nTam\ryaWes\ry\u001b\u001bi\u001b"
     },
     {
       "seed": 28659,
       "datetime": "20180516221000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/unixmain.c/rename-during-selection-retries-restore/.nethackrc",
       "nethackrc": "OPTIONS=!selectsaved\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "Tam\rnbhmcaVic\ry\u001b\u001bi\u001b"
     },
     {
       "seed": 28660,
       "datetime": "20180517221000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/unixmain.c/rename-during-selection-retries-restore/.nethackrc",
       "nethackrc": "OPTIONS=!selectsaved\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "Vic\ryy\u001b\u001bi\u001b"
     }

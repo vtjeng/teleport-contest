@@ -6,6 +6,8 @@
     {
       "seed": 15641657,
       "datetime": "20560120101507",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/bind-existing-key-live/.nethackrc",
       "nethackrc": "OPTIONS=name:Holt,role:Wizard,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": ".#optionsfull\n      r\naK:apply\n\u001bK\u001b."
     }

@@ -5,6 +5,8 @@
     {
       "seed": 6620917,
       "datetime": "20510518113000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/invent.c/hold-gem-caught-as-unicorn/.nethackrc",
       "nethackrc": "OPTIONS=name:Horn,role:Ranger,race:human,gender:male,align:chaotic,playmode:debug,pauper,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,!acoustics,!safe_wait\n",
       "moves": "\u0017sling\n\u0017ruby\n\u0007hostile gnome lord\ndaldblll#polyself\nwhite unicorn\n llhsssssssssssss  i"
     }

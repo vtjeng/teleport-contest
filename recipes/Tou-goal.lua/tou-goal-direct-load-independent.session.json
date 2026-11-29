@@ -5,6 +5,8 @@
     {
       "seed": 71154029,
       "datetime": "20680223143515",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/Tou-goal.lua/tou-goal-direct-load-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:TouGoalDirect,role:Tourist,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "  #wizloaddes\nTou-goal.lua\n "
     }

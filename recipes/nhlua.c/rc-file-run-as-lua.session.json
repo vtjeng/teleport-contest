@@ -4,6 +4,8 @@
     {
       "seed": 4471902,
       "datetime": "20470611120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/nhlua.c/rc-file-run-as-lua/.nethackrc",
       "nethackrc": "--[[\nOPTIONS=name:Luarc,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\nOPTIONS=playmode:debug\n]]\nnh.pline(\"rc file ran as lua\")\n",
       "moves": "\n#wizloadlua\n../home/.nethackrc\n   "
     }

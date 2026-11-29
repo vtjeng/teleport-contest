@@ -5,6 +5,8 @@
     {
       "seed": 94270531,
       "datetime": "20420808101112",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/potion.c/gain-ability-uncursed-retry-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:B32Ability,role:Wizard,race:human,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none\n",
       "moves": " \u0017potion of gain ability\nqk qg"
     }

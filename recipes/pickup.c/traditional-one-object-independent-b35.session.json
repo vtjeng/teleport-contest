@@ -4,6 +4,8 @@
     {
       "seed": 7712018,
       "datetime": "20320304050607",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/pickup.c/traditional-one-object-independent-b35/.nethackrc",
       "nethackrc": "OPTIONS=name:PickupB35Trad,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,!autopickup\nOPTIONS=menustyle:traditional\n",
       "moves": " db,."
     }

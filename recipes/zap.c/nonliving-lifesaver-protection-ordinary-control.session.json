@@ -5,6 +5,8 @@
     {
       "seed": 8432322,
       "datetime": "20270823100000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/zap.c/nonliving-lifesaver-protection-ordinary-control/.nethackrc",
       "nethackrc": "OPTIONS=name:DisintegrateLifeProbe,role:Wizard,race:human,gender:male,align:neutral,pettype:none,playmode:debug,!legacy,!tutorial,!splash_screen,!tips,!autopickup,!acoustics\nOPTIONS=montelecontrol\n",
       "moves": "   #levelchange\n8\n            i        Tb        DAa\n                              i        \u0017amulet of life saving\n        \u00171 gold piece\n        \u0014@hhhh.    d$    \u0014@llll.    \u00171 gold piece\n        #wizgenesis\n1 hostile water nymph\n        t$y m.  @hhhh.m.\u0017food ration\n        tph m.m.#polyself\nblack dragon\n #wiztelekinesis\n@hhhhk.j\u001b#monster\nh  "
     }

@@ -5,12 +5,16 @@
     {
       "seed": 6011245,
       "datetime": "20390214081500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/pager.c/whatdoes-hint-after-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:Odalys,role:Healer,race:human,gender:female,align:neutral,!legacy,!tutorial,!splash_screen,!autopickup,pettype:none\n",
       "moves": " &s &s Sy"
     },
     {
       "seed": 6011246,
       "datetime": "20390214090000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/pager.c/whatdoes-hint-after-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:Odalys,role:Healer,race:human,gender:female,align:neutral,!legacy,!tutorial,!splash_screen,!autopickup,pettype:none\n",
       "moves": " &s &s"
     }

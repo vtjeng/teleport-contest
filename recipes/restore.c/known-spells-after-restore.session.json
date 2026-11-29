@@ -5,12 +5,16 @@
     {
       "seed": 63391,
       "datetime": "20261104200500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/known-spells-after-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:Bookish,role:Wizard,race:elf,gender:male,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": "Sy"
     },
     {
       "seed": 63392,
       "datetime": "20261104213000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/known-spells-after-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:Bookish,role:Wizard,race:elf,gender:male,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": "+\u001b"
     }

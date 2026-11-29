@@ -5,6 +5,8 @@
     {
       "seed": 5678123,
       "datetime": "20350714103000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/mhitm-ad-drli-hero-to-monster-wraith-b92/.nethackrc",
       "nethackrc": "OPTIONS=name:DrainWraithMain,role:Wizard,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!acoustics,!safe_wait\n",
       "moves": " #polyself\nwraith\n#wizgenesis\nhostile ogre\nhh"
     }

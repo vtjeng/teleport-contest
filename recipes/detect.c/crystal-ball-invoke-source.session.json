@@ -5,6 +5,8 @@
     {
       "seed": 81140278,
       "datetime": "20350317121314",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/detect.c/crystal-ball-invoke-source/.nethackrc",
       "nethackrc": "OPTIONS=name:InvokeGazer,role:Wizard,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen\n",
       "moves": " \u0017blessed crystal ball\n#invoke\nn - "
     }

@@ -5,6 +5,8 @@
     {
       "seed": 15530042,
       "datetime": "20460818122432",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/monmove.c/ordinary-zombie-human-unarmed/.nethackrc",
       "nethackrc": "OPTIONS=name:ArmedAggression,role:Healer,race:human,gender:female,align:neutral,playmode:debug,pauper,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,!acoustics,!safe_wait\n",
       "moves": " #wizgenesis\npeaceful human\n   #wizgenesis\npeaceful human zombie\n   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   "
     }

@@ -5,6 +5,8 @@
     {
       "seed": 8150442,
       "datetime": "20510913071500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/shk.c/interrupted-pick-box-burns-in-lava/.nethackrc",
       "nethackrc": "OPTIONS=name:Brand,role:Valkyrie,race:dwarf,gender:female,align:lawful,playmode:debug,pauper,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,!acoustics,!safe_wait\n",
       "moves": "k\u0017locked large box\nda\u0017credit card\n\u0007newt\nab.y,\u0017uncursed ring of levitation\nPcl \u0017lava\nda  i"
     }

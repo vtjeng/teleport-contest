@@ -5,6 +5,8 @@
     {
       "seed": 18233008,
       "datetime": "20581009172536",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/spell.c/menu-no-spells-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:SpellWitness,role:Barbarian,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": ".+"
     }

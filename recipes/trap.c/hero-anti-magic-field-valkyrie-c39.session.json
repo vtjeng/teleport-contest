@@ -4,6 +4,8 @@
     {
       "seed": 49350817,
       "datetime": "20341125081506",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/hero-anti-magic-field-valkyrie-c39/.nethackrc",
       "nethackrc": "OPTIONS=name:FieldRanger,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,time\n",
       "moves": " h\u0017anti-magic field\nlh."
     }

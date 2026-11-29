@@ -5,6 +5,8 @@
     {
       "seed": 61107231,
       "datetime": "20850312101500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/hack.c/lead-steed-closed-door-blind/.nethackrc",
       "nethackrc": "OPTIONS=name:Doorlead,role:Knight,race:human,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!autoopen,!debug_mongen\n",
       "moves": " #ride\nly\u0017blindfold\nPil"
     }

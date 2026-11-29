@@ -5,6 +5,8 @@
     {
       "seed": 148026741,
       "datetime": "20380221113000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/apply.c/grappling-hook-surface-pull-b64-seed-variation-corrected/.nethackrc",
       "nethackrc": "OPTIONS=name:HookSeedB64,role:Wizard,race:human,gender=female,align=neutral,playmode=debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!tips\n",
       "moves": "#wizwish\ngrappling hook\nao $l."
     }

@@ -5,6 +5,8 @@
     {
       "seed": 8810086,
       "datetime": "20410214120000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/shk.c/getcad-deaf-hero-digs-shop-wall-from-afar-archeologist/.nethackrc",
       "nethackrc": "OPTIONS=name:Ari,role:Archeologist,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none",
       "moves": "\u00163\n ll  ss\u0014 \nhhhk.hhh\u0017leather drum\nai\u0017wand of digging\nzju "
     }

@@ -5,6 +5,8 @@
     {
       "seed": 3870226,
       "datetime": "20270415091200",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/hacklib.c/generic-user-name-asks-who/.nethackrc",
       "nethackrc": "OPTIONS=name:player-two,race:dwarf,gender:female,align:lawful,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
       "moves": "Brynja\ns"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 83306157,
       "datetime": "20940719162000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/zap.c/planning-breath-wake-message/.nethackrc",
       "nethackrc": "OPTIONS=name:Frost,role:Valkyrie,race:dwarf,gender:female,align:lawful\nOPTIONS=playmode:debug,!legacy,!tutorial,!splash_screen,!autopickup,pettype:none\n",
       "moves": "\u0017large box named Hrothgarsbaneofthenorth\nde#wizgenesis\n8 sleeping peaceful yeti\n#wizgenesis\nwinter wolf cub\n#sit\n #sit\n #sit\n #sit\n #sit\n #sit\n #sit\n #sit\n #sit\n #sit\n #sit\n #sit\n #sit\n #sit\n #sit\n #sit\n #sit\n #sit\n #sit\n #sit\n #sit\n #sit\n #sit\n #sit\n #sit\n #sit\n #sit\n #sit\n #sit\n #sit\n "
     }

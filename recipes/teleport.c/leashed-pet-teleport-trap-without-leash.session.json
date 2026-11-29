@@ -5,6 +5,8 @@
     {
       "seed": 777,
       "datetime": "20260101120000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/teleport.c/leashed-pet-teleport-trap-without-leash/.nethackrc",
       "nethackrc": "OPTIONS=name:Probe,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:cat,playmode:debug,!autopickup\n",
       "moves": " \u0017leash\naeu\u0016?\n>>P\u001b\u0017teleportation trap\n\u001blssssssssssssssssssssssssssssssssssssssss"
     }

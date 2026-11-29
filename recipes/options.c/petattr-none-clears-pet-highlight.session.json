@@ -5,6 +5,8 @@
     {
       "seed": 7240913,
       "datetime": "20310927181540",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/petattr-none-clears-pet-highlight/.nethackrc",
       "nethackrc": "OPTIONS=name:Brokk,role:Caveman,race:dwarf,gender:male,align:lawful,!legacy,!tutorial,!splash_screen,!autopickup,hilite_pet\n",
       "moves": "#optionsfull\n:petattr\n\nas"
     }

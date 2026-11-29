@@ -4,6 +4,8 @@
     {
       "seed": 73329114,
       "datetime": "20491217131522",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/zap.c/bhito-upward-hidden-under-object-light-load-b54/.nethackrc",
       "nethackrc": "OPTIONS=name:B54LightSnake,role=Wizard,race=human,gender=female,align=neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!acoustics\n",
       "moves": "DaA\n\u0020\u0020\u0020\u0020\u0020\u0020\u0020\u0020\u0020\u0020\u0020\u0020\u0020\u0020\u0020\u0020\u0020\u0020\u0020\u0020\u0020\u0020\u0020\u0020#polyself\ngarter snake\n  #monster\nZa<"
     }

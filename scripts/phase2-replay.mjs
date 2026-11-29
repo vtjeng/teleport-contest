@@ -391,8 +391,10 @@ async function replaySession(path, options) {
             segment, storage, options, exports);
         if (error) errors.push(String(error?.message ?? error));
         for (const step of segment.steps) {
-            c.rng.push(...(step.rng || []).filter(
-                (entry) => /^(?:rn2|rnd|rn1|rnl|rne|rnz|d)\(/.test(entry)));
+            // A loop, not push(...): one step can hold more calls than
+            // the call stack takes arguments.
+            for (const entry of step.rng || [])
+                if (/^(?:rn2|rnd|rn1|rnl|rne|rnz|d)\(/.test(entry)) c.rng.push(entry);
             if (step.screen) {
                 c.screens.push(step.screen);
                 c.cursors.push(recordedCursor(step));
@@ -402,7 +404,7 @@ async function replaySession(path, options) {
         observations.forEach((observation, i) => {
             digest.update(JSON.stringify(observation));
             phases[observation.phase]++;
-            js.rng.push(...observation.rng);
+            for (const entry of observation.rng) js.rng.push(entry);
             // runSegment() captures nothing at an engine error, so for the
             // Phase I score the observation that reports one adds only its
             // PRNG calls.

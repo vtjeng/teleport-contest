@@ -5,6 +5,8 @@
     {
       "seed": 39206001,
       "datetime": "20430515115700",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mon.c/tame-pet-polymorph-trap/.nethackrc",
       "nethackrc": "OPTIONS=name:A2TameTrap,role:Wizard,race:human,gender:female,align:neutral,playmode:debug,pettype:dog,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,!acoustics,!safe_wait\n",
       "moves": "l\u0017polymorph trap\nh......",
       "recorderIsDst": true

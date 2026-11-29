@@ -5,6 +5,8 @@
     {
       "seed": 59920471,
       "datetime": "20660711101500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/artifact.c/magicbane-cancels-chameleon/.nethackrc",
       "nethackrc": "OPTIONS=name:Edda,role:Wizard,race:human,gender:female,align:neutral,playmode:debug,pettype:none\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
       "moves": "\u0017Magicbane\nwn#levelchange\n14\n\u001b\u0007hostile chameleon\nFj\u001bFj\u001bFj\u001bFj\u001bFj\u001bFj\u001bFj\u001bFj\u001b"
     }

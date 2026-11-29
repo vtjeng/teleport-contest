@@ -5,6 +5,8 @@
     {
       "seed": 4402917,
       "datetime": "20520317201000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/files.c/wizkit-home-config-wishes/.nethackrc",
       "nethackrc": "OPTIONS=name:Packer,role:Valkyrie,race:dwarf,gender:female,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\nWIZKIT=.nethackrc\n# kit items\n2 blessed scrolls of enchant armor\nfrobozz widget\n+2 silver saber\n",
       "moves": "\n     i    "
     }

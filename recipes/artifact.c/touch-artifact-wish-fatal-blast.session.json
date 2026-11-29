@@ -5,6 +5,8 @@
     {
       "seed": 9031877,
       "datetime": "20500129221000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/artifact.c/touch-artifact-wish-fatal-blast/.nethackrc",
       "nethackrc": "OPTIONS=name:Ragna,role:Valkyrie,race:human,gender:female,align:lawful,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
       "moves": " \u0017Stormbringer\n  y nnnnn  "
     }

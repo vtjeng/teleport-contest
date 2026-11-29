@@ -5,6 +5,8 @@
     {
       "seed": 902100318,
       "datetime": "21051117103000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/worm.c/use-misc-long-worm-polytrap-blocked-v40/.nethackrc",
       "nethackrc": "OPTIONS=name:WormTrap902100318,role:Wizard,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "#wizgenesis\nhostile long worm\nh#wizwish\npolymorph trap\nh..."
     }

@@ -5,6 +5,8 @@
     {
       "seed": 87242019,
       "datetime": "20460315101500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/read.c/a83-tshirt-read-burnt-variation/.nethackrc",
       "nethackrc": "OPTIONS=name:BurntReadProbe,role:Wizard,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen\n",
       "moves": "\u0017burnt T-shirt\nro"
     }

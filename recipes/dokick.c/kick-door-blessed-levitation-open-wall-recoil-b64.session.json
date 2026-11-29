@@ -5,6 +5,8 @@
     {
       "seed": 8410357,
       "datetime": "20320418111535",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dokick.c/kick-door-blessed-levitation-open-wall-recoil-b64/.nethackrc",
       "nethackrc": "OPTIONS=name:KickDoorBlessedRecoilB64,role:Healer,race:human,gender=male,align=neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!tips\n",
       "moves": "#wizwish\nblessed potion of levitation\nqmohohohohohhhclclclclcl\u0004l"
     }

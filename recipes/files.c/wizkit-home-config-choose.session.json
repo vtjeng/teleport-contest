@@ -5,6 +5,8 @@
     {
       "seed": 7730514,
       "datetime": "20441019060500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/files.c/wizkit-home-config-choose/.nethackrc",
       "nethackrc": "OPTIONS=name:Chooser,role:Samurai,race:human,gender:male,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\nWIZKIT=.nethackrc\nCHOOSE=first,second\n[first]\n3 cream pies\n[second]\nblessed +1 elven mithril-coat\n[]\n",
       "moves": "\n     i    "
     }

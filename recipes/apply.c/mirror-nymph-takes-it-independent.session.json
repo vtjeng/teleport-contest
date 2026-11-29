@@ -5,6 +5,8 @@
     {
       "seed": 55120738,
       "datetime": "20640312101500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/apply.c/mirror-nymph-takes-it-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:Glassy,role:Priest,race:human,gender:female,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips,pettype:none\n",
       "moves": " \u0017mirror\n\u0007water nymph\naiy 20s"
     }

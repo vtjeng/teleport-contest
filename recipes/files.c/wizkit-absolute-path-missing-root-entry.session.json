@@ -5,6 +5,8 @@
     {
       "seed": 55093118,
       "datetime": "20370819213000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/files.c/wizkit-absolute-path-missing-root-entry/.nethackrc",
       "nethackrc": "OPTIONS=name:Quill,role:Healer,race:gnome,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\nWIZKIT=/quillwort/kit.txt\n",
       "moves": "    i  "
     }

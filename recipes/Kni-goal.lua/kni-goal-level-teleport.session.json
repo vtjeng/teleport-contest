@@ -4,6 +4,8 @@
     {
       "seed": 920371,
       "datetime": "20450917112233",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/Kni-goal.lua/kni-goal-level-teleport/.nethackrc",
       "nethackrc": "OPTIONS=name:KniGoalA47,role:Knight,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,playmode:debug,suppress_alert:3.4.3,symset:DECgraphics\n",
       "moves": "   n#levelchange\n15\n                   \u0016?\n A"
     }

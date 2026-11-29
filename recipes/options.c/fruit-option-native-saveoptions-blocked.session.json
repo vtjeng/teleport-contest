@@ -5,6 +5,8 @@
     {
       "seed": 15941029,
       "datetime": "20560220114031",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/fruit-option-native-saveoptions-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:Fay,role:Wizard,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics,suppress_alert:3.7.0,fruit:dragonberry\n",
       "moves": ".#saveoptions\nyes\n."
     }

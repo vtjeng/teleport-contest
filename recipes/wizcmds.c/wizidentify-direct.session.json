@@ -4,6 +4,8 @@
     {
       "seed": 7704502,
       "datetime": "20310912091500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wizcmds.c/wizidentify-direct/.nethackrc",
       "nethackrc": "OPTIONS=name:Idval,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!acoustics,playmode:debug\n",
       "moves": ".\u0009\u001b"
     }

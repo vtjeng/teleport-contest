@@ -5,6 +5,8 @@
     {
       "seed": 9036127,
       "datetime": "20450918201205",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/makemon.c/rogue-level-chameleon-genesis/.nethackrc",
       "nethackrc": "OPTIONS=name:Shifty,role:Samurai,race:human,gender:male,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen\n",
       "moves": "#wizlevelport\nrogue\n\n\u0007chameleon\nsss"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 134377,
       "datetime": "20811115130500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/do_wear.c/takeoff-all-cancel.recipe/.nethackrc",
       "nethackrc": "OPTIONS=name:TakeoffWitness,role:Knight,race:human,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen,menustyle:partial\n",
       "moves": " A\u001b ."
     }

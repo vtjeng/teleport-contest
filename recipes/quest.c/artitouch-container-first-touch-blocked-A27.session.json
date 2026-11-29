@@ -4,6 +4,8 @@
     {
       "seed": 83026029,
       "datetime": "20320927114502",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/quest.c/artitouch-container-first-touch-blocked-A27/.nethackrc",
       "nethackrc": "OPTIONS=name:QuestTouchContainerA27,role:Wizard,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,showexp,time,pettype:none\n",
       "moves": "\n#wizwish\nThe Eye of the Aethiopica\n"
     }

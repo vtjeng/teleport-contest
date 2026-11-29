@@ -7,15 +7,16 @@
 // holds a key that one byte cannot carry.
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdtemp, rm } from 'node:fs/promises';
 import { readFileSync } from 'node:fs';
-import os from 'node:os';
-import path from 'node:path';
 import test from 'node:test';
 
 import { GameDisplay } from '../js/game_display.js';
 import { runSegmentStrict as runSegment } from '../js/jsmain.js';
-import * as recorder from './record-session.mjs';
+
+// The kit's scripts/record-session.mjs has no exports and runs when imported,
+// so these checks read its source. It writes each key as
+// Buffer.from(k, 'latin1'): one byte per key up to U+00FF.
+const keyByte = (k) => Buffer.from(k, 'latin1');
 
 const RECORDER = readFileSync(
     new URL('./record-session.mjs', import.meta.url), 'utf8',
@@ -61,34 +62,17 @@ test('runSegment() feeds one input code per moves character', async () => {
     assert.equal(replay.segmentError, null);
 });
 
-test('the recorder writes one byte for each key up to U+00FF', () => {
-    assert.equal(typeof recorder.keyByte, 'function',
-        'record-session.mjs exports keyByte()');
-    // 0x00..0xFF are every unit the recorder accepts.
-    for (let unit = 0; unit <= 0xff; unit++) {
-        assert.deepEqual([...recorder.keyByte(String.fromCharCode(unit))],
-            [unit], `U+${unit.toString(16)}`);
-    }
+test('the recorder writes one byte for each key, and nothing else', () => {
     // The recorder sends that byte to the game, after turning a carriage
     // return into a newline as a pty would.
     assert.match(RECORDER, /let k = moves\[nextKeyIdx\+\+\];/u);
     assert.match(RECORDER, /if \(k === '\\r'\) k = '\\n';/u);
-    assert.match(RECORDER, /expectedSteps = moves\.length \+ 1;/u);
-});
-
-test('every write to the game sends keyByte() output', () => {
-    // Matching one keyByte() write would still pass if a second write sent a
-    // key some other way, such as Buffer.from(k, 'utf8'), which is how
-    // d6d7de842 sent UTF-8. So every write() call in the recorder is listed
-    // here. recordSegment() has two: the controller's key and the replayed
-    // key. A new write site changes the count and fails until it is checked
-    // and the count updated.
-    const writes = RECORDER.match(/\bwrite\s*\([^;]*/gu) ?? [];
-    assert.deepEqual(writes, [
-        'write(keyByte(k))',
-        'write(keyByte(k))',
-    ]);
-    assert.equal(RECORDER.match(/child\.stdin\.write\(keyByte\(k\)\);/gu)?.length, 2);
+    assert.match(RECORDER, /const expectedSteps = moves\.length \+ 1;/u);
+    // Every write() call in the recorder is listed, so a second write that
+    // sent a key some other way, such as Buffer.from(k, 'utf8') as d6d7de842
+    // did, fails until it is checked.
+    assert.deepEqual(RECORDER.match(/\bwrite\s*\([^;]*/gu) ?? [],
+        ["write(Buffer.from(k, 'latin1'))"]);
     // end(data) writes data before closing, so every end() closes only.
     for (const end of RECORDER.match(/\bend\s*\([^)]*\)/gu) ?? [])
         assert.equal(end, 'end()');
@@ -143,36 +127,12 @@ test('every committed recipe and recording has keys the recorder can send', () =
     }
     const refused = [];
     for (const { file, moves } of found) {
-        // The recorder writes moves[i], one UTF-16 code unit, per key.
-        for (let i = 0; i < moves.length; i++) {
-            try {
-                recorder.keyByte(moves[i]);
-            } catch (error) {
-                refused.push(`${file} moves[${i}]: ${error.message}`);
-            }
-        }
+        // The recorder writes moves[i], one UTF-16 code unit, per key, and
+        // Buffer.from(k, 'latin1') keeps only the low byte of a unit above 0xFF.
+        for (let i = 0; i < moves.length; i++)
+            if (moves.charCodeAt(i) > 0xff) refused.push(`${file} moves[${i}]`);
     }
     assert.deepEqual(refused, []);
-});
-
-test('the recorder refuses a key above U+00FF before starting the game', async () => {
-    // What the judge's recorder sent for such a key is unknown. U+20AC ('€')
-    // follows an ordinary key, so the refusal covers every position; the
-    // binary does not exist, so reaching the game would fail differently.
-    const dir = await mkdtemp(path.join(os.tmpdir(), 'judge-key-encoding-'));
-    try {
-        await assert.rejects(recorder.recordSegment({
-            seg: { seed: 1, datetime: '20240312101500', nethackrc: '', moves: 's€' },
-            isFirstSegment: false,
-            binary: path.join(dir, 'no-such-nethack'),
-            installDir: dir,
-            rngLogPath: path.join(dir, 'rng.log'),
-            homeDir: path.join(dir, 'home'),
-            tz: 'America/New_York',
-        }), /above U\+00FF/u);
-    } finally {
-        await rm(dir, { recursive: true, force: true });
-    }
 });
 
 test('recordedInputCodes() replays the byte keyByte() writes', async () => {
@@ -184,6 +144,6 @@ test('recordedInputCodes() replays the byte keyByte() writes', async () => {
     for (let unit = 0; unit <= 0xff; unit++) {
         const k = unit === 0x0d ? '\n' : String.fromCharCode(unit);
         assert.deepEqual(recordedInputCodes(String.fromCharCode(unit)),
-            [...recorder.keyByte(k)], `U+${unit.toString(16)}`);
+            [...keyByte(k)], `U+${unit.toString(16)}`);
     }
 });

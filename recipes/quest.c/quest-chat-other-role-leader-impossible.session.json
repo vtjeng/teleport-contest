@@ -4,6 +4,8 @@
     {
       "seed": 50718244,
       "datetime": "20470302091512",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/quest.c/quest-chat-other-role-leader-impossible/.nethackrc",
       "nethackrc": "OPTIONS=name:QuestOtherLeader,role:Healer,race:gnome,gender:male,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "#wizgenesis\npeaceful Grand Master\ny#chat\nu  s"
     }

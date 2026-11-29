@@ -5,6 +5,8 @@
     {
       "seed": 17270013,
       "datetime": "20610112125500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/wizcmds.c/wizard-custom-glyphs-unicode/.nethackrc",
       "nethackrc": "OPTIONS=name:Glyphunicode,role:Ranger,race:elf,gender:female,align:chaotic,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\nOPTIONS=symset:Enhanced1\nOPTIONS=glyph:G_male_giant_ant:U+2603/1-2-3\n",
       "moves": "  #wizcustom\n\u001b "
     }

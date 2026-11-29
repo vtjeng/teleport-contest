@@ -4,6 +4,8 @@
     {
       "seed": 7740219,
       "datetime": "20391003201500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/makemap_prepost-soko-prize-revoked-amulet-of-reflection/.nethackrc",
       "nethackrc": "OPTIONS=name:Boxer,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup\n",
       "moves": " \u0016?\n B\u0014  Hhhhjj.  ,a\n#wizmakemap\n "
     }

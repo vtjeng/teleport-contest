@@ -5,6 +5,8 @@
     {
       "seed": 2650917,
       "datetime": "20270305071845",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/coloratt.c/hilite-status-colors-keep-control-whitespace/.nethackrc",
       "nethackrc": "OPTIONS=name:Bertil,role:Archeologist,race:dwarf,gender:male,align:lawful,!legacy,!tutorial,!splash_screen,!autopickup\nOPTIONS=hilite_status:power/always/\u000bred\nOPTIONS=hilite_status:hitpoints/always/Light_Blue&under-line\nOPTIONS=hilite_status:time/always/green&\fbold\nOPTIONS=hilite_status:condition/blind/brown&\finverse\nOPTIONS=hilite_status:condition/stun/Bright-Magenta&Under_Line\n",
       "moves": "\n\ns"
     }

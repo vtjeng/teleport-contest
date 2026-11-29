@@ -5,6 +5,8 @@
     {
       "seed": 64920174,
       "datetime": "20321002140000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/potion.c/wizintrinsic-vomiting-valkyrie-a64/.nethackrc",
       "nethackrc": "OPTIONS=name:A64Valkyrie,role:Valkyrie,race:human,gender:female,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": "#wizintrinsic\nk\n"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 32032623,
       "datetime": "20420306083000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/read.c/amnesia-known-spellbook-independent-c32/.nethackrc",
       "nethackrc": "OPTIONS=name:C32Known,role:Wizard,race:human,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen\n",
       "moves": " \u0017spellbook of healing\nro .\u0017cursed scroll of amnesia\nrp "
     }

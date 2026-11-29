@@ -4,6 +4,8 @@
   "segments": [{
     "seed": 83207039,
     "datetime": "20520304110942",
+    "tzOffset": 300,
+    "configfile_path": "/tmp/nhrc/recipes/zap.c/a83-bhito-undead-turning-corpse-variation-cfirst/.nethackrc",
     "nethackrc": "OPTIONS=name:A83BhitoNewt,role:Wizard,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!acoustics,pettype:none\n",
     "moves": " \u0017wand of undead turning\n\u0017newt corpse\ndqzp>"
   }]

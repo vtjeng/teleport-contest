@@ -5,6 +5,8 @@
     {
       "seed": 2650937,
       "datetime": "20400712034500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/do.c/amulet-climb-mysterious-force/.nethackrc",
       "nethackrc": "OPTIONS=name:Upward,role:Barbarian,race:orc,gender:male,align:chaotic,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "\u001b\u001b#wizwish\nAmulet of Yendor\n\u001b\u001bblessed scroll of genocide\n\u001b\u001640\n\u001b\u001b\u001b\u001635\n\u001b\u001b\u001b\u0006\u001b\u0014\u001b\u001b<.\u001b<\u001b"
     }

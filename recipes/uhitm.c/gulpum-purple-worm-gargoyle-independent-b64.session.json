@@ -5,6 +5,8 @@
     {
       "seed": 23801924,
       "datetime": "20260715093000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/gulpum-purple-worm-gargoyle-independent-b64/.nethackrc",
       "nethackrc": "OPTIONS=name:GargoyleDigestionB64,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!acoustics,!safe_wait\n",
       "moves": " Tw-#wizintrinsic\na\n  #wizgenesis\nhostile gargoyle\n #polyself\npurple worm\n Fb        ........."
     }

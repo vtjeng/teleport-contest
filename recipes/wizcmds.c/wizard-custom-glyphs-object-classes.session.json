@@ -5,6 +5,8 @@
     {
       "seed": 29350817,
       "datetime": "20590811170244",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wizcmds.c/wizard-custom-glyphs-object-classes/.nethackrc",
       "nethackrc": "OPTIONS=name:Classglyph,role:Priest,race:human,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\nOPTIONS=symset:Enhanced2\nOPTIONS=glyph:S_strange_obj:U+2605\nOPTIONS=glyph:S_venom:U+2620/green\n",
       "moves": "  #wizcustom\n\u001b "
     }

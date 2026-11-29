@@ -5,6 +5,8 @@
     {
       "seed": 7703911,
       "datetime": "20390214081500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/weapon.c/enhance-advance-paging-debug/.nethackrc",
       "nethackrc": "OPTIONS=name:Brisa,role:Valkyrie,race:human,gender:female,align:neutral,!legacy,!tutorial,!splash_screen,!autopickup,pettype:none,playmode:debug\n",
       "moves": " #enhance\nya ab \u001b s"
     }

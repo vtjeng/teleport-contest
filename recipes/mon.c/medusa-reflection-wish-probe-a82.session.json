@@ -5,6 +5,8 @@
     {
       "seed": 83082026,
       "datetime": "20261002103000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mon.c/medusa-reflection-wish-probe-a82/.nethackrc",
       "nethackrc": "OPTIONS=name:A82Medusa,role:Wizard,race:human,gender:female,align:neutral\nOPTIONS=playmode:debug,pettype:none,!acoustics,!legacy,!tutorial,!splash_screen\n",
       "moves": "  #wizwish\nring of reflection\n"
     }

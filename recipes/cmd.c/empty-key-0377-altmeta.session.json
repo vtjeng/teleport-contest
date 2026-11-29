@@ -4,6 +4,8 @@
     {
       "seed": 284417,
       "datetime": "20290918063000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/empty-key-0377-altmeta/.nethackrc",
       "nethackrc": "OPTIONS=name:Altff,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips,!autopickup,pettype:none,altmeta\n",
       "moves": "\u001bÿs\u001b\u001bÿs\u001b\u0080\u001bss_\u001bÿs"
     }

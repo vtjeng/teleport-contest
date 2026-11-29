@@ -5,6 +5,8 @@
     {
       "seed": 7713408,
       "datetime": "20620117084500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/mhitu.c/doseduce-levitation-boots-removed-over-trap-door-priest/.nethackrc",
       "nethackrc": "OPTIONS=name:Oren,role:Priest,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!autopickup,!legacy,!tutorial,!splash_screen,!acoustics,pettype:none\n",
       "moves": "k\u0017uncursed levitation boots\n\u001bWi\u001b\u001b\u001b\u0017trap door\n\u001b\u0007hostile succubus\n\u001bms\u001b\u001bms\u001b\u001bs"
     }

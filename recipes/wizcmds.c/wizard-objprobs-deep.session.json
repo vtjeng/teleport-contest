@@ -5,6 +5,8 @@
     {
       "seed": 16640042,
       "datetime": "20550912124500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wizcmds.c/wizard-objprobs-deep/.nethackrc",
       "nethackrc": "OPTIONS=name:Objprobs16640042,role:Wizard,race:human,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "  .\u00165\n#wizobjprobs\n                    .#wizobjprobs\n                    "
     }

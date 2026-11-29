@@ -4,6 +4,8 @@
     {
       "seed": 4416093,
       "datetime": "20290310233000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/sit.c/gremlin-attrcurse-see-invisible-planned/.nethackrc",
       "nethackrc": "OPTIONS=name:Cursed,role:Ranger,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!autopickup\n",
       "moves": "#levelchange\n15\n\u001b\u0007hostile gremlin\nms\u001bms\u001bms\u001b"
     }

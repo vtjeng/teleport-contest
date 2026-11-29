@@ -4,6 +4,8 @@
   "segments": [{
     "seed": 43091996,
     "datetime": "20491014131521",
+    "tzOffset": 240,
+    "configfile_path": "/tmp/nhrc/recipes/zap.c/bhitm-swallowed-trapper-gulpmu-blocked-b53/.nethackrc",
     "nethackrc": "OPTIONS=name:B53SwallowedProbe5,role:Valkyrie,race:human,gender:female,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,!autopickup,!acoustics\n",
     "moves": " \u0017wand of cancellation\n#wizgenesis\nhostile trapper\nm.m. z? e."
   }]

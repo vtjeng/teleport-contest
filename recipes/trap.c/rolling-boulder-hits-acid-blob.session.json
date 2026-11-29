@@ -5,6 +5,8 @@
     {
       "seed": 9940034,
       "datetime": "20380804140000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/rolling-boulder-hits-acid-blob/.nethackrc",
       "nethackrc": "OPTIONS=name:BoulderBlob,role:Archeologist,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!tips\n",
       "moves": " l\u0017rolling boulder trap\nh\u0007acid blob\nl   n"
     }

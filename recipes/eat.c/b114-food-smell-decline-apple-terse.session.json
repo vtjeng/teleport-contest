@@ -5,6 +5,8 @@
     {
       "seed": 13420119,
       "datetime": "20580517145300",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/eat.c/b114-food-smell-decline-apple-terse/.nethackrc",
       "nethackrc": "OPTIONS=name:B114Smell,role:Wizard,race:human,gender:female,align:neutral,pauper,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!safe_wait\nOPTIONS=!verbose,time\n",
       "moves": "\n#wizwish\ncursed apple\n#wizwish\nblessed scroll of food detection\nrb ean "
     }

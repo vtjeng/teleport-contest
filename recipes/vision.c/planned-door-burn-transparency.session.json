@@ -5,6 +5,8 @@
     {
       "seed": 3310033,
       "datetime": "20410315093000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/vision.c/planned-door-burn-transparency/.nethackrc",
       "nethackrc": "OPTIONS=name:Torvin,role:Valkyrie,race:dwarf,gender:female,align:lawful,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
       "moves": "\u0017ring of fire resistance\nPerbbj\u0007brown mold\nohhhhcl\u0017scroll of light\nrfks\u0007red mold\nj\u0007flaming sphere\nmsmsms      msms"
     }

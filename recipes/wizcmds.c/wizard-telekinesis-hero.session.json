@@ -5,6 +5,8 @@
     {
       "seed": 17050073,
       "datetime": "20581115140000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/wizcmds.c/wizard-telekinesis-hero/.nethackrc",
       "nethackrc": "OPTIONS=name:Witness170hero,role:Tourist,race:human,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": "  #wiztelekinesis\n  .k\u001b "
     }

@@ -4,6 +4,8 @@
     {
       "seed": 61849,
       "datetime": "20400312063015",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dog.c/figure-familiar-drowns-and-extinct-dust/.nethackrc",
       "nethackrc": "OPTIONS=name:Puddle,role:Samurai,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,playmode:debug,suppress_alert:3.7.0,!autopickup\n",
       "moves": "\n\u0017water walking boots\nWf\u0017pool\nl\u0017figurine of a jackal\naghs\ns\u00073 sleeping erinyes\n\u0017figurine of an erinys\nahl\ns"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 18751011,
       "datetime": "20500617123456",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/read.c/genocide-retry-species-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:Retryspecies,role:Barbarian,race:human,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics,!tips,cmdassist\n",
       "moves": " \u0017uncursed scroll of genocide\nre  imaginary beast\n \u001b."
     }

@@ -5,6 +5,8 @@
     {
       "seed": 71230443,
       "datetime": "20641108120000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/posixregex.c/menucolor-utf8-fruit-bytes/.nethackrc",
       "nethackrc": "OPTIONS=name:Bytewise,role:Healer,race:human,gender:female,align:neutral,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\nOPTIONS=fruit:café,menucolors,eight_bit_tty\nMENUCOLOR=\"\\[caf.\\]\"=green\nMENUCOLOR=\"\\[caf..\\]\"=red&underline\n",
       "moves": "  O>>\u001b  "
     }

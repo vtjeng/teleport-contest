@@ -5,6 +5,8 @@
     {
       "seed": 47110318,
       "datetime": "20571114151618",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/pray.c/digactualhole-wished-altar-47110318/.nethackrc",
       "nethackrc": "OPTIONS=name:A2DigAltar,role:Valkyrie,race:human,gender=female,align=neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "j\u0017lawful altar\n\u0017uncursed wand of digging\naey                "
     }

@@ -5,6 +5,8 @@
     {
       "seed": 16440025,
       "datetime": "20530615140000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wizcmds.c/wizard-memory-nonwizard/.nethackrc",
       "nethackrc": "OPTIONS=name:Memory16440025,role:Healer,race:human,gender:male,align:neutral,!legacy,!tutorial,!splash_screen,pettype:cat,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "  .#stats\n"
     }

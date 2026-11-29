@@ -5,6 +5,8 @@
     {
       "seed": 6620514,
       "datetime": "20520416120500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mon.c/xkilled-passive-first-kill-chronicle/.nethackrc",
       "nethackrc": "OPTIONS=name:Elspeth,role:Healer,race:human,gender:female,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
       "moves": " #polyself\nfire vortex\n\u0007newt\n\u0007newt\n20s     20s     #chronicle\n "
     }

@@ -5,6 +5,8 @@
     {
       "seed": 2290417,
       "datetime": "20361105201500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/insight.c/show-achievements-blind-whole-game/.nethackrc",
       "nethackrc": "OPTIONS=name:Odile,role:Archeologist,race:dwarf,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!autopickup,blind\n",
       "moves": "\u001bm\u0016>w\u001b\u0017wand of death\nzi.  y nny nn"
     }

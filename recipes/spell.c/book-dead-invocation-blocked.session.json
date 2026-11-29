@@ -4,6 +4,8 @@
     {
       "seed": 920130,
       "datetime": "20310902122500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/spell.c/book-dead-invocation-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:DeadbookInvokeProbe,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!tips\n",
       "moves": " \u0017blessed Book of the Dead\n\u001646\n       \u001648\n       #wizwhere\n   \u0014lllllllllllllllllllllllllljjjjjjjj.ri "
     }

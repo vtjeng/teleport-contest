@@ -5,6 +5,8 @@
     {
       "seed": 6630412,
       "datetime": "20461112093000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/end.c/inven-inuse-lit-oil-quaff-death/.nethackrc",
       "nethackrc": "OPTIONS=name:OilQuaff,role:Wizard,race:elf,gender:male,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug\n",
       "moves": "\u00174 uncursed potions of oil\naq\nqraq\nqs\n\nyqn"
     }

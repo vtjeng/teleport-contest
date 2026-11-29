@@ -5,6 +5,8 @@
     {
       "seed": 61804420,
       "datetime": "20410925101500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/extcmd-prompt-char-live-number-pad/.nethackrc",
       "nethackrc": "OPTIONS=name:Odalys,role:Ranger,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\nBIND=!:#\n",
       "moves": " !wi\u001b\u001bO:number_pad\nb\u001b!wi\u001b\u001b#wi\u001b\u001bi"
     }

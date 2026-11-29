@@ -5,6 +5,8 @@
     {
       "seed": 8420126,
       "datetime": "20261023150000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dog.c/tower-keepdogs-valkyrie/.nethackrc",
       "nethackrc": "OPTIONS=name:TowerKeeper,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!acoustics,!debug_mongen,!autopickup\n",
       "moves": "  #wizlevelport\nvalley\n   #wizlevelport\nwizard1\n   #wizlevelport\n1\n   #migratemons\n a 0\n   "
     }

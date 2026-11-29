@@ -5,6 +5,8 @@
     {
       "seed": 70412983,
       "datetime": "20441003152207",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/suppress-alert-live-older-version/.nethackrc",
       "nethackrc": "OPTIONS=name:Ilse,role:Valkyrie,race:dwarf,gender:female,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": ".#optionsfull\n:suppress_alert\n\n3.4.3\n#optionsfull\n:suppress_alert\n\n2.9.9\n       "
     }

@@ -5,6 +5,8 @@
     {
       "seed": 17933000,
       "datetime": "20410922113000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/hack.c/empty-explosion-black/.nethackrc",
       "nethackrc": "OPTIONS=name:A179Probe,role:Barbarian,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": ".#polyself\nblack light\n        Fh         ."
     }

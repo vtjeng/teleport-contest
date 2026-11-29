@@ -5,12 +5,16 @@
     {
       "seed": 6620417,
       "datetime": "20320919141500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/bones.c/bones-pet-hunger-clock-relative/.nethackrc",
       "nethackrc": "OPTIONS=name:Ottilie,role:Priest,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,pettype:cat,playmode:debug,!debug_mongen,time\n",
       "moves": "\u001b\u00172 tripe rations\ndill20s30s\u0017wand of death\nzj.  ynnnny  "
     },
     {
       "seed": 6620418,
       "datetime": "20320920101500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/bones.c/bones-pet-hunger-clock-relative/.nethackrc",
       "nethackrc": "OPTIONS=name:Ottilie,role:Valkyrie,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,pettype:none,playmode:debug,!debug_mongen,time\n",
       "moves": "y  \u0017scroll of taming\nre \u0017stethoscope\nafl s"
     }

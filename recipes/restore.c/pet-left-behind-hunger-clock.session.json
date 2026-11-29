@@ -5,6 +5,8 @@
     {
       "seed": 7351,
       "datetime": "20410317121500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/pet-left-behind-hunger-clock/.nethackrc",
       "nethackrc": "OPTIONS=name:Brynja,role:Valkyrie,race:human,gender:female,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!tips,time,pettype:cat\n",
       "moves": " \u0017ring of slow digestion\nPer\u001713 blessed scrolls of genocide\nrf  o\n\u001brf r\n\u001brf F\n\u001brf k\n\u001brf x\n\u001brf h\n\u001brf a\n\u001brf j\n\u001brf d\n\u001brf :\n\u001brf G\n\u001brf b\n\u001brf Z\n\u001b80s\u001b80s\u001b\u0014 llllllkk.\u00162\n\u001b200s\u001b200s\u001b200s\u001b200s\u001b200s\u001b200s\u001b200s\u001b\u00161\n\u001b5s\u001b5s\u001b5s\u001b5s"
     }

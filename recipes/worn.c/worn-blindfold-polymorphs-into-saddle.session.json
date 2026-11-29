@@ -5,6 +5,8 @@
     {
       "seed": 7733,
       "datetime": "20470318120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/worn.c/worn-blindfold-polymorphs-into-saddle/.nethackrc",
       "nethackrc": "OPTIONS=name:Sifr,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": "\u001b#wizwish\nblindfold\nPe#wizwish\n3 potions of polymorph\n#dip\nef"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 12310648,
       "datetime": "20910317101200",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/do.c/b123-rider-floor-pickup/.nethackrc",
       "nethackrc": "OPTIONS=name:CorpseReturn,role:Wizard,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": " #wizintrinsic\n100a\n    \u0017corpse of Death\n    ,   "
     }

@@ -5,6 +5,8 @@
     {
       "seed": 8420158,
       "datetime": "20261024010000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/allmain.c/level-effects-fire-rest/.nethackrc",
       "nethackrc": "OPTIONS=name:FullPlane,role:Healer,race:human,gender:male,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!acoustics,!debug_mongen,!autopickup,!tips\n",
       "moves": " #wizlevelport\n?\n>>L               blessed ring of levitation\n     m.          "
     }

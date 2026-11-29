@@ -4,6 +4,8 @@
     {
       "seed": 31877,
       "datetime": "20310922184510",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/tutorial-refuses-save/.nethackrc",
       "nethackrc": "OPTIONS=name:Tutee,role:Priest,race:elf,gender:male,align:chaotic\nOPTIONS=!legacy,!splash_screen,pettype:none\n",
       "moves": " y   Syl#save\nyj"
     }

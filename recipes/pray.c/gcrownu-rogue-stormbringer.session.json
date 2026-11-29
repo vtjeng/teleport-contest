@@ -4,6 +4,8 @@
   {
    "seed": 38415027,
    "datetime": "20440316094500",
+   "tzOffset": 240,
+   "configfile_path": "/tmp/nhrc/recipes/pray.c/gcrownu-rogue-stormbringer/.nethackrc",
    "nethackrc": "OPTIONS=name:Soulthief,role:Rogue,race:human,gender:male,align:chaotic,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!acoustics,!tips,!debug_mongen,pettype:none,!autopickup\n",
    "moves": " #levelchange\n14\n\u001b\u0017chaotic altar\n\u00174 mastodon corpses\n #offer\ny #offer\ny n #offer\ny n #offer\ny n\u0016?\n>y \u001b#wizgenesis\npeaceful Master of Thieves\ny#chat\nu  y \u001bs\u001bs\u001bs\u001bs\u001b#pray\ny n    :"
   }

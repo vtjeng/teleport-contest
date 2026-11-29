@@ -5,6 +5,8 @@
     {
       "seed": 6120158,
       "datetime": "20270822154500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mkobj.c/unpaid-ship-object-keeper-away-drop/.nethackrc",
       "nethackrc": "OPTIONS=name:Shipper,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!tips\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug\n",
       "moves": "\u001b\u00163\n\n\n,\n\u0017hole\n#wiztelekinesis\nhhhkk.k\u001bde\n\n\n\n\n\n\n\nss"
     }

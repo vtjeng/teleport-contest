@@ -5,6 +5,8 @@
     {
       "seed": 7132105,
       "datetime": "20381020114000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/cold-hero-iron-golem-frost-b132/.nethackrc",
       "nethackrc": "OPTIONS=name:ColdB132,role:Wizard,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!acoustics,!safe_wait,!debug_mongen\n",
       "moves": "#polyself\nice troll\n        w-    #wizgenesis\npeaceful iron golem\n        Fy   "
     }

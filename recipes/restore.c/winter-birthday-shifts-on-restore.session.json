@@ -4,12 +4,16 @@
     {
       "seed": 703355,
       "datetime": "20370116201744",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/winter-birthday-shifts-on-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:Islander,role:Tourist,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": " \u0017Hawaiian shirt\nSy"
     },
     {
       "seed": 703356,
       "datetime": "20370118092230",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/winter-birthday-shifts-on-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:Islander,role:Tourist,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": " nrn  "
     }

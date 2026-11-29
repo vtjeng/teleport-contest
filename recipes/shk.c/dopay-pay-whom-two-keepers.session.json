@@ -5,6 +5,8 @@
     {
       "seed": 7302501,
       "datetime": "20381019101000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/shk.c/dopay-pay-whom-two-keepers/.nethackrc",
       "nethackrc": "OPTIONS=name:Payer,role:Tourist,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time,!tips\n",
       "moves": " \u0016?\n>w\u0006\u0017helm of telepathy\n\u0017blindfold\nWo\u0014 lllllK.  Ppphhhjj.Rpjj."
     }

@@ -5,12 +5,16 @@
     {
       "seed": 41288706,
       "datetime": "20310407183000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/rest-on-space-set-in-game-unbound-after-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:Ludmila,role:Caveman,race:human,gender:female,align:neutral,!legacy,!tutorial,!autopickup,pettype:none\nOPTIONS=time\n",
       "moves": "\n#optionsfull\n>>>b\n  Sy"
     },
     {
       "seed": 41288719,
       "datetime": "20310408064500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/rest-on-space-set-in-game-unbound-after-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:Ludmila,role:Caveman,race:human,gender:female,align:neutral,!legacy,!tutorial,!autopickup,pettype:none\nOPTIONS=time\n",
       "moves": "  s s"
     }

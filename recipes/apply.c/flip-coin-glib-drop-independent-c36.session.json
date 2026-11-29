@@ -4,6 +4,8 @@
     {
       "seed": 93628143,
       "datetime": "20390622120738",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/apply.c/flip-coin-glib-drop-independent-c36/.nethackrc",
       "nethackrc": "OPTIONS=name:SlipperyCoin,role:Wizard,race:elf,gender:male,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!acoustics,!autopickup,time,showexp\n",
       "moves": " \u0017100 gold pieces\n#wizintrinsic\n30l\n a*$ "
     }

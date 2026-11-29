@@ -5,6 +5,8 @@
     {
       "seed": 6602419,
       "datetime": "20290727142000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/pray.c/pat-on-head-uncurse-skips-worn-helm-of-opposite-alignment/.nethackrc",
       "nethackrc": "OPTIONS=name:Turncoat,role:Valkyrie,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!autopickup\n",
       "moves": " \u0017helm of opposite alignment\nWe     \u0017uncursed luckstone\n\u0007hostile soldier ant\n#wizkill\n \u001bm.m.\u001bk\u0017chaotic altar\n#pray\ny y     i\u001b"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 17209119,
       "datetime": "20601009190231",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/Mon-loca.lua/mon-loca-adjacent-mon-strt-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:MonLocaProbe,role:Monk,race:human,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "  #wizloaddes\nMon-strt.lua\n "
     }

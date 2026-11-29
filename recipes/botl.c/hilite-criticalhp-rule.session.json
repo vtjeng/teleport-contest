@@ -5,6 +5,8 @@
     {
       "seed": 73019468,
       "datetime": "20410322094012",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/botl.c/hilite-criticalhp-rule/.nethackrc",
       "nethackrc": "OPTIONS=name:Toshiro,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\nOPTIONS=statushilites:20\nOPTIONS=hilite_status:hitpoints/criticalhp/red\n",
       "moves": "ss"
     }

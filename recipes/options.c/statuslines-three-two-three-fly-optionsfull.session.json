@@ -5,6 +5,8 @@
     {
       "seed": 287364519,
       "datetime": "20220819220416",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/statuslines-three-two-three-fly-optionsfull/.nethackrc",
       "nethackrc": "OPTIONS=name:Garrick,role:Knight,race:human,gender:male,align:lawful,playmode:debug,!legacy,!tutorial,pettype:none,!autopickup\nOPTIONS=terrainstatus,statuslines:3\n",
       "moves": "\u0017amulet of flying\nPi#optionsfull\n:statuslines\n\n2\n\u001bs#optionsfull\n:statuslines\n\n3\n\u001bs:s"
     }

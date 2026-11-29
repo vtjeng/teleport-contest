@@ -5,6 +5,8 @@
     {
       "seed": 482782,
       "datetime": "20550314093000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/zap.c/door-sleep-ray-dream-vibrations/.nethackrc",
       "nethackrc": "OPTIONS=name:Tamsin,role:Wizard,race:human,gender:male,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
       "moves": " \u0017wand of sleep\n\u0017blindfold\nPoznl  "
     }

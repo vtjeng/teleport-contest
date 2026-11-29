@@ -4,6 +4,8 @@
     {
       "seed": 48213,
       "datetime": "20310922184500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/makemon.c/tutorial-nomongen-search/.nethackrc",
       "nethackrc": "OPTIONS=name:Akemi,role:Samurai,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!splash_screen,pettype:none,time\n",
       "moves": " y   99s60s"
     }

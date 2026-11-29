@@ -4,6 +4,8 @@
     {
       "seed": 9187401,
       "datetime": "20361107112000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/wizcmds.c/rumor-check-fresh/.nethackrc",
       "moves": ".#wizrumorcheck\n  ",
       "nethackrc": "OPTIONS=name:BoundaryReader,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!acoustics,pettype:none,playmode:debug\n"
     }

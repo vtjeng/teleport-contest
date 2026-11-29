@@ -4,6 +4,8 @@
     {
       "seed": 7310542,
       "datetime": "20280914101500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/exper.c/wraith-drain-loses-warning-planned/.nethackrc",
       "nethackrc": "OPTIONS=name:Drained,role:Healer,race:gnome,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!autopickup\n",
       "moves": "#levelchange\n15\n\u001b\u0007hostile wraith\nmsmsmsmsmsms"
     }

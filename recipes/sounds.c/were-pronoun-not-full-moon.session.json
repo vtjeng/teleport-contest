@@ -5,6 +5,8 @@
     {
       "seed": 20261025591,
       "datetime": "20271025234000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/sounds.c/were-pronoun-not-full-moon/.nethackrc",
       "nethackrc": "OPTIONS=name:DeathTalkProbe,role:Priest,race:human,gender:female,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": " \u0007human wererat\n#chat\nj "
     }

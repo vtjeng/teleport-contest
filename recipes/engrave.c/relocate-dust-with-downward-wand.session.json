@@ -5,6 +5,8 @@
     {
       "seed": 91420132,
       "datetime": "21330518101600",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/engrave.c/relocate-dust-with-downward-wand/.nethackrc",
       "nethackrc": "OPTIONS=name:Relocation,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": "  .E-\nGarden\n.\u0017uncursed wand of teleportation\nze> ."
     }

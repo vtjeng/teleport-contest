@@ -4,6 +4,8 @@
     {
       "seed": 9061202,
       "datetime": "20310912091500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wizcmds.c/wizmap-extended/.nethackrc",
       "nethackrc": "OPTIONS=name:Mapx,role:Valkyrie,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug\n",
       "moves": ".#wizmap\n"
     }

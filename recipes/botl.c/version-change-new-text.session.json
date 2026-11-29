@@ -5,6 +5,8 @@
     {
       "seed": 48213907,
       "datetime": "20410305143002",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/botl.c/version-change-new-text/.nethackrc",
       "nethackrc": "OPTIONS=name:Ivo,role:Ranger,race:gnome,gender:male,align:neutral,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\nOPTIONS=showvers,versinfo:1,statushilites:20\nOPTIONS=hilite_status:version/changed/red\n",
       "moves": "\u001b#optionsfull\n:versinfo\n\ng\n\nss"
     }

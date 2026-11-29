@@ -5,6 +5,8 @@
     {
       "seed": 7400106,
       "datetime": "20410815120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/spell.c/spelleffects-teleport-away-at-self-via-m-ctrl-t/.nethackrc",
       "nethackrc": "OPTIONS=name:Oda,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time,!tips",
       "moves": "#enhance\ny>c\n>c\n>c\n\u001b\u00175 blessed potions of gain energy\nqoqoqoqoqom\u0014sjj."
     }

@@ -5,6 +5,8 @@
     {
       "seed": 4417730,
       "datetime": "20331102193000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/sp_lev.c/flip_level-conjoined-pits-both-axes/.nethackrc",
       "nethackrc": "OPTIONS=name:Doran,role:Archeologist,race:dwarf,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips,playmode:debug,!autopickup,pettype:none\n",
       "moves": "\u001bl\u0017pit\nl\u0017pit\nlhae\r\rh#wizfliplevel\n3ly"
     }

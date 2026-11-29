@@ -5,6 +5,8 @@
     {
       "seed": 40718263,
       "datetime": "20290604150000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/pickup.c/boh-explosion-chronicle-his/.nethackrc",
       "nethackrc": "OPTIONS=name:Anselm,role:Priest,race:human,gender:male,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": " #levelchange\n12\n          \u0017bag of holding\n\u0017wand of cancellation\naisj#chronicle\n  i"
     }

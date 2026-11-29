@@ -5,6 +5,8 @@
     {
       "seed": 76100352,
       "datetime": "20370420073000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/potion.c/enlightenment-uncursed-slot-miss-b76/.nethackrc",
       "nethackrc": "OPTIONS=name:B76UncursedEnl,role:Wizard,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen\n",
       "moves": " \u0017uncursed potion of enlightenment\nqo  "
     }

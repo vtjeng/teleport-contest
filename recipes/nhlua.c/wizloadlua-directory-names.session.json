@@ -5,6 +5,8 @@
     {
       "seed": 52817093,
       "datetime": "20590417154512",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/nhlua.c/wizloadlua-directory-names/.nethackrc",
       "nethackrc": "OPTIONS=name:LuaDirs,role:Healer,race:gnome,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": "  #wizloadlua\n./nhlib.lua\n#wizloadlua\nsave/../quest.lua\n#wizloadlua\nnodir/dungeon.lua\n  #wizloadlua\noracles/x.lua\n  #wizloadlua\n../nosuch/file\n    "
     }

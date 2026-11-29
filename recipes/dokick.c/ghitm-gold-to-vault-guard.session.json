@@ -5,6 +5,8 @@
     {
       "seed": 7302399,
       "datetime": "20380604151500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dokick.c/ghitm-gold-to-vault-guard/.nethackrc",
       "nethackrc": "OPTIONS=name:Oozer,role:Healer,race:gnome,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time,!tips\n",
       "moves": "\u00163\n40s Oozer\n  t100$lt$l "
     }

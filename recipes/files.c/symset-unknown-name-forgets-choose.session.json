@@ -5,6 +5,8 @@
     {
       "seed": 87120535,
       "datetime": "20450313064500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/files.c/symset-unknown-name-forgets-choose/.nethackrc",
       "nethackrc": "OPTIONS=name:Tamsin,role:Valkyrie,race:dwarf,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\nCHOOSE=plover\n[plover]\nOPTIONS=symset:Sandpiper\n[curlew]\nOPTIONS=time\n",
       "moves": "\n s i "
     }

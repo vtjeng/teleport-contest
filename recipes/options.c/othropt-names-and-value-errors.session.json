@@ -5,6 +5,8 @@
     {
       "seed": 1937465,
       "datetime": "20270208113020",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/othropt-names-and-value-errors/.nethackrc",
       "nethackrc": "OPTIONS=name:Wren,role:Monk,race:human,gender:male,align:lawful,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips\nOPTIONS=autocompletions:zap\nOPTIONS=autopickup exceptions:<*\nOPTIONS=message types:hide\nOPTIONS=status condition fields:stun\nOPTIONS=menu colors:x\nOPTIONS=bind keys:y\nOPTIONS=status highlight rules:z\nOPTIONS=versinfo:0\nOPTIONS=versinfo\nOPTIONS=pickup_burden:Loaded,pile_limit\n",
       "moves": "\ns"
     }

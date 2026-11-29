@@ -5,6 +5,8 @@
     {
       "seed": 6100507,
       "datetime": "20420104063000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/mhitu.c/getmattk-high-energy-hero-energy-vortex-healer/.nethackrc",
       "nethackrc": "OPTIONS=name:Ula,role:Healer,race:gnome,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none\n",
       "moves": "\u001715 blessed potions of gain energy\nqkqkqkqkqkqkqkqkqkqkqkqkqk\u0007energy vortex\nmsms  "
     }

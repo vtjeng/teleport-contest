@@ -5,6 +5,8 @@
     {
       "seed": 42719906,
       "datetime": "20620711084130",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/spell.c/docast-repeat-recasts-queued-spell/.nethackrc",
       "nethackrc": "OPTIONS=name:Repeat,role:Wizard,race:elf,gender:male,align:chaotic,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!tips,time\n",
       "moves": " #levelchange\n3\n\u001bZal\u0001\u0001"
     }

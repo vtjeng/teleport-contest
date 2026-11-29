@@ -5,6 +5,8 @@
     {
       "seed": 1412808,
       "datetime": "20510405161718",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/sp_lev.c/flip-oracle-generation/.nethackrc",
       "nethackrc": "OPTIONS=name:FlipGeneration,role:Archeologist,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!acoustics,!autopickup\n",
       "moves": ".\u0016oracle\n     ."
     }

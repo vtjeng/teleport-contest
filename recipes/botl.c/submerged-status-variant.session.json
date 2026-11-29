@@ -5,6 +5,8 @@
     {
       "seed": 8420175,
       "datetime": "20261024023000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/botl.c/submerged-status-variant/.nethackrc",
       "nethackrc": "OPTIONS=name:SubmergedStatus,role:Wizard,race:human,gender:female,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!acoustics,!debug_mongen,!autopickup,!tips,cond_submerged\n",
       "moves": " #wizintrinsic\n>g\n \u0017pool\n.      \u0012m.      "
     }

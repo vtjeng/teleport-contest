@@ -5,6 +5,8 @@
     {
       "seed": 7719,
       "datetime": "20410322153007",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wintty.c/corner-menu-dismissal-erases-message-tail/.nethackrc",
       "nethackrc": "OPTIONS=name:Corner,role:Samurai,race:human,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips,!autopickup,pettype:none,!verbose\n",
       "moves": "db dc \u0014{.  "
     }

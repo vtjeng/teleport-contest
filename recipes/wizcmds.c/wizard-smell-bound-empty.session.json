@@ -5,6 +5,8 @@
     {
       "seed": 14228013,
       "datetime": "20530709151617",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wizcmds.c/wizard-smell-bound-empty/.nethackrc",
       "nethackrc": "OPTIONS=name:Smellbound-empty,role:Ranger,race:elf,gender:male,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug\nOPTIONS=pettype:none,!acoustics,!tips,!verbose\nBINDINGS=V:wizsmell\n",
       "moves": " 2V  l.  \u001b"
     }

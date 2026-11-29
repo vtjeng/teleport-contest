@@ -5,6 +5,8 @@
     {
       "seed": 17270015,
       "datetime": "20610112151500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/wizcmds.c/wizard-custom-glyphs-classes/.nethackrc",
       "nethackrc": "OPTIONS=name:Glyphclasses,role:Valkyrie,race:dwarf,gender:female,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\nOPTIONS=symset:IBMgraphics\nOPTIONS=glyph:S_ant:U+0041/black\n",
       "moves": "  #wizcustom\n\u001b "
     }

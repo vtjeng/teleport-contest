@@ -5,6 +5,8 @@
     {
       "seed": 17932013,
       "datetime": "20531018112133",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/pickup-types-combination-menu/.nethackrc",
       "nethackrc": "OPTIONS=name:Mara,role:Valkyrie,race:human,gender:female,align:neutral,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,menustyle:combination,pickup_types:$\n",
       "moves": ".#optionsfull\n:pickup_types\n\nm\n%\n."
     }

@@ -5,6 +5,8 @@
     {
       "seed": 5113307,
       "datetime": "20360622104500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/openholdingtrap-unseen-monster-in-web/.nethackrc",
       "nethackrc": "OPTIONS=name:Gawain,role:Knight,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup\n",
       "moves": "\u001b#ride\nny\u0017wand of opening\n\u0017web\nh\u0017wand of make invisible\nmszjlzils"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 84406152,
       "datetime": "20260211234510",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/statushilites-live-valid-five/.nethackrc",
       "nethackrc": "OPTIONS=name:Elowen,role:Priest,race:elf,gender:female,align:chaotic,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": " #optionsfull\n:statushilites\n\n5\n#optionsfull\n:statushilites\n\u001bll"
     }

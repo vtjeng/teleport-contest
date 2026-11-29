@@ -4,6 +4,8 @@
     {
       "seed": 6231371,
       "datetime": "20330809101112",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/invent.c/blind-object-pile-count-variation/.nethackrc",
       "nethackrc": "OPTIONS=name:BlindPileCount,role:Valkyrie,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,!autopickup,blind,pile_limit:3\n",
     "moves": " llkkk. "
     }

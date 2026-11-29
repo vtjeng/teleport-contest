@@ -4,6 +4,8 @@
     {
       "seed": 4417,
       "datetime": "20190305141000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/wintty.c/latin1-keys-are-meta-commands/.nethackrc",
       "nethackrc": "OPTIONS=name:Lirio,role:Priest,race:elf,gender:female,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup\n",
       "moves": "Ã\u001bÃ\u001bä\u001bé\u001bñö\u001bã\u001bs"
     }

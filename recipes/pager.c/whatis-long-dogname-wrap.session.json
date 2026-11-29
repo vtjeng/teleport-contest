@@ -5,6 +5,8 @@
     {
       "seed": 3388102,
       "datetime": "20390214081500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/pager.c/whatis-long-dogname-wrap/.nethackrc",
       "nethackrc": "OPTIONS=name:Pell,role:Caveman,race:human,gender:male,align:neutral,!legacy,!tutorial,!splash_screen,!autopickup,pettype:dog,dogname:Sirbartholomewthegreatestfetcherofsticksandbonesinthewholeland\n",
       "moves": " //   m.n  s"
     }

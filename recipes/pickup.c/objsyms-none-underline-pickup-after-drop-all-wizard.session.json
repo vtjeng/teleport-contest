@@ -4,6 +4,8 @@
     {
       "seed": 30303,
       "datetime": "20310202040400",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/pickup.c/objsyms-none-underline-pickup-after-drop-all-wizard/.nethackrc",
       "nethackrc": "OPTIONS=name:Lorcan,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,menu_objsyms:none,menu_headings:underline\n",
       "moves": "DAa\n\u001b,><\u001b"
     }

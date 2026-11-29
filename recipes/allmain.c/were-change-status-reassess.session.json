@@ -5,6 +5,8 @@
     {
       "seed": 6619047,
       "datetime": "20261124233000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/allmain.c/were-change-status-reassess/.nethackrc",
       "nethackrc": "OPTIONS=name:Werewatch,role:Priest,race:human,gender:female,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!safe_wait,time,color,statushilites:30,hilite_status:hitpoints/down/red\n",
       "moves": "\u001b\u0007werejackal\n\u001bsssss"
     }

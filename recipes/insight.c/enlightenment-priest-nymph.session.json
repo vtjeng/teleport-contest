@@ -5,6 +5,8 @@
     {
       "seed": 93371003,
       "datetime": "20790317130911",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/insight.c/enlightenment-priest-nymph/.nethackrc",
       "nethackrc": "OPTIONS=name:Background,role:Priest,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": " #polyself\nwater nymph\n      \u0018          "
     }

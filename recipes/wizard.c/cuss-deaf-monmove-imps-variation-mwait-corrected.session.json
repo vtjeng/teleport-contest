@@ -5,6 +5,8 @@
     {
       "seed": 960106,
       "datetime": "20360106120000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/wizard.c/cuss-deaf-monmove-imps-variation-mwait-corrected/.nethackrc",
       "nethackrc": "OPTIONS=name:CussDeafImpTwo,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!acoustics\n",
       "moves": " #wizintrinsic\naj\n \n#wizgenesis\nhostile imp\n#wizgenesis\nhostile imp\n#wizgenesis\nhostile imp\n#wizgenesis\nhostile imp\nm.m.m.m.m.m.m.m."
     }

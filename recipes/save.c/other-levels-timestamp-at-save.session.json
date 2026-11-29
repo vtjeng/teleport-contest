@@ -4,12 +4,16 @@
     {
       "seed": 551938,
       "datetime": "20360702220518",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/save.c/other-levels-timestamp-at-save/.nethackrc",
       "nethackrc": "OPTIONS=name:Ledgerer,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,playmode:debug,!autopickup\n",
       "moves": "\u00166\n\u00162\n30s\u001bSy"
     },
     {
       "seed": 551939,
       "datetime": "20360703011207",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/save.c/other-levels-timestamp-at-save/.nethackrc",
       "nethackrc": "OPTIONS=name:Ledgerer,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,playmode:debug,!autopickup\n",
       "moves": " n\u00166\n\u001bsss"
     }

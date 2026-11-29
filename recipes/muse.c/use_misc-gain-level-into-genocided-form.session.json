@@ -5,6 +5,8 @@
     {
       "seed": 3306914,
       "datetime": "20330121112000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/muse.c/use_misc-gain-level-into-genocided-form/.nethackrc",
       "nethackrc": "OPTIONS=name:Anselm,role:Priest,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time\n",
       "moves": "\u001b\u0017uncursed scroll of genocide\n\u0017uncursed potion of gain level\nrj  large kobold\ndk\u0007kobold\njjhhhsss "
     }

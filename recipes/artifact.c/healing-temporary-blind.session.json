@@ -5,6 +5,8 @@
     {
       "seed": 16051021,
       "datetime": "20560301121531",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/artifact.c/healing-temporary-blind/.nethackrc",
       "nethackrc": "OPTIONS=name:Fay,role:Healer,race:human,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "      .\u0017blessed Staff of Aesculapius\n  \u0017uncursed potion of blindness\n  qn  #invoke\nm    ."
     }

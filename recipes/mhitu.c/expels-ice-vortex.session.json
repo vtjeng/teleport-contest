@@ -5,6 +5,8 @@
     {
       "seed": 7710613,
       "datetime": "20270402143000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mhitu.c/expels-ice-vortex/.nethackrc",
       "nethackrc": "OPTIONS=name:ExpelProbe,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!acoustics\n",
       "moves": " #wizgenesis\nice vortex\nm.m. "
     }

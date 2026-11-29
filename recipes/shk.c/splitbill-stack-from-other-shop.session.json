@@ -4,6 +4,8 @@
     {
       "seed": 7310229,
       "datetime": "20460302101500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/shk.c/splitbill-stack-from-other-shop/.nethackrc",
       "nethackrc": "OPTIONS=name:Biller,role:Valkyrie,race:human,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,!acoustics,montelecontrol\n",
       "moves": " \u00162\n\u0014  HHHHHhjjjjjjj. \u00173 darts\nde y, #wiztelekinesis\nj.l\u001b\u00166\n\u0014LLLLLLLLllllljjjj.  tek    "
     }

@@ -4,6 +4,8 @@
     {
       "seed": 58211,
       "datetime": "20211109071500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/do_name.c/latin1-name-object/.nethackrc",
       "nethackrc": "OPTIONS=name:Brisa,role:Tourist,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup\nOPTIONS=pettype:none\n",
       "moves": "#name\nibcafé\ni\u001b"
     }

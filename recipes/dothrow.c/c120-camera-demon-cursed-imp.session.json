@@ -5,6 +5,8 @@
     {
       "seed": 120061004,
       "datetime": "21061213141500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/dothrow.c/c120-camera-demon-cursed-imp/.nethackrc",
       "nethackrc": "OPTIONS=name:CameraRelease,role:Tourist,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen,!safe_wait\n",
       "moves": " \u0017cursed expensive camera\ntm>  "
     }

@@ -5,6 +5,8 @@
     {
       "seed": 31977045,
       "datetime": "20420927061500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/role.c/pick-one-preselected-own-selector/.nethackrc",
       "nethackrc": "OPTIONS=name:Odalys,race:human,gender:male,align:neutral,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "n*y"
     }

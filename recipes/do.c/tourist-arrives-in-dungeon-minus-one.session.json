@@ -5,6 +5,8 @@
     {
       "seed": 5524107,
       "datetime": "20511110083000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/do.c/tourist-arrives-in-dungeon-minus-one/.nethackrc",
       "nethackrc": "OPTIONS=name:Mirela,role:Tourist,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "#wizwish\nwooden flute\napyh\u0017magic portal\nlh         \u0007*\n      \u0017cursed scroll of genocide\nrq  none\n    s"
     }

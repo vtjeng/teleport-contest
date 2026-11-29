@@ -5,6 +5,8 @@
     {
       "seed": 73120419,
       "datetime": "20520311091522",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/sp_lev.c/wizloadlua-tut1-appearance-more/.nethackrc",
       "nethackrc": "OPTIONS=name:Tutor,role:Priest,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "#wizintrinsic\nt\n #wizloadlua\ntut-1\n ss"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 84630220,
       "datetime": "20400112174253",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/explode.c/lit-oil-potionhit-monster-target-b67-dexterity/.nethackrc",
       "nethackrc": "OPTIONS=name:SamuraiDexOil,role:Samurai,race:human,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!acoustics,!debug_mongen\n",
       "moves": " #wizwish\n+7 gauntlets of dexterity\nWf#wizwish\nlit potion of oil\n\u0007grid bug\nt"
     }

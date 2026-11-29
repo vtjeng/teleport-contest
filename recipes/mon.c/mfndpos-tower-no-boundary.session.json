@@ -5,6 +5,8 @@
     {
       "seed": 51730962,
       "datetime": "20310918153027",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mon.c/mfndpos-tower-no-boundary/.nethackrc",
       "nethackrc": "OPTIONS=name:Rampart,role:Valkyrie,race:dwarf,gender:female,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:cat,!autopickup\n",
       "moves": "  #wizlevelport\n?\nr #wizloaddes\nminefill\n   \u0007newt\nms\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001bms\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001bms\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001bms\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001bms\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001bms\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b"
     }

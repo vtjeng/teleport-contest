@@ -4,6 +4,8 @@
     {
       "seed": 93745,
       "datetime": "20311008090000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/pickup.c/objsyms-headers-bold-drop-multipage-select-wizard/.nethackrc",
       "nethackrc": "OPTIONS=name:Osric,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,menu_objsyms:headers,menu_headings:bold\n",
       "moves": "Da\n>n<a\n  "
     }

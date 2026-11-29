@@ -5,6 +5,8 @@
     {
       "seed": 91400126,
       "datetime": "21320317102000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/do_wear.c/forced-glove-destruction-corpse-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:ProtectionLossProbe,role:Wizard,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": " Tb \u0017uncursed leather gloves\nWo \u0017uncursed cockatrice corpse\nwp \u0017uncursed scroll of destroy armor\nrq          .."
     }

@@ -5,6 +5,8 @@
     {
       "seed": 69934052,
       "datetime": "20530721134137",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/Sam-goal.lua/sam-goal-female-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:SamGoalfemale,role:Samurai,race:human,gender:female,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "  #wizloaddes\nSam-goal.lua\n "
     }

@@ -5,6 +5,8 @@
     {
       "seed": 7133101,
       "datetime": "20381024121000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/rumors.c/oracle-minor-gold-split-b133/.nethackrc",
       "nethackrc": "OPTIONS=name:Consultant,role:Wizard,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": " \u0017100 gold pieces\n\u0007peaceful Oracle\ny        #chat\nky  "
     }

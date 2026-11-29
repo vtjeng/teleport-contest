@@ -4,6 +4,8 @@
     {
       "seed": 281641,
       "datetime": "20371125153218",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/getdir-mouse-target-quick-variation-20261012/.nethackrc",
       "nethackrc": "OPTIONS=name:MouseTargetProbe,role:Wizard,race:gnome,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips,!autopickup,pettype:none,playmode:debug\n",
       "moves": "#therecmdmenu\n_,\u001b"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 4482163,
       "datetime": "20340604091200",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/lock.c/pick_lock-master-key-trapped-door-and-box/.nethackrc",
       "nethackrc": "OPTIONS=name:Pell,role:Rogue,race:human,gender:male,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,!tips,autounlock:untrap+apply-key\n",
       "moves": "\u001b\u0017Master Key of Thievery\n\r\u0017trapped locked large box\ndh#loot\n\rqag.y\r\r\rn_d.\u0017trapped locked door\nlaghny\r\ry"
     }

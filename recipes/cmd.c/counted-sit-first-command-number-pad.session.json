@@ -4,6 +4,8 @@
     {
       "seed": 354010,
       "datetime": "20310203044717",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/counted-sit-first-command-number-pad/.nethackrc",
       "nethackrc": "OPTIONS=name:Zephyra,role:Priest,race:human,gender:female,align:neutral\nOPTIONS=!autopickup,!legacy,!tutorial\nOPTIONS=suppress_alert:3.4.3\nOPTIONS=symset:DECgraphics\nOPTIONS=number_pad:1\n",
       "moves": "n5#sit\n sit\n \u001b4:"
     }

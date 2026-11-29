@@ -5,6 +5,8 @@
     {
       "seed": 33950812,
       "datetime": "20431205110726",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/pager.c/farlook-putmixed-ignores-msgtype/.nethackrc",
       "nethackrc": "OPTIONS=name:Wendel,role:Caveman,race:gnome,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!tips\nOPTIONS=symset:IBMGraphics_2\nMSGTYPE=hide \".*(floor|wall|doorway|corridor|dark part).*\"\nMSGTYPE=hide \"You see no objects here.\"\n",
       "moves": ";lll.s;l.s;k.s  "
     }

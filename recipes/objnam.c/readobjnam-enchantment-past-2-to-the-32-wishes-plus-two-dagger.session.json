@@ -5,6 +5,8 @@
   {
    "seed": 8822022,
    "datetime": "20450722091500",
+   "tzOffset": 240,
+   "configfile_path": "/tmp/nhrc/recipes/objnam.c/readobjnam-enchantment-past-2-to-the-32-wishes-plus-two-dagger/.nethackrc",
    "nethackrc": "OPTIONS=name:Blade,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup\n",
    "moves": "\u0017+4294967298 dagger\n\t\u001b"
   }

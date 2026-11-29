@@ -5,6 +5,8 @@
     {
       "seed": 50417733,
       "datetime": "20930214091500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/display.c/utf8-shadow-unflushed-pet-trail/.nethackrc",
       "nethackrc": "OPTIONS=name:Trail,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,symset:Enhanced1\n",
       "moves": "LHLHKJKJ?\u001b"
     }

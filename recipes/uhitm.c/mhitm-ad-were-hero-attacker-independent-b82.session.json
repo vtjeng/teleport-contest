@@ -4,6 +4,8 @@
   "segments": [{
     "seed": 8806420,
     "datetime": "20320405060708",
+    "tzOffset": 240,
+    "configfile_path": "/tmp/nhrc/recipes/uhitm.c/mhitm-ad-were-hero-attacker-independent-b82/.nethackrc",
     "nethackrc": "OPTIONS=name:B82WereHero,role:Wizard,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,pettype:none,!acoustics\n",
     "moves": " #polyself\nwerejackal\n #wizgenesis\nhostile newt\nh"
   }]

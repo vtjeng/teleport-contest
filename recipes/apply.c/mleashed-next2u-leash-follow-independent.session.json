@@ -4,6 +4,8 @@
     {
       "seed": 68321460,
       "datetime": "20471026140200",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/apply.c/mleashed-next2u-leash-follow-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:LeashFollowA2,role:Healer,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!acoustics,!safe_wait,pettype:dog\n",
       "moves": "\u0017uncursed leash\nakk\u0014  llll."
     }

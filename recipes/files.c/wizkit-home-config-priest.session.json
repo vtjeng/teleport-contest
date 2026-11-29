@@ -5,6 +5,8 @@
     {
       "seed": 9163382,
       "datetime": "20460728114500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/files.c/wizkit-home-config-priest/.nethackrc",
       "nethackrc": "OPTIONS=name:Abbot,role:Priest,race:elf,gender:male,align:chaotic,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\nWIZKIT=.nethackrc\n3 potions of water\n",
       "moves": "\n     i    "
     }

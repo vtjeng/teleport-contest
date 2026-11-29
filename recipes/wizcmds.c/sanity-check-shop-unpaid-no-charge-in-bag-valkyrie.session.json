@@ -5,6 +5,8 @@
     {
       "seed": 771002,
       "datetime": "20290611143000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wizcmds.c/sanity-check-shop-unpaid-no-charge-in-bag-valkyrie/.nethackrc",
       "nethackrc": "OPTIONS=name:Probe,role:Valkyrie,race:human,gender:female,align:neutral,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\nOPTIONS=playmode:debug,sanity_check\n",
       "moves": "\n\u0016?\n>w\u001b\u001b\u0006\u001b\u0017blessed potion of object detection\n\u001bqe\u001b\u001b\u001b\u001b\u001b\u0014hhhhhhjjjjjj.\u001bk\u001bk\u001bk\u001bk\u001bk\u001bl\u001bk\u001b,\u001b\u001bdb\u001b\u001bs\u001b\u0017sack\n\u001bagiu\nf\n\u001b\u001bs\u001bs\u001bdg\u001b\u001bs\u001bs\u001b"
     }

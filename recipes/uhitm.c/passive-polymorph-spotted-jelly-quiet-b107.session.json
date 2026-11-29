@@ -5,6 +5,8 @@
     {
       "seed": 10710603,
       "datetime": "20461005113100",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/passive-polymorph-spotted-jelly-quiet-b107/.nethackrc",
       "nethackrc": "OPTIONS=name:PassiveQuiet,role:Wizard,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!acoustics,!safe_wait,!autopickup,!verbose\n",
       "moves": "#wizintrinsic\n100a\n #wizgenesis\nhostile sleeping spotted jelly\n#polyself\nfire giant\nb"
     }

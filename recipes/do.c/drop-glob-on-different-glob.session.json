@@ -4,6 +4,8 @@
     {
       "seed": 13927031,
       "datetime": "20900419131112",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/do.c/drop-glob-on-different-glob/.nethackrc",
       "nethackrc": "OPTIONS=name:GlobPlace,role:Valkyrie,race:human,gender:female,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": " \u0017uncursed small glob of gray ooze\nde\u0017uncursed large glob of brown pudding\ndf   "
     }

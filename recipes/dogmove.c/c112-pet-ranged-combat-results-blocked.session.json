@@ -5,6 +5,8 @@
     {
       "seed": 202610061122,
       "datetime": "20261006130000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dogmove.c/c112-pet-ranged-combat-results-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:C112PetCombat,role:Healer,race:human,gender:female,align:neutral,pettype:dog,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup\n",
       "moves": "....."
     }

@@ -5,6 +5,8 @@
     {
       "seed": 90525082,
       "datetime": "20420601121600",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/zap.c/resist-monster-wand-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:MonsterResistProbe,role:Healer,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!safe_wait\n",
       "moves": " #wizgenesis\n8 tame kitten\n #wizgenesis\nhostile shopkeeper\ny\n.                    ............"
     }

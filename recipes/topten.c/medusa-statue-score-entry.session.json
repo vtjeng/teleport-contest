@@ -5,12 +5,16 @@
     {
       "seed": 73300417,
       "datetime": "20470811090000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/topten.c/medusa-statue-score-entry/.nethackrc",
       "nethackrc": "OPTIONS=name:Gunnhild,role:Valkyrie,race:human,gender:female,align:neutral,!legacy,!tutorial,!splash_screen,pettype:cat,!autopickup\n",
       "moves": "FhFhFh\n#quit\nynnnnn "
     },
     {
       "seed": 73300429,
       "datetime": "20470812100000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/topten.c/medusa-statue-score-entry/.nethackrc",
       "nethackrc": "OPTIONS=name:Torvald,role:Priest,race:human,gender:male,align:lawful,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup\n",
       "moves": " \u0016?\nhs"
     }

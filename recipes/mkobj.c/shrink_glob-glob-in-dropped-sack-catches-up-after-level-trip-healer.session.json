@@ -5,6 +5,8 @@
     {
       "seed": 5038867,
       "datetime": "20381027150000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mkobj.c/shrink_glob-glob-in-dropped-sack-catches-up-after-level-trip-healer/.nethackrc",
       "nethackrc": "OPTIONS=name:Wenna,role:Healer,race:gnome,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none",
       "moves": " \u0017glob of gray ooze\n\u0017sack\nansmdn\u00162\n20s20s20s20s20s20s\u00161\n"
     }

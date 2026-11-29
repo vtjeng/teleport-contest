@@ -5,6 +5,8 @@
     {
       "seed": 30917750,
       "datetime": "20270523075500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/bind-command-first-param-live/.nethackrc",
       "nethackrc": "OPTIONS=name:Odo,role:Healer,race:gnome,gender:male,align:neutral,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!showexp\n",
       "moves": "#optionsfull\n      h\nb:toggle:\nshowexp\n%\u001b\u001b%"
     }

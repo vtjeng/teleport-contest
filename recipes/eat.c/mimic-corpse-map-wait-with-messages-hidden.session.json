@@ -5,6 +5,8 @@
     {
       "seed": 7719036,
       "datetime": "20290903111700",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/eat.c/mimic-corpse-map-wait-with-messages-hidden/.nethackrc",
       "nethackrc": "OPTIONS=name:Goldbug,role:Samurai,race:human,gender:male,align:lawful,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips\nMSGTYPE=hide \"is fatty\"\nMSGTYPE=hide \"finish eating\"\nMSGTYPE=hide \"resist the temptation\"\n",
       "moves": " #wizwish\nsmall mimic corpse\nef    "
     }

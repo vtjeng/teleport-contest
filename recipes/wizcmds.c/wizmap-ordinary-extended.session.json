@@ -4,6 +4,8 @@
     {
       "seed": 9061204,
       "datetime": "20310912091500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wizcmds.c/wizmap-ordinary-extended/.nethackrc",
       "nethackrc": "OPTIONS=name:Mapn,role:Priest,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics\n",
       "moves": ".#wizmap\n."
     }

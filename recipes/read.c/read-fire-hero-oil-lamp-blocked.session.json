@@ -5,6 +5,8 @@
     {
       "seed": 83015744,
       "datetime": "20321115152231",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/read.c/read-fire-hero-oil-lamp-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:A26OilLamp,role:Wizard,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen\n",
       "moves": " \u0017oil lamp\n\u0017blessed scroll of fire\nrp    $."
     }

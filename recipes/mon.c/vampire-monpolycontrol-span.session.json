@@ -5,6 +5,8 @@
     {
       "seed": 7800041,
       "datetime": "20261102101500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/mon.c/vampire-monpolycontrol-span/.nethackrc",
       "nethackrc": "OPTIONS=name:VampControl,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=playmode:debug,pettype:none,monpolycontrol,!acoustics,!legacy,!tutorial,!splash_screen\n",
       "moves": "  \u0007vampire lord\n............................................................   "
     }

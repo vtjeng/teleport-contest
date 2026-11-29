@@ -1,17 +1,15 @@
 #!/usr/bin/env node
 // Trust the hosted verdict, verify its candidate identity, and archive its evidence.
 import { execFileSync } from 'node:child_process';
-import { copyFileSync, cpSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
 import { PROJECT_ROOT } from './scoring-workspace.mjs';
 import { checkpointResultsDirectory } from './checkpoint-results.mjs';
 import { formatCheckpointReport, loadCheckpoint } from './checkpoint-report.mjs';
-import { BOOKKEEPING_FILES, digest } from './checkpoint-reuse.mjs';
+import { BOOKKEEPING_FILES, CHECKPOINT_ARTIFACTS, digest } from './checkpoint-reuse.mjs';
 import {materializeEvidence, readHostedEvidence} from './hosted-evidence.mjs';
-import {readChallengeBatches} from './challenge-results.mjs';
-import {verifyAdmissionEvaluations} from './admission-proof.mjs';
 import {PUBLIC_REPOSITORY, publicGithubRead} from './public-github-read.mjs';
 
 // Import certifies the committed candidate, not its later closure reports.
@@ -39,7 +37,7 @@ export function archiveHostedCheckpoint(root, output, summary) {
     mkdirSync(commitDirectory, { recursive: true });
     const artifacts = mkdtempSync(join(commitDirectory, 'run-hosted-'));
     const hashes = {};
-    for (const name of ['development-standing.json', 'session-results.json', 'scan-cache.json']) {
+    for (const name of CHECKPOINT_ARTIFACTS) {
         const bytes = readFileSync(join(output, name));
         writeFileSync(join(artifacts, name), bytes);
         hashes[name] = digest(bytes);
@@ -66,8 +64,6 @@ export function archiveHostedCheckpoint(root, output, summary) {
     // Do not add hosted evidence to the local execution-environment reuse index.
     try {
         mkdirSync(join(root, '.cache'), { recursive: true });
-        for (const name of ['development-standing.json', 'scan-cache.json'])
-            copyFileSync(join(artifacts, name), join(root, '.cache', name));
         writeFileSync(join(root, '.cache', 'checkpoint-summary.json'), contents);
     } catch (error) { console.warn(`Evidence archived, but local cache refresh failed: ${error.message}`); }
     return join(artifacts, 'summary.json');
@@ -113,19 +109,17 @@ export function fetchHostedCheckpoint(id, { root = PROJECT_ROOT, runGh = gh, tra
     if (transport === 'checks' || transport === 'public-checks') {
         const evidence = readHostedEvidence({github: api,
             run: metadata, repository, kind: 'checkpoint'});
-        const batches = readChallengeBatches(root);
-        const expected = ['summary.json', 'development-standing.json', 'session-results.json', 'scan-cache.json',
-            ...batches.map(batch => `synthetic/ci-${batch.batch}.json`)].sort();
+        // The Checkpoint workflow no longer runs the synthetic batches, whose
+        // cases were recorded with the Phase I C (scripts/hosted-evidence.mjs).
+        const expected = [...CHECKPOINT_ARTIFACTS, 'summary.json'].sort();
         if (!isDeepStrictEqual([...evidence.files.keys()].sort(), expected))
             throw new Error('API checkpoint is missing required evidence files or contains unexpected files');
-        if (batches.length) verifyAdmissionEvaluations(root, {commit, batches}, batches.map(batch =>
-            JSON.parse(evidence.files.get(`synthetic/ci-${batch.batch}.json`))));
         materializeEvidence(output, evidence.files);
         mkdirSync(join(output, 'synthetic'), {recursive: true});
         proof = evidence.proof;
     } else if (transport === 'artifact') {
         github(['run', 'download', id, '--repo', repository, '--name', 'parallel-checkpoint', '--dir', output]);
-        github(['run', 'download', id, '--repo', repository, '--name', 'synthetic-evaluations', '--dir', join(output, 'synthetic')]);
+        mkdirSync(join(output, 'synthetic'), {recursive: true});
     } else throw new Error('unknown hosted evidence transport');
     const summary = JSON.parse(readFileSync(join(output, 'summary.json'), 'utf8'));
     if (summary.commit !== commit || summary.allPassed !== true || !isDeepStrictEqual(summary.hostedRun, run))

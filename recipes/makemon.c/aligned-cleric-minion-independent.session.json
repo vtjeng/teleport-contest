@@ -5,6 +5,8 @@
     {
       "seed": 20594731,
       "datetime": "20420917130600",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/makemon.c/aligned-cleric-minion-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:MinionProof,role:Valkyrie,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug\nOPTIONS=pettype:none,!acoustics,rest_on_space,!safe_wait\n",
       "moves": " \u0007aligned cleric\ny"
     }

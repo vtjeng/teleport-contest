@@ -4,6 +4,8 @@
     {
       "seed": 377150,
       "datetime": "20360418112751",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/detect.c/terrain-shows-cloud-under-hero/.nethackrc",
       "nethackrc": "OPTIONS=name:Clouded,role:Barbarian,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips,!autopickup,pettype:none,playmode:debug\n",
       "moves": " \u0017uncursed scroll of stinking cloud\nrf  . #terrain\nb\u001b#terrain\na\u001b"
     }

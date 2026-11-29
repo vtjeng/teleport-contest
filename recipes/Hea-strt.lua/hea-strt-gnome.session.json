@@ -5,6 +5,8 @@
     {
       "seed": 17091019,
       "datetime": "20660918162631",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/Hea-strt.lua/hea-strt-gnome/.nethackrc",
       "nethackrc": "OPTIONS=name:HeaStrtProbe,role:Healer,race:gnome,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": ".#wizloaddes\nHea-strt\n            #wizmap\n        "
     }

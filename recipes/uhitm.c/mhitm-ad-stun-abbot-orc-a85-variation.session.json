@@ -5,6 +5,8 @@
     {
       "seed": 56387021,
       "datetime": "20371026131700",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/mhitm-ad-stun-abbot-orc-a85-variation/.nethackrc",
       "nethackrc": "OPTIONS=name:A85StunPair,role:Wizard,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!acoustics,!safe_wait\n",
       "moves": " #levelchange\n30\n                             #wizintrinsic\na>>h\n #wizgenesis\n3 hostile orc\n #wizgenesis\nhostile Abbot\n . . "
     }

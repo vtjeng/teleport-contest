@@ -5,6 +5,8 @@
   {
    "seed": 8812093,
    "datetime": "20261205083000",
+   "tzOffset": 300,
+   "configfile_path": "/tmp/nhrc/recipes/dothrow.c/dofire-ready-wielded-swap-launcher/.nethackrc",
    "nethackrc": "OPTIONS=name:Probe,role:Ranger,race:human,gender:male,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips,time\n",
    "moves": "Q-wcf cny    h  "
   }

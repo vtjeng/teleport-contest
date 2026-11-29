@@ -5,6 +5,8 @@
     {
       "seed": 81726613,
       "datetime": "20400416112139",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wizcmds.c/wizard-terrain-ranger-deep-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:TerrainProbe,role:Ranger,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics,showexp,time,symset:DECgraphics\n",
       "moves": ".\u00163\n      #terrain\ne    #terrain\nf    "
     }

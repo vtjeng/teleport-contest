@@ -5,6 +5,8 @@
     {
       "seed": 15530041,
       "datetime": "20460817122432",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/monmove.c/ordinary-worm-shrieker-unseen/.nethackrc",
       "nethackrc": "OPTIONS=name:OrdinaryAggression,role:Healer,race:human,gender:female,align:neutral,playmode:debug,pauper,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,!acoustics,!safe_wait\n",
       "moves": " #wizgenesis\n8 peaceful shrieker\n   #wizgenesis\npeaceful invisible baby purple worm\n   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   "
     }

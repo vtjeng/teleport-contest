@@ -4,6 +4,8 @@
     {
       "seed": 583120,
       "datetime": "20320518063000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/keyed-display-rows-return-their-result/.nethackrc",
       "nethackrc": "OPTIONS=name:Haruko,role:Samurai,race:human,gender:female,align:lawful\nOPTIONS=!autopickup,!legacy,!tutorial\nOPTIONS=suppress_alert:3.4.3\nOPTIONS=symset:DECgraphics\n",
       "moves": "?\u001b/\u001b;  .& iO\u001b\u0012Sn$)[=\"(*\u001b\u0001\u001b#seeall\n\u001b\u0001\u001b@@:s\u0001"
     }

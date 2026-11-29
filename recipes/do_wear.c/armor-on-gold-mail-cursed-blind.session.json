@@ -5,6 +5,8 @@
     {
       "seed": 1473003,
       "datetime": "20920718141516",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/do_wear.c/armor-on-gold-mail-cursed-blind/.nethackrc",
       "nethackrc": "OPTIONS=name:GoldArmor,role:Caveman,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!verbose,!tips,!acoustics,!autopickup,!debug_mongen,pettype:none,blind\n",
       "moves": " Te      \u0017cursed gold dragon scale mail\nWf       .i "
     }

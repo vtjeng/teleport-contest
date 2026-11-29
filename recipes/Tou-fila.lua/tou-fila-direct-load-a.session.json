@@ -5,6 +5,8 @@
     {
       "seed": 48213077,
       "datetime": "20290617081344",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/Tou-fila.lua/tou-fila-direct-load-a/.nethackrc",
       "nethackrc": "OPTIONS=name:TouFila,role:Tourist,race:human,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "  #wizloaddes\nTou-fila.lua\n "
     }

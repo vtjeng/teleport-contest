@@ -5,6 +5,8 @@
     {
       "seed": 18541034,
       "datetime": "20490418144536",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/spell.c/jumping-learned-fallback-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:LearnedJump,role:Wizard,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics,!tips\n",
       "moves": "  #levelchange\n15\n                        \u0017blessed spellbook of jumping\nrp ...#cast\nc.........................................#jump\n."
     }

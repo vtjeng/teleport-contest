@@ -5,6 +5,8 @@
     {
       "seed": 5530817,
       "datetime": "20360314111500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/invent.c/ggetobj-inventory-menu-escape/.nethackrc",
       "nethackrc": "OPTIONS=name:Brynja,role:Valkyrie,race:dwarf,gender:female,align:lawful,menustyle:combination,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
       "moves": " Ai\n\u001bsDi\n\u001bs"
     }

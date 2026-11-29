@@ -5,6 +5,8 @@
     {
       "seed": 771004,
       "datetime": "20290611143000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wizcmds.c/sanity-check-melting-ice-timer-underwater-valkyrie/.nethackrc",
       "nethackrc": "OPTIONS=name:Probe,role:Valkyrie,race:human,gender:female,align:neutral,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\nOPTIONS=playmode:debug,sanity_check\n",
       "moves": "\n\u0017melting ice\n\u001b\u001bs\u001bs\u001b#timeout\n\u001b\u001b\u0017amulet of magical breathing\n\u001bPe\u001b\u0017pool\n\u001b\u001b\u001bs\u001bs\u001b#wizintrinsic\n>h\n\u001b\u001bs\u001bs\u001b"
     }

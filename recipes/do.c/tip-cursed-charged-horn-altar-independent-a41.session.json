@@ -5,6 +5,8 @@
     {
       "seed": 83001623,
       "datetime": "20291002101010",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/do.c/tip-cursed-charged-horn-altar-independent-a41/.nethackrc",
       "nethackrc": "OPTIONS=name:A41Tip,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!acoustics,!autopickup\n",
       "moves": " \u0017chaotic altar\n\u0017cursed +1 horn of plenty\n#tip\ne        "
     }

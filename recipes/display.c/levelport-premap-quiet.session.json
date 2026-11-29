@@ -4,6 +4,8 @@
     {
       "seed": 66021,
       "datetime": "20020611083000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/display.c/levelport-premap-quiet/.nethackrc",
       "nethackrc": "OPTIONS=name:Port,role:Caveman,race:dwarf,gender:male,align:lawful,!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,!tips,mention_map\n",
       "moves": " \u001b\u0016?\n>E  "
     }

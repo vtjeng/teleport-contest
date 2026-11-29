@@ -5,12 +5,16 @@
     {
       "seed": 80412207,
       "datetime": "20381104071500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/restgamestate-saved-flags-override-rc/.nethackrc",
       "nethackrc": "OPTIONS=name:Wilhelmina,role:Healer,race:gnome,gender:female,align:neutral,!legacy,!tutorial,!autopickup\nOPTIONS=time,showexp,!verbose,standout,lit_corridor,!dark_room,showrace,mention_walls,!sparkle,hilite_pet,number_pad:0,runmode:teleport\n",
       "moves": " llllkkkkhhhhh20sSy"
     },
     {
       "seed": 80412211,
       "datetime": "20381105171500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/restgamestate-saved-flags-override-rc/.nethackrc",
       "nethackrc": "OPTIONS=name:Wilhelmina,role:Healer,race:gnome,gender:female,align:neutral,!legacy,!tutorial,!autopickup\nOPTIONS=!time,!showexp,verbose,!standout,!lit_corridor,dark_room,!showrace,!mention_walls,sparkle,!hilite_pet,symset:DECgraphics,!color,menustyle:traditional\n",
       "moves": "   kkkkllllljjjjj10s^Xi  d\u001b"
     }

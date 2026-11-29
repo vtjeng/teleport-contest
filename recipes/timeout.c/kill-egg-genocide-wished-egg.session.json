@@ -5,6 +5,8 @@
     {
       "seed": 39261010,
       "datetime": "20431009123456",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/timeout.c/kill-egg-genocide-wished-egg/.nethackrc",
       "nethackrc": "OPTIONS=name:EggSweep,role:Wizard,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!safe_wait\n",
       "moves": " \u0017giant ant egg\n\u0017uncursed scroll of genocide\nrh  giant ant\n...."
     }

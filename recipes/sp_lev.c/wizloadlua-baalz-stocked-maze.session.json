@@ -5,6 +5,8 @@
     {
       "seed": 7302915,
       "datetime": "20511107182240",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/sp_lev.c/wizloadlua-baalz-stocked-maze/.nethackrc",
       "nethackrc": "OPTIONS=name:Baalfill,role:Samurai,race:human,gender:male,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": "  #wizloadlua\nbaalz\n     ssss"
     }

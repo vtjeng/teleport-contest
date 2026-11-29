@@ -4,6 +4,8 @@
     {
       "seed": 52617,
       "datetime": "20280703091522",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dungeon.c/levtele-menu-unreachable-knox-letter/.nethackrc",
       "nethackrc": "OPTIONS=name:Ludios,role:Priest,race:human,gender:female,align:lawful,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
       "moves": "\u0016?\nF F:\u001b"
     }

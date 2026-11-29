@@ -5,12 +5,16 @@
     {
       "seed": 4417313,
       "datetime": "20711114093015",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/no-charge-cleared-by-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:Mender,role:Valkyrie,race:human,gender:female,align:lawful,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,!tips\n",
       "moves": " \u00164\n  \u0017uncursed wand of light\nde n: Sy"
     },
     {
       "seed": 9184423,
       "datetime": "20711114100000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/no-charge-cleared-by-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:Mender,role:Valkyrie,race:human,gender:female,align:lawful,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,!tips\n",
       "moves": " n: "
     }

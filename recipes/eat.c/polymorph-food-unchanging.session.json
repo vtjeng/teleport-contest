@@ -5,6 +5,8 @@
     {
       "seed": 15129013,
       "datetime": "20681223171100",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/eat.c/polymorph-food-unchanging/.nethackrc",
       "nethackrc": "OPTIONS=name:Foodunchanging,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!acoustics,!tips,!debug_mongen,pettype:none\n",
       "moves": " \u0017amulet of unchanging\nPe \u0017blessed tin of chameleon meat\nef  y            i "
     }

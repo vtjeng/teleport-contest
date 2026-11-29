@@ -5,6 +5,8 @@
     {
       "seed": 9183305,
       "datetime": "20570302140000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/timeout.c/buried-glob-shrinks/.nethackrc",
       "nethackrc": "OPTIONS=name:Goop,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,time\n",
       "moves": "\u0017uncursed ring of levitation\nPer \u0017pool\n\u0017glob of gray ooze\ndf\u0017boulder\n 40s30s"
     }

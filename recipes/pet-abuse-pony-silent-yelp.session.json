@@ -4,6 +4,8 @@
     {
       "seed": 4242,
       "datetime": "20240315103000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/pet-abuse-pony-silent-yelp/.nethackrc",
       "nethackrc": "OPTIONS=name:Petty,role:Knight,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen\n",
       "moves": "FhFh"
     }

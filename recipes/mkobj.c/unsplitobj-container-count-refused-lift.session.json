@@ -5,6 +5,8 @@
     {
       "seed": 5590214,
       "datetime": "20330221163000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/mkobj.c/unsplitobj-container-count-refused-lift/.nethackrc",
       "nethackrc": "OPTIONS=name:Brund,role:Valkyrie,race:dwarf,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips,playmode:debug,!autopickup,pettype:none,pickup_burden:unencumbered\n",
       "moves": "\u001b\u0017unlocked large box\nde\u001780 rocks\n#loot\niP\n\u001780 rocks\n#loot\niP\n#loot\noe\n120b\nn"
     }

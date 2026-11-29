@@ -5,6 +5,8 @@
     {
       "seed": 9153,
       "datetime": "20261103101500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/polyself.c/polyself-own-race-dwarf/.nethackrc",
       "nethackrc": "OPTIONS=name:Digger,role:Archeologist,race:dwarf,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug\n",
       "moves": "#polyself\ndwarf\n s"
     }

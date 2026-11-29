@@ -4,6 +4,8 @@
     {
       "seed": 10987,
       "datetime": "20300214120000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/pline.c/tutorial-msgtype-norep-everything-elf-ranger/.nethackrc",
       "nethackrc": "OPTIONS=name:Elowen,role:Ranger,race:elf,gender:female,align:chaotic\nOPTIONS=!legacy,!splash_screen,pettype:none\nMSGTYPE=norep \".*\"\n",
       "moves": " y   lhlh  hhhy  "
     }

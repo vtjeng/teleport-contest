@@ -4,6 +4,8 @@
     {
       "seed": 31415926,
       "datetime": "20370408123000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/fountain.c/blessed-drink-prefix/.nethackrc",
       "nethackrc": "OPTIONS=name:C8Fresh,role:Wizard,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen\n",
       "moves": "\u0017magic fountain\nqy "
     }

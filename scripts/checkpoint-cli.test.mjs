@@ -13,7 +13,7 @@ function fixture(t) {
     mkdirSync(join(root, 'scripts'));
     // These modules are loaded by the CLI; the fixture has no game or sessions.
     for (const name of ['checkpoint-checks.mjs', 'score-baseline.mjs',
-        'scoring-workspace.mjs', 'local-tmpdir.mjs', 'checkpoint-reuse.mjs']) {
+        'scoring-workspace.mjs', 'local-tmpdir.mjs', 'checkpoint-reuse.mjs', 'test-suites.mjs']) {
         copyFileSync(new URL(name, import.meta.url), join(root, 'scripts', name));
     }
     writeFileSync(join(root, '.gitignore'), '.cache/\n');
@@ -131,7 +131,7 @@ test('the real private runner refreshes bookkeeping and retains the execution co
     assert.equal(summary.reusedFrom, join(original.artifacts, 'summary.json'));
     assert.equal(summary.results.find(({ label }) => label === 'bookkeeping tests').passed, true);
     assert.equal(readFileSync(join(f.root, '.cache/checks-run'), 'utf8').trim().split('\n').length,
-        4); // Bookkeeping tests, review status, the session scan, and the overread only.
+        2); // Bookkeeping tests and review status only.
     assert.doesNotMatch(result.stdout, /== full test suite ==/u);
 
     const failed = f.run({ CHECKPOINT_FIXTURE_CHECK_FAILURE: 'yes' }, f.root, ['--reuse', reuse]);

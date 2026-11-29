@@ -5,6 +5,8 @@
     {
       "seed": 8704931,
       "datetime": "20260929141000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/zap.c/dobuzz-reflection-shieldeff-a45/.nethackrc",
       "nethackrc": "OPTIONS=name:RayProbe,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug\n",
       "moves": " #wizwish\nwand of fire\n #wizgenesis\nhostile silver dragon\nz e k     "
     }

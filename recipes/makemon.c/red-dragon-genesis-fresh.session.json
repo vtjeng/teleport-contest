@@ -5,6 +5,8 @@
     {
       "seed": 9520007,
       "datetime": "20320516111723",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/makemon.c/red-dragon-genesis-fresh/.nethackrc",
       "nethackrc": "OPTIONS=name:CinderProbe,role:Barbarian,race:human,gender:female,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug\nOPTIONS=pettype:none,!acoustics,rest_on_space,!safe_wait\n",
       "moves": " \u0007red dragon\n"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 2840159,
       "datetime": "20400602094500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/zap.c/maybe_explode_trap-cancellation-spares-wished-magic-portal-monk/.nethackrc",
       "nethackrc": "OPTIONS=name:Tenzin,role:Monk,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none",
       "moves": " \u0017wand of cancellation\nh\u0017magic portal\nlzjh"
     }

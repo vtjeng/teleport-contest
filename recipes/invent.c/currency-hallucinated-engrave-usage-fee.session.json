@@ -4,6 +4,8 @@
   {
    "seed": 7130540,
    "datetime": "20711203141516",
+   "tzOffset": 300,
+   "configfile_path": "/tmp/nhrc/recipes/invent.c/currency-hallucinated-engrave-usage-fee/.nethackrc",
    "nethackrc": "OPTIONS=name:Tallyho,role:Healer,race:gnome,gender:male,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,!tips\n",
    "moves": "\u00164\n\u0014LLllllllKk.\n\nu,\n\u0017uncursed potion of hallucination\nql\n\nEk\n\nhi\n"
   }

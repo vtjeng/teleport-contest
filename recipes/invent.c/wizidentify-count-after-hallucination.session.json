@@ -4,6 +4,8 @@
     {
       "seed": 9046,
       "datetime": "20250902211500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/invent.c/wizidentify-count-after-hallucination/.nethackrc",
       "nethackrc": "OPTIONS=name:Sigrun,role:Valkyrie,race:dwarf,gender:female,align:lawful\nOPTIONS=playmode:debug,!tutorial,!autopickup\n",
       "moves": "\n\n\u0017potion of hallucination\n\u0017potion of extra healing\nqf\u0017luckstone\n\t\t\nqg\u00172 diamonds\n\t\u001bs"
     }

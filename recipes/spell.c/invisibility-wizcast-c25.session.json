@@ -5,6 +5,8 @@
     {
       "seed": 260927252,
       "datetime": "20260927141731",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/spell.c/invisibility-wizcast-c25/.nethackrc",
       "nethackrc": "OPTIONS=name:ShadeCast,role:Wizard,race:human,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none\n",
       "moves": " #wizcast\n>g"
     }

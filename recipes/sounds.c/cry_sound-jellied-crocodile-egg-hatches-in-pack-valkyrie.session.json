@@ -5,6 +5,8 @@
     {
       "seed": 7759031,
       "datetime": "20390308140000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/sounds.c/cry_sound-jellied-crocodile-egg-hatches-in-pack-valkyrie/.nethackrc",
       "nethackrc": "OPTIONS=name:Ylva,role:Valkyrie,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none",
       "moves": " \u0017crocodile egg\n\u0017blessed lump of royal jelly\nafe#polyself\nxorn\nhhh20s20s20s20s20s20s20s20s20s20s20s20s20s20s20s20s20s 20s20s20s 20s20s20s 20s20s 20s20s20s20s 20s20s 20s 20sFu FnFu20s20s20s20s20s20s20s20s20s20s20s20s20s20s20s20s20s20s20s20s  "
     }

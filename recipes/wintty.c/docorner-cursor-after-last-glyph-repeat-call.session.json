@@ -4,6 +4,8 @@
     {
       "seed": 30614,
       "datetime": "20241102181500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wintty.c/docorner-cursor-after-last-glyph-repeat-call/.nethackrc",
       "nethackrc": "OPTIONS=name:Ivo,role:Healer,race:gnome,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup\n",
       "moves": " s#name\n\u001b\u0001nZ"
     }

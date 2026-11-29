@@ -4,6 +4,8 @@
   "segments": [{
     "seed": 7310111,
     "datetime": "20370104064713",
+    "tzOffset": 300,
+    "configfile_path": "/tmp/nhrc/recipes/do_wear.c/remove-armor-independent/.nethackrc",
     "nethackrc": "OPTIONS=name:RemoveArmor,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup\nOPTIONS=pettype:none,!acoustics,time\n",
     "moves": ".Rb"
   }]

@@ -5,6 +5,8 @@
     {
       "seed": 8433571,
       "datetime": "20410130213000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/monmove.c/mind_blast-unhides-telepathic-piercer-on-ceiling-wizard/.nethackrc",
       "nethackrc": "OPTIONS=name:Elof,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none",
       "moves": " \u0017floating eye corpse\neo  E- Elbereth\n#polyself\npiercer\n   #monster\n\u0007hostile mind flayer\nms     "
     }

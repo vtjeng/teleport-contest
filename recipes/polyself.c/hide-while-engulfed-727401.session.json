@@ -4,6 +4,8 @@
     {
       "seed": 727401,
       "datetime": "20470811163005",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/polyself.c/hide-while-engulfed-727401/.nethackrc",
       "nethackrc": "OPTIONS=name:Lurker,role:Healer,race:gnome,gender:female,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,!acoustics\n",
       "moves": " #polyself\ngarter snake\n\u001b\u0007hostile fog cloud\nms #monster\n"
     }

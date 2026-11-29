@@ -5,6 +5,8 @@
     {
       "seed": 7051301,
       "datetime": "20370325152000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mkobj.c/stone_furniture_type-stone-to-flesh-reveals-temple-altar-mimic/.nethackrc",
       "nethackrc": "OPTIONS=name:Sacker,role:Valkyrie,race:dwarf,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time",
       "moves": "\u001b#wizloaddes\nminetn-7\n \u0014  HHhhjjjjjj.  \u0007giant mimic\n#wizcast\n>sh\u001b"
     }

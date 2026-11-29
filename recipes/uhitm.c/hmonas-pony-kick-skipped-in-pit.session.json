@@ -5,6 +5,8 @@
     {
       "seed": 3858201,
       "datetime": "20370721150000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/hmonas-pony-kick-skipped-in-pit/.nethackrc",
       "nethackrc": "OPTIONS=name:Vesna,role:Wizard,race:elf,gender:female,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips,playmode:debug,!autopickup,pettype:none\n",
       "moves": "\u001bh\u0017pit\nlh#polyself\npony\n\u001b\u0007newt\nFn"
     }

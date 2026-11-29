@@ -5,6 +5,8 @@
     {
       "seed": 93171014,
       "datetime": "20781112120703",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/explode.c/wand-strike-caveman/.nethackrc",
       "nethackrc": "OPTIONS=name:WandStrike,role:Caveman,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": "h#polyself\nstone giant\n  \u0017uncursed wand of create monster (0:1)\nafy          "
     }

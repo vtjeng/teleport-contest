@@ -5,6 +5,8 @@
     {
       "seed": 402915873,
       "datetime": "20230611193045",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/statuslines-invalid-five-lev-optionsfull/.nethackrc",
       "nethackrc": "OPTIONS=name:Odile,role:Priest,race:human,gender:female,align:chaotic,playmode:debug,!legacy,!tutorial,pettype:none,!autopickup\nOPTIONS=terrainstatus,statuslines:3\n",
       "moves": "\u0017blessed ring of levitation\nPir\n#optionsfull\n:statuslines\n\n5\n\u001bs:s"
     }

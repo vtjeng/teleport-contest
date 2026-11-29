@@ -5,6 +5,8 @@
     {
       "seed": 17632012,
       "datetime": "20510817122334",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/pager.c/coordinate-lists-compass-help-variation/.nethackrc",
       "nethackrc": "OPTIONS=name:ListProbe17632012,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics,whatis_coord:compass\n",
       "moves": ".dah?em ?eM ?eo ?eO ."
     }

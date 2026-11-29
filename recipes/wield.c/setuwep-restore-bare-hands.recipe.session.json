@@ -5,12 +5,16 @@
     {
       "seed": 134361,
       "datetime": "20811115130500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/wield.c/setuwep-restore-bare-hands.recipe/.nethackrc",
       "nethackrc": "OPTIONS=name:SetterWitness,role:Knight,race:human,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,blind,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": " w- Sy"
     },
     {
       "seed": 134361,
       "datetime": "20811115130500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/wield.c/setuwep-restore-bare-hands.recipe/.nethackrc",
       "nethackrc": "OPTIONS=name:SetterWitness,role:Knight,race:human,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,blind,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": " n "
     }

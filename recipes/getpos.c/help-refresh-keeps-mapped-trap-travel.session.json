@@ -5,6 +5,8 @@
     {
       "seed": 90271,
       "datetime": "20350212203040",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/getpos.c/help-refresh-keeps-mapped-trap-travel/.nethackrc",
       "nethackrc": "OPTIONS=name:Travel,role:Samurai,race:human,gender:male,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,!tips,!autopickup,pettype:none\n",
       "moves": "l\u0017squeaky board\n\u0017blindfold\nPf#wizmap\n_?\n\u001b"
     }

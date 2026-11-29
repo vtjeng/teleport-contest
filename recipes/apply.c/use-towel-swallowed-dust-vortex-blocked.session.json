@@ -4,6 +4,8 @@
     {
       "seed": 83015144,
       "datetime": "20310507120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/apply.c/use-towel-swallowed-dust-vortex-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:B30Gulp,role:Rogue,race=human,gender=female,align=chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!acoustics,!autopickup,time,showexp\n",
       "moves": " \u0017cursed towel\n\u0017towel\nag#wizgenesis\ndust vortex\n.m.ah"
     }

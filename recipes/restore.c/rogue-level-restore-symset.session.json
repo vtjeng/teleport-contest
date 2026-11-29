@@ -5,12 +5,16 @@
     {
       "seed": 5180923,
       "datetime": "20301219143000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/rogue-level-restore-symset/.nethackrc",
       "nethackrc": "OPTIONS=name:Indy,role:Archeologist,race:dwarf,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,playmode:debug\nOPTIONS=!autopickup,symset:DECgraphics\n",
       "moves": "\u0016?\ng\u001b\u001b\u001bSy"
     },
     {
       "seed": 5180924,
       "datetime": "20301219153000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/rogue-level-restore-symset/.nethackrc",
       "nethackrc": "OPTIONS=name:Indy,role:Archeologist,race:dwarf,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,playmode:debug\nOPTIONS=!autopickup,symset:DECgraphics\n",
       "moves": "  s"
     }

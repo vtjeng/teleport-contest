@@ -5,6 +5,8 @@
     {
       "seed": 260917,
       "datetime": "20541112201500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/hack.c/xorn-phases-into-closed-door/.nethackrc",
       "nethackrc": "OPTIONS=name:Phaser,role:Archeologist,race:dwarf,gender:male,align:lawful,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,!tips\n",
       "moves": " bjchch #polyself\nxorn\n  hhllkb:n"
     }

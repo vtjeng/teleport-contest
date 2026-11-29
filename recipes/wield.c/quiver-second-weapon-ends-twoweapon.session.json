@@ -5,6 +5,8 @@
     {
       "seed": 4471203,
       "datetime": "20410327101500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wield.c/quiver-second-weapon-ends-twoweapon/.nethackrc",
       "nethackrc": "OPTIONS=name:Tomoe,role:Samurai,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup\nOPTIONS=playmode:debug,pettype:none\n",
       "moves": "XQby "
     }

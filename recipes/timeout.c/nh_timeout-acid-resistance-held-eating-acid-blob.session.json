@@ -5,6 +5,8 @@
     {
       "seed": 9031455,
       "datetime": "20340211031500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/timeout.c/nh_timeout-acid-resistance-held-eating-acid-blob/.nethackrc",
       "nethackrc": "OPTIONS=playmode:debug,name:Slurper,role:Wizard,race:orc,gender:female,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,time\n",
       "moves": "\u0017blessed acid blob corpse\n#wizintrinsic\n>2c\n eo  "
     }

@@ -5,6 +5,8 @@
     {
       "seed": 7400115,
       "datetime": "20411217111100",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/dothrow.c/throwit-blind-mjollnir-returns-and-hits-arm/.nethackrc",
       "nethackrc": "OPTIONS=name:Hild,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time,!tips",
       "moves": "\u0017gauntlets of power\n\u0017Mjollnir\n\u0017blindfold\nWewfPgtfl,wftfl,wftfl   n"
     }

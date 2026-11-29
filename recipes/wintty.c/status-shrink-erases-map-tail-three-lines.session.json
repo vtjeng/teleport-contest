@@ -5,6 +5,8 @@
     {
       "seed": 7310442,
       "datetime": "20260214133000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/wintty.c/status-shrink-erases-map-tail-three-lines/.nethackrc",
       "nethackrc": "OPTIONS=name:Brunhild,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips,color,statuslines:3\n",
       "moves": "\u0016castle\n\u0006#polyself\nnewt\n  "
     }

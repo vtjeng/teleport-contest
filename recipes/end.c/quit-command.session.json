@@ -4,6 +4,8 @@
     {
       "seed": 9141001,
       "datetime": "20310203040506",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/end.c/quit-command/.nethackrc",
       "nethackrc": "OPTIONS=name:Quitter,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics\n",
       "moves": ".#quit\nn."
     }

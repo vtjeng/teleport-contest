@@ -5,6 +5,8 @@
     {
       "seed": 731026,
       "datetime": "20251108204500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/teleport.c/occupied-hero-monster-scroll-teleport/.nethackrc",
       "nethackrc": "OPTIONS=name:Kenji,role:Healer,race:human,gender:female,align:neutral,playmode:debug,montelecontrol,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
       "moves": "\n#levelchange\n14\n\u001b\u0017uncursed scroll of teleportation\n\u001b\u0017tin\n\u001b\u0007hostile bugbear\n\u001bach\u001bFh\u001bach\u001bFh\u001bach\u001bFh\u001bach\u001bFh\u001bach\u001bFh\u001bach\u001bFh\u001bach\u001bj\u001bdk\u0014jj.\u001bel  @l. "
     }

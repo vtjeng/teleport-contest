@@ -5,6 +5,8 @@
     {
       "seed": 8712610,
       "datetime": "20391029101500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/acid-damage-zhitm-monster-weapon/.nethackrc",
       "nethackrc": "OPTIONS=name:AcidWielder,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug,rest_on_space\n",
       "moves": " w- #levelchange\n30\n                             #polyself\nyellow dragon\n  \u0007hostile sergeant\n#monster\nu"
     }

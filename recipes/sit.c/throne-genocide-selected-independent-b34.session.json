@@ -5,6 +5,8 @@
     {
       "seed": 39027010,
       "datetime": "20390927131415",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/sit.c/throne-genocide-selected-independent-b34/.nethackrc",
       "nethackrc": "OPTIONS=name:B34Throne,role:Wizard,race:human,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen\n",
       "moves": " \u0017throne\n#sit\n 8\n newt\n"
     }

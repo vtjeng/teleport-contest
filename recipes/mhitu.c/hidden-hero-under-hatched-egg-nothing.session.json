@@ -5,6 +5,8 @@
     {
       "seed": 4242003,
       "datetime": "20270318143000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mhitu.c/hidden-hero-under-hatched-egg-nothing/.nethackrc",
       "nethackrc": "OPTIONS=name:Probe,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug\n",
       "moves": "\u0017snake egg\n#polyself\npit viper\n\n\n\n\n#wizintrinsic\n>>500u\n\nkdf#monster\n200s10s50s50s50s\nFb#monster\n50s50s50s50s"
     }

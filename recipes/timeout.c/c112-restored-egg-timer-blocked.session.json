@@ -5,6 +5,8 @@
     {
       "seed": 202610061123,
       "datetime": "20261006130100",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/timeout.c/c112-restored-egg-timer-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:C112EggRestore,role:Wizard,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none\n",
       "moves": "#wizwish\negg of giant ant\n."
     }

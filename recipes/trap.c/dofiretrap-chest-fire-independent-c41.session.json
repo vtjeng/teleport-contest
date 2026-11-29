@@ -5,6 +5,8 @@
     {
       "seed": 74210938,
       "datetime": "20360704101238",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/dofiretrap-chest-fire-independent-c41/.nethackrc",
       "nethackrc": "OPTIONS=name:ChestProbe,role:Wizard,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,time\n",
       "moves": "\u0017unlocked trapped chest\ndo#loot\n "
     }

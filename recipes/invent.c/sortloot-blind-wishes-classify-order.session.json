@@ -6,6 +6,8 @@
     {
       "seed": 7264015,
       "datetime": "20530707193000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/invent.c/sortloot-blind-wishes-classify-order/.nethackrc",
       "nethackrc": "OPTIONS=name:Brynja,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
       "moves": " \u0017blindfold\nPe\u0017cloak of protection\n\u0017speed boots\n#adjust\nfa#adjust\ngcRi\u001b\\   "
     }

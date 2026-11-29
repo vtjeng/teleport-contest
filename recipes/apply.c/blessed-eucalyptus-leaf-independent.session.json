@@ -4,6 +4,8 @@
     {
       "seed": 73901284,
       "datetime": "20360929113700",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/apply.c/blessed-eucalyptus-leaf-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:GumProbe,role=Wizard,race=human,gender=female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:dog,!autopickup,!acoustics\n",
       "moves": "\u0017blessed eucalyptus leaf\nan"
     }

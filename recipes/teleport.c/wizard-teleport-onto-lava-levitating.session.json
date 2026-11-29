@@ -5,6 +5,8 @@
     {
       "seed": 3851266,
       "datetime": "20450612090510",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/teleport.c/wizard-teleport-onto-lava-levitating/.nethackrc",
       "nethackrc": "OPTIONS=name:Jumper,role:Wizard,race:elf,gender:female,align:chaotic,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen\n",
       "moves": "\u0017ring of levitation\nPpl\n\u0017lava\nl\u0014 \nh.ss"
     }

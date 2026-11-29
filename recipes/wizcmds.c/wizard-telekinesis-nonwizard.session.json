@@ -5,6 +5,8 @@
     {
       "seed": 17050075,
       "datetime": "20581115163000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/wizcmds.c/wizard-telekinesis-nonwizard/.nethackrc",
       "nethackrc": "OPTIONS=name:Witness170nonwizard,role:Monk,race:human,gender:female,align:neutral,playmode:normal,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": "  #wiztelekinesis\n "
     }

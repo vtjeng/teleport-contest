@@ -5,6 +5,8 @@
     {
       "seed": 4950130,
       "datetime": "20371106082000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/b91-monster-pair-conflict-level12-troll-skeleton-positive-slowdown/.nethackrc",
       "nethackrc": "OPTIONS=name:SlowPairLevel,role:Wizard,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!acoustics,!safe_wait\n",
       "moves": "#levelchange\n12\n                              \n#wizintrinsic\n>>h\n \n.\n#wizgenesis\nhostile troll\n #wizgenesis\nhostile skeleton\n. . . . "
     }

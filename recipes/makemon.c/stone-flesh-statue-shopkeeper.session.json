@@ -5,6 +5,8 @@
     {
       "seed": 5582913,
       "datetime": "20450622161540",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/makemon.c/stone-flesh-statue-shopkeeper/.nethackrc",
       "nethackrc": "OPTIONS=name:Sculpt,role:Healer,race:gnome,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen\n",
       "moves": "\u0017statue of a shopkeeper\n\u00178 uncursed potions of gain level\nqmqmqmqmqmqmqmqmlZchssss"
     }

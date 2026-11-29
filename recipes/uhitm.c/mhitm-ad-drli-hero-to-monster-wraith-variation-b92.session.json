@@ -5,6 +5,8 @@
     {
       "seed": 7823309,
       "datetime": "20340922112000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/mhitm-ad-drli-hero-to-monster-wraith-variation-b92/.nethackrc",
       "nethackrc": "OPTIONS=name:WraithVarProbe,role:Valkyrie,race:human,gender=female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!acoustics,!safe_wait\n",
       "moves": " #polyself\nwraith\n#wizgenesis\nhostile ogre\nj"
     }

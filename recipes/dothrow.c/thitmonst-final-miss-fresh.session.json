@@ -5,6 +5,8 @@
     {
       "seed": 551234,
       "datetime": "20350917112233",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dothrow.c/thitmonst-final-miss-fresh/.nethackrc",
       "nethackrc": "OPTIONS=name:ThrowFresh,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug\n",
       "moves": " \u0007soldier ant\nthh "
     }

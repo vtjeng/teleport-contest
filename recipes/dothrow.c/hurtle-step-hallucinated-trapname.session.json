@@ -5,6 +5,8 @@
   {
    "seed": 5120733,
    "datetime": "20261203141500",
+   "tzOffset": 300,
+   "configfile_path": "/tmp/nhrc/recipes/dothrow.c/hurtle-step-hallucinated-trapname/.nethackrc",
    "nethackrc": "OPTIONS=name:Probe,role:Wizard,race:gnome,gender:male,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
    "moves": "#levelchange\n14\n\u001b\u0017blessed potion of hallucination\nqo h\u0017squeaky board\nk\u0017squeaky board\nl\u0017squeaky board\nl\u0017squeaky board\nj\u0017squeaky board\nj\u0017squeaky board\nh\u0017squeaky board\nh\u0017squeaky board\nu\u0005\u0007ettin zombie\nmsmsms   msmsmsms"
   }

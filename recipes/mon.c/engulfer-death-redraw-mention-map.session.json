@@ -5,6 +5,8 @@
     {
       "seed": 304,
       "datetime": "20260715193000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mon.c/engulfer-death-redraw-mention-map/.nethackrc",
       "nethackrc": "OPTIONS=name:Sigrun,role:Valkyrie,race:dwarf,gender:female,align:lawful,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips,mention_map\n",
       "moves": "     #wizintrinsic\n>500v\n  #wizlevelport\n12\n   \u0007fog cloud\n  s s s s Fh   Fh   Fh   Fh   Fh   Fh   Fh   Fh   Fh   Fh   Fh   Fh   Fh   Fh   Fh   Fh   Fh   Fh   Fh   Fh   Fh   Fh   Fh   Fh   Fh   s   s   s   s   s   s   s   s   s   s   "
     }

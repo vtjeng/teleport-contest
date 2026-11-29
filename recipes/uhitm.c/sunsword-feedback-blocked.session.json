@@ -5,6 +5,8 @@
     {
       "seed": 18433002,
       "datetime": "20451013141516",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/sunsword-feedback-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:SilverProbe,role:Valkyrie,race:human,gender:female,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "        \u0017uncursed Sunsword\n        we        \u0007gremlin\n        Fh     Fl     Fk     Fj     Fy     Fu     Fb     Fn     Fh     Fl     Fk     Fj     Fy     Fu     Fb     Fn     Fh     Fl     Fk     Fj     Fy     Fu     Fb     Fn     "
     }

@@ -5,6 +5,8 @@
     {
       "seed": 45317922,
       "datetime": "20280115140721",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/eat.c/a83-black-pudding-one-turn-vomit-melt-flying-cfirst/.nethackrc",
       "nethackrc": "OPTIONS=name:A83VomitFlyingPudding,role:Wizard,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": "\u0017ice\n#polyself\nblack pudding\n #wizintrinsic\n>>k\n #wizintrinsic\n1k\n . "
     }

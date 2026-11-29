@@ -4,6 +4,8 @@
     {
       "seed": 72519,
       "datetime": "20300402160745",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/floating-eye-freeze-wise/.nethackrc",
       "nethackrc": "OPTIONS=name:Gazer,role:Priest,race:human,gender:female,align:neutral\nOPTIONS=playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": " w-\u0007floating eye\nFu Fu "
     }

@@ -5,6 +5,8 @@
     {
       "seed": 14928011,
       "datetime": "20660819143700",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/apply.c/mirror-medusa/.nethackrc",
       "nethackrc": "OPTIONS=name:Mirrormedusa,role:Wizard,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!acoustics,!tips,!debug_mongen,pettype:none\n",
       "moves": " \u0017uncursed mirror\n\u0007peaceful Medusa\nyank :"
     }

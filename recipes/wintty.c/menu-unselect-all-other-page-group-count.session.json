@@ -5,6 +5,8 @@
     {
       "seed": 3356702,
       "datetime": "20270302130000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/wintty.c/menu-unselect-all-other-page-group-count/.nethackrc",
       "nethackrc": "OPTIONS=name:Sif,role:Valkyrie,race:dwarf,gender:female,align:lawful,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
       "moves": "Oc>-<\u001b\u0017heavy iron ball\n\u00174 daggers\n\ndfdb,03)\ni\u001bs"
     }

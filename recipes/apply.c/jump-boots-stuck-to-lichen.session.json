@@ -5,6 +5,8 @@
     {
       "seed": 707,
       "datetime": "20261104120000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/apply.c/jump-boots-stuck-to-lichen/.nethackrc",
       "nethackrc": "OPTIONS=name:Wizard,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,time\n",
       "moves": " \u0017jumping boots\n We\u0007lichen\nms ms ms ms ms ms ms ms ms ms #jump\n"
     }

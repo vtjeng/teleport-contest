@@ -5,6 +5,8 @@
     {
       "seed": 73550216,
       "datetime": "20290304171148",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/glyph-live-empty/.nethackrc",
       "nethackrc": "OPTIONS=name:Cedric,role:Knight,race:human,gender:male,align:lawful,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": " #optionsfull\n:glyph\n\n\nll"
     }

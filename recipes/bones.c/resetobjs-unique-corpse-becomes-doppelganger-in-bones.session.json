@@ -5,6 +5,8 @@
     {
       "seed": 3318841,
       "datetime": "20380117064500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/bones.c/resetobjs-unique-corpse-becomes-doppelganger-in-bones/.nethackrc",
       "nethackrc": "OPTIONS=name:Brakka,role:Barbarian,race:orc,gender:male,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time",
       "moves": " \u00164\n\u0007Lord Surtur\ny\u0017wand of death\nzfl     \u0017wand of lightning\nagy    yqy"
     }

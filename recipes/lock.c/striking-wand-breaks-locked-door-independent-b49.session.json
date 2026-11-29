@@ -4,6 +4,8 @@
     {
       "seed": 681117,
       "datetime": "20340817121000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/lock.c/striking-wand-breaks-locked-door-independent-b49/.nethackrc",
       "nethackrc": "OPTIONS=name:DoorTest,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": " \u0017wand of striking\njjllllllzol"
     }

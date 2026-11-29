@@ -5,12 +5,16 @@
     {
       "seed": 81926,
       "datetime": "20270605184512",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/floor-ball-chain-after-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:Shackled,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,playmode:debug,!autopickup,!tips\n",
       "moves": " \u0017uncursed scroll of punishment\n\u001brf  Sy"
     },
     {
       "seed": 81927,
       "datetime": "20270606091503",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/floor-ball-chain-after-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:Shackled,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,playmode:debug,!autopickup,!tips\n",
       "moves": " nllllllhhhhhh"
     }

@@ -4,6 +4,8 @@
     {
       "seed": 66402,
       "datetime": "20341020153000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/pline.c/tutorial-entry-msgtype-stop-gold-showscore-tourist/.nethackrc",
       "nethackrc": "OPTIONS=name:Mags,role:Tourist,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!splash_screen,pettype:none,showscore,showexp,time,!autopickup\nMSGTYPE=stop \"Entering the tutorial.\"\nMSGTYPE=stop \"You read: .*\"\n",
       "moves": " y      hhhy     "
     }

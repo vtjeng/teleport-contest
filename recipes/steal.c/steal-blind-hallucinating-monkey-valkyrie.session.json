@@ -5,6 +5,8 @@
     {
       "seed": 61120401,
       "datetime": "20610412083000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/steal.c/steal-blind-hallucinating-monkey-valkyrie/.nethackrc",
       "nethackrc": "OPTIONS=name:Pilfered,role:Valkyrie,race:human,gender:female,align:lawful,playmode:debug\nOPTIONS=!autopickup,!legacy,!tutorial,!splash_screen,!acoustics,pettype:none\n",
       "moves": "\u0017blindfold\n \u0017potion of hallucination\n qf  Pe  \u0007monkey\n  s s s   s "
     }

@@ -4,6 +4,8 @@
     {
       "seed": 731906,
       "datetime": "20310305142200",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/empty-key-0377/.nethackrc",
       "nethackrc": "OPTIONS=name:Ffkey,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips,!autopickup,pettype:none\n",
       "moves": "ÿsÿÿs12ÿsFÿssÿ\u0001s"
     }

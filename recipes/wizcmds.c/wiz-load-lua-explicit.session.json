@@ -5,6 +5,8 @@
     {
       "seed": 16792011,
       "datetime": "20620518141622",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wizcmds.c/wiz-load-lua-explicit/.nethackrc",
       "nethackrc": "OPTIONS=name:LuaLoadexplicit,role:Knight,race:human,gender:male,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "  #wizloadlua\nnhlib.lua\n "
     }

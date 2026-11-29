@@ -5,6 +5,8 @@
     {
       "seed": 2026100507,
       "datetime": "20361005120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dogmove.c/pet-floating-eye-reflection-c88-cfirst/.nethackrc",
       "nethackrc": "OPTIONS=name:PetEyeOne,role:Wizard,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,!acoustics,playmode:debug,pettype:dog\n",
       "moves": " #wizgenesis\nhostile floating eye\n....."
     }

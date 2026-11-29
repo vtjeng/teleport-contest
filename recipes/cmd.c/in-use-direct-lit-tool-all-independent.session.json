@@ -5,6 +5,8 @@
     {
       "seed": 17032032,
       "datetime": "20490719140217",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/in-use-direct-lit-tool-all-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:InUseKeys,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!tips,!debug_mongen\n",
       "moves": "  \u0017lit oil lamp\n  (  *  ."
     }

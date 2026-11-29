@@ -5,6 +5,8 @@
     {
       "seed": 122061001,
       "datetime": "21110304123400",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/hack.c/pickup-swallowed-vortex.recipe/.nethackrc",
       "nethackrc": "OPTIONS=name:Looter,role:Samurai,race:human,gender:female,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!acoustics,!autopickup,time,pettype:none\n",
       "moves": " mO>qr\n#levelchange\n12\n               \u0007hostile ice vortex\nm.   m.   m.   m.   ,   "
     }

@@ -5,6 +5,8 @@
     {
       "seed": 12636002,
       "datetime": "20360401120619",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/mhitm-ad-conf-yeenoghu-stone-pair-conflict-c64-minimal/.nethackrc",
       "nethackrc": "OPTIONS=name:C64ConfPairB,role:Wizard,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!acoustics,!safe_wait\n",
       "moves": " #wizintrinsic\na>>h\n  #wizgenesis\nhostile Yeenoghu\n #wizgenesis\n2 hostile stone golem\n .  . "
     }

@@ -5,6 +5,8 @@
     {
       "seed": 27183121,
       "datetime": "20570708101010",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/pager.c/whatis-typed-latin1-word/.nethackrc",
       "nethackrc": "OPTIONS=name:Lio,role:Archeologist,race:human,gender:male,align:neutral,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!tips\n",
       "moves": "/?é\n/?Ã©\n/?éè\n"
     }

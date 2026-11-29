@@ -5,6 +5,8 @@
     {
       "seed": 1442903,
       "datetime": "20580409103011",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/untrap-bear-ranger/.nethackrc",
       "nethackrc": "OPTIONS=name:Untrap1442903,role:Ranger,race:human,gender:male,align:chaotic,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen,time\n",
       "moves": " l\u0017trapped bear trap\n  \u0006#untrap\n>     ."
     }

@@ -5,6 +5,8 @@
     {
       "seed": 8411122,
       "datetime": "20261023130000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dog.c/longworm-migration-baby-control/.nethackrc",
       "nethackrc": "OPTIONS=name:WormDepart,role:Wizard,race:human,gender:male,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!acoustics,!debug_mongen,!autopickup\n",
       "moves": " #wizgenesis\npeaceful baby long worm\n#migratemons\n -1\n#migratemons\n   \n\u00162\n    "
     }

@@ -5,12 +5,16 @@
     {
       "seed": 7715309,
       "datetime": "20480203114720",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/save.c/meal-and-study-resumed-after-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:Sigrun,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time,!tips\n",
       "moves": "\u0017food ration\n \u0017blessed spellbook of sleep\n\u0007newt\nedreSy"
     },
     {
       "seed": 7715310,
       "datetime": "20480203124720",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/save.c/meal-and-study-resumed-after-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:Sigrun,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time,!tips\n",
       "moves": " nef re"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 5503209,
       "datetime": "20400215211500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/mhitu.c/wildmiss-invisible-hero-succubus/.nethackrc",
       "nethackrc": "OPTIONS=name:Ghost,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time\n",
       "moves": "\u0017ring of invisibility\nPgr \u0007succubus\nlhlhlhlhl"
     }

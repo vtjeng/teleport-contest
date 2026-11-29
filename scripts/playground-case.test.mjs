@@ -21,10 +21,6 @@ import {
 } from '../js/files.js';
 import { game } from '../js/gstate.js';
 import { InMemoryStorage, setStorageForTesting, vfsListFiles } from '../js/storage.js';
-import { compareSessionOutputs, formatReport, runJsSession } from './diff-fresh.mjs';
-import { isMacosOnly } from './recipe-host.mjs';
-import { listRecordings, RECORDINGS_DIR } from './score-recordings.mjs';
-import { createScoringWorkspace, removeScoringWorkspace } from './scoring-workspace.mjs';
 
 const JS_DIR = resolve(dirname(fileURLToPath(import.meta.url)), '..', 'js');
 
@@ -170,82 +166,3 @@ test('file names are compared only in js/files.js', () => {
         offenders.push('files.js: an exact lookup of an installed name');
     assert.deepEqual(offenders, []);
 });
-
-test('no recording shows a Linux-only failure to open an installed file', () => {
-    // nhl_loadlua()'s impossible() for a name that folds to an installed
-    // file, and fopen_wizkit_file()'s access() failure for one, appear only
-    // in a recording made on a case-sensitive Linux volume.
-    const FAILURES = [
-        /nhl_loadlua: Error opening \(([^)]*)\)/gu,
-        /Access to (\S+) denied \(2\)\./gu,
-    ];
-    const offenders = [];
-    for (const path of listRecordings()) {
-        const text = readFileSync(`${RECORDINGS_DIR}/${path}`, 'utf8');
-        if (!text.includes('Error opening') && !text.includes('denied (2)')) continue;
-        for (const segment of JSON.parse(text).segments) {
-            for (const { screen } of segment.steps) {
-                for (const pattern of FAILURES) {
-                    for (const [, name] of (screen ?? '').matchAll(pattern)) {
-                        const kind = resolvePlaygroundPath(name).kind;
-                        if (kind === 'lua' || kind === 'file')
-                            offenders.push(`${path}: ${name}`);
-                    }
-                }
-            }
-        }
-    }
-    assert.deepEqual([...new Set(offenders)], []);
-});
-
-function screens(recording) {
-    return recording.segments.flatMap(({ steps }) => steps.map(({ screen }) => screen ?? ''));
-}
-
-// The recordings of these paths come from .github/workflows/macos-recorder.yml
-// (runs 44669396862 and 44670028619, on branches
-// integration-checkpoint/case-open-rec1 and -rec2), because a Linux recorder
-// fails each open, so each is macOS-only (scripts/recipe-host.mjs).
-// [recording under recordings/, text only
-// the macOS recording shows, text only the Linux one shows]
-const MACOS_CASES = [
-    // "Knox" builds Fort Ludios; "Knoxx" fails on both hosts.
-    ['files.c/wizloaddes-case-variant-names', 'Error opening (Knoxx.lua)',
-        'Error opening (Knox.lua)'],
-    // "./Rumors" reaches the rumors file and fails in luaL_loadbuffer().
-    ['files.c/wizloadlua-case-variant-files', 'Error loading (./Rumors)',
-        'Error opening (./Rumors)'],
-    // $HOME/.NETHACKRC is the config file, so its item lines are wished for.
-    ['files.c/wizkit-home-config-upper-case', 'an elven mithril-coat', null],
-    // KASUMI restores Kasumi's save.
-    ['files.c/save-restore-name-case', 'Kasumi, the human Samurai, welcome back to NetHack!',
-        'Konnichi wa KASUMI, welcome to NetHack!'],
-    // KELVIN SIGN + "nox" opens knox.lua; the later 0xFF escapes getlin().
-    ['files.c/wizloaddes-unicode-fold-names', 'Load which des lua file?', 'Error opening'],
-    // LIGATURE ST + "ral" builds the Astral Plane; DOTLESS I fails on both hosts.
-    ['files.c/wizloaddes-unicode-full-fold-names', 'You arrive on the Astral Plane!', null],
-    // éLODIE restores Élodie's save.
-    ['files.c/save-restore-name-accent-case', 'the human Tourist, welcome back to NetHack!', null],
-];
-
-for (const [name, macos, linux] of MACOS_CASES) {
-    test(`macOS recording ${name} shows the case-insensitive open`, async () => {
-        const recording = JSON.parse(readFileSync(`${RECORDINGS_DIR}/${name}.session.json`, 'utf8'));
-        // The recording carries its recipe's field (scripts/recipe-host.test.mjs).
-        assert.equal(isMacosOnly(recording), true, `${name} must be macOS-only`);
-        const shown = screens(recording);
-        assert.ok(shown.some((screen) => screen.includes(macos)),
-            `${name} must show ${JSON.stringify(macos)}`);
-        if (linux) {
-            assert.ok(!shown.some((screen) => screen.includes(linux)),
-                `${name} must not show ${JSON.stringify(linux)}`);
-        }
-        const root = createScoringWorkspace(process.cwd(), []);
-        try {
-            const result = compareSessionOutputs(recording, await runJsSession(recording, root));
-            assert.equal(result.passed, true, formatReport(result));
-        } finally {
-            removeScoringWorkspace(root);
-        }
-    });
-}

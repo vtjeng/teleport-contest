@@ -4,6 +4,8 @@
     {
       "seed": 71523,
       "datetime": "20290620100000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/do_name.c/name-monster-control-and-high-keys-farlook-caveman/.nethackrc",
       "nethackrc": "OPTIONS=name:Grok,role:Caveman,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:dog\n",
       "moves": "#name\nm  m.Ab\u0001céd\n;m. "
     }

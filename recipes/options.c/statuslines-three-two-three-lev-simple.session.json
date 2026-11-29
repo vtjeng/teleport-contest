@@ -5,6 +5,8 @@
     {
       "seed": 645820193,
       "datetime": "20240812113327",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/statuslines-three-two-three-lev-simple/.nethackrc",
       "nethackrc": "OPTIONS=name:Ugo,role:Caveman,race:human,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,pettype:none,!autopickup\nOPTIONS=terrainstatus,statuslines:3\n",
       "moves": "\u0017blessed ring of levitation\nPfr\nO:statuslines\n2\n\u001bsO:statuslines\n3\n\u001bs:s"
     }

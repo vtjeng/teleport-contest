@@ -4,6 +4,8 @@
     {
       "seed": 660131,
       "datetime": "20240229131415",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/display.c/rogue-level-no-colour-roguesymset-default/.nethackrc",
       "nethackrc": "OPTIONS=name:Kenji,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=playmode:debug,!legacy,!tutorial,!autopickup,color\nOPTIONS=roguesymset:default\n",
       "moves": "\u001616\n\u0006sjkhl:\u00161\ns"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 4471288,
       "datetime": "20330917141500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/dokeylist-count-on-ctrl-c-numpad-phone-layout/.nethackrc",
       "nethackrc": "OPTIONS=name:Keyer,role:Tourist,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,number_pad:2,pettype:none\nBIND=^C:count\n",
       "moves": "?j\u001b"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 5530841,
       "datetime": "20481203171500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/topl.c/yn-count-echo-stays-after-answer/.nethackrc",
       "nethackrc": "OPTIONS=name:Tomoe,role:Samurai,race:human,gender:female,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,menustyle:traditional\n",
       "moves": "\u00173 potions of water\n\u00172 scrolls of light\ndfdg, !\n0\n, !\n#5\b\n, !\n0y, !\n#02\n"
     }

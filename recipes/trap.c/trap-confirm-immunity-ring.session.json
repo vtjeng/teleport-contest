@@ -5,6 +5,8 @@
     {
       "seed": 7310421,
       "datetime": "20470812103000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/trap-confirm-immunity-ring/.nethackrc",
       "nethackrc": "OPTIONS=name:Trapwise,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!autopickup,paranoid_confirmation:trap\n",
       "moves": "y\u0017arrow trap\nl\u0017bear trap trap\nl\u0017sleeping gas trap\nj\u0017teleportation trap\nj\u0017polymorph trap\nh\u0017web\nh\u0017anti-magic field\nk\u0017rust trap\nl\u0005ynknunlnnnjnbnhn#wizintrinsic\n>kq\n  unnnbn#wizintrinsic\nq\n k."
     }

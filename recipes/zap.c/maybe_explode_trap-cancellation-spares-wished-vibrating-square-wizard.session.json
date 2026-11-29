@@ -5,6 +5,8 @@
     {
       "seed": 9516372,
       "datetime": "20380115201000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/zap.c/maybe_explode_trap-cancellation-spares-wished-vibrating-square-wizard/.nethackrc",
       "nethackrc": "OPTIONS=name:Ysolde,role:Wizard,race:elf,gender:female,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none",
       "moves": " \u0017wand of cancellation\nk\u0017vibrating square\njzpk"
     }

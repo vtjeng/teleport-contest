@@ -5,6 +5,8 @@
     {
       "seed": 16381013,
       "datetime": "20560614151619",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/gold-theft-hero-positive/.nethackrc",
       "nethackrc": "OPTIONS=name:Ada,role:Wizard,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!debug_mongen,!acoustics,!autopickup\n",
       "moves": "      DAa\n                              #polyself\nleprechaun\n     #wizgenesis\npeaceful leprechaun\n     Fk     "
     }
