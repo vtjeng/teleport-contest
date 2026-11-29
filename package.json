@@ -3,6 +3,11 @@
   "version": "1.0.0",
   "description": "The Teleport Coding Challenge — Port NetHack C to JavaScript",
   "type": "module",
+  "phase2": {
+    "sources": [
+      "js"
+    ]
+  },
   "scripts": {
     "test": "node scripts/run-test-suite.mjs default",
     "test:all": "node scripts/run-test-suite.mjs all",

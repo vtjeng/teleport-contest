@@ -1,9 +1,12 @@
 #!/bin/bash
 # build-recorder.sh — Build a deterministic NetHack 5.0 "recorder" binary
-# from the upstream submodule + the patch series in patches/.
+# from the Phase II reference source + the patch series in patches/.
+#
+# The reference is commit f08b2abe3 of github.com/davidbau/NetHack: upstream
+# NetHack through 8ac2e6ebd plus 45 curated fixes (phase2/BUGFIXES.md).
 #
 # Output: nethack-c/recorder/src/nethack  (the playable binary)
-#         nethack-c/recorder/install/games/lib/nethackdir/  (data files)
+#         nethack-c/recorder-install/games/lib/nethackdir/  (data files)
 #
 # The recorder produces .session.json files: pinned datetime + seed,
 # logged PRNG calls, deterministic 24×80 frame captures. These are
@@ -12,7 +15,7 @@
 # You DO NOT need this build to enter the contest. Only build it if
 # you want to:
 #   - record additional debugging sessions of your own keyplans
-#   - audit how the fixed-workload sessions were produced
+#   - audit how the public sessions in sessions/ were produced
 #   - cross-check your JS port against C live, side-by-side
 #
 # Requirements: clang (for cross-platform deterministic argument-eval
@@ -45,7 +48,8 @@ if ! command -v clang &>/dev/null; then
 fi
 export CC=clang
 
-PINNED_COMMIT="16ff59115"  # tag NetHack-5.0.0_Release
+PINNED_COMMIT="f08b2abe387955a52602b0e2e9495f402bd9b703"  # the Phase II reference
+PINNED_SOURCE="https://github.com/davidbau/NetHack.git"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 UPSTREAM_DIR="$SCRIPT_DIR/upstream"
@@ -58,7 +62,7 @@ echo "    Upstream:   $UPSTREAM_DIR"
 echo "    Patches:    $PATCHES_DIR ($(ls $PATCHES_DIR/*.patch 2>/dev/null | wc -l | tr -d ' ') patches)"
 echo "    Recorder:   $RECORDER_DIR"
 echo "    Install:    $INSTALL_PREFIX"
-echo "    Pinned:     $PINNED_COMMIT (NetHack-5.0.0_Release)"
+echo "    Pinned:     ${PINNED_COMMIT:0:9} (Phase II reference, $PINNED_SOURCE)"
 echo
 
 # --- Step 1: ensure upstream NetHack source is present ---
@@ -74,15 +78,21 @@ if [ ! -f "$UPSTREAM_DIR/include/patchlevel.h" ]; then
         exit 1
     fi
 fi
-VERSION=$(grep -E "VERSION_(MAJOR|MINOR)" "$UPSTREAM_DIR/include/patchlevel.h" | head -2 | awk '{print $3}' | paste -sd. -)
-echo "[ok] upstream NetHack $VERSION ready"
+# The recorder is built from exactly the pinned commit, whatever the
+# submodule's working tree holds.  Fetch it from the reference fork if this
+# clone doesn't have it yet.
+if ! git -C "$UPSTREAM_DIR" cat-file -e "$PINNED_COMMIT^{commit}" 2>/dev/null; then
+    echo "[step 1] Fetching the pinned reference commit from $PINNED_SOURCE..."
+    git -C "$UPSTREAM_DIR" fetch -q "$PINNED_SOURCE" "$PINNED_COMMIT"
+fi
+VERSION=$(git -C "$UPSTREAM_DIR" show "$PINNED_COMMIT:include/patchlevel.h" | grep -E "VERSION_(MAJOR|MINOR)" | head -2 | awk '{print $3}' | paste -sd. -)
+echo "[ok] reference NetHack $VERSION source ready (${PINNED_COMMIT:0:9})"
 
 # --- Step 2: fresh recorder tree from upstream + patches ---
 echo "[step 2] Building recorder tree..."
 rm -rf "$RECORDER_DIR"
 mkdir -p "$RECORDER_DIR"
-# Use rsync to dereference any symlinks and skip git metadata cleanly
-rsync -a --exclude='.git' "$UPSTREAM_DIR/" "$RECORDER_DIR/"
+git -C "$UPSTREAM_DIR" archive "$PINNED_COMMIT" | tar -x -C "$RECORDER_DIR"
 # Canonicalize paths (macOS /tmp -> /private/tmp etc.) — git apply's
 # safety check refuses paths that traverse a symlink at any depth.
 RECORDER_DIR_REAL=$(cd "$RECORDER_DIR" && pwd -P)
@@ -99,15 +109,6 @@ for p in "$PATCHES_DIR"/*.patch; do
     git apply --recount "$p"
 done
 echo "[ok] $(ls $PATCHES_DIR/*.patch | wc -l | tr -d ' ') patches applied"
-# The judge's recorder runs on macOS, and NetHack chooses a few strings at
-# compile time.  On Linux, apply the macOS-output profile so a local
-# recording prints the judge's text; the patch file lists each edit and the
-# measurement behind it.
-if [ "$OS" = Linux ]; then
-    echo "  applying host-profiles/linux-macos-output.patch..."
-    git apply --recount "$SCRIPT_DIR/host-profiles/linux-macos-output.patch"
-    echo "[ok] Linux macOS-output profile applied"
-fi
 rm -rf .git
 
 # --- Step 3: configure (hints + Makefile flags) ---
@@ -125,101 +126,59 @@ case "$OS" in
         ;;
 esac
 sh sys/unix/setup.sh "$HINTS_FILE"
-# config.h compresses save files with /usr/bin/compress, which macOS has but
-# most Linux hosts lack.  When the program is missing, files.c
-# docompress_file() reports the failure on the tty and adds a --More-- to the
-# farewell screen of every saved game, so local recordings of a save differ
-# from the reference ones.  Use the host's gzip instead; the save file's name
-# changes, but nothing on screen does.
-if [ ! -x /usr/bin/compress ]; then
-    GZIP_PATH=$(command -v gzip)
-    echo "[step 3] /usr/bin/compress is unavailable; compressing saves with $GZIP_PATH..."
-    sed -i.bak \
-        -e "s|^#define COMPRESS \"/usr/bin/compress\".*|#define COMPRESS \"$GZIP_PATH\"|" \
-        -e 's|^#define COMPRESS_EXTENSION ".Z".*|#define COMPRESS_EXTENSION ".gz"|' \
-        include/config.h
-    grep -q "^#define COMPRESS \"$GZIP_PATH\"" include/config.h \
-        || { echo "[error] could not point COMPRESS at gzip in include/config.h" >&2; exit 1; }
+# Save files are written uncompressed.  Modern Linux has no
+# /usr/bin/compress, and a save that tries to run it prints an error with a
+# --More-- that the reference recordings do not have.
+sed -i.bak \
+    -e 's|^#define COMPRESS "/usr/bin/compress"|/* #define COMPRESS "/usr/bin/compress" -- disabled for recording */|' \
+    -e 's|^#define COMPRESS_EXTENSION "\.Z"|/* #define COMPRESS_EXTENSION ".Z" -- disabled for recording */|' \
+    include/config.h
+if grep -q '^#define COMPRESS ' include/config.h; then
+    echo "[FAIL] could not disable COMPRESS in include/config.h" >&2
+    exit 1
 fi
 
-# --- Step 4: fetch + build Lua (NetHack 5.0 dependency) ---
-echo "[step 4] Fetching Lua..."
+# --- Step 4: Lua (NetHack 5.0 dependency) ---
+# The reference source carries Lua in nhlua/lua and the main build makes it;
+# an older tree fetches and builds lib/lua-5.4.8 first.
 cd "$RECORDER_DIR"
-if [ ! -f lib/lua-5.4.8/src/lua.h ]; then
-    make fetch-lua >/dev/null
+if [ -d nhlua/lua/src ]; then
+    echo "[step 4] Lua is in the source tree (nhlua/lua)"
+else
+    echo "[step 4] Fetching and building Lua..."
+    if [ ! -f lib/lua-5.4.8/src/lua.h ]; then
+        make fetch-lua >/dev/null
+    fi
+    ( cd lib/lua-5.4.8/src && make CC=clang SYSCFLAGS="$LUA_SYSCFLAGS" a >/dev/null )
+    mkdir -p lib/lua
+    cp -f lib/lua-5.4.8/src/liblua.a lib/lua/liblua-5.4.8.a
 fi
-echo "[step 4] Building Lua..."
-( cd lib/lua-5.4.8/src && make CC=clang SYSCFLAGS="$LUA_SYSCFLAGS" a >/dev/null )
-mkdir -p lib/lua
-cp -f lib/lua-5.4.8/src/liblua.a lib/lua/liblua-5.4.8.a
 
 # --- Step 5: build NetHack ---
 echo "[step 5] Building NetHack (parallel -j$NPROC)..."
 cd "$RECORDER_DIR"
 # Pin BUILD_DATE in the recorder banner. With REPRODUCIBLE_BUILD
-# enabled (patch 008), util/makedefs reads SOURCE_DATE_EPOCH and
+# enabled (patch 001), util/makedefs reads SOURCE_DATE_EPOCH and
 # uses it as the build clock. 1777723200 = Sat May  2 12:00:00 2026
 # UTC = NetHack 5.0.0 release. Override with TELEPORT_BUILD_EPOCH if
 # you need a different pin.
 export SOURCE_DATE_EPOCH="${TELEPORT_BUILD_EPOCH:-1777723200}"
 make -j"$NPROC" SYSCFLAGS="$LUA_SYSCFLAGS" >/dev/null
-# Upstream's sample sysconf enables gdb-backed panic tracing with a fixed
-# /usr/bin/gdb path.  sysconf validation rejects the entire file when that
-# optional executable is absent, preventing the recorder from reaching game
-# initialization.  Keep panic tracing when its configured debugger exists;
-# otherwise disable just those two optional settings in the recorder copy.
-GDB_PATH=$(awk -F= '$1 == "GDBPATH" { print substr($0, index($0, "=") + 1); exit }' \
-    sys/unix/sysconf)
-if [ -n "$GDB_PATH" ] && [ ! -x "$GDB_PATH" ]; then
-    echo "[step 5] Disabling unavailable sysconf GDBPATH ($GDB_PATH)..."
-    sed -i.bak \
-        -e 's/^GDBPATH=/# &/' \
-        -e 's/^PANICTRACE_GDB=/# &/' \
-        sys/unix/sysconf
+make install >/dev/null
+# The game reads its system configuration from sysconf in the install
+# directory; install upstream's, open debug mode to every user (the
+# reference recordings are played in debug mode), and drop the debugger
+# path the recorder never uses.
+SYSCONF="$INSTALL_PREFIX/games/lib/nethackdir/sysconf"
+[ -f "$SYSCONF" ] || cp sys/unix/sysconf "$SYSCONF"
+sed -i.bak -e 's|^WIZARDS=.*|WIZARDS=*|' -e 's|^GDBPATH=.*|#GDBPATH=/usr/bin/gdb|' "$SYSCONF"
+if [ "$OS" = "Darwin" ]; then
+    sed -i.bak -e 's|^GREPPATH=.*|GREPPATH=/usr/bin/grep|' "$SYSCONF"
 fi
-# The sample also assumes grep lives under /bin.  That is not true on every
-# supported host (notably current macOS), even though grep itself is already a
-# build prerequisite used above.  Point the recorder copy at the executable
-# this build is actually using.
-GREP_PATH=$(awk -F= '$1 == "GREPPATH" { print substr($0, index($0, "=") + 1); exit }' \
-    sys/unix/sysconf)
-if [ -n "$GREP_PATH" ] && [ ! -x "$GREP_PATH" ]; then
-    AVAILABLE_GREP=$(command -v grep)
-    echo "[step 5] Replacing unavailable sysconf GREPPATH ($GREP_PATH) with $AVAILABLE_GREP..."
-    sed -i.bak \
-        -e "s|^GREPPATH=.*|GREPPATH=$AVAILABLE_GREP|" \
-        sys/unix/sysconf
-fi
-# The sample's WIZARDS line admits only the root and games logins to debug
-# mode, so a recipe with OPTIONS=playmode:debug would be played in explore
-# mode by C (options.c set_playmode()) and in debug mode by the port.  The
-# fresh matrices under scripts/run-*.mjs record debug games, so admit any
-# login.  WIZARDS is an access list, read only when a game asks for debug
-# mode; normal-mode recordings never consult it.
-echo "[step 5] Admitting every login to debug mode (sysconf WIZARDS=*)..."
-sed -i.bak \
-    -e 's/^WIZARDS=.*/WIZARDS=*/' \
-    sys/unix/sysconf
-# The minimal hints omit Makefile.top's optional SYSCONF* defaults.  Supply
-# the upstream install recipe explicitly so the local HACKDIR contains the
-# runtime configuration that NetHack expects.
-SYSCONFCREATE='cp sys/unix/sysconf $(INSTDIR)/sysconf'
-SYSCONFINSTALL='$(SYSCONFCREATE) && $(CHOWN) $(GAMEUID) $(INSTDIR)/sysconf && $(CHGRP) $(GAMEGRP) $(INSTDIR)/sysconf && chmod $(VARFILEPERM) $(INSTDIR)/sysconf'
-make install \
-    SYSCONFCREATE="$SYSCONFCREATE" \
-    SYSCONFINSTALL="$SYSCONFINSTALL" >/dev/null
-
-INSTALLED_GAME_DIR="$INSTALL_PREFIX/games/lib/nethackdir"
-if ! cmp -s "$RECORDER_DIR/sys/unix/sysconf" "$INSTALLED_GAME_DIR/sysconf"; then
-    echo "[FAIL] recorder sysconf was not installed correctly" >&2
-    exit 1
-fi
-NETHACK_BINARY="$INSTALLED_GAME_DIR/nethack" \
-NETHACK_INSTALL="$INSTALLED_GAME_DIR" \
-    node "$REPO_ROOT/scripts/smoke-recorder.mjs"
+rm -f "$SYSCONF.bak"
 echo
 echo "[ok] recorder built: $RECORDER_DIR/src/nethack"
-echo "[ok] installed to:    $INSTALLED_GAME_DIR/"
+echo "[ok] installed to:    $INSTALL_PREFIX/games/lib/nethackdir/"
 echo
 echo "Try recording a session:"
 echo "  NETHACK_SEED=8000 NETHACK_FIXED_DATETIME=20260502143000 \\"
