@@ -1934,11 +1934,11 @@
       "rng": 4924
     },
     "botl.c/terrain-wall-change.session.json": {
-      "screens": 30,
+      "screens": 32,
       "rng": 3696
     },
     "botl.c/terrain-wall-types-share-text.session.json": {
-      "screens": 60,
+      "screens": 96,
       "rng": 2930
     },
     "botl.c/terrainstatus-blank-after-restore.session.json": {
