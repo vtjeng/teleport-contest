@@ -79,8 +79,10 @@ import { sync_impossible } from './source_steps.js';
 import { impossible } from './pline.js';
 
 function ensureObjectGlobals(state) {
+    // Extension module types follow the terminator
+    // (js/extension_api.js register_extension_content()).
     if (!Array.isArray(state.objects)
-        || state.objects.length !== NUM_OBJECTS + 1) {
+        || state.objects.length < NUM_OBJECTS + 1) {
         objects_globals_init(state);
     }
     state.svb ??= {};

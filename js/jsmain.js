@@ -10,6 +10,11 @@
 // For browser play, index.html constructs NethackGame directly.
 
 import {
+    apply_mods_option,
+    begin_extension_game,
+    load_enabled_extensions,
+} from './extensions.js';
+import {
     game,
     recordedArgumentMisuses,
     resetGame,
@@ -284,6 +289,9 @@ export class NethackGame {
         this._tzOffset = opts.tzOffset;
         this._loginName = opts.unixUsername;
         this._configfile = opts.configfilePath ?? RECORDER_CONFIGFILE;
+        // The extension modules configured for the game, as
+        // js/extensions.js list_extension_modules() checked them.
+        this._extensionListing = opts.extensionListing ?? [];
         // Cross-segment persistence handle. The judge sandbox passes a
         // shared Web-Storage-shaped object here so save / record /
         // bones survive across segments of a session; the browser
@@ -372,6 +380,9 @@ export class NethackGame {
     async _startGame() {
         const g = resetGame();
         initUnported();
+        // phase2/extensions/API.md, "Loading", step 1: the listing exists
+        // before the .nethackrc's `mods` option is read.
+        begin_extension_game(g, this._extensionListing);
         // C ref: allmain.c early_init() — clone both mutable source catalogs
         // before options and role initialization; per-game resets run later.
         objects_globals_init(g);
@@ -469,6 +480,7 @@ export class NethackGame {
         // (docs/recording-environment.md).  initoptions() has read it; files.c
         // fopen_wizkit_file() can open it again when WIZKIT names it.
         g.homeConfigText = this._nethackrc;
+        if (Object.hasOwn(opts, 'modsEnabled')) apply_mods_option(g, opts.modsEnabled);
         g.gameplayBindings = opts.gameplayBindings.map((binding) => ({
             ...binding,
         }));
@@ -807,6 +819,11 @@ export class NethackGame {
         // to start a new game; any other answer ends the program there.
         if (check_panic_save(g))
             await ask_about_panic_save(g);
+
+        // phase2/extensions/API.md, "Loading", step 3: the selection is
+        // final once character creation is done, and the enabled modules
+        // are loaded before newgame() sets up the dungeon.
+        await load_enabled_extensions(g);
 
         // Run game startup
         await newgame();

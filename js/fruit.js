@@ -477,9 +477,9 @@ export function makesingular(oldstr) {
 
 function requireFruitGlobals(state, operation) {
     if (!Array.isArray(state?.objects)
-        || state.objects.length !== NUM_OBJECTS + 1
+        || state.objects.length < NUM_OBJECTS + 1
         || !Array.isArray(state?.obj_descr)
-        || state.obj_descr.length !== NUM_OBJECTS + 1) {
+        || state.obj_descr.length < NUM_OBJECTS + 1) {
         throw new Error(`${operation} requires objects_globals_init()`);
     }
 }

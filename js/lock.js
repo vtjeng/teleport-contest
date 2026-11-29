@@ -1265,7 +1265,7 @@ function is_door_mappear(mtmp) {
 
 // C ref: lock.c obstructed() (926-953). A non-furniture monster blocks the
 // ray; object mimics continue through C's objhere label to OBJ_AT.
-async function obstructed(x, y, quietly, state = game, rawEnv = {}) {
+export async function obstructed(x, y, quietly, state = game, rawEnv = {}) {
     const message = rawEnv.message ?? ttyPline;
     const mtmp = m_at(x, y, state);
     if (mtmp && M_AP_TYPE(mtmp) !== M_AP_FURNITURE) {

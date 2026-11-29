@@ -1,6 +1,7 @@
 // cmd.js -- Command parsing, dispatch, and movement intent.
 // C refs: cmd.c get_count(), parse(), rhack(), set_move_cmd().
 
+import { extension_hook, has_extension_listeners } from './extensions.js';
 import {
     bindingAt,
     cmd_from_func,
@@ -4901,10 +4902,19 @@ const TUTORIAL_BLACKLIST_COMMANDS = new Set(['save']);
 // dropped every WIZMODECMD row for a hero who is not in debug mode; rhack()'s
 // own can_do_extcmd() call below is what reaches it, for a hero who presses
 // the key such a row is bound to.
+//
+// phase2/extensions/API.md, `cmd_before`: the extension listeners come
+// next, asked with the row's name. A `false` vetoes the command like the
+// callbacks' refusal; `"handled"` is answered as it is, and the callers
+// skip the command's function and spend one turn (ECMD_TIME).
 async function can_do_extcmd(entry, state) {
     if (state.tutorialCallbacks?.cmd_before
         && TUTORIAL_BLACKLIST_COMMANDS.has(entry.ef_txt))
         return false;
+    if (has_extension_listeners('cmd_before', state)) {
+        const answer = await extension_hook('cmd_before', entry.ef_txt, state);
+        if (answer === false || answer === 'handled') return answer;
+    }
     if (!state.wizard && (entry.flags & WIZMODECMD)) {
         await ttyPline(`Unavailable command '${entry.ef_txt}'.`, state);
         return false;
@@ -4967,7 +4977,13 @@ function setCommandBinding(key, state) {
 // produce, and which rhack()'s no-row arm below refuses.
 async function rhackCanDoExtcmd(command, state) {
     const entry = EXTCMD_BY_NAME.get(command);
-    if (entry && !await can_do_extcmd(entry, state)) {
+    const allowed = entry ? await can_do_extcmd(entry, state) : true;
+    if (allowed === 'handled') {
+        // An extension handled the command: one turn, as ECMD_TIME.
+        rhackResultTail(ECMD_TIME, state, entry.ef_funct);
+        return false;
+    }
+    if (!allowed) {
         resetCommandVars(state);
         return false;
     }
@@ -5328,7 +5344,14 @@ async function doextcmd(key, state, onSelectedEntry = null) {
         if (idx < 0) return ECMD_OK; /* quit */
 
         const entry = extcmdlist[idx];
-        if (!await can_do_extcmd(entry, state)) return ECMD_OK;
+        const allowed = await can_do_extcmd(entry, state);
+        if (allowed === 'handled') {
+            // An extension handled the named command: it is recorded as
+            // the one that ran (ge.ext_tlist) and takes one turn.
+            if (onSelectedEntry) onSelectedEntry(entry);
+            return ECMD_TIME;
+        }
+        if (!allowed) return ECMD_OK;
         if (state.iflags.menu_requested && !accept_menu_prefix(entry)) {
             const prefix = keyForCommand(commandBindings(state), 'reqmenu');
             await ttyPline(
