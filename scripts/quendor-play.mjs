@@ -12,7 +12,6 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { createSession } from '../phase2-adapter.mjs';
 import { game } from '../js/gstate.js';
 import { teleds } from '../js/teleport.js';
-import { msghistory_snapshot } from '../js/topl.js';
 
 const ROOT = new URL('../', import.meta.url);
 
@@ -60,7 +59,7 @@ export class QuendorGame {
     constructor(session) {
         this.session = session;
         this.last = null;
-        this.seen = 0;
+        this.log = [];
     }
 
     // Each key of `text`, as the judge sends them. Stops at the end of the
@@ -69,6 +68,10 @@ export class QuendorGame {
         for (const key of text) {
             if (this.ended) break;
             this.last = await this.session.step(key);
+            // Every line shows on the top line, with --More-- when another
+            // follows; record each one shown.
+            const line = this.top.replace(/--More--$/, '').trim();
+            if (line && line !== this.log.at(-1)) this.log.push(line);
         }
         return this;
     }
@@ -91,11 +94,10 @@ export class QuendorGame {
         return this.last.screen.cells.map((row) => row.map((c) => c.ch).join('')).join('\n');
     }
 
-    // The messages printed since the last call (the message history).
+    // The top lines shown since the last call, joined by newlines.
     messages() {
-        const all = msghistory_snapshot(false, game) ?? [];
-        const fresh = all.slice(this.seen);
-        this.seen = all.length;
+        const fresh = this.log.join('\n');
+        this.log = [];
         return fresh;
     }
 
