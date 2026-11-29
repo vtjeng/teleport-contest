@@ -2417,7 +2417,10 @@ export function presentationDocument(w) {
             petHighlightAttribute: ATTRS[i.wc2_petattr] ?? 'inverse',
         },
         // Symbol, custom-glyph, status-highlight and menu-color overrides are
-        // left at their defaults (see the report in the commit message).
+        // left at their defaults: FIELDS 0 drops parts.presentation from the
+        // compared record, and an import reads them again from the record's
+        // own rc file (SYMBOLS, MENUCOLOR, HILITE_STATUS), so only a change
+        // made in play is lost.
         displayOptions: {
             useColor: Boolean(i.wc_color), useInverse: Boolean(i.wc_inverse),
             customColors: Boolean(i.customcolors), customSymbols: Boolean(i.customsymbols),
