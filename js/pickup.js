@@ -159,6 +159,7 @@ import { christen_monst, Monnam, mon_nam, oname, rndmonnam, x_monnam } from './d
 import { more_experienced, newexplevel } from './exper.js';
 import { game } from './gstate.js';
 import { fix_ghostly_obj } from './bones.js';
+import { is_module_object, object_hook } from './extension_api.js';
 import { upstart } from './hacklib.js';
 import {
     calc_capacity,
@@ -1392,6 +1393,9 @@ export async function pickup_object(
     if (state.uwep && state.uwep === obj)
         state.gm.mrg_to_wielded = true;
     await pickup_prinv(obj, count, 'lifting', state);
+    // phase2/extensions/API.md, `pickup`: the merged stack, with the
+    // number picked up.
+    await object_hook('pickup', obj, { quantity: count }, state);
     await fix_ghostly_obj(obj, state);
     state.gm.mrg_to_wielded = false;
     return 1;
@@ -2232,6 +2236,7 @@ export async function use_container(obj, held, more_containers, state) {
         : '';
     // The for(;;) prompt loop.
     let c;
+    let inspected = false;
     for (;;) {
         const outmaybe = outokay || !state.gc.current_container.cknown;
         let qbuf;
@@ -2297,6 +2302,7 @@ export async function use_container(obj, held, more_containers, state) {
         if (ch === '?') {
             await explain_container_prompt(more_containers, state);
         } else if (ch === ':') {
+            inspected = true;
             if (!state.gc.current_container.cknown)
                 used = ECMD_TIME;
             await container_contents(
@@ -2410,11 +2416,16 @@ export async function use_container(obj, held, more_containers, state) {
     }
 
     sellobj_state(SELL_NORMAL, state);
+    const kept = state.gc.current_container;
     if (state.gc.current_container)
         state.gc.current_container = null;
     else
         state.ga.abort_looting = true;
 
+    // phase2/extensions/API.md, `object_used` "loot": a module box still
+    // there, used or inspected.
+    if (kept && (used || inspected) && is_module_object(kept, state))
+        await object_hook('object_used', kept, { how: 'loot' }, state);
     return used;
 }
 
@@ -4073,6 +4084,9 @@ async function tipcontainer_checks(box, targetbox, allowempty, state) {
             `${upstart(thesimpleoname(box, state))} is empty.`,
             state,
         );
+        // phase2/extensions/API.md, `object_used` "loot".
+        if (is_module_object(box, state))
+            await object_hook('object_used', box, { how: 'loot' }, state);
         return TIPCHECK_EMPTY;
     }
 
@@ -4226,6 +4240,9 @@ async function tipcontainer(box, state) {
     if (targetbox) targetbox.owt = weight(targetbox, { state });
     if (srcheld || dstheld) await encumber_msg(state);
     if (srcheld || dstheld) update_inventory({ state });
+    // phase2/extensions/API.md, `object_used` "loot": a module box tipped.
+    if (is_module_object(box, state))
+        await object_hook('object_used', box, { how: 'loot' }, state);
 }
 
 // C ref: pickup.c tip_ok() (3395-3410). getobj() excludes coins, suggests

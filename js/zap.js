@@ -784,6 +784,7 @@ import { boxlock, doorlock, picking_at, reset_pick } from './lock.js';
 import { breaks, breakobj, hero_breaks, mhurtle } from './dothrow.js';
 import { canseemon, canspotmon } from './display.js';
 import { setuwep } from './wield.js';
+import { magic_kind, monster_attack_allowed, ray_kind } from './extension_api.js';
 import {
     Acid_resistance, Antimagic, BInvis, Blind, Cold_resistance, Deaf,
     Disint_resistance, Drain_resistance, EInvis, Fire_resistance, Fumbling,
@@ -3904,6 +3905,9 @@ function bhitmRelocationEnv(state, random, rawEnv = {}) {
 
 export async function bhitm(monster, wand, state = game,
     random = coreRandom, rawEnv = {}) {
+    // phase2/extensions/API.md, `attack_monster` and
+    // `hero_attack_monster` "magic:<name>": a refused effect passes by.
+    if (!await monster_attack_allowed(monster, magic_kind(wand, state), true, state)) return 0;
     // bhit() consumes the callback's return value while walking the ray.
     state.gn ??= {};
     state.gn.notonhead = monster.mx !== state.gb.bhitpos.x
@@ -6428,10 +6432,13 @@ export async function dobuzz(
                     mon.mstrategy &= ~STRAT_WAITMASK;
                 // C ref: zap.c dobuzz() (4864-4956), the shared
                 // `buzzmonst:` arm (the steed path jumps to this same label).
-                const monsterResult = await buzzmonst(
-                    mon, type, nd, fltyp, damgtype, spellType,
-                    sayhit, saymiss, forcemiss, state, random, env,
-                );
+                // phase2/extensions/API.md, `attack_monster` and (a hero's
+                // ray) `hero_attack_monster`: a refused ray passes through.
+                const monsterResult = await monster_attack_allowed(mon, ray_kind(type),
+                    type >= 0, state) ? await buzzmonst(
+                        mon, type, nd, fltyp, damgtype, spellType,
+                        sayhit, saymiss, forcemiss, state, random, env,
+                    ) : { hit: false, reflected: false, clearGas: false, stop: false };
                 // A killed gas spore can terminate the hero inside xkilled.
                 // C never resumes the ray or its animation after final done().
                 if (state.program_state?.gameover) return;

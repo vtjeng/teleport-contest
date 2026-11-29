@@ -229,6 +229,8 @@ import { breakchestlock } from './lock.js';
 import { is_art, ART_MJOLLNIR } from './artifact.js';
 import { water_damage } from './trap_water_damage.js';
 import { makemon_runtime } from './makemon_create.js';
+import { extension_hook, extension_level_id, has_extension_listeners } from './extensions.js';
+import { door_line } from './extension_api.js';
 import {
     Blind, Deaf, Fumbling, Hallucination, Levitation, Maybe_Half_Phys,
     Passes_walls, Stone_resistance, Wounded_legs,
@@ -880,6 +882,9 @@ async function kick_ouch(x, y, kickobjnam, state) {
 // C refs: dokick.c watchman_thief_arrest(), watchman_door_damage().
 export async function kick_door(x, y, avrg_attrib, state = game) {
     const maploc = state.level.at(x, y);
+    // phase2/extensions/API.md, `door_message`, for the kick's door lines.
+    const say = async (action, text) => ttyPline(await door_line(x, y, action, 'kick', text, state),
+        state);
     const mask = maploc.flags;
     if (mask === D_ISOPEN || mask === D_BROKEN || mask === D_NODOOR) {
         await kick_dumb(x, y, state);
@@ -895,18 +900,18 @@ export async function kick_door(x, y, avrg_attrib, state = game) {
         + (martial(state) ? acurr(state, A_DEX) : 0)) {
         const shopdoor = in_rooms(x, y, SHOPBASE, state).length > 0;
         if (mask & D_TRAPPED) {
-            if (state.flags.verbose) await ttyPline('You kick the door.', state);
+            if (state.flags.verbose) await say('kicked', 'You kick the door.');
             await exercise(A_STR, false, state, coreRandom,
                 { encumberMessage: encumber_msg });
             maploc.flags = D_NODOOR;
             await b_trapped('door', FOOT, state);
         } else if (acurr(state, A_STR) > 18 && !rn2(5) && !shopdoor) {
-            await ttyPline('As you kick the door, it shatters to pieces!', state);
+            await say('shattered', 'As you kick the door, it shatters to pieces!');
             await exercise(A_STR, true, state, coreRandom,
                 { encumberMessage: encumber_msg });
             maploc.flags = D_NODOOR;
         } else {
-            await ttyPline('As you kick the door, it crashes open!', state);
+            await say('crashed_open', 'As you kick the door, it crashes open!');
             await exercise(A_STR, true, state, coreRandom,
                 { encumberMessage: encumber_msg });
             maploc.flags = D_BROKEN;
@@ -931,7 +936,7 @@ export async function kick_door(x, y, avrg_attrib, state = game) {
         if (Blind(state.u)) await printQueued(feel_location(x, y, state));
         await exercise(A_STR, true, state, coreRandom,
             { encumberMessage: encumber_msg });
-        await ttyPline(`${Deaf(state.u) || !rn2(3) ? 'Thwack' : 'Whammm'}!!`, state);
+        await say('resisted', `${Deaf(state.u) || !rn2(3) ? 'Thwack' : 'Whammm'}!!`);
         if (in_town(x, y, state)) {
             await get_iter_mons_async(async (mon) => {
                 if (!is_watch(mon.data) || !mon.mpeaceful
@@ -963,8 +968,9 @@ export async function kick_nondoor(x, y, avrg_attrib, state = game) {
         if (!Levitation(state.u) && rn2(30) < avrg_attrib) {
             cvt_sdoor_to_door(maploc, state);
             const mask = maploc.flags;
-            await ttyPline(`Crash!  ${(mask & (D_LOCKED | D_TRAPPED))
-                === D_LOCKED ? 'Your kick uncovers' : 'You kick open'} a secret door!`, state);
+            await ttyPline(await door_line(x, y, 'revealed', 'kick', `Crash!  ${(mask & (D_LOCKED
+                | D_TRAPPED)) === D_LOCKED ? 'Your kick uncovers' : 'You kick open'} a secret door!`,
+            state), state);
             await exercise(A_DEX, true, state, random);
             if (mask & D_TRAPPED) {
                 maploc.flags = D_NODOOR;
@@ -1366,6 +1372,11 @@ export async function dokick(state = game) {
         return ECMD_TIME;
     }
     const maploc = state.level.at(x, y);
+    // phase2/extensions/API.md, `hero_kick`: a false replaces the kick's
+    // resolution and keeps its turn.
+    if (has_extension_listeners('hero_kick', state) && await extension_hook('hero_kick', {
+        from: { x: u.ux, y: u.uy }, to: { x, y }, level: extension_level_id(u.uz, state),
+    }, state) === false) return ECMD_TIME;
 
     if (mtmp) {
         // C saves mdat before kick_monster(), because that call can kill and

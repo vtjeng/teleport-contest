@@ -16,8 +16,8 @@ import { rn2, rn2_on_display_rng } from './rng.js';
 import { ttyPline } from './tty_message.js';
 import { yn_function } from './cmd.js';
 import {
-    ExtensionModuleError, HOOKS_WITH_CALL_SITES, extension_level_id, extension_runtime,
-    is_extension_hook,
+    ExtensionModuleError, extension_hook, extension_level_id,
+    extension_runtime, has_extension_listeners, is_extension_hook,
 } from './extensions.js';
 import { note_unported } from './unported.js';
 import { COLOR_NAMES } from './color_data.js';
@@ -190,6 +190,64 @@ export function monster_view(mon, state = game) {
         tame: Boolean(mon.mtame),
     };
 }
+
+// ── Hook payloads (API.md, section 3) ──
+//
+// The hook sites in the C-named files call these with the monster or
+// object the hook is about: the payload is its view plus the hook's own
+// fields. With no listener for `event` they build nothing and answer
+// undefined, so the site runs as NetHack's.
+
+export async function monster_hook(event, mon, extra = {}, state = game) {
+    if (!has_extension_listeners(event, state)) return undefined;
+    return extension_hook(event, { ...monster_view(mon, state), ...extra }, state);
+}
+
+export async function object_hook(event, obj, extra = {}, state = game) {
+    if (!has_extension_listeners(event, state)) return undefined;
+    return extension_hook(event, { ...object_view(obj, state), ...extra }, state);
+}
+
+// API.md, `door_message`: the door line NetHack is about to print at
+// (x, y), or the first non-empty line a listener answers in its place.
+// `action` and `command` are API.md's words for what happened and what did
+// it.
+export async function door_line(x, y, action, command, message, state = game) {
+    if (!has_extension_listeners('door_message', state)) return message;
+    return await extension_hook('door_message', { x, y, level: extension_level_id(state.u.uz, state),
+        action, command, message }, state) ?? message;
+}
+
+// API.md, `attack_monster` and `hero_attack_monster`: whether an attack
+// of `kind` ("melee", "projectile", "magic:<name>") on `mon` goes ahead.
+// attack_monster is asked first, only of a module-owned target; a hero's
+// attack (`hero` true) then asks hero_attack_monster of any target.
+export async function monster_attack_allowed(mon, kind, hero, state = game) {
+    if (is_module_monster(mon)
+        && await monster_hook('attack_monster', mon, { kind }, state) === false) return false;
+    return !hero || await monster_hook('hero_attack_monster', mon, { kind }, state) !== false;
+}
+
+// The "magic:<name>" kind of a wand, spell or potion's bhitm() effect, by
+// its type's name ("striking", "slow monster" ...) with API.md's own words
+// where they differ.
+const MAGIC_KINDS = { 'force bolt': 'striking', 'slow monster': 'slow',
+    'speed monster': 'speed', 'haste self': 'speed', 'undead turning': 'turn-undead',
+    'turn undead': 'turn-undead', 'teleport away': 'teleportation',
+    'make invisible': 'invisibility', 'wizard lock': 'locking', knock: 'opening',
+    'extra healing': 'healing' };
+export function magic_kind(obj, state = game) {
+    const name = state.obj_descr[state.objects[obj.otyp].oc_name_idx]?.oc_name ?? '';
+    return `magic:${MAGIC_KINDS[name] ?? name.replaceAll(' ', '-')}`;
+}
+
+// A buzz() ray's kind by its type (zap.c: type % 10).
+export const ray_kind = (type) => `magic:${['magic-missile', 'fire', 'cold', 'sleep', 'death',
+    'lightning', 'poison-gas', 'acid'][Math.abs(type) % 10]}`;
+
+// A module-owned monster or object type (C's `data->mod_id`).
+export const is_module_monster = (mon) => Boolean(mon?.data?.mod_id);
+export const is_module_object = (obj, state = game) => Boolean(state.objects[obj?.otyp]?.mod_id);
 
 // A level's place name (API.md, `api.hero().place`).
 const place_of = (uz) => `dungeon:${uz.dnum}:${uz.dlevel}`;
@@ -555,7 +613,6 @@ export function make_extension_api(state, installed) {
         on(event, callback) {
             if (!is_extension_hook(event)) throw new TypeError(`api.on: no hook named ${event}`);
             if (typeof callback !== 'function') throw new TypeError('api.on: the listener must be a function');
-            if (!HOOKS_WITH_CALL_SITES.has(event)) note_unported(`API.md hook ${event} (no call site)`);
             (runtime.listeners[event] ??= []).push(callback);
         },
         // API.md, "Core & Inventory Operations".

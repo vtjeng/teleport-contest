@@ -235,7 +235,7 @@ import {
 } from './tty_message.js';
 import { dismount_steed } from './steed.js';
 import { livelog_printf } from './pline.js';
-import { freeinv, getobj, hold_another_object, nxtobj, obj_extract_self, obfree, update_inventory } from './invent.js';
+import { freeinv, getobj, hold_another_object, nxtobj, obj_extract_self, obfree, update_inventory, useup } from './invent.js';
 import {
     aobjnam, bare_artifactname, distant_name, killer_xname, otense, simple_typename,
     the, The, Tobjnam, vtense, xnameFresh, yname,
@@ -316,6 +316,7 @@ import {
 } from './youprop.js';
 import { dungeon_at } from './dungeon_table.js';
 import { sync_impossible } from './source_steps.js';
+import { object_hook } from './extension_api.js';
 
 // C refs: artifact.c defends() and defends_when_carried(). Artifact attack,
 // defense, and carry records all use the same damage-type encoding.
@@ -2292,7 +2293,9 @@ export async function artifact_hit(
 function invoke_ok(obj) {
     if (!obj) return GETOBJ_EXCLUDE;
     if (obj.oartifact || objectType(obj.otyp).oc_unique
-        || (obj.otyp === FAKE_AMULET_OF_YENDOR && !obj.known))
+        || (obj.otyp === FAKE_AMULET_OF_YENDOR && !obj.known)
+        // phase2/extensions/API.md, `invokable`.
+        || objectType(obj.otyp).mod?.invokable)
         return GETOBJ_SUGGEST;
     if (obj.otyp === CRYSTAL_BALL)
         return GETOBJ_SUGGEST;
@@ -2655,6 +2658,15 @@ async function arti_invoke(obj, state = game) {
     if (!obj) {
         await impossible('arti_invoke without obj', state);
         return ECMD_OK;
+    }
+    // phase2/extensions/API.md, `object_used` "invoke": an invokable
+    // module type is its module's to invoke; with no listener's true,
+    // nothing happens, and the turn is spent either way.
+    if (objectType(obj.otyp, state).mod?.invokable) {
+        const used = await object_hook('object_used', obj, { how: 'invoke' }, state);
+        if (used === 'used_up') await useup(obj, { state });
+        else if (used !== true) await ttyPline(nothing_happens, state);
+        return ECMD_TIME;
     }
     const oart = get_artifact(obj, state);
     if (oart === state.artilist[ART_NONARTIFACT] || !oart.inv_prop) {

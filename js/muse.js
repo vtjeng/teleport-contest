@@ -247,6 +247,7 @@ import {
 import { which_armor } from './worn.js';
 import { hard_helmet } from './do_wear.js';
 import { canseemon, canspotmon, sensemon } from './display.js';
+import { monster_attack_allowed } from './extension_api.js';
 import {
     Blind, Deaf, EAntimagic, EReflecting, HAntimagic, HBlinded,
     Half_spell_damage, Hallucination, See_invisible, Teleport_control,
@@ -2242,6 +2243,9 @@ export async function mbhitm(mtmp, otmp, state, rawEnv = {}) {
     let reveal_invis = false;
     let learnit = false;
     const hits_you = (mtmp === state.youmonst);
+    // phase2/extensions/API.md, `attack_monster` "magic:wand": another
+    // monster's wand, which a module monster may evade.
+    if (!hits_you && !await monster_attack_allowed(mtmp, 'magic:wand', false, state)) return 0;
 
     if (!hits_you && otmp.otyp !== O.WAN_UNDEAD_TURNING) {
         mtmp.msleeping = 0;

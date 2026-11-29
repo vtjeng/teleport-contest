@@ -788,13 +788,6 @@ export function is_extension_hook(event) {
     return Object.hasOwn(HOOK_RULES, event);
 }
 
-// The hooks whose call sites exist in js/ (an extension_hook() call at the
-// C function API.md names). A listener for any other hook is registered but
-// never called; api.on() records that gap with note_unported(). Add a hook
-// here in the change that adds its call site.
-export const HOOKS_WITH_CALL_SITES = new Set(['cmd_before', 'end_turn', 'hero_step',
-    'hero_bump', 'level_leave', 'level_travel']);
-
 // Whether any enabled module listens to `event`. A hook site tests this
 // first, so a game with no listener runs exactly as NetHack does.
 export function has_extension_listeners(event, state = game) {

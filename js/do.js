@@ -7,7 +7,7 @@
 // questpgr.c deliver_splev_message().
 
 import {
-    clear_extension_reflections, extension_hook, has_extension_listeners,
+    clear_extension_reflections, extension_hook, extension_level_id, has_extension_listeners,
 } from './extensions.js';
 import {
     ALL_FINISHED,
@@ -2449,6 +2449,11 @@ export async function doup(state = game) {
     }
 
     if (!stway || (stway && !stway.up)) {
+        // phase2/extensions/API.md, `hero_climb`: a false replaces the
+        // free refusal and spends a turn.
+        if (has_extension_listeners('hero_climb', state) && await extension_hook('hero_climb', {
+            at: { x: u.ux, y: u.uy }, level: extension_level_id(u.uz, state),
+        }, state) === false) return ECMD_TIME;
         await ttyPline('You can\'t go up here.', state);
         return ECMD_OK;
     }

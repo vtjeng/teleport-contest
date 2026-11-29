@@ -498,6 +498,7 @@ import {
     runDirectMonsterAction,
 } from './unported_monster_actions.js';
 import { sync_impossible } from './source_steps.js';
+import { door_line, is_module_monster, monster_hook } from './extension_api.js';
 
 
 function movementEnv(env = {}) {
@@ -543,9 +544,11 @@ export async function mb_trapped(mtmp, canseeit, env = {}) {
     const message = env.message ?? ttyPline;
     if (state.flags?.verbose) {
         if (canseeit && !unconscious(state)) {
+            // phase2/extensions/API.md, `door_message` "exploded".
             await message(
                 messageAt(
-                    'KABOOM!!  You see a door explode.',
+                    await door_line(mtmp.mx, mtmp.my, 'exploded', 'monster',
+                        'KABOOM!!  You see a door explode.', state),
                     mtmp.mx,
                     mtmp.my,
                     state,
@@ -920,9 +923,22 @@ export async function dochugw(monster, chug, env = {}) {
     const alreadySawMonster = chug && occupation
         ? canspotmon(monster, state)
         : false;
-    const result = chug
-        ? await dochugOperation(monster, { ...env, state })
-        : 0;
+    // phase2/extensions/API.md, `monster_action`, around each dochug()
+    // of a module-owned monster: "before" at its top, where a false
+    // replaces its AI (it returns 0) and a listener that killed the
+    // monster makes it return 1; "after" once it returns, if the
+    // monster is alive and on the map.
+    const owned = chug && is_module_monster(monster);
+    let result = 0;
+    if (owned && await monster_hook('monster_action', monster, { phase: 'before' }, state) === false)
+        result = 0;
+    else if (owned && monster.mhp < 1)
+        result = 1;
+    else if (chug) {
+        result = await dochugOperation(monster, { ...env, state });
+        if (owned && monster.mhp >= 1 && !mon_offmap(monster))
+            await monster_hook('monster_action', monster, { phase: 'after' }, state);
+    }
     if (dochugwInterruptsOccupation(monster, {
         state,
         result,
@@ -3280,13 +3296,17 @@ export async function postmov(
                 here.flags = untrapped;
                 btrapped = false;
             }
+            // phase2/extensions/API.md, `door_message` "monster", for the
+            // lines below.
+            const doorSay = (action) => async (text, ...rest) => message(
+                await door_line(monster.mx, monster.my, action, 'monster', text, state), ...rest);
             const currentMask = () => doorMask(here);
             if ((currentMask() & (D_LOCKED | D_CLOSED)) !== 0
                 && amorphous(species)) {
                 if (state.flags?.verbose && canseemon(monster, state)) {
                     const verb = species === state.mons?.[PM_FOG_CLOUD]
                         || species?.mlet === S_LIGHT ? 'flows' : 'oozes';
-                    await message(
+                    await doorSay('oozed')(
                         messageAt(
                             `${YMonnam(monster, state, rawEnv)} ${verb}`
                             + ' under the door.',
@@ -3317,7 +3337,7 @@ export async function postmov(
                 } else {
                     if (state.flags?.verbose) {
                         if (canseeit && canspotmon(monster, state)) {
-                            await message(
+                            await doorSay('unlocked')(
                                 messageAt(
                                     `${Monnam(monster, state, rawEnv)}`
                                     + ' unlocks and opens a door.',
@@ -3329,14 +3349,14 @@ export async function postmov(
                                 env,
                             );
                         } else if (canseeit) {
-                            await message(
+                            await doorSay('unlocked')(
                                 youSee('a door unlock and open.', state),
                                 state,
                                 env,
                             );
                         } else if (!Deaf(state.u)) {
                             const heard = youHear('a door unlock and open.', state);
-                            if (heard) await message(heard, state, env);
+                            if (heard) await doorSay('unlocked')(heard, state, env);
                         }
                     }
                 }
@@ -3349,7 +3369,7 @@ export async function postmov(
                 // writes nothing to the terminal the recorder captures.
                 if (state.flags?.verbose) {
                     if (canseeit && canspotmon(monster, state)) {
-                        await message(
+                        await doorSay('opened')(
                             messageAt(
                                 `${Monnam(monster, state, rawEnv)}`
                                 + ' opens a door.',
@@ -3361,10 +3381,10 @@ export async function postmov(
                             env,
                         );
                     } else if (canseeit) {
-                        await message(youSee('a door open.', state), state, env);
+                        await doorSay('opened')(youSee('a door open.', state), state, env);
                     } else if (!Deaf(state.u)) {
                         const heard = youHear('a door open.', state);
-                        if (heard) await message(heard, state, env);
+                        if (heard) await doorSay('opened')(heard, state, env);
                     }
                 }
             } else if ((doorMask(here) & (D_LOCKED | D_CLOSED)) !== 0) {
@@ -3387,7 +3407,7 @@ export async function postmov(
                 } else {
                     if (state.flags?.verbose) {
                         if (canseeit && canspotmon(monster, state)) {
-                            await message(
+                            await doorSay('crashed_open')(
                                 messageAt(
                                     `${Monnam(monster, state, rawEnv)}`
                                     + ' smashes down a door.',
@@ -3399,14 +3419,14 @@ export async function postmov(
                                 env,
                             );
                         } else if (canseeit) {
-                            await message(
+                            await doorSay('crashed_open')(
                                 youSee('a door crash open.', state),
                                 state,
                                 env,
                             );
                         } else if (!Deaf(state.u)) {
                             const heard = youHear('a door crash open.', state);
-                            if (heard) await message(heard, state, env);
+                            if (heard) await doorSay('crashed_open')(heard, state, env);
                         }
                     }
                 }
