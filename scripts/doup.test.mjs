@@ -260,7 +260,9 @@ test('a level left and reloaded keeps pet and stasis times relative',
         await getlev(ledger, state);
 
         assert.equal(monster.mextra.edog.droptime, leftAt - 3 + 200);
-        assert.equal(monster.mextra.edog.hungrytime, leftAt + 900 + 200);
+        // f08b2abe getlev() takes the 200 elapsed turns back off hungrytime.
+        assert.match(RESTORE_C, /EDOG\(mtmp\)->hungrytime -= elapsed;/u);
+        assert.equal(monster.mextra.edog.hungrytime, leftAt + 900);
         assert.equal(state.level.flags.stasis_until, leftAt + 5 + 200);
     });
 
