@@ -102,6 +102,9 @@ function matches(value, s) {
 }
 
 function expand(value, s) {
+    // A scalar has no members to fill in; returning it at once skips the
+    // union matching for each of a map's 1,680 column cells.
+    if (value === null || typeof value !== 'object') return value;
     s = deref(s);
     if (!s || typeof s !== 'object') return value;
     for (const sub of s.allOf ?? []) value = expand(value, sub);
@@ -152,6 +155,9 @@ function buildIndex(state) {
         INDEX[table] = new Map(Object.entries(values).map(([v, k]) => [k, Number(v)]));
     state.objects.forEach((o, i) => o?.mod_id && INDEX.object.set(`mod:${o.mod_id}`, i));
     state.mons.forEach((m, i) => m?.mod_id && INDEX.monster.set(`mod:${m.mod_id}`, i));
+    // A module artifact's key names the index the host gave it (FIELDS
+    // 4.1.1: an added artifact's key appears wherever the ruleset's may).
+    for (const [id, a] of state.extensionRuntime?.types?.artifacts ?? []) INDEX.artifact.set(`mod:${id}`, a.index);
 }
 const ix = (table, k) => (k == null ? -1 : INDEX[table].get(k) ?? -1);
 const unspecies = (k) => ix('monster', k);
@@ -174,12 +180,26 @@ const roomString = (ids) => Array.from({ length: 5 }, (_, i) => (ids[i] ? unroom
 // defaults expanded, since a record may leave them out.
 let GLYPHS = null;
 const glyphKey = (record) => JSON.stringify(sortKeys(expand(record, DEFS.drawnGlyph)));
+// The number of each record as written, whatever its member order or
+// elided defaults, so a map's many like cells are expanded once.
+const WRITTEN_GLYPHS = new Map();
+// FIELDS 4.1.1: a module type's `mod:` key may stand wherever its `like`
+// key may, a glyph record's species or object among them; a module type
+// has no glyphs of its own (phase2/extensions/API.md), so such a record
+// is drawn with its like type's glyph. Set from the record's modules
+// extension at the start of each import.
+let GLYPH_LIKE = new Map();
+const asLike = (v) => (typeof v === 'string' ? GLYPH_LIKE.get(v) ?? v : v && typeof v === 'object'
+    ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, asLike(x)])) : v);
 function glyphNumber(record) {
     if (!GLYPHS) {
         GLYPHS = new Map();
         for (let g = G.MAX_GLYPH - 1; g >= 0; g--) GLYPHS.set(glyphKey(X.drawnGlyph(g)), g);
     }
-    return GLYPHS.get(glyphKey(record)) ?? G.GLYPH_UNEXPLORED_OFF;
+    const written = JSON.stringify(record);
+    if (!WRITTEN_GLYPHS.has(written))
+        WRITTEN_GLYPHS.set(written, GLYPHS.get(glyphKey(asLike(record))) ?? G.GLYPH_UNEXPLORED_OFF);
+    return WRITTEN_GLYPHS.get(written);
 }
 function sortKeys(v) {
     if (Array.isArray(v)) return v.map(sortKeys);
@@ -192,7 +212,14 @@ const remembered = (record) => (record.kind === 'unexplored' ? undefined
 
 // TerrainFlagState (FIELDS 9.8): every (typ, flags) pair's record.
 let TERRAIN = null;
+// Each cell's bits as written, so like cells are looked up once.
+const WRITTEN_TERRAIN = new Map();
 function terrainBits(cell) {
+    const written = JSON.stringify(cell);
+    if (!WRITTEN_TERRAIN.has(written)) WRITTEN_TERRAIN.set(written, terrainCellBits(cell));
+    return [...WRITTEN_TERRAIN.get(written)];
+}
+function terrainCellBits(cell) {
     if (!TERRAIN) {
         TERRAIN = new Map();
         for (let typ = KEYS.terrain.length - 1; typ >= 0; typ--) {
@@ -1260,6 +1287,10 @@ function restoreLights(r, global, snaps, currentId) {
 // Rebuild the game in `state` (js/gstate.js game, which NethackGame's
 // startup has reset and given the record's options) from `record`.
 export async function import_livesnap(record, state = game) {
+    WRITTEN_GLYPHS.clear();
+    WRITTEN_TERRAIN.clear();
+    const types = record.game.parts.global?.extensions?.['ai.mazesofmenace.phase2.modules.v1'];
+    GLYPH_LIKE = new Map([...(types?.objectTypes ?? []), ...(types?.monsterTypes ?? [])].map((t) => [t.key, t.like]));
     const parts = expandParts(record.game);
     const global = parts.global;
     const currentId = record.game.manifest.currentLevel;
@@ -1454,8 +1485,10 @@ async function redraw(state, p, glyphs) {
     // not on top there; the exporting game ran no such redraw.
     state.u.bc_felt = felt;
     state.level.locations.forEach((col, x) => col.forEach((loc, y) => { loc.remembered_glyph = glyphs[x][y]; }));
+    // FIELDS 14, "Drawn glyphs": a null list (the default) is a writer that
+    // did not record the drawn map, so what docrt() drew stands.
     const drawn = new Map((p?.drawnGlyphs ?? []).map((d) => [`${d.x},${d.y}`, glyphNumber(d.glyph)]));
-    for (let y = 0; y < 21; y++) {
+    for (let y = 0; y < 21 && p?.drawnGlyphs; y++) {
         for (let x = 1; x < 80; x++) {
             const want = drawn.get(`${x},${y}`)
                 ?? state.level.locations[x][y].remembered_glyph?.glyph ?? G.GLYPH_UNEXPLORED_OFF;
@@ -1467,7 +1500,8 @@ async function redraw(state, p, glyphs) {
     state.disp.botlx = true;
     await bot();
     const display = state.nhDisplay;
-    const shown = p?.messageWindow?.currentMessages?.[0];
+    // FIELDS 14: "readers join the elements with \n".
+    const shown = p?.messageWindow?.currentMessages?.join('\n');
     if (shown) {
         const rows = shown.split('\n');
         rows.forEach((row, y) => {
