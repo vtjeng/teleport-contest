@@ -826,17 +826,19 @@ function rest_other_levels(levels, state) {
         saveobjchn(level.objlist, state);
         saveobjchn(level.buriedobjlist, state);
         saveobjchn(saved.billobjs, state);
-        rest_saved_level_regions(level, saved.omoves, state.moves);
+        rest_saved_level_regions(level, saved.regionMoves ?? saved.omoves, state.moves);
         level_info(ledger, state).flags |= VISITED | LFILE_EXISTS;
-        state._savedLevels[ledger] = { ...saved, omoves: state.moves };
+        state._savedLevels[ledger] = { ...saved, regionMoves: state.moves };
     }
 }
 
 // C ref: restore.c rest_adjust_levelflags() (1314-1318), the inverse of
 // save.js save_adjust_levelflags().
-function rest_adjust_levelflags(state) {
+// `levelMoves` is svm.moves - elapsed, the level file's timestamp, for a
+// level read; bones pass svm.moves (bones_time_adjust()).
+function rest_adjust_levelflags(state, levelMoves) {
     const flags = state.level?.flags;
-    if (flags) flags.stasis_until = (flags.stasis_until ?? 0) + state.moves;
+    if (flags) flags.stasis_until = (flags.stasis_until ?? 0) + levelMoves;
 }
 
 // C ref: restore.c getlev(). The inverse of save.js
@@ -845,8 +847,8 @@ function rest_adjust_levelflags(state) {
 // rest_adjust_levelflags() (1117) and restmon()'s
 // relative_time_to_moves() calls on each pet's droptime and hungrytime
 // (355-356). Every level read in the port converts through this function.
-export function rest_level_relative_times(state) {
-    rest_adjust_levelflags(state);
+export function rest_level_relative_times(state, levelMoves = state.moves) {
+    rest_adjust_levelflags(state, levelMoves);
     shift_level_edog_times(state.level, state.moves);
 }
 
@@ -1148,7 +1150,7 @@ export async function getlev(ledger, state = game) {
     // restmonchn()'s and restobjchn()'s restmon() calls (355-356): savelev()
     // left these times relative to its turn; this read makes them absolute
     // again.
-    rest_level_relative_times(state);
+    rest_level_relative_times(state, state.moves - elapsed);
 
     // ── Restore timers and lights ──
     //
@@ -1228,7 +1230,7 @@ export async function getlev(ledger, state = game) {
     // C ref: restore.c getlev():1225 rest_regions(), after restdamage() and
     // before rest_bubbles(). savelev() wrote the region timestamp from the
     // same svm.moves it saved as omoves.
-    await printQueued(rest_regions(snapshot.omoves ?? state.moves, state,
+    await printQueued(rest_regions(snapshot.regionMoves ?? snapshot.omoves ?? state.moves, state,
         restoredRegionVisuals(state)));
 
     if (snapshot.waterlevel) restore_waterlevel(snapshot.waterlevel, state);
