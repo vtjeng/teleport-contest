@@ -724,11 +724,14 @@ export async function explode(
             else {
                 state.killer ??= { name: '', format: KILLED_BY };
                 if (olet === MON_EXPLODE) {
-                    // C explode.c:645-650. An unseen blast keeps the
-                    // caller's killer name ("gas spore's explosion") while
-                    // str says only "explosion"; otherwise the name is
-                    // restored from str unless str is the hallucinatory text.
-                    if (!generic && !strIsHallu) state.killer.name = str;
+                    // C explode.c:667-674. An unseen blast whose str is
+                    // "explosion" names that as the killer, not the
+                    // caller's "gas spore's explosion"; otherwise the name
+                    // is restored from str unless str is the hallucinatory
+                    // text.
+                    if (generic) {
+                        if (str === 'explosion') state.killer.name = str;
+                    } else if (!strIsHallu) state.killer.name = str;
                     state.killer.format = KILLED_BY_AN;
                 } else if (olet === TRAP_EXPLODE) {
                     // C explode.c:651-655 attributes a magical trap's fatal

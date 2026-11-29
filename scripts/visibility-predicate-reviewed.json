@@ -68,8 +68,8 @@
     "reason": "The two couldsee are dokick.c watchman_thief_arrest() and watchman_door_damage() written inline."
   },
   "dothrow.c throwit": {
-    "js": "cansee cansee cansee canseemon cansee",
-    "reason": "The canseemon is the canSeeMonster callback passed to mpickobj()."
+    "js": "cansee cansee cansee cansee canseemon cansee",
+    "reason": "The canseemon is the canSeeMonster callback passed to mpickobj(). The second cansee is the tethered weapon's newsym() check that f08b2abe adds to the impaired-return branch."
   },
   "explode.c scatter": {
     "js": "cansee",

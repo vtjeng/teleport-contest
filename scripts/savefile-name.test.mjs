@@ -95,7 +95,7 @@ test('set_error_savefile() and check_panic_save() name and find the panic save',
             const state = { plname };
             set_savefile_name(state);
             const result = check_panic_save(state);
-            // files.c:1349 resets gs.SAVEF to the regular name.
+            // files.c:1351 resets gs.SAVEF to the regular name.
             assert.equal(state.gs.SAVEF, savefileName(plname));
             return result;
         };
@@ -135,7 +135,11 @@ test('get_saved_games() lists this uid\'s save files by saved name, sorted', () 
 test('plname_from_file() rebuilds the store_plname_in_file() header', () => {
     assert.match(SAVE_C, /Snprintf\(hero, sizeof hero, "%s-%\.3s-%\.3s-%\.3s-%\.3s",\s*svp\.plname, gu\.urole\.filecode,\s*gu\.urace\.filecode, genders\[flags\.female\]\.filecode,\s*aligns\[1 - u\.ualign\.type\]\.filecode\);/u);
     assert.match(SAVE_C, /hero\[PL_NSIZ_PLUS - 1\] = wizard \? 'D' : discover \? 'X' : '-';/u);
-    assert.match(RESTORE_C, /if \(!name_only\)\s*\*eos\(plbuf\) = '-';/u);
+    // get_plname_from_file() restores the dash that store_plname_in_file()
+    // replaced with a NUL at the end of the name. Its -4 refusal needs a
+    // 47-byte name and plname[] holds at most 31, so a header the port
+    // rebuilds never takes it.
+    assert.match(RESTORE_C, /if \(!name_only\) \{\s*cp = eos\(plbuf\);\s*if \(cp == &plbuf\[PL_NSIZ_PLUS - 2\]\)\s*return -4;\s*\*cp = '-';\s*\}/u);
     // PL_NSIZ + 4 * (1 + 3) + 1 (global.h): 32 name bytes, four "-Xxx"
     // codes and the playmode byte.
     assert.equal(PL_NSIZ_PLUS, 49);
@@ -233,7 +237,7 @@ test('a save file being restored is not listed among the saved games', () => {
 });
 
 test('startup adds gs.SAVEF to the struct that holds shk.c\'s sale state', async () => {
-    // decl.c:720-721 start gs.sell_response at 'a' and gs.sell_how at
+    // decl.c:731-732 start gs.sell_response at 'a' and gs.sell_how at
     // SELL_NORMAL (0); shk.c sellobj() reads both for an object thrown into
     // a shop. js/jsmain.js once replaced the whole struct when it
     // initialized gs.SAVEF, which made that sale ask "Sell it?"
@@ -252,6 +256,6 @@ test('startup adds gs.SAVEF to the struct that holds shk.c\'s sale state', async
     const { game } = await import('../js/gstate.js');
     assert.equal(game.gs.sell_response, 'a');
     assert.equal(game.gs.sell_how, 0);
-    // unixmain.c:242 restore_saved_game() and files.c:1349 named the file.
+    // unixmain.c:242 restore_saved_game() and files.c:1351 named the file.
     assert.equal(game.gs.SAVEF, `save/${RECORDER_UID}Ilse`);
 });

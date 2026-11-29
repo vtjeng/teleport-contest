@@ -399,7 +399,9 @@ export async function update_topl(message, state = game, context = {}) {
         return;
     }
 
-    if (current
+    // `state._ttyToplines`: topl.c's *gt.toplines; text that show_topl()
+    // put on the line is not in it, so the next message does not append.
+    if (current && state._ttyToplines
         && !deathMessage
         && fitsOnTtyTopline(current, next, columns)) {
         rememberPendingMessage(state, `${current}  ${next}`, true);

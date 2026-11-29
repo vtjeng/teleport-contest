@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { acknowledgeTopline } from './acknowledge-topline.mjs';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { GameDisplay } from '../js/game_display.js';
@@ -1223,6 +1224,7 @@ test('unknown ceiling hider follows C movement without an attack', async () => {
         moves: ' ',
     });
     const state = game;
+    acknowledgeTopline(state);
     state.u.uprops[BLINDED] = { intrinsic: 10, extrinsic: 0, blocked: 0 };
     state.flags.safe_dog = true;
     state.flags.pickup = false;

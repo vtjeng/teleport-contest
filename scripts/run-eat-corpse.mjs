@@ -13,9 +13,9 @@
 //
 // - `lichen` is the vegan corpse. vegan() true means no conduct moves and
 //   violated_vegetarian() never runs; nonrotting_corpse() true means neither
-//   the rn2(20) rot draw at :1887 nor the rn2(7) at :1949 happens; and
+//   the rn2(20) rot draw at :1892 nor the rn2(7) at :1954 happens; and
 //   vegetarian() true fixes the message index at 0 instead of drawing rn2(5).
-// - `jackal` is the same three tests the other way, and its rn2(10) at :1988
+// - `jackal` is the same three tests the other way, and its rn2(10) at :1993
 //   lands nonzero, so the hero finds the corpse palatable and the message is
 //   an "is ..." one rather than a "tastes ..." one.
 // - `monkJackal` is the Monk, whose violated_vegetarian() arm prints "You feel
@@ -27,14 +27,14 @@
 //   one index a vegetarian corpse would have taken without drawing.
 // - `orcGoblin` is an orcish hero eating an orc: your_race() is true, so only
 //   CANNIBAL_ALLOWED() keeps maybe_cannibal() from charging the penalty.
-// - `kobold` is the poisonous corpse. eat.c:1928's rn2(5) lands nonzero, and
+// - `kobold` is the poisonous corpse. eat.c:1933's rn2(5) lands nonzero, and
 //   the Barbarian's role.c intrinsic poison resistance takes the arm that
 //   prints "You seem unaffected by the poison." The sibling arm, attrib.c
 //   poison_strdmg(), belongs to a hero who does not resist poison; the
 //   recipes under recipes/attrib.c/ own both sides of that test.
 // - The two `rotted` cases wait 34 turns between the kill and the meal, which
 //   is enough that (moves - age) / (10 + rn2(20)) is at least 1 for every
-//   draw. That makes `rotted < 1` false in the palatability test at :1989, so
+//   draw. That makes `rotted < 1` false in the palatability test at :1994, so
 //   the extra rn2(rotted + 1) is reachable: 7331780 draws it, and 7331404 is
 //   the contrast where rn2(10) is 0 and short-circuits above it.
 

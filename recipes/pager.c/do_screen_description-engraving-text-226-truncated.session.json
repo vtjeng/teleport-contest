@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "comment": "pager.c do_screen_description() (1609-1624) and add_quoted_engraving(): the farlook suffix is built in the 256-byte temp_buf, which holds \" (engraving\" (11 characters), then \" with remembered text: \\\"<text>\\\"\" (25 characters and the text) capped at BUFSZ - 1 = 255 characters. From 219 characters of text the \")\" no longer fits; f08b2abe (397020147, BUFSZ - 2 room test) cuts temp_buf so the \")\" fits, where 5.0.0 overflowed (and aborted on macOS). A gnomish Healer steps east off the up staircase, writes a 226-character text in the dust in three parts (tty getlin() takes at most 80 characters), steps back onto the stairs and farlooks with ;, moves the cursor onto the engraving with l and picks it with ., and do_look() prints the cut description.",
+  "segments": [
+    {
+      "seed": 73195530,
+      "datetime": "20330222161500",
+      "nethackrc": "OPTIONS=name:Rosamund,role:Healer,race:gnome,gender:female,align:neutral\nOPTIONS=!autopickup,!tutorial,!legacy,!tips,pettype:none\n",
+      "moves": "lE-\nsphinx of black quartz judge my vow sphinx of black quartz judge my vow sphinx o\n\u001b\u001bE-y\nf black quartz judge my vow sphinx of black quartz judge my vow sphinx of blackz\n\u001b\u001bE-y\nquartz judge my vow sphinx of black quartz judge my vow sphinx ofz\n\u001b\u001bh;l.\u001b",
+      "tzOffset": 0,
+      "configfile_path": "/tmp/nhrc/recipes/pager.c/do_screen_description-engraving-text-226-truncated/.nethackrc"
+    }
+  ]
+}

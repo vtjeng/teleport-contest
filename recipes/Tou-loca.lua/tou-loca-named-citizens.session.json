@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "comment": "dat/Tou-loca.lua (f08b2abe): a debug-mode Tourist level-teleports to her quest locate level (Ankh-Morpork) by its partial name \"loca\" (dungeon.c find_level_substr()) and searches; the level draws the ten percent(10) named citizens the new Tou-loca.lua adds.",
+  "segments": [
+    {
+      "seed": 4490071,
+      "datetime": "20261129201500",
+      "tzOffset": 0,
+      "configfile_path": "/tmp/nhrc/recipes/Tou-loca.lua/tou-loca-named-citizens/.nethackrc",
+      "nethackrc": "OPTIONS=name:Twoflower,role:Tourist,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!acoustics,pettype:none,!tips\n",
+      "moves": "\u0016loca\n 10s"
+    }
+  ]
+}

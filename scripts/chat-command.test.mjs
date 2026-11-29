@@ -155,7 +155,7 @@ test('is_silent answers the species msound', () => {
     assert.equal(is_silent(catalog.mons[M.PM_JACKAL]), false);
     // monsters.h:3452 gives the wizard role monster MS_HUMANOID, which is 25.
     // An unpolymorphed hero's youmonst.data is her role monster, which is why
-    // no ordinary hero takes the guard at sounds.c:1261.
+    // no ordinary hero takes the guard at sounds.c:1265.
     assert.equal(catalog.mons[M.PM_WIZARD].msound, 25);
     assert.equal(is_silent(catalog.mons[M.PM_WIZARD]), false);
 });
@@ -177,7 +177,7 @@ test('vobj_at answers the head of the floor pile', async () => {
     assert.equal(vobj_at(state.u.ux + 1, state.u.uy, state), east);
 });
 
-// sounds.c:1355-1362, transcribed from the C array in its own order. The
+// sounds.c:1357-1364, transcribed from the C array in its own order. The
 // matrix behind this file has no hallucination case -- hallucination is not an
 // rc conduct -- so nothing else checks the table, the bound, or the clamp.
 const WALL_REPLIES = [
@@ -207,7 +207,7 @@ test('a hallucinating hero hears the wall out of an eight-row table',
             const before = getRngLog().length;
             assert.equal(await dotalk(state), ECMD_OK);
 
-            // sounds.c:1364. The reply is the arm's only draw, and its bound
+            // sounds.c:1366. The reply is the arm's only draw, and its bound
             // is what decides how often the clamp fires.
             const drawn = getRngLog().slice(before);
             assert.equal(drawn.length, 1, `attempt ${attempt}`);
@@ -216,7 +216,7 @@ test('a hallucinating hero hears the wall out of an eight-row table',
             const roll = Number(result);
             rolled.add(roll);
 
-            // sounds.c:1365-1366 clamps a roll past the end onto the last
+            // sounds.c:1368-1369 clamps a roll past the end onto the last
             // row, so rolls 7, 8 and 9 all say the same thing.
             assert.equal(
                 toplines(state),
@@ -229,7 +229,7 @@ test('a hallucinating hero hears the wall out of an eight-row table',
             [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]);
     });
 
-// sounds.c:1336-1339. The statue arm's second draw site: a hallucinating hero
+// sounds.c:1338-1341. The statue arm's second draw site: a hallucinating hero
 // cannot tell what she is looking at, so the line names a random monster
 // instead. rndmonnam() draws on the display stream, which the recorder's core
 // log does not carry, so only the printed line shows it happened.
@@ -258,7 +258,7 @@ test('a hallucinating hero cannot tell a statue from a monster', async () => {
 test('a swallowed hero cannot be heard outside', async () => {
     const state = await chatterOnTurnOne();
     state.u.uswallow = 1;
-    // sounds.c:1269-1272.
+    // sounds.c:1274-1277.
     assert.equal(await dotalk(state), ECMD_OK);
     assert.equal(toplines(state), "They won't hear you out there.");
 });
@@ -267,7 +267,7 @@ test('an underwater hero is unintelligible', async () => {
     const state = await chatterOnTurnOne();
     // youprop.h:279 defines Underwater as u.uinwater alone.
     state.u.uinwater = 1;
-    // sounds.c:1273-1276, whose Your() prefix pline.c:377 spells "Your ".
+    // sounds.c:1278-1281, whose Your() prefix pline.c:377 spells "Your ".
     assert.equal(await dotalk(state), ECMD_OK);
     assert.equal(toplines(state),
         'Your speech is unintelligible underwater.');
@@ -277,7 +277,7 @@ test('a strangled hero is choking, not talking', async () => {
     const state = await chatterOnTurnOne();
     // youprop.h:110 defines Strangled as the intrinsic alone.
     state.u.uprops[STRANGLED].intrinsic = 1;
-    // sounds.c:1265-1268, whose You_cant() prefix pline.c:406 spells
+    // sounds.c:1270-1273, whose You_cant() prefix pline.c:406 spells
     // "You can't ". The two spaces after the period are C's.
     assert.equal(await dotalk(state), ECMD_OK);
     assert.equal(toplines(state), "You can't speak.  You're choking!");
@@ -285,12 +285,12 @@ test('a strangled hero is choking, not talking', async () => {
 
 test('a silent form cannot speak at all', async () => {
     const state = await chatterOnTurnOne();
-    // polyself.c writes youmonst.data; sounds.c:1261 reads it through
+    // polyself.c writes youmonst.data; sounds.c:1265 reads it through
     // mondata.h is_silent(). An acid blob is the guard's own case: it makes
     // no sound, so the arm runs before Strangled is even consulted.
     state.youmonst.data = state.mons[M.PM_ACID_BLOB];
     state.u.uprops[STRANGLED].intrinsic = 1;
-    // sounds.c:1261-1264. do_name.c pmname() falls back to the neutral name
+    // sounds.c:1265-1269. do_name.c pmname() falls back to the neutral name
     // because monsters.h gives the acid blob no gendered ones, and
     // objnam.c an() prefixes "an" before a vowel.
     assert.equal(await dotalk(state), ECMD_OK);
@@ -311,7 +311,7 @@ test('chatting on a shop square quotes its floor merchandise', async () => {
     assert.ok(stock, 'the hero is not standing on shop merchandise');
     assert.equal(stock, vobj_at(state.u.ux, state.u.uy, state));
 
-    // sounds.c:1279-1290 hands that object to shk.c price_quote(); with one
+    // sounds.c:1282-1291 hands that object to shk.c price_quote(); with one
     // charged potion the shopkeeper speaks the single-item quote directly.
     await dotalk(state);
     assert.match(toplines(state), /clear potion, price 7 zorkmids/u);
@@ -319,7 +319,7 @@ test('chatting on a shop square quotes its floor merchandise', async () => {
 
 test('chatting over no-charge shop goods speaks the source quote', async () => {
     // The generated potion shop recipe reaches price_quote(); marking its stock
-    // no-charge selects shk.c:5443-5448's single-item verbalize(buf) branch.
+    // no-charge selects shk.c:5530-5534's single-item verbalize(buf) branch.
     const [segment] = loadShopFloorPricingRecipe().segments;
     await runSegment(segment);
     const state = game;
@@ -340,12 +340,12 @@ test('shop_object skips gold and needs a willing shopkeeper', async () => {
     const stock = shop_object(ux, uy, state);
     assert.ok(stock);
 
-    // shk.c:5397-5399 walks past every COIN_CLASS object, so gold lying on
+    // shk.c:5477-5479 walks past every COIN_CLASS object, so gold lying on
     // top of the stock does not turn the quote into a quote for the gold.
     const gold = { oclass: COIN_CLASS, otyp: stock.otyp, nexthere: stock };
     state.level.objects[ux][uy] = gold;
     assert.equal(shop_object(ux, uy, state), stock);
-    // A square holding nothing but gold leaves otmp null, which shk.c:5400
+    // A square holding nothing but gold leaves otmp null, which shk.c:5481-5483
     // answers 0 for.
     gold.nexthere = null;
     assert.equal(shop_object(ux, uy, state), null);
@@ -359,7 +359,7 @@ test('shop_object skips gold and needs a willing shopkeeper', async () => {
     shkp.mpeaceful = 1;
     assert.equal(shop_object(ux, uy, state), stock);
 
-    // shk.c:58 muteshk() over monst.h:251 helpless(): asleep or immobile
+    // shk.c:58 muteshk() over monst.h:262 helpless(): asleep or immobile
     // shopkeepers are mute.
     shkp.msleeping = 1;
     assert.equal(shop_object(ux, uy, state), null);
@@ -379,8 +379,8 @@ test('shop_object skips gold and needs a willing shopkeeper', async () => {
     assert.equal(shop_object(ux, uy, state), stock);
     shkp.data = speaks;
 
-    // shk.c:5390-5392's early return has no case of its own here, and cannot
-    // have one: costly_spot() at :5400 calls shop_keeper() and inhishop() over
+    // shk.c:5474-5475's early return has no case of its own here, and cannot
+    // have one: costly_spot() at :5481 calls shop_keeper() and inhishop() over
     // the same square and the same resident, so it answers false for every
     // state the early return catches. C keeps the pair as a fast path, and the
     // port keeps it for the same reason.
@@ -399,9 +399,9 @@ test('a mounted hero chats to herself or to the steed',
             moves: `.${RIDE_COMMAND}${toPony}#chat\n${chatDir}`,
         });
 
-        // sounds.c:1297 is `u.usteed && u.dz > 0`, so a rider who answers the
+        // sounds.c:1299 is `u.usteed && u.dz > 0`, so a rider who answers the
         // prompt with the self key has u.dz at 0 and reaches the self arm at
-        // :1310 exactly as an unmounted hero does. This is the case that
+        // :1312 exactly as an unmounted hero does. This is the case that
         // separates `> 0` from `>= 0`.
         let boundary = null;
         await runSegment(mounted('.'),
@@ -411,8 +411,8 @@ test('a mounted hero chats to herself or to the steed',
         assert.equal(toplines(game),
             'Talking to yourself is a bad habit for a dungeoneer.');
 
-        // A live steed reaches domonnoise() at :1302; a helpless one instead
-        // gets the notice at :1299 and still spends the timed turn.
+        // A live steed reaches domonnoise() at :1304; a helpless one instead
+        // gets the notice at :1301 and still spends the timed turn.
         await runSegment(mounted('>'),
             { onBoundary: (error) => { boundary = error; } });
         assert.equal(boundary, null);
@@ -425,8 +425,8 @@ test('a helpless steed does not notice downward chat', async () => {
     await runSegment({ ...ride, moves: `.${RIDE_COMMAND}${toPony[0]}` });
     assert.ok(game.u.usteed, 'the hero did not mount');
 
-    // sounds.c:1298-1300 takes this branch when helpless() is true, even
-    // though the ordinary steed sound path at :1302 is skipped.
+    // sounds.c:1300-1302 takes this branch when helpless() is true, even
+    // though the ordinary steed sound path at :1304 is skipped.
     game.u.usteed.msleeping = true;
     quiet(game);
     cmdq_add_key(CQ_CANNED, '>'.charCodeAt(0), game);
@@ -476,9 +476,9 @@ test('chatting at a monster reaches domonnoise() MS_BARK', async () => {
         ].join('\n'),
         moves: ` #chat\n${key}`,
     }, { onBoundary: (error) => { boundary = error; } });
-    // sounds.c:1374-1377 lets a detected monster through to the naming arms
-    // and finally to domonnoise() at :1408. The tame little dog's ordinary
-    // MS_BARK branch at :837-854 prints its source message and spends time.
+    // sounds.c:1376-1379 lets a detected monster through to the naming arms
+    // and finally to domonnoise() at :1410. The tame little dog's ordinary
+    // MS_BARK branch at :839-856 prints its source message and spends time.
     assert.equal(boundary, null);
     assert.equal(toplines(game), 'The little dog barks.');
 });

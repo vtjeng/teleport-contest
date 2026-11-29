@@ -1,0 +1,22 @@
+{
+  "version": 5,
+  "comment": "restore.c getlev()/dorecover() and find_lev_obj(): a debug-mode Tourist level-teleports into a Dlvl 4 general store, drops her food rations, declines to sell them and saves; the next segment restores and looks here. f08b2abe runs set_residency() before find_lev_obj(), so the rations stay \"no charge\"; 5.0.0 found no shopkeeper and made them shop goods.",
+  "segments": [
+    {
+      "seed": 4420002,
+      "datetime": "20261129181500",
+      "tzOffset": 0,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/no-charge-kept-across-save/.nethackrc",
+      "nethackrc": "OPTIONS=name:Keeper,role:Tourist,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!acoustics,pettype:none,!tips\n",
+      "moves": " \u00164\n  db nSy"
+    },
+    {
+      "seed": 4420003,
+      "datetime": "20261129191500",
+      "tzOffset": 0,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/no-charge-kept-across-save/.nethackrc",
+      "nethackrc": "OPTIONS=name:Keeper,role:Tourist,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!acoustics,pettype:none,!tips\n",
+      "moves": "  : "
+    }
+  ]
+}

@@ -144,9 +144,10 @@ const ROOM_SLOT_WRITES = {
         'oldToNew[g.level.rooms[i].roomnoidx] = i;',
         'g.level.rooms[i].roomnoidx = i;',
     ],
-    // rest_room(): each subroom slot it restores or skips.
+    // rest_room(): a saved subroom's roomnoidx names the slot it goes back
+    // to (mkroom.c sidx = tmproom.roomnoidx - (MAXNROFROOMS + 1)).
     'mkroom.js': [
-        'state.subrooms[advanced].roomnoidx = MAXNROFROOMS + 1 + advanced;',
+        'let sidx = tmproom.roomnoidx - (MAXNROFROOMS + 1);',
     ],
 };
 

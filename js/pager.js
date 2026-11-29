@@ -161,7 +161,6 @@ import {
 } from './display.js';
 import { DATA_BASE_ENTRIES } from './data_base_data.js';
 import { engr_at } from './engrave.js';
-import { NH_abort } from './end.js';
 import { fruit_from_name, makeplural, makesingular } from './fruit.js';
 import {
     LOOK_ONCE, LOOK_QUICK, LOOK_VERBOSE, coord_desc, getpos,
@@ -1069,9 +1068,11 @@ export async function look_engrs(nearby, state = game) {
             let glyph = glyph_at(x, y, state);
             const symbol = glyph_is_cmap(glyph)
                 ? glyph_to_cmap(glyph) : null;
+            // pager.c obscbuf: kept apart so that cutting the engraving
+            // text cannot cut the encoded glyph in half
+            let obscbuf = '';
             if (!isCmapEngraving(symbol) && symbol !== S_grave) {
-                description += `, obscured by ${encglyph(glyph, state)}`;
-                description = description.slice(0, BUFSZ - 1);
+                obscbuf = `, obscured by ${encglyph(glyph, state)}`;
                 glyph = headstone
                     ? cmap_to_glyph(S_grave, state)
                     : engraving_to_glyph(engraving, state);
@@ -1090,8 +1091,8 @@ export async function look_engrs(nearby, state = game) {
                 prefix = prefix.padStart(mode === GPCOORDS_MAP ? 8 : 12);
             const outbuf = `${prefix}  ${encglyph(glyph, state)} `;
             /* guard against potential overflow */
-            description = description.slice(0, BUFSZ - 1 - outbuf.length);
-            lines.push(ttyPutmixedLine(outbuf + description, state));
+            description = description.slice(0, BUFSZ - 1 - outbuf.length - obscbuf.length);
+            lines.push(ttyPutmixedLine(outbuf + description + obscbuf, state));
         }
     }
     if (lines.length) {
@@ -1714,31 +1715,17 @@ export function do_screen_description(cc, looked, sym, state = game) {
         // detail, then appends only when that retained value is nonempty.
         if (detail !== '') firstmatch = detail;
         if (firstmatch) {
-            // pager.c 1611-1613 builds this in the BUFSZ-byte temp_buf:
-            // Sprintf(" (%s", *firstmatch), add_quoted_engraving(), then
-            // Strcat(temp_buf, ")"). add_quoted_engraving() can leave
-            // BUFSZ - 1 characters there, for a remembered text of 219 or
-            // more characters (221 on a headstone), and then the ")" and its
-            // NUL do not fit. The judge's recordings come from macOS, whose
-            // checked sprintf() and strcat() (__sprintf_chk, __strcat_chk)
-            // call abort() when the destination is too small, so the process
-            // ends there with nothing printed; a Linux build overflows and
-            // carries on. Every caller passes `aborted` to end.js NH_abort();
-            // scripts/pager-engraving-look-abort.test.mjs pins the boundary
-            // and checks the callers, and the macOS recording
-            // recordings/pager.c/do_screen_description-engraving-text-226-aborts
-            // ends a segment at getpos.js auto_describe().
-            let tempBuf = ` (${firstmatch}`;
-            if (tempBuf.length > BUFSZ - 1)
-                return { found, out, firstmatch, aborted: true };
+            // pager.c 1611-1624 builds this in the BUFSZ-byte temp_buf. A
+            // long engraving can fill it; it is cut to leave room for ')'
+            // within what out_str can still take.
+            let tempBuf = ` (${firstmatch}`.slice(0, BUFSZ - 1);
             tempBuf = add_quoted_engraving(
                 cc.x, cc.y, tempBuf, false, state,
             );
-            if (tempBuf.length + 1 > BUFSZ - 1)
-                return { found, out, firstmatch, aborted: true };
+            const room = BUFSZ - 2 - out.length;
+            if (tempBuf.length > room) tempBuf = tempBuf.slice(0, Math.max(room, 0));
             tempBuf += ')';
-            const room = BUFSZ - 1 - out.length;
-            if (room > 0) out += tempBuf.slice(0, room);
+            out += tempBuf.slice(0, Math.max(BUFSZ - out.length - 1, 0));
             found = 1;
         }
         if (info.monbuf) {
@@ -2030,7 +2017,6 @@ export async function do_look(mode, clickCc = null, state = game) {
             const description = do_screen_description(
                 { x: 0, y: 0 }, false, sym, state,
             );
-            if (description.aborted) await NH_abort(state);
             if (description.found) {
                 // The typed symbol is a plain byte, not an encglyph()
                 // sequence, so decode_mixed() drops a typed backslash.
@@ -2101,7 +2087,6 @@ export async function do_look(mode, clickCc = null, state = game) {
             }
 
             const description = do_screen_description(cc, true, 0, state);
-            if (description.aborted) await NH_abort(state);
             const lookedCell = tty_map_cell_at(cc.x, cc.y, state);
             const lookedGlyph = glyph_at(cc.x, cc.y, state);
             // pager.c do_look() 1920-1923 shows every explanation with

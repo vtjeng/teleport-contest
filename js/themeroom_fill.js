@@ -1271,18 +1271,20 @@ const MASSACRE_SPECIES = Object.freeze([
     PM_ARCHEOLOGIST,
 ]);
 
+// sp_lev.c lspo_object() gives a corpse named by a montype's male or female
+// name that gender's flag.
+const MASSACRE_GENDER = { 18: { female: true }, 19: { male: true },
+    23: { female: true }, 24: { male: true } };
+
 function fillMassacre(room, _difficulty, env) {
-    let species = MASSACRE_SPECIES[
-        env.random.rn2(MASSACRE_SPECIES.length)
-    ];
+    let idx = env.random.rn2(MASSACRE_SPECIES.length);
     const corpseCount = rollLuaDice(5, 5, env.random);
     return sequenceThemeroomSteps(corpseCount, () => {
-        if (env.random.rn2(100) < 10) {
-            species = MASSACRE_SPECIES[
-                env.random.rn2(MASSACRE_SPECIES.length)
-            ];
-        }
-        return createObject({ id: CORPSE, corpsenm: species }, room, env);
+        if (env.random.rn2(100) < 10)
+            idx = env.random.rn2(MASSACRE_SPECIES.length);
+        return createObject({
+            id: CORPSE, corpsenm: MASSACRE_SPECIES[idx], ...MASSACRE_GENDER[idx],
+        }, room, env);
     });
 }
 

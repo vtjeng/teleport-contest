@@ -384,7 +384,9 @@ test('detect.c monster_detect pins the complete live, return and display order',
     assert.match(MONSTER_DETECT_C,
         /for \(mtmp = fmon; mtmp; mtmp = mtmp->nmon\)/u);
     assert.match(MONSTER_DETECT_C,
-        /if \(DEADMONSTER\(mtmp\) \|\| \(mtmp->isgd && !mtmp->mx\)\)\s*continue;/u);
+        // f08b2abe spells 5.0.0's `(mtmp->isgd && !mtmp->mx)` as
+        // PARKEDMONSTER(mtmp), which monst.h:224 defines as the same test.
+        /if \(DEADMONSTER\(mtmp\) \|\| PARKEDMONSTER\(mtmp\)\)\s*continue;/u);
     assert.match(MONSTER_DETECT_C,
         /if \(!mcnt\) \{[\s\S]*?if \(otmp\)[\s\S]*?strange_feeling\([\s\S]*?return 1;/u);
     assert.match(MONSTER_DETECT_C,

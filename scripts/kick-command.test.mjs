@@ -202,13 +202,13 @@ test('the matrix separates the three terms of kick_dumb()\'s test', () => {
 });
 
 test('kicking empty floor prints one line and spends the turn', async () => {
-    // dokick.c:1251, kick_nondoor()'s final else, through kick_dumb():868.
+    // dokick.c:1253, kick_nondoor()'s final else, through kick_dumb():868.
     const before = await replay(MONK(), '');
     const after = await replay(MONK(), `${KICK}h`);
     assert.equal(after.boundary, null);
     assert.equal(after.ttyToplines, 'You kick at empty space.');
     assert.equal(after.turns, before.turns + 1);
-    assert.equal(lineOf(DOKICK_C, 1251), 'kick_dumb(x, y);');
+    assert.equal(lineOf(DOKICK_C, 1253), 'kick_dumb(x, y);');
 });
 
 // The draws one kick turn made, in order. Everything before the launch's own
@@ -263,7 +263,7 @@ test('the strain arm wounds a leg and the ordinary arm does not', async () => {
 });
 
 test('a floor-object kick reaches kick_object and spends the turn', async () => {
-    // dokick.c:1452-1463 dispatches this floor pile to kick_object; its true
+    // dokick.c:1454-1465 dispatches this floor pile to kick_object; its true
     // result owns the action instead of falling through to kick_ouch.
     const base = await replay(OBJECT_PILE(), '');
     const target = { x: game.u.ux - 1, y: game.u.uy - 1 };
@@ -279,7 +279,7 @@ test('a floor-object kick reaches kick_object and spends the turn', async () => 
 });
 
 test('kicking a monster spends the turn and reports the kick', async () => {
-    // dokick.c:1374-1378 routes an adjacent monster through
+    // dokick.c:1376-1380 routes an adjacent monster through
     // maybe_kick_monster() and kick_monster(). The grid bug in this source
     // case takes the ordinary kick path and remains alive after the blow.
     const base = await replay(MONK(), '');
@@ -290,16 +290,16 @@ test('kicking a monster spends the turn and reports the kick', async () => {
 });
 
 test('a levitating monster kick uses dokick() recoil', async () => {
-    // dokick.c:1428-1440 saves the target form, then derives a positive recoil
+    // dokick.c:1430-1442 saves the target form, then derives a positive recoil
     // range from that form's cwt and calls hurtle(). This C-first recipe puts
     // a goblin southeast of the Wizard at (1,1), with the northwest brace
     // square off-map; its recorded hurtle_step starts with rnd(3)=1.
     assert.equal(
-        lineOf(DOKICK_C, 1428),
+        lineOf(DOKICK_C, 1430),
         'if ((Is_airlevel(&u.uz) || Levitation) && svc.context.move) {',
     );
     assert.equal(
-        lineOf(DOKICK_C, 1439),
+        lineOf(DOKICK_C, 1441),
         'hurtle(-u.dx, -u.dy, range, TRUE);',
     );
     const base = await replay(DOKICK_RECOIL, '');
@@ -313,10 +313,10 @@ test('a levitating monster kick uses dokick() recoil', async () => {
 });
 
 test('kicking a wall hurts and spends the turn', async () => {
-    // dokick.c:1242-1249 dispatches a wall to kick_ouch(), whose calls at
+    // dokick.c:1244-1251 dispatches a wall to kick_ouch(), whose calls at
     // :886-903 print, exercise both attributes, and then roll and apply the
     // physical injury in this order.
-    assert.equal(lineOf(DOKICK_C, 1248), 'kick_ouch(x, y, "");');
+    assert.equal(lineOf(DOKICK_C, 1250), 'kick_ouch(x, y, "");');
     assert.equal(lineOf(DOKICK_C, 886),
         'pline("Ouch!  That hurts!");');
     assert.equal(lineOf(DOKICK_C, 887), 'exercise(A_DEX, FALSE);');
@@ -356,22 +356,22 @@ test('kickstr describes the C terrain choices', () => {
 });
 
 test('legs_in_no_shape preserves do.c side and steed wording', async () => {
-    // do.c:2408-2423. These source lines pin the helper's complete branch,
+    // do.c:2427-2442. These source lines pin the helper's complete branch,
     // including its by_steed test, EWounded_legs mask, pluralizer and nested
     // side selection. The helper itself has no random calls.
-    assert.equal(lineOf(DO_C, 2408),
+    assert.equal(lineOf(DO_C, 2427),
         'legs_in_no_shape(const char *for_what, /* jumping, kicking, riding */');
-    assert.equal(lineOf(DO_C, 2409), 'boolean by_steed)');
-    assert.equal(lineOf(DO_C, 2411), 'if (by_steed && u.usteed) {');
-    assert.equal(lineOf(DO_C, 2412),
+    assert.equal(lineOf(DO_C, 2428), 'boolean by_steed)');
+    assert.equal(lineOf(DO_C, 2430), 'if (by_steed && u.usteed) {');
+    assert.equal(lineOf(DO_C, 2431),
         'pline("%s is in no shape for %s.", Monnam(u.usteed), for_what);');
-    assert.equal(lineOf(DO_C, 2414),
+    assert.equal(lineOf(DO_C, 2433),
         'long wl = (EWounded_legs & BOTH_SIDES);');
-    assert.equal(lineOf(DO_C, 2417), 'if (wl == BOTH_SIDES)');
-    assert.equal(lineOf(DO_C, 2418), 'bp = makeplural(bp);');
-    assert.equal(lineOf(DO_C, 2420),
+    assert.equal(lineOf(DO_C, 2436), 'if (wl == BOTH_SIDES)');
+    assert.equal(lineOf(DO_C, 2437), 'bp = makeplural(bp);');
+    assert.equal(lineOf(DO_C, 2439),
         '(wl == LEFT_SIDE) ? "left " : (wl == RIGHT_SIDE) ? "right " : "",');
-    assert.equal(lineOf(DO_C, 2421),
+    assert.equal(lineOf(DO_C, 2440),
         'bp, (wl == BOTH_SIDES) ? "are" : "is", for_what);');
 
     // Seed 6600001 is a normal human Monk start, so body_part(LEG) is the
@@ -418,16 +418,16 @@ test('sixteen points of Dexterity are enough to skip the rn2(3)',
 });
 
 test('a strained muscle reports the next kick as impossible', async () => {
-    // dokick.c:1279-1281, the Wounded_legs guard, reached from the state the
+    // dokick.c:1281-1283, the Wounded_legs guard, reached from the state the
     // strain arm left behind. This is the only guard a replay can reach
     // without polymorphing the hero or loading her down.
-    assert.equal(lineOf(DOKICK_C, 1279), '} else if (Wounded_legs) {');
-    assert.equal(lineOf(DOKICK_C, 1280),
+    assert.equal(lineOf(DOKICK_C, 1281), '} else if (Wounded_legs) {');
+    assert.equal(lineOf(DOKICK_C, 1282),
         'legs_in_no_shape("kicking", FALSE);');
-    assert.equal(lineOf(DOKICK_C, 1281), 'no_kick = TRUE;');
-    assert.equal(lineOf(DOKICK_C, 1314),
+    assert.equal(lineOf(DOKICK_C, 1283), 'no_kick = TRUE;');
+    assert.equal(lineOf(DOKICK_C, 1316),
         'display_nhwindow(WIN_MESSAGE, TRUE); /* --More-- */');
-    assert.equal(lineOf(DOKICK_C, 1315), 'return ECMD_FAIL;');
+    assert.equal(lineOf(DOKICK_C, 1317), 'return ECMD_FAIL;');
     const first = await replay(segmentFor('strain'), `${KICK}h`);
     assert.equal(first.ttyToplines, 'Dumb move!  You strain a muscle.');
     // The final space dismisses the guard's source-owned WIN_MESSAGE More
@@ -444,7 +444,7 @@ test('a strained muscle reports the next kick as impossible', async () => {
 });
 
 test('kicking the staircase the hero stepped off hurts', async () => {
-    // dokick.c:1242-1249. The hero starts on the up staircase, so one step
+    // dokick.c:1244-1251. The hero starts on the up staircase, so one step
     // west and a kick east is the shortest way to reach that arm. LA_UP is
     // what sends it to kick_ouch() instead of kick_dumb().
     const base = await replay(MONK(), '');
@@ -461,18 +461,18 @@ test('kicking the staircase the hero stepped off hurts', async () => {
 
 test('a kicked square is remembered, and every later command forgets it',
     async () => {
-    // dokick.c:1325 writes gk.kickedloc, monmove.c m_avoid_kicked_loc() reads
+    // dokick.c:1327 writes gk.kickedloc, monmove.c m_avoid_kicked_loc() reads
     // it, and two sites clear it. This is the only state the kick leaves
     // behind that no screen reports.
     assert.equal(
         lineOf(HACK_C, 2708), 'gk.kickedloc.x = 0, gk.kickedloc.y = 0;',
     );
-    assert.equal(lineOf(CMD_C, 3821), 'if (func != dokick) {');
+    assert.equal(lineOf(CMD_C, 3837), 'if (func != dokick) {');
 
     const kick = await replay(VALKYRIE(), `${KICK}h`);
     assert.deepEqual(kick.kickedloc, { x: game.u.ux - 1, y: game.u.uy });
 
-    // cmd.c rhack():3821, reached through the search arm.
+    // cmd.c rhack():3837, reached through the search arm.
     const searched = await replay(VALKYRIE(), `${KICK}h${SEARCH}`);
     assert.deepEqual(searched.kickedloc, { x: 0, y: 0 });
 
@@ -486,9 +486,9 @@ test('a kicked square is remembered, and every later command forgets it',
     assert.equal(prompted.ttyToplines, 'You kick at empty space.');
     assert.deepEqual(prompted.kickedloc, { x: 0, y: 0 });
 
-    // cmd.c:3821 once more, this time through an arm whose handler answers a
+    // cmd.c:3837 once more, this time through an arm whose handler answers a
     // boolean rather than an ECMD code. invent.c look_here() returns
-    // ECMD_TIME only for a blind hero (invent.c:4160, :4248, :4314), and
+    // ECMD_TIME only for a blind hero (invent.c:4207, :4296, :4366), and
     // nothing ported writes u.uprops[BLINDED] yet, so the timeout is set on
     // the replayed game rather than earned in it. 100 is any nonzero
     // remaining timeout; the value never counts down here.
@@ -506,7 +506,7 @@ test('a kicked square is remembered, and every later command forgets it',
 });
 
 test('a direction prompt answering nothing spends no turn', async () => {
-    // dokick.c:1318-1321, both cancels. ESC leaves getdir() at 0; '.' writes
+    // dokick.c:1320-1323, both cancels. ESC leaves getdir() at 0; '.' writes
     // <0,0,0> and dokick() tests u.dx and u.dy itself.
     const base = await replay(MONK(), '');
     for (const answer of ['\x1b', '.']) {
@@ -521,13 +521,13 @@ test('a direction prompt answering nothing spends no turn', async () => {
 
 test('the kick wakes the neighbourhood before it examines the square',
     async () => {
-    // dokick.c:1383-1384 run above all five target tests, so an arm refused
+    // dokick.c:1385-1386 run above all five target tests, so an arm refused
     // below them has still paid for both. mon.c wake_nearby() is the reason
     // the radius grows with experience level.
-    assert.equal(lineOf(DOKICK_C, 1383), 'wake_nearby(FALSE);');
-    assert.equal(lineOf(DOKICK_C, 1384), 'u_wipe_engr(2);');
+    assert.equal(lineOf(DOKICK_C, 1385), 'wake_nearby(FALSE);');
+    assert.equal(lineOf(DOKICK_C, 1386), 'u_wipe_engr(2);');
     assert.equal(
-        lineOf(MON_C, 4369),
+        lineOf(MON_C, 4386),
         'wake_nearto_core(u.ux, u.uy, u.ulevel * 20, petcall);',
     );
 
@@ -640,20 +640,20 @@ test('kicking an open door falls through to kick_dumb', async () => {
 });
 
 test('avrg_attrib is computed before the door kick', async () => {
-    // dokick.c:1327-1331. The average of ACURRSTR, ACURR(A_DEX), and
+    // dokick.c:1329-1333. The average of ACURRSTR, ACURR(A_DEX), and
     // ACURR(A_CON) determines whether the kick succeeds. When avrg_attrib
     // is very high (e.g. kicking boots set it to 99), the hero always
     // succeeds and the success branch is reached.
     assert.equal(
-        lineOf(DOKICK_C, 1328),
+        lineOf(DOKICK_C, 1330),
         'if (uarmf && uarmf->otyp == KICKING_BOOTS)',
     );
-    assert.equal(lineOf(DOKICK_C, 1329), 'avrg_attrib = 99;');
+    assert.equal(lineOf(DOKICK_C, 1331), 'avrg_attrib = 99;');
 });
 
 // --- kick_door() success branch (dokick.c:931-958) ---
 
-// Set kicking boots on the hero so avrg_attrib becomes 99 (dokick.c:1328-1329),
+// Set kicking boots on the hero so avrg_attrib becomes 99 (dokick.c:1330-1331),
 // which guarantees that rnl(35) < avrg_attrib always holds and the success
 // branch at :929-930 is entered. `game.uarmf` is the slot setworn() writes
 // (worn.js, `{ mask: W_ARMF, field: 'uarmf' }`) and the one martial() and
@@ -674,7 +674,7 @@ async function drawsOf(keys) {
 }
 
 test('kicking boots break a door that a feeble hero could not', async () => {
-    // dokick.c:1328-1329 and :929-930. With kicking boots avrg_attrib is 99,
+    // dokick.c:1330-1331 and :929-930. With kicking boots avrg_attrib is 99,
     // so rnl(35) < 99 + ACURR(A_DEX) holds for every draw and the success
     // branch runs whatever the hero's attributes are. Without them the average
     // of ACURRSTR, ACURR(A_DEX) and ACURR(A_CON) decides, and 3 in every
@@ -830,7 +830,7 @@ test('a trapped door clears its mask and reaches b_trapped before redraw',
     assert.ok(game.u.uhp < hp); // b_trapped's source explosion inflicts damage.
 });
 
-// dokick.c:1265-1316: guards share a blocking message flush and do not
+// dokick.c:1267-1318: guards share a blocking message flush and do not
 // consume direction input, RNG, or a turn. Species records come from C mons[].
 for (const [species, message] of [
     [PM_SNAKE, 'You have no legs to kick with.'],
@@ -884,7 +884,7 @@ test('mounted yes/no answers compare the C answer character',()=>{
     const js=readFileSync(new URL('../js/dokick.js',import.meta.url),'utf8');
     assert.match(js,/yn_function\('Kick your steed\?', 'yn', 'y', true, state\) === 'y'\)/u);
     assert.match(js,/await kick_steed\(state\);\s*return ECMD_TIME;[\s\S]*return ECMD_OK;/u);
-    assert.equal(lineOf(DOKICK_C,1272),'if (yn_function("Kick your steed?", ynchars, \'y\', TRUE) == \'y\') {');
+    assert.equal(lineOf(DOKICK_C,1274),'if (yn_function("Kick your steed?", ynchars, \'y\', TRUE) == \'y\') {');
 });
 
 test('dokick keeps the source guard, swallowed, wake and target dispatch order',()=>{
@@ -910,14 +910,14 @@ test('Unix TTY recorder excludes the pointer-only mouse fallback kick caller',()
     const tty=cSource('win/tty/wintty.c').join('\n');
     assert.match(tty,/#if defined\(WIN32CON\)\n\s*tty_nh_poskey\(coordxy \*x, coordxy \*y, int \*mod\)\n#else\n\s*tty_nh_poskey\(coordxy \*x UNUSED, coordxy \*y UNUSED, int \*mod UNUSED\)/u);
     assert.match(tty,/#else \/\* !WIN32CON \*\/\n\s*i = tty_nhgetch\(\);/u);
-    // cmd.c:4967 is reachable from pointer-only domouseaction, while
-    // #therecmdmenu keyboard input independently reaches act_on_act:4716.
-    assert.equal(lineOf(CMD_C,4716),'cmdq_add_ec(CQ_CANNED, dokick);');
-    assert.equal(lineOf(CMD_C,4967),'cmdq_add_ec(CQ_CANNED, dokick);');
+    // cmd.c:5012 is reachable from pointer-only domouseaction, while
+    // #therecmdmenu keyboard input independently reaches act_on_act:4744.
+    assert.equal(lineOf(CMD_C,4744),'cmdq_add_ec(CQ_CANNED, dokick);');
+    assert.equal(lineOf(CMD_C,5012),'cmdq_add_ec(CQ_CANNED, dokick);');
 });
 
 // rm.h's doormask is struct rm's `flags`. Adjacent closed doors expose the
-// same three actions as cmd.c:4541–4557.
+// same three actions as cmd.c:4569–4585.
 test('context-menu kick sees the doormask of a generated door',async()=>{
     await replay(MONK(), '');
     const x=game.u.ux-1,y=game.u.uy; // Adjacent west, as act_on_act queues it.
@@ -927,5 +927,5 @@ test('context-menu kick sees the doormask of a generated door',async()=>{
     const items=[];
     there_cmd_menu_next2u(items,x,y,1,{value:MCMD.NOTHING},game);
     assert.deepEqual(items.map(item=>item.value),[MCMD.OPEN_DOOR,MCMD.UNTRAP_DOOR,MCMD.KICK_DOOR]);
-    assert.equal(lineOf(CMD_C,4541),'int dm = levl[x][y].doormask;');
+    assert.equal(lineOf(CMD_C,4569),'int dm = levl[x][y].doormask;');
 });

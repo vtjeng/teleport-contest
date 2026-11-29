@@ -4280,7 +4280,10 @@ async function handler_versinfo(state, helpers) {
             ? 'not changed, still' : 'changed to'} ${state.flags.versinfo}.`,
         state,
     );
-    if (state.flags.versinfo !== old) {
+    // options.c optfn_versinfo(): only outside an options-file read; the
+    // play-time re-read (cfgfiles.js rcfile_only_this_option()) leaves
+    // go.opt_initial set.
+    if (state.flags.versinfo !== old && !state.go?.opt_initial) {
         state.go ??= {};
         state.go.opt_need_redraw = true;
     }
@@ -5163,8 +5166,10 @@ function applyBooleanOption(result, name, row, statement, value, negated) {
         });
     } else if (row.name === 'mention_decor') {
         // C ref: options.c opt_mention_decor. A toggle forgets the terrain
-        // described under the previous setting.
+        // described under the previous setting. jsmain.js defers the value
+        // (cfgfiles.js rcfile_only_this_option()).
         result.iflags.prev_decor = STONE;
+        result.mention_decor_set = true;
     }
 }
 
