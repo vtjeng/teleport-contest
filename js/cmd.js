@@ -311,7 +311,7 @@ import {
     doquickwhatis,
     dowhatis,
 } from './pager.js';
-import { dopay } from './shk.js';
+import { dopay, ia_buy } from './shk.js';
 import { dofire, dothrow } from './dothrow.js';
 import { dosit } from './sit.js';
 import { clear_kickedloc, dokick } from './dokick.js';
@@ -5164,9 +5164,7 @@ const EXTCMD_FUNCTIONS = new Map(Object.entries({
     doddrop: (key, state) => failClosedCommand(key, state, () => doddrop(state)),
     dopickup: (key, state) => runPickupCommand(key, state),
     dopay: (key, state) => failClosedCommand(key, state, () => dopay(state)),
-    // C ref: shk.c ia_buy(), queued by iactions.c IA_BUY_OBJ. Until shk.c
-    // ia_buy() and pay_for() are ported, #altbuy runs dopay() as #pay did.
-    ia_buy: (key, state) => failClosedCommand(key, state, () => dopay(state)),
+    ia_buy: (key, state) => failClosedCommand(key, state, () => ia_buy(state)),
     // C ref: recorder patch 007 cmd.c doundo() and doredo(), which keep no
     // history and return ECMD_OK.
     doundo: () => ECMD_OK,

@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "comment": "shk.c ia_buy() through iactions.c IA_BUY_OBJ: the item menu's p buys only the selected ruby potion (pay_for(obj)), leaving the long sword on the bill for #pay.",
+  "segments": [
+    {
+      "seed": 4420002,
+      "datetime": "20261129101500",
+      "tzOffset": 0,
+      "configfile_path": "/tmp/tp2-delta-home/.nethackrc",
+      "nethackrc": "OPTIONS=name:Buyer,role:Tourist,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!acoustics,pettype:none,!tips\n",
+      "moves": " \u00164\n  , l, inp pa\n  "
+    }
+  ]
+}

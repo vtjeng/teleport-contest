@@ -33,6 +33,9 @@ import {
     CONTAINED_TOO,
     DISINT_RES,
     ECMD_CANCEL,
+    GETOBJ_EXCLUDE,
+    GETOBJ_NOFLAGS,
+    GETOBJ_SUGGEST,
     ECMD_OK,
     ECMD_TIME,
     D_BROKEN,
@@ -131,6 +134,7 @@ import {
     count_unpaid,
     currency,
     freeinv,
+    getobj,
     money_cnt,
     INVLET_BASIC,
     merge_choice,
@@ -2320,8 +2324,12 @@ async function pay_billed_items(shkp, ibillct, ibill, stashed, paid, state, env,
     return true;
 }
 
-// C ref: shk.c ia_buy(): the inventory action buys the selected item.
-export async function ia_buy(obj, state = game, env = {}) {
+// C ref: shk.c buy_ok().
+const buy_ok = (obj) => (obj?.unpaid ? GETOBJ_SUGGEST : GETOBJ_EXCLUDE);
+
+// C ref: shk.c ia_buy(), #altbuy: the inventory action buys the selected item.
+export async function ia_buy(state = game, env = {}) {
+    const obj = await getobj('buy', buy_ok, GETOBJ_NOFLAGS, state);
     return obj?.unpaid ? pay_for(obj, state, env) : ECMD_CANCEL;
 }
 
