@@ -452,6 +452,32 @@ test('white house: the mailbox is a fixture', () => play('white-house', async (g
     assert.ok(OBJECTS_AT(g, 16, 9).some((o) => g.game.objects[o.otyp].mod_id === 'quendor:mailbox'));
 }));
 
+// API.md, `content.artifacts`: a blunt #force breaks the egg's lock but never
+// destroys it, though the !rn2(3) is drawn. On Dlvl 1 of this seed, three
+// waits before forcing bring the success where that draw is 0.
+test('egg: a blunt #force breaks the egg artifact open, never destroys it', () => play(null, async (g) => {
+    g.state.thief_stage = 'absent';
+    await g.keys('\x17locked The Jewel-Encrusted Egg\r');
+    await g.settle();
+    await g.keys('de');
+    await g.settle();
+    for (let i = 0; i < 3; i++) await g.keys('ms');
+    await g.settle();
+    g.messages();
+    await g.keys('#force\ry');
+    let shown = '';
+    for (let i = 0; i < 60 && !/forcing the lock/.test(shown); i++) {
+        await g.keys(/--More--/.test(g.top) ? '\r' : 'ms');
+        shown += g.messages();
+    }
+    await g.settle();
+    shown += g.messages();
+    assert.match(shown, /You succeed in forcing the lock\./);
+    assert.doesNotMatch(shown, /totally destroyed/);
+    const egg = OBJECTS_AT(g, g.hero.x, g.hero.y).find((o) => o.oartifact);
+    assert.equal(egg?.obroken, 1);
+}));
+
 test('egg: applying or invoking the locked egg does nothing for the hero', () => play('twisty-maze', async (g) => {
     await g.keys('\x17locked The Jewel-Encrusted Egg\r');
     await g.settle();

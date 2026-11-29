@@ -192,7 +192,7 @@ export function object_view(obj, state = game) {
 }
 
 // The module artifact id of `obj`, or null for a native artifact or none.
-function extension_artifact_of(obj, state) {
+export function extension_artifact_of(obj, state = game) {
     for (const [id, artifact] of extension_runtime(state)?.types?.artifacts ?? [])
         if (obj.oartifact && artifact.index === obj.oartifact) return id;
     return null;
