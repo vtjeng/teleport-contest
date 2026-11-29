@@ -1,5 +1,12 @@
 #!/usr/bin/env node
-// record-many.mjs — Record many sessions at once with scripts/record-session.mjs.
+// record-many.mjs — Record many sessions at once with the kit's recorder.
+//
+// Each job runs tools/synthetic/record-session.mjs, which is the kit's
+// scripts/record-session.mjs with the edits tools/synthetic/recorder.mjs makes.
+// The one that matters here: it waits for the marker queue to drain before a
+// segment returns. The unedited kit returns when the game closes, which on a
+// busy machine drops the final step of a game that exits by itself (a death, a
+// save, a quit), so the same input could record a different number of steps.
 //
 // NetHack keeps each game's lock, level, save and score files in its install
 // directory, so two recordings that share one install overwrite each other's
@@ -85,7 +92,7 @@ function recordOne({ input, output }) {
     return new Promise((done) => {
         let log = '';
         const child = spawn('bwrap', [...sandbox(home), process.execPath,
-            join(ROOT, 'scripts/record-session.mjs'), staged, partial], {
+            join(ROOT, 'tools/synthetic/record-session.mjs'), staged, partial], {
             env: { ...process.env, NETHACK_INSTALL: install, NETHACK_BINARY: join(install, 'nethack'),
                 TMPDIR: work },
             stdio: ['ignore', 'pipe', 'pipe'],

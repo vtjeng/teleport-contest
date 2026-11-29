@@ -27,6 +27,7 @@ import { promises as fs, constants as fsConstants } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import os from 'node:os';
 import path from 'node:path';
+import { setTimeout as sleep } from 'node:timers/promises';
 
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const TEMPLATE_ROOT = path.resolve(SCRIPT_DIR, '..');
@@ -577,11 +578,7 @@ async function recordSegment({
     });
     child.stdout.on('error', (err) => rejectDone(err));
     child.on('error', (err) => rejectDone(err));
-    // Every stdout chunk has been parsed by the time 'close' fires, but the
-    // last markers may still be waiting on `chain` (onMarker awaits the RNG
-    // log). Resolving before the chain settles drops the final step of a game
-    // that exits right after its last marker, and only on a busy machine.
-    child.on('close', (code, signal) => chain.then(() => {
+    child.on('close', (code, signal) => {
         if (timeoutHandle) clearTimeout(timeoutHandle);
         parser.stop();
         if (signal === 'SIGTERM' || signal === 'SIGKILL') {
@@ -594,7 +591,7 @@ async function recordSegment({
         // steps we got and let the caller compare against the canonical
         // session, which captures the same truncated trace.
         resolveDone(code ?? 0);
-    }));
+    });
 
     await done;
     return steps.slice(0, expectedSteps);

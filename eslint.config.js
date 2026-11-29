@@ -2,7 +2,9 @@ import unusedImports from 'eslint-plugin-unused-imports';
 
 export default [
     {
-        ignores: ['js/isaac64.js', 'js/terminal.js', 'js/storage.js'],
+        // The kit supplies scripts/record-session.mjs, and it stays as shipped
+        // so kit merges stay clean (tools/synthetic/recorder.mjs edits a copy).
+        ignores: ['js/isaac64.js', 'js/terminal.js', 'js/storage.js', 'scripts/record-session.mjs'],
     },
     {
         files: ['js/**/*.js', 'scripts/**/*.mjs', 'tools/synthetic/**/*.mjs'],
