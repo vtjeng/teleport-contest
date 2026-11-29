@@ -13,6 +13,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
 import { regex_compile, regex_error_desc, regex_init, regex_match } from '../js/posixregex.js';
+import { glibc_regcomp, glibc_regexec } from '../js/glibc_regex.js';
 import { recorderHost } from '../js/recorder_host.js';
 
 const ORACLE = new URL('../experiments/host-parity/regex-oracle/', import.meta.url);
@@ -73,4 +74,15 @@ test('the error texts are glibc\'s', () => {
     } finally {
         recorderHost.regex = saved;
     }
+});
+
+test('a back-reference search gives up with REG_ESPACE past its budget', () => {
+    // Three groups that can each capture any part of 255 bytes (the most a
+    // NetHack message buffer holds) give more than 2^18 (state, position,
+    // capture) visits, so regexec() returns REG_ESPACE (12) in about a
+    // second or two instead of searching for minutes. One group stays within the
+    // budget and answers.
+    const { preg } = glibc_regcomp('(.*)\\1(.*)\\2(.*)\\3x');
+    assert.equal(glibc_regexec(preg, 'a'.repeat(255)), 12);
+    assert.equal(glibc_regexec(glibc_regcomp('(.*)\\1x').preg, 'a'.repeat(255)), 1);
 });
