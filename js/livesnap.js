@@ -81,19 +81,17 @@ export function int64(value) {
 // monster type an extension module appended to the game's tables
 // (js/extension_api.js build_object_type(), build_monster_type()) carries
 // its content id as mod_id, and its key is `mod:<content id>` (FIELDS
-// 4.1.1, "Added types").
+// 4.1.1, "Added types"). So is a module artifact's, whose index the host
+// keeps in its artifact registry (js/extension_api.js make_artifact()).
+const moduleArtifact = (index) => {
+    for (const [id, a] of game.extensionRuntime?.types?.artifacts ?? []) if (a.index === index) return { mod_id: id };
+    return null;
+};
 export function key(table, index) {
     const keys = KEYS[table] ?? VALUES[table];
-    if (keys?.[index] != null) return keys[index];
-    // A module artifact follows NetHack's in artilist[] (API.md
-    // content.artifacts); its key is `mod:<id>` too.
-    if (table === 'artifact') {
-        for (const [id, a] of game.extensionRuntime?.types?.artifacts ?? []) if (a.index === index) return `mod:${id}`;
-        return null;
-    }
     const added = table === 'object' ? game.objects?.[index]
-        : table === 'monster' ? game.mons?.[index] : null;
-    return added?.mod_id ? `mod:${added.mod_id}` : null;
+        : table === 'monster' ? game.mons?.[index] : table === 'artifact' ? moduleArtifact(index) : null;
+    return keys?.[index] ?? (added?.mod_id ? `mod:${added.mod_id}` : null);
 }
 
 // Every object or monster index with a key: the ruleset's, then the
@@ -1221,9 +1219,9 @@ export function progressState(w) {
     KEYS.artifact.forEach((name, i) => {
         if (name) artifacts[name] = bools(state.artiexist?.[i], ARTIFACT_ROWS);
     });
-    // A module's artifacts follow, with the same flags (FIELDS 4.1.1, "Added
-    // types"): js/extension_api.js gives each an artiexist[] slot after
-    // NetHack's.
+    // A module's artifacts follow, with the same flags (FIELDS 4.1.1,
+    // "Added artifacts"), from the artiexist[] entry at the index the host
+    // gave each (js/extension_api.js make_artifact()).
     for (const [id, a] of state.extensionRuntime?.types?.artifacts ?? [])
         artifacts[`mod:${id}`] = bools(state.artiexist?.[a.index], ARTIFACT_ROWS);
     const monsterVitality = vitality(state, state.mvitals);

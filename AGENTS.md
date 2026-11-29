@@ -55,11 +55,16 @@ Deletions cost nothing.
 
 The kit's recorder is the ground truth. Build it with
 `bash nethack-c/build-recorder.sh` and record with
-`node scripts/record-session.mjs <in> <out>`. Concurrent recordings
-overwrite each other's level and lock files when they share an install
-directory, so give each parallel recording its own copy through
-`NETHACK_INSTALL` and `NETHACK_BINARY`.
+`node scripts/record-many.mjs`, or with
+`node tools/synthetic/record-session.mjs <in> <out>` for one file.
+Both keep a game's final screen and give each recording its own install
+directory. Leave the kit's `scripts/record-session.mjs` unchanged; it can
+drop the final screen of a game that exits.
 
+- Give every segment of a recipe or session a `tzOffset` in whole hours
+  and a `configfile_path` of
+  `/tmp/nhrc/<file path without .session.json>/.nethackrc`.
+  `scripts/corpus-inputs.test.mjs` names each segment that lacks them.
 - The fixed workload is the 33 sessions directly under `sessions/` and the
   11 directly under `sessions/holdout/`, re-recorded with the Phase II
   recorder. All 44 are ordinary development inputs. List each directory
@@ -90,17 +95,24 @@ missing behavior.
 - `tools/synthetic/` holds the generators, bots and replay scripts, and its
   README says what each one tests and how to run it. Run batches of more
   than a few hundred games on the cloud VMs described in `docs/cloud.md`.
+- Name each new generator, bot, identifier and family label after the
+  behaviour it tests, never after a batch or step number. Keep the
+  existing numbered names: the old batches regenerate byte for byte from
+  them.
 - A batch is test data. Never special-case a generated game, and fix each
   mismatch from the C source or the kit's specifications.
 
 ## Validation and publication
 
 A passing hosted Checkpoint run on the exact candidate commit is the full
-validation gate. It replays the Phase II sessions and recordings and fails
-when any of them matches fewer screens than its committed baseline, or
-when `node phase2/run-example.mjs` gets worse. A recording the port does
-not yet match fully is allowed; a drop is not. Raise the baseline in the
-same commit that raises a count.
+validation gate. It compares the port's results with the figures stored
+in `score-baseline.json`: the screens and PRNG calls each session and
+recording matches, how far the worked example gets, and how many tests
+fail in each test file. The run fails if any result differs, even one
+that improved. So when your change alters a result, update
+`score-baseline.json` in the same commit with
+`node scripts/score-baseline.mjs update`; the top of that script gives
+the arguments. A recording the port does not yet match fully is allowed.
 
 - Before committing, run lint and the focused tests near the files you
   changed with `node --test <file>`. Leave the full suite to Checkpoint.

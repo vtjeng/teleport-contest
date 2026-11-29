@@ -170,11 +170,14 @@ const CONFIG_KEYS = new Set(['seed', 'datetime', 'tzOffset', 'nethackrc', 'jsMod
 
 // FIELDS.md section 4.1.1: a module's added object or monster type is valid
 // wherever its `like` base type is, which the schema cannot say; validate a
-// copy with every added key replaced by its `like` key.
+// copy with every added key replaced by its `like` key. An added artifact
+// has no `like`, but its key likewise "appears wherever the ruleset's own
+// key of that kind may", so it is validated as a native artifact key.
 function moduleTypesAsBase(bundle) {
     const modules = bundle?.parts?.global?.extensions?.['ai.mazesofmenace.phase2.modules.v1'];
     const like = new Map([...(modules?.objectTypes ?? []), ...(modules?.monsterTypes ?? [])]
         .map((t) => [t.key, t.like]));
+    for (const { key } of modules?.artifactTypes ?? []) like.set(key, SCHEMA.$defs.enum_artifact.enum[0]);
     if (!like.size) return bundle;
     const swap = (v) => (Array.isArray(v) ? v.map(swap)
         : typeOf(v) === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, swap(x)]))
@@ -213,19 +216,8 @@ export function validateRecord(record) {
     if (typeOf(settings) !== 'object' || Object.keys(settings).join() !== 'historyEnabled'
         || typeof settings.historyEnabled !== 'boolean')
         err('$.settings', 'must be exactly { historyEnabled: boolean }');
-    // A module's artifacts are valid wherever NetHack's are (FIELDS.md 4.1.1;
-    // phase2/run-example.mjs extendSchemaForModules() appends them to
-    // enum_artifact), for the duration of this validation.
-    const artifacts = (record.game?.parts?.global?.extensions?.['ai.mazesofmenace.phase2.modules.v1']
-        ?.artifactTypes ?? []).map((a) => a.key);
-    const artifactEnum = SCHEMA.$defs.enum_artifact.enum;
-    artifactEnum.push(...artifacts);
-    try {
-        errors.push(...validate(moduleTypesAsBase(record.game), 'bundle').map((e) => ({
-            path: e.path.replace(/^\$/, '$.game'), message: e.message })));
-    } finally {
-        artifactEnum.length -= artifacts.length;
-    }
+    errors.push(...validate(moduleTypesAsBase(record.game), 'bundle').map((e) => ({
+        path: e.path.replace(/^\$/, '$.game'), message: e.message })));
     return errors;
 }
 
@@ -289,10 +281,16 @@ function strip(value, schema) {
             const sub = properties[name] ?? (typeof schema.additionalProperties === 'object'
                 ? schema.additionalProperties : undefined);
             if (!sub) continue;
-            value[name] = strip(member, sub);
+            // A member whose expanded value is its expanded default goes
+            // whole, as a canonical writer leaves it out: a `tutorial` of
+            // all-default members is absent, not `{}`.
             const holder = sub && 'default' in sub ? sub : resolve(sub);
-            if (holder && 'default' in holder && isDeepStrictEqual(value[name], holder.default))
+            if (holder && 'default' in holder && isDeepStrictEqual(expand(structuredClone(member), sub),
+                expand(structuredClone(holder.default), sub))) {
                 delete value[name];
+                continue;
+            }
+            value[name] = strip(member, sub);
         }
     }
     return value;
@@ -317,6 +315,34 @@ export function strippedRecord(record) {
     }
     return out;
 }
+
+// A copy of a session record with every schema default written out, as a
+// non-canonical writer may (FIELDS.md section 1: "A writer MAY emit an
+// explicit default").
+export function expandedRecord(record) {
+    const out = structuredClone(record);
+    const modules = out.game?.parts?.global?.extensions?.['ai.mazesofmenace.phase2.modules.v1'];
+    likeKeys = new Map([...(modules?.objectTypes ?? []), ...(modules?.monsterTypes ?? [])]
+        .map((t) => [t.key, t.like]));
+    try {
+        out.game.manifest = expand(out.game.manifest, { $ref: '#/$defs/manifest' });
+        for (const [id, part] of Object.entries(out.game.parts))
+            out.game.parts[id] = expand(part, { $ref: `#/$defs/${partDefinition(part)}` });
+    } finally {
+        likeKeys = new Map();
+    }
+    return out;
+}
+
+const partDefinition = (part) => (part.format === 'nethack-livesnap-global-1' ? 'globalDocument'
+    : part.format === 'nethack-livesnap-level-1' ? 'levelDocument' : 'presentationDocument');
+
+// The declared constant of every map column (x-livesnap-columnDefault), by
+// column group, for writers that emit or omit all-default columns.
+export const COLUMN_DEFAULTS = Object.fromEntries(['mapColumns', 'cellMemoryColumns'].map((def) => [
+    def === 'mapColumns' ? 'columns' : 'memory',
+    Object.fromEntries(Object.entries(SCHEMA.$defs[def].properties)
+        .map(([name, p]) => [name, p['x-livesnap-columnDefault']]))]));
 
 // One record of schema definition `defName` with its defaults expanded and
 // its keys sorted, for comparing parts of a record.

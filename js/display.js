@@ -1933,9 +1933,14 @@ export function objnum_to_glyph(onum) {
     return onum + GLYPH_OBJ_OFF;
 }
 
+// A module species' corpse or statue is drawn with the glyph of the
+// native species it is `like`, as genderedMonsterGlyph() draws the monster
+// (phase2/extensions/API.md: "a module type has no glyphs of its own").
+const glyphSpecies = (mnum, state) => (mnum >= NUMMONS ? state.mons[mnum]?.mod?.like ?? mnum : mnum);
+
 // C ref: display.h corpse_to_glyph() (937-939).
 export function corpse_to_glyph(obj, state = game) {
-    return obj.corpsenm + (object_is_piletop(obj, state)
+    return glyphSpecies(obj.corpsenm, state) + (object_is_piletop(obj, state)
         ? GLYPH_BODY_PILETOP_OFF : GLYPH_BODY_OFF);
 }
 
@@ -1947,9 +1952,14 @@ export function generic_obj_to_glyph(obj, state = game) {
         ? GLYPH_OBJ_PILETOP_OFF : GLYPH_OBJ_OFF);
 }
 
-// C ref: display.h normal_obj_to_glyph() (943-945).
+// C ref: display.h normal_obj_to_glyph() (943-945). An extension module's
+// object type has no glyphs of its own: phase2/extensions/API.md says "it
+// is drawn with the prototype's glyph", the native type it is `like`
+// (js/extension_api.js keeps its index as mod.like), as
+// genderedMonsterGlyph() does for a module monster.
 export function normal_obj_to_glyph(obj, state = game) {
-    return obj.otyp + (object_is_piletop(obj, state)
+    const otyp = obj.otyp >= NUM_OBJECTS ? state.objects[obj.otyp]?.mod?.like ?? obj.otyp : obj.otyp;
+    return otyp + (object_is_piletop(obj, state)
         ? GLYPH_OBJ_PILETOP_OFF : GLYPH_OBJ_OFF);
 }
 
@@ -1962,7 +1972,7 @@ export function statue_to_glyph(obj, state = game) {
     const female
         = ((obj.spe ?? 0) & CORPSTAT_GENDER) === CORPSTAT_FEMALE;
     const piletop = object_is_piletop(obj, state);
-    return obj.corpsenm + (female
+    return glyphSpecies(obj.corpsenm, state) + (female
         ? (piletop ? GLYPH_STATUE_FEM_PILETOP_OFF : GLYPH_STATUE_FEM_OFF)
         : (piletop ? GLYPH_STATUE_MALE_PILETOP_OFF : GLYPH_STATUE_MALE_OFF));
 }

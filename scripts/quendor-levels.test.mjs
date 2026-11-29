@@ -12,6 +12,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 
 import { DOOR, ROOM, SDOOR } from '../js/const.js';
+import { corpse_to_glyph, objnum_to_glyph, statue_to_glyph } from '../js/display.js';
 import { QuendorGame } from './quendor-play.mjs';
 
 // A game on `level`, with `body` run on it; the game must end with no
@@ -327,6 +328,22 @@ test('colossal cave: reading the visitor\'s guide shows its passage', () => play
     await g.settle();
 }));
 
+// API.md, the object type fields: a module object "is drawn with the
+// prototype's glyph". The visitor's guide (like a novel) lies at (5, 9);
+// the hero stands beside it and searches, so it is seen and remembered.
+test('colossal cave: the visitor\'s guide is drawn as the novel it is like', () => play('colossal-cave', async (g) => {
+    await g.place(6, 9);
+    await g.keys('s');
+    await g.settle();
+    const guide = g.game.level.objects[5][9];
+    assert.equal(g.game.objects[guide.otyp].mod_id, 'quendor:visitor_guide');
+    const novel = objnum_to_glyph(g.game.objects[guide.otyp].mod.like);
+    assert.equal(g.game.level.locations[5][9].remembered_glyph.glyph, novel);
+    assert.equal(g.game.gg.gbuf[9][5].glyphinfo.glyph, novel);
+    // tty draws map column x at screen column x - 1; a spellbook is '+'.
+    assert.equal(g.last.screen.cells[10][4].ch, '+');
+}));
+
 // ── Level 5, the White House (levels/white_house.mjs, egg.mjs) ──
 
 // The ajar window is the door at (52, 10).
@@ -394,6 +411,20 @@ test('conduct: the branch names its rules and its own conduct', () => play('twis
     assert.match(g.screenText(), /You have entered Quendor\./);
     assert.match(g.screenText(), /You have been xyzzyless \(no egg flight, no mirror return\)\./);
     await g.keys('\x1b');
+}));
+
+// A module species' corpse and statue use the glyphs of the species it is
+// like (API.md: "a module type has no glyphs of its own"); the grue is
+// like a gremlin. spe 1 is CORPSTAT_FEMALE, so the statue takes the female
+// range; neither object is on the map, so neither is a pile top.
+test('grue: its corpse and statue are drawn as a gremlin\'s', () => play('flood-dam-3', async (g) => {
+    const grue = g.game.mons.findIndex((m) => m?.mod_id === 'quendor:grue');
+    const like = g.game.mons[grue].mod.like;
+    for (const spe of [0, 1]) {
+        const at = (corpsenm) => ({ corpsenm, spe, where: 0, otyp: 0 });
+        assert.equal(corpse_to_glyph(at(grue), g.game), corpse_to_glyph(at(like), g.game));
+        assert.equal(statue_to_glyph(at(grue), g.game), statue_to_glyph(at(like), g.game));
+    }
 }));
 
 test('grue: its corpse is named and eaten as a gremlin-like corpse', () => play('flood-dam-3', async (g) => {
