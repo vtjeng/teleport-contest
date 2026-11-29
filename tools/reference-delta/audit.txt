@@ -5,10 +5,10 @@ Port: Phase II commits are 1d9090a0b..HEAD
 Regenerate: node tools/reference-delta/audit.mjs
 
 Changed units: 1318
-  ported: 227
-  no JS counterpart by design: 211
-  skipped with a recorded reason: 8
-  missing: 18
+  ported: 234
+  no JS counterpart by design: 213
+  skipped with a recorded reason: 10
+  missing: 7
   excluded: 854
     comment only: 71
     header comment: 366
@@ -16,35 +16,13 @@ Changed units: 1318
     not in the Unix tty build: no src/ or win/tty/ file includes this header: 345
     repository metadata (.gitignore, .gitattributes): 4
 
-## missing (18)
+## missing (7)
 
 include/hack.h	struct levelstatus	declaration	-0 +6
     The port has no level_status (making/loading/shkready/ready), and the getlev() reordering that its shkready flag supports is not ported. C's behavioral user is mkobj.c place_object(), which clears no_charge only when level_status.shkready is set. f08b2abe getlev() now calls set_residency() first, then sets shkready = 1, then calls find_lev_obj(), so place_object() finds the shopkeeper and an object on a costly spot keeps no_charge. js/restore.js find_lev_obj() (793-799) and its copy in js/bones.js still clear no_charge on every floor object, which follows 5.0.0's order. Fix: in js/restore.js (and bones.js), keep no_charge for objects on costly_spot() or costly_adjacent(), after set_residency() as in C getlev(), and add level_status if place_object() gains its no_charge clearing. JS mkobj.js place_object() has no no_charge clearing at all, a pre-existing gap. Reachable in Unix tty play: drop your own item in a shop and decline to sell it (no_charge), leave the level, and return; JS then treats the item as shop stock, which changes later pickup and #chat price messages and billing. shk.c's wizard-mode 'untrustworthy null shkp' impossible() is compiled out by patch 007, so it has no effect.
-src/allmain.c	maybe_do_tutorial	function	-0 +5
-    js: js/tutorial_startup.js:82 maybe_do_tutorial
-    JS maybe_do_tutorial() has neither branch's option handling, and the port applies the options file's mention_decor at startup instead of deferring it. js/tutorial_startup.js maybe_do_tutorial(): the declined-tutorial branch must apply the options file's mention_decor only now (C rcfile_only_this_option(opt_mention_decor)), because options.c initoptions_finish() disregards it during the startup read; the tutorial branch's heed_this_option() already holds in effect, since tutorial_level.js des.parse_config() sets flags directly. Reachable on every new game whose nethackrc has OPTIONS=mention_decor: C runs moveloop_preamble()'s pickup(1) with mention_decor off, so it prints no 'There is a staircase up out of the dungeon here.' at startup, while JS prints it. Visible screen text.
-src/allmain.c	moveloop	function	-0 +3
-    js: js/allmain.js:1308 moveloop, js/jsmain.js:380 _startGame
-    JS allmain.js moveloop() and jsmain.js _startGame() do not re-apply the options file's mention_decor after maybe_do_tutorial(). Before the first moveloop_core(), for new and restored games, re-read the options file applying only mention_decor (allmain.c:600-601). Effects: (a) after the tutorial is entered, a nethackrc OPTIONS=!mention_decor turns off the mention_decor that tut-1.lua turned on (JS keeps it on); (b) on restore, a nethackrc mention_decor setting overrides the saved flags.mention_decor (JS keeps the saved value); (c) the re-read repeats parseoptions()'s unconditional complaints for OPTIONS lines ('Empty statement', 'Option too long', 'Ambiguous option') and reparses S_ symbol entries, printing config errors in the message window. Reachable through the nethackrc and restore; visible messages and describe_decor() output.
-src/bones.c	resetobjs	function	-0 +4
-    js: js/bones.js:311 resetobjs
-    js/bones.js resetobjs() has no in_use branch (Phase I gap), so it lacks both the old extract-and-free and the new delete_contents() of an in-use bag. js/bones.js resetobjs() has no in_use branch at all. Phase I already left out C's obj_extract_self() + dealloc_obj() + continue (the JS comment claims in_use objects do not occur), and Phase II adds delete_contents() before it. Port the whole branch: if otmp.in_use, delete_contents(otmp) when it has contents, extract it from its chain, free it, and skip the knowledge-stripping. Reach: Phase II pickup.c, already ported (js/pickup.js:3141, 4173), marks the outer bag of holding in_use during a bag-of-holding explosion; if the hero dies before the blast finishes (C's example: a flung item kills a gas spore next to the hero) and bones are saved, the bag and its contents stay on the bones level in JS. The effect is on bones contents (objects in a later game that loads those bones), not on the dying game's screen or RNG.
-src/botl.c	initblstats	declaration	-6 +6
-    fe5975f44b regenerated js/status_field_data.js (version row last, experience-level idxmax BL_XP), but the status-change code in js/display.js still encodes the Phase I row shift and exp_percentage() for Xp. Three behaviours in js/display.js follow from the new table and are not ported. (1) BL_TERRAIN: blstats[][BL_TERRAIN] is now terrain's own entry, so compare_blstats()'s 'bl1->fld == BL_TERRAIN' cheat fires and terrain changes compare iflags.terrain_typ (the a_int that botl.c:1265-1272 stores, MAX_TYPE when terrainstatus is off) as ANY_INT, not the text; _statusFieldData() case 'terrain' returns text only, so moves between wall types (all "Wall") must now count as a change. (2) BL_VERS: now its own ANY_STR entry, so it compares sgn(strcmp(val)) and a versinfo change that keeps the text is no change; case 'version' still sets compareValue: game.flags.versinfo. (3) BL_XP: idxmax is BL_XP, so eval_notify_windowport_field() (botl.c:1534-1541) computes pc = percentage(Xp, Xp) = 100, not exp_percentage(); case 'experience-level' still supplies _statusExperiencePercentage(u), so a level gained by killing still yields percentChange -1 (the 'down' rule) where C now keeps chg = +1, and percentage rules on Xp see the wrong value. exp_percent_changing() keeps exp_percentage() in C and needs no change once the bank stores 100. Reachable in Unix tty play with statushilites and hilite_status rules on terrain (terrainstatus), version (showvers) or experience-level; visible as status-line colour and attributes and highlight timing. The comments at display.js 6671, 7135-7148 and 8376-8379 describe the Phase I shift and are now wrong; recipes/recordings botl.c/terrain-wall-change, terrain-wall-types-share-text and version-change-same-text encode the Phase I behaviour.
-src/cfgfiles.c	rcfile_only_this_option	function	-0 +15
-    No JS counterpart; the port reads the options file once at startup and has no per-option disregard or re-read. Port rcfile_only_this_option(): re-read the options file with every config statement except OPTIONS disregarded and every option except the named one disregarded, unmatched-statement and statement errors suppressed, then heed all again. Wire it at allmain.c maybe_do_tutorial() (declined tutorial), moveloop() (after the tutorial step, new and restored games) and end.c done2() (abandoned tutorial), and add options.c initoptions_finish()'s disregard of mention_decor before the first read (options.js parseoptions()/parseNethackrc(), whose comment at options.js:8553 says only rcfile_interface_options() writes disregarded). Reachable from any judge nethackrc that sets mention_decor, and from config lines whose errors parseoptions() reports even for disregarded options. Visible: startup stairs message, describe_decor() output, re-reported config errors.
 src/cmd.c	handler_rebind_keys_add	function	-6 +14
     js: js/cmd.js:3902 handler_rebind_keys_add
     js/cmd.js handler_rebind_keys_add() still reproduces the 5.0.0 macOS failure: cmdstr stays null for the "nothing" and no-parameter arms so every such bind prints "Key binding failed?!", and the changed-key message is still keyed to the old in-place binding. Port C cmd.c:2306-2416: cmdstr starts empty, so Strcat makes "nothing" (unbind) and the plain ef_txt arm bind normally on every host; remember prevcmd = cmdbind_get(key)->cmd and wasbound before bind_key(), then print "Changed key '%s' from \"%s\" to \"%s\"." when wasbound && prevcmd != ec, or "Bound key '%s' to \"%s\"." when !wasbound. Remove the macOS-garbage emulation and its comment. Reachable in tty through the options menu's key-binding entry (handler at js/cmd.js:4026). Visible: messages and whether the key is rebound. The existing cmd.c *bind*-live recordings will change.
-src/dungeon.c	load_exclusions	function	-0 +12
-    js: js/dungeon.js:2437 load_exclusions
-    js/dungeon.js load_exclusions() (2428-2435) still pushes each saved zone onto the head and leaves the chain reversed, and its comment states the old behavior; C now reverses once more to keep the saved order. Make load_exclusions() keep saved order (build the chain from the end of `saved`, as aba8094d99 did for stairs and traps), and fix its comment. Reached on every getlev() (level change, restore, bones), but no visible effect: mkmaze.c is_exclusion_zone() is an order-independent OR, and sp_lev.c's flip loop treats each zone independently. Only the order of the in-memory and saved chain differs.
-src/end.c	done2	function	-1 +4
-    js: js/end.js:596 done2, js/cmd.js:5053 done2
-    JS end.js done2() schedules 'Resuming regular play.' but does not re-apply the options file's mention_decor. js/end.js done2(), abandonTutorial branch: call the rcfile_only_this_option(mention_decor) port before schedule_goto(). Reachable in the tutorial with #quit then 'y' to 'Switch from the tutorial back to regular play?'. Effect: the options file's mention_decor value is restored, undoing an in-tutorial O-menu change, and config errors from OPTIONS lines are re-reported. Visible in describe_decor() messages and config error text.
-src/engrave.c	rest_engravings	function	-1 +12
-    js: js/engrave.js:1461 rest_engravings
-    js/engrave.js rest_engravings() still prepends each saved engraving and never reverses, so head_engr comes back reversed on every getlev() and restore, as in 5.0.0. Reverse the rebuilt chain once at the end of js/engrave.js rest_engravings() (C engrave.c:1641-1651), or push in reverse saved order, matching what aba8094d99 did for rest_stairs()/rest_traps(); update the js/restore.js comment that says these lists come back reversed and the bones/getlev order tests. Reachable on any level return, save restore or bones load with two or more engravings. Visible only through head_engr order: wizard-mode map reveal and engraving sanity messages, and the order written at the next save; no RNG effect found.
 src/mklev.c	makelevel	function	-1 +7
     js: js/mklev.js:602 makelevel
     JS has no level_status, so makelevel() never sets making, shkready, or ready. JS has no level_status at all (grep level_status/shkready in js/ finds nothing). makelevel() should reset it and set making=1 at entry, shkready=1 after the fill_special_room() loop, and making=0, ready=1 at the end; getlev() needs loading/shkready/ready too (restore.c, another group). The only gameplay reader is mkobj.c place_object(): new C clears an object's no_charge outside a shop only once shkready is set. js/mkobj.js place_object() does not clear no_charge at all, which is a separate gap that group C's place_object unit covers, so the two must be ported together. shop_keeper()'s reader is a debug impossible() that patch 007 compiles out. Reach: no_charge objects placed outside a shop while a level is being made or loaded (bones, level revisits). Visible only through billing and shop state; low priority.
@@ -54,13 +32,6 @@ src/mkobj.c	place_object	function	-1 +4
 src/objnam.c	aobjnam	function	-2 +9
     js: js/objnam.js:1708 aobjnam
     js/objnam.js aobjnam() still appends " " + otense() with no length limit. Port C objnam.c:2283-2291: build "%.*s %s" with the name cut to BUFSZ - 2 - strlen(verb) bytes. Truncation happens only when cxname plus its count prefix exceeds BUFSZ - 2 - strlen(verb); xcalled() caps a called name at BUFSZ - PREFIX, so this needs a near-maximal #call type name plus an object name, a count and a long verb. I did not verify that any tty input reaches the limit. If reached, C shortens the name in the message and JS does not; visible as message text only.
-src/options.c	heed_all_options	function	-0 +3
-    The port has no disregard table; this re-enabling of OPTIONS= lines matters only inside rcfile_only_this_option(), which is missing. Part of the rcfile_only_this_option port: after disregard_all_config_statements(), OPTIONS lines must be read again (heed_this_config_statement(0)). No separate reachability beyond that unit's.
-src/options.c	heed_this_option	function	-0 +3
-    As for heed_all_options: no JS disregard mechanism, and its re-enabling of OPTIONS lines is what lets rcfile_only_this_option() read the deferred option. Part of the rcfile_only_this_option port; the tutorial branch's call needs nothing separately, since tutorial_level.js des.parse_config() sets flags directly.
-src/options.c	initoptions_finish	function	-2 +3
-    js: js/options.js:7127 initoptions_finish, js/jsmain.js:380 _startGame, js/options.js:7105 finishStartupBooleanOptions
-    js/options.js initoptions_finish() and parseNethackrc() apply mention_decor from the options file at startup; C now disregards it during that read (the glyph-cache rename in the same unit is byDesign). Defer the options file's mention_decor at startup: leave flags.mention_decor at its default until the maybe_do_tutorial()/moveloop() re-read. Reachable whenever the nethackrc sets mention_decor; visible as the startup 'There is a staircase up out of the dungeon here.' that C no longer prints (moveloop_preamble pickup(1) -> check_here() -> describe_decor()).
 src/save.c	dosave0	function	-0 +3
     js: js/save.js:437 dosave0, js/files.js:167 have_savefile_name, js/save.js:554 serializeGameState, js/save.js:738 save_other_levels
     js/save.js dosave0() keeps whatever gs.SAVEF holds; C now calls set_savefile_name(TRUE) first, which overwrites the '.e' name that end.c panic() set with set_error_savefile(). Call files.js set_savefile_name(state) at the top of dosave0(), after done_object_cleanup(). On Unix this means a panic save lands in the regular save/<uid><name> file, not '<...>.e'. Reachable in debug mode with #panic (WIZARDS=* in the recorder) or any panic(); the next segment restores the game normally (and, in debug mode, asks 'Do you want to keep the save file?') instead of check_panic_save() offering the panic save. Visible screens in the next segment.
@@ -68,7 +39,7 @@ src/shk.c	menu_pick_pay_items	function	-2 +5
     js: js/shk.js:1982 menu_pick_pay_items
     js/shk.js menu_pick_pay_items() rows carry no glyph; C now passes obj_to_glyph()/map_glyphinfo() for each bill item. Add glyphInfo: obj_to_glyph(obj, state) to each item row in js/shk.js menu_pick_pay_items(), as 7dfaadb1e1 did for the loot and tip menus. Reachable in tty via #pay with several unpaid items and the itemized menu (m at "Itemized billing?"). Visible only with menu_objsyms set (iflags.use_menu_glyphs); no core RNG effect (rn2_on_display_rng applies only while hallucinating).
 
-## skipped with a recorded reason (8)
+## skipped with a recorded reason (10)
 
 include/display.h	glyph_is_normal_piletop_obj	macro	-1 +1
     Skipped: only the piletop GENERIC_VENOM placeholder glyph changes, which no Unix tty play draws (obj_is_generic() picks potions, gems and spellbooks; random_object() starts at FIRST_OBJECT).
@@ -78,6 +49,12 @@ src/cmd.c	click_to_cmd	function	-1 +3
 src/do.c	save_currentstate	function	-1 +8
     js: js/do.js:3189 save_currentstate
     Skipped: the new early return cannot fire in tty play (something_worth_saving is set, no self-recover, no re-entry), and the port must keep calling it before allmain.js sets something_worth_saving.
+src/dungeon.c	load_exclusions	function	-0 +12
+    js: js/dungeon.js:2437 load_exclusions
+    Skipped: f08b2abe keeps the saved exclusion-zone order; is_exclusion_zone() ORs every zone and the flip loop treats each alone, so the order has no effect.
+src/engrave.c	rest_engravings	function	-1 +12
+    js: js/engrave.js:1461 rest_engravings
+    Skipped: f08b2abe keeps the saved head_engr order where 5.0.0 reversed it; only the chain order changes, which no tty-visible code reads (wizard-mode listings aside), and the next save writes the same set.
 src/nhlua.c	get_table_boolean	function	-3 +2
     js: js/nhlua.js:667 get_table_boolean
     Skipped: no dat/*.lua program or JS level file passes a string boolean, so the 5.0.0 inversion the port keeps is unreachable.
@@ -94,7 +71,7 @@ src/wizcmds.c	makemap_unmakemon	function	-1 +3
     js: js/wizcmds.js:138 makemap_unmakemon
     Skipped: wizard-mode #wizmakemap only, and the monster is removed at once, so clearing TERRAIN_FALLOUT_MASK has no effect.
 
-## no JS counterpart by design (211)
+## no JS counterpart by design (213)
 
 dat/nhcore.lua	nhcore.lua	lua	-0 +8
     nh_callback_run()'s sorted order only matters with two or more callbacks on one event; the only registrations (nhlib.lua tutorial_enter) put one callback on each of cmd_before and end_turn, which js/nhlua.js run_end_turn_callbacks() and the cmd_before hook call directly.
@@ -243,10 +220,10 @@ include/wintty.h	(preprocessor)	directive	-3 +3
 src/allmain.c	(preprocessor)	directive	-3 +0
     removes the CRASHREPORT USED_FOR_CRASHREPORT conditional; compiler annotation only.
 src/allmain.c	early_init	function	-1 +3
-    js: js/jsmain.js:380 _startGame
+    js: js/jsmain.js:381 _startGame
     argc/argv unused-parameter annotation (nhUse) with no runtime effect.
 src/allmain.c	init_sound_disp_gamewindows	function	-1 +1
-    js: js/jsmain.js:380 _startGame
+    js: js/jsmain.js:381 _startGame
     MACOS9 renamed MAC68K; classic-Mac window code.
 src/allmain.c	newgame	function	-1 +37
     js: js/allmain.js:215 newgame, js/monsters.js:1089 reset_mvitals
@@ -254,10 +231,10 @@ src/allmain.c	newgame	function	-1 +37
 src/allmain.c	USED_FOR_CRASHREPORT	macro	-2 +0
     compiler unused-parameter macro removed; no runtime effect.
 src/bones.c	getbones	function	-1 +1
-    js: js/bones.js:1171 getbones, js/bones.js:1119 purgeDefunctBonesMonsters, js/mklev.js:399 getbones
+    js: js/bones.js:1179 getbones, js/bones.js:1127 purgeDefunctBonesMonsters, js/mklev.js:399 getbones
     The new validate() argument passes SELECTSAVE save-file flags; js/bones.js getbones() keeps bones in memory and calls no validate().
 src/bones.c	savebones	function	-0 +1
-    js: js/bones.js:585 savebones
+    js: js/bones.js:593 savebones
     The added assert() is for static analysis; it has no runtime effect and no JS counterpart.
 src/calendar.c	time_from_yyyymmddhhmmss	function	-1 +1
     js: js/calendar.js:217 time_from_yyyymmddhhmmss, js/calendar.js:51 fixedDatetimeFields
@@ -316,7 +293,7 @@ src/earlyarg.c	earlyopts	declaration	-1 +1
 src/earlyarg.c	genl_prag	function	-0 +80
     -p/-r/-a/-g command-line parser called only from sys/windows/windmain.c.
 src/end.c	NH_abort	function	-1 +1
-    js: js/end.js:1159 NH_abort
+    js: js/end.js:1162 NH_abort
     parameter becomes const char *; type-only change.
 src/engrave.c	doengrave_ctx_init	function	-0 +1
     js: js/engrave.js:274 doengrave_ctx_init
@@ -472,19 +449,23 @@ src/options.c	complain_about_duplicate	function	-3 +3
     js: js/options.js:1061 complain_about_duplicate
     MACOS9 renamed MAC68K; the Unix arm is unchanged (the via-alias fix is in parseoptions).
 src/options.c	doset	function	-3 +4
-    js: js/options.js:8759 doset, js/options.js:7631 dosetEntryFormat, js/options.js:7659 dosetMenuItems
+    js: js/options.js:8761 doset, js/options.js:7633 dosetEntryFormat, js/options.js:7661 dosetMenuItems
     Sprintf+strncat replaced by an equivalent Snprintf with the same truncation; C buffer safety.
+src/options.c	heed_all_options	function	-0 +3
+    the port has no allopt[].disregarded table; it defers the one option with rcfileMentionDecor (439907113b)
+src/options.c	heed_this_option	function	-0 +3
+    the port has no allopt[].disregarded table; tut-1.lua's des.parse_config() sets mention_decor directly and rcfileMentionDecor carries the deferral (439907113b)
 src/options.c	initoptions_init	function	-3 +10
     js: js/options.js:492 applyBooleanOptionDefaults
     glyph-name hash prefill renamed and made skippable; a C lookup-speed cache with no gameplay effect.
 src/options.c	optfn_paranoid_confirmation	function	-2 +2
-    js: js/options.js:5330 optfn_paranoid_confirmation
+    js: js/options.js:5332 optfn_paranoid_confirmation
     strncat replaced by Snprintf; the paranoid list is far shorter than BUFSZ, so the output is identical.
 src/options.c	optfn_symset	function	-4 +4
-    js: js/options.js:4191 handler_symset, js/options.js:6069 applyOption
+    js: js/options.js:4191 handler_symset, js/options.js:6071 applyOption
     glyph-name hash cache calls renamed; no behavior change.
 src/options.c	pfxfn_font	function	-1 +1
-    js: js/options.js:5784 pfxfn_font
+    js: js/options.js:5786 pfxfn_font
     MACOS9 renamed MAC68K; non-Unix font arm.
 src/questpgr.c	free_questpager	function	-0 +8
     Frees the cached interpreter at process exit only; the JS cache is released with the game object.
@@ -573,10 +554,10 @@ win/tty/wintty.c	tty_curs	function	-1 +1
     js: js/wintty.js:194 tty_curs
     The adjust_cursor_flags() guard changes from TILES_IN_GLYPHMAP to NO_TERMS, both MS-DOS-only; js/wintty.js tty_curs() follows the Unix build.
 win/tty/wintty.c	tty_init_nhwindows	function	-0 +1
-    js: js/wintty.js:855 tty_init_nhwindows, js/tty_startup.js:12 renderTtyStartupBanner
+    js: js/wintty.js:864 tty_init_nhwindows, js/tty_startup.js:12 renderTtyStartupBanner
     Initializes ttyDisplay->framecolor, which was read uninitialized; JS keeps no ttyDisplay framecolor state (display.js map_framecolor() derives it per cell), and the stray term_end_color() the fix removes does not reach the screen capture.
 
-## ported (227)
+## ported (234)
 
 dat/data.base	data.base	data	-2 +2
     commit: 48b48d2bb3 Pin the table generators to the Phase II reference f08b2abe
@@ -695,6 +676,14 @@ include/wintype.h	enum any_types	declaration	-0 +1
 include/you.h	struct _hitmon_data	declaration	-0 +1
     commit: 7a2020895f Forget a weapon that hmon_hitmon()'s helpers used up (uhitm.c)
     hmon_hitmon()'s hmd has obj_gone, initialized false and set by every helper site that C sets it at; the rest of the you.h hunk is a comment on uspare1.
+src/allmain.c	maybe_do_tutorial	function	-0 +5
+    js: js/tutorial_startup.js:82 maybe_do_tutorial
+    commit: 439907113b Defer the options file's mention_decor until play starts (allmain.c)
+    the declined branch calls cfgfiles.js rcfile_only_this_option(); the tutorial branch needs no heed_this_option() since tut-1 sets the flag directly
+src/allmain.c	moveloop	function	-0 +3
+    js: js/allmain.js:1308 moveloop, js/jsmain.js:381 _startGame
+    commit: 439907113b Defer the options file's mention_decor until play starts (allmain.c)
+    jsmain.js calls rcfile_only_this_option() after maybe_do_tutorial() for a new game and after the resume preamble for a restored one
 src/allmain.c	moveloop_core	function	-0 +5
     js: js/allmain.js:1036 moveloop_core, js/allmain.js:431 maybeWipeHeroEngraving, js/allmain.js:483 maybeRunClairvoyance, js/allmain.js:490 finishHeroTimeEffects, js/allmain.js:640 finishElapsedTurn, js/allmain.js:944 advanceElapsedTurn, js/allmain.js:1046 moveloop_core_body, js/nhlua.js:263 run_end_turn_callbacks
     commit: 3f1bda72ae Port monst.h off-map bits and mon.c terrain effects
@@ -719,10 +708,21 @@ src/ball.c	drop_ball	function	-2 +3
     js: js/ball.js:827 drop_ball
     commit: 1dc98a8219 Port ball.c, dbridge.c, engrave.c and explode.c fixes
     js/ball.js drop_ball() adds in_out_region(x, y) to the fall-in test and makes the step back an else-if on in_out_region(x - u.dx, y - u.dy), as in C.
+src/bones.c	resetobjs	function	-0 +4
+    js: js/bones.js:313 resetobjs
+    commit: 248bb5b743 Discard an in-use object when saving bones (bones.c resetobjs())
+    js/bones.js resetobjs() deletes an in-use object's contents, extracts and frees it, as C does
+src/botl.c	initblstats	declaration	-6 +6
+    commit: b06f2a031a Compare status fields as f08b2abe's initblstats[] orders them (botl.c)
+    display.js compares terrain by terrain_typ, version as its text, and gives experience-level percentage(Xp, Xp) = 100; botl.c/terrain-wall-* recordings now match
 src/botl.c	status_hilite_menu	function	-0 +4
-    js: js/display.js:8832 status_hilite_menu
+    js: js/display.js:8812 status_hilite_menu
     commit: 48fa907b56 Separate menu columns with tabs under menu_tab_sep
     js/display.js status_hilite_menu() writes "name\t" under menu_tab_sep and "%-18s " otherwise, and iterates the regenerated STATUS_FIELDS (fe5975f44b), so version is listed last as in C.
+src/cfgfiles.c	rcfile_only_this_option	function	-0 +15
+    js: js/cfgfiles.js:34 rcfile_only_this_option
+    commit: 439907113b Defer the options file's mention_decor until play starts (allmain.c)
+    js/cfgfiles.js rcfile_only_this_option() applies the options file's mention_decor that jsmain.js kept; the re-read's repeated config-error reports are not modelled
 src/cmd.c	act_on_act	function	-1 +16
     js: js/cmd.js:4653 act_on_act
     commit: 0ab3c0d6b9 Port cmd.c's new here-command menu entries and #? tab layout
@@ -859,6 +859,10 @@ src/eat.c	fprefx	function	-1 +1
     js: js/eat.js:3481 fprefx
     commit: 7c74d3553b Show the UNIX apple joke on every host (eat.c fprefx())
     The MACOS9-to-MAC68K rename changes nothing on macOS or Linux, recorder patch 008 compiles the apple arm out, and js/eat.js fprefx() now prints 'Core dumped.' for an apple as for a pear.
+src/end.c	done2	function	-1 +4
+    js: js/end.js:597 done2, js/cmd.js:5053 done2
+    commit: 439907113b Defer the options file's mention_decor until play starts (allmain.c)
+    the abandon-tutorial branch calls rcfile_only_this_option() before schedule_goto()
 src/engrave.c	doengrave	function	-0 +16
     js: js/engrave.js:912 doengrave
     commit: 1dc98a8219 Port ball.c, dbridge.c, engrave.c and explode.c fixes
@@ -994,7 +998,7 @@ src/mkobj.c	shrink_glob	function	-2 +15
     commit: b567ffd97e Port mkobj.c glob nutrition and crysknife-on-load fixes
     js/mkobj.js shrink_glob() saves old_owt and, in the catch-up branch, reduces oeaten by the same percentage with C's rounding and guard.
 src/mkroom.c	rest_room	function	-3 +19
-    js: js/mkroom.js:233 rest_room, js/bones.js:298 cloneBonesRooms
+    js: js/mkroom.js:233 rest_room, js/bones.js:300 cloneBonesRooms
     commit: edd0b61343 Restore each subroom into the slot it was made in (mkroom.c rest_room())
     rest_room() stores each subroom at the slot its roomnoidx names
 src/mkroom.c	shrine_pos	function	-0 +8
@@ -1095,12 +1099,16 @@ src/options.c	handler_disclose	function	-0 +5
     js: js/options.js:4428 handler_disclose
     commit: 48fa907b56 Separate menu columns with tabs under menu_tab_sep
     js/options.js handler_disclose() writes 'name\t[xy]' under menu_tab_sep and the %-12s form otherwise.
+src/options.c	initoptions_finish	function	-2 +3
+    js: js/options.js:7129 initoptions_finish, js/jsmain.js:381 _startGame, js/options.js:7107 finishStartupBooleanOptions
+    commit: 439907113b Defer the options file's mention_decor until play starts (allmain.c)
+    jsmain.js leaves flags.mention_decor at its default after the startup read and keeps the file's value for rcfile_only_this_option()
 src/options.c	optfn_perminv_mode	function	-1 +2
     js: js/options.js:5033 optfn_perminv_mode
     commit: 113efd4ac4 Port small options.c, invent.c and iactions.c changes
     js/options.js optfn_perminv_mode() sets perm_invent = (mode !== INVOPT_NONE).
 src/options.c	parseoptions	function	-1 +3
-    js: js/options.js:8513 parseoptions, js/options.js:849 splitNameAndValue, js/options.js:868 stripNegation
+    js: js/options.js:8515 parseoptions, js/options.js:849 splitNameAndValue, js/options.js:868 stripNegation
     commit: be03ca2ae6 Clear options.c using_alias after each element's recursion
     parseNethackrc() resets usingAlias for each comma element after the recursion; the added assert has no effect.
 src/options.c	txt2key	function	-0 +2
@@ -1204,11 +1212,11 @@ src/restore.c	bones_time_adjust	function	-0 +9
     commit: f2093992c9 Store a former pet's clocks relative to the turn in a bones file
     already in the Phase I port: a bones level gets stasis_until = moves + saved relative offset, as 5.0.0 relative_time_to_moves() did, and bones.js getbones() calls rest_level_relative_times(), which adds state.moves to the value savebones() made relative.
 src/restore.c	dorecover	function	-7 +22
-    js: js/jsmain.js:380 _startGame, js/restore.js:340 dorestore, js/restore.js:833 rest_other_levels
+    js: js/jsmain.js:381 _startGame, js/restore.js:340 dorestore, js/restore.js:833 rest_other_levels
     commit: 16cb4fe603 Port dorestore and welcome(FALSE) from restore.c and allmain.c
     already in the Phase I port: the observable part, svp.plname no longer overflowing into pl_character, never happened in JS, since dorestore() copies plname and pl_character from the snapshot; plnabort() validation, the INSURANCE save_currentstate() move and the uplift_needed_rev0_to_rev1 reset have no JS counterpart by design.
 src/restore.c	getlev	function	-10 +42
-    js: js/restore.js:1139 getlev, js/bones.js:1146 ghostly_getlev_monsters, js/bones.js:1171 getbones, js/bones.js:1222 restoreBonesLevel, js/restore.js:271 rest_traps, js/restore.js:283 absolute_dest, js/restore.js:340 dorestore, js/restore.js:804 rearm_terrain_effects, js/restore.js:869 rest_level_relative_times
+    js: js/restore.js:1139 getlev, js/bones.js:1154 ghostly_getlev_monsters, js/bones.js:1179 getbones, js/bones.js:1230 restoreBonesLevel, js/restore.js:271 rest_traps, js/restore.js:283 absolute_dest, js/restore.js:340 dorestore, js/restore.js:804 rearm_terrain_effects, js/restore.js:869 rest_level_relative_times
     commit: 2184726c71 Keep no_charge on the hero's goods in a tended shop (restore.c getlev())
     set_residency() runs before find_lev_obj(), which keeps no_charge on costly spots; eb1a158144 re-arms pending_terrain_effects from TERRAIN_FALLOUT_MASK
 src/restore.c	rest_adjust_levelflags	function	-1 +6
@@ -1236,7 +1244,7 @@ src/save.c	savegamestate	function	-2 +34
     commit: a2a21627c8 Keep the hero's mimic disguise across save and restore
     the hero's disguise rides in u.uspare1 for the save and is cleared after
 src/save.c	savelev_core	function	-20 +31
-    js: js/bones.js:585 savebones, js/bones.js:835 serializeBonesLevel, js/save.js:238 save_level_relative_times, js/save.js:257 savelev, js/save.js:554 serializeGameState
+    js: js/bones.js:593 savebones, js/bones.js:843 serializeBonesLevel, js/save.js:238 save_level_relative_times, js/save.js:257 savelev, js/save.js:554 serializeGameState
     commit: 96e6c24171 Keep a level's idle time and stasis turn across save (save.c, restore.c)
     copied levels keep their timestamp (omoves) and restamp only regions (regionMoves); the FREEING-only dmonsfree() is not ported (see missing note)
 src/selvar.c	selection_clone	function	-1 +1

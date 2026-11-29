@@ -66,4 +66,10 @@ verdicts whose unit no longer exists.
   name and still differ, and a port can use other names than C's.
 - Blame shows only each line's last commit, so a later commit that touched
   the same lines can stand in for the porting commit.
+- The audit sees only changed text. f08b2abe sets `NH_DEVEL_STATUS` to
+  `NH_STATUS_WIP`, which also compiles unchanged code: `EXTRA_SANITY_CHECKS`
+  (config.h) and every `#if (NH_DEVEL_STATUS != NH_STATUS_RELEASED)` block,
+  such as rm.h `remove_monster()`'s "no monster to remove" check and
+  wintty.c `status_sanity_check()`. No unit covers those;
+  `scripts/c-diagnostic-markers.test.mjs` lists the diagnostics among them.
 - `audit.txt` cites commits on `HEAD`; regenerate it after each port commit.
