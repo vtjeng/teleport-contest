@@ -934,19 +934,14 @@ test('a duplicate role names the alias when the flag C keeps says to', () => {
     }
 
     // One line, three elements, applied right to left.  "align:!lawful" is the
-    // rightmost and resolves through the alias table, so the flag it raises is
-    // still up when the leftmost element reports -- even though that element
-    // named its row in full.  A recorded C run of this exact line prints the
-    // clause.
+    // rightmost and resolves through the alias table, but f08b2abe clears
+    // using_alias after the recursion, so the leftmost element, which named
+    // its row in full, reports without the clause.
     for (const [line, reported] of [
         ['OPTIONS=role:Samurai,role:!Valkyrie,align:!lawful',
-            'compound option specified multiple times: role'
-            + ' (via alias: character)'],
-        // optlist.h gives the race row NoAlias, a null pointer, and the
-        // reference build's C library renders a null "%s" as "(null)".
+            'compound option specified multiple times: role'],
         ['OPTIONS=race:human,race:!elf,align:!lawful',
-            'compound option specified multiple times: race'
-            + ' (via alias: (null))'],
+            'compound option specified multiple times: race'],
         // The same three elements with the aliased one leftmost: it is applied
         // last, so nothing had raised the flag when the report was written.
         ['OPTIONS=align:!lawful,role:Samurai,role:!Valkyrie',
@@ -990,14 +985,13 @@ test('startup duplicate detection follows each allopt row', () => {
         ' * Line 1: boolean option specified multiple times: autopickup.',
     ]);
 
-    // The rightmost alias raises options.c's file-static using_alias flag.
-    // Complain_about_duplicate() then prints the matched row's own alias even
-    // though the left element used the canonical spelling.
+    // The rightmost alias raises options.c's file-static using_alias flag,
+    // which f08b2abe clears again before the left element, spelled
+    // canonically, reports.
     const viaAlias = parseNethackrc('OPTIONS=color,!colour\n');
     assert.deepEqual(viaAlias.configErrorFrame.output, [
         '\nOPTIONS=color,!colour',
-        ' * Line 1: boolean option specified multiple times: color'
-        + ' (via alias: colour).',
+        ' * Line 1: boolean option specified multiple times: color.',
     ]);
 
     // The counter advances before bad_negation(), so the valid occurrence on

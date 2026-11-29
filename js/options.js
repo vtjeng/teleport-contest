@@ -1048,13 +1048,9 @@ function stripValueNegation(value) {
 // the source's "boolean" fallback too; CompOpt is the only type printed as
 // "compound".
 //
-// `using_alias` is a file static that options.c:503 clears at the top of every
-// parseoptions() call.  The comma recursion at :513-521 runs before the
-// level's own match loops, so the clear a level writes is overwritten by the
-// level nested inside it, and the alias loop at :592-612 is the only place
-// that raises the flag.  What survives is one flag per configuration-file
-// line: the rightmost element of the line raises it, and every element to the
-// left of that one inherits it whether or not it spelled an alias itself.
+// `using_alias` is a file static that options.c:522 clears after the comma
+// recursion, so each element of a line starts with it clear and only that
+// element's alias loop can raise it.
 //
 // The alias text is allopt[optidx].alias, the complained-about row's own, not
 // the spelling the statement used. optlist.h gives the race and gender rows
@@ -6763,14 +6759,12 @@ export function parseNethackrc(rc, random = rn2) {
             // current element, so options on one line are processed right to
             // left. This makes the leftmost duplicate the final value.
             //
-            // The recursion also decides how far options.c:503's `using_alias`
-            // reaches: one line's worth, raised by any element and inherited by
-            // every element to its left.  complain_about_duplicate() above
-            // traces that.
             const aliasState = { usingAlias: false };
             for (let optionIndex = options.length - 1;
                 optionIndex >= 0; --optionIndex) {
                 const rawOption = options[optionIndex];
+                // options.c:522 resets it after the recursion.
+                aliasState.usingAlias = false;
                 // options.c:520-524 enforces this before stripping whitespace
                 // or invoking an option handler.  The recursion into the comma
                 // suffix has already run, so the other elements on the line

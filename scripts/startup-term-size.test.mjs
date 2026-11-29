@@ -158,8 +158,8 @@ test('terminal-size duplicates apply right to left and across later lines',
         assert.deepEqual(termSize(parsed), [55, 44]);
         assert.deepEqual(parsed.configErrorFrame.output, [
             `\n${line}`,
-            ' * Line 1: compound option specified multiple times: term_cols'
-                + ' (via alias: termcolumns).',
+            // f08b2abe clears using_alias before term_cols:11 reports.
+            ' * Line 1: compound option specified multiple times: term_cols.',
             '\nOPTIONS=term_rows:44',
             ' * Line 2: compound option specified multiple times: term_rows.',
             '\nOPTIONS=termcolumns:55',
