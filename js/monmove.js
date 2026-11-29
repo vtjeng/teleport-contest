@@ -172,8 +172,6 @@ import { bury_an_obj, obj_resists } from './bury.js';
 import {
     newsym,
     newsym_async,
-    newsymOffMapImpossible,
-    newsymReportsOffMap,
     swallowed,
     vobj_at,
 } from './display.js';
@@ -3477,18 +3475,9 @@ export async function postmov(
             } else {
                 await swallowed(false, state);
             }
-        } else {
-            // gd_move() returns 1 after gd_move_cleanup() parks a vault
-            // guard at <0,0>, so C's newsym() reports this square.
-            if (newsymReportsOffMap(monster.mx, monster.my)) {
-                await newsymOffMapImpossible(monster.mx, monster.my, state, {
-                    ...env,
-                    message,
-                    urgentMessage: rawEnv.urgentMessage,
-                });
-            } else {
-                await draw(monster.mx, monster.my);
-            }
+        } else if (monster.mx) {
+            // C skips newsym() for a vault guard parked at <0,0>.
+            await draw(monster.mx, monster.my);
         }
     }
 
