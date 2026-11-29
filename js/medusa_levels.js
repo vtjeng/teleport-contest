@@ -149,7 +149,7 @@ async function medusa1(des) {
     await des.monster({ id: PM_GIANT_EEL, coord: [11, 6] });
     await des.monster({ id: PM_GIANT_EEL, coord: [23, 13] });
     await des.monster({ id: PM_GIANT_EEL, coord: [29, 2] });
-    await des.monster({ id: PM_JELLYFISH, coord: [2, 2] });
+    await des.monster({ id: PM_JELLYFISH, coord: [3, 2] });
     await des.monster({ id: PM_JELLYFISH, coord: [0, 8] });
     await des.monster({ id: PM_JELLYFISH, coord: [4, 18] });
     await des.monster({ id: PM_WATER_TROLL, coord: [51, 3] });
