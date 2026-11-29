@@ -720,7 +720,7 @@ async function make_object(state, { id, quantity, spe, buc }) {
 // API.md, `api.createObject`.
 async function create_object(state, spec, x, y) {
     const obj = await make_object(state, spec);
-    if (spec.artifact !== undefined && !make_artifact(state, obj, spec.artifact)) {
+    if (spec.artifact !== undefined && !await make_artifact(state, obj, spec.artifact)) {
         obfree(obj, null, { state });
         return null;
     }
@@ -773,6 +773,8 @@ async function consume(state, oid) {
     const found = find_object(state, oid, ['invent', 'floor']);
     if (!found) return false;
     const { obj, top, place } = found;
+    if (obj === top && place === 'invent' && obj.owornmask & ~(W_WEP | W_QUIVER | W_SWAPWEP))
+        return false;
     keep_module_artifact(state, obj);
     if (obj !== top) {
         if (obj.quan > 1) {
@@ -788,7 +790,6 @@ async function consume(state, oid) {
         }
         if (place === 'invent') update_inventory({ state });
     } else if (place === 'invent') {
-        if (obj.owornmask & ~(W_WEP | W_QUIVER | W_SWAPWEP)) return false;
         await useup(obj, { state });
     } else {
         await useupf(obj, 1, { state });
@@ -872,9 +873,8 @@ async function transfer(state, levelId, message, at) {
 export async function extension_transfer_landing(state = game) {
     const [x, y] = state.extensions.transferAt;
     delete state.extensions.transferAt;
-    const cc = { x, y };
-    if (!open_landing(state, x, y) && !enexto(cc, x, y, null, { state }))
-        return impossible('extension hero transfer could not use its requested landing', state);
+    const cc = open_landing(state, x, y) ? { x, y } : enexto(x, y, state.youmonst.data, { state });
+    if (!cc) return impossible('extension hero transfer could not use its requested landing', state);
     const [ox, oy] = [state.u.ux, state.u.uy];
     await u_on_newpos(cc.x, cc.y, state);
     await newsym_async(ox, oy, { state });
@@ -908,10 +908,12 @@ async function reveal(state, x1, y1, x2, y2) {
     for (let x = x1; x <= x2; x++)
         for (let y = y1; y <= y2; y++) {
             const loc = state.level.at(x, y);
-            if (loc.typ === STONE && (loc.wall_info & (W_NONDIGGABLE | W_NONPASSWALL))) continue;
+            // rm.h's wall_info is the flags field (js/mklev.js
+            // premap_detect()).
+            if (loc.typ === STONE && (loc.flags & (W_NONDIGGABLE | W_NONPASSWALL))) continue;
             loc.seenv = SVALL;
             if (!cansee(x, y, state)) loc.waslit = true;
-            if (loc.typ === SDOOR) loc.wall_info = 0;
+            if (loc.typ === SDOOR) loc.flags = 0;
             map_background(x, y, 1, state);
             const boulder = sobj_at(BOULDER, x, y, state);
             if (boulder) map_object(boulder, 1, state);
@@ -1196,8 +1198,9 @@ export function make_extension_api(state, installed) {
         await newsym_async(x, y, { state });
         return true;
     };
-    // API.md, `api.teleport(x, y)`: teleds() onto an open square; the form
-    // with no arguments (u_on_rndspot()'s place_lregion()) is not ported.
+    // API.md, `api.teleport(x, y)`: teleds() onto an open square or a
+    // float; with no arguments, onto a square of the level's up region
+    // (teleport_anywhere()).
     api.teleport = async (...args) => {
         if (!args.length) return teleport_anywhere(state);
         const [x, y] = args;

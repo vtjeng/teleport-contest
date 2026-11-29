@@ -3,7 +3,8 @@
 // helpers named at their definitions below.
 
 import {
-    branch_text_name, extension_hook, extension_level_id, has_extension_listeners,
+    branch_text_name, extension_branch_definition, extension_hook, extension_level_id,
+    has_extension_listeners,
 } from './extensions.js';
 import { extension_water_support_at } from './extension_api.js';
 import { zero_dig_info } from './context.js';
@@ -2548,8 +2549,10 @@ export async function test_move(
                     await message('That drawbridge is up!', state);
                 } else if (passesWalls && !may_passwall(x, y, state)
                     && In_sokoban(state.u?.uz, state)) {
-                    await message(`The ${branch_text_name(true, state)} walls resist your ability.`,
-                        state);
+                    // phase2/extensions/API.md, "Branch name in game text".
+                    await message(extension_branch_definition(state)
+                        ? `The ${branch_text_name(true, state)} walls resist your ability.`
+                        : 'The Sokoban walls resist your ability.', state);
                 } else if (state.flags?.mention_walls) {
                     const glyph = await finish_steps(
                         back_to_glyph_steps(x, y, state),

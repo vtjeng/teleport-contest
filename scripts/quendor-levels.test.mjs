@@ -395,3 +395,21 @@ test('conduct: the branch names its rules and its own conduct', () => play('twis
     assert.match(g.screenText(), /You have been xyzzyless \(no egg flight, no mirror return\)\./);
     await g.keys('\x1b');
 }));
+
+test('grue: its corpse is named and eaten as a gremlin-like corpse', () => play('flood-dam-3', async (g) => {
+    const { mkcorpstat } = await import('../js/corpstat.js');
+    const { CORPSE } = await import('../js/objects.js');
+    Object.assign(g.game.u, { uhp: 999, uhpmax: 999 });
+    let grue = null;
+    for (let m = g.game.level.monlist; m; m = m.nmon)
+        if (m.data.mod_id === 'quendor:grue') grue = m;
+    // A module type's corpse: its corpsenm is past the native table.
+    await mkcorpstat(CORPSE, null, grue.data, g.hero.x, g.hero.y, 0, { state: g.game });
+    await g.keys(':');
+    await g.settle();
+    await g.keys('ey');
+    await g.settle();
+    const lines = g.messages();
+    assert.match(lines, /There is a grue corpse here; eat it\?/);
+    assert.doesNotMatch(lines, /Program in disorder/);
+}));

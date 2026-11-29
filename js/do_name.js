@@ -30,7 +30,7 @@ import {
     HAND,
     LL_ARTIFACT,
     LL_CONDUCT,
-    ismnum,
+    ismnum_or_module,
     MALE,
     MD_PAD_BOGONS,
     M_AP_MONSTER,
@@ -1228,7 +1228,7 @@ export function mon_pmname(monster, state = game) {
 // rather than the monster priest's "aligned cleric" name.
 export function obj_pmname(obj, state = game) {
     if ([CORPSE, STATUE, FIGURINE].includes(obj.otyp)
-        && ismnum(obj.corpsenm)) {
+        && ismnum_or_module(obj.corpsenm, state)) {
         const cgend = obj.spe & CORPSTAT_GENDER;
         const mgend = cgend === CORPSTAT_MALE ? MALE
             : cgend === CORPSTAT_FEMALE ? FEMALE : NEUTRAL;
