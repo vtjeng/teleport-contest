@@ -50,6 +50,7 @@ import {
     PL_NSIZ,
     PL_NSIZ_PLUS,
     WIN_ERR,
+    TERRAIN_FALLOUT_MASK,
 } from './const.js';
 import { init_artifacts, restore_artifacts } from './artifact.js';
 import {
@@ -703,6 +704,7 @@ export async function dorestore(state = game) {
     for (let mtmp = state.level.monlist; mtmp; mtmp = mtmp.nmon)
         if (mtmp.isshk) set_residency(mtmp, false, state);
     find_lev_obj(state.level.objlist, state, false);
+    rearm_terrain_effects(state);
 
     // C ref: restore.c getlev():1181-1221, the hero's level under
     // REST_CURRENT_LEVEL. The snapshot keeps level.monsters, the steed and
@@ -797,6 +799,13 @@ export function loadfruitchn(saved) {
 // floor gets its uball or uchain pointer back through setworn() (102-104).
 // Copies: restore.c find_lev_obj() is also ported as bones.js find_lev_obj().
 // A change to it must reach every copy.
+// C ref: restore.c getlev(): a monster that left a level with terrain
+// effects pending gets them when the level is read back.
+function rearm_terrain_effects(state) {
+    for (let mtmp = state.level.monlist; mtmp; mtmp = mtmp.nmon)
+        state.pending_terrain_effects |= mtmp.mstate & TERRAIN_FALLOUT_MASK;
+}
+
 function find_lev_obj(objlist, state, heroLevel) {
     for (let otmp = objlist; otmp; otmp = otmp.nobj) {
         const { ox: x, oy: y } = otmp;
@@ -1206,6 +1215,7 @@ export async function getlev(ledger, state = game) {
     for (let mtmp = state.level.monlist; mtmp; mtmp = mtmp.nmon)
         if (mtmp.isshk) set_residency(mtmp, false, state);
     find_lev_obj(state.level.objlist, state, true);
+    rearm_terrain_effects(state);
 
     for (let mtmp = state.level.monlist; mtmp; mtmp = mtmp.nmon) {
         // Skip dead monsters (C does the same by purging them first).
