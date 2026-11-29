@@ -32,9 +32,9 @@ for (const entry of CASES) {
 }
 
 // options.c initoptions_finish() ends with `go.opt_initial = FALSE` (7408),
-// but moveloop() then calls maybe_do_tutorial(), whose no-tutorial arm
-// re-reads the options file for mention_decor (allmain.c:588,
-// cfgfiles.c:2062 rcfile_only_this_option()). heed_this_option() heeds
+// but moveloop() then re-reads the options file for mention_decor, in
+// maybe_do_tutorial()'s no-tutorial arm and again after it (allmain.c:588,
+// 601; cfgfiles.c:2062 rcfile_only_this_option()). heed_this_option() heeds
 // OPTIONS lines (options.c:10250), so each one reaches
 // parseoptions(bufp, TRUE, TRUE) (cfgfiles.c:612), which sets
 // go.opt_initial (options.c:503). Nothing clears it before the first

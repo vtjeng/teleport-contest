@@ -7,8 +7,9 @@
 //
 // f08b2abe defers mention_decor until after the startup messages:
 // initoptions_finish() disregards it (options.c:7352), and moveloop() sets it
-// only after moveloop_preamble(), through maybe_do_tutorial()'s
-// rcfile_only_this_option() (allmain.c:588, 601). Setting it resets
+// only after moveloop_preamble(), through rcfile_only_this_option() in
+// maybe_do_tutorial()'s no-tutorial arm (allmain.c:588) and again in
+// moveloop() itself (allmain.c:601). Setting it resets
 // iflags.prev_decor to STONE (options.c:5433-5434), and startup calls no
 // describe_decor(), so the first command boundary shows the last startup
 // message and no staircase line.
