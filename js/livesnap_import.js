@@ -560,9 +560,15 @@ function restoreRules(state, gf) {
     // (js/command_bindings.js) is built from the rc file's commandOperations,
     // so when the record has another layout (number_pad changed in play) or
     // lists other overrides than that table has, those operations become the
-    // record's: the layout, rest_on_space, then each binding oldest first
-    // (get_changed_key_binds() lists newest first). The rc file's
-    // special-key rows stay, since FIELDS records only commands.
+    // record's: rest_on_space, each binding oldest first
+    // (get_changed_key_binds() lists newest first), then the layout. A layout
+    // other than the rc file's was set in play, after the rc file's BINDs,
+    // and the reset_commands() it runs then picks gc.Cmd.extcmd_char from
+    // the bound table (recordings/cmd.c/extcmd-prompt-char-live-number-pad).
+    // The rc file's special-key rows stay, since FIELDS records only commands.
+    // The table keeps the rc file's rest_on_space binding: C restores a saved
+    // rest_on_space without rebinding Space
+    // (recordings/restore.c/rest-on-space-bound-by-rc-saved-flag-off).
     const keyText = (b) => `${b.key}\0${b.command}`;
     const model = state.commandBindings;
     const { num_pad: pad, num_pad_mode: mode } = state.iflags;
@@ -579,8 +585,8 @@ function restoreRules(state, gf) {
         return { type: 'bind', key, command: lcase(b.command) };
     });
     state.commandOperations = [...(state.commandOperations ?? []).filter((o) => o.type === 'special_key'),
-        { type: 'number_pad', enabled: state.iflags.num_pad, mode: state.iflags.num_pad_mode },
-        { type: 'rest_on_space', enabled: state.flags.rest_on_space }, ...binds];
+        { type: 'rest_on_space', enabled: state.flags.rest_on_space }, ...binds,
+        { type: 'number_pad', enabled: state.iflags.num_pad, mode: state.iflags.num_pad_mode }];
     state.commandBindings = undefined; // rebuilt on first use, as cmd.js commandBindings() does
 }
 
