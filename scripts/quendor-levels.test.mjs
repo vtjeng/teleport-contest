@@ -758,6 +758,22 @@ test('wizard ^G reads a module monster name with an article or a plural', () => 
     assert.equal(grues(), 3);
 }));
 
+// API.md, `content.artifacts`: a module artifact is never made by #name
+// (SPFX_NOGEN | SPFX_RESTR). artifact.c restrict_name() refuses the name
+// for its object type, and do_name.c do_oname() scuffs it instead.
+test('#name never makes the egg artifact of a wished jeweled egg', () => play('twisty-maze', async (g) => {
+    await g.keys('\x17jeweled egg\r');
+    await g.settle();
+    g.messages();
+    // #name, i (a particular object), e (the egg), then the artifact's name.
+    await g.keys('#name\rieThe Jewel-Encrusted Egg\r');
+    await g.settle();
+    assert.match(g.messages(), /While engraving, your hand slips\.[\s\S]*You engrave: "/);
+    let egg = null;
+    for (let o = g.game.invent; o; o = o.nobj) if (o.invlet === 'e') egg = o;
+    assert.equal(egg.oartifact, 0);
+}));
+
 test('a wish names a module object type by its name', () => play('quarry', async (g) => {
     await g.keys('\x17leaflet\r');
     await g.settle();

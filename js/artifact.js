@@ -1466,7 +1466,10 @@ export function restrict_name(otmp, name, state = game) {
        otherwise, include all other undiscovered objects
        of the same class which have the same description
        or share the same pool of shuffled descriptions */
-    const sametype = new Uint8Array(NUM_OBJECTS);
+    // Sized to the whole table: a module object type (numbered from
+    // NUM_OBJECTS, API.md "Where types go") must match its own artifact,
+    // which is never made by #name (API.md, `content.artifacts`).
+    const sametype = new Uint8Array(objects.length);
     sametype[otyp] = 1;
     if (!objects[otyp].oc_name_known) {
         const odesc = OBJ_DESCR(objects[otyp], state);
