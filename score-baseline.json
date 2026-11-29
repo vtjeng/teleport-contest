@@ -8686,8 +8686,8 @@
       "rng": 4194
     },
     "mkroom.c/mkundead-cursed-bell-dungeon-minus-one.session.json": {
-      "screens": 97,
-      "rng": 5666
+      "screens": 115,
+      "rng": 5767
     },
     "mkroom.c/mkundead-cursed-bell-no-generation.session.json": {
       "screens": 40,
@@ -16326,8 +16326,8 @@
       "rng": 68864
     },
     "synthetic/level-loading-g01046.session.json": {
-      "screens": 337,
-      "rng": 45908
+      "screens": 769,
+      "rng": 55804
     },
     "synthetic/multi-segment-h4-00002.session.json": {
       "screens": 468,
