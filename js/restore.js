@@ -638,6 +638,10 @@ export async function dorestore(state = game) {
     // float_vs_flight(), whose blockers are already in the saved state.
     state.youmonst ??= {};
     state.youmonst.cham = state.u.mcham;
+    // restgamestate():614-616, the disguise savegamestate() kept in uspare1.
+    state.youmonst.m_ap_type = state.u.uspare1 & 0xff;
+    state.youmonst.mappearance = state.u.uspare1 >> 8;
+    state.u.uspare1 = 0;
     state.program_state ??= {};
     const wasRestoring = state.program_state.restoring;
     state.program_state.restoring = 1;

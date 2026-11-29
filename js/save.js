@@ -530,8 +530,14 @@ export async function dosave0(state = game) {
     // same object in every chain and map cell that points to it, and the
     // monster and object chains keep C's order through their nmon and nobj
     // links.
+    // C ref: save.c savegamestate(): youmonst isn't saved, so the hero's
+    // disguise (a mimic hiding via #monster) rides in u.uspare1, cleared
+    // once written.
+    const ym = state.youmonst ?? {};
+    state.u.uspare1 = ((ym.mappearance ?? 0) << 8) | (ym.m_ap_type ?? 0);
     const snapshot = serializeGameState(state);
     create_savefile(serializeSnapshot(snapshot), state);
+    state.u.uspare1 = 0;
 
     return 1;
 }

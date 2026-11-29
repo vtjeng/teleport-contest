@@ -1,0 +1,22 @@
+{
+  "version": 5,
+  "comment": "save.c savegamestate() and restore.c restgamestate() (c4beafd4e, BUGFIXES #33): a debug-mode Wizard polymorphs into a giant mimic, hides with #monster as a strange object and saves; the next segment restores. f08b2abe carries youmonst.m_ap_type and mappearance in u.uspare1, so the restored hero still shows as ]; 5.0.0 lost the disguise.",
+  "segments": [
+    {
+      "seed": 4480061,
+      "datetime": "20261129161500",
+      "tzOffset": 0,
+      "configfile_path": "/tmp/tp2-delta-home/.nethackrc",
+      "nethackrc": "OPTIONS=name:Mimicker,role:Wizard,race:elf,gender:male,align:chaotic,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!acoustics,pettype:none,!tips\n",
+      "moves": "#polyself\ngiant mimic\n     #monster\n  Sy"
+    },
+    {
+      "seed": 4480062,
+      "datetime": "20261129171500",
+      "tzOffset": 0,
+      "configfile_path": "/tmp/tp2-delta-home/.nethackrc",
+      "nethackrc": "OPTIONS=name:Mimicker,role:Wizard,race:elf,gender:male,align:chaotic,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!acoustics,pettype:none,!tips\n",
+      "moves": "   "
+    }
+  ]
+}
