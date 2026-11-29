@@ -1123,8 +1123,8 @@ export async function losedogs(rawEnv = {}) {
 }
 
 // C ref: dog.c mon_arrive() (420-624), including With_you, independent, and
-// existing-Wizard arrival modes. The steed return intentionally leaves
-// MON_STILL_ARRIVING set and does not place the mounted monster on the map.
+// existing-Wizard arrival modes. The steed return
+// does not place the mounted monster on the map.
 export async function mon_arrive(monster, when, rawEnv = {}) {
     const env = dogEnv(rawEnv);
     const { state, random } = env;
@@ -1157,9 +1157,14 @@ export async function mon_arrive(monster, when, rawEnv = {}) {
         dlevel: monster.mtrack?.[2]?.y ?? 0,
     };
     mon_track_clear(monster);
-    await printQueued(restore_cham(monster, state, env));
-
-    if (monster === u.usteed) return;
+    // restore_cham() waits until monster is on the map, because reverting
+    // to normal shape redisplays it at <mx,my>; the steed is already at
+    // the hero's spot.
+    if (monster === u.usteed) {
+        await printQueued(restore_cham(monster, state, env));
+        monster.mstate &= ~MON_STILL_ARRIVING;
+        return;
+    }
     if (when === MON_ARRIVE_WITH_YOU) {
         if (!m_at(u.ux, u.uy, state)
             && !random.rn2(monster.mtame ? 10 : monster.mpeaceful ? 5 : 2)) {
@@ -1167,6 +1172,7 @@ export async function mon_arrive(monster, when, rawEnv = {}) {
         } else {
             await mnexto(monster, RLOC_NOMSG, env);
         }
+        if (monster.mx) await printQueued(restore_cham(monster, state, env));
         monster.mstate &= ~MON_STILL_ARRIVING;
         return;
     }
@@ -1308,6 +1314,8 @@ export async function mon_arrive(monster, when, rawEnv = {}) {
             // not called from losedogs(), so he goes straight into limbo.
             await m_into_limbo(monster, state, env);
         }
+    } else {
+        await printQueued(restore_cham(monster, state, env));
     }
     monster.mstate &= ~MON_STILL_ARRIVING;
 }
