@@ -86,6 +86,7 @@ import {
     LEAVESTATUE,
     is_pit,
     ismnum,
+    ismnum_or_module,
     LL_CONDUCT,
     LL_ACHIEVE,
     LL_UMONST,
@@ -1627,7 +1628,7 @@ export async function m_consume_obj(mtmp, otmp, rawEnv = {}) {
     // contents' species there, or a non-index value such as NON_PM.
     const ofood = otmp.otyp === CORPSE || otmp.otyp === EGG
         || otmp.otyp === TIN;
-    const foodSpecies = ofood && ismnum(otmp.corpsenm)
+    const foodSpecies = ofood && ismnum_or_module(otmp.corpsenm, state)
         ? state.mons?.[otmp.corpsenm] : null;
     const poly = ofood && otmp.corpsenm >= LOW_PM
         && (pm_to_cham(otmp.corpsenm, state) !== NON_PM
@@ -1787,7 +1788,9 @@ export async function meatobj(mtmp, rawEnv = {}) {
     let obj = state.level?.objects?.[mtmp.mx]?.[mtmp.my] ?? null;
     while (obj) {
         let nextObj = obj.nexthere;
-        if (is_mines_prize(obj, state) || is_soko_prize(obj, state)) {
+        if (is_mines_prize(obj, state) || is_soko_prize(obj, state)
+            // phase2/extensions/API.md, `fixed`: nor a fixture.
+            || state.objects[obj.otyp]?.mod?.fixed) {
             obj = nextObj;
             continue;
         }
@@ -1815,7 +1818,7 @@ export async function meatobj(mtmp, rawEnv = {}) {
         }
 
         const stoning = obj.otyp === CORPSE
-            && ismnum(obj.corpsenm)
+            && ismnum_or_module(obj.corpsenm, state)
             && flesh_petrifies(state.mons[obj.corpsenm]);
         const engulf = !isOrganic(obj, state)
             || obj_resists(obj, 5, 95, rawEnv)

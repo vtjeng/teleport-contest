@@ -3124,6 +3124,13 @@ export function ismnum(pm) {
     return Number.isInteger(pm) && pm >= LOW_PM && pm < NUMMONS;
 }
 
+// ismnum() that also accepts a monster type an extension module added after
+// the native table's terminator (phase2/extensions/API.md, "Where types
+// go"), for the checks a module monster's corpse reaches.
+export function ismnum_or_module(pm, state) {
+    return ismnum(pm) || (Number.isInteger(pm) && Boolean(state?.mons?.[pm]?.mod_id));
+}
+
 // ── Level classification predicates (C: dungeon.h macros) ──
 // Each reads the dungeon topology (C's svd.dungeon_topology, fixed for a game)
 // from `state`.
