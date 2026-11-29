@@ -80,6 +80,7 @@ export const CONSTANTS = {
     SELL_NORMAL: 0, // hack.h, enum sell_how values
     soundlib_nosound: 0, // sndprocs.h:9, the first soundlib_ids enumerator
     phase_not_set: 0, // global.h:593
+    no_terrain_effects: 0, // hack.h:729, enum mon_terrain_effects
 };
 
 // C types the port holds as a number.
