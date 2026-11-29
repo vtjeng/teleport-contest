@@ -14,13 +14,12 @@ import {publishTask} from './task-handoff.mjs';
 import {integrateTaskCommits} from './integration-commits.mjs';
 
 const USAGE = `Usage: node scripts/prep-handoff.mjs <plan|integrate|accept|publish> --ledger <shared-ledger>
-  publish: --admission <hosted-receipt> [--queue <saved-work-queue>]
+  publish: [--queue <saved-work-queue>]
 
 plan lists the consecutive ready Prep submissions whose dependencies are accepted
 or in the group. integrate freezes that list, cherry-picks only its submitted
 commits, preflights every packet, and records one shared integration. Run one hosted
 checkpoint at the returned commit; accept consumes its saved result for all tasks.
-Then admit and baseline all accepted batches with the hosted admission procedure.
 publish commits any closure reports once and pushes the group once. No local scorer, replay,
 source audit, worker message, or CI watch occurs. Retry after a crash; an unfinished
 Git cherry-pick needs explicit resolution before retrying.`;
@@ -30,11 +29,11 @@ export function parsePrepArgs(args) {
     if (!['plan', 'integrate', 'accept', 'publish'].includes(phase)) throw new Error(USAGE);
     for (let i = 0; i < rest.length; i += 2) {
         const key = rest[i]?.slice(2);
-        if (rest[i] !== `--${key}` || !['ledger', ...(phase === 'publish' ? ['admission', 'queue'] : [])].includes(key)
+        if (rest[i] !== `--${key}` || !['ledger', ...(phase === 'publish' ? ['queue'] : [])].includes(key)
             || !rest[i + 1] || rest[i + 1].startsWith('--') || Object.hasOwn(options, key)) throw new Error(USAGE);
         options[key] = rest[i + 1];
     }
-    if (!options.ledger || (phase === 'publish' && !options.admission)) throw new Error(USAGE);
+    if (!options.ledger) throw new Error(USAGE);
     return options;
 }
 
@@ -181,7 +180,7 @@ export function acceptPrepGroup(options, root = process.cwd()) {
 function acceptPrepGroupOwned(options, root = process.cwd()) {
     const ctx = context(options, root), plan = frozenGroup(ctx);
     const commit = git(ctx.root, 'rev-parse', 'HEAD'), tasks = plan.tasks.map(member => member.task);
-    if (git(ctx.root, 'status', '--porcelain')) throw new Error('accept Prep before adding admission or closure reports');
+    if (git(ctx.root, 'status', '--porcelain')) throw new Error('accept Prep before adding closure reports');
     for (const task of tasks) {
         const delivery = latest(ctx.state, ctx.state.tasks[task]);
         if (delivery.integration !== commit || !isDeepStrictEqual(delivery.prepGroup, tasks)
@@ -208,7 +207,7 @@ function acceptPrepGroupOwned(options, root = process.cwd()) {
         }
         return ledger;
     });
-    return {commit, tasks, checkpoint, next: 'Admit all accepted batches with the hosted admission procedure.'};
+    return {commit, tasks, checkpoint, next: 'Publish the accepted Prep group.'};
 }
 
 export function publishPrepGroup(options, root = process.cwd(), dependencies) {

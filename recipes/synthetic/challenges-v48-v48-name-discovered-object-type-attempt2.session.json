@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 48070018,
+      "datetime": "20571016091418",
+      "nethackrc": "OPTIONS=name:V48Discover,role:Valkyrie,race:human,gender=female,align=neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
+      "moves": "#name\ndaV48helm\n",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/challenges-v48-v48-name-discovered-object-type-attempt2/.nethackrc"
+    }
+  ],
+  "comment": "Generated game v48-v48-name-discovered-object-type-attempt2 of tools/synthetic/batches.json entry challenges (family challenges), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it added 64 gameplay lines that the fixed sessions, the regression recordings and the games chosen before it do not run (tools/synthetic/README.md, \"Phase II corpus\")."
+}

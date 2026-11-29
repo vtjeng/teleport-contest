@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1321585374,
+      "datetime": "20020707101454",
+      "nethackrc": "OPTIONS=name:Corwin,role:Monk,race:human,gender:male,align:neutral\nOPTIONS=playmode:debug,!tutorial,!autopickup,suppress_alert:3.4.3,disclose:-i -a -v -g -c -o,lootabc,pile_limit:3,sortdiscoveries:o,menuinvertmode:2\nAUTOPICKUP_EXCEPTION=\"<^There is\"\nMSGTYPE=hide \"(.)\\1\"\n",
+      "moves": "\n#levelchange\n20\n\n       \u0017blessed +3 elven mithril-coat\nWj\u0016?\nj\u0006\u000620sllZa.lZa.Zalll  lZZZlZl\n b Za\nl\nZalZa.Za.  lE- Elbereth\n10s\u001b \u001b20s5s\nqdE-y\u001b20sn#wizkill\n \u001bl.\u001b#wizkill\nb.\u001bh\u0006_{llllll._{llllll._{llllll.\u0017wand of opening\nzkhh h1s\u0017ice\nl  l\u001bfoo\n\u0017wand of striking\nzlh \u001b1szlh  E-\nElbereth\n5s  j\n#pray\ny n    n    #wizkill\nl.\u001b#wizkill\nh.\u001b#wizkill\ny.\u001bu \u0006_{llllll.  \u001b_{llllll._{llllll. \u0017wand of opening\nzmhh  Ekn ad aerarium\nh 1s\u0017ice\nl\n l  \u0017wand of striking\nznh1sznh   E- Elbereth\n  h  n  #wizkill\nh.\u001b#wizkill\nb.\u001b#wizkill\nn.\u001bi\u001b7s\n 20s 10sn7nB_dd. Gn Y h   E-\nElbereth\n 5s\u001bnqd  n Za.Za.E20s E10s  8s  Za.  \u0018\u001bFyh   E-y\u001b5s\n \n  n#wizkill\nh.\u001b#wizkill\ny.\u001b#wizkill\nu.\u001bZaj u _@yHHHH. nk u Em Elbereth\n5sEly\u001b  Enn Elbereth\n  n#wizkill\nu.\u001b#wizkill\ny.\u001b#wizkill\nk.\u001b_@yyHHHH.    _@yyHHHH.  u   E- Elbereth\n 10s  \n \n  \u001b10s\n20s 20s E-y\u001b5s qdkE-y\u001b",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/coverage-directed-commands-g17-01410/.nethackrc"
+    }
+  ],
+  "comment": "Generated game g17-01410 of tools/synthetic/batches.json entry coverage-directed-commands (family planez), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it added 56 gameplay lines that the fixed sessions, the regression recordings and the games chosen before it do not run (tools/synthetic/README.md, \"Phase II corpus\")."
+}

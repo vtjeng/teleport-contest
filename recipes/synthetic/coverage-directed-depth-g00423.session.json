@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1995513921,
+      "datetime": "20251012055218",
+      "nethackrc": "OPTIONS=name:Delphine,role:Caveman,race:human,gender:female,align:neutral\nOPTIONS=playmode:debug,!tutorial,!legacy,suppress_alert:3.4.3,lit_corridor,disclose:+i +a -v -g -c -o\nMSGTYPE=norep \"corpse|\"\nMSGTYPE=norep \"You see here{,3}\"\n",
+      "moves": "#levelchange\n11\n\n         \u001614\n\u0006\u0006_ \u001b@nnnnnnLLLlll. n n_@Nnnnj.jjj_@Nnnjj.bnn b bnnnn n_@Nnnj.bi\u001b_@Njjj._@Njjj:\u0007tame ochre jelly\n\u0007hostile gelatinous cube\n\u0007hostile spotted jelly\n8sy   E- Elbereth\nk E-y \u001b10s5s5s       bE- Elbereth\n\n \u0017ring of conflict\nPfl  \u0007hostile dwarf\n\u0007flesh golem\n\u0007acid blob\n\u0007silver dragon\n8s      \nEdn  Elbereth\nR    j #pray\ny\ny    u j    #wizintrinsic\n40h\n \u0007tame umber hulk\n\u0007tame hell hound\n\u0007peaceful iron golem\n\u0007peaceful black pudding\n\u0007peaceful cockatrice\n\u0017ring of conflict\nPgr\n   E-n \u001bElbereth\n7s uqu   \n \n  \nE-n\n Elbereth\n \n\u001b20s     \n   _<._<.E-y \u001b10s  \n  20s 10s  \n  10s      \u001b20s   20s20s10s     20s    n \n#wizkill\nj.\u001b#wizkill\ny. \u001b#wizkill\nk.\u001bh\u0007tame vampire lord\n\u0007tame owlbear\n\u0007peaceful brown pudding\n\u0007peaceful hill orc\n\u0017ring of conflict\nPh    7s  \nb       l     k  \n    b   \u001bh\u0017ring of conflict\nPi\u0007hostile fog cloud\n\u0007yellow mold\n11s       Riy b   _@Njjj.\nl\u001bl  b\nlb l   \u001bb l b b    b\nb   \nbFbi\u001bol\u0004lol\u0004lknNolKkkk kk\nkdckk5skKB,fehjbicdga\u001bBy,h\nl,_X.9yjknhyy_dd.n15s_o.j,kkkkkFh k\n\n\nkE- Elbereth\n\nk 10s E-n  Elbereth\n 10s5s20s20s10s10s h20su5s5s 20s   ll\n   l    n#wizkill\nn.\u001b#wizkill\nn.\u001b#wizkill\nl.\u001bFnny nFyy n,y,nyFnnyHlnynyny",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/coverage-directed-depth-g00423/.nethackrc"
+    }
+  ],
+  "comment": "Generated game g00423 of tools/synthetic/batches.json entry coverage-directed-depth (family conflx), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it added 119 gameplay lines that the fixed sessions, the regression recordings and the games chosen before it do not run (tools/synthetic/README.md, \"Phase II corpus\")."
+}

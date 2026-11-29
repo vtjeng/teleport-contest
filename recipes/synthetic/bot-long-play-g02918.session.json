@@ -1,0 +1,30 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1087364616,
+      "datetime": "20150724062024",
+      "nethackrc": "OPTIONS=name:Tamsin,role:Monk,race:human,gender:male,align:chaotic\nOPTIONS=!tutorial,symset:DECgraphics,!autopickup,suppress_alert:3.4.3,color\n",
+      "moves": " i\u001b_\n\u001bxxx.nK_x.lj3ljJol\u0004l_xx._@hhh;y_X.ynYkhyGy,LyhLj_@yhh.Hju6l_D.h#chat\n\u001bh_>.>_@nnnlllll.jhubhi\u001bhhh_@llllll.jyllllu_@bhhhhhh._@hhhh.10sh_@lllll._@nnl.jlyn_@yyyh;_>.>20s_@hhhhhh.h_@nnnLl. lllhlllllkhkuhu_@yyyHhhhhhhh.hhi\u001bhh_@lll;_@hhhh.nn_>.>bb_@llll.Hbnnn_@llll.hbjkjhnjjjjhjhj_@uuukk.k_@uuk:h_@jjjj.y_>.>_@bhh._@yyyhh.hhh_@Nj.i\u001bjhujnh_@nL:_@Uuuuul.k_@yyyHh.ykh_@nnnnnnnjjj.kklll l_@yyyyyyykkkkk._@nnLllllll._>.>_@yyHhhhhhh.15s_@nnLlllllll._@lll.hh_@bbj,_@nnl.jjl_@YHHHhh;_@nnnnnnnLLL._@yyyyyyyHHH.10shhkh_@bhh.ulbi\u001bb_@hhhhh.hjj_>.>jjlljjljj_@ukkkkkk;_@bjjjjjjj.jh\u0004hh_@uukkkkkkk._@bbbjjjj._@njjjj._@uuu.Za jk_@njjjjj.k_@nnLLLlll.l_@NnnLLLL:yn_>.>lullllhllli\u001b_@bbhhh._@hhhhhh.kjjh_@YyyyHHH.h_@yyyHHh.Za\nZah_@LLLL._@Lll.> \u0018\nK_@bjjj.yjjGu_dd.ollL20skkkk5j_xx,jpGk_@bbjjjj.jei  bjgkk2j:i\u001bj#loot\n_xxx.ly_@yyyyyykkkkkk.J15sGu_>._@nnll.j_@bbbhhhhhh._@nnn._@ukk.eh_@bbhhhhhhh.jjjjhjhbjjjhyn_@ukk;_@bbbhhhhhh.hkkkkkk_>.>Gkhhji\u001bjjjh_@Llllll._@yyyyHh._@yyyyyyy._@kkkkk.egh_@bhh._@yyHhh.ohhbhjjjn Za n nh_>.lenylljj_@uLLL.  _@bbbbbb.jj_@uuuuLLlllll._@bbbbbHHhhhh.e\u001b_@nJj.jjefjh_@bhhh.hi\u001bhhhhkhh_@ULLLlllll. kk_>.>_@BHHHhhhhhh.j_@Bbbjj._@ULLLllllll._@BHHHhhhhhhh.h_@Hhh.ykkkk_@jjjjj._@kkkkkk.k_@nnjjjj.:#dip\niyqy.qy _@uuuuuuuLLLLLll.n_@yHHHhh:h_@bbbbbHHhhhh.kkyhh> UJojjol_@uuull:i\u001bll_@HH;HhLhak\u001bh_@uLl.ehB30sH_xx.hyjjYjYhbhh_o._@hhhhh.:h\u0004kHy_xxx.8ke\u001b_x.ei  j:ol_dd.L_>._>.>\ni\u001behkhkgkh_x,u_<.Sy",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/bot-long-play-g02918/.nethackrc"
+    },
+    {
+      "seed": 275392140,
+      "datetime": "20150802024348",
+      "nethackrc": "OPTIONS=name:Tamsin,role:Monk,race:human,gender:male,align:chaotic\nOPTIONS=!tutorial,symset:DECgraphics,!autopickup,suppress_alert:3.4.3,color\n",
+      "moves": "i\u001bu_@hhh.yk\ny#untrap\nnKefZa Flkyl yKhnnhK_xx.h6n_xx._d._D.cnhj_x._xxx.nb:_@nlllll.nZall_@njjj,b_xxx,_xx.Gu_<.i\u001bjjluk_xxx.Y_xxx.kk_>.> _;#dip\ngejJYJhhhnj_xx,UjjBy\u00128uPgk_xx.qeNlkykFlkkoh20si\u001b_oo.ljJ \n_,BhhbjGjjhuZa \nu10su u  _@kkkk,uk k#pray\ny  \nuukdahkulkkk lulkkkk k hkdcj nllljlkldblHi\u001bNJGjJojl_>.>l_@yyyh;_@jjj.ojj_@uuu.u_@nnl.j_@llll.l_@hhhhhh._@ukk.Za\u001bky_@yyyyhh.Sy",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/bot-long-play-g02918/.nethackrc"
+    },
+    {
+      "seed": 2124334947,
+      "datetime": "20150813201632",
+      "nethackrc": "OPTIONS=name:Tamsin,role:Monk,race:human,gender:male,align:chaotic\nOPTIONS=!tutorial,symset:DECgraphics,!autopickup,suppress_alert:3.4.3,color\n",
+      "moves": " kjlhlyn3nBi\u001bhh_@uuulll.okk\u0004kKk\nk_@yhhhhhhh. qyqy.qy#dip\ngy_>.>_@uukkk. olly_@llll.llllllllllllllnlllllllllllNlCd\nlllHi\u001b_>.lllllllGubbhbbbbhhbhhhbjbK, bjjjj\u001bjjjjj13sjjjj jFbb\u001bj nhhhhhhhhhhhhhhhhhhhhhhhnhhhhhh13shhhhhhhhhhhhhhhhhhui\u001b3bhhhhhhhhhhhhhhhhhhhhHhhhhhhhhhhhhhhhhhhhh7shhhhhh hhhhhhhhhhhhhhhhhhhhhhhh6sHhhhhhh6shhhhhhhhhhhhhhGjhhhhhhhhhhhhhhhhhhnhhhhhhhhhhhhhh\u001bhhhhhhhhhhhhyjjjjjjjjjjZaZaZajjjjjbjjjjjj jjjjjjjjjjjjjjj j_@njj.jj_@njj;_@njj:jjjjjjjj jjjjjjjjjj_@njj. jjjjjjjjjjjjjj\u001bjjjjjjjjjjjjjj jjjjjjjjjj jj jjbjj_@njj.j_@njj.jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj_@njj;_.jjjui\u001bb, jjjjjjjjjYjjj_d.jjjjkGjjjjjjjj13sjjjjjjjjjjjjjjjn9hhhhhhhhhhhhh10shhhhhhhhhhhhhhhhhhhhhhu_oo.bi\u001brj y  BhhhhhhhhhhhhhhhhhhhjhhhhhhhhhhhhhhhhhhhhhhhohhhhhYjjjjjjjjjjjjjjjjjjjjjjJjjjjjjjjjjjjjjjjjjjjjjjjj14sjjjjjjjjjjBjjjjjjjjlbbbbbbbbbbu, i\u001bBbbbbbbbbbbbbbbbbbbbbbl, Bhhhhh_>.>hh5shhhhhhhhhhhh6shhhhhhhhhgbhhhhhhjhhhhhhhhhYjjj7bjjjjjjjjjjjjjjjj12sjjjjbjjjjjjjGyjjjj  BZa\nj b\u001bj Za j bjjj jjjjem  \n ",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/bot-long-play-g02918/.nethackrc"
+    }
+  ],
+  "comment": "Generated game g02918 of tools/synthetic/batches.json entry bot-long-play (family saverestore), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because drawn at random from its entry (tools/synthetic/README.md, \"Phase II corpus\")."
+}

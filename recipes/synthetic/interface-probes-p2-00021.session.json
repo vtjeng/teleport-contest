@@ -1,0 +1,22 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1956159177,
+      "datetime": "20240819151517",
+      "nethackrc": "OPTIONS=name:Dagny,role:Rogue,race:orc,gender:female,align:chaotic\nOPTIONS=playmode:explore,!tutorial,autopickup,pickup_types:=(*[),pettype:horse,catname:Tabby,disclose:+i +a +v +g +c +o,menustyle:traditional,msg_window:reversed,msghistory:8,statuslines:2,showexp,time,hitpointbar,symset:DECgraphics,!dark_room,whatis_coord:compass,scores:all\nMSGTYPE=stop \"You can't go (up|down) here\\.\"\nMSGTYPE=norep \"You see no objects here\\.\"\nMSGTYPE=stop \"You can't go (up|down) here\\.\"\nMSGTYPE=stop \"Welcome to .*\"\n",
+      "moves": "  \n4yi\u001bh_ \u001bdd.u_xx.h_xxx.#optionsfull\n^<\\-,\u001b_@bbh.hl\u0018^|\u001bI*y#quit\nqy\n   \u001b ",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/interface-probes-p2-00021/.nethackrc"
+    },
+    {
+      "seed": 412701031,
+      "datetime": "20240819153340",
+      "nethackrc": "OPTIONS=name:Dagny,role:Rogue,race:orc,gender:female,align:chaotic\nOPTIONS=playmode:explore,!tutorial,autopickup,pickup_types:=(*[),pettype:horse,catname:Tabby,disclose:+i +a +v +g +c +o,menustyle:combination,msg_window:full,time,showscore,color\nBIND=,:search\n",
+      "moves": "   \u0010 \u0010 k#lookaround\n   i\u001b_ \u001bd.i^>^>a|<<|\u001b10s_@bbb.D\u001bl#quit\nnhçloj\u0018^|^\u001bhokhh_dd.kkhhhkhGhh_dd.hj_@nnnnnjjjj.hkhhjhn9j\u0012_@kkkk.nA\u001byki\u001b#chat\nk#\n\u0018>^<\u001bwak:kkj[yh_@bbbjjjj.l\u0018>°<|\n10sj:_@yykkkk.nh#quit\nqy \u001b \n ",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/interface-probes-p2-00021/.nethackrc"
+    }
+  ],
+  "comment": "Generated game p2-00021 of tools/synthetic/batches.json entry interface-probes (family end24), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

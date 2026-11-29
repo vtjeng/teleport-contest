@@ -53,7 +53,9 @@ try {
         if (mem.capped) break;
         const bot = new StrongBot({ seg, rng, numpad, mem, keyByte, trace: TRACE });
         const tzOffset = Number.isInteger(seg.tzOffset) ? seg.tzOffset : DEFAULT_TZ_OFFSET;
-        const inSeg = { seed: seg.seed, datetime: seg.datetime, tzOffset, nethackrc: seg.nethackrc, moves: '' };
+        // configfile_path, as in bot/play.mjs.
+        const home = typeof seg.configfile_path === 'string' ? { configfile_path: seg.configfile_path } : {};
+        const inSeg = { seed: seg.seed, datetime: seg.datetime, tzOffset, ...home, nethackrc: seg.nethackrc, moves: '' };
         const result = await recordSegment({
             seg: inSeg, isFirstSegment: i === 0, binary, installDir: privateInstall, rngLogPath, homeDir,
             tz: segmentTimezone(inSeg, 'America/New_York'), controller: bot,
@@ -65,7 +67,7 @@ try {
         const moves = result.moves.slice(0, steps.length - 1);
         for (let k = 1; k < steps.length; k++) if (steps[k].key !== moves[k - 1]) throw new Error(`segment ${i} step ${k} key mismatch`);
         for (const ch of moves) keyByte(ch);
-        segmentsOut.push({ seed: seg.seed, datetime: seg.datetime, nethackrc: seg.nethackrc, moves, steps, tzOffset });
+        segmentsOut.push({ seed: seg.seed, datetime: seg.datetime, nethackrc: seg.nethackrc, moves, steps, tzOffset, ...home });
         botStats.push({ status: st, keys: moves.length, died: st === 'premature-exit' && !bot.saving, ...bot.stats });
         // A game that ended (death) well before its budget continues as a
         // new game in a further segment, as a player starting over would.
@@ -90,12 +92,13 @@ const fd = fs.openSync(outPath, 'w');
 fs.writeSync(fd, '{"version":5,"segments":[');
 segmentsOut.forEach((sg, i) => {
     // The kit's field order: seed, datetime, nethackrc, moves, steps, then
-    // the segment's other fields (tzOffset).
-    const { steps, tzOffset, ...head } = sg;
+    // the segment's other fields (tzOffset, configfile_path).
+    const { steps, tzOffset, configfile_path: home, ...head } = sg;
     const h = JSON.stringify(head);
     fs.writeSync(fd, `${i ? ',' : ''}${h.slice(0, -1)},"steps":[`);
     steps.forEach((st, k) => fs.writeSync(fd, `${k ? ',' : ''}${JSON.stringify(st)}`));
-    fs.writeSync(fd, `],"tzOffset":${JSON.stringify(tzOffset)}}`);
+    const tail = JSON.stringify({ tzOffset, ...(home === undefined ? {} : { configfile_path: home }) });
+    fs.writeSync(fd, `],${tail.slice(1)}`);
 });
 fs.writeSync(fd, ']}');
 fs.closeSync(fd);

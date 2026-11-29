@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1995081392,
+      "datetime": "20001103010829",
+      "nethackrc": "OPTIONS=name:Ioreth,role:Priest,race:human,gender:female,align:neutral\nOPTIONS=playmode:debug,!tutorial,symset:DECgraphics,!autopickup,suppress_alert:3.4.3\n",
+      "moves": " \u00173 cram rations\n\u00173 cram rations\n\u0007Wizard of Yendor\nyFlFl  n   #wizkill\n \u001bl. \u001b2s2s2s2sFyFy 2s2s2s2s2s2s2s2s15s10si\u001b10s9s10s15srh ygy10s   6h_o.15s \n7l5h8sh5s_@nL.10swai\u001b5sLk15s5s:5s8sy_xxx,8s15s5s15s12sy#wizkill\ny.\u001bddy 5s10s \u0010enni15s5s15s\ni\u001b15s11s  \n5s8s  10s8s8s15s b6h15s9l j_ddd.8s8s_x.5shA 5l_@ukk.:10s 8s9j 10s5s#wizkill\nh.\u001b10s8s8s10s8s5ste>10s10s10s8s10s8s15s10sh\u001bK\ni\u001bGhbZa.Za\u001bZbZa\u001bE- Elbereth\n20s 15s 10s 15s  5s 5s10s\n 15s #pray\ny y \n 5s13s5s20s 15s5s15s 30s10s15s15s \u001bbb\n  \u001b n   #wizkill\nl.\u001b#wizkill\nb. \u001b#wizkill\nh. \u001b\u0018>\u001b5s7s\u0010\u001brh\nnn5s5s5s8sh  5sH#wizkill\nl. \u001b#wizkill\ny.\u001bi\u001b6hkk15s5skZa.Zbhgh5sh10s8s_xx. x\n10s15s5s6y  10s15s \nn#wizkill\nn. \u001b5s15s10s8sk15s10s5s5s8s_o.5s: _xx.#overview\n 8s5s8s15s\u0018\u001b5skk10s15s15s10s 10si\u001b15sZa.hh5s 10s h E- ad aerarium\n5s E-n\u001bElbereth\nE-n  Elbereth\n  n#wizkill\nh.\u001b10sGu10s15s8s15s\n_oo.Zb#wizkill\nb.\u001b10s5s15sl5s_@llll._oo._@yyhhhh.10s n15s#wizkill\nn.\u001b10s#wizkill\nn.\u001b5sFn8s10sjyyZa.#wizkill\ny.\u001b_o.5s15s#wizkill\nh.\u001b15s_>.8s15s10s#wizkill\nj.\u001b8s15s8sf \u001b5si\u001b15s5s10s5swa5sy5s8s10s5s10s5s5s8s15s15s8j8sef10s _oo.5s15s15s5s10s _>.5s 10s Za.l15s13s 15sBhUBFh#wizkill\nh.\u001b10sh h h #wizkill\nh.\u001bi\u001bu15s#wizkill\nh.\u001b15s#pray\ny y :5s8s#wizkill\nh.\u001b10sh8s5sZa. Zb\nZb #wizkill\nh.\u001b15s",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/bot-active-play-g02945/.nethackrc"
+    }
+  ],
+  "comment": "Generated game g02945 of tools/synthetic/batches.json entry bot-active-play (family wizard), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

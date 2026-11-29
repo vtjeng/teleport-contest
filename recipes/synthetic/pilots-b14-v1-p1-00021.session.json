@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 164889168,
+      "datetime": "20001205162336",
+      "nethackrc": "OPTIONS=name:Thea,role:Knight,race:human,gender:female,align:lawful\nOPTIONS=playmode:debug,!tutorial,symset:DECgraphics,!autopickup,color\nMENUCOLOR=\"^You\"=orange\n",
+      "moves": " #levelchange\n9\n \n      \u001618\n \u0006Hkui\u001bllJhkdh#terrain\n\u001byFnnlYK_ \u001bxxx.\u0007tame saddled cockatrice\nkj3s_x.tgu3sojoj3sojoj3sojj3sk,3s_o.3sljklhlhlhjhl8li\u001b_oo.bl\u0017lava\n\u001b n#wizintrinsic\n>i\n hy2s_X.h_ddd.L30sh_xx.#wizintrinsic\n>>>\u001b\u0007tame saddled cockatrice\nFll3shl 3sH5l3sk_xxx.3sbu3sjk3sFbFl3sjk3sjk3slb\u0007tame pony\n#polyself\nvampire bat\n  2sulluluuFlullluu\u0017scroll of mail\nr1sulluuFllFlFluFllu14sllllllluuullluuullulu11sullu2huJuullUulluuFlluluuuuuuuuu Fuu_ddd.uu uulluuuu5sluulluuuuuFuulhluuFlluullu13suuui\u001bUqGki\u001b_oo.HFuu_o.l4u\u0012\\ \n U\u0018>\u001b_oo.jr5h8uHH_<.H_._o.r: UFuFuuuulluuuulluuuzlululuuluubuuuuuuullllllulullllluuuuuuululUuu10sulluuuHululuuln13sull6uFluuuluuuFl5slFuuuuuuuuullFuuuFl9suFluulululllllGjuUuurllluulFluuluulluuuuuubFuuul",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/pilots-b14-v1-p1-00021/.nethackrc"
+    }
+  ],
+  "comment": "Generated game b14-v1-p1-00021 of tools/synthetic/batches.json entry pilots (family census14), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

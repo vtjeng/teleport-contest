@@ -123,9 +123,10 @@ export function summarizeSynthetic(evaluations, invalidReferences = []) {
     return { totals, valid, failing, invalid, listProblems };
 }
 
-// The list is read only when there are synthetic results to compare with it.
-export function summarizeCheckpoint(summary, evaluations,
-    invalidReferences = evaluations.length ? readInvalidReferences() : []) {
+// The committed list went with challenges/ when Phase II retired the synthetic
+// batches, so a Phase I archive's synthetic cases now all report as failures
+// unless the caller passes the list.
+export function summarizeCheckpoint(summary, evaluations, invalidReferences = []) {
     return {
         commit: summary.commit,
         timestamp: summary.timestamp,

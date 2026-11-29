@@ -1,0 +1,30 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 179806374,
+      "datetime": "20260228083808",
+      "nethackrc": "OPTIONS=name:Faramir,role:Healer,race:human,gender:female,align:neutral\nOPTIONS=!tutorial,!autopickup,pushweapon\n",
+      "moves": " i\u001b3n_ \u001b@ulllll.ol_xx.y n  n_xx.nj 10sBb_xx.H7j9hL_xx.gbblqe_xx._D._xx,h5sn_,._>.>j_@bbhhhhhhh.bhbjj_@bbjjjjj.oll_@yyyykk,kk_@jjjjj.hi\u001bhhkkkkkkkkhhk_>.>yljyb_@uuuLLlllllll._@BbbbbH.   _@UuuuLl.jjkjhh_@BHhh: _@uuuuuuuLlll.jhhhhh_@nlll.j_@bbbbHhhhhh.hZa.hl h_>.i\u001b_@uuuuuuuLll.nknl_@bbbbbbHhhhhhh.jj_@nLllll.lllll_@bbbbbbHHhhhh.Za.k_@bbjjjjjj.ol\u0004l_@yyhhh.hh_@bbbbbbhhhh. _@uuuuulllll,\n_@bbbbbbhh.Za.j\u001bu  l j_>._@Uuuuuuuulllll.ub_@uuuulll.k_@Uul.20s hj_@nnnnnnjjj.y_@bbb.> i\u001b_@ukkk. kLGj_<.kZakkk_@bbbj.< u\u0010#terrain\n\u001b_xxx.uTN_oo.jk_xx.ej\nhFhFhFhB_@bbjj.gh_X.h6ytjl\\ ey:uhbWbTjl\u0018\u001bi\u001bby_@hhh.h_ddd.l_xxx._@jjjjjj.j_xx.uLCm._oo.nGnn15sGnn_@Nnnnn._@nnllll;oloyol\u0004lol\u0004le\u001bolololejol\u0004lol\u0004lol\u0004le\u001by10s_oo.2n10sWb\nZa.Fyy\nyi\u001byey_>.> _@ukkkk.hhh_@llll.#terrain\n\u001b_<.hkku_@bjjj.u_@uukkk.bejljj_@bbbj.< 15s_@ulll._@ykk.hej_@hhh.HklLGjngy_ddd.5h9kl,.\u001benj30sj5hi\u001b2h_xx._@yyhh.yhLJ_@yykk.hhh_xx._d.nkn_x.hrg y ej10sei\u001bCie\u001b_xxx.hHl_@nnllll.Hrh y\u001b_X,#pray\ny  h_d._@nnnn._X.olhl_>.> 3u_@kkkk.hLhukkklhllky_@bjjjjjjj.jjLri\nnh_<.< _@uuuk._xxx.H_@hhhh.h_xx.i\u001b_@hhhh.H8nJHlj_X.5s_@bH.hH10snnZall_X,b_dd.kk_xxx._xx.Zaull:Hzfl\u0010_@kkk.kLj_oo.Za.jjjH4uh8lk,ae,\u001bi\u001bhgj_oo.GyGylGlHUHZa.hhhrg nh_D.qd:n30sj_@nnj.20sTj5j9llZa.l_>.>_@yyhhh:ky_@uuuukkkkk,10s_@nnnnnnjjjj.yh_@hhh,hhySy",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/bot-active-play-g02782/.nethackrc"
+    },
+    {
+      "seed": 1168333383,
+      "datetime": "20260317132011",
+      "nethackrc": "OPTIONS=name:Faramir,role:Healer,race:human,gender:female,align:neutral\nOPTIONS=!tutorial,!autopickup,pushweapon\n",
+      "moves": "eyhJi\u001b_d._xx.glh15s_@hhhh.10s_xxx. nnkkzfnGh_xxx.B_@uuuk;_xxx.6by_._@hhhhh._x.lhhh8hhhh_xx.nL:,gkBZa.y,h_@BbHhhhh.llrh y _@BHH.i\u001b> _@ukkkk:hllnjjE- Elbereth\n5s5sgjnhkkk_@bhhh.10skjjjE-\nElbereth\nZc.  ny  nnn  ",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/bot-active-play-g02782/.nethackrc"
+    },
+    {
+      "seed": 1862651093,
+      "datetime": "20260318005750",
+      "nethackrc": "OPTIONS=name:Faramir,role:Healer,race:human,gender:female,align:neutral\nOPTIONS=!tutorial,!autopickup,pushweapon\n",
+      "moves": "  kkli\u001bl#name\ndh\nujJhyh_ \u001bxxx.llL bjKlGu_xx.bj_xxx.Za.h k4kJjk_o.10sEf Elbereth\n_@yyhhhh._x.#enhance\n\u001bi\u001b:,7nGjHkjj\u0004kylynnT_@yykk._.\u001bhll10s5srg n_@yyyh.2jH\u0010l9ykQ$_xx.h_ddd.Noj_>.>hhh_@yHhhhhhhh.bk j_@uLLll.y_@bbbbbbhh.Zaj_@nnnl.Fjk_@uuLlll.jyni\u001bjhjjbjkk_@jjj.j_>.>jjlyn_@yyyyhhhh.jknu_@yyyhhhhhh.kkb_@bbhhhhh.15s_@jjjjjj.15s  k_@bhhhhhhh._.15s_@yyyyyyhhh.Zahhh_@yyyyhhhh.20s _@uuuuuuLlllllll:_>.>15s_@ull.i\u001b20su_xxx,hh_@nnnnnnnlllll.jkh,l10s_@yyyyyyhhhh._@yyyyyyyhh.Za.kkk_@yyyyyh.15sl_@hhhhh.20su_@nnnjjjjjj.hhhFhhl_>.k_x,_@nnnnLllllll. _@llllll._@yyyyHhhhhhhh.h_@yyyyyHh.h_@ullll.20s_@yhhhhhh.20s  _oo.i\u001brg y U_x.hhejkhhh_@nnll.j_@yyyhh.15sle\u001b_>.Ghejhujjhhhhy_@nnlllll.kjj>\u001b_@hhhh._.oh20sHhhhe\u001bjhhi\u001bhejhhy_@H.nejyhhl_@nnlllll._@yyhhhhhhh.hk_ddd.hh_@yyHhh; yej_@nnnnllllll;jjjlnhl_@hhh.b_oo.nlJoj5s_d._@bbh._@yhhhhh.ohj,bi\u001bhH_x.ngl15sGuei\u001b_dd._<.< Kjhhh_D.j  #pray\ny  \n    jjkjgjk_@ukkk.kE- Elbereth\n5s10s20s5s10skakuuE- Elbereth\nuqdu10s5s2uBuU2j_o._>.hFhnbi\u001b_@bjjjj;_@jjj.j_@jjjj._@yyyyhhh:_@yyyHhh.lljjjjllll_@yyyyyyhh;jh_@nnnnnllll._@yyyyyhhhhh.jbhh_>.bZa.bjjlj,nj",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/bot-active-play-g02782/.nethackrc"
+    }
+  ],
+  "comment": "Generated game g02782 of tools/synthetic/batches.json entry bot-active-play (family shops), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because drawn at random from its entry (tools/synthetic/README.md, \"Phase II corpus\")."
+}

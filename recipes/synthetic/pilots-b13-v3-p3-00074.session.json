@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1064581319,
+      "datetime": "20190927082013",
+      "nethackrc": "OPTIONS=name:Quill,role:Caveman,race:dwarf,gender:male,align:lawful\nOPTIONS=playmode:debug,!tutorial,statushilites:3,showexp,hitpointbar,symset:DECgraphics,rest_on_space,!implicit_uncursed,showrace,!sortpack,!autopickup,msg_window:single,color,pettype:none,catname:Tabby\nOPTIONS=hilite_status:carrying-capacity/Burdened/yellow&blink\nOPTIONS=hilite_status:title/up/bright-blue\n   # indented comment\nBOULDER=\\x30\nAUTOCOMPLETE=-annotate,-twoweapon\nMENUCOLOR=\"ring\"=red&\nOPTION=showexp\nWARNINGS=1 2 3 4 5 6\nCATNAME=Tibbles\n",
+      "moves": "\u0017\u0016\u0006_>.#wizint\njnhnnhjuklkuhykllbluluhybl\nnnkjy1s\u0017\u0017\u0017\u0017,i\n\n \n\u001b31selli\u001b_ \u001b@yhhh.#wizintrinsic\n45h\n\n\u0017scroll of magic mapping\nrf \u001b1s_xxx._@bbb.y\u0007hill orc\n\u0007jackal\n#wizintrinsic\n23i\n 5s \u0017towel\nPg 3s20s  n R 3s  ny_o.nGlL9l2hk\u00174 knives\n\u0017potion of acid\n\u00173 blessed scrolls of light\ni\u001b\u001bDgAefdbPUacX\n \u001b\u001b,cabefgdh\u001b\u001b\\ \u001b6s\u001bb\nUh_@bbbbbbbh. j_@bbbbbhh.b   bad\nE- Elbereth\nb10s10s10s5s5s10s5s10s_@bbbh.#dip\nf eynyn#dip\nh eyl l l #pray\ny y     l l E10s    \u001bn    \nn #wizkill\ny.\u001b#wizkill\nl. \u001bi\u001bu llGl_<.Gu,cbghifdea\u001bi\u001bk6lUHl_x.l_xx.luLHhu4b_@bHhhhhhhh;_X.k_x.yy#name\nd\u001byy_xxx,k_xxx._X._@kkk._xxx.z_x._d.l8ni\u001b_oo.hl_@yhh,_o.N_xx.L_@yhhhh.hGl_@yhhhhh.LYh:l,L_X.L15s_@hhhhhhh.h_xxx.l_@nnL.k_o._@llll.k:n:_x.hkdkkku4l_@hhh.ykJi\u001b_@bbjj.Ungu_oo._@ulllllll.\u0010_._x.ok",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/pilots-b13-v3-p3-00074/.nethackrc"
+    }
+  ],
+  "comment": "Generated game b13-v3-p3-00074 of tools/synthetic/batches.json entry pilots (family rcsyntax), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

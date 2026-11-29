@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 300957142,
+      "datetime": "20171013164713",
+      "nethackrc": "OPTIONS=name:Isolde,role:Rogue,race:human,gender:female,align:chaotic\nOPTIONS=playmode:debug,!tutorial,!legacy,statushilites:10,showexp,hitpointbar,mention_walls,suppress_alert:3.4.3,sortloot:none,statuslines:2,!autopickup,menustyle:combination,msg_window:single,runmode:teleport,color,dogname:Fido,symset:plain,roguesymset:RogueEpyx,boulder:0\nOPTIONS=hilite_status:hitpoints/<33%/red&bold\nOPTIONS=hilite_status:hitpoints/<50%/orange&normal\nOPTIONS=hilite_status:hitpoints/<50%/orange&normal\nOPTIONS=hilite_status:gold/up/yellow/down/brown\nSYMBOLS=S_hodoor:U+25A0,S_tlcorn:U+250C,S_tree:U+2663,S_vwall:U+2502\nSYMBOLS=S_ball:U+25CF,S_gem:$\nWARNINGS=a b c d e f\n",
+      "moves": "#levelchange\n\u001b\u0017blessed +2 dwarvish mithril-coat\nWg\u001610\n\u0006i\u001b_ \u001boo._@nnl,kjbhBoj_o.l\u0007giant rat\n\u0017wand of digging\nzhy\u001b2s y #wizintrinsic\n25h\n \u0007kobold\n\u0017lit oil lamp\ndd5s  ;m..\u0016?\nm \u0006\u0006j\u0017lava\n    nk#terrain\nd.\u001bjk_<.l    n#wizkill\nl.\n\u001b#optionsfull\n>>>>>>o\n\u001b\u0012\u00062s1sbl_oo._d.l#wizcustom\n\u001b\u001b\u001boki\u001boku\u0007jackal\n\u0017wand of striking\nrj\u001b2sb\u0016?\nq\u0006\u0006\u0006h\u0017grave\nl#terrain\nd\u001b\u001b4kokokokok15s 9h k    #pray\ny y  n \u001b#wizkill\nl. \u001bBKk  \nn#wizkill\nk.\u001b\u001bGbololololololhYk_d.i\u001bGjb \nEj\nElbereth\n   n #wizkill\nb.\u001b\u001bolololGlolololololJ ta>_ddd.Gj_ddd.NR#loot\n h_ddd._oo.Lk6k10s20sgkGl#invoke\ne5skk U_D.kkkkkE- Elbereth\n  n#wizkill\nk.\u001boli\u001bolololololololololololololuGb8lB3kl_d.Y30s30sFuH_d._ddd.7jzhkkkkkkk_o.5sGu_xx.olGuj\nE- Elbereth\n   n#wizkill\nj. \u001b2hi\u001bhy _o.uO\u001bGl5s \u001b30s\u0010_xx.Gy_ddd.",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/pilots-b13-v4-p4-00057/.nethackrc"
+    }
+  ],
+  "comment": "Generated game b13-v4-p4-00057 of tools/synthetic/batches.json entry pilots (family symrc), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

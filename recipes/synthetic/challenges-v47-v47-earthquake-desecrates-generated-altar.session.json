@@ -1,0 +1,15 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 47000147,
+      "datetime": "20571111091011",
+      "nethackrc": "OPTIONS=name:V47AltarQuake,role:Wizard,race:human,gender=female,align=neutral,playmode=debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,!acoustics\n",
+      "moves": " #wizlevelport\n9\n #wizwish\n+7 wand of opening\n #wizmap\nkyhzpkkkkkkukyyyhyhhhhbhyyhkzphhhhhhhhhhhhhhhhhhbbjjbjjjjjbhhyyh #wizwish\nuncursed drum of earthquake (0:127)\naqy     aqy     aqy     aqy     aqy     aqy     aqy     aqy     aqy     aqy     aqy     aqy     aqy     aqy     aqy     aqy     aqy     aqy     aqy     aqy     ",
+      "comment": "C-first corrected route for music.c:do_earthquake -> pray.c:desecrate_altar. The first route reached a locked door before the source-mapped altar. This independently reruns the selected level seed, wishes a charged wand of opening before travel, opens both observed locked doors, reaches the ordinary generated altar at map coordinate (25,13), steps one square away, then wishes a charged drum of earthquake and plays it repeatedly. Keep only if C reaches the ALTAR arm and desecrate_altar.",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/challenges-v47-v47-earthquake-desecrates-generated-altar/.nethackrc"
+    }
+  ],
+  "comment": "Generated game v47-v47-earthquake-desecrates-generated-altar of tools/synthetic/batches.json entry challenges (family challenges), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it added 30 gameplay lines that the fixed sessions, the regression recordings and the games chosen before it do not run (tools/synthetic/README.md, \"Phase II corpus\")."
+}

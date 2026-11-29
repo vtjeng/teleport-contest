@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 796445155,
+      "datetime": "20200613093433",
+      "nethackrc": "OPTIONS=name:Kira,role:Healer,race:gnome,gender:male,align:neutral\nOPTIONS=!autopickup,pushweapon,showexp,time,color,lit_corridor,disclose:yi ya yv yg yc yo,suppress_alert:3.3.1,msg_window:reversed\n",
+      "moves": "  n:kkkhhhjjjlll.ssh,ek  \u0004ji\u001b+\u001b\\\u001b\u0018 \u001bss:b  \u0017wand of death\nzi.  yy yyyy ny ",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/session-keys-reseed-a-g04791/.nethackrc"
+    }
+  ],
+  "comment": "Generated game g04791 of tools/synthetic/batches.json entry session-keys-reseed-a (family tsplice), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it added 35 gameplay lines that the fixed sessions, the regression recordings and the games chosen before it do not run (tools/synthetic/README.md, \"Phase II corpus\")."
+}

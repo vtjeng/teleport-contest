@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1889484035,
+      "datetime": "20260105064214",
+      "nethackrc": "OPTIONS=name:Niamh,role:Knight,race:human,gender:female,align:lawful\nOPTIONS=playmode:debug,!tutorial,statushilites:0,time,pushweapon,suppress_alert:3.4.3,statuslines:2,!autopickup,msg_window:single,!color,dogname:Fido,boulder:0,accessiblemsg,whatis_coord:map,mention_walls,!verbose,menustyle:combination,perm_invent\n",
+      "moves": "  #levelchange\n11\n          \u0017blessed +2 plate mail\n Wii\u001b_ \u001b@ulllll.j_X,           #optionsfull\n>>>>>>a\n\u001b#optionsfull\n>>>b\n 2slN \n  \n            y\u0007small mimic\n3s #wizintrinsic\n>>>\u001b\u0004h\u0004j\u0004kFlFhj,\u0017troll corpse\n TTyyyybl\u0007Dispater\nyy6s#chat\nkFk  Fk  \u001b n#wizkill\nb.\u001b#wizkill\nk.\u001b#wizkill\nl. \u001b2sJTUb#optionsfull\n>>>>>>a\na\n#optionsfull\n>>>b\n 2s9ul_X. \nb\u0007priest\ny\u0007saddled ogre lord\nb l      hE- Elbereth\n     n #wizkill\nl.\u001b#wizkill\nb.\u001b#wizkill\nh.\u001bi\u001b13sH H_ddd.gyU6l_.hh_xxx.6h 2l5s:h2hhr\u001bbw-_xxx.l l E-\nElbereth\n20s5s20s10su5s20s l   n#wizkill\nl.\u001b15s_ddd.Y_>.>_@nnnnl.llhlllli\u001bl_@yyyyhh. n n n #pray\ny n  n \u001b#wizkill\nn. \u001bnjlhh_@ulll;_@bbbh.20s_@lllllll.ll_@yykk._@nnll._>.>llhllkyh_@nnnj; y y E- Elbereth\n20s5s10s5s10s20s  13s 20suddUE- Elbereth\n20s 20s ",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/pilots-b13-v3-p3-00029/.nethackrc"
+    }
+  ],
+  "comment": "Generated game b13-v3-p3-00029 of tools/synthetic/batches.json entry pilots (family perminvx), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

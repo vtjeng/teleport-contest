@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 61101801,
+      "datetime": "20710314232425",
+      "nethackrc": "OPTIONS=name:V61Next,role:Wizard,race:human,gender:male,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,acoustics\n",
+      "moves": "     \u0017uncursed wooden flute\n                    i                    #wizmap\n#wizidentify\n.\n                    #levelchange\n30\n                                                                                     #wizgenesis\nhostile sleeping snake\n                    aoy                    #wizmap\n",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/challenges-v61-v61-wooden-flute-snake-charm-action2/.nethackrc"
+    }
+  ],
+  "comment": "Generated game v61-v61-wooden-flute-snake-charm-action2 of tools/synthetic/batches.json entry challenges (family challenges), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it added 25 gameplay lines that the fixed sessions, the regression recordings and the games chosen before it do not run (tools/synthetic/README.md, \"Phase II corpus\")."
+}

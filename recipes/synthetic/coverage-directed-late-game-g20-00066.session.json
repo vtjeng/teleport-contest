@@ -1,0 +1,22 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1476211378,
+      "datetime": "20151101003915",
+      "nethackrc": "OPTIONS=name:Halvard,role:Barbarian,race:human,gender:male,align:neutral\nOPTIONS=playmode:debug,!tutorial,!legacy,symset:DECgraphics,!autopickup,suppress_alert:3.4.3,time,disclose:+i +a -v -g -c -o,autodescribe,lootabc,menu_objsyms,safe_wait,!tips,pettype:none,accessiblemsg,whatis_coord:none,msg_window:reversed,menustyle:traditional\n",
+      "moves": "#levelchange\n16\n           \n   \u0017blessed +3 elven mithril-coat\nWe\u00162\n\u0006i\u001bY_@yyhhhhh.hh_@Yh.jj_@yyyyyyyh._@yhh._@yhh._@yhh._@yhh;_@yhh.oh10sj DAa\n    #polyself\nelectric eel\n  \u00072 hostile grey-elf\n Fk  Fk   Fu    \u001bFj Fj     Fu     EFu  \u001bFj\u001bFu   EFu   _<. Fu  Fu  Fu  Fu#polyself\nbarbarian\nu\u001b\u001bu\n u10syDAa\n\u001b#polyself\nelectric eel\n\u00072 hostile energy vortex\n Sy",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/coverage-directed-late-game-g20-00066/.nethackrc"
+    },
+    {
+      "seed": 1709785991,
+      "datetime": "20151114224830",
+      "nethackrc": "OPTIONS=name:Halvard,role:Barbarian,race:human,gender:male,align:neutral\nOPTIONS=playmode:debug,!tutorial,!legacy,symset:DECgraphics,!autopickup,suppress_alert:3.4.3,time,disclose:+i +a -v -g -c -o,autodescribe,lootabc,menu_objsyms,safe_wait,!tips,pettype:none,accessiblemsg,whatis_coord:none,msg_window:reversed,menustyle:traditional\n",
+      "moves": " nn\u0010 ij\n \u001bj  \u001bj      _@yyy.j    DAa\n#polyself\nelectric eel\n\u00071 hostile storm giant\nFj   Fj  \nFk   Fk    Fj   \u001bFj   Fj   Fj     Fj   Fj    #polyself\nbarbarian\nj  i30s    10s    _@yyy.    \nE-\nElbereth\n DAa\nE- Elbereth\n\u0006\u001b\u0014<..\u00072 peaceful long worm\n E- Elbereth\nmsmsmsmsmsms#polyself\ngiant eel\nFnFh FjFyFk FlFbFuFhFyFjFlFbFkFu FnmsmsFu\nFjFnFkFbFlFyFhFkFbFlFyFu FjFhFnmsEmsFlFnFkFjFhFbFuFy  FbFkFuFyFhFlFjFn#pray\ny\u001bn   n #wizkill\ny.\u001b",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/coverage-directed-late-game-g20-00066/.nethackrc"
+    }
+  ],
+  "comment": "Generated game g20-00066 of tools/synthetic/batches.json entry coverage-directed-late-game (family hit20), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

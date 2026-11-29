@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1377379421,
+      "datetime": "20130331192224",
+      "nethackrc": "OPTIONS=name:Nell,role:Healer,race:human,gender:female,align:neutral\nOPTIONS=!tutorial,!autopickup,pettype:horse,menustyle:traditional,msg_window:combination,msghistory:3,statuslines:3,showexp,time,symset:DECgraphics,color,hilite_pile,whatis_coord:map\nOPTIONS=menuinvertmode:2\nOPTIONS=whatis_coord:nowhere\nOPTIONS=sortdiscoveries:c\nOPTIONS=hilite_status:nosuch/up/red\nOPTIONS=statuslines:4\nOPTIONS=symset:nosuchset\nOPTIONS=!use_darkgray\nOPTIONS=windowborders:3\nOPTIONS=map_mode:fit_to_screen\nOPTIONS=align_message:left\nOPTIONS=menu_headings\nOPTIONS=windowcolors:menu white/crimson status #ff0000/black\nOPTIONS=cond_xyzzy\nOPTIONS=vary_msgcount:3\nOPTIONS=player_selection:bogus\nOPTIONS=sortvanquished\nOPTIONS=tile_file\nMSGTYPE=hide \"Unknown command.*\"\nMSGTYPE=norep \"You find .*\"\nMSGTYPE=norep \"You see no objects here\\.\"\nMSGTYPE=norep \"You hear .*\"\n",
+      "moves": "\n i\u001bukuphbhhhkglKy_ \u001b@nnj:kkwa_@jjj.jjjkj_@jjj.jjk_@ykkk.n5sy6n_@yyh.hhh_d.h_xx.ki\u001b_@yyyhhh.n_@nnnnLllll.juhukuEh x\nh#optionsfull\n>>>>>>o\niahb\n ^^<>\u001b\u001b1sllkO>n\n\u001b1su_@uul.#optionsfull\n>>>>>>o\npcchd\n \u0006><<\u001b\u001b1sbh(_@bbbbjjj./i\u001b_@nll.hh#showgold\nhO>i\n\n1s\u0012yI!>>>\u001b\u0012_@nnnnnnlll.hhO>\u001b1sk`x\u001bi\u001buA\u001b_xxx.ln#optionsfull\n>>>>>>o\nfcaibg\n <×>\u001b\u001b1syD\u001b#known\n hkNki<\u001bLll#achievements\nh#vanquished\n ukkh",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/interface-probes-p3-00010/.nethackrc"
+    }
+  ],
+  "comment": "Generated game p3-00010 of tools/synthetic/batches.json entry interface-probes (family rc24), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it added 235 gameplay lines that the fixed sessions, the regression recordings and the games chosen before it do not run (tools/synthetic/README.md, \"Phase II corpus\")."
+}

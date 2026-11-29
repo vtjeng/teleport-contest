@@ -84,7 +84,7 @@ function fixture(t) {
 test('Prep group arguments reject missing and irrelevant flags', () => {
     assert.deepEqual(parsePrepArgs(['accept', '--ledger', 'ledger']), {phase: 'accept', ledger: 'ledger'});
     for (const args of [[], ['integrate'], ['accept', '--ledger', 'ledger', '--task', 'Prep-v2'],
-        ['publish', '--ledger', 'ledger'], ['plan', '--ledger', 'a', '--ledger', 'b']])
+        ['publish', '--ledger', 'ledger', '--admission', 'receipt'], ['plan', '--ledger', 'a', '--ledger', 'b']])
         assert.throws(() => parsePrepArgs(args), /Usage/);
 });
 

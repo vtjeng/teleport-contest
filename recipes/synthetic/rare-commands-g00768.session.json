@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1464185078,
+      "datetime": "20010210165149",
+      "nethackrc": "OPTIONS=name:Petra,role:Wizard,race:gnome,gender:male,align:neutral\nOPTIONS=playmode:debug,!tutorial,suppress_alert:3.4.3,disclose:-i -a -v -g -c -o,lootabc,!spot_monsters,showdamage,verbose,pile_limit:1,sortdiscoveries:a,mention_decor,menustyle:traditional,accessiblemsg,whatis_coord:screen\n",
+      "moves": " \n#levelchange\n8\n      ni\u001blh\u0017hole\nl\u0017large box\n tolkBy\n_ \u001b@uLll.bb\u0017teleportation trap\n\u0017cockatrice corpse\n\u0017scroll of light\ndq\u0017heavy iron ball\n dr,\nA\u001ba\u001bm\nabc\u001blj\u0017grave\nk\u0017wand of digging\nzskzs> \u0006_@hhh.am\u001bj\u0004k_@uulll.uj\u0017lava\n     nk\u0017tallow candle\ndt\u0017potion of water\ndu\u0017rock\ndv\u0017scroll of fire\nrw \u0007gas spore\nFb FbFbFbZab i\u001b30s_@Yyykk.k\u0017sink\nj\u0017ice box\nn\u0004y_@uuuukkkkk.bZbjE- Elbereth\n#polyself\niron golem\n n\u0017hole\n\u0017figurine of a kitten\ndy\n\u001b\u0017wand of striking\ndz  yy bbFy  bFbu\u0017pit\nbny\u0017tallow candle\ndAl\u0004h jj\u0017lava\n  k\u0017wand of cold\nzBk _@uuKk.\n#polyself\niron golem\n k\u0017hole\n\u0017egg\ndC \u0017cream pie\ndD k \u0017squeaky board\n\u0017glob of gray ooze\ndE \u0017egg\ndF\u0017figurine of a kitten\ndG , X\u001bm \u001bX\u001bm\u001bX\u001bm\nbac\u001bk \u0017ring of levitation\nPHl  k\u0017moat\n\u0017lichen corpse\ndI     \u0017rock\ndJR 2s, m\u001b\u001bi\u001b_@uuKk.\u0017hole\nj\u0017boulder\n jjjZl_@uuKk.n n\u001bnn_@uuK:jZZj j_oo.n20snl E- Elbereth\n10s lZE-n\n Elbereth\nE-y\n\u001b20sE-y \u001b5sZZEe  Elbereth\nZE- E- E- E- E-5sE-20s5s5s20sE- #pray\ny y   l l\u001bE- _@yyyyy.FnE- Elbereth\n20s   10s 10s10s10s20s\n20s 10s20s   10s 10shh30s30si\u001b10sEs  Elbereth\n 10s20s\n 5s20s  20s\u001b10s20s _@yyyy._@yyy._@yyh._@yyh._@yyh._@yyh:J6ynnl_@hhhh;_:\u001bGyYnnPdrZb l_>.>_@ukkkkk. l Fl Fy   Em \nE-\nE-    n#wizkill\ny.\u001b#wizkill\nl.\u001bGjgy,2ynn4ynn30s_<.L_@UuLl.i\u001b< \u0006_<._@yyyyyyyHHHH._@yyyyyyyHHHH._@yyyyyyhhhhhh._@yyyyyyyHHHH._@yyyyyyyHHHH._@yyyyyyhhhhhh._@yyyyyyyHHHH.bHJojhGy7h_o.l,> \u0006< \u0006kkhlhh_xx._.gh4yhNhh_o.u_@yhh.am\u0010_X,_oo.i\u001bEs\nad aerarium\n_@ukkk.,30s_ddd.okghZbZay yZayuujuZbuJK_xxx.ju_@bbbhhhhhh.Zahh,R_x,hh_@hhhh.glYYZau_o._X,8nnl_xx.15s_o.ngj",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/rare-commands-g00768/.nethackrc"
+    }
+  ],
+  "comment": "Generated game g00768 of tools/synthetic/batches.json entry rare-commands (family terrainx), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it added 69 gameplay lines that the fixed sessions, the regression recordings and the games chosen before it do not run (tools/synthetic/README.md, \"Phase II corpus\")."
+}

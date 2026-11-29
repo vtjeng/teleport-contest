@@ -1,0 +1,22 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 919702980,
+      "datetime": "20241107014947",
+      "nethackrc": "OPTIONS=name:Emrys,role:Wizard,race:elf,gender:male,align:chaotic\nOPTIONS=playmode:debug,!tutorial,!legacy,statushilites:3,hitpointbar,symset:DECgraphics,rest_on_space,hilite_pet,suppress_alert:3.4.3,silent,!autopickup,runmode:crawl\nOPTIONS=hilite_status:carrying-capacity/Burdened/yellow&blink\nOPTIONS=hilite_status:condition/lev+fly/red&inverse\nAUTOPICKUP_EXCEPTION=\"There is.*You see here\"\n",
+      "moves": "#levelchange\n9\n\n       \u0017blessed +3 studded leather armor\nWn\u00165\n\u0006_ \u001b@bbbbj.oji\u001b_o.oj\u0004jk\u0007hostile hill orc\n\u0017blessed tin of small mimic meat\neo  y   4s  Zay_@bjj.j9bh_xxx.y20s\nH_xxx,k\u0017+1 ring of adornment\nPpr\u0017ring of protection\nPq\u0017leather gloves\nWr#wizintrinsic\n50j\n \u0007hostile succubus\n12s        h5sk15sGy30sGlGjhh_xxx.x j_xx,h#polyself\ncockatrice\n \u0007trapper\nssssssssssss3s #polyself\nwizard\nhhi>\u001b:hrj y k#overview\n \u0017Demonbane\n ws \u0007hostile vrock\n20s Zab\nE- Elbereth\n\u001b#pray\ny y 20s10s  10s20s 20s  \u001byny \u001bqy",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/coverage-directed-depth-g00744/.nethackrc"
+    },
+    {
+      "seed": 1726067399,
+      "datetime": "20241108112438",
+      "nethackrc": "OPTIONS=name:Emrys,role:Wizard,race:elf,gender:male,align:chaotic\nOPTIONS=playmode:debug,!tutorial,!legacy,statushilites:3,hitpointbar,symset:DECgraphics,rest_on_space,hilite_pet,suppress_alert:3.4.3,silent,!autopickup,runmode:crawl\nOPTIONS=hilite_status:carrying-capacity/Burdened/yellow&blink\nOPTIONS=hilite_status:condition/lev+fly/red&inverse\nAUTOPICKUP_EXCEPTION=\"There is.*You see here\"\n",
+      "moves": "#levelchange\n9\n   \n    \u0017blessed +3 studded leather armor\nWp\u00165\nyy\u0006an\u001b5si>\u001b_ \u001b@bhh.J5s_oo.h\u0007hostile hill orc\n\u0017blessed tin of small mimic meat\neq y  \n 4shZah  _@jjjjjj. Fn  Zb\u001b   n#wizkill\ny.\u001b#wizkill\nn.\u001b#wizkill\nn.\u001b\u0017+1 ring of adornment\nPrr\u0017ring of protection\nPs\u0017leather gloves\nWt#wizintrinsic\n50j\n \u0007hostile succubus\n12s \n   \n\u001bZan12syb5sgyhZb.Zah ZahZb\u001bhRnYn#polyself\ncockatrice\n \u0007trapper\nssssssssssss3s  #polyself\nwizard\nn_X.i>\u001b\u0017Demonbane\nwu\u0007hostile vrock\n20s Zah \u001bE- Elbereth\n  #pray\ny y\n20sE-n\u001bElbereth\n20s \nyy\u001bny qy",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/coverage-directed-depth-g00744/.nethackrc"
+    }
+  ],
+  "comment": "Generated game g00744 of tools/synthetic/batches.json entry coverage-directed-depth (family mattackx), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it added 121 gameplay lines that the fixed sessions, the regression recordings and the games chosen before it do not run (tools/synthetic/README.md, \"Phase II corpus\")."
+}

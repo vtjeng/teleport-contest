@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 86041927,
+      "datetime": "20580224132500",
+      "nethackrc": "OPTIONS=name:V15ElvenEnchant,role:Wizard,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
+      "moves": " #wizwish\n+6 elven cloak\nTb Wo #wizwish\nuncursed scroll of enchant armor\nrp ",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/challenges-v15-wizard-enchants-high-elven-armor/.nethackrc"
+    }
+  ],
+  "comment": "Generated game v15-wizard-enchants-high-elven-armor of tools/synthetic/batches.json entry challenges (family challenges), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it added 11 gameplay lines that the fixed sessions, the regression recordings and the games chosen before it do not run (tools/synthetic/README.md, \"Phase II corpus\")."
+}

@@ -453,36 +453,126 @@ recording is still valid.
 
 The 63 failing games' first mismatches were not grouped.
 
+## Phase II corpus
+
+On 29 November 2026 Vincent decided to re-record the interesting Phase I
+batch games with the Phase II recorder and add them to the regression
+corpus, in place of the Phase I synthetic cases under `challenges/`, which
+were deleted with the Admission workflow. The games are
+`recipes/synthetic/<entry>-<id>.session.json` and
+`recordings/synthetic/<entry>-<id>.session.json`; the hosted Checkpoint
+replays them with the rest of `recordings/` and ratchets each one in
+`score-baseline.json`. Each recipe's `comment` names its batch entry, its
+Phase I id and family, and why it was chosen.
+
+How they were chosen (`tools/coverage-map/README.md`, "What a game adds"):
+
+1. **Pool.** Every game of the 25 entries in `batches.json`, as recorded
+   in Phase I (batches 15, 16, 17, 18 and 20 the subsets they recorded; 19,
+   21 and 22 their pilot rounds; 24 its three pilot rounds), the 1,342 gate pilot
+   games of `.cache/c-diff-pilots/`, and the 2,055 admitted cases of
+   `challenges/` as scripted games (their recipes' keys): 50,967 games.
+   `hazards.py` removed 20. The 50 `strong-bot` and 50 `bot-long-natural`
+   games were left out, as each records 8,000 to 40,000 keys, far over the
+   size cap below; 6 new games of each generator with `--keys 1500:2500`
+   (seeds 2026112941 and 2026112942, entries `bot-long-natural-short` and
+   `strong-bot-short`) stand in for them. `corpus-games.mjs` renamed every
+   game `<entry>-<id>` and gave each segment its `tzOffset` (240 where the
+   specification had none) and its corpus `configfile_path`.
+2. **Coverage pass.** Each game was recorded once with the coverage
+   recorder, `SYNTH_C_ONLY=1` and `SYNTH_PROFILE_DIR` on four cloud VMs
+   (`cloud/launch.sh ... cov`; the strong-bot games locally, with
+   `SYNTH_BOT`): 50,855 of the 50,859 games recorded; four bot games failed
+   in the bot (three `coverage-directed-early` games in
+   `bot/rc-options.mjs`, and `pilots-b14-v2-p2-00045`, a key above U+00FF).
+   `game-gains.mjs` listed, for each game, the target lines it ran: the
+   36,266 unexecuted `gameplay` lines of the map of the 44 fixed sessions
+   and the 4,823 regression recordings.
+3. **Selection.** `select-games.mjs --per-step --overhead 300 --max-steps
+   300000 --max-games 400 --min-gain 10 --draw 2 --every-family` over the
+   games of at most
+   3,000 steps and 12 MB (44,700 of the 50,855): greedy set cover by new
+   lines per recorded step (plus 300), until the best game added fewer than
+   10 lines, took 199 games, which add 12,605 target lines; then 2 games
+   drawn at random from each of the 27 entries that had eligible games, 54
+   games, which add 306 more; then, from each of the 157 game families
+   (`family`) with eligible games and none among those 253, its eligible
+   game with the fewest steps, 157 games, which add 925 more. 410 games,
+   337,964 steps, 1.35 GB; together they add 13,836 target lines. The first
+   253 were committed on 29 November 2026 and the 157 family games the same
+   day, after Vincent chose to cover every family.
+4. **Two recordings.** `cloud/launch.sh ... rec` recorded the games other
+   than the three strong-bot games with the plain recorder through
+   `run.mjs` (jobs `p2rec-1`, 251 games, and `p2rec-fam`, 156), then
+   re-recorded every recording from its own keys with `rerecord-check.mjs`;
+   the strong-bot games ran the same way locally. All 410 re-recorded byte
+   for byte, and every one sent the keys its coverage pass sent, so the
+   lines measured are the lines the committed recording runs.
+
+`scripts/phase2-replay.mjs` (three processes on the development machine;
+2,279 s of CPU for the first 253 games, 1,390 s for the 157 family games)
+fully matched 386 of the 410 games: strict screens 329,559 of 337,964
+(97.5%), PRNG calls 12,527,195 of 12,956,893 (96.7%). These figures are
+their entries in `score-baseline.json`. The 24 others, with the first
+screen or PRNG call that differs (zero-based steps; PRNG calls compared
+step by step):
+
+- Step 0, the cursor only: `interface-probes-p1-00020`, `-p1-00040`,
+  `-p2-00030` and `-p3-00010` (one screen each), and `-p2-00040` and
+  `-p3-00040` (two screens each); every PRNG call matches.
+- Step 0, the screen, and no PRNG call where C calls `rn2(2)` in
+  `randomize_gem_colors()`: `coverage-directed-depth-g00423` and
+  `-g01380`, `coverage-directed-late-game-g20-00158`, `-g20-00465` and
+  `-g20-00961`, and `pilots-b13-v1-p1-00076`.
+- `pilots-b13-v2-p2-00009`: the screen at step 0 (one screen); the PRNG
+  calls all match.
+- `coverage-directed-traps-shops-g18-00379`: the screen at step 67, after
+  `i`; the PRNG calls all match.
+- `coverage-directed-late-game-g20-01021`: segment 12, step 91, the cursor
+  only (3 screens); the PRNG calls all match.
+- `pilots-b14-v3-p3-00090`: the screen at step 2; at step 18 the port makes
+  an `rnd(6)` call after C's last call of that step.
+- `strong-bot-short-s2-00001`: segment 4, the screen at step 57 (one
+  screen), and C's `rn2()` in `wipeout_text()` draws another range at
+  step 58.
+- `coverage-directed-commands-g17-01410`: the screen at step 1; C's
+  `rnd(8)` in `newhp()` at step 17 is missing.
+- `coverage-directed-commands-g17-00719`: step 320, C's `rn2(3)` in
+  `mhitm_knockback()`.
+- `coverage-directed-depth-g00306` (segment 1, step 25) and
+  `coverage-directed-early-g01062` (segment 1, step 94): C's `rn2()` in
+  `wipeout_text()` draws another range; every screen matches in both.
+- `level-loading-g01046`: the port throws "Cannot read properties of
+  undefined (reading 'hx')" at step 337; C calls `somey()` at step 339.
+- `pilots-b14-d1-d1-00020`: the screen at step 83, after `i`; the PRNG
+  calls all match.
+- `pilots-b14-v3-p3-00010`: step 485, the port makes an `rn2(100)` call
+  after C's last call of that step.
+
 ## Cloud runs
 
-The cloud scripts are still the Phase I ones in `.cache/lead/cloud/`
-(`replay.sh` boots a spot VM per job, and `vm-work.sh` runs on it), and the
-VMs and the ledger are described in `docs/cloud.md`. They drive a Phase I
-batch directory (`.cache/c-diff-b<N>/tools`). A Phase II cloud run needs
-these changes:
+`cloud/launch.sh <job> cov|rec <commit> <games.jsonl> [targets.json]
+[machine] [jobs]` boots one spot VM in the `vtjeng-teleport` project, as the
+Phase I `replay.sh` in the main checkout's `.cache/lead/cloud/` did, and
+appends the job's row to `docs/cloud.md` when the VM is deleted. Its
+startup script, `cloud/vm.sh`, runs `run.mjs` from a bundle of `<commit>`'s
+`js frozen scripts sessions tools package.json` and this checkout's two
+recorders (`nethack-c/recorder/` and the coverage build in
+`.cache/instrumented/coverage/`). `cov` records with the coverage recorder
+while `game-gains.mjs measure --follow --delete` turns each game's profile
+into its row; `rec` records with the plain recorder and then runs
+`rerecord-check.mjs` over every recording. Results land in
+`.cache/synthetic-cloud/out/<job>/`. A bundle mixes no bot kinds: run
+strong-bot games (`SYNTH_BOT`) on their own.
 
-- Bundle this commit's `tools/synthetic/` (`git archive <commit> js frozen
-  scripts sessions tools/synthetic package.json`) and a recorder built from
-  this commit's `nethack-c/`. On the VM, run `run.mjs` from the bundled
-  repository with `SYNTH_DIR` set to the batch directory; the tools find the
-  repository and the recorder from their own location.
-- Drop the bundle checks that look for Phase I code: a `controller` in
-  `scripts/record-session.mjs` (the edits now live in `recorder.mjs`), the
-  `Math.min(4, …)` jobs cap in `run.mjs` (there is none; pass `--jobs`),
-  `botrec.mjs`, the census (`CENSUS`, `GAPLIST`), and the `score-metrics.mjs`
-  link.
-- Drop the `/usr/bin/compress` install: the Phase II build writes save files
-  uncompressed.
-- The bucket's recording archives (`gs://vtjeng-teleport-replays/data/<batch>-recordings.tar.xz`)
-  hold Phase I recordings. Record each batch again with `RECORD=1` before
-  any `JS_ONLY` replay, and upload the Phase II archives under new names so
-  the Phase I ones stay.
-- The tracker (`.cache/lead/tracker/batches.json`, `gen-failures.mjs`) and
-  `replay.sh`'s game-count check read the Phase I batch directories and
-  results. A Phase II batch needs its own entry.
-- `gate.sh`, `publish.sh`, `nightly.sh`, `make-pilots.mjs` and
-  `make-sample.mjs` served the Phase I pre-publish gate, which the hosted
-  Checkpoint run replaces in Phase II. They were not moved.
+On 29 November 2026 a 60-vCPU VM with 40 workers recorded about 12,700
+coverage-pass games in 0.52 to 0.58 hours, held back by the 10 `game-gains`
+workers at the end; the four cost about $1.20 by the ledger.
+
+The bucket's Phase I recording archives
+(`gs://vtjeng-teleport-replays/data/<batch>-recordings.tar.xz`) and the
+Phase I scripts in `.cache/lead/cloud/` (`gate.sh`, `publish.sh`,
+`nightly.sh`, the tracker) serve only Phase I batch directories.
 
 ## Tools not moved
 

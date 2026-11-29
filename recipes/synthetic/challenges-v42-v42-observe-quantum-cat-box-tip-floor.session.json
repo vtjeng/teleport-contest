@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 42043821,
+      "datetime": "20520315181800",
+      "nethackrc": "OPTIONS=name:QBoxReach,role:Wizard,race:human,gender=female,align=neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,!acoustics\n",
+      "moves": "\n\u0007peaceful quantum mechanic\n#wizwish\nuncursed wand of death\nzny y #tip\ny-",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/challenges-v42-v42-observe-quantum-cat-box-tip-floor/.nethackrc"
+    }
+  ],
+  "comment": "Generated game v42-v42-observe-quantum-cat-box-tip-floor of tools/synthetic/batches.json entry challenges (family challenges), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it added 37 gameplay lines that the fixed sessions, the regression recordings and the games chosen before it do not run (tools/synthetic/README.md, \"Phase II corpus\")."
+}

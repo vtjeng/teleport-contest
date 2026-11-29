@@ -1,7 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { compareSessionOutputs, formatReport } from './diff-fresh.mjs';
 
 import { extcmds_match } from '../js/cmd.js';
 import {
@@ -548,34 +546,6 @@ test('extended spellings share the four newly ported direct handlers',
     }
 });
 
-test('extended command dispatch reaches its existing handler functions',
-    async () => {
-    // Each immutable v48 recipe isolates one extcmdlist ef_funct that the
-    // doextcmd() dispatcher had left out. #fight also checks the PREFIXCMD
-    // row handoff to rhack() before its following movement key is consumed.
-    for (const [name, caseId] of [
-        ['fire', 'v48-extended-fire-empty-attempt1'],
-        ['throw', 'v48-extended-throw-rock-attempt2'],
-        ['close', 'v48-extended-close-command-attempt1'],
-        ['wield', 'v48-extended-wield-long-sword-attempt6'],
-        ['fight', 'v48-extended-fight-command-attempt1'],
-    ]) {
-        const recipe = JSON.parse(readFileSync(new URL(
-            `../challenges/cases/v48/${caseId}.recipe.session.json`,
-            import.meta.url,
-        ), 'utf8'));
-        let boundary = null;
-        await runSegment(recipe.segments[0], {
-            onBoundary: (error) => { boundary = error; },
-        });
-        assert.doesNotMatch(
-            boundary?.message ?? '',
-            new RegExp(`for the extended command '${name}' is not ported`, 'u'),
-            `#${name} reaches its handler`,
-        );
-    }
-});
-
 test('#retravel dispatches its handler when no destination is cached', async () => {
     // This independent Ranger start invokes cmd.c:doextcmd() with an unset
     // travelcc, exercising dotravel_target()'s ECMD_OK guard through rhack().
@@ -593,47 +563,6 @@ test('#retravel dispatches its handler when no destination is cached', async () 
     assert.equal(boundary, null, '#retravel reaches dotravel_target()');
     assert.equal(topLine(), 'No travel destination set.');
     assert.equal(game.context.move, 0, 'the unset-destination guard costs no turn');
-});
-
-test('quaff, remove, and swap extended names keep their handler results',
-    async () => {
-    for (const [name, caseId] of [
-        ['quaff', 'v49-quaff-potion-attempt2'],
-        ['remove', 'v49-remove-accessory-attempt2'],
-        ['swap', 'v49-swap-empty-attempt2'],
-    ]) {
-        const root = new URL(
-            `../challenges/cases/v49/${caseId}`,
-            import.meta.url,
-        );
-        const recipe = JSON.parse(readFileSync(new URL(
-            `${root.href}.recipe.session.json`,
-        ), 'utf8'));
-        const recording = JSON.parse(readFileSync(new URL(
-            `${root.href}.session.json`,
-        ), 'utf8'));
-        let boundary = null;
-        const output = await runSegment(recipe.segments[0], {
-            onBoundary: (error) => { boundary = error; },
-        });
-        assert.equal(
-            boundary,
-            null,
-            `#${name} returns from its existing extended-command handler`,
-        );
-        assert.doesNotMatch(
-            topLine(),
-            new RegExp(`for the extended command '${name}' is not ported`, 'u'),
-            `#${name} does not fall through doextcmd()`,
-        );
-        const comparison = compareSessionOutputs(recording, {
-            rng: output.getRngLog(),
-            screens: output.getScreens(),
-            cursors: output.getCursors(),
-            animFrames: output.getAnimationFramesByStep(),
-        });
-        assert.equal(comparison.passed, true, formatReport(comparison));
-    }
 });
 
 test('extmenu selects an extended command through either spelling',

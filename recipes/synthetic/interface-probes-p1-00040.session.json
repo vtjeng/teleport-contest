@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1353296225,
+      "datetime": "20260930122239",
+      "nethackrc": "OPTIONS=name:Joram,role:Wizard,race:orc,gender:female,align:chaotic\nOPTIONS=!tutorial,!legacy,!autopickup,autoquiver,suppress_alert:3.4.3,pettype:none,dogname:Rex,disclose:ai aa av ag ac ao,menustyle:traditional,msg_window:single,statuslines:2,color,mention_walls,pile_limit:10,menucolors\nOPTIONS=price_quotes\nOPTIONS=boulder:0\nOPTIONS=tile_width:16\nOPTIONS=showdamage\nOPTIONS=weaponstatus\nOPTIONS=runmode:nosuch\nOPTIONS=menu_deselect_all:\\\nOPTIONS=statuslines:4\nOPTIONS=msghistory:-3\nOPTIONS=query_menu\nOPTIONS=boulder:\\x60\nOPTIONS=autopickup:yes\nOPTIONS=terrainstatus\nOPTIONS=vary_msgcount:3\nOPTIONS=term_rows:24\nOPTIONS=vary_msgcount\nOPTIONS=align_status:bogus\nBIND=mouse1:travel\nOPTIONS=menu_headings\nOPTIONS=menuinvertmode:0\nOPTIONS=map_mode:ascii8x8\nMENUCOLOR=\" blessed \"=green\nMENUCOLOR=\"\\(being worn\\)\"=yellow&inverse\n",
+      "moves": "\ni\u001bri _ \u001b@lllllll._@Hhhh.bV\u001b\u0004\u001b<:x\n_@uLl.nO>i\n>>\u001b1s\u001210sBkddnO>i\n^× e\n1s\u0012y : Y\u001bb;tdT^kl:/O _xxx.?l #overview\nÿ^<^ yO>p\n1s_d.uhhjO>\u001b1sO\u001bl#genocided\nry i \u001bhDA\u001bU\u001bX\u001b\u001bi\u001budk: hO>g\n1sl dn\n_<.1s_<.#herecmdmenu\na\u001b_@hhhh.he\u0018\u001bl i\u001bnO>\u001b1sn;m;hD[\n~-|\\|\u001bykN#?\n^|>>\u001b\n\u001b20sb#optionsfull\n>>>>>>o\nlcamefc\n \u0016>\u001b\u001b1s_X.J_xxx.hO|>^>><>>\n#chronicle\n Bnk#offer\nj#optionsfull\n>>>>>>\u001b1sk:#offer\nb#annotate\nnope\n\u000f>\u001bu_D._dd.n#genocided\nb,i\u001b10s5sO>n\n\n1s#seespells\nl#quit\n\u001bwa h10shY_d.3n#enhance\n\u001bI*y_xx._o._X.20s5h \u0012b#annotate\n\u001bay\nm\u001b",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/interface-probes-p1-00040/.nethackrc"
+    }
+  ],
+  "comment": "Generated game p1-00040 of tools/synthetic/batches.json entry interface-probes (family rc24), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it added 36 gameplay lines that the fixed sessions, the regression recordings and the games chosen before it do not run (tools/synthetic/README.md, \"Phase II corpus\")."
+}

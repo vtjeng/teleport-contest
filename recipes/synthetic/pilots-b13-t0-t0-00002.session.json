@@ -1,0 +1,22 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1363329562,
+      "datetime": "20151031112048",
+      "nethackrc": "OPTIONS=name:Fenna,role:Monk,race:human,gender:male,align:lawful\nOPTIONS=playmode:debug,!tutorial,!legacy,!autopickup,time,disclose:-i -a -v -g -c -o,mention_walls,!verbose\n",
+      "moves": "#levelchange\n11\n     \u001b\u0017blessed +3 crystal plate mail\nWj#adjust\nj\u001bi\u001bl\u0016?\n>w\u0006\u0006\u0017blessed potion of object detection\nqk\n\u001b\u001bZa_@yyyHHH._@yyyHHhhhhhhh:_@yyyHHhhhhhh;_@yyyHHhhhhhh._@yyyHHhhhhhh._@yyyHHhhhhhh;_@yyyHHhhhhhh._@yyyHHhhhhhh._@yyyHHhhhhhh:_@yyyHHhhhhhh,_@yyyHHhhhhhh:_@yyyHHhhhhhh;_@yyyHHhhhhhh._@yyyHHhhhhhh._@yyyHHhhhhh._@yyyHHhhhhh;_@yyyHHhhhhh;_@yyyHHhhhhh._@yyyHHhhhhh._@yyyHHhhhhh._@yyyHHhhhhh._@yyyHHhhhhh.E- Elbereth\n_@yyyHHhhhhh._@yyyHHhhhhh.E-y \u001bSy",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/pilots-b13-t0-t0-00002/.nethackrc"
+    },
+    {
+      "seed": 1132814610,
+      "datetime": "20151106012752",
+      "nethackrc": "OPTIONS=name:Fenna,role:Monk,race:human,gender:male,align:lawful\nOPTIONS=playmode:debug,!tutorial,!legacy,!autopickup,time,disclose:-i -a -v -g -c -o,mention_walls,!verbose\n",
+      "moves": "\nnE-n  x\n\u0010E-n \nElbereth\n\u0010bE- Elbereth\nhE- Elbereth\n\u0017water\nlE-n \nElbereth\n\u0017boulder\nyE- x\n\u0017boulder\nn2s E-y \u001b5s5s10sE-y \u001bh\u0017lava\n  l\u0017blessed potion of water\ntnl\u0017heavy iron ball\n tol  \u0017sack\ntpl30s u30s\nnl#wizintrinsic\n>>>\u001bh\u0017teleportation trap\n\u0017figurine of a jackal\n",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/pilots-b13-t0-t0-00002/.nethackrc"
+    }
+  ],
+  "comment": "Generated game b13-t0-t0-00002 of tools/synthetic/batches.json entry pilots (family dropterr), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

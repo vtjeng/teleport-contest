@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1630838348,
+      "datetime": "20221117131841",
+      "nethackrc": "OPTIONS=name:Maddox,role:Barbarian,race:orc,gender:female,align:chaotic\nOPTIONS=!tutorial,autopickup,pickup_types:$!=\"(),paranoid_confirmation:quit,menustyle:traditional,statuslines:2,time,showscore,menu_headings:none,!verbose,sortloot:loot\nOPTIONS=whatis_filter:area\nOPTIONS=hilite_status:nosuch/up/red\n",
+      "moves": "\n\u001bi\u001byh_ \u001bxxx,hb#vanquished\nj8kjbHhl_@lll.lklklll7h_dd._@nnnnlllll.:::u_x,JhyKJ_xxx.H5slyyi\u001bNugk15s#sit\njj_._X.9n_x._X._ddd.nnnnnnnnnnn#annotate\nyjunk\n_@bbbbhhhhhhh.lh#overview\n\u001b5s_@yyyhhhhhhh.;u@.i\u001bn#annotate\n\u001b#an\u001b\nyJ_@kkkk.n#enhance\n<|<>\u001bji\u001b6ynn#vanquished\n`\u001bux sl#vanquished\nk_@yyhh._,_@bjj.ohhh_D.bbBbbbbjbbb10sbbB\u0018\u001bbub5sbbbbbbi\u001b\u0010b_o.blhbbbwa 5sbn#enhance\n\nHub30slD\u001bh#therecmdmenu\n__,h\u001bu`\u001bkklll_@bbbhh.#vanquished\n#known\n  _dd.u#chronicle\n _@uuuukk.#known\n  hhi\u001bhhh;? :  _d.B",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/interface-probes-p2-00029/.nethackrc"
+    }
+  ],
+  "comment": "Generated game p2-00029 of tools/synthetic/batches.json entry interface-probes (family ins24), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

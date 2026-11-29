@@ -71,6 +71,10 @@ drop the final screen of a game that exits.
   directly rather than recursively.
 - `recipes/<source-file>/` holds the inputs for the regression corpus, and
   `recordings/<source-file>/` holds their Phase II recordings.
+- `recipes/synthetic/` and `recordings/synthetic/` hold generated games
+  that run C code the other recordings miss. Each was recorded twice,
+  with identical output both times (`tools/synthetic/README.md`,
+  "Phase II corpus").
 - Phase I recordings and 5.0.0-pinned tests are retired. A divergence from
   them is not a regression.
 - The judge's sessions are private. Use a failing recording to locate the

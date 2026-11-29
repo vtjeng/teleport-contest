@@ -153,7 +153,7 @@ import {
     strstri,
     upstart,
     upwords,
-    push_front, lcase, atoi,
+    push_front, lcase, atoi, strcmpi,
 } from './hacklib.js';
 import { game } from './gstate.js';
 import {
@@ -3519,9 +3519,8 @@ export function create_particular_parse(str, state = game) {
     // wizard mode's ^G makes a module monster by its name, which
     // name_to_monplus(), stopping at NUMMONS like C's, never finds.
     if (d.which === NON_PM) {
-        const wanted = bufp.toLowerCase();
         const index = state.mons.findIndex((ptr) => ptr?.mod_id
-            && ptr.pmnames[NEUTRAL].toLowerCase() === wanted);
+            && !strcmpi(ptr.pmnames[NEUTRAL], bufp));
         if (index > 0) d.which = index;
     }
     if (ismnum(d.which)) return d;

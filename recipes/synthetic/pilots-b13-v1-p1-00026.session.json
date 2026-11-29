@@ -1,0 +1,22 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 549454844,
+      "datetime": "20060812213922",
+      "nethackrc": "OPTIONS=name:Maren,role:Archeologist,race:dwarf,gender:male,align:lawful\nOPTIONS=playmode:debug,!tutorial,!legacy,time,symset:DECgraphics,mention_walls,!verbose,pushweapon,standout,suppress_alert:3.4.3,statuslines:2,autopickup,runmode:teleport,pettype:cat\n",
+      "moves": "\u0017blessed +2 plate mail\n Wi\u00166\n\u0006\u0006\u0017blessed potion of object detection\nqj \u0017wand of death\nzk.  ynqy",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/pilots-b13-v1-p1-00026/.nethackrc"
+    },
+    {
+      "seed": 1950499128,
+      "datetime": "20060826095533",
+      "nethackrc": "OPTIONS=name:Maren,role:Archeologist,race:dwarf,gender:male,align:lawful\nOPTIONS=playmode:debug,!tutorial,!legacy,time,symset:DECgraphics,mention_walls,!verbose,pushweapon,standout,suppress_alert:3.4.3,statuslines:2,autopickup,runmode:teleport,pettype:cat\n",
+      "moves": " #levelchange\n17\n         \n \n    \u00166\nyy\u0006\u0006h\u0017blessed potion of object detection\nqi \u001b\u001bi\u001b_@bbbbHHHHH._@bbbbbHHHhhhh.  2s2syn2sky2s2s2s2s2sjb2s2s2s\n2s2s2snn2sj2su2s\u001bnb     \n h   2s l n2su2s 2s\nj 2snbl2s2s2sE-\nElbereth\nn2s2s2s2sjl2s2slhE-\nElbereth\n 2sn3sFuFh\u001bE-y \u001b,5sy\u001bE-n  Elbereth\n20s    \u001bi\u001bh E- Elbereth\n20s\n10s  10s  20s   10s20s10s5sE-n  HELP\nkE-y \n10sE-n  Elbereth\n 10s \u001b20s yE-\nElbereth\n10s  20s  20s    \n      ",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/pilots-b13-v1-p1-00026/.nethackrc"
+    }
+  ],
+  "comment": "Generated game b13-v1-p1-00026 of tools/synthetic/batches.json entry pilots (family bonesshk), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

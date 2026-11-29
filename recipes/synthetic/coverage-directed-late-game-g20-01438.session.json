@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1273082171,
+      "datetime": "20000329085210",
+      "nethackrc": "OPTIONS=name:Corwin,role:Ranger,race:human,gender:female,align:neutral\nOPTIONS=playmode:debug,!tutorial,!legacy,!autopickup,color,pettype:none,terrainstatus,mention_walls,msg_window:reversed,menustyle:partial,msghistory:5\n",
+      "moves": "#levelchange\n10\n       \u001b\u0017blessed +2 dwarvish mithril-coat\nWg\u00163\n\u0006Yi\u001btbub_ \u001bx._@yyyHHhhh.#wizkill\nm.m.\u001b\u001b#wizintrinsic\n>f\n j\u0017locked door\nkjskqy#dip\nay:#dip\nb dn#wizkill\nm.m.\u001b\u001b\u0017amulet of magical breathing\nPhl\u0017pool\nhml   msmsh Bi\u001bn9ngkL2h_d.5s#wizkill\nm.m.\u001b\u001bbb\u0017corpse of Death\nu\u0017boulder\nubbmsmsL10s\n9n_oo.15s15s_ddd.YGk#name\nidx\nj20s_o.GjY_o.gu30sGhn_o.uKgh_oo.k_d.i\u001bnW\u001bGy_o.20sL9n10s6lnfjwa_<.10sh_ddd.GyGuGkKJh_D.8l20s10sGu\u0010 jwaJY_oo.2kGnhl30s_ddd.Gl_d.ghu_o.j_d.i\u001bKHj_d.5k_d.T N9juwa4kYguRk9s5s#chat\nyj_dd.h\u0018\u001bk20s5sBGj2y_ddd.10snx\n5s_oo.10sr\u001b15sNY10sJ8bBU_d.i\u001b30s9j2b#chat\ny12s20s9lQay_oo._ddd.Nh30s3k_ddd.z7hi\u001bjKH30sL_oo.10s13suN_oo.h30s 6jYJ5s3kl\u0010 N12sclai\u001b10swd#sit\nu20s6l5b_d.Gh4yGl10s_dd.uyj9nlq10si\u001b_.30s_o.7s_._dd.7yH_o._d.10sH_ddd.hNYbN_o.UGhy15s",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/coverage-directed-late-game-g20-01438/.nethackrc"
+    }
+  ],
+  "comment": "Generated game g20-01438 of tools/synthetic/batches.json entry coverage-directed-late-game (family mon20c), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

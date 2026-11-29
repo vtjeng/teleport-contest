@@ -1,0 +1,30 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1972880664,
+      "datetime": "20230821225123",
+      "nethackrc": "OPTIONS=name:Emrys,role:Wizard,race:human,gender:female,align:chaotic\nOPTIONS=playmode:debug,!tutorial,!legacy,!autopickup,time,!whatis_menu,!whatis_moveskip\n",
+      "moves": "#levelchange\n8\n  \n   \u0017blessed +2 dwarvish mithril-coat\nWo\u00167\n\u0006_ \u001b@yhh.i\u001b\\\u001b\u001bJyyyl30s   hGkj4jk\u000f\u001b\u001bn#enhance\nn \u001bj_X.Gj,k_xx.Cmm..\u001bk2kj_<._x.Cf\u001bjj_x.k_@uLl.oj_D._oo.  Sy",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/multi-segment-h4-00018/.nethackrc"
+    },
+    {
+      "seed": 982129616,
+      "datetime": "20230829183031",
+      "nethackrc": "OPTIONS=name:Emrys,role:Wizard,race:human,gender:female,align:chaotic\nOPTIONS=playmode:debug,!tutorial,!legacy,!autopickup,!whatis_menu,!whatis_moveskip,!confirm,standout,verbose,time\nOPTIONS=hilite_status:hunger/Weak/red&bold\n",
+      "moves": " nn\u0010\u0010imr\nnni>\u001bL Kjkk20s30s20s30skrm y k\u0018\u001b\u001bi\u001b\u001b12s#pray\ny\nn  n  60slGk\\ \nrl nyKgjnnnj\nE-20s\u001b n #wizkill\nn.\u001b#wizkill\nj.\u001bk\u0014>..> \u00061s:3sl_xxx,_@NnLllll.\n\u0018 \u001b\u001bhl_@uulllll.\u000f\n\u001b_@uulllll.hlhh_@uulllll.i>\u001b_@uulllll,\u0007tame pony\n\u0007tame little dog\n2s_@uulllll.Sy",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/multi-segment-h4-00018/.nethackrc"
+    },
+    {
+      "seed": 1138265057,
+      "datetime": "20230831032900",
+      "nethackrc": "OPTIONS=name:Emrys,role:Wizard,race:human,gender:female,align:chaotic\nOPTIONS=playmode:debug,!tutorial,!legacy,!autopickup,!whatis_moveskip,!confirm,standout,verbose,time,!sortpack,symset:DECgraphics,lit_corridor,statuslines:3\nOPTIONS=hilite_status:dungeon-level/changed/cyan&underline\n",
+      "moves": " n\u0010ioc\n:i>\u001bol\u0004lhhh_o._@uulll:\u0018>\u001b\u001bi\n\u001b\\\n \u001b5snhjhluk\u0010\u001bhhbujl\\  \u001bhkl hbnkklby n kUhi>\u001b\u000f\u001b\u001b_@lllll. hgujhhlhl_x.qg\u001bCmm..Mog\n\u001blub lk jgkbu\nkrl y jkj,krl y  buuukjKkkjjkjki>\u001bkKkhjYhlnynynyl_o.qfkYjylhnkrk9h_xx.hhhlhlham  BllGyjullLlji>\u001bjjjGnj  y h_xx.Gh kCa\u001bJoh\u0004hgh:oh\u0004hoh\u0004hoh\u0004hub3h\u0004huubb ",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/multi-segment-h4-00018/.nethackrc"
+    }
+  ],
+  "comment": "Generated game h4-00018 of tools/synthetic/batches.json entry multi-segment (family optdrift), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

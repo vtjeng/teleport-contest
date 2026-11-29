@@ -13,30 +13,16 @@ import { runSegmentStrict as runSegment } from '../js/jsmain.js';
 import { CRYSTAL_BALL } from '../js/objects.js';
 import { compareSessionOutputs, runJsSession } from './diff-fresh.mjs';
 
-const selectedRecording = JSON.parse(readFileSync(new URL(
-    '../challenges/cases/v10/apply-neutral-grimtooth-touches-artifact.session.json',
-    import.meta.url,
-), 'utf8'));
 const independentRecording = JSON.parse(readFileSync(new URL(
     '../recordings/apply.c/doapply-retouch-accepted-object.session.json',
     import.meta.url,
 ), 'utf8'));
-
-test('apply.c:doapply retouches a selected artifact before dispatch', async () => {
-    // apply.c:4224-4235 reaches retouch_object() between getobj() and class
-    // dispatch. This admitted independent Grimtooth recording exercises that
-    // production path, including touch_artifact()'s alignment check.
-    const js = await runJsSession(selectedRecording, process.cwd());
-    const result = compareSessionOutputs(selectedRecording, js);
-    assert.equal(result.passed, true, JSON.stringify(result));
-});
 
 test('doapply continues after retouch_object accepts an object',
     async () => {
         // The independent C inventory screen assigns the wished-for dagger
         // to `n`, and the final "Sorry, I don't know how to use that." screen
         // shows that doapply passed retouch_object() into its default arm.
-        // The selected v10 recording separately reaches the artifact refusal.
         const js = await runJsSession(independentRecording, process.cwd());
         const result = compareSessionOutputs(independentRecording, js);
         assert.equal(result.passed, true, JSON.stringify(result));

@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1155101890,
+      "datetime": "20040305115422",
+      "nethackrc": "OPTIONS=name:Ulric,role:Barbarian,race:orc,gender:male,align:chaotic\nOPTIONS=playmode:debug,!tutorial,!autopickup,!verbose,showscore,!spot_monsters,pile_limit:1,msg_window:combination\n",
+      "moves": "  #levelchange\n18\n\u001b\u001614\n\u0006\u0006jtb.nli\u001b10sh30s_ \u001bxxx.\u001710 potions of fruit juice\n\u0017potion of booze\n#dip\nfg #dip\nfg\nfi\u001bl8l_@BbHHHHh:_@Bbbbhhhhhhh.n\u0017potion of speed\n\u0017potion of booze\n#dip\nij _@BbbHh:_@Bbbbhhhhhhh.l_@BbbbH.n\u0017rusty long sword\n\u0017potion of oil\n#dip\nkl#dip\nkl f_@BbbHh._@Bbbbhhhhhhh.ni\u001bl15sh\u0017+1 egg\n\u0017potion of polymorph\n#dip\nmn \u001b#dip\nmn fl_d.ohi\u001b_@nll.llqh\n gl\u0017lichen corpse\n\u0017potion of acid\n#dip\nop \u001b#dip\nop\n\u001bHh\u001bh_x.l5s_xxx._@uuuullllll.ol\u0017sink\n\u0017+1 ring of increase damage\ndq \u001b\u001b\u0017ring of regeneration\ndr \u001b\u0017ring of protection from shape changers\nds  \u001bjgjjgj2nlGlr\u001b_xx._xx.Ghh_x.Ll_@yyyyyhh.#dip\nfy #dip\nr hy #dip\nr ayjki\u001b2jj_xxx,qp \u001bGj_._@nll.l_@nnlllll.unyjlunnFuFuunnnunnunnunnunnunnuy,y _X,jJ_xx,Gj:#untrap\n",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/coverage-directed-early-g00508/.nethackrc"
+    }
+  ],
+  "comment": "Generated game g00508 of tools/synthetic/batches.json entry coverage-directed-early (family alchemy), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it added 88 gameplay lines that the fixed sessions, the regression recordings and the games chosen before it do not run (tools/synthetic/README.md, \"Phase II corpus\")."
+}

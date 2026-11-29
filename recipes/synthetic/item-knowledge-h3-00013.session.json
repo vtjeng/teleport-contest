@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 876948350,
+      "datetime": "20070729120052",
+      "nethackrc": "OPTIONS=name:Corwin,role:Caveman,race:human,gender:female,align:lawful\nOPTIONS=playmode:debug,!tutorial,!legacy,statushilites:20,showexp,symset:DECgraphics,lit_corridor,hilite_pet,silent,autopickup,pickup_types:$/[),menustyle:partial,msg_window:single,runmode:teleport,!color,pettype:none\nOPTIONS=hilite_status:power/<50%/cyan\nMSGTYPE=stop \"((It) )+\\2\"\n",
+      "moves": " #levelchange\n15\n \u001b\u0017blessed +2 dwarvish mithril-coat\nWf\u00161\n\u0006_ \u001b@hhh.zi\u001b_@kkk.jk3kjj_@jjj.Gkh8jwb _xxx,_oo._@kkkk:k_xx.kKh\u0017blessed ring of levitation\nPgr 1sb\u0017hole\nu^b\u001b\u001bmb1s^<\u001b\u001b^.\u001b\u001b_@lll.K_@bH.j/?}\n \u001b\u001b\u0017moat\n/?}\n \u001b\u001b;l.\u001b\u001b12si\u001b10s_o.j_o.JLhk#rub\ndkhGy_@nnnjj.y/?}\n \u001b\u001b\u0017moat\n/?}\n \u001b\u001b;l.\u001b\u001bkyGn3kp2jk/?}\n \u001b\u001b\u0017pool\n/?}\n \u001b\u001b;l.\u001b\u001bbGkflJwa Gy_oo.a_xx,li\u001b_o._xxx.tb< jjJL_o._d.2u_oo._@Nnnnlll.ollLu_xxx.l_@kkkkk:6j_xxx._dd._X.4nlLUuGu_o.Tl_dd.njGj_o.tcbBtahn10s#rub\ncf5sBi\u001bWeKu\nuu u E5s E20s #pray\ny y  \n u ul_dd._o.: By30su_d.kkkkkkE-10s5s5skE-5s5sk  n#wizkill\nk.\u001bHjjj10s_ddd.oki\u001bglln2hWf_@nll.j2bj#loot\nj_@kkk.l_xxx._dd._@kkkk;KHguu_@nnll.n_o.k_@bbjj._dd.4k2yn_x._@kkkkkkk.kkjkkh_@bjjj:_o.ui\u001b_xx.B_@ullll._xx,tdyJk_@Yyykk.>>>>>>>y>>>>>>12s>>>>>>y>>>>>>5s>>>>>>J10s_oo.10s_oo.i\u001bGjr\u001b_>.>>>>>>>8s>>>>>>h_d.20s_o.Jcy_<.nj_@uukk.j_@kkkk._@yyyyyHhhh;_@Nnnnlllll.l\n l_>. uuuuu_@nnnnnl._@uuuukkk._@nnnnnnLll._@nnnnnnnlllllll.kkki\u001bklue_@ulll.jli\u001bljj_@yyyHHhhhhh._@uLLlllll._@uuuuul._@nnnj.lu_>.>_@yyykkk,_@yykkk;_@nnnLLLLlll._@yyH._@nnLLLl._@ULLlll._@uuuuuLLl._@uuuLLlll._@yyyyyHhhh._@uuuLLllllll._@uuLLlllll. _@nnLLllll.y_@nnnnLLll._@LL._@lllll. hklllllllhl_@yyHHHHHhhhhhhh.l_>.>_@lllll,_@lll,  \n    \u001bh          n#wizkill\nh.\u001b_@yHhhhhh.huyni\u001b20s_@yyyHhhhh.20s_@Bjjj;20s",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/item-knowledge-h3-00013/.nethackrc"
+    }
+  ],
+  "comment": "Generated game h3-00013 of tools/synthetic/batches.json entry item-knowledge (family look21), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because drawn at random from its entry (tools/synthetic/README.md, \"Phase II corpus\")."
+}
