@@ -354,6 +354,7 @@ import {
     obj_no_longer_held,
     pudding_merge_message,
     hands_obj,
+    isBox,
 } from './mkobj.js';
 import { get_obj_location, obj_merge_light_sources } from './light.js';
 import { maybe_reset_pick } from './lock.js';
@@ -5997,8 +5998,10 @@ export async function display_minventory(
 // into the container heading without changing the canonical naming owner.
 export function cinv_doname(obj, state = game) {
     let result = donameFresh(obj, state);
-    // sizeof "trapped " includes its terminating byte in C.
-    if (obj.otrapped && textBytes(result).length + 9 <= QBUFSZ) {
+    // sizeof "trapped " includes its terminating byte in C. doname()
+    // already says "trapped" when the trap status is known.
+    if (obj.otrapped && !(isBox(obj) && obj.tknown && obj.dknown)
+        && textBytes(result).length + 9 <= QBUFSZ) {
         const p = strstri(result, ' locked');
         const q = strstri(result, ' unlocked');
         if (p >= 0 && (q < 0 || p < q))
