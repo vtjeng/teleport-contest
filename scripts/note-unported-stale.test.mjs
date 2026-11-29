@@ -1,7 +1,7 @@
 // A note_unported('<file>.c <function>') call records a C call the port
 // skips because <function> has no JavaScript port. Once js/ defines that
 // function, the marker is stale: AGENTS.md, "Port whole source units and wire
-// their callers", rule 5, says to replace it with the call C makes. This
+// their callers", rule 4, says to replace it with the call C makes. This
 // check fails when a marker names a function that jsFunctionNames() finds.
 //
 // The exceptions below are pinned by count in both directions. Lower a count
@@ -92,7 +92,7 @@ test('no note_unported() label names a function that js/ defines', () => {
         .filter(([key]) => !EXCEPTIONS.has(key))
         .map(([key, sites]) => `${key}: ${sites.join(', ')}`);
     assert.deepEqual(unexpected, [],
-        'replace each marker with the call C makes (AGENTS.md rule 5)');
+        'replace each marker with the call C makes (AGENTS.md rule 4)');
     for (const [key, { count, reason }] of EXCEPTIONS) {
         assert.ok(reason, `${key} needs a reason`);
         const observed = groups.get(key)?.length ?? 0;

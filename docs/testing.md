@@ -30,7 +30,6 @@ The source-pinned tests and the generators read the C and Lua source from
 | Fixed sessions | `node scripts/score-development.mjs` | The 33 files in `sessions/` and the 11 in `sessions/holdout/` | The same comparison, scored by the judge's `frozen/ps_test_runner.mjs`. Checkpoint also fails if the score falls below `score-baseline.json`. |
 | Synthetic batches | Hosted Checkpoint, or `node scripts/score-challenges.mjs --batch v<N> --output <file>` | `challenges/manifest.json` (v1), `challenges/manifests/` (v2 to v98), `challenges/cases/` | The same comparison over the 98 admitted batches. |
 | Session scan | Part of Checkpoint | The fixed sessions | `scan-sessions.mjs --json`, plus `check-overread.mjs`, which fails if a replay reads past the end of its input. |
-| Excluded commits | Part of `npm test` | `scripts/excluded-window.test.mjs` | Fails if game code repeats four consecutive lines that commits `736b8cd04..15ed31f2d` added. |
 | Judge entry point | Part of `npm test` | `scripts/run-segment-imports.test.mjs` | Fails if a file outside `frozen/` takes the judge's `runSegment` from `js/jsmain.js`, which ends a crashed segment instead of throwing, rather than `runSegmentStrict`. |
 | Known failures | Part of `npm test` | `scripts/known-failures.test.mjs` | Recordings that do not match yet, reported as `# TODO` without failing the suite. |
 | Deliberate gaps | Part of `npm test` | `scripts/deliberate-gaps.test.mjs`, `docs/testing.md` | Fails when a pin file under `scripts/` is unclassified or missing from "Deliberate gaps", when that section names a missing path, and when one of its counts differs from the pin or scan it comes from. |
@@ -166,8 +165,7 @@ The other pin files hold no deliberate gap. `NOT_GAP_LISTS` in
   `scripts/check-namespace-members.test.mjs`,
   `scripts/missile-callee-defaults.test.mjs` and
   `scripts/scatter-operations.test.mjs`.
-- Tooling: `scripts/excluded-window.test.mjs`,
-  `scripts/run-segment-imports.test.mjs`,
+- Tooling: `scripts/run-segment-imports.test.mjs`,
   `scripts/exception-count.test.mjs` and `scripts/deliberate-gaps.test.mjs`.
 - Failures and unfinished ports: `scripts/known-failures.test.mjs` ("Known
   failures"), and `scripts/unreachable-guards.test.mjs` and

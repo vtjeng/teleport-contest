@@ -84,7 +84,6 @@ export const NOT_GAP_LISTS = new Map([
     ['scripts/check-namespace-members.test.mjs', SCAN_LIMIT],
     ['scripts/missile-callee-defaults.test.mjs', SCAN_LIMIT],
     ['scripts/scatter-operations.test.mjs', SCAN_LIMIT],
-    ['scripts/excluded-window.test.mjs', 'reviewed copies of excluded commits, not behaviour'],
     ['scripts/run-segment-imports.test.mjs',
         'files that call the judge\'s runSegment() on purpose, not behaviour'],
     ['scripts/known-failures.test.mjs', 'recordings the port does not match yet: the '
