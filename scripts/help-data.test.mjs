@@ -15,10 +15,12 @@ import {
 
 const SOURCE_HASHES = Object.freeze({
     // These hashes pin the tty_display_file() and whatdoes_help() inputs at revision
-    // 16ff591. A changed source file must be inspected before regeneration.
+    // f08b2abe. A changed source file must be inspected before regeneration.
+    // Of these, only history differs from 5.0.0 (16ff591): f08b2abe corrects
+    // "begain" to "began" on its line 333.
     help: '3d4fb64efc31a3ad05c5ea850d74ee59094028dcab6ce234027c6d38c57bc836',
     hh: '17fdf371fdeba0eeadec3c97c860518b43c40b4f56aa91b3fc67e2ce4b297b9c',
-    history: 'f1dbd5d61b8782c15250794fc9a0571f544d86d6f45f2206e3ed9de8716b34f9',
+    history: 'b6e9e8ac60d34e5ad05847a61d5405c6bf3aeae61f76d71a0dd98647fd51a50b',
     opthelp: '7a3b869c0c4880a5ed67be470da21e431c043d614e29f91d4e16e35290d20bd9',
     optmenu: '5304773c5c9ccd827160a7d4bcf34420c280be2a19b3353785c2362290730e13',
     usagehlp: '8228338c4817f6b0661b2cc98e84e660a365ce24170a02a381fca04ebb1ad5b3',
