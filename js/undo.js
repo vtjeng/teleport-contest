@@ -238,9 +238,18 @@ function writeRecord(obj, rec) {
                 if (vals[j] !== HOST && differ(obj[keys[j]], vals[j])) obj[keys[j]] = vals[j];
             return;
         }
-        // The key set or order differs: rebuild the keys in the recorded
-        // order, host fields keeping their current values.
+        // The key set differs. Usually a key was added since the point:
+        // deleting the keys the record lacks and writing the rest restores
+        // the recorded order without touching the others, so the object
+        // keeps its shape and its non-enumerable properties keep their place.
         const skip = hostKeys(obj);
+        const recorded = new Set(keys);
+        for (const k of Object.keys(obj)) if (!recorded.has(k) && !skip?.has(k)) delete obj[k];
+        for (let j = 0; j < keys.length; j++)
+            if (vals[j] !== HOST && differ(obj[keys[j]], vals[j])) obj[keys[j]] = vals[j];
+        if (matches(obj, rec)) return;
+        // Otherwise the order differs too: rebuild the keys in the recorded
+        // order, host fields keeping their current values.
         const host = new Map();
         for (const k of Object.keys(obj)) {
             if (skip?.has(k)) host.set(k, obj[k]);
