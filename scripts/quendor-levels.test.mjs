@@ -540,6 +540,21 @@ test('grue: its corpse is named and eaten as a gremlin-like corpse', () => play(
     assert.doesNotMatch(lines, /Program in disorder/);
 }));
 
+// API.md, "`definition.displayName` and `level.completionState`" and
+// `level.displayName`: #overview reads each level's completionState and
+// labels it by its displayName (white-house's is "house").
+test('overview: a branch level is solved by its completionState and labelled by its displayName', () => play('white-house', async (g) => {
+    await g.keys('\x0f');
+    assert.match(g.screenText(), /Level 5: \[house\] <- You are here\./);
+    assert.match(g.screenText(), / Unsolved\./);
+    await g.keys('\x1b');
+    await g.settle();
+    g.state.egg_recovered = true;
+    await g.keys('\x0f');
+    assert.match(g.screenText(), / Solved\./);
+    assert.doesNotMatch(g.screenText(), /Unsolved/);
+}));
+
 // ── Wizard mode (API.md, "Never random, never genocided, no bones") ──
 
 test('wizard ^G makes a module monster by its name', () => play('quarry', async (g) => {
