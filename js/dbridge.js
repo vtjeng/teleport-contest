@@ -31,7 +31,7 @@ import { BOULDER, IRON_CHAIN } from './objects.js';
 import { update_monster_region } from './region.js';
 import { deltrap, drown, lava_effects, t_at } from './trap.js';
 import { revive_nasty, spoteffects } from './hack.js';
-import { enexto, teleds } from './teleport.js';
+import { enexto, rloc_to_async, teleds } from './teleport.js';
 import {
     block_point,
     cansee,
@@ -739,16 +739,26 @@ async function do_entity(entity, state, env = {}) {
         }
     }
     if (relocates && !e_at(newx, newy, state)) {
+        const tail = entity.edata === state.mons[PM_LONG_WORM_TAIL];
         if (!is_u(entity, state)) {
-            remove_monster(entity.ex, entity.ey, state);
-            place_monster(entity.emon, newx, newy, state);
-            update_monster_region(entity.emon, state);
+            if (tail) {
+                // a tail segment stays put (emon is the worm's head)
+            } else if (entity.emon.wormno) {
+                // rloc_to() moves a worm's head and brings the tail
+                await rloc_to_async(entity.emon, newx, newy, { ...env, state });
+            } else {
+                remove_monster(entity.ex, entity.ey, state);
+                place_monster(entity.emon, newx, newy, state);
+                update_monster_region(entity.emon, state);
+            }
         } else {
             state.u.ux = newx;
             state.u.uy = newy;
         }
-        entity.ex = newx;
-        entity.ey = newy;
+        if (!tail) {
+            entity.ex = newx;
+            entity.ey = newy;
+        }
         inview = entityCanSee(entity, state);
     }
     if (is_db_wall(entity.ex, entity.ey, state)) {
