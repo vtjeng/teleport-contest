@@ -26,6 +26,12 @@
 // already in results.jsonl is skipped, so a stopped run resumes (and may
 // repeat a lua.jsonl row; readers keep the last row of each id). A worker
 // takes a whole group at a time, so each group's profiles hold only its games.
+//
+// Each game records from its own fresh copy of the install directory, without
+// the binary. The kit's scripts/record-session.mjs records in the directory
+// it is given, and recordings that share one overwrite each other's lock,
+// level, save and bones files, so four workers on one directory, or one game
+// after another that leaves a save behind, would record games C did not play.
 import {spawn} from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -58,6 +64,15 @@ if (fs.existsSync(resultsPath)) for (const l of fs.readFileSync(resultsPath, 'ut
     if (l) done.add(JSON.parse(l).id);
 const todo = jobs.filter(j => !done.has(j.id));
 const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'covrun-'));
+// NetHack ignores a NETHACKDIR longer than 128 bytes (nethack-c/README.md).
+const NETHACKDIR_MAX_LENGTH = 128;
+function privateInstall() {
+    const dir = fs.mkdtempSync(path.join(tmpRoot, 'i-'));
+    if (dir.length > NETHACKDIR_MAX_LENGTH)
+        throw new Error(`install copy path ${dir} is over ${NETHACKDIR_MAX_LENGTH} bytes; set TMPDIR to a shorter directory`);
+    fs.cpSync(GAMEDIR, dir, {recursive: true, filter: (src) => src !== path.join(GAMEDIR, 'nethack')});
+    return dir;
+}
 console.error(`${todo.length} of ${jobs.length} jobs to run, ${JOBS} workers`);
 
 // One NETHACK_LUACOV file (tools/instrumented-recorder/lcovline.c, struct lc_file):
@@ -96,10 +111,11 @@ function run(job, worker) {
         const luaDir = path.join(tmpRoot, `w${worker}-lua`);
         fs.rmSync(luaDir, {recursive: true, force: true});
         fs.mkdirSync(luaDir);
+        const install = privateInstall();
         const t0 = Date.now();
         const child = spawn(process.execPath, [`${REPO}/scripts/record-session.mjs`, job.path, out], {
             cwd: REPO,
-            env: {...process.env, NETHACK_BINARY: `${GAMEDIR}/nethack`, NETHACK_INSTALL: GAMEDIR,
+            env: {...process.env, NETHACK_BINARY: `${GAMEDIR}/nethack`, NETHACK_INSTALL: install,
                 LLVM_PROFILE_FILE: path.join(profDir, `w${worker}-%c%m.profraw`),
                 NETHACK_LUACOV: path.join(luaDir, '%p.luacov')},
             stdio: ['ignore', 'ignore', 'pipe'],
@@ -109,6 +125,7 @@ function run(job, worker) {
         const killer = setTimeout(() => child.kill('SIGKILL'), 15 * 60 * 1000);
         child.on('close', code => {
             clearTimeout(killer);
+            fs.rmSync(install, {recursive: true, force: true});
             const ms = Date.now() - t0;
             const row = {id: job.id, group: job.group, ms, code};
             let ran = false;

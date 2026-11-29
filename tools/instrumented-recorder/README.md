@@ -12,12 +12,17 @@ bash tools/instrumented-recorder/build.sh coverage|macfort|asan <out-dir>
 
 The build takes about 30 seconds on the development machine and about
 120 MB per variant. Put `<out-dir>` under `.cache/`, which Git ignores. The
-binary is `<out-dir>/install/games/lib/nethackdir/nethack`; record with it by
-passing that directory to `scripts/record-session.mjs`:
+binary is `<out-dir>/install/games/lib/nethackdir/nethack`. The kit's
+`scripts/record-session.mjs` records in the install directory it is given,
+so record each game from a fresh copy of that directory; games that share
+one overwrite each other's lock, level, save and bones files:
 
 ```sh
 G=<out-dir>/install/games/lib/nethackdir
-NETHACK_BINARY=$G/nethack NETHACK_INSTALL=$G node scripts/record-session.mjs <in> <out>
+I=$(mktemp -d /tmp/nh-XXXXXX)    # NetHack ignores a NETHACKDIR over 128 bytes
+rsync -a --exclude=/nethack "$G/" "$I/"
+NETHACK_BINARY=$G/nethack NETHACK_INSTALL=$I node scripts/record-session.mjs <in> <out>
+rm -rf "$I"
 ```
 
 ## How the build stays equal to the recorder
@@ -80,6 +85,9 @@ whose commit or patches differ from the checkout's.
   `seed2600-wizard-custom-binds` and `seed5002-wizard-coverage-pair`
   byte-for-byte as the plain recorder built by `nethack-c/build-recorder.sh`
   did.
+- The coverage build recorded the 33 sessions directly under `sessions/`
+  in fresh install copies; `tools/coverage-map/README.md`, "Phase II
+  status", compares the result with the plain recorder.
 - The macfort build ran the six player-name recipes of the Phase I
   calibration and two fixed sessions; `tools/overflow-sites/README.md` gives
   the result.

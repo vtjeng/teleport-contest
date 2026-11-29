@@ -29,13 +29,16 @@ measures which `js/` lines the tests and sessions run.
    node tools/coverage-map/covrun.mjs <run>/jobs.jsonl <run> --recorder .cache/instrumented/coverage
    ```
 
-   It writes one C profile per worker and group under `<run>/prof/`, one
-   Lua row per game to `<run>/lua.jsonl`, and a verdict per game to
-   `<run>/results.jsonl`: whether the new recording equals the input
-   (`match`) or equals it apart from the RNG log's caller annotations
+   Each game records from its own fresh copy of the install directory,
+   because the kit's `scripts/record-session.mjs` records in the directory
+   it is given. It writes one C profile per worker and group under
+   `<run>/prof/`, one Lua row per game to `<run>/lua.jsonl`, and a verdict
+   per game to `<run>/results.jsonl`: whether the new recording equals the
+   input (`match`) or equals it apart from the RNG log's caller annotations
    (`valueMatch`). A mismatch means the input came from another recorder
-   build, or is a recipe; the counts still describe the game C played.
-   A stopped run resumes where it left off.
+   build, is a recipe, or shows something that varies between recordings
+   (below); the counts still describe the game C played. A stopped run
+   resumes where it left off.
 
 4. Build the C map, rank its gaps and build the Lua map:
 
@@ -93,13 +96,18 @@ the counter and the listing disagree.
 
 ## Phase II status
 
-On 29 November 2026 the map was built for the 33 sessions directly under
-`sessions/`, with the Phase II source (`f08b2abe`). The run took 24 seconds;
-every game re-recorded differently from its committed file, because those
-files are Phase I recordings. `gameplay` covered 60,221 of 158,157 lines
-(38.1%), and the Lua map 5,585 of 10,340 executable lines (54.0%). These
-figures cover 33 games and are not comparable with Phase I's
-corpus figure.
+On 29 November 2026 the 33 sessions directly under `sessions/` were
+recorded with the plain Phase II recorder (`f08b2abe`), each in a fresh
+install copy, and those recordings were run through `covrun.mjs`; the run
+took 11 seconds. 30 of the 33 coverage recordings equalled the plain ones.
+Two differed by one step at the end of a segment that ends the game, a race
+in the kit recorder's final capture that also makes two plain recordings
+differ. `seed2200-wizard-quaff-zap-read` differed on one screen, which
+prints the recorder's temporary `HOME` in the options help; two plain
+recordings of it differ the same way. `gameplay` covered 62,094 of 158,157
+lines (39.3%), and the Lua map 5,587 of 10,340 executable lines (54.0%).
+These figures cover 33 games and are not comparable with Phase I's corpus
+figure. The 11 sessions in `sessions/holdout/` were left out.
 
 ## Kept out of this directory
 

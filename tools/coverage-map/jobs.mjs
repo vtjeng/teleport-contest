@@ -3,11 +3,12 @@
 //   node tools/coverage-map/jobs.mjs <dir-or-file>... > jobs.jsonl
 //
 // Each directory contributes the *.session.json files directly inside it, as
-// one group named after the directory's path (sessions/holdout becomes
-// sessions-holdout); a directory is not searched recursively. A file named on
-// the command line joins the group of its directory. Groups hold at most 100
-// games, so a large directory becomes <name>-1, <name>-2, and so on; the map
-// can then be rebuilt for one group at a time.
+// one group named after the directory's path from the current directory
+// (sessions/holdout becomes sessions-holdout), or after its own name when it
+// lies outside the current directory. A directory is not searched
+// recursively. A file named on the command line joins the group of its
+// directory. Groups hold at most 100 games, so a large directory becomes
+// <name>-1, <name>-2, and so on.
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -24,7 +25,8 @@ for (const arg of args) {
     const files = stat.isDirectory()
         ? fs.readdirSync(arg).filter((f) => f.endsWith('.session.json')).sort().map((f) => path.join(arg, f))
         : [arg];
-    const key = path.relative(process.cwd(), path.resolve(dir)) || '.';
+    const rel = path.relative(process.cwd(), path.resolve(dir));
+    const key = rel.startsWith('..') || path.isAbsolute(rel) ? path.basename(path.resolve(dir)) : rel || '.';
     byDir.set(key, [...(byDir.get(key) ?? []), ...files]);
 }
 for (const [dir, files] of byDir) {

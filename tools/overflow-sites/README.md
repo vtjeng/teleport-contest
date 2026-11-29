@@ -43,9 +43,10 @@ of 219 or more characters). Both sites are listed in `docs/testing.md`,
 "Known differences".
 
 On 29 November 2026 the same six recipes and two fixed sessions were swept
-with a macfort build of the Phase II source. The report listed one site,
-`strcpy` at `restore.c:1738` in `restore_menu()` (`dstlen=32 need=33`), in
-the 16-, 17- and 24-character recipes and in
-`sessions/seed0004-feeding-pony`. The 31-character recipe reported nothing;
-why it now differs, and why the fixed session reaches the saved-games menu,
-was not traced.
+with a macfort build of the Phase II source, each game in a fresh install
+copy. The report listed one site, `strcpy` at `restore.c:1738` in
+`restore_menu()` (`dstlen=32 need=33`), in the 16-, 17-, 24- and
+31-character recipes, the same four as in Phase I. A first sweep that let
+the four parallel games share one install directory reported the site in a
+fixed session and not in the 31-character recipe; the private copies
+removed both differences.

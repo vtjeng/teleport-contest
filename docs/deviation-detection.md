@@ -21,9 +21,21 @@ suite and Checkpoint workflow were being retargeted:
 Each entry's "Phase II" line says whether the technique works with the
 `f08b2abe` source and which command was run to find out. Unless its entry
 says otherwise, each committed check was run once in the `p2-catalogue`
-worktree on 29 November 2026, in a sparse checkout without `recordings/` or `challenges/`. The 44
-files under `sessions/` were still Phase I recordings then, so a replay
-result against them measures the port against the old C.
+worktree on 29 November 2026, in a sparse checkout without `recordings/`
+or `challenges/`. The 44 files under `sessions/` were still the Phase I
+recordings (`git diff --stat phase1-checkpoint -- sessions` printed
+nothing), so a replay result against them measures the port against the
+old C.
+
+The kit's `scripts/record-session.mjs` records in the install directory it
+is given, where the Phase I script made a private copy for each session.
+Recordings that run in parallel from one directory, or one after another
+when a game leaves a save behind, overwrite each other's lock, level, save
+and bones files and record games C did not play. A tool that records in
+parallel must give each recording its own copy, as `tools/synthetic/`,
+`tools/coverage-map/covrun.mjs` and `tools/overflow-sites/sweep.sh` do.
+`docs/testing.md`, "Private installs", still describes the Phase I
+script.
 
 ## Which technique to use
 
@@ -165,7 +177,8 @@ the C recorder adaptively, replaying the whole prefix for each action.
 **Status.** Manual.
 
 **Phase II.** `scripts/diff-fresh.test.mjs` and `scripts/scan-port.test.mjs`
-passed. A fresh case needs a recorder built with
+passed. These scripts and the `run-*.mjs` matrices were not checked for
+the shared-install problem above. A fresh case needs a recorder built with
 `bash nethack-c/build-recorder.sh`; that build succeeded.
 
 **Source.** Our own work.
@@ -184,6 +197,26 @@ each generator, bot and replay script tests.
 In Phase I, 98 admitted batches replayed in hosted Checkpoint.
 
 **Phase II.** Not checked here.
+
+**Source.** Our own work.
+
+### Failure tracker
+
+**Detects.** Nothing new by itself; it turns batch replays into a ranked
+list of distinct defects, so that one defect failing hundreds of games is
+counted once and a fixed defect that returns is seen.
+
+**How.** `.cache/lead/tracker/gen-failures.mjs` groups each batch's failing
+games by first mismatch with that batch's `tools/agg.mjs`, keeps a row per
+group across replays, and joins hand-kept status, fix and recording notes
+from `overrides.json`. The rows feed a dashboard artifact.
+
+**Status.** Uncommitted, and left in `.cache/`: it reads the Phase I batch
+results under `.cache/c-diff-b*/` and the batch list in its own
+`batches.json`. `tools/synthetic/agg.mjs` and `family-groups.mjs` (on
+`p2-synthetic`) do the grouping for new batches.
+
+**Phase II.** Not rerun; it needs Phase II batch results.
 
 **Source.** Our own work.
 
@@ -273,7 +306,10 @@ screen into kinds of host difference.
 **Status.** In CI (`macos-recordings.yml`); the sample comparison is
 manual.
 
-**Phase II.** Not run here. Phase II removed the Linux output profile
+**Phase II.** `scripts/compare-host-recordings.test.mjs` passed;
+`scripts/recipe-host.test.mjs` failed only because the sparse checkout has
+no `recordings/`. The workflows were not run. Phase II removed the Linux
+output profile
 (`nethack-c/host-profiles/`), and `phase2/README.md` lists five visible
 recording-build differences, so the known differences need measuring again.
 
@@ -299,7 +335,8 @@ or more characters), and the ASan build located a second one in
 **Status.** Manual (moved from `.cache/lead/fortify/` in this change).
 
 **Phase II.** Works. A macfort build of `f08b2abe` swept six name recipes
-and two sessions and reported `restore.c:1738` in four games.
+and two sessions, each game in a fresh install copy, and reported
+`restore.c:1738` in the same four name recipes as in Phase I.
 
 **Source.** Our own work.
 
@@ -320,7 +357,9 @@ a one-off.
 
 **Status.** In CI (the pinned results); the oracle runs are manual.
 
-**Phase II.** The pinned tests were not run here.
+**Phase II.** `scripts/posixregex.test.mjs` and
+`scripts/hacklib-qsort.test.mjs` passed. The judge's Phase II host was not
+checked.
 
 **Source.** Our own work.
 
@@ -556,8 +595,10 @@ call a reason, and the test fails on an unlisted call or a changed count.
 
 **Phase II.** Works: the script and its test passed.
 
-**Source.** "Seeing the Snakes" (rohitgandikota's `tools/unawaited.mjs`;
-daoa0601 used the type checker's `no-floating-promises`).
+**Source.** Our own work, built to find code that runs after
+`nh_terminate()`. "Seeing the Snakes" describes the same check by
+rohitgandikota (`tools/unawaited.mjs`) and daoa0601 (the type checker's
+`no-floating-promises`).
 
 ### Namespace members and strict typing
 
@@ -763,7 +804,7 @@ category for code judged input cannot reach.
 **Status.** Manual (moved from `.cache/lead/cov/` in this change).
 
 **Phase II.** Works. Built on `f08b2abe` for the 33 sessions directly under
-`sessions/`: 60,221 of 158,157 gameplay lines (38.1%), Lua 5,585 of 10,340
+`sessions/`: 62,094 of 158,157 gameplay lines (39.3%), Lua 5,587 of 10,340
 (54.0%). The category rules were audited against the Phase I source and
 need auditing again; the Phase I store and its incremental updater stay in
 `.cache/lead/cov/`.
