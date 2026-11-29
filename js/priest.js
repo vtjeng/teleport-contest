@@ -300,8 +300,8 @@ export async function ghod_hitsu(priest, rawEnv = {}) {
         break;
     }
 
-    const oldcurrwand = state.current_wand;
-    state.current_wand = null;
+    // leave current_wand alone: the bolt might destroy the wand being
+    // zapped, and dealloc_obj() then clears it so the zap code knows
     const oldbuzzer = state.gb.buzzer;
     state.gb.buzzer = 0;
     await buzz(
@@ -316,7 +316,6 @@ export async function ghod_hitsu(priest, rawEnv = {}) {
         rawEnv,
     );
     state.gb.buzzer = oldbuzzer;
-    state.current_wand = oldcurrwand;
     await exercise(A_WIS, false, state, rawEnv.random);
 }
 

@@ -25,6 +25,7 @@ import { G_UNIQ, LOW_PM, NUMMONS } from './monsters.js';
 import { the_unique_pm } from './objnam.js';
 import { verbalize } from './pline.js';
 import { RANDOM_TEXT_FILES } from './random_text_data.js';
+import { says } from './shk.js';
 import { coreRandom, rn2 } from './rng.js';
 import { init_rumors } from './rumors.js';
 import { ttyPline } from './tty_message.js';
@@ -287,7 +288,7 @@ export async function outrumor(truth, mechanism, state = game, rawEnv = {}) {
                 ? 'casually '
                 : (random(2) ? 'nonchalantly ' : ''));
         // C rumors.c:561 SetVoice(): empty macro with no sound library (include/sndprocs.h:193-197, 276).
-        await message(`True to her word, the Oracle ${adverb}says: `, state);
+        await message(`True to her word, the Oracle ${adverb}${says(state)}: `, state);
         await verbalize(line, state, { message });
         return;
     }

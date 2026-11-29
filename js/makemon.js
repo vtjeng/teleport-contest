@@ -710,7 +710,10 @@ export async function create_critters(cnt, mptr, neverask, state = game,
 // is gone; ghostly restoration alone suppresses a tally which cannot live.
 export function propagate(mndx, tally, ghostly, env = {}) {
     const state = generationState(env);
-    if (!Number.isInteger(mndx) || mndx < LOW_PM || mndx >= NUMMONS)
+    // An extension module's species follows the native ones
+    // (js/extension_api.js register_extension_content()).
+    if (!Number.isInteger(mndx) || mndx < LOW_PM
+        || (mndx >= NUMMONS && !state.mons[mndx]?.mod_id))
         throw new RangeError(`propagate: invalid monster index ${mndx}`);
 
     const monster = state.mons[mndx];
@@ -802,7 +805,8 @@ export function* newmonhp_steps(mon, mndx, env = {}) {
     const { random, state } = hitPointEnv(env);
     if (!mon || typeof mon !== 'object')
         throw new TypeError('newmonhp requires a monster instance');
-    if (!Number.isInteger(mndx) || mndx < LOW_PM || mndx >= NUMMONS)
+    if (!Number.isInteger(mndx) || mndx < LOW_PM
+        || (mndx >= NUMMONS && !state.mons[mndx]?.mod_id))
         throw new RangeError(`newmonhp: invalid monster index ${mndx}`);
 
     const ptr = state.mons[mndx];

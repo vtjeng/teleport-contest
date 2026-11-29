@@ -285,6 +285,7 @@ import { add_menu_heading, choose_classes_menu, getlin, select_menu } from './wi
 import { displayTtyTextWindow } from './tty_menu.js';
 import { choose_disco_sort } from './o_init.js';
 import { game } from './gstate.js';
+import { extension_listing, parse_mods_option } from './extensions.js';
 import { reset_glyphmap } from './display_glyphmap.js';
 import { initial_instance_globals } from './decl.js';
 import { signed_char } from './global.js';
@@ -1048,13 +1049,9 @@ function stripValueNegation(value) {
 // the source's "boolean" fallback too; CompOpt is the only type printed as
 // "compound".
 //
-// `using_alias` is a file static that options.c:503 clears at the top of every
-// parseoptions() call.  The comma recursion at :513-521 runs before the
-// level's own match loops, so the clear a level writes is overwritten by the
-// level nested inside it, and the alias loop at :592-612 is the only place
-// that raises the flag.  What survives is one flag per configuration-file
-// line: the rightmost element of the line raises it, and every element to the
-// left of that one inherits it whether or not it spelled an alias itself.
+// `using_alias` is a file static that options.c:522 clears after the comma
+// recursion, so each element of a line starts with it clear and only that
+// element's alias loop can raise it.
 //
 // The alias text is allopt[optidx].alias, the complained-about row's own, not
 // the spelling the statement used. optlist.h gives the race and gender rows
@@ -3230,6 +3227,7 @@ function textToKey(text) {
     if (value === '<enter>') return 10;
     if (value === '<space>') return 32;
     if (value === '<esc>') return 27;
+    if (value === '<del>') return 127; // key2txt() writes it for #saveoptions
     if (value[0] === '\\') return firstEscapedByte(value);
 
     let meta = false;
@@ -4154,11 +4152,9 @@ async function handler_whatis_filter(state, helpers) {
     return optn_ok;
 }
 
-// C ref: options.c can_set_perm_invent() (5488-5530).  This TTY build does
-// not advertise WC_PERM_INVENT, and TTY_PERM_INVENT is not compiled, so the
-// capability check is the only reachable arm.  Keep the mode update for a
-// window port that does advertise the capability; the compiled-out C arm that
-// creates WIN_INVEN has no JavaScript callee to invoke.
+// C ref: options.c can_set_perm_invent() (5499-5538).  This TTY build
+// advertises WC_PERM_INVENT (recorder patch 007) but does not compile
+// TTY_PERM_INVENT, so the C arm that creates WIN_INVEN is absent.
 export function can_set_perm_invent(state) {
     state.iflags ??= {};
     const old_perminv_mode = state.iflags.perminv_mode;
@@ -4260,7 +4256,8 @@ async function handler_versinfo(state, helpers) {
         items: [
             [1, 'n', 'version number'],
             [2, 'g', 'game name'],
-            [4, 'b', '(not applicable)'],
+            // NH_DEVEL_STATUS is not NH_STATUS_RELEASED.
+            [4, 'b', '(not available)'],
         ].map(([value, selector, text]) => ({
             value,
             selector,
@@ -4430,8 +4427,8 @@ export function disclosureCategoryItems(disclosureName, current) {
 
 async function handler_disclose(state, helpers) {
     const categoryItems = disclosure_names.map((name, index) => ({
-        text: `${name.padEnd(12)}[${state.flags.end_disclose[index]}`
-            + `${disclosure_options[index]}]`,
+        text: `${state.iflags.menu_tab_sep ? `${name}\t` : name.padEnd(12)}`
+            + `[${state.flags.end_disclose[index]}${disclosure_options[index]}]`,
         value: index + 1,
         selector: disclosure_options[index],
     }));
@@ -5056,8 +5053,8 @@ function optfn_perminv_mode(result, statement, negated) {
             return;
         }
         result.iflags.perminv_mode = mode;
-        // The C loop performs this write even for mode none/off.
-        result.iflags.perm_invent = true;
+        // "none" means perm_invent is off.
+        result.iflags.perm_invent = mode !== INVOPT_NONE;
     } else if (negated) {
         result.iflags.perminv_mode = INVOPT_NONE;
         result.iflags.perm_invent = false;
@@ -6133,9 +6130,19 @@ function applyOption(result, optionState, element, lineNumber, aliasState) {
         optionError(lineNumber, `unported prefix option '${statement}'`);
     }
     // phase2/extensions/API.md, "The `mods` option", is a host option that C
-    // NetHack lacks: it names the extension modules a game enables. This port
-    // installs no module yet, so every value leaves the game ordinary NetHack.
-    if (!name && parsedName === 'mods') return;
+    // NetHack lacks: it names the extension modules a game enables. It is
+    // read against the launch's listing (js/extensions.js), which exists
+    // before the .nethackrc is; a later `mods` replaces an earlier one, and
+    // js/jsmain.js applies the last. With no module configured the option
+    // has nothing to choose from and is ignored.
+    if (!name && parsedName === 'mods') {
+        const listing = extension_listing(game);
+        if (!listing.length) return;
+        const parsed = parse_mods_option(value, negated, listing);
+        for (const error of parsed.errors) configErrorAdd(result, error);
+        result.modsEnabled = parsed.enabled;
+        return;
+    }
     if (!name) {
         // options.c:687-689, the last arm of parseoptions().
         configErrorAdd(
@@ -6768,14 +6775,12 @@ export function parseNethackrc(rc, random = rn2) {
             // current element, so options on one line are processed right to
             // left. This makes the leftmost duplicate the final value.
             //
-            // The recursion also decides how far options.c:503's `using_alias`
-            // reaches: one line's worth, raised by any element and inherited by
-            // every element to its left.  complain_about_duplicate() above
-            // traces that.
             const aliasState = { usingAlias: false };
             for (let optionIndex = options.length - 1;
                 optionIndex >= 0; --optionIndex) {
                 const rawOption = options[optionIndex];
+                // options.c:522 resets it after the recursion.
+                aliasState.usingAlias = false;
                 // options.c:520-524 enforces this before stripping whitespace
                 // or invoking an option handler.  The recursion into the comma
                 // suffix has already run, so the other elements on the line
@@ -6961,11 +6966,14 @@ const WC2_OPTION_CAPABILITY = Object.freeze(new Map([
 ]));
 
 // C ref: win/tty/wintty.c tty_procs.wincap and .wincap2.  This build compiles
-// none of TTY_PERM_INVENT, MSDOS or WIN32CON, so wincap carries only the four
-// unconditional bits; SELECTSAVED and STATUS_HILITES are both defined in
-// config.h and NO_TERMS is not, so wincap2 carries every bit listed there.
-const TTY_WINCAP = Object.freeze(new Set([
+// neither MSDOS nor WIN32CON, so wincap carries the four unconditional bits
+// and WC_PERM_INVENT, which recorder patch 007 sets without TTY_PERM_INVENT
+// (perm_invent is listed and settable but draws no window); SELECTSAVED and
+// STATUS_HILITES are both defined in config.h and NO_TERMS is not, so
+// wincap2 carries every bit listed there.
+export const TTY_WINCAP = Object.freeze(new Set([
     'WC_COLOR', 'WC_HILITE_PET', 'WC_INVERSE', 'WC_EIGHT_BIT_IN',
+    'WC_PERM_INVENT',
 ]));
 const TTY_WINCAP2 = Object.freeze(new Set([
     'WC2_SELECTSAVED', 'WC2_HILITE_STATUS', 'WC2_HITPOINTBAR',

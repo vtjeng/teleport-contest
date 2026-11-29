@@ -71,6 +71,7 @@ import {
     MACE, MIRROR, ROBE, RUNESWORD, STATUE, TALLOW_CANDLE, WAX_CANDLE,
 } from './objects.js';
 import { coreRandom, rn2 } from './rng.js';
+import { selection_match } from './bigrm.js';
 import {
     selection_area, selection_new, selection_negate, ThemeroomSelection,
 } from './themerooms.js';
@@ -85,7 +86,6 @@ import {
     KNI_LOCA_FIXED_TRAPS, KNI_LOCA_LEVEL_MAP, KNI_LOCA_MONSTERS,
 } from './kni_loca_level_data.js';
 import { MON_GOAL_LEVEL_MAP } from './mon_goal_level_data.js';
-import { MON_LOCA_LEVEL_MAP } from './mon_loca_level_data.js';
 import { MON_STRT_LEVEL_MAP } from './mon_strt_level_data.js';
 import { ROG_GOAL_LEVEL_MAP, ROG_GOAL_MONSTERS } from './rog_goal_level_data.js';
 import { SAM_GOAL_LEVEL_MAP } from './sam_goal_level_data.js';
@@ -414,6 +414,14 @@ async function touFila(des) {
         await des.monster({ id: 'soldier', peaceful: 0 });
     await des.monster({ class: 'H', peaceful: 0 });
     await des.monster({ class: 'C', peaceful: 0 });
+    // Ankh-Morpork citizens
+    await des.monster({ id: 'dwarf', peaceful: 1 });
+    for (const id of ['dwarf', 'rock troll']) {
+        if (rn2(100) < 50) {
+            await des.monster({ id, peaceful: 1 });
+            await des.monster({ id, peaceful: 1 });
+        }
+    }
 }
 
 // C ref: dat/Bar-goal.lua. Map-based barbarian quest goal level: irregular
@@ -2773,13 +2781,20 @@ async function touStrt(des) {
     } });
     await des.object('chest', 64, 3);
     for (const coord of TOU_STRT_GUIDES) await des.monster('guide', ...coord);
-    await des.monster('watchman', 35, 8);
-    await des.monster('watchman', 36, 8);
+    await des.monster({ id: 'watchman', x: 35, y: 8, name: 'Sergeant Colon', female: 0 });
+    await des.monster({ id: 'watchman', x: 36, y: 8, name: 'Corporal Nobbs', female: 0 });
     await des.monster('giant eel', 62, 12);
     await des.monster('piranha', 47, 10);
     await des.monster('piranha', 29, 11);
     await des.monster('kraken', 34, 9);
     await des.monster('kraken', 37, 9);
+    await des.monster({ id: 'barbarian', peaceful: 1, name: 'Bravd', female: 0, keep_default_invent: false });
+    await des.monster({ id: 'rogue', peaceful: 1, name: 'the Weasel', female: 0, keep_default_invent: false });
+    await des.monster({ id: 'werewolf', peaceful: 1, name: 'Angua', female: 1 });
+    await des.monster({ id: 'rock troll', peaceful: 1, name: 'Detritus', female: 0 });
+    // the Brass Bridge is lined with statues of 'hippos'
+    for (const [x, y] of [[34, 8], [37, 8], [34, 10], [37, 10]])
+        await des.object({ id: 'statue', montype: 'wumpus', x, y, historic: 1, contents: 0 });
     for (let i = 0; i < 9; ++i) await des.trap();
 }
 
@@ -2852,6 +2867,19 @@ async function touLoca(des, state) {
     for (let i = 0; i < 16; ++i) await des.monster('giant spider');
     await des.monster('s');
     await des.monster('s');
+    // Selection of Discworld NPCs, each percent(10).
+    for (const [id, name, female, keep] of [
+        ['wizard', 'Rincewind', 0], ['barbarian', 'Cohen', 0],
+        ['barbarian', 'Hrun', 0], ['wizard', 'Ridcully', 0],
+        ['wizard', 'the Bursar', 0], ['cleric', 'Mightily Oats', 0],
+        ['watch captain', 'Vimes', 0, true], ['dwarf', 'Cheery', 1],
+        ['clay golem', 'Dorfl', 0], ['clay golem', 'Gladys', 1],
+    ]) {
+        if (rn2(100) < 10) {
+            await des.monster({ id, name, female, peaceful: 1,
+                ...(keep ? {} : { keep_default_invent: false }) });
+        }
+    }
 }
 
 // C ref: dat/Tou-goal.lua, whole program. The natural quest-level caller
@@ -3224,15 +3252,59 @@ async function rogStrt(des, state) {
         await des.monster({ id: 'chameleon', coord: streets.rndcoord(true), peaceful: 0 });
 }
 
+// dat/Mon-loca.lua formations: wu wei, and a second lava pattern.
+const MON_LOCA_FORMATIONS = [[
+    '......................xxxx',
+    '..L............L...L....xx',
+    '..LLLLLLLLL.....L..L.....x',
+    '.L.L.L.L.L....LLLLLLLLL..x',
+    '...L.L.L.L........L...L...',
+    '.LLLLLLLLLLL.....LLLLLLL..',
+    '...L.L.L.L.......L.....L..',
+    '...L.L.L.L......LLLLLLLLL.',
+    '..LLLLLLLLL....L........L.',
+    '..............L.L.L.L.L.L.',
+    '..L.L..L..L.....L.L.L...L.',
+    '.L...L..L..L...L..L....LL.',
+    '..........................',
+], [
+    '..........................',
+    '.LLLLL.L...........LLLLL..',
+    '...L...LLLLL.......L......',
+    '...L...L..L....LLLLLLLLLL.',
+    '..L..L.L..L....L...L....L.',
+    '.LLLL.L.L.L....L.LLLLLL...',
+    '...L....L.L....L...L...L..',
+    '...L.....L.....L...LLLL...',
+    '.LLLLL...L.....L.L.L.L.L..',
+    '...L....L.L....L.LLL.LLL..',
+    '...LLL..L.L...L....L.L....',
+    '.LLL...L...L..L.LLLLLLLLL.',
+    '..........................',
+]];
+
 // dat/Mon-loca.lua: whole Monk quest locate program, in source order.
 async function monLoca(des, state) {
-    await des.level_init({ style: 'solidfill', fg: ' ' });
-    await des.level_flags('mazelevel');
-    await des.map(MON_LOCA_LEVEL_MAP);
-    await des.region(selection_area(0, 0, 75, 20), 'lit');
+    await des.level_init({ style: 'mines', fg: '.', smoothed: true, joined: true, lit: 1, walled: true });
+    await des.level_flags('mazelevel', 'noflip');
+    const floor = selection_match('.', state).grow();
+    await des.terrain({ selection: floor, typ: '.', lit: 1 });
+    // selection.rect(00,00,78,20): the border of the Lua-relative frame,
+    // which starts at map column one.
+    const border = new ThemeroomSelection(null, true);
+    for (let x = 1; x <= 79; ++x) border.set(x, 0).set(x, 20);
+    for (let y = 0; y <= 20; ++y) border.set(1, y).set(79, y);
+    await des.terrain({ selection: border, typ: ' ' });
+    await des.region(selection_area(0, 0, 78, 20), 'lit');
+    await des.non_diggable(selection_area(0, 0, 75, 20));
+    await des.map({ halign: 'center', valign: 'center',
+        map: MON_LOCA_FORMATIONS[rn2(MON_LOCA_FORMATIONS.length)].join('\n'), lit: 1,
+        contents() {} });
+    if (rn2(100) < 75)
+        await des.replace_terrain({ selection: selection_negate(), fromterrain: 'L', toterrain: 'P' });
+    await des.wallify();
     await des.stair('up');
     await des.stair('down');
-    await des.non_diggable(selection_area(0, 0, 75, 20));
     for (let i = 0; i < 15; ++i) await des.object();
     const tinplace = selection_negate().filter_mapchar(ROOM);
     const tinloc = tinplace.rndcoord(false, rn2, { x: des.frame.xstart, y: des.frame.ystart });

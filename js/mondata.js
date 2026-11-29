@@ -1032,7 +1032,7 @@ function asciiIndexOf(value, needle) {
 }
 
 function initializedMonsterNameCatalog(state, operation) {
-    if (!Array.isArray(state?.mons) || state.mons.length !== M.NUMMONS + 1)
+    if (!Array.isArray(state?.mons) || state.mons.length < M.NUMMONS + 1)
         throw new Error(`${operation} requires monst_globals_init()`);
     for (let index = M.LOW_PM; index < M.NUMMONS; ++index) {
         const names = state.mons[index]?.pmnames;
@@ -1457,7 +1457,7 @@ export function undead_to_corpse(mndx) {
 }
 
 function initializedMonster(state, mnum, operation) {
-    if (!Array.isArray(state?.mons) || state.mons.length !== M.NUMMONS + 1)
+    if (!Array.isArray(state?.mons) || state.mons.length < M.NUMMONS + 1)
         throw new Error(`${operation} requires monst_globals_init()`);
     const monster = state.mons[mnum];
     if (!monster || !Number.isInteger(monster.mflags1))
@@ -1500,7 +1500,9 @@ export function dead_species(m_idx, egg = false, env = {}) {
 
     const state = env.state ?? game;
     const mvitals = state?.svm?.mvitals;
-    if (!Array.isArray(mvitals) || mvitals.length !== M.NUMMONS)
+    // Extension module species' rows follow the native ones
+    // (js/extension_api.js register_extension_content()).
+    if (!Array.isArray(mvitals) || mvitals.length < M.NUMMONS)
         throw new Error('dead_species requires initialized mvitals');
 
     const alt_idx = egg ? big_to_little(m_idx) : m_idx;

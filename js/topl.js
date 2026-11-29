@@ -720,7 +720,10 @@ async function clearMessageWindow(state) {
 //
 // `def` is unread on the unrestricted arm; C names it because clean_up is
 // shared, and on the restricted arm quitchars and Escape resolve to it.
-export async function tty_yn_function(query, resp, def, state = game) {
+// `selector`, when given, is phase2/extensions/API.md's "Game extensions"
+// selector (js/extensions.js extension_selector()): a `?` answering the
+// prompt opens it, and once it closes the prompt reads its answer again.
+export async function tty_yn_function(query, resp, def, state = game, selector = null) {
     await emitQueuedNotices(state);
     const { readchar, key2txt } = await import('./cmd.js');
     const display = state.nhDisplay;
@@ -812,6 +815,10 @@ export async function tty_yn_function(query, resp, def, state = game) {
     let ynNumberText = ''; /* "%ld" of yn_number at clean_up */
     if (resp === null) {
         q = await readchar(state);
+        while (q === 0x3F && selector) {
+            await selector(state);
+            q = await readchar(state);
+        }
     } else {
         do { /* loop until we get valid input */
             q = await readchar(state);

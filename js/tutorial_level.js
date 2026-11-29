@@ -512,6 +512,11 @@ export async function loadTutorialLevel(des, state) {
         text: "Can't get through?  You're carrying too much.",
         degrade: false,
     });
+    await des.engraving({
+        coord: [70, 13], type: 'burn',
+        text: `Drop multiple items with '${tutKey('droptype')}'`,
+        degrade: false,
+    });
     await des.object({ id: BOULDER, coord: [71, 16] });
     await des.object({ id: BOULDER, coord: [72, 16] });
     await des.object({ id: BOULDER, coord: [73, 16] });

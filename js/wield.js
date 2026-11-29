@@ -31,6 +31,7 @@ import {
     W_ARMOR,
     W_SADDLE,
     W_WEP,
+    MS_ANIMAL,
 } from './const.js';
 import {
     ART_MAGICBANE,
@@ -65,6 +66,7 @@ import {
     nohands,
     touch_petrifies,
     verysmall,
+    mhis,
 } from './mondata.js';
 import {
     ammo_and_launcher,
@@ -125,7 +127,7 @@ import {
     WORM_TOOTH,
 } from './objects.js';
 import { discover_object } from './o_init.js';
-import { alter_cost, inside_shop, shop_keeper } from './shk.js';
+import { alter_cost, inside_shop, says, shop_keeper } from './shk.js';
 import { shkname } from './shknam.js';
 import { arti_light_description } from './light.js';
 import { begin_burn, end_burn } from './timeout.js';
@@ -145,7 +147,7 @@ import {
     setworn,
 } from './worn.js';
 import {
-    Blind, Glib, Hallucination, Stone_resistance,
+    Blind, Deaf, Glib, Hallucination, Stone_resistance,
 } from './youprop.js';
 
 // C ref: wield.c setuwep() (100-137). Slot changes and status invalidation
@@ -657,8 +659,10 @@ export async function ready_weapon(wep, state = game) {
         if (wep.unpaid) {
             const this_shkp = shop_keeper(inside_shop(state.u.ux, state.u.uy, state), state);
             if (this_shkp) {
-                await ttyPline(
-                    `${shkname(this_shkp, state)} says "You be careful with my ${xnameFresh(wep, state)}!"`, state,
+                // msound stands in for muteshk()
+                await ttyPline(!Deaf(state.u) && this_shkp.data.msound > MS_ANIMAL
+                    ? `${shkname(this_shkp, state)} ${says(state)} "You be careful with my ${xnameFresh(wep, state)}!"`
+                    : `${shkname(this_shkp, state)} looks apprehensive about your wielding ${mhis(this_shkp, { state })} ${xnameFresh(wep, state)}.`, state,
                 );
             }
         }

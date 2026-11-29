@@ -1,22 +1,19 @@
-// Prepare the C headers the recorder build compiles against, for scripts that
-// run the real C compiler over NetHack's source.
+// Prepare the C sources the recorder build compiles, for scripts that run the
+// real C compiler over NetHack's source or read its tables.
 //
 // nethack-c/build-recorder.sh compiles with CFLAGS=-I../include and no other
-// game defines, after applying nethack-c/patches/*.patch and, on Linux,
-// nethack-c/host-profiles/linux-macos-output.patch. This module copies
-// nethack-c/upstream/include into a temporary directory and applies the
-// include/ hunks of the same patches in the same order, so a configuration
-// macro that a patch changes (for example REPRODUCIBLE_BUILD in config.h) has
-// the recorder's value.
+// game defines, after applying nethack-c/patches/*.patch. This module copies
+// nethack-c/upstream/include, and any other paths a caller names, into a
+// temporary directory and applies the same patches' hunks for those paths in
+// the same order, so a macro or table row that a patch changes (for example
+// REPRODUCIBLE_BUILD in config.h, or patch 007's undo option and #undo row)
+// has the recorder's value.
 //
-// The top-level Makefile generates include/nhlua.h, which includes Lua's own
-// headers from lib/lua-*/; the submodule ships neither. The stub written here
-// declares only the Lua types that NetHack's headers name. It is enough for the
-// preprocessor and for constant expressions, which never depend on Lua; code
-// that calls the Lua API does not compile against it.
+// include/nhlua.h includes Lua's own headers, which the pinned source ships
+// under nhlua/lua/src; they are copied beside the patched headers.
 
 import { spawnSync } from 'node:child_process';
-import { cpSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -25,27 +22,7 @@ export const PROJECT_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..
 export const UPSTREAM_ROOT = join(PROJECT_ROOT, 'nethack-c', 'upstream');
 
 const PATCH_DIR = join(PROJECT_ROOT, 'nethack-c', 'patches');
-const HOST_PROFILE = join(PROJECT_ROOT, 'nethack-c', 'host-profiles', 'linux-macos-output.patch');
-
-const NHLUA_STUB = `/* nhlua.h - stub written by scripts/recorder-headers.mjs; the real file
-   includes Lua's headers, which the submodule does not ship. */
-typedef struct lua_State lua_State;
-typedef long long lua_Integer;
-typedef double lua_Number;
-typedef struct luaL_Reg luaL_Reg;
-typedef int (*lua_CFunction)(lua_State *);
-/* Lua 5.4.8's version macros (lib/lua-5.4.8/src/lua.h), which build-recorder.sh
-   builds against. nhlua.c tests them in #if: without LUA_VERSION_RELEASE_NUM
-   it turns NHL_SANDBOX off, and with it the sandbox code the recorder runs. */
-#define LUA_VERSION_MAJOR "5"
-#define LUA_VERSION_MINOR "4"
-#define LUA_VERSION_RELEASE "8"
-#define LUA_VERSION_NUM 504
-#define LUA_VERSION_RELEASE_NUM (LUA_VERSION_NUM * 100 + 8)
-#define LUA_VERSION "Lua " LUA_VERSION_MAJOR "." LUA_VERSION_MINOR
-#define LUA_RELEASE LUA_VERSION "." LUA_VERSION_RELEASE
-#define LUA_COPYRIGHT LUA_RELEASE "  Copyright (C) 1994-2025 Lua.org, PUC-Rio"
-`;
+const LUA_SOURCE = join(UPSTREAM_ROOT, 'nhlua', 'lua', 'src');
 
 // The recorder is built with clang (build-recorder.sh requires it for its
 // argument-evaluation order). Prefer it; any C11 compiler handles the
@@ -73,12 +50,17 @@ function git(cwd, args) {
         throw new Error(`git ${args.join(' ')} failed in ${cwd}:\n${result.stderr}`);
 }
 
-// Returns { dir, includeDir, cleanup }. includeDir holds the patched headers
-// and the nhlua.h stub.
-export function prepareRecorderIncludes() {
-    const dir = mkdtempSync(join(tmpdir(), 'recorder-headers-'));
+// Returns { dir, includeDir, cleanup }. dir holds include/ and each of
+// extraPaths (relative to nethack-c/upstream) with the recorder patches
+// applied; includeDir also holds Lua's headers.
+export function prepareRecorderSource(extraPaths = []) {
+    const dir = mkdtempSync(join(tmpdir(), 'recorder-source-'));
     const includeDir = join(dir, 'include');
-    cpSync(join(UPSTREAM_ROOT, 'include'), includeDir, { recursive: true });
+    const paths = ['include', ...extraPaths];
+    for (const path of paths) {
+        mkdirSync(dirname(join(dir, path)), { recursive: true });
+        cpSync(join(UPSTREAM_ROOT, path), join(dir, path), { recursive: true });
+    }
     // build-recorder.sh commits a baseline before `git apply --recount`;
     // without an index, git apply can skip a hunk whose counts are off.
     git(dir, ['init', '-q']);
@@ -89,13 +71,18 @@ export function prepareRecorderIncludes() {
         .filter((name) => name.endsWith('.patch'))
         .sort()
         .map((name) => join(PATCH_DIR, name));
-    patches.push(HOST_PROFILE);
+    const includes = paths.map((path) => `--include=${path === 'include' ? 'include/*' : path}`);
     for (const patch of patches)
-        git(dir, ['apply', '--recount', '--include=include/*', patch]);
-    writeFileSync(join(includeDir, 'nhlua.h'), NHLUA_STUB);
+        git(dir, ['apply', '--recount', ...includes, patch]);
+    for (const header of readdirSync(LUA_SOURCE).filter((name) => name.endsWith('.h')))
+        cpSync(join(LUA_SOURCE, header), join(includeDir, header));
     return {
         dir,
         includeDir,
         cleanup: () => rmSync(dir, { recursive: true, force: true }),
     };
+}
+
+export function prepareRecorderIncludes() {
+    return prepareRecorderSource();
 }

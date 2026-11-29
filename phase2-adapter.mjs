@@ -7,9 +7,11 @@
 //   for (const key of keys) observation = await session.step(key);
 //   await session.close();
 //
-// This version plays ordinary NetHack and exports Livesnap saves
-// (js/livesnap.js). Livesnap import, undo and redo, and extension modules
-// are later work; each refuses with an error that says so.
+// Extension modules in config.jsModules are listed and checked here
+// (js/extensions.js list_extension_modules()) and loaded by the game once
+// its selection is final. session.exportLivesnap() writes a Livesnap save
+// (js/livesnap.js). Livesnap import and undo and redo are later work; each
+// refuses with an error that says so.
 //
 // How a game is stepped one key at a time
 // ---------------------------------------
@@ -53,6 +55,7 @@ import { GameDisplay } from './js/game_display.js';
 import { getRngLog, isTerminated } from './js/rng.js';
 import { moveloop_core } from './js/allmain.js';
 import { nomux_get_cursor } from './js/tty_rawprint.js';
+import { list_extension_modules } from './js/extensions.js';
 import { exportLivesnap } from './js/livesnap.js';
 
 const ROWS = 24;
@@ -171,10 +174,10 @@ function checkConfig(config) {
         throw new TypeError('config.tzOffset must be an integer number of minutes');
     if (typeof nethackrc !== 'string')
         throw new TypeError('config.nethackrc must be a string');
-    if (Array.isArray(config.jsModules) && config.jsModules.length) {
-        throw new Error('Extension modules (config.jsModules) are not '
-            + 'implemented in this adapter yet');
-    }
+    // phase2/extensions/API.md, "Module identity and loading": a module
+    // whose record or module.json breaks a rule is refused before
+    // character creation, so no game starts with it.
+    return list_extension_modules(config.jsModules);
 }
 
 // ── Session ──
@@ -206,7 +209,7 @@ class Phase2Session {
     // here for local diagnosis.
     segmentError = null;
 
-    constructor(config, storage) {
+    constructor(config, storage, extensionListing) {
         this.#config = config;
         this.#display = new GameDisplay(null);
         // A pending read is the boundary the caller is waiting for. Returning
@@ -244,6 +247,7 @@ class Phase2Session {
             unixUsername: config.unix_username ?? '',
             configfilePath: config.configfile_path ?? DEFAULT_CONFIGFILE_PATH,
             storage: storage ?? null,
+            extensionListing,
         });
         this.#nh._pendingDisplay = this.#display;
     }
@@ -383,8 +387,8 @@ class Phase2Session {
     }
 
     static async create(config, storage) {
-        checkConfig(config);
-        const session = new Phase2Session(config, storage);
+        const extensionListing = checkConfig(config);
+        const session = new Phase2Session(config, storage, extensionListing);
         liveSession = session;
         const observation = await session.start();
         return { session, observation };

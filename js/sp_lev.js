@@ -3,6 +3,7 @@
 // corridor and trap creation, map fragments, and level fills. Object
 // creation is in sp_lev_object.js; create_monster() is in themeroom_fill.js
 // and the get_location() family in room_coordinates.js.
+import { extension_level_builder, run_extension_builder } from './extensions.js';
 import { game } from './gstate.js';
 import { isok } from './cmd_isok.js';
 import {
@@ -979,6 +980,11 @@ export function mapfrag_fromstr(str) {
         tmps = s1 >= 0 ? s1 : null;
         mf.hei++;
     }
+    // pad short rows with spaces so mapfrag_get() can find every row
+    // at y * (wid + 1)
+    const rows = mf.data.split('\n');
+    if (mf.data.endsWith('\n')) rows.pop();
+    mf.data = rows.map((row) => `${row.padEnd(mf.wid)}\n`).join('');
     return mf;
 }
 
@@ -1727,7 +1733,11 @@ export async function load_special(name, state, callerEnv = null) {
     const lua = { align, nud };
     const specialLevelApi = createSpecialLevelApi(state, lua);
     if (callerEnv) callerEnv.frame = specialLevelApi.frame;
-    const loaded = await nhl_loadlua(lua, name, state);
+    // An enabled extension module's builder runs where the level's .lua
+    // program would (phase2/extensions/API.md, "The first visit to a
+    // level"): no file is opened for it.
+    const builder = extension_level_builder(name, state);
+    const loaded = builder ? { kind: 'level' } : await nhl_loadlua(lua, name, state);
     state.specialLevelAlign = lua.align;
     // A library file's top level leaves the coder as create_des_coder()
     // made it, and load_special() post-processes the current level as it is.
@@ -1735,8 +1745,10 @@ export async function load_special(name, state, callerEnv = null) {
     // nhl_loadlua() runs it in a protected call, and a Lua error prints
     // impossible() and fails the load.
     if (!loaded || (loaded.kind === 'level'
-        && await nhl_pcall_handle(lua, () => runLevelLoader(name, loaded.file,
-            lua, specialLevelApi, state), name, state))) {
+        && await nhl_pcall_handle(lua, () => (builder
+            ? run_extension_builder(builder, specialLevelApi, state)
+            : runLevelLoader(name, loaded.file, lua, specialLevelApi, state)),
+        name, state))) {
         state.gc.coder = null; // C: give_up: Free(gc.coder)
         return false;
     }
@@ -1942,7 +1954,9 @@ export function find_montype(s, env, parsedGender = NEUTRAL) {
         i = s;
         mgend = parsedGender;
     }
-    if (i >= LOW_PM && i < NUMMONS) {
+    // An extension module's type follows the native ones
+    // (js/extension_api.js register_extension_content()).
+    if (i >= LOW_PM && (i < NUMMONS || state.mons[i]?.mod_id)) {
         const ptr = state.mons[i];
         if (is_male(ptr) || is_female(ptr))
             mgend = is_female(ptr) ? FEMALE : MALE;
@@ -4568,9 +4582,13 @@ export function createSpecialLevelApi(state, lua) {
                     } else {
                         for (let i = LOW_PM; i < NUMMONS; ++i) {
                             const names = state.mons[i].pmnames;
-                            if ([names[NEUTRAL], names[MALE], names[FEMALE]]
-                                .some(name => name != null && lcase(name) === token)) {
+                            // A gendered name also sets that gender's flag.
+                            const g = [NEUTRAL, MALE, FEMALE].find(
+                                (n) => names[n] != null && lcase(names[n]) === token);
+                            if (g != null) {
                                 species = state.mons[i];
+                                if (g === MALE) spec = { ...spec, male: true };
+                                if (g === FEMALE) spec = { ...spec, female: true };
                                 break;
                             }
                         }

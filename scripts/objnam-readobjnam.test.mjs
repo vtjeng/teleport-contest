@@ -38,6 +38,7 @@ import {
     AMULET_OF_ESP,
     AMULET_OF_GUARDING,
     AMULET_VERSUS_POISON,
+    AMULET_OF_FLYING,
     ARMOR_CLASS,
     ARROW,
     BAG_OF_HOLDING,
@@ -116,12 +117,17 @@ import {
     RING_CLASS,
     RING_MAIL,
     RIN_INCREASE_ACCURACY,
+    RIN_GAIN_CONSTITUTION,
+    RIN_GAIN_STRENGTH,
+    RIN_INCREASE_DAMAGE,
     RIN_PROTECTION_FROM_SHAPE_CHAN,
     ROCK,
     SACK,
     SCALE_MAIL,
     SCROLL_CLASS,
     SCR_CHARGING,
+    SCR_IDENTIFY,
+    SPE_IDENTIFY,
     SCR_BLANK_PAPER,
     SCR_MAGIC_MAPPING,
     SCR_MAIL,
@@ -354,7 +360,7 @@ test('o_ranges carries the nineteen wishable subranges', () => {
 // table with wishymatch() and takes the first hit, so a missing row loses a
 // spelling and a reordered one can answer with the wrong type: "grappling
 // iron", "grapnel" and "grapple" all sit behind the shorter "hook".
-test('spellings carries the forty-six alternate spellings', () => {
+test('spellings carries the fifty-two alternate spellings', () => {
     assert.deepEqual(spellings, [
         ['pickax', PICK_AXE],
         ['whip', BULLWHIP],
@@ -366,6 +372,7 @@ test('spellings carries the forty-six alternate spellings', () => {
         ['iron ball', HEAVY_IRON_BALL],
         ['lantern', BRASS_LANTERN],
         ['mattock', DWARVISH_MATTOCK],
+        ['amulet of flight', AMULET_OF_FLYING],
         ['amulet of poison resistance', AMULET_VERSUS_POISON],
         ['amulet of protection', AMULET_OF_GUARDING],
         ['amulet of telepathy', AMULET_OF_ESP],
@@ -376,6 +383,8 @@ test('spellings carries the forty-six alternate spellings', () => {
         ['silver shield', SHIELD_OF_REFLECTION],
         ['potion of sleep', POT_SLEEPING],
         ['scroll of recharging', SCR_CHARGING],
+        ['scroll of identification', SCR_IDENTIFY],
+        ['spellbook of identification', SPE_IDENTIFY],
         ['recharging', SCR_CHARGING],
         ['stone', ROCK],
         ['camera', EXPENSIVE_CAMERA],
@@ -397,6 +406,9 @@ test('spellings carries the forty-six alternate spellings', () => {
         ['grapple', GRAPPLING_HOOK],
         ['protection from shape shifters', RIN_PROTECTION_FROM_SHAPE_CHAN],
         ['accuracy', RIN_INCREASE_ACCURACY],
+        ['ring of constitution', RIN_GAIN_CONSTITUTION],
+        ['ring of strength', RIN_GAIN_STRENGTH],
+        ['ring of damage', RIN_INCREASE_DAMAGE],
         ['box', LARGE_BOX],
         ['luck stone', LUCKSTONE],
         ['load stone', LOADSTONE],

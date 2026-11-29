@@ -23,10 +23,12 @@
 //               digest covers every observation, so a run with --export and
 //               one without must print the same digests: exporting must not
 //               change play.
-//   --example   Instead, play the first, ordinary-NetHack game of
-//               phase2/example/session.json and compare its observations
-//               with the start of the example's reference screens and PRNG
-//               calls. phase2/run-example.mjs stops at that game's Livesnap
+//   --example   Instead, play the two new games of
+//               phase2/example/session.json, the ordinary one and the
+//               Quendor one up to its first undo key, and compare their
+//               observations with the example's reference screens,
+//               animation frames and PRNG calls (checkExample()).
+//               phase2/run-example.mjs stops at the first game's Livesnap
 //               export, before it compares anything.
 //
 // Each directory is listed directly, not recursively, for *.session.json
@@ -483,27 +485,94 @@ async function replaySession(path, options) {
     };
 }
 
-// The worked example's first game against the start of its reference.
+// A kit module named by its directory (`source`), as phase2/run-example.mjs
+// and the judge pass it: module.json and every .mjs file, read verbatim.
+function kitModule({ id, entry, source }) {
+    const root = new URL(`../phase2/${source}`, import.meta.url);
+    const files = {};
+    const walk = (url, prefix) => {
+        for (const item of readdirSync(url, { withFileTypes: true })
+            .sort((a, b) => a.name.localeCompare(b.name))) {
+            const rel = `${prefix}${item.name}`;
+            if (item.isDirectory()) walk(new URL(`${item.name}/`, url), `${rel}/`);
+            else if (item.name.endsWith('.mjs') || rel === 'module.json')
+                files[rel] = readFileSync(new URL(item.name, url), 'utf8');
+        }
+    };
+    walk(root, '');
+    return { id, entry, files };
+}
+
+// Play one game of the worked example through the adapter and compare its
+// observations with the reference from screen `screenAt` and PRNG call
+// `rngAt` on. The reference is flat across the example's four segments, so
+// those offsets locate the game in it.
+async function checkExampleGame(label, segment, keys, screenAt, rngAt, reference) {
+    const config = segment.config.jsModules
+        ? { ...segment.config, jsModules: segment.config.jsModules.map(kitModule) }
+        : segment.config;
+    const { session, observation } = await createSession(
+        config, { storage: memoryStorage() });
+    const observations = [observation];
+    for (const key of keys) {
+        if (observations.at(-1).phase === 'terminal') break;
+        observations.push(await session.step(key));
+    }
+    const error = session.segmentError;
+    await session.close();
+    let screens = 0;
+    let matched = 0;
+    let firstMiss = null;
+    let frames = 0;
+    let framesMatched = 0;
+    let at = screenAt;
+    observations.forEach((o, step) => {
+        for (const frame of o.animationFrames) {
+            frames++;
+            if (strictScreensEqual(frame, reference.screens[at])) framesMatched++;
+            at++;
+        }
+        screens++;
+        if (strictScreensEqual(o.screen, reference.screens[at])) matched++;
+        else if (firstMiss === null) firstMiss = { step, screen: at };
+        at++;
+    });
+    const rng = observations.flatMap((o) => o.rng);
+    let same = 0;
+    while (same < rng.length && rng[same] === reference.rng[rngAt + same]) same++;
+    console.log(`  example ${label}: screens ${matched}/${screens} and animation `
+        + `frames ${framesMatched}/${frames} equal to reference.screens[${screenAt}..${at - 1}]; `
+        + `PRNG ${same}/${rng.length} equal to reference.rng from ${rngAt}`
+        + (firstMiss ? `; first different screen: after key ${firstMiss.step} `
+            + `(reference.screens[${firstMiss.screen}])` : '')
+        + (error ? `; engine error: ${error.message}` : ''));
+    if (same < rng.length) {
+        console.log(`    PRNG call ${same}: got ${rng[same]}, `
+            + `reference ${reference.rng[rngAt + same]}`);
+    }
+}
+
+// The worked example's two new games against the reference: the first,
+// ordinary game up to its Livesnap export, and the second, Quendor game up
+// to its first undo key (^Z), since undo and Livesnap are not this port's
+// yet. The first game's 7 observations are reference.screens[0..6] and its
+// calls the first 2845 of reference.rng; the import segment after it
+// (screens 7..10) cannot be replayed yet, so the Quendor game's offsets,
+// screen 11 and call 2907, are where its startup appears in the reference
+// (the seed-2026 startup calls begin again there).
 async function checkExample() {
     const example = JSON.parse(readFileSync(
         new URL('../phase2/example/session.json', import.meta.url), 'utf8'));
-    const [game] = example.segments;
-    const { session, observation } = await createSession(
-        game.config, { storage: memoryStorage() });
-    const observations = [observation];
-    for (const key of game.keys) observations.push(await session.step(key));
-    await session.close();
-    const screens = observations.flatMap(
-        (o) => [...o.animationFrames, o.screen]);
-    const matched = screens.filter((screen, i) => strictScreensEqual(
-        screen, example.reference.screens[i])).length;
-    const rng = observations.flatMap((o) => o.rng);
-    let same = 0;
-    while (same < rng.length && rng[same] === example.reference.rng[same]) same++;
-    console.log(`  example game 1: screens ${matched}/${screens.length} `
-        + `equal to reference.screens[0..${screens.length - 1}]; `
-        + `PRNG ${same}/${rng.length} equal to the start of reference.rng; `
-        + `phases ${observations.map((o) => o.phase).join(' ')}`);
+    const [first, , second] = example.segments;
+    await checkExampleGame('game 1', first, first.keys, 0, 0, example.reference);
+    const undo = second.keys.indexOf('\x1a');
+    await checkExampleGame('game 2 (Quendor)', second, second.keys.slice(0, undo),
+        11, 2907, example.reference);
+    // The judge runs games one after another in one process, which keeps
+    // the imported module instances (js/extensions.js), so the Quendor game
+    // must play the same the second time.
+    await checkExampleGame('game 2 again', second, second.keys.slice(0, undo),
+        11, 2907, example.reference);
 }
 
 async function main() {

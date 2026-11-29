@@ -555,6 +555,8 @@ export function set_uasmon(state = game) {
 
     // we can reset this now
     state.gw ??= {};
+    // note_uasmon_install(): each installed hero form gets a new serial.
+    state.uasmon_generation = (state.uasmon_generation ?? 0) + 1;
     state.gw.were_changes = 0;
 }
 
@@ -684,6 +686,7 @@ async function break_armor(state, rawEnv = {}) {
     const env = { ...rawEnv, state, random, message };
     let otmp;
     const uptr = state.youmonst.data;
+    const my_generation = state.uasmon_generation;
     const {
         Armor_gone, Blindf_off, Boots_off, Cloak_off, Gloves_off, Helmet_off,
         Shield_off, Shirt_off, cancel_don, donning, setwornEnv,
@@ -818,6 +821,8 @@ async function break_armor(state, rawEnv = {}) {
             await Gloves_off(state, env);
             await dropp(otmp, state);
         }
+        // drop_weapon() can end invoked levitation and revert the form.
+        if (state.uasmon_generation !== my_generation) return;
         if ((otmp = state.uarms) != null) {
             await message('You can no longer hold your shield!', state, env);
             Shield_off(state);
@@ -834,6 +839,7 @@ async function break_armor(state, rawEnv = {}) {
             await dropp(otmp, state);
         }
     }
+    if (state.uasmon_generation !== my_generation) return;
     if (nohands(uptr) || verysmall(uptr)
         || slithy(uptr) || uptr.mlet === M.S_CENTAUR) {
         if ((otmp = state.uarmf) != null) {
@@ -853,6 +859,7 @@ async function break_armor(state, rawEnv = {}) {
             await dropp(otmp, state);
         }
     }
+    if (state.uasmon_generation !== my_generation) return;
     if ((otmp = state.ublindf) != null && !has_head(uptr)) {
         const eyewear = simpleonames(otmp, state).replace(/^pair of /u, '');
         await message(
@@ -1036,8 +1043,11 @@ export async function polymon(mntmp, state = game, rawEnv = {}) {
     }
 
     u.mtimedone = random.rn1(500, 500);
+    const old_light = emits_light(state.youmonst.data);
     u.umonnum = mntmp;
     set_uasmon(state);
+    await uasmon_light(old_light, state);
+    const my_generation = state.uasmon_generation;
 
     // New stats for monster: currently only strength.
     // ABASE(A_STR) = u.acurr.a[A_STR], AMAX(A_STR) = u.amax.a[A_STR].
@@ -1113,6 +1123,9 @@ export async function polymon(mntmp, state = game, rawEnv = {}) {
     // drop_weapon(), find_ac(), or later post-transformation effects.
     if (state.program_state?.gameover) return 1;
     await drop_weapon(1, state, env);
+    // A nested form change (rehumanize() through losehp(), another
+    // polymon()) has already finished; stop at each such boundary.
+    if (state.uasmon_generation !== my_generation) return 1;
     find_ac(state);
 
     if (wasHidingUnder)
@@ -1159,6 +1172,7 @@ export async function polymon(mntmp, state = game, rawEnv = {}) {
                 expulsionMessage,
             });
             wasExpelled = true;
+            if (state.uasmon_generation !== my_generation) return 1;
         }
     } else if (u.ustuck && !sticking
         && (sticks(state.youmonst.data) || unsolid(state.youmonst.data))) {
@@ -1189,6 +1203,7 @@ export async function polymon(mntmp, state = game, rawEnv = {}) {
         if (!can_ride(u.usteed, state))
             await dismount_steed(DISMOUNT_POLY, state, env);
     }
+    if (state.uasmon_generation !== my_generation) return 1;
 
     find_ac(state);
 
@@ -1201,7 +1216,7 @@ export async function polymon(mntmp, state = game, rawEnv = {}) {
     const unsafeUnderwater = u.uinwater && !Swimming(u);
     if ((inPoolHazard || unsafeUnderwater) && !wasExpelled)
         await spoteffects(true, state, env);
-    if (state.program_state?.gameover) return 1;
+    if (state.program_state?.gameover || state.uasmon_generation !== my_generation) return 1;
 
     if (Passes_walls(u) && u.utrap
         && (u.utraptype === TT_INFLOOR
@@ -1256,6 +1271,7 @@ export async function polymon(mntmp, state = game, rawEnv = {}) {
     await encumber_msg(state, { message });
 
     await retouch_equipment(2, state, env); // polyself.c:polymon
+    if (state.uasmon_generation !== my_generation) return 1;
     if (!state.uarmg)
         await selftouch('No longer petrify-resistant, you', state, env);
 
@@ -1333,6 +1349,7 @@ async function polyman(fmt, arg, state, rawEnv = {}) {
     const was_mimicking = (M_AP_TYPE(state.youmonst) !== M_AP_NOTHING);
     const was_blind = Blind(state.u);
     const had_see_invis = See_invisible(state.u);
+    const old_light = emits_light(state.youmonst.data);
 
     if (Upolyd(u)) {
         u.acurr = { a: [...u.macurr.a] }; /* restore old attribs */
@@ -1341,6 +1358,7 @@ async function polyman(fmt, arg, state, rawEnv = {}) {
         state.flags.female = u.mfemale;
     }
     set_uasmon(state);
+    await uasmon_light(old_light, state);
 
     u.mh = u.mhmax = 0;
     u.mtimedone = 0;
@@ -1653,7 +1671,6 @@ export async function polyself(psflags, state = game, env = {}) {
         return;
     }
 
-    let old_light = emits_light(state.youmonst.data);
     let mntmp = NON_PM;
     let made_change = false;
     let direct_change = false;
@@ -1751,7 +1768,6 @@ export async function polyself(psflags, state = game, env = {}) {
                     // Wizard mode's own role name is a direct rehumanization
                     // and bypasses newman(), including level and sex changes.
                     await rehumanize(state);
-                    old_light = 0;
                     made_change = true;
                     break selection;
                 } else if (iswere && (were_beastie(mntmp) === u.ulycn
@@ -1898,10 +1914,11 @@ export async function polyself(psflags, state = game, env = {}) {
             await polymon(mntmp, state);
         state.gs.sex_change_ok--;
     }
+}
 
-    // made_change: polyself.c:722-730. A form that emits light carries a
-    // monster light source on youmonst; swap it when the emitted range
-    // changes, and raise a range of 1 to 2 so the source is detectable.
+// C ref: polyself.c uasmon_light(). Match the hero's light source to the
+// form set_uasmon() just installed; old_light is emits_light() of the old one.
+async function uasmon_light(old_light, state) {
     let new_light = emits_light(state.youmonst.data);
     if (old_light !== new_light) {
         if (old_light)
@@ -1909,7 +1926,7 @@ export async function polyself(psflags, state = game, env = {}) {
         if (new_light === 1)
             ++new_light; /* otherwise it's undetectable */
         if (new_light)
-            new_light_source(u.ux, u.uy, new_light, LS_MONSTER,
+            new_light_source(state.u.ux, state.u.uy, new_light, LS_MONSTER,
                 state.youmonst, state);
     }
 }
@@ -2072,8 +2089,6 @@ export async function rehumanize(state = game, rawEnv = {}) {
      * reverts to human rather than to vampire.
      */
 
-    if (emits_light(state.youmonst.data))
-        await del_light_source_async(LS_MONSTER, state.youmonst, state, env);
     await polyman('You return to %s form!', state.urace.adj, state, env);
 
     if (u.uhp < 1) {

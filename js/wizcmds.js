@@ -1438,19 +1438,24 @@ export function wizcustom_callback(items, glyphnum, id, state = game) {
     const base = glyphmap_base_fields(glyphnum, state);
     const unicode = custom?.displayCh ?? base.unicode;
     if (!unicode && !custom?.nhcolor) return;
-    const bufa = `[${String(glyphnum).padStart(4, '0')}] ${id.padEnd(44)}`;
-    const bufb = `'\\${String(base.ttychar).padStart(3, '0')}' ${String(base.color).padStart(2, '0')}`;
-    const bufc = ((custom?.nhcolor ?? 0) >>> 0).toString(16).padStart(11, '0');
+    // C ref: wizcmds.c wizcustom_callback(); menu_tab_sep ends each of the
+    // first three buffers with a tab instead of padding and a space.
+    const sep = state.iflags?.menu_tab_sep ? '\t' : ' ';
+    const bufa = `[${String(glyphnum).padStart(4, '0')}]${sep}${sep === ' ' ? id.padEnd(45) : `${id}\t`}`;
+    const bufb = `'\\${String(base.ttychar).padStart(3, '0')}'${sep}${String(base.color).padStart(2, '0')}${sep}`;
+    const bufc = `${((custom?.nhcolor ?? 0) >>> 0).toString(16).padStart(11, '0')}${sep}`;
     let bufu = '';
     if (unicode) {
         bufu = `U+${unicode.codePointAt(0).toString(16).padStart(4, '0')}`;
+        let byteSep = sep;
         for (const byte of encodeUtf8Text(unicode)) {
             if (!byte) break;
-            bufu += ` <${byte}>`;
+            bufu += `${byteSep}<${byte}>`;
+            byteSep = ' ';
         }
     }
     items.push({ value: glyphnum + 1,
-        label: truncateByteString(`${bufa} ${bufb} ${bufc} ${bufu}`, BUFSZ - 1),
+        label: truncateByteString(`${bufa}${bufb}${bufc}${bufu}`, BUFSZ - 1),
         color: NO_COLOR, attr: 0 });
 }
 
@@ -1460,8 +1465,9 @@ export async function wiz_custom(state = game, env = {}) {
         return ECMD_OK;
     }
     if (!glyphid_cache_status(state)) fill_glyphid_cache(state);
-    const items = [add_menu_heading(
-        '    glyph  glyph identifier                             sym   clr customcolor unicode utf8', state,
+    const items = [add_menu_heading(state.iflags?.menu_tab_sep
+        ? 'glyph\tglyph identifier\tsym\tclr\tcustomcolor\tunicode\tutf8'
+        : '    glyph  glyph identifier                             sym   clr customcolor unicode utf8', state,
     )];
     const primary = state.gs?.symset?.[PRIMARYSET] ?? {};
     // js/wintty.js term_startup() stores the recorder's 256-color capability.

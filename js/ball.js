@@ -7,6 +7,7 @@
 // hero is punished. The pointers in drag_ball() are represented by `{ value }`
 // cells.
 
+import { in_out_region } from './region.js';
 import { rm_doormask } from './game.js';
 import {
     A_STR,
@@ -775,7 +776,8 @@ async function dragBallTail(
                     await hmon(victim, ball, 4 /* HMON_DRAGGED */, dieroll, state);
                 else await miss(xnameFresh(ball, state), victim, state);
             }
-            if (!m_at(chain.ox, chain.oy, state)) {
+            if (!m_at(chain.ox, chain.oy, state)
+                && await in_out_region(chain.ox, chain.oy, { state })) {
                 state.u.ux = chain.ox;
                 state.u.uy = chain.oy;
                 await newsym_async(state.u.ux0, state.u.uy0);
@@ -879,10 +881,11 @@ export async function drop_ball(x, y, state = game) {
     if (!Levitation(state.u) && !m_at(x, y, state) && !u.utrap
         && (is_pool(x, y, state)
             || ((trap = t_at(x, y, state))
-                && (is_pit(trap.ttyp) || is_hole(trap.ttyp))))) {
+                && (is_pit(trap.ttyp) || is_hole(trap.ttyp))))
+        && await in_out_region(x, y, { state })) {
         u.ux = x;
         u.uy = y;
-    } else {
+    } else if (await in_out_region(x - u.dx, y - u.dy, { state })) {
         u.ux = x - u.dx;
         u.uy = y - u.dy;
     }

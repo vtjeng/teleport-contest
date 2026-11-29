@@ -128,6 +128,7 @@ import {
     mkobj_at,
     mksobj,
     mksobj_at,
+    objectType,
     weight,
 } from './mkobj.js';
 import {
@@ -139,6 +140,7 @@ import {
     FOOD_CLASS,
     FOOD_RATION,
     GEM_CLASS,
+    GLASS,
     LARGE_BOX,
     LEMBAS_WAFER,
     POTION_CLASS,
@@ -2459,12 +2461,13 @@ function water_surrounded_vault_contents(
         escapeNames[context.random(escapeNames.length)],
         creationEnvironment,
     );
+    // A glass escape item gets a chest forced unlocked (locked = false).
     const firstChestSpec = {
         id: CHEST,
         coordinate: chestSpots[0],
+        ...(objectType(escapeObject, creationEnvironment.state).oc_material === GLASS
+            ? { locked: false } : {}),
     };
-    // themerms.lua spells this field `olocked`; lspo_object() only reads
-    // `locked`, so the source retains the chest's randomly generated state.
     const firstChest = lspo_object(
         firstChestSpec,
         null,

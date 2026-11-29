@@ -21,6 +21,7 @@ export function check_gold_symbol(state = game) {
 export const SCORER_DEC_MAP = DEC_TO_UNICODE;
 
 import { game } from './gstate.js';
+import { extension_presentation } from './extension_api.js';
 import { glyphmap_use_color } from './display_glyphmap.js';
 import { select_menu, getlin, ttyMenuColorAttribute } from './windows.js';
 import { query_color, query_attr, clr2colorname } from './coloratt.js';
@@ -1020,7 +1021,12 @@ function withGlyphflags(presentation, glyphflags) {
     return presentation;
 }
 
+// An extension module's species has no glyphs of its own: it is drawn
+// with the glyph of the native type it is `like` (phase2/extensions/API.md,
+// `color`), whose index js/extension_api.js keeps as data.mod.like. Every
+// monster glyph is made here, so no module index reaches a glyph number.
 function genderedMonsterGlyph(mnum, female, maleOffset, femaleOffset) {
+    if (mnum >= NUMMONS) mnum = game.mons[mnum]?.mod?.like ?? mnum;
     return Number.isInteger(mnum)
         ? mnum + (female ? femaleOffset : maleOffset)
         : undefined;
@@ -3102,6 +3108,11 @@ export function show_glyph_cell(x, y, glyph) {
             'show_glyph_cell requires a glyph-presentation record',
         );
     }
+    // phase2/extensions/API.md, `api.map.reflect` and
+    // `api.des.map_description`, "Drawing": a reflection target shows its
+    // source, and a described square shown as its own background draws its
+    // described glyph and color.
+    if (game.extensionRuntime?.installed.length) glyph = extension_presentation(x, y, glyph, game);
     const {
         ch,
         color = NO_COLOR,
@@ -4596,7 +4607,8 @@ export function see_monsters(state = game, env = {}) {
     });
     const scan = (first) => {
         for (let mon = first; mon; mon = mon.nmon) {
-            if (mon.mhp < 1) continue; /* DEADMONSTER() */
+            /* DEADMONSTER() || PARKEDMONSTER(), a vault guard parked at 0,0 */
+            if (mon.mhp < 1 || (mon.isgd && mon.mx === 0)) continue;
             if ((mon.mstate & MON_STILL_ARRIVING) !== 0) continue;
             if (newsymReportsOffMap(mon.mx, mon.my)) {
                 // A vault guard parked at <0,0> by vault.c parkguard() stays
@@ -4971,6 +4983,7 @@ export async function tmp_at(x, y, state = game) {
         throw new Error('tmp_at: tglyph not initialized');
     }
     const tglyph = stack[0];
+    let suppress_show = false;
 
     switch (x) {
     case DISP_CHANGE:
@@ -4988,19 +5001,28 @@ export async function tmp_at(x, y, state = game) {
                 // display.c:1247-1258. Retrace the tether one square at a
                 // time, repainting the glyph behind the missile before the
                 // final cleanup erases the saved path.
+                // f08b2abe tracks shown_on_map[] so that squares the hero
+                // cannot see are neither drawn nor erased.
                 for (let i = tglyph.saved.length - 1; i > 0; i--) {
                     const current = tglyph.saved[i];
                     const previous = tglyph.saved[i - 1];
-                    await newsym_async(current.x, current.y);
-                    await printQueued(show_glyph_cell(
-                        previous.x, previous.y, tglyph.glyph,
-                    ));
-                    await flush_screen(0);
-                    await nh_delay_output(state);
+                    if (current.shown) {
+                        await newsym_async(current.x, current.y);
+                        current.shown = false;
+                    }
+                    if (cansee(previous.x, previous.y, state)) {
+                        previous.shown = true;
+                        await printQueued(show_glyph_cell(
+                            previous.x, previous.y, tglyph.glyph,
+                        ));
+                        await flush_screen(0);
+                        await nh_delay_output(state);
+                    }
                 }
                 tglyph.saved.length = 1;
             }
-            for (const spot of tglyph.saved) await newsym_async(spot.x, spot.y);
+            for (const spot of tglyph.saved)
+                if (spot.shown) await newsym_async(spot.x, spot.y);
         } else { /* DISP_FLASH or DISP_ALWAYS */
             if (tglyph.saved.length) /* been called at least once */
                 await newsym_async(tglyph.saved[0].x, tglyph.saved[0].y);
@@ -5021,12 +5043,19 @@ export async function tmp_at(x, y, state = game) {
                 break; /* too many locations */
             if (tglyph.saved.length) {
                 const prev = tglyph.saved[tglyph.saved.length - 1];
-                await printQueued(show_glyph_cell(
-                    prev.x, prev.y, tether_glyph(prev.x, prev.y, state),
-                ));
+                prev.shown = cansee(prev.x, prev.y, state);
+                if (prev.shown) {
+                    await printQueued(show_glyph_cell(
+                        prev.x, prev.y, tether_glyph(prev.x, prev.y, state),
+                    ));
+                } else {
+                    suppress_show = true;
+                }
             }
             /* save pos for later use or erasure */
-            tglyph.saved.push({ x, y });
+            const shown = cansee(x, y, state);
+            if (!shown) suppress_show = true;
+            tglyph.saved.push({ x, y, shown });
         } else { /* DISP_FLASH/ALWAYS */
             if (tglyph.saved.length) {
                 /* not first call, so reset previous pos */
@@ -5037,7 +5066,8 @@ export async function tmp_at(x, y, state = game) {
             tglyph.saved.push({ x, y });
         }
 
-        await printQueued(show_glyph_cell(x, y, tglyph.glyph)); /* show it */
+        if (!suppress_show)
+            await printQueued(show_glyph_cell(x, y, tglyph.glyph)); /* show it */
         await flush_screen(0);               /* make sure it shows up */
         break;
     }
@@ -6047,22 +6077,20 @@ function _vitalStatusFields(u) {
 // field on a different row; `x` below is C's one-based
 // tty_status[NOW][BL_CONDITION].x; and the return is zero-based.
 //
-// C's last_col equals cw->cols here. It drops BL_VERS's width only when
-// fieldorder[row][i + 1] is BL_VERS, and threelineorder[]'s entry after
-// BL_CONDITION is BL_WEAPON.
-function _conditionIndent(nominal, length, hungerX) {
+// C's last_col is cw->cols less BL_VERS's width when fieldorder[row][i + 1]
+// is BL_VERS, as it is in threelineorder[]: `versionLength`.
+function _conditionIndent(nominal, length, hungerX, versionLength) {
     const x = nominal + 1; // tty columns are one-based
-    const lastColumn = TTY_STATUS_WIDTH + 1; // cw->cols
+    const lastColumn = TTY_STATUS_WIDTH + 1 - versionLength; // last_col
     if (hungerX !== null && x < hungerX
         && hungerX + length < lastColumn - 1) return hungerX - 1;
     if (x + length < TTY_STATUS_WIDTH) return lastColumn - length - 1;
     return nominal;
 }
 
-// C ref: wintty.c render_status() (5185-5210). BL_VERS pads with spaces from
-// its nominal column to vstart = cw->cols - lth and draws there. The padding
-// erases whatever stands between, which on a three-row status line is the
-// indented BL_CONDITION; wintty.c:5194-5196 records that as a FIXME.
+// C ref: wintty.c render_status() (5287-5312). BL_VERS pads with spaces from
+// its column to vstart = cw->cols - lth and draws there. After BL_CONDITION
+// that column is where the conditions ended, indented or not.
 function _writeVersion(row, nominal, field) {
     const start = Math.max(nominal, TTY_STATUS_WIDTH - field.text.length);
     row.clear(nominal, start);
@@ -6083,16 +6111,22 @@ function _writeVersion(row, nominal, field) {
 function _renderStatusFields(fields, hungerX = null) {
     const row = _newStatusRow();
     let nominal = 0;
-    for (const field of fields) {
+    let conditionEnd = null;
+    for (const [i, field] of fields.entries()) {
         if (field.kind === 'condition') {
-            if (field.entries.length) {
-                const start = field.indent
-                    ? _conditionIndent(nominal, field.text.length, hungerX)
-                    : nominal;
-                _writeConditions(row, start, field.entries);
+            let start = nominal;
+            if (field.entries.length && field.indent) {
+                const next = fields[i + 1];
+                start = _conditionIndent(nominal, field.text.length, hungerX,
+                    next?.kind === 'version' ? next.text.length : 0);
             }
+            if (field.entries.length)
+                _writeConditions(row, start, field.entries);
+            conditionEnd = start + field.text.length;
         } else if (field.kind === 'version') {
-            _writeVersion(row, nominal, field);
+            _writeVersion(row,
+                fields[i - 1]?.kind === 'condition' ? conditionEnd : nominal,
+                field);
         } else if (field.kind === 'title-bar') {
             let column = nominal;
             for (const { text, owner } of field.parts)
@@ -6276,11 +6310,13 @@ function _statusLine3DetailsFields() {
             _statusField(time.slice(1), _fieldOwner('time')),
         );
     }
+    // f08b2abe threelineorder[] puts the conditions after weapon, armor and
+    // terrain, so that only the version can follow them.
+    fields.push(..._optionalStatusFieldList());
     fields.push(_conditionStatusField(
         _statusConditionEntries(u, conditionLevel),
         true,
     ));
-    fields.push(..._optionalStatusFieldList());
     if (version) fields.push(_versionStatusField(version));
     return {
         fields,
@@ -8803,7 +8839,8 @@ export async function status_hilite_menu(state = game, helpers) {
         for (const row of STATUS_FIELDS) {
             const count = status_hilite_linestr_countfield(state, row.fld);
             if (row.fld === BL_SCORE && !count) continue;
-            items.push(hiliteItem(row.name.padEnd(18) + (count ? ` (${count} defined)` : ''), row.fld + 1));
+            items.push(hiliteItem((state.iflags?.menu_tab_sep ? `${row.name}\t` : `${row.name.padEnd(18)} `)
+                + (count ? `(${count} defined)` : ''), row.fld + 1));
         }
         const picks = hilitePicks(await hiliteMenu(state, { items, title: 'Status hilites:', how: PICK_ONE }, helpers));
         let redo = false;

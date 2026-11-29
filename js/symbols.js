@@ -435,7 +435,8 @@ export function symsetMenuItems(rogueFlag, state = game) {
             value,
             // C formats `%-Nname description`; retain the separator and
             // trailing padding for rows whose Description is missing.
-            text: `${definition.name.padEnd(biggest + 2)} ${definition.description ?? ''}`,
+            text: `${state.iflags?.menu_tab_sep ? `${definition.name}\t`
+                : `${definition.name.padEnd(biggest + 2)} `}${definition.description ?? ''}`,
             selected: Boolean(currentName)
                 && lcase(definition.name) === lcase(currentName),
         });
