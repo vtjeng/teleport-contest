@@ -26,7 +26,8 @@ const ALLOWED = {
     'glyph_offsets.js': [1, 'glyph offset arithmetic'],
     'glyphs.js': [1, 'swallow-glyph range'],
     'wizcmds.js': [1, 'glyph_to_mon() range in the wizard glyph check'],
-    'display.js': [2, 'a module type drawn as its like type; the swallow-glyph range'],
+    'display.js': [3, 'a module monster, and a module corpse or statue, drawn as its like '
+        + 'type (genderedMonsterGlyph, glyphSpecies); the swallow-glyph range'],
     // Loops over the native table, which C stops at NUMMONS: random
     // generation, genocide, name lookup and the dumps never reach a module
     // type (API.md, "Never random, never genocided, no bones").
