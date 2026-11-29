@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
+import { acknowledgeTopline } from './acknowledge-topline.mjs';
 import { compareSessionOutputs, formatReport } from './diff-fresh.mjs';
 
 import {
@@ -58,6 +59,10 @@ test('Glib grease drops without injected operations or spending a charge', async
         import.meta.url), 'utf8'));
     await runSegment({ ...recipe.segments[0],
         moves: '\u0017uncursed can of grease (7)\n ' });
+    // The test calls use_grease() in place of the command key C would read
+    // next, and tty_nhgetch() clears TOPLINE_NEED_MORE when that key arrives
+    // (wintty.c:4101-4102).
+    acknowledgeTopline(game);
     const can = inventoryCan();
     const charges = can.spe;
     game.u.uprops[GLIB].intrinsic = 30; // Glib preempts the charged RNG arm.
