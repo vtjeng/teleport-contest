@@ -13,7 +13,7 @@
 // sessions/holdout/*.session.json, named holdout/<file> for the latter.
 // `recordings` is the corpus under recordings/, named by relative path. Each
 // session's figures are its strict screens matched and its PRNG calls matched.
-// The files are split by size among availableParallelism() replay processes.
+// The files are split by size among REPLAY_PROCESSES replay processes.
 // A file whose process fails has no figures, which the ratchet reports.
 //
 // Writes .cache/phase2-<kind>.json (the figures and totals) and prints the
@@ -22,7 +22,6 @@
 
 import { spawn } from 'node:child_process';
 import { mkdirSync, readdirSync, statSync, writeFileSync } from 'node:fs';
-import { availableParallelism } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -37,6 +36,11 @@ const USAGE = 'usage: node scripts/score-phase2.mjs sessions | recordings [--sha
 // time (28 and 29 November 2026), so a segment without tzOffset inherited
 // tm_isdst 0 (phase2-replay.mjs, "Time zone").
 const REPLAY_ARGS = ['--json', '--dst=0'];
+// Each process replays its batch one session after another, as the judge
+// does, so state a session leaves behind could reach the next. A fixed count
+// gives every host the same batches, and so the same figures: four, the
+// hosted runners' core count.
+const REPLAY_PROCESSES = 4;
 
 export function parseArgs(args) {
     const [kind, ...rest] = args;
@@ -103,7 +107,7 @@ export function formatTotals(kind, { sessions, passing, screensMatched, screensT
 async function main(args) {
     const { kind, shard } = parseArgs(args);
     const files = scoredFiles(kind, shard);
-    const jobs = Math.max(1, Math.min(availableParallelism(), files.length));
+    const jobs = Math.max(1, Math.min(REPLAY_PROCESSES, files.length));
     const batches = sizeBalancedBatches(files.map(([, path]) => statSync(path).size), jobs)
         .map((indices) => indices.map((index) => files[index]));
     const figures = Object.assign({}, ...await Promise.all(batches.filter((batch) => batch.length).map(replay)));

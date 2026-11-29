@@ -21,6 +21,7 @@
 // To record new figures, run the checks (the hosted Checkpoint uploads their
 // outputs in its stage artifacts) and pass the outputs to `update`, below.
 
+import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -219,6 +220,15 @@ export function updateSection(baseline, section, current, { allowWorse = false, 
     return { ...baseline, [section]: next };
 }
 
+/** Every recording in the index, relative to recordings/. */
+export function committedRecordings(root = PROJECT_ROOT) {
+    const names = execFileSync('git', ['ls-files', '-z', '--', 'recordings/'], { cwd: root, encoding: 'utf8',
+        maxBuffer: 1 << 26 }).split('\0').filter((path) => path.endsWith('.session.json'))
+        .map((path) => path.slice('recordings/'.length)).sort();
+    if (!names.length) throw new Error('git lists no recordings under recordings/');
+    return names;
+}
+
 const USAGE = `usage: node scripts/score-baseline.mjs update <section> <file>... [--allow-worse]
 
 Sections and the files that feed them:
@@ -242,8 +252,9 @@ export async function main(args) {
     const [verb, section, ...files] = args.filter((arg) => arg !== '--allow-worse');
     if (verb !== 'update' || !section || !files.length) throw new Error(USAGE);
     if (['sessions', 'example'].includes(section) && files.length !== 1) throw new Error(USAGE);
-    const keep = section === 'recordings'
-        ? (await import('./score-recordings.mjs')).listRecordings() : null;
+    // The committed recordings, not the working tree's: a sparse checkout
+    // without recordings/ would otherwise prune every figure.
+    const keep = section === 'recordings' ? committedRecordings() : null;
     writeBaseline(updateSection(readBaseline(), section, readCurrent(section, files), { allowWorse, keep }));
     console.log(`updated the ${section} section of score-baseline.json`);
 }

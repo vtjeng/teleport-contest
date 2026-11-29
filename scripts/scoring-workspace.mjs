@@ -20,8 +20,11 @@ const SCRIPT_PATH = fileURLToPath(import.meta.url);
 export const PROJECT_ROOT = resolve(dirname(SCRIPT_PATH), '..');
 export const RESULT_MARKER = '__RESULTS_JSON__';
 
-// The official scorer overlays these files before importing contestant code.
-const FROZEN_FILES = ['isaac64.js', 'terminal.js', 'storage.js'];
+// The workspace runs the committed js/ copies of isaac64.js, terminal.js and
+// storage.js, as the Phase II judge does. Phase I's scorer replaced them with
+// frozen/'s; frozen/'s differ only by an extra Terminal.serialize() and a
+// browser storage prefix, which no code here uses
+// (scripts/check-fixed-js.mjs).
 
 export function listSessionFiles(sessionDir) {
     return readdirSync(sessionDir, { withFileTypes: true })
@@ -44,9 +47,6 @@ export function createScoringWorkspace(sessionDir, files) {
             const targetPath = join(targetRoot, 'sessions', target);
             mkdirSync(dirname(targetPath), { recursive: true });
             cpSync(join(sessionDir, source), targetPath);
-        }
-        for (const file of FROZEN_FILES) {
-            cpSync(join(targetRoot, 'frozen', file), join(targetRoot, 'js', file));
         }
         return targetRoot;
     } catch (error) {
