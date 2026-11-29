@@ -138,12 +138,16 @@ test('the color option is read at the times C reads it', () => {
 test('the glyph map keeps its own answer for color', () => {
     // The rebuilt table's colour is read through glyphmap_use_color(), and
     // only by the code that stands for reset_glyphmap()'s arms.
+    // extension_api.js described_presentation() gives an extension module's
+    // described square (phase2/extensions/API.md api.des.map_description) the
+    // colour a glyph-map entry would get, so it reads the table's answer too.
     const readers = tally(sites(/\bglyphmap_use_color\(/u)
         .filter((entry) => !FUNCTION.test(entry.code)));
     assert.deepEqual(Object.keys(readers).sort(), [
         'display.js cmapBlackAndWhiteFlags',
         'display.js mapColorEnabled',
         'display.js map_glyphinfo',
+        'extension_api.js described_presentation',
     ]);
 });
 
