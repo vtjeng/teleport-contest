@@ -40,6 +40,7 @@ import {
     H_IBM,
     H_UNK,
     INVOPT_FULL,
+    INVOPT_ON,
     INVOPT_NONE,
     MENU_PARTIAL,
     PARANOID_BONES,
@@ -141,9 +142,10 @@ function selectable(item) {
 test('the stock menu lists doset()\'s three sections in source order',
     async () => {
         const items = await menuItemsFor(STOCK);
-        // 5 help lines + 1 heading + 131 booleans that survive the window-port
-        // filter + blank + heading + 47 compounds + blank + heading + 7 other.
-        assert.equal(items.length, 150);
+        // 5 help lines + 1 heading + 133 booleans that survive the window-port
+        // filter (patch 007 adds undo and lists perm_invent) + blank + heading
+        // + 48 compounds (perminv_mode) + blank + heading + 7 other.
+        assert.equal(items.length, 153);
         assert.deepEqual(
             items.filter((item) => !selectable(item)
                 && !hasValueColumn(item.text))
@@ -248,13 +250,14 @@ test('longest_option_name measures only the passes it is asked for', () => {
 test('the window-port filter hides what tty does not advertise', async () => {
     const items = await menuItemsFor(STOCK);
     // win/tty/wintty.c tty_procs.wincap holds WC_COLOR, WC_HILITE_PET,
-    // WC_INVERSE and WC_EIGHT_BIT_IN, so those four options are shown.
-    for (const name of ['color', 'hilite_pet', 'use_inverse', 'eight_bit_tty'])
+    // WC_INVERSE, WC_EIGHT_BIT_IN and, through recorder patch 007,
+    // WC_PERM_INVENT, so those options are shown.
+    for (const name of ['color', 'hilite_pet', 'use_inverse', 'eight_bit_tty',
+        'perm_invent', 'perminv_mode'])
         assert.notEqual(itemText(items, name), null, name);
-    // Neither WC_ASCII_MAP nor WC_PERM_INVENT nor WC_POPUP_DIALOG is set, and
-    // wincap2 carries neither WC2_GUICOLOR nor WC2_FULLSCREEN.
-    for (const name of ['ascii_map', 'perm_invent', 'perminv_mode',
-        'popup_dialog', 'guicolor', 'fullscreen'])
+    // Neither WC_ASCII_MAP nor WC_POPUP_DIALOG is set, and wincap2 carries
+    // neither WC2_GUICOLOR nor WC2_FULLSCREEN.
+    for (const name of ['ascii_map', 'popup_dialog', 'guicolor', 'fullscreen'])
         assert.equal(itemText(items, name), null, name);
     // WC2_EXTRASTATUS, WC2_HITPOINTBAR, WC2_PETATTR, WC2_DARKGRAY,
     // WC2_STATUSLINES and WC2_HILITE_STATUS are all set.
@@ -315,7 +318,7 @@ test('each compound and other option reports its live value', async () => {
         statuslines: '2',
         suppress_alert: '(none)',
         symset: 'default',
-        versinfo: '1: number (5.0.0)',
+        versinfo: '1: number (5.0.1-0)',
         whatis_coord: 'none',
         whatis_filter: 'none',
         // OthrOpt entries, each an n_currently_set count.
@@ -361,7 +364,7 @@ test('the options menu reads the configured whatis filter', async () => {
 test('a configured session reaches the menu\'s value column', async () => {
     const items = await menuItemsFor(CONFIGURED);
     // !cmdassist drops doset()'s five-line help block.
-    assert.equal(items.length, 145);
+    assert.equal(items.length, 148);
     assert.equal(itemText(items, 'view help for options menu'), null);
     const expected = {
         catname: 'Mittens',
@@ -374,8 +377,8 @@ test('a configured session reaches the menu\'s value column', async () => {
         sortloot: 'full',
         statuslines: '3',
         // versinfo 7 requests all three parts; version.c status_version()
-        // answers "nethack 5.0.0" because this build has no git branch.
-        versinfo: '7: name+branch+number (nethack 5.0.0)',
+        // answers "nethack 5.0.1-0" because this build has no git branch.
+        versinfo: '7: name+branch+number (nethack 5.0.1-0)',
         whatis_coord: 'map',
     };
     for (const [name, value] of Object.entries(expected))
@@ -556,7 +559,7 @@ test("the 'O' command wires the real count_bind_keys() into the menu",
         // #apply, whose own extcmdlist[] key is 'a'. menuHelpers()' stub
         // answers 0 for every configuration, so no stubbed run prints this.
         assert.ok(
-            screen.includes('h - bind keys               [(1 currently set)]'),
+            screen.includes('k - bind keys               [(1 currently set)]'),
             screen.join('\n'),
         );
     });
@@ -731,15 +734,15 @@ test('perm_invent handlers follow the TTY capability and pending retry rules',
         const state = parseNethackrc('');
         state.iflags.perm_invent = false;
         state.iflags.perm_invent_pending = false;
-        // win/tty/wintty.c leaves WC_PERM_INVENT unset in this build, so the
-        // capability guard returns FALSE before it changes perminv_mode.
-        assert.equal(can_set_perm_invent(state), false);
-        assert.equal(state.iflags.perminv_mode, 0);
+        // Recorder patch 007 sets WC_PERM_INVENT, so the capability guard
+        // passes and a mode of none becomes on.
+        assert.equal(can_set_perm_invent(state), true);
+        assert.equal(state.iflags.perminv_mode, INVOPT_ON);
 
-        state.iflags.perm_invent = true;
+        state.iflags.perm_invent = false;
         state.iflags.perm_invent_pending = true;
         check_perm_invent_again(state);
-        assert.equal(state.iflags.perm_invent, false);
+        assert.equal(state.iflags.perm_invent, true);
         assert.equal(state.iflags.perm_invent_pending, false);
     });
 
@@ -925,9 +928,9 @@ test('perminv_mode handler follows C numeric accelerators and redraw rules',
         // PICK_ONE's first item is the preselected old value; C then chooses
         // the second item when both are returned by a window port.
         assert.equal(state.iflags.perminv_mode, INVOPT_FULL);
-        // The tty build has no WC_PERM_INVENT capability, so can_set_perm_invent
-        // leaves the mode selected but keeps the live window disabled.
-        assert.equal(state.iflags.perm_invent, false);
+        // Recorder patch 007's WC_PERM_INVENT lets can_set_perm_invent()
+        // turn perm_invent on with the newly selected mode.
+        assert.equal(state.iflags.perm_invent, true);
         assert.equal(state.go.opt_need_redraw, true);
     });
 
@@ -1158,7 +1161,7 @@ test('the m prefix routes doset_simple() to doset() exactly once',
         // nothing to do, so doset() answers ECMD_OK (options.c:8974).
         assert.equal(await doset_simple(state, helpers), ECMD_OK);
         assert.deepEqual(calls, [{
-            count: 150, prompt: 'Set what options?', how: PICK_ANY,
+            count: 153, prompt: 'Set what options?', how: PICK_ANY,
         }]);
         // doset_simple() cleared the flag, so a second call goes to the simple
         // menu instead, which asks for one pick rather than any number. Its 41
@@ -1285,13 +1288,13 @@ test('versinfo names each requested part and joins them with +', async () => {
     // status_version() drops the branch for this release build, and names
     // the program only when bit 2 is set.
     const cases = [
-        [1, '1: number (5.0.0)'],
+        [1, '1: number (5.0.1-0)'],
         [2, '2: name (nethack)'],
-        [4, '4: branch (5.0.0)'],
-        [3, '3: name+number (nethack 5.0.0)'],
-        [5, '5: branch+number (5.0.0)'],
+        [4, '4: branch (5.0.1-0)'],
+        [3, '3: name+number (nethack 5.0.1-0)'],
+        [5, '5: branch+number (5.0.1-0)'],
         [6, '6: name+branch (nethack)'],
-        [7, '7: name+branch+number (nethack 5.0.0)'],
+        [7, '7: name+branch+number (nethack 5.0.1-0)'],
     ];
     for (const [versinfo, expected] of cases) {
         state.flags.versinfo = versinfo;

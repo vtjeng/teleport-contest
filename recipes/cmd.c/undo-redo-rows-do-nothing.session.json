@@ -1,0 +1,12 @@
+{
+  "version": 5,
+  "comment": "Recorder patch 007 lists #undo and #redo in cmd.c extcmdlist[] without AUTOCOMPLETE; in this build doundo() and doredo() return ECMD_OK and do nothing, and #u still completes to #untrap.",
+  "segments": [
+    {
+      "seed": 51337,
+      "datetime": "20260903081500",
+      "nethackrc": "OPTIONS=name:Undine,role:Samurai,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,pettype:none\n",
+      "moves": " #undo\n#redo\n#u\u001b#r\u001b"
+    }
+  ]
+}

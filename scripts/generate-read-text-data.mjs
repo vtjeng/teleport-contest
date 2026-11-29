@@ -11,7 +11,7 @@ const PROJECT_ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 const UPSTREAM_ROOT = join(PROJECT_ROOT, 'nethack-c', 'upstream');
 const SOURCE_PATH = join(UPSTREAM_ROOT, 'src', 'read.c');
 const OUTPUT_PATH = join(PROJECT_ROOT, 'js', 'read_text_data.js');
-const PINNED_REVISION = '16ff59115315917b93185d026aeefea06db9b0f4';
+const PINNED_REVISION = 'f08b2abe387955a52602b0e2e9495f402bd9b703';
 const TABLE_NAMES = [
     'shirt_msgs', 'hawaiian_motifs', 'hawaiian_bgs', 'apron_msgs',
     'candy_wrappers',
@@ -112,7 +112,7 @@ export function parseReadTextTables(source) {
     }
     const expectedLengths = {
         // These counts are the C array sizes in the pinned read.c revision.
-        shirt_msgs: 70,
+        shirt_msgs: 71,
         hawaiian_motifs: 16,
         hawaiian_bgs: 11,
         apron_msgs: 10,

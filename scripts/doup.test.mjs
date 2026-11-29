@@ -260,7 +260,9 @@ test('a level left and reloaded keeps pet and stasis times relative',
         await getlev(ledger, state);
 
         assert.equal(monster.mextra.edog.droptime, leftAt - 3 + 200);
-        assert.equal(monster.mextra.edog.hungrytime, leftAt + 900 + 200);
+        // f08b2abe getlev() takes the 200 elapsed turns back off hungrytime.
+        assert.match(RESTORE_C, /EDOG\(mtmp\)->hungrytime -= elapsed;/u);
+        assert.equal(monster.mextra.edog.hungrytime, leftAt + 900);
         assert.equal(state.level.flags.stasis_until, leftAt + 5 + 200);
     });
 
@@ -341,8 +343,8 @@ test('savelev() captures level state and getlev() restores it', async () => {
             'getlev retains the occupancy grid saved with the worm records');
     }
     // restore.c rest_stairs() re-adds each saved stairway, head first, with
-    // stairway_add(), which pushes onto the head, so the restored chain is
-    // the saved chain reversed. recordings/restore.c/
+    // stairway_add(), which pushes onto the head, and f08b2abe then reverses
+    // the chain once, so it keeps the saved order. recordings/restore.c/
     // restored-stairs-order-mongen-fallback.session.json shows the order
     // reaching makemon_rnd_goodpos()'s stair fallback.
     const stairPositions = (head) => {
@@ -352,8 +354,8 @@ test('savelev() captures level state and getlev() restores it', async () => {
         return positions;
     };
     assert.deepEqual(stairPositions(state.stairs),
-        stairPositions(originalStairs).reverse(),
-        'getlev restores the stairs chain in reverse order');
+        stairPositions(originalStairs),
+        'getlev restores the stairs chain in its saved order');
     // The snapshot should be deleted after restore.
     assert.equal(state._savedLevels?.[ledger], undefined,
         'the snapshot is consumed (deleted) after restore');

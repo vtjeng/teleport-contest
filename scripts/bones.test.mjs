@@ -185,12 +185,15 @@ test('savebones reveals holes and hides other traps for the next hero',
 // than one portal, and it makes no bones; the stairway order shows only when
 // makemon.c makemon_rnd_goodpos() falls back to the stairs on a level with
 // no other free square.
-test('getbones reverses the bones level\'s trap and stairway chains', async () => {
+test('getbones keeps the bones level\'s trap and stairway chain order', async () => {
     const source = await readFile(new URL('../nethack-c/upstream/src/restore.c', import.meta.url), 'utf8');
     assert.match(source, /trap->ntrap = gf\.ftrap;\s*gf\.ftrap = trap;/u);
     assert.match(source, /stairway_add\(stway\.sx, stway\.sy, stway\.up, stway\.isladder,/u);
     const stairsSource = await readFile(new URL('../nethack-c/upstream/src/stairs.c', import.meta.url), 'utf8');
     assert.match(stairsSource, /tmp->next = gs\.stairs;\s*gs\.stairs = tmp;/u);
+    // f08b2abe getlev() and rest_stairs() then reverse each chain once.
+    assert.match(source, /reverse once so the rebuilt chain\s*keeps the order that was saved/u);
+    assert.match(source, /reverse once so\s*the restored chain matches the order that was written/u);
     // The seed, date and character are arbitrary; the debug Wizard dies on
     // the first level she is given.
     await runSegment({
@@ -236,8 +239,8 @@ test('getbones reverses the bones level\'s trap and stairway chains', async () =
 
         assert.equal(await getbones(game), true);
         assert.deepEqual(game.level.traps.map(({ tx, ty }) => [tx, ty]),
-            [[12, 10], [10, 10]]);
-        assert.deepEqual(stairSquares(), [...deadHeroStairs].reverse());
+            [[10, 10], [12, 10]]);
+        assert.deepEqual(stairSquares(), deadHeroStairs);
     } finally {
         setStorageForTesting(null);
     }

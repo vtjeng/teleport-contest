@@ -7192,7 +7192,7 @@ test('standalone SYMBOLS validates but does not apply G_* customizations', () =>
         'G_unaligned_altar',
         'G_trapped_chest',
         'G_missile_zap_vbeam',
-        'G_swallow_giant_ant_top_left',
+        'G_swallow_ochre_jelly_top_left',
         'G_dark_expl_tl',
         'G_warning5',
         'G_statue_of_female_apprentice',
@@ -7205,11 +7205,16 @@ test('standalone SYMBOLS validates but does not apply G_* customizations', () =>
             symbolsErrors(`SYMBOLS=${glyphId}:U+2603`), [], glyphId,
         );
     }
+    // compose_glyph_name() prefixes pile-top generic objects; the swallow
+    // glyphs of a monster without AT_ENGL have no name.
     assert.deepEqual(
-        symbolsErrors('SYMBOLS=G_piletop_generic_weapon:U+2603'),
+        symbolsErrors('SYMBOLS=G_piletop_generic_weapon:U+2603'), [],
+    );
+    assert.deepEqual(
+        symbolsErrors('SYMBOLS=G_swallow_giant_ant_top_left:U+2603'),
         [
-            '\nSYMBOLS=G_piletop_generic_weapon:U+2603',
-            " * Line 1: Error in SYMBOLS definition 'G_piletop_generic_weapon'.",
+            '\nSYMBOLS=G_swallow_giant_ant_top_left:U+2603',
+            " * Line 1: Error in SYMBOLS definition 'G_swallow_giant_ant_top_left'.",
         ],
     );
 
@@ -7937,6 +7942,8 @@ test('a condition highlight replays the bits each rule set and cleared',
                 .map((rule) => `OPTIONS=hilite_status:${rule}`)
                 .join('\n')}\n`);
             const state = statusRenderingState();
+            // The 5.0.1-0 version would shrink Blind to Blnd on this row.
+            state.flags.showvers = false;
             state.iflags.hilite_delta = options.iflags.hilite_delta;
             state.iflags.status_hilites = options.iflags.status_hilites;
             state.iflags.status_conditions = options.iflags.status_conditions;
@@ -8645,11 +8652,11 @@ test('status uses source attribute order and exceptional strength text', async (
     state.flags.showvers = true;
     state.flags.versinfo = 1;
     await bot();
-    assert.equal(row(23).slice(74), '5.0.0');
+    assert.equal(row(23).slice(72), '5.0.1-0');
 
     state.flags.versinfo = 3;
     await bot();
-    assert.equal(row(23).slice(66), 'nethack 5.0.0');
+    assert.equal(row(23).slice(64), 'nethack 5.0.1-0');
 
     state.flags.showvers = false;
     state.u.uroleplay = { deaf: true };
@@ -8693,12 +8700,10 @@ test('status uses source attribute order and exceptional strength text', async (
     state.flags.versinfo = 1;
     await bot();
     assert.equal(row(23).slice(0, 6), 'Dlvl:1');
-    assert.equal(row(23).slice(74), '5.0.0');
-    assert.doesNotMatch(
-        row(23),
-        /Deaf/u,
-        'initial tty version padding overwrites an indented condition',
-    );
+    assert.equal(row(23).slice(72), '5.0.1-0');
+    // f08b2abe render_status() starts BL_VERS where the indented conditions
+    // ended, so its padding no longer erases them.
+    assert.match(row(23), /Deaf/u);
 });
 
 test('status highlights, condition filters, and hitpoint bar reach the grid', async () => {
@@ -8894,7 +8899,7 @@ test('status field ownership styles every dispatch branch in both layouts', asyn
         { field: 'experience', text: '42', threeRow: 22,
             afterPrefix: 'Xp:1/', after: false },
         { field: 'time', text: 'T:7', threeRow: 23 },
-        { field: 'version', text: '5.0.0', threeRow: 23, after: false },
+        { field: 'version', text: '5.0.1-0', threeRow: 23, after: false },
         { field: 'weapon', text: 'Spear', threeRow: 23 },
         { field: 'armor', text: 'Shield', threeRow: 23 },
         { field: 'terrain', text: 'Stairs', threeRow: 23 },
@@ -9931,10 +9936,10 @@ async function rowBothWays(options, prepare = () => {}) {
 test('a turn-counter refresh leaves the version where a whole pass does',
     async () => {
         const { timeRefresh, wholePass } = await rowBothWays('time,showvers');
-        // status_version() is "5.0.0" and status_fieldfmt[] prefixes a space,
-        // so vstart is 80 - 6 and the version text sits in columns 75-79,
-        // one-based, whatever the turn counter costs.
-        assert.equal(wholePass.endsWith('5.0.0'), true, wholePass);
+        // status_version() is "5.0.1-0" and status_fieldfmt[] prefixes a
+        // space, so vstart is 80 - 8 and the version text sits in columns
+        // 73-79, one-based, whatever the turn counter costs.
+        assert.equal(wholePass.endsWith('5.0.1-0'), true, wholePass);
         assert.equal(wholePass.length, 79, wholePass);
         assert.equal(timeRefresh, wholePass);
     });
@@ -9955,18 +9960,16 @@ test('a turn-counter refresh leaves the conditions where a whole pass does',
         assert.equal(timeRefresh, wholePass);
     });
 
-test('a turn-counter refresh clears the indent the version overwrites',
+test('a turn-counter refresh keeps the indent the version follows',
     async () => {
         const { timeRefresh, wholePass } = await rowBothWays(
             'time,statuslines:3,showvers',
             () => { game.u.uprops[STUNNED] = { intrinsic: 50 }; },
         );
-        // BL_VERS pads from its own nominal column, which sits just past the
-        // conditions' *unindented* end, so it erases the indented word on its
-        // way to column 75. wintty.c:5194-5196 calls that out as a FIXME; it
-        // is the rendering C produces and the row both paths must show.
-        assert.equal(wholePass.includes('Stun'), false, wholePass);
-        assert.equal(wholePass.endsWith('5.0.0'), true, wholePass);
+        // f08b2abe BL_VERS pads from where the indented conditions ended
+        // (wintty.c:5294-5301), so the indented word stays.
+        assert.equal(wholePass.includes('Stun'), true, wholePass);
+        assert.equal(wholePass.endsWith('5.0.1-0'), true, wholePass);
         assert.equal(timeRefresh, wholePass);
     });
 

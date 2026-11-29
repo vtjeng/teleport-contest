@@ -48,7 +48,7 @@ import {
     MAX_GLYPH,
 } from './glyph_offsets.js';
 import { MONSTER_TEMPLATES, NUMMONS } from './monsters.js';
-import { NUM_OBJECTS, VENOM_CLASS } from './objects.js';
+import { NUM_OBJECTS } from './objects.js';
 import {
     SYM_OFF_M,
     SYM_OFF_O,
@@ -182,7 +182,7 @@ export function glyph_hash(id) {
         if (!byte) break;
         // The reference build uses signed char; its XOR promotes high bytes.
         const ch = byte >= 65 && byte <= 90 ? byte + 32 : signed_char(byte);
-        hash = (((hash << 1) | (hash >>> 31)) ^ ch) >>> 0;
+        hash = (((hash << 5) | (hash >>> 27)) ^ ch) >>> 0;
     }
     return hash;
 }
@@ -239,13 +239,6 @@ export function find_glyph_in_cache(id, state = game) {
     return -1;
 }
 
-export function find_glyphid_in_cache_by_glyphnum(glyphnum, state = game) {
-    if (!glyphid_cache_status(state)) return null;
-    for (const entry of state.gg.glyphid_cache.entries)
-        if (entry.glyphnum === glyphnum && entry.id !== null) return entry.id;
-    return null;
-}
-
 // C ref: glyphs.c parse_id (824-1162). glyph_ids.js generates the complete
 // fixed catalog with the source's fix_glyphname and naming branches; its C
 // dump comparison pins every ID and hole. Keep parsing/cache control here.
@@ -274,10 +267,8 @@ export function parse_id(id, findwhat, state = game) {
         }
         for (let glyph = 0; glyph < MAX_GLYPH; ++glyph) {
             const name = SOURCE_GLYPH_IDS[glyph];
-            // Empty catalog holes include deliberately skipped unnamed object
-            // entries and the empty piletop venom ID. Only that latter hole is
-            // inserted/dumped in C (glyph_is_object excludes it).
-            if (!name && glyph !== GLYPH_OBJ_PILETOP_OFF + VENOM_CLASS) continue;
+            // compose_glyph_name() returns 0 for the catalog's holes.
+            if (!name) continue;
             if (dumping) findwhat.reserved(`(${String(glyph).padStart(4, '0')}) ${name}\n`);
             else if (filling) add_glyph_to_cache(glyph, name, state);
             else if (id && lcase(name) === lcase(id)) {
@@ -285,6 +276,8 @@ export function parse_id(id, findwhat, state = game) {
                 return 1;
             }
         }
+        // A G_ miss returns without clearing findwhat.
+        if (isG) return 0;
     } else if (isS) {
         const absolute = sourceSymbolIndex(id);
         if (absolute !== null
@@ -299,7 +292,7 @@ export function parse_id(id, findwhat, state = game) {
                 Object.assign(findwhat, { findtype: 2, val: absolute - SYM_OFF_O - 1, loadsyms_offset: absolute });
                 return 1;
             }
-            if (absolute > SYM_OFF_M && absolute <= SYM_OFF_X) {
+            if (absolute > SYM_OFF_M && absolute < SYM_OFF_X) {
                 Object.assign(findwhat, { findtype: 1, val: absolute - SYM_OFF_M, loadsyms_offset: absolute });
                 return 1;
             }
@@ -316,11 +309,12 @@ export function fill_glyphid_cache(state = game) {
     if (!parse_id(null, findwhat, state)) free_glyphid_cache(state);
 }
 
+// C ref: glyphs.c wizcustom_glyphnames(), which names each glyph with
+// compose_glyph_name() whether or not the index is populated.
 export function wizcustom_glyphids(win, callback, state = game) {
-    if (!glyphid_cache_status(state)) return;
     for (let glyph = 0; glyph < MAX_GLYPH; ++glyph) {
-        const id = find_glyphid_in_cache_by_glyphnum(glyph, state);
-        if (id !== null) callback(win, glyph, id, state);
+        const id = SOURCE_GLYPH_IDS[glyph];
+        if (id) callback(win, glyph, id, state);
     }
 }
 
@@ -346,10 +340,6 @@ export function glyph_find(id, state = game) {
         const otyp = absolute - SYM_OFF_O - 1;
         return [GLYPH_OBJ_OFF + otyp, GLYPH_OBJ_PILETOP_OFF + otyp];
     }
-    // parse_id()'s inclusive `i <= pm_count` reaches one row beyond the
-    // MONSYMS_PARSE block.  That row is S_nothing, which succeeds as an empty
-    // monster-class search; no later misc symbol is admitted.
-    if (absolute === SYM_OFF_X) return [];
     if (absolute >= SYM_OFF_W) return null;
     // loadsyms[] has a fencepost at SYM_OFF_M; S_ant is the next slot and
     // maps to mlet 1.

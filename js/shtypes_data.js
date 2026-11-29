@@ -1,6 +1,6 @@
 // GENERATED FILE - do not edit.
 // Regenerate with: node scripts/generate-shtypes.mjs
-// Source: nethack-c/upstream/src/shknam.c at 16ff59115315917b93185d026aeefea06db9b0f4.
+// Source: nethack-c/upstream/src/shknam.c at f08b2abe387955a52602b0e2e9495f402bd9b703.
 //
 // shknam.c shtypes[], one entry per shop type in source order, so the index
 // into this table is the rtype offset from SHOPBASE that mkroom.c mkshop()

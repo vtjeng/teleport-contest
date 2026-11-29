@@ -42,6 +42,7 @@ import {
     YMonnam,
     y_monnam,
     noit_mon_nam,
+    noit_or_your_Monnam,
     noit_Monnam,
     some_mon_nam,
     Some_Monnam,
@@ -190,6 +191,9 @@ test('ordinary monster names preserve article, saddle, pet, and possessive rules
             noit_Monnam(monster, state),
             'Your pony',
         );
+        // do_name.c noit_or_your_Monnam() differs only in ARTICLE_THE, which
+        // x_monnam() keeps for a pet.
+        assert.equal(noit_or_your_Monnam(monster, state), 'The pony');
 
         // do_name.c noname_monnam() (1102-1105) passes SUPPRESS_NAME into
         // x_monnam(); after the visibility gate, C therefore returns the
@@ -1483,9 +1487,10 @@ test('js/ has no second port of a do_name.c naming function', () => {
     const cNames = new Set([...readFileSync(
         'nethack-c/upstream/src/do_name.c', 'utf8',
     ).matchAll(/^([A-Za-z_][A-Za-z0-9_]*)\(/gmu)].map((match) => match[1]));
-    // do_name.c defines 55 functions; a different count means this pattern
+    // do_name.c defines 57 functions (f08b2abe adds noit_or_your_mon_nam()
+    // and noit_or_your_Monnam()); a different count means this pattern
     // no longer reads the file.
-    assert.equal(cNames.size, 55);
+    assert.equal(cNames.size, 57);
     const exported = [...sources.get('do_name.js').matchAll(
         /^export (?:async )?function\*? ([A-Za-z_$][A-Za-z0-9_$]*)/gmu,
     )].map((match) => match[1]);

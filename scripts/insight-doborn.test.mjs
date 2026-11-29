@@ -42,7 +42,8 @@ test('doborn pins C declaration order, exact flags, neutral names and field widt
         '   3    2 E neutral 1                     ',
         '   4    3 G neutral 2                     ',
         '   5    4 X neutral 3                     ',
-        '', // C emits this blank line, then formats totals without putstr.
+        '',
+        ' 267   10                                 ', // f08b2abe puts totals.
     ]);
     assert.equal(JSON.stringify(state), before, 'diagnostic preserves all monster state');
 });
@@ -55,9 +56,11 @@ test('doborn includes flag-only and death-only rows but excludes empty and senti
     const rows = await rowsFor(state);
     assert.deepEqual(rows, ['died born',
         '   0    0 E ' + state.mons[PM_LICHEN].pmnames[NEUTRAL].padEnd(30),
-        '   7    0   ' + state.mons[PM_NEWT].pmnames[NEUTRAL].padEnd(30), '']);
-    assert.deepEqual(await rowsFor(fixture()), ['died born', '']);
-    assert.match(body, /putstr\(datawin, 0, ""\);\s+Sprintf\(buf, fmt, ndied, nborn, ' ', ""\);\s+display_nhwindow\(datawin, FALSE\);/u);
+        '   7    0   ' + state.mons[PM_NEWT].pmnames[NEUTRAL].padEnd(30), '',
+        `   7    0   ${''.padEnd(30)}`]);
+    assert.deepEqual(await rowsFor(fixture()),
+        ['died born', '', `   0    0   ${''.padEnd(30)}`]);
+    assert.match(body, /putstr\(datawin, 0, ""\);\s+Sprintf\(buf, fmt, ndied, nborn, ' ', ""\);\s+putstr\(datawin, 0, buf\);/u);
 });
 test('doborn stays pending until the text-window owner completes dismissal', async () => {
     assert.equal(typeof insight.doborn, 'function');

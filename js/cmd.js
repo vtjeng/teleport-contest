@@ -429,7 +429,7 @@ import { set_uinwater } from './hack.js';
 import { GLYPH_UNEXPLORED_OFF } from './glyph_offsets.js';
 import { canspotmon } from './display.js';
 import {
-    Sick, Slimed, Stoned, Strangled, Punished,
+    Sick, Slimed, Stoned, Strangled, Punished, Jumping,
 } from './youprop.js';
 
 export const MAX_COMMAND_COUNT = 32767;
@@ -1501,7 +1501,9 @@ export function extendedCommandListLines(state = game, {
                 headingAdded = true;
             }
             const flagText = doc_extcmd_flagstr(entry, flags, state);
-            lines.push({ text: ` ${entry.ef_txt.padEnd(14)} ${flagText.padStart(4)} ${description}` });
+            lines.push({ text: state.iflags?.menu_tab_sep
+                ? ` ${entry.ef_txt}\t${flagText}\t${description}`
+                : ` ${entry.ef_txt.padEnd(14)} ${flagText.padStart(4)} ${description}` });
             ++count;
         }
         if (count) lines.push({ text: '' });
@@ -4388,7 +4390,7 @@ export function mcmd_addmenu(win, act, txt) {
     return item;
 }
 
-// C ref: cmd.c enum menucmd (4378-4414). Keep the numeric order because the
+// C ref: cmd.c enum menucmd (4402-4442). Keep the numeric order because the
 // menu stores the action integer and selects it after the menu window closes.
 export const MCMD = Object.freeze({
     NOTHING: 0,
@@ -4421,13 +4423,18 @@ export const MCMD = Object.freeze({
     REST: 27,
     LOOK_HERE: 28,
     LOOK_AT: 29,
-    ATTACK_NEXT2U: 30,
-    UNTRAP_HERE: 31,
-    OFFER: 32,
-    INVENTORY: 33,
-    CAST_SPELL: 34,
-    THROW_OBJ: 35,
-    TRAVEL: 36,
+    PRAY: 30,
+    ENGRAVE: 31,
+    ATTRIBUTES: 32,
+    PREVIOUS_MESSAGES: 33,
+    ATTACK_NEXT2U: 34,
+    UNTRAP_HERE: 35,
+    OFFER: 36,
+    INVENTORY: 37,
+    CAST_SPELL: 38,
+    JUMP: 39,
+    THROW_OBJ: 40,
+    TRAVEL: 41,
 });
 
 function tileAt(x, y, state) {
@@ -4518,12 +4525,17 @@ export function there_cmd_menu_self(win, x, y, act, state = game) {
     add(MCMD.REST, 'Rest one turn');
     add(MCMD.SEARCH, 'Search around you');
     add(MCMD.LOOK_HERE, 'Look at what is here');
+    add(MCMD.PRAY, 'Pray here');
+    add(MCMD.ENGRAVE, 'Engrave here');
+    add(MCMD.ATTRIBUTES, 'View attributes');
+    add(MCMD.PREVIOUS_MESSAGES, 'Access memories');
     if (num_spells(state) > 0) add(MCMD.CAST_SPELL, 'Cast a spell');
 
     const trap = t_at(x, y, state);
     if (trap?.tseen && trap.ttyp !== VIBRATING_SQUARE) {
         add(MCMD.UNTRAP_HERE, 'Attempt to disarm trap');
     }
+    if (Jumping(state.u)) add(MCMD.JUMP, 'Jump');
     return K;
 }
 
@@ -4716,7 +4728,7 @@ export function act_on_act(act, dx, dy, state = game) {
         queueHandler('doeat', state);
         cmdq_add_key(CQ_CANNED, 'y'.charCodeAt(0), state);
         break;
-    case MCMD.DROP: queueHandler('dodrop', state); break;
+    case MCMD.DROP: queueHandler('doddrop', state); break;
     case MCMD.INVENTORY: queueHandler('ddoinv', state); break;
     case MCMD.REST: queueHandler('donull', state); break;
     case MCMD.LOOK_HERE: queueHandler('dolook', state); break;
@@ -4726,7 +4738,13 @@ export function act_on_act(act, dx, dy, state = game) {
         break;
     case MCMD.UNTRAP_HERE: queueHandler('dountrap', state); cmdq_add_dir(CQ_CANNED, 0, 0, 1, state); break;
     case MCMD.OFFER: queueHandler('dosacrifice', state); cmdq_add_userinput(CQ_CANNED, state); break;
+    case MCMD.PRAY: queueHandler('dopray', state); break;
+    case MCMD.ENGRAVE: queueHandler('doengrave', state); break;
+    case MCMD.ATTRIBUTES: queueHandler('doattributes', state); break;
+    // C('p'), control-P.
+    case MCMD.PREVIOUS_MESSAGES: cmdq_add_key(CQ_CANNED, 0x10, state); break;
     case MCMD.CAST_SPELL: queueHandler('docast', state); break;
+    case MCMD.JUMP: queueHandler('dojump', state); break;
     default: break;
     }
 }
@@ -5146,6 +5164,13 @@ const EXTCMD_FUNCTIONS = new Map(Object.entries({
     doddrop: (key, state) => failClosedCommand(key, state, () => doddrop(state)),
     dopickup: (key, state) => runPickupCommand(key, state),
     dopay: (key, state) => failClosedCommand(key, state, () => dopay(state)),
+    // C ref: shk.c ia_buy(), queued by iactions.c IA_BUY_OBJ. Until shk.c
+    // ia_buy() and pay_for() are ported, #altbuy runs dopay() as #pay did.
+    ia_buy: (key, state) => failClosedCommand(key, state, () => dopay(state)),
+    // C ref: recorder patch 007 cmd.c doundo() and doredo(), which keep no
+    // history and return ECMD_OK.
+    doundo: () => ECMD_OK,
+    doredo: () => ECMD_OK,
     doloot: (key, state) => runLootCommand(key, state),
     doopen: (key, state) => runOpenCommand(key, state),
     dotogglepickup: async (key, state) => {

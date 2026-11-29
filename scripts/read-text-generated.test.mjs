@@ -29,7 +29,7 @@ test('read-text tables match deterministic output from read.c', () => {
         'candy_wrappers',
     ]);
     // These counts are the exact initializer lengths in pinned read.c.
-    assert.equal(SHIRT_MESSAGES.length, 70);
+    assert.equal(SHIRT_MESSAGES.length, 71);
     assert.equal(HAWAIIAN_MOTIFS.length, 16);
     assert.equal(HAWAIIAN_BACKGROUNDS.length, 11);
     assert.equal(APRON_MESSAGES.length, 10);

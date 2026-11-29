@@ -41,7 +41,7 @@ import { MACROS as STRUCT_MACROS, preprocessBody } from './generate-zero-structs
 
 const PROJECT_ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 const UPSTREAM_ROOT = join(PROJECT_ROOT, 'nethack-c', 'upstream');
-const PINNED_REVISION = '16ff59115315917b93185d026aeefea06db9b0f4';
+const PINNED_REVISION = 'f08b2abe387955a52602b0e2e9495f402bd9b703';
 const OUTPUT = 'js/decl.js';
 
 export const GROUP_LETTERS = [...'abcdefghijklmnopqrstuvwxyz'];
@@ -80,6 +80,7 @@ export const CONSTANTS = {
     SELL_NORMAL: 0, // hack.h, enum sell_how values
     soundlib_nosound: 0, // sndprocs.h:9, the first soundlib_ids enumerator
     phase_not_set: 0, // global.h:593
+    no_terrain_effects: 0, // hack.h:729, enum mon_terrain_effects
 };
 
 // C types the port holds as a number.

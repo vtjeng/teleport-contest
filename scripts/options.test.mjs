@@ -2,6 +2,9 @@
 const ATR_BOLD = 1, ATR_INVERSE = 7, ATR_UNDERLINE = 4;
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+import { prepareRecorderIncludes } from './recorder-headers.mjs';
 import test from 'node:test';
 
 import { config_error_done } from '../js/cfgfiles.js';
@@ -321,8 +324,9 @@ test('every startup boolean writes its generated C address only', () => {
             );
         }
     }
-    assert.equal(rows.length, 103);
-    assert.equal(noncanonical, 65);
+    // Recorder patch 007 adds undo, held in iflags.
+    assert.equal(rows.length, 104);
+    assert.equal(noncanonical, 66);
 });
 
 test('startup boolean post-write effects preserve their source order', () => {
@@ -934,19 +938,14 @@ test('a duplicate role names the alias when the flag C keeps says to', () => {
     }
 
     // One line, three elements, applied right to left.  "align:!lawful" is the
-    // rightmost and resolves through the alias table, so the flag it raises is
-    // still up when the leftmost element reports -- even though that element
-    // named its row in full.  A recorded C run of this exact line prints the
-    // clause.
+    // rightmost and resolves through the alias table, but f08b2abe clears
+    // using_alias after the recursion, so the leftmost element, which named
+    // its row in full, reports without the clause.
     for (const [line, reported] of [
         ['OPTIONS=role:Samurai,role:!Valkyrie,align:!lawful',
-            'compound option specified multiple times: role'
-            + ' (via alias: character)'],
-        // optlist.h gives the race row NoAlias, a null pointer, and the
-        // reference build's C library renders a null "%s" as "(null)".
+            'compound option specified multiple times: role'],
         ['OPTIONS=race:human,race:!elf,align:!lawful',
-            'compound option specified multiple times: race'
-            + ' (via alias: (null))'],
+            'compound option specified multiple times: race'],
         // The same three elements with the aliased one leftmost: it is applied
         // last, so nothing had raised the flag when the report was written.
         ['OPTIONS=align:!lawful,role:Samurai,role:!Valkyrie',
@@ -990,14 +989,13 @@ test('startup duplicate detection follows each allopt row', () => {
         ' * Line 1: boolean option specified multiple times: autopickup.',
     ]);
 
-    // The rightmost alias raises options.c's file-static using_alias flag.
-    // Complain_about_duplicate() then prints the matched row's own alias even
-    // though the left element used the canonical spelling.
+    // The rightmost alias raises options.c's file-static using_alias flag,
+    // which f08b2abe clears again before the left element, spelled
+    // canonically, reports.
     const viaAlias = parseNethackrc('OPTIONS=color,!colour\n');
     assert.deepEqual(viaAlias.configErrorFrame.output, [
         '\nOPTIONS=color,!colour',
-        ' * Line 1: boolean option specified multiple times: color'
-        + ' (via alias: colour).',
+        ' * Line 1: boolean option specified multiple times: color.',
     ]);
 
     // The counter advances before bad_negation(), so the valid occurrence on
@@ -3159,14 +3157,12 @@ test('every malformed status highlight reports its C message', () => {
             ["Field 'alignment' does not support numeric values."]],
         // initblstats[] spells this field "HD", and the message quotes it.
         ['hd/<50%/red', ["Cannot use percent with 'HD'."]],
-        // C quotes initblstats[fld].fldname with fld = BL_TERRAIN (25), and
-        // row 25 of botl.c initblstats[] is "armor" because "version" (BL_VERS,
-        // 26) sits at row 23.  terrain is the last of the four rotated rows.
+        // C quotes initblstats[fld].fldname; f08b2abe moves "version" to row
+        // 26, so each row now matches its BL_ index.
         ['terrain/50/red',
-            ["Field 'armor' does not support numeric values."]],
-        // version is BL_VERS (26), and row 26 is "terrain".
-        ['version/<50%/red',
             ["Field 'terrain' does not support numeric values."]],
+        ['version/<50%/red',
+            ["Field 'version' does not support numeric values."]],
         // LARGEST_INT is 32767, and the message prints the parsed value with
         // the relationship it was given rather than the text as typed.
         ['hitpoints/40000/red',
@@ -3954,10 +3950,15 @@ function splitTopLevelCommas(text) {
 test('the generated option table takes parser metadata from optlist.h', () => {
     // Comments carry placeholder calls such as "NHOPTC(gender) -- moved to
     // top", which the call scan below would otherwise read as rows.
-    const header = readFileSync(
-        new URL('../nethack-c/upstream/include/optlist.h', import.meta.url),
-        'utf8',
-    ).replace(/\/\*[\s\S]*?\*\//gu, ' ');
+    // The recorder's patched header: patch 007 adds the undo row.
+    const source = prepareRecorderIncludes();
+    let header;
+    try {
+        header = readFileSync(join(source.includeDir, 'optlist.h'), 'utf8')
+            .replace(/\/\*[\s\S]*?\*\//gu, ' ');
+    } finally {
+        source.cleanup();
+    }
 
     const structBody = /struct allopt_t \{([\s\S]*?)\n\};/u.exec(header)[1];
     const members = [];

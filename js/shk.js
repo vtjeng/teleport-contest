@@ -2314,6 +2314,11 @@ async function pay_billed_items(shkp, ibillct, ibill, stashed, paid, state, env)
     return true;
 }
 
+// C ref: shk.c says().
+export function says(state = game) {
+    return Deaf(state.u) ? 'signs' : 'says';
+}
+
 // C ref: shk.c dopay() (1743-2035). Payment is a live hero command: object
 // quantities and billing flags stay changed across the source's prompts.
 export async function dopay(state = game, env = {}) {
