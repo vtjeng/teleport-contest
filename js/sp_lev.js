@@ -979,6 +979,11 @@ export function mapfrag_fromstr(str) {
         tmps = s1 >= 0 ? s1 : null;
         mf.hei++;
     }
+    // pad short rows with spaces so mapfrag_get() can find every row
+    // at y * (wid + 1)
+    const rows = mf.data.split('\n');
+    if (mf.data.endsWith('\n')) rows.pop();
+    mf.data = rows.map((row) => `${row.padEnd(mf.wid)}\n`).join('');
     return mf;
 }
 
