@@ -72,14 +72,32 @@ function fixedFieldsUtcMillis(fields) {
     ).getTime();
 }
 
-function recorderFieldsAt(epochMillis) {
-    const fields = {};
+// C ref: localtime(). tzOffset, when it is an integer, is a Phase II launch's
+// config.tzOffset: the minutes to add to local time to get UTC.
+// scripts/record-session.mjs segmentTimezone() records such a game in a
+// fixed-offset Etc/GMT zone, which has no daylight time, so local time is the
+// UTC time tzOffset minutes earlier. Without one, the zone is the Phase I
+// recorder's America/New_York.
+function recorderFieldsAt(epochMillis, tzOffset) {
+    let fields = {};
     let era = null;
-    for (const part of RECORDER_TIME_FORMAT.formatToParts(
-        new Date(epochMillis),
-    )) {
-        if (part.type === 'era') era = part.value;
-        else if (part.type !== 'literal') fields[part.type] = Number(part.value);
+    if (Number.isInteger(tzOffset)) {
+        const local = new Date(epochMillis - tzOffset * 60_000);
+        fields = {
+            year: local.getUTCFullYear(),
+            month: local.getUTCMonth() + 1,
+            day: local.getUTCDate(),
+            hour: local.getUTCHours(),
+            minute: local.getUTCMinutes(),
+            second: local.getUTCSeconds(),
+        };
+    } else {
+        for (const part of RECORDER_TIME_FORMAT.formatToParts(
+            new Date(epochMillis),
+        )) {
+            if (part.type === 'era') era = part.value;
+            else if (part.type !== 'literal') fields[part.type] = Number(part.value);
+        }
     }
     if (era === 'BC') fields.year = 1 - fields.year;
     const check = utcDate(fields.year, fields.month, fields.day);
@@ -148,7 +166,14 @@ export const JUDGE_RECORDER_IS_DST = true;
 // and tm_min linearly from the start of that month, as utcDate() does. It
 // clamps tm_sec to 0..59 while it matches the local time and its tm_isdst,
 // then adds the clamped-off seconds as elapsed time.
-function mktime(fields, inheritedIsDst) {
+//
+// In a fixed-offset zone (an integer tzOffset, as recorderFieldsAt() describes)
+// every tm_isdst names the same offset, and that linear count is the whole
+// conversion.
+function mktime(fields, inheritedIsDst, tzOffset) {
+    if (Number.isInteger(tzOffset)) {
+        return Math.trunc(fixedFieldsUtcMillis(fields) / 1000) + tzOffset * 60;
+    }
     const second = Math.min(Math.max(fields.second, 0), 59);
     const wallMillis = utcDate(
         fields.year, fields.month, fields.day,
@@ -190,11 +215,11 @@ function mktime(fields, inheritedIsDst) {
 // that is not 14 bytes and for mktime()'s -1, and getnow() also treats a
 // result of 0 as no fixed time, so all three fall back to the clock.
 export function time_from_yyyymmddhhmmss(
-    value, inheritedIsDst = JUDGE_RECORDER_IS_DST,
+    value, inheritedIsDst = JUDGE_RECORDER_IS_DST, tzOffset = undefined,
 ) {
     const fields = fixedDatetimeFields(value);
     if (!fields) return 0;
-    const result = mktime(fields, inheritedIsDst);
+    const result = mktime(fields, inheritedIsDst, tzOffset);
     return result === -1 ? 0 : result;
 }
 
@@ -202,6 +227,7 @@ export function time_from_yyyymmddhhmmss(
 export function getnow(state = game, now = new Date()) {
     const fixed = time_from_yyyymmddhhmmss(
         state?.fixedDatetime, state?.recorderIsDst ?? JUDGE_RECORDER_IS_DST,
+        state?.tzOffset,
     );
     return fixed || Math.trunc(now.getTime() / 1000);
 }
@@ -211,11 +237,13 @@ export function getnow(state = game, now = new Date()) {
 // converted with localtime().
 export function getLocalTime(state = game, now = new Date()) {
     if (typeof now === 'number' && now !== 0)
-        return recorderFieldsAt(now * 1000);
+        return recorderFieldsAt(now * 1000, state?.tzOffset);
     const fixed = time_from_yyyymmddhhmmss(
         state?.fixedDatetime, state?.recorderIsDst ?? JUDGE_RECORDER_IS_DST,
+        state?.tzOffset,
     );
-    return recorderFieldsAt(fixed ? fixed * 1000 : now.getTime());
+    return recorderFieldsAt(
+        fixed ? fixed * 1000 : now.getTime(), state?.tzOffset);
 }
 
 export function getyear(state = game, now) {

@@ -278,3 +278,36 @@ test('date serializers convert a nonzero time_t with localtime()', () => {
     // Zero keeps the getlt() arm: the fixed summer datetime itself.
     assert.equal(yyyymmddhhmmss(state, 0), '20260720123456');
 });
+
+test('a Phase II tzOffset fixes the zone whatever the inherited DST bit', () => {
+    // A January date (New York standard time) read with the summer bit set
+    // would move an hour in the America/New_York path; with tzOffset 300, the
+    // README's example offset (09:00 local is 14:00 UTC), it does not.
+    const winter = { fixedDatetime: '20260115090000', recorderIsDst: true, tzOffset: 300 };
+    assert.equal(getnow(winter), Date.UTC(2026, 0, 15, 14, 0, 0) / 1000);
+    assert.equal(yyyymmddhhmmss(winter), '20260115090000');
+    // A July date read with the winter bit: the New York path would show
+    // 10:00; the fixed zone keeps 09:00.
+    const summer = { fixedDatetime: '20260715090000', recorderIsDst: false, tzOffset: 300 };
+    assert.equal(yyyymmddhhmmss(summer), '20260715090000');
+    assert.equal(time_from_yyyymmddhhmmss('20260715090000', false, 300),
+        Date.UTC(2026, 6, 15, 14, 0, 0) / 1000);
+    // East of UTC the offset is negative: 23:30 at UTC+05:30 (-330) is
+    // 18:00 UTC; 0 is UTC itself.
+    assert.equal(time_from_yyyymmddhhmmss('20260301233000', true, -330),
+        Date.UTC(2026, 2, 1, 18, 0, 0) / 1000);
+    assert.equal(time_from_yyyymmddhhmmss('20260301233000', true, 0),
+        Date.UTC(2026, 2, 1, 23, 30, 0) / 1000);
+    // mktime() normalizes out-of-range fields linearly in a fixed zone:
+    // second 75 of 23:59 on 31 December carries into the new year.
+    assert.equal(time_from_yyyymmddhhmmss('20261231235975', false, 0),
+        Date.UTC(2027, 0, 1, 0, 0, 15) / 1000);
+    // localtime() of another time_t uses the same offset: the night() and
+    // midnight() tests read these fields. 03:00 UTC is 22:00 at tzOffset 300.
+    const late = getLocalTime(winter, Date.UTC(2026, 0, 16, 3, 0, 0) / 1000);
+    assert.equal(late.day, 15);
+    assert.equal(late.hour, 22);
+    // 15 January 2026 was a Thursday, the 14th day after 1 January.
+    assert.equal(late.wday, 4);
+    assert.equal(late.yday, 14);
+});
