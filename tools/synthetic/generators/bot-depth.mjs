@@ -1,4 +1,4 @@
-// Generate batch 10 game specifications for botrec.mjs (closed-loop play).
+// Generate batch 10 game specifications for bot/play.mjs (closed-loop play).
 // Usage: node gen10.mjs --count 3000 --seed 20261110 [--out inputs/games.jsonl] [--start 1] [--prefix g]
 // Seven families in equal shares, assigned in turn (see FAMILIES). Every
 // family plays for real at depth or in a branch: stairs, travel, fighting,
@@ -23,7 +23,7 @@
 // for a given --seed.
 import fs from 'node:fs';
 import path from 'node:path';
-import { BASE, VALID_CHARACTERS, makeRng } from './lib.mjs';
+import { BASE, VALID_CHARACTERS, makeRng } from '../lib.mjs';
 
 const args = process.argv.slice(2);
 const arg = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };

@@ -1,10 +1,10 @@
-// Batch 8 family behaviour for botrec.mjs's Bot: agendas, agenda steps,
+// Batch 8 family behaviour for bot/play.mjs's Bot: agendas, agenda steps,
 // prompts, menus and free play for the saveload, revisit, bones, menus,
 // town, gadgets and roam families (see gen8.mjs and README.md). Installed
-// onto Bot.prototype after bot7.mjs; it wraps bot7's hooks and hands
+// onto Bot.prototype after late-game.mjs; it wraps bot7's hooks and hands
 // everything it does not handle back to them. Every choice reads the bot's
 // own seeded PRNG, so the bot stays deterministic for a game specification.
-export const FAMILIES8 = new Set(['saveload', 'revisit', 'bones', 'menus', 'town', 'gadgets', 'roam']);
+export const SAVE_RESTORE_FAMILIES = new Set(['saveload', 'revisit', 'bones', 'menus', 'town', 'gadgets', 'roam']);
 const DIRS8 = [[-1, 0], [0, 1], [0, -1], [1, 0], [-1, -1], [1, -1], [-1, 1], [1, 1]];
 const OBJ_RE = /[)\[%?\/=!("*$0`]/u;
 const ENGRAVE_TEXTS = ['Elbereth', 'Elbereth', 'ad aerarium', 'Vlad was here', 'X marks the spot', 'HELP', 'Owlbreath', 'x', 'Elbcreth', 'They say that', 'ad astra'];
@@ -31,7 +31,7 @@ export function install(Bot) {
 
     // ---------------------------------------------------------------- hooks
     const buildAgenda7 = P.buildAgenda7;
-    P.buildAgenda7 = function buildAgenda7w() { return FAMILIES8.has(this.mode) ? this.buildAgenda8() : buildAgenda7.call(this); };
+    P.buildAgenda7 = function buildAgenda7w() { return SAVE_RESTORE_FAMILIES.has(this.mode) ? this.buildAgenda8() : buildAgenda7.call(this); };
     const runAgenda7 = P.runAgenda7;
     P.runAgenda7 = function runAgenda7w(st, rows, hx, hy, top, done) {
         if (st.b8) return this.runAgenda8(st, rows, hx, hy, top, done);
@@ -53,7 +53,7 @@ export function install(Bot) {
     // again and again in the same fight.
     const observe = P.observe;
     P.observe = function observew(top) {
-        if (FAMILIES8.has(this.mode) && this.mode !== 'roam' && !this.wantDie && /OK, so you don't die\./u.test(top) && top !== this.lastSurvivedTop) {
+        if (SAVE_RESTORE_FAMILIES.has(this.mode) && this.mode !== 'roam' && !this.wantDie && /OK, so you don't die\./u.test(top) && top !== this.lastSurvivedTop) {
             this.agenda.unshift({ k: 'wizkill', b8: true, n: 3 });
             // A third death in this segment: leave for a shallow level too
             // (revisit and saveload plans come back by their own steps).
@@ -68,7 +68,7 @@ export function install(Bot) {
     };
     const modeAction7 = P.modeAction7;
     P.modeAction7 = function modeAction7w(rows, hx, hy, top, s, info) {
-        if (FAMILIES8.has(this.mode)) return this.modeAction8(rows, hx, hy, top, s, info);
+        if (SAVE_RESTORE_FAMILIES.has(this.mode)) return this.modeAction8(rows, hx, hy, top, s, info);
         return modeAction7.call(this, rows, hx, hy, top, s, info);
     };
 
@@ -721,7 +721,7 @@ export function install(Bot) {
     P.prompt8 = function prompt8(t) {
         const line = (s) => { this.queue.push(...s, '\n'); return this.queue.shift(); };
         const b8 = (k) => { this.stats.b8 ??= {}; this.stats.b8[k] = (this.stats.b8[k] || 0) + 1; };
-        if (!FAMILIES8.has(this.mode)) return null;
+        if (!SAVE_RESTORE_FAMILIES.has(this.mode)) return null;
         // Only planned deaths (bones) and some roam and gadget deaths end the
         // game: an unplanned death would cut a save, revisit or bones plan short.
         // A peaceful or tame monster in the way: decline, and leave that
@@ -757,7 +757,7 @@ export function install(Bot) {
 
     // ---------------------------------------------------------------- menus
     P.menu8 = function menu8(rows, all) {
-        if (!FAMILIES8.has(this.mode)) return null;
+        if (!SAVE_RESTORE_FAMILIES.has(this.mode)) return null;
         const b8 = (k) => { this.stats.b8 ??= {}; this.stats.b8[k] = (this.stats.b8[k] || 0) + 1; };
         const items = [];
         for (const r of rows) { const m = r.text.match(/(?:^|\s)([a-zA-Z*]) - (.*)$/u); if (m) items.push([m[1], m[2]]); }

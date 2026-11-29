@@ -1,9 +1,9 @@
-// Generate batch 14 game specifications for botrec.mjs (closed-loop play).
+// Generate batch 14 game specifications for bot/play.mjs (closed-loop play).
 // Usage: node gen14.mjs --count 100 --seed 20261115 [--out inputs/games.jsonl] [--start 1] [--prefix g] [--families a,b] [--weights a:2,b:1]
 // Assembled by build-gen14d.sh (gen14.mjs + gen14-directed.part.mjs); built by build-gen14.sh from gen10.mjs, gen11-common.part.mjs and gen14-families.part.mjs; edit those.
 import fs from 'node:fs';
 import path from 'node:path';
-import { BASE, VALID_CHARACTERS, makeRng } from './lib.mjs';
+import { BASE, VALID_CHARACTERS, makeRng } from '../lib.mjs';
 
 const args = process.argv.slice(2);
 const arg = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
@@ -18,8 +18,8 @@ const newSeed = () => 1 + rng.int(0x7fffffff);
 const p2 = (n) => String(n).padStart(2, '0');
 const weighted = (pairs) => { let t = 0; for (const [, w] of pairs) t += w; let r = rng.next() * t; for (const [v, w] of pairs) { r -= w; if (r < 0) return v; } return pairs.at(-1)[0]; };
 function sample(list, n) { const a = [...list]; const out = []; while (out.length < n && a.length) out.push(a.splice(rng.int(a.length), 1)[0]); return out; }
-import { FAMILIES13, FAMILIES14 } from './bot14.mjs';
-const FAMILIES14_NEW = [...FAMILIES14];
+import { RAW_KEY_FAMILIES, DIRECTED_FAMILIES } from '../bot/directed.mjs';
+const FAMILIES14_NEW = [...DIRECTED_FAMILIES];
 const KEEP_B13_FILTER = false; // R1 and R2 are fixed on main (a6eec31e0, c217e69a5, f500ecaa4, db5822d2a)
 // ---- characters: shuffled rounds over all 73 combinations.
 let charPool = [];
@@ -175,16 +175,16 @@ function a11yOptions(t, numpadOk) {
 // ---- families (batch 13): each family aims at code the port changed in
 // the two days before 11 November 2026 (see ../README.md), or at an area
 // that found defects before. A probe is a 'seq' of agenda operations
-// (bot12.mjs, bot13.mjs). The comment on each scenario names the C
+// (command-probes.mjs, raw-keys.mjs). The comment on each scenario names the C
 // functions it drives.
 const ALL_FAMILIES = ['makemonx', 'dropterr', 'mergex', 'timersx', 'levelx', 'detectx', 'kickx', 'luadesx', 'cfgerr', 'terrainv', 'bonesshk', 'visionx', 'msgtypex', 'utf8x', 'symx', 'endx', 'musicx', 'regexx', 'hilitex', 'perminvx', 'rcsyntax', 'wizcmdx', 'symlive', 'symrc', 'makeuniq', 'flipmake', 'symlive2', 'symrc2', 'luasave', 'symutf', 'farlookx', ...FAMILIES14_NEW];
 const SCENARIO_FAMILIES = ['makemonx', 'dropterr', 'mergex', 'timersx', 'levelx', 'detectx', 'kickx', 'luadesx', 'terrainv', 'visionx'];
 const FAMILIES = (arg('--families', '') || ALL_FAMILIES.join(',')).split(',');
-// bot13.mjs runs a game's probes only for families it lists (round 2 lost
+// raw-keys.mjs runs a game's probes only for families it lists (round 2 lost
 // its new families' probes to this).
-for (const f of ALL_FAMILIES) if (!FAMILIES13.has(f)) throw new Error(`bot13.mjs FAMILIES13 (with bot14.mjs) lacks ${f}`);
+for (const f of ALL_FAMILIES) if (!RAW_KEY_FAMILIES.has(f)) throw new Error(`raw-keys.mjs RAW_KEY_FAMILIES (with directed.mjs) lacks ${f}`);
 const WEIGHTS = Object.fromEntries((arg('--weights', '') || '').split(',').filter(Boolean).map((x) => { const [f, w] = x.split(':'); return [f, Number(w)]; }));
-const DATA = JSON.parse(fs.readFileSync(path.join(path.dirname(new URL(import.meta.url).pathname), 'b11data.json'), 'utf8'));
+const DATA = JSON.parse(fs.readFileSync(path.join(path.dirname(new URL(import.meta.url).pathname), 'data', 'rc-option-data.json'), 'utf8'));
 const ARMOR = ['blessed +3 elven mithril-coat', 'blessed +2 dwarvish mithril-coat', 'blessed +3 crystal plate mail', 'blessed +2 plate mail', 'blessed +3 studded leather armor'];
 const line = (s) => [...s, '\n'];
 const seq = (name, ops) => ({ k: 'seq', name, ops });
@@ -192,7 +192,7 @@ const FIGHT = ['jackal', 'hill orc', 'gnome lord', 'giant rat', 'hobgoblin', 'co
 const dirKeys = ['h', 'j', 'k', 'l', 'y', 'u', 'b', 'n'];
 const kick = (d) => ['keys', ['\x04', d || pick(dirKeys)]];
 // Special and unique monsters (monsters.h G_UNIQ / special rows), which
-// b11data.json's 334 names leave out. makemon() now admits every species.
+// data/rc-option-data.json's 334 names leave out. makemon() now admits every species.
 const UNIQUES = ['Medusa', 'Wizard of Yendor', 'Croesus', 'Vlad the Impaler', 'Oracle', 'Death', 'Famine', 'Pestilence', 'Juiblex', 'Orcus', 'Yeenoghu', 'Demogorgon', 'Asmodeus', 'Baalzebub',
     'Dispater', 'Geryon', 'Lord Carnarvon', 'Pelias', 'Shaman Karnov', 'Hippocrates', 'King Arthur', 'Grand Master', 'Arch Priest', 'Orion', 'Master of Thieves', 'Lord Sato', 'Twoflower',
     'Norn', 'Neferet the Green', 'Minion of Huhetotl', 'Thoth Amon', 'Chromatic Dragon', 'Cyclops', 'Ixoth', 'Master Kaen', 'Nalzok', 'Scorpius', 'Master Assassin', 'Ashikaga Takauji',
@@ -1579,7 +1579,7 @@ directed('prayx', ['pray.c:fix_worst_trouble', 'pray.c:pleased', 'pray.c:gcrownu
 // priest_talk(), ghod_hitsu() in Minetown.
 function shopxProbe() {
     // Minetown (segOpts dest): object detection, then ^T onto the densest
-    // object cluster (bot14.mjs shopTele), then pick up there.
+    // object cluster (directed.mjs shopTele), then pick up there.
     const enter = [W('blessed potion of object detection', 'od'), U('q', 'od'), ['raw', { k: 'shopTele', b14: true }], ['wait', 1], ['keys', [',']], ['raw', { k: 'shopStay', b8: true, n: rng.range(2, 4), pick: true }]];
     const PAY = ['keys', ['p'], [{ re: 'Pay|pay|\\[yn', keys: ['y'], keep: true }], [{ re: 'Pay for|pay', item: '.', confirm: true }]];
     switch (weighted([['bill', 3], ['container', 2], ['sell', 2.5], ['dig', 2.5], ['pit', 1], ['credit', 1.5], ['rob', 2], ['payWhom', 1.5], ['glob', 1], ['temple', 2]])) {
@@ -1813,7 +1813,7 @@ function segOpts(family, segIdx, ctx) {
 // lines C would reject: regexes the port's glibc regcomp() rejects, unknown
 // message types and colours, percent rules on fields without a maximum,
 // numeric rules on text fields, and a boulder symbol that is a monster's.
-const { regex_init, regex_compile } = await import('/home/vtjeng/development/vtjeng/teleport-contest/.cache/c-diff-b14/wt/js/posixregex.js');
+const { regex_init, regex_compile } = await import((await import('node:url')).pathToFileURL(arg('--regex-js', process.env.SYNTH_REGEX_JS || path.join(path.dirname(new URL(import.meta.url).pathname), '..', '..', '..', 'js', 'posixregex.js'))).href);
 const rxOk = (p) => regex_compile(p, regex_init());
 const HL_TEXT = new Set(['title', 'alignment', 'hunger', 'carrying-capacity', 'dungeon-level', 'version', 'condition']);
 function rcLineOk(l) {

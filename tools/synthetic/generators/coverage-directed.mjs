@@ -1,9 +1,9 @@
-// Generate batch 14 game specifications for botrec.mjs (closed-loop play).
+// Generate batch 14 game specifications for bot/play.mjs (closed-loop play).
 // Usage: node gen14.mjs --count 100 --seed 20261115 [--out inputs/games.jsonl] [--start 1] [--prefix g] [--families a,b] [--weights a:2,b:1]
 // Assembled by build-gen21d.sh (gen14.mjs + gen15-directed.part.mjs); built by build-gen14.sh from gen10.mjs, gen11-common.part.mjs and gen14-families.part.mjs; edit those.
 import fs from 'node:fs';
 import path from 'node:path';
-import { BASE, VALID_CHARACTERS, makeRng } from './lib.mjs';
+import { BASE, VALID_CHARACTERS, makeRng } from '../lib.mjs';
 
 const args = process.argv.slice(2);
 const arg = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
@@ -18,8 +18,8 @@ const newSeed = () => 1 + rng.int(0x7fffffff);
 const p2 = (n) => String(n).padStart(2, '0');
 const weighted = (pairs) => { let t = 0; for (const [, w] of pairs) t += w; let r = rng.next() * t; for (const [v, w] of pairs) { r -= w; if (r < 0) return v; } return pairs.at(-1)[0]; };
 function sample(list, n) { const a = [...list]; const out = []; while (out.length < n && a.length) out.push(a.splice(rng.int(a.length), 1)[0]); return out; }
-import { FAMILIES13, FAMILIES14 } from './bot14.mjs';
-const FAMILIES14_NEW = [...FAMILIES14];
+import { RAW_KEY_FAMILIES, DIRECTED_FAMILIES } from '../bot/directed.mjs';
+const FAMILIES14_NEW = [...DIRECTED_FAMILIES];
 const KEEP_B13_FILTER = false; // R1 and R2 are fixed on main (a6eec31e0, c217e69a5, f500ecaa4, db5822d2a)
 // ---- characters: shuffled rounds over all 73 combinations.
 let charPool = [];
@@ -175,16 +175,16 @@ function a11yOptions(t, numpadOk) {
 // ---- families (batch 13): each family aims at code the port changed in
 // the two days before 11 November 2026 (see ../README.md), or at an area
 // that found defects before. A probe is a 'seq' of agenda operations
-// (bot12.mjs, bot13.mjs). The comment on each scenario names the C
+// (command-probes.mjs, raw-keys.mjs). The comment on each scenario names the C
 // functions it drives.
 const ALL_FAMILIES = ['makemonx', 'dropterr', 'mergex', 'timersx', 'levelx', 'detectx', 'kickx', 'luadesx', 'cfgerr', 'terrainv', 'bonesshk', 'visionx', 'msgtypex', 'utf8x', 'symx', 'endx', 'musicx', 'regexx', 'hilitex', 'perminvx', 'rcsyntax', 'wizcmdx', 'symlive', 'symrc', 'makeuniq', 'flipmake', 'symlive2', 'symrc2', 'luasave', 'symutf', 'farlookx', ...FAMILIES14_NEW];
 const SCENARIO_FAMILIES = ['makemonx', 'dropterr', 'mergex', 'timersx', 'levelx', 'detectx', 'kickx', 'luadesx', 'terrainv', 'visionx'];
 const FAMILIES = (arg('--families', '') || ALL_FAMILIES.join(',')).split(',');
-// bot13.mjs runs a game's probes only for families it lists (round 2 lost
+// raw-keys.mjs runs a game's probes only for families it lists (round 2 lost
 // its new families' probes to this).
-for (const f of ALL_FAMILIES) if (!FAMILIES13.has(f)) throw new Error(`bot13.mjs FAMILIES13 (with bot14.mjs) lacks ${f}`);
+for (const f of ALL_FAMILIES) if (!RAW_KEY_FAMILIES.has(f)) throw new Error(`raw-keys.mjs RAW_KEY_FAMILIES (with directed.mjs) lacks ${f}`);
 const WEIGHTS = Object.fromEntries((arg('--weights', '') || '').split(',').filter(Boolean).map((x) => { const [f, w] = x.split(':'); return [f, Number(w)]; }));
-const DATA = JSON.parse(fs.readFileSync(path.join(path.dirname(new URL(import.meta.url).pathname), 'b11data.json'), 'utf8'));
+const DATA = JSON.parse(fs.readFileSync(path.join(path.dirname(new URL(import.meta.url).pathname), 'data', 'rc-option-data.json'), 'utf8'));
 const ARMOR = ['blessed +3 elven mithril-coat', 'blessed +2 dwarvish mithril-coat', 'blessed +3 crystal plate mail', 'blessed +2 plate mail', 'blessed +3 studded leather armor'];
 const line = (s) => [...s, '\n'];
 const seq = (name, ops) => ({ k: 'seq', name, ops });
@@ -192,7 +192,7 @@ const FIGHT = ['jackal', 'hill orc', 'gnome lord', 'giant rat', 'hobgoblin', 'co
 const dirKeys = ['h', 'j', 'k', 'l', 'y', 'u', 'b', 'n'];
 const kick = (d) => ['keys', ['\x04', d || pick(dirKeys)]];
 // Special and unique monsters (monsters.h G_UNIQ / special rows), which
-// b11data.json's 334 names leave out. makemon() now admits every species.
+// data/rc-option-data.json's 334 names leave out. makemon() now admits every species.
 const UNIQUES = ['Medusa', 'Wizard of Yendor', 'Croesus', 'Vlad the Impaler', 'Oracle', 'Death', 'Famine', 'Pestilence', 'Juiblex', 'Orcus', 'Yeenoghu', 'Demogorgon', 'Asmodeus', 'Baalzebub',
     'Dispater', 'Geryon', 'Lord Carnarvon', 'Pelias', 'Shaman Karnov', 'Hippocrates', 'King Arthur', 'Grand Master', 'Arch Priest', 'Orion', 'Master of Thieves', 'Lord Sato', 'Twoflower',
     'Norn', 'Neferet the Green', 'Minion of Huhetotl', 'Thoth Amon', 'Chromatic Dragon', 'Cyclops', 'Ixoth', 'Master Kaen', 'Nalzok', 'Scorpius', 'Master Assassin', 'Ashikaga Takauji',
@@ -1621,7 +1621,7 @@ directed('prayx', ['pray.c:gcrownu', 'pray.c:pleased', 'pray.c:bestow_artifact',
 // priest_talk() in Minetown.
 function shopxProbe() {
     // Minetown (segOpts dest): object detection, then ^T onto the densest
-    // object cluster (bot14.mjs shopTele), which calls u_entered_shop().
+    // object cluster (directed.mjs shopTele), which calls u_entered_shop().
     // ESC ends object detection's map browse, which otherwise eats the ^T.
     const detect = [W('blessed potion of object detection', 'od'), U('q', 'od'), ['keys', ['\x1b']]];
     const tele = ['raw', { k: 'shopTele', b14: true }];
@@ -2255,7 +2255,11 @@ directed('dogx', ['dog.c:mon_arrive', 'dog.c:keepdogs', 'dog.c:losedogs', 'dog.c
 // potions join weapx. Every family's target list keeps only functions the
 // refreshed coverage map (.cache/lead/cov/map) still has unexecuted lines
 // in, so target coverage is measured against what is left.
-const COVMAP = JSON.parse(fs.readFileSync('/home/vtjeng/development/vtjeng/teleport-contest/.cache/lead/cov/map/coverage-functions.json', 'utf8'));
+// --coverage-map <coverage-functions.json> (a C coverage map) narrows each
+// family's target list for --targets-out; without one every target is kept.
+// The games written do not depend on it.
+const COVMAP_FILE = arg('--coverage-map', null);
+const COVMAP = COVMAP_FILE ? JSON.parse(fs.readFileSync(COVMAP_FILE, 'utf8')) : [];
 const UNEXEC = new Map();
 for (const f of COVMAP) if (f.file.startsWith('src/')) UNEXEC.set(`${f.file.slice(4)}:${f.function}`, (UNEXEC.get(`${f.file.slice(4)}:${f.function}`) || 0) + f.linesUncovered);
 
@@ -2278,7 +2282,7 @@ function polyTrapProbe() {
     return seq(`polyTrap:${t}`, ops);
 }
 
-const keepTargets = (ts) => ts.filter((t) => (UNEXEC.get(t) || 0) > 0);
+const keepTargets = (ts) => ts.filter((t) => (!COVMAP_FILE || (UNEXEC.get(t) || 0) > 0));
 for (const name of ['alchemy', 'readx', 'kickx', 'invokex', 'bridgex']) delete DIRECTED[name];
 directed('wandx', [...DIRECTED.wandx.targets, 'read.c:recharge', 'read.c:seffect_enchant_armor', 'read.c:doread', 'read.c:do_genocide', 'read.c:do_class_genocide', 'write.c:dowrite', 'read.c:wand_explode', 'zap.c:drain_item'], () => (chance(0.3) ? readxProbe() : wandxProbe()), [5, 8]);
 directed('weapx', [...DIRECTED.weapx.targets, 'potion.c:potionhit', 'artifact.c:artifact_hit'], () => (chance(0.2) ? potionHitProbe() : weapxProbe()), [5, 8]);
@@ -2693,7 +2697,7 @@ directed('luay', ['sp_lev.c:lspo_feature', 'sp_lev.c:lspo_grave', 'sp_lev.c:crea
 
 // vaulty: vault.c invault(), gd_move(), wallify_vault(), the guard's
 // questions and corridor; a wizard-mode ^T into the vault that gold
-// detection shows (bot14.mjs vaultTele: a 2x2 block of '$').
+// detection shows (directed.mjs vaultTele: a 2x2 block of '$').
 function vaultyProbe() {
     const name = pick(['Croesus', 'Kroisos', 'Creosote', CUR.name, 'Fred', 'Croesus']);
     const ops = [ANS({ re: 'who are you|Who are you', keys: line(name), keep: true }, { re: 'Really attack', keys: ['n'], keep: true }, DIE_N)];
@@ -2842,10 +2846,10 @@ directed('weapz', ['weapon.c:weapon_hit_bonus', 'weapon.c:weapon_dam_bonus', 'we
 // ---- batch 16 target filter (assembled last): every family's target
 // list keeps only functions the coverage map with batch 15 merged
 // (.cache/lead/cov/map-current) still has unexecuted lines in.
-const COVMAP16 = JSON.parse(fs.readFileSync('/home/vtjeng/development/vtjeng/teleport-contest/.cache/lead/cov/map-current/coverage-functions.json', 'utf8'));
+const COVMAP16 = COVMAP;
 const UNEXEC16 = new Map();
 for (const f of COVMAP16) if (f.file.startsWith('src/')) UNEXEC16.set(`${f.file.slice(4)}:${f.function}`, (UNEXEC16.get(`${f.file.slice(4)}:${f.function}`) || 0) + f.linesUncovered);
-for (const d of Object.values(DIRECTED)) d.targets = [...new Set(d.targets)].filter((t) => (UNEXEC16.get(t) || 0) > 0);
+for (const d of Object.values(DIRECTED)) d.targets = [...new Set(d.targets)].filter((t) => (!COVMAP_FILE || (UNEXEC16.get(t) || 0) > 0));
 
 // ---- directed families A (batch 17): shops, money, theft, vaults and
 // temple priests, aimed at the gameplay lines the map of every gated game
@@ -3344,7 +3348,7 @@ const C17_LVM = (name) => ['keys', ['\x16'], [{ re: 'To what level', keys: ['?',
 // wizard-mode ^E (findit()): every trap nearby becomes seen.
 const C17_SEE = ['keys', ['\x05']];
 const C17_PICK = (b = '') => [W(`${b}pick-axe`, 'p'), U('w', 'p')];
-// dir 'fwd' is the square the last stepOff moved to (bot14.mjs).
+// dir 'fwd' is the square the last stepOff moved to (directed.mjs).
 const C17_DIG = (dir) => ['raw', { k: 'use', key: 'a', tag: 'p', dir }];
 // Deterministic geometry (stepOff picks its direction at run time, and the
 // bot answers a dig-direction prompt with a random offered direction, so
@@ -4519,7 +4523,7 @@ directed('planez', ['dbridge.c:destroy_drawbridge', 'dbridge.c:do_entity', 'objn
 // ---- batch 17 target filter (assembled last): every family's target
 // list keeps only functions the map of every gated game
 // (.cache/lead/cov/map-current) still has unexecuted lines in.
-for (const d of Object.values(DIRECTED)) d.targets = [...new Set(d.targets)].filter((t) => (UNEXEC16.get(t) || 0) > 0);
+for (const d of Object.values(DIRECTED)) d.targets = [...new Set(d.targets)].filter((t) => (!COVMAP_FILE || (UNEXEC16.get(t) || 0) > 0));
 
 // ---- batch 18 directed families A (fork A): shops, bills, vaults and the
 // Minetown temple, aimed at gameplay lines the incremental map of every
@@ -7206,7 +7210,7 @@ const K18_BOX = () => [W(pick(['sack', 'oilskin sack', 'unlocked large box', 'sa
 // An item's name typed at the next "What do you want to eat?" style
 // getobj prompt is not possible; floor eating answers "eat it?" with y.
 const K18_EATFLOOR = ['keys', ['e'], [{ re: 'eat (?:it|one|them)\\?', keys: ['y'] }, { re: 'What do you want to eat', keys: ['\x1b'] }, K18_DIE, K18_YES]];
-// Every 'keys' step replaces the bot's scripted answers (bot11.mjs), so
+// Every 'keys' step replaces the bot's scripted answers (rc-options.mjs), so
 // each carries the "Die?" answer itself.
 const K18_PICKALL = ['keys', [','], [K18_DIE, K18_YES], [{ re: 'Pick up what', send: [',', '\n'] }]];
 
@@ -7786,7 +7790,7 @@ DIRECTED.regionq.tokens = () => ['pettype:none'];
 // list keeps only functions the incremental map of every gated game
 // (.cache/lead/cov/map-current, batch 17 included) still has unexecuted
 // lines in (UNEXEC16 is read from map-current by gen16-dfam-z).
-for (const d of Object.values(DIRECTED)) d.targets = [...new Set(d.targets)].filter((t) => (UNEXEC16.get(t) || 0) > 0);
+for (const d of Object.values(DIRECTED)) d.targets = [...new Set(d.targets)].filter((t) => (!COVMAP_FILE || (UNEXEC16.get(t) || 0) > 0));
 
 // ---- batch 19 directed families: games of two or more segments, where
 // state crosses a segment boundary (the scorer calls runSegment() once a
@@ -8622,7 +8626,7 @@ const B20_PREP = () => { const g = B20_GAME(); if (g.prep) return [ANS(B20_DIE),
 const B20_KNOW = (sp, tag) => [ANS({ re: 'difficult to comprehend|Continue\\?', keys: ['y'], keep: true }, { re: 'Refresh your memory', keys: ['n'], keep: true }), W(`blessed spellbook of ${sp}`, tag), U('r', tag), ['wait', 1], U('r', tag), ['wait', 1], U('r', tag), ['wait', 1], U('r', tag), ['wait', 1]];
 // A cast at a monster: the spell is picked from the menu and the direction
 // prompt is left to the bot, which answers the last monster direction
-// three times in four (botrec.mjs; answers are not '@mon'-mapped).
+// three times in four (bot/play.mjs; answers are not '@mon'-mapped).
 const B20_ZCAST = (sp) => ['keys', ['Z'], [{ re: 'Cast which spell\\?', keys: ['?'] }, B20_DIE, { re: 'Really attack', keys: ['y'] }], [{ re: 'Choose which spell|Currently known spells', item: sp, confirm: false }]];
 const B20_ZMON = (sp) => Array.from({ length: B20_CASTER() ? 2 : 3 }, () => [B20_ZCAST(sp), ['wait', 1]]).flat();
 // Non-casters fail often, so they cast three times.
@@ -9559,7 +9563,7 @@ const F20_LOAD = (f) => dx('wizloaddes', [{ re: 'Load which des lua file', keys:
 // and H (a diagonal Y stops at the first edge: getpos.c truncate_to_map()), then
 // moved to the absolute square (x, y). A '#' (autodescribe toggle, which
 // changes the top line) after every 6 keys keeps the bot's same-screen
-// guard (botrec.mjs: 13 identical screens flush its queue) from firing;
+// guard (bot/play.mjs: 13 identical screens flush its queue) from firing;
 // the '#'s come in pairs.
 const F20_ABS = (x, y) => {
     const k = [...Array(3).fill('K'), ...Array(10).fill('H')]; let dx = x - 1; let dy = y;
@@ -11728,7 +11732,7 @@ directed('lev20f', ['minion.c:demon_talk'], lev20fProbe, [2, 3], () => rng.range
 // ---- batch 20 target filter (assembled after every gen20 part): every
 // batch 20 family's target list keeps only functions map-current
 // (.cache/lead/cov/map-current) still has unexecuted lines in.
-for (const d of Object.values(DIRECTED)) d.targets = [...new Set(d.targets)].filter((t) => (UNEXEC16.get(t) || 0) > 0);
+for (const d of Object.values(DIRECTED)) d.targets = [...new Set(d.targets)].filter((t) => (!COVMAP_FILE || (UNEXEC16.get(t) || 0) > 0));
 
 // ---- batch 21 directed families P (design fork P): inventory and pickup
 // code (invent.c, pickup.c), aimed at the residual unrun lines of
@@ -13381,7 +13385,7 @@ DIRECTED.poly21c.tokens = () => ['pettype:none'];
 // ---- batch 21 target filter (assembled after every gen21 part): every
 // batch 21 family's target list keeps only functions map-current
 // (.cache/lead/cov/map-current) still has unexecuted lines in.
-for (const d of Object.values(DIRECTED)) d.targets = [...new Set(d.targets)].filter((t) => (UNEXEC16.get(t) || 0) > 0);
+for (const d of Object.values(DIRECTED)) d.targets = [...new Set(d.targets)].filter((t) => (!COVMAP_FILE || (UNEXEC16.get(t) || 0) > 0));
 
 
 if (arg('--targets-out', '')) fs.writeFileSync(arg('--targets-out', ''), `${JSON.stringify(Object.fromEntries(Object.entries(DIRECTED).map(([k, v]) => [k, v.targets])), null, 1)}\n`);
@@ -13454,7 +13458,7 @@ function segOpts(family, segIdx, ctx) {
 // lines C would reject: regexes the port's glibc regcomp() rejects, unknown
 // message types and colours, percent rules on fields without a maximum,
 // numeric rules on text fields, and a boulder symbol that is a monster's.
-const { regex_init, regex_compile } = await import('/home/vtjeng/development/vtjeng/teleport-contest/.cache/c-diff-b22/wt/js/posixregex.js');
+const { regex_init, regex_compile } = await import((await import('node:url')).pathToFileURL(arg('--regex-js', process.env.SYNTH_REGEX_JS || path.join(path.dirname(new URL(import.meta.url).pathname), '..', '..', '..', 'js', 'posixregex.js'))).href);
 const rxOk = (p) => regex_compile(p, regex_init());
 const HL_TEXT = new Set(['title', 'alignment', 'hunger', 'carrying-capacity', 'dungeon-level', 'version', 'condition']);
 function rcLineOk(l) {

@@ -1,7 +1,7 @@
-// Closed-loop recorder for batch 11 (batch 6's bot plus bot7.mjs, bot8.mjs, bot9.mjs, bot10.mjs and bot11.mjs): plays one generated game in the patched C
+// Closed-loop recorder for batch 11 (batch 6's bot plus late-game.mjs, save-restore.mjs, vault-castle.mjs, depth.mjs and rc-options.mjs): plays one generated game in the patched C
 // recorder, choosing each key from the screen C shows at that input boundary,
 // and writes the session (recipe keys plus C's steps).
-// Usage: node botrec.mjs <game.json|-> <out.session.json> [--recipe <recipe.json>] [--trace]
+// Usage: node bot/play.mjs <game.json|-> <out.session.json> [--recipe <recipe.json>] [--trace]
 // The game JSON comes from gen6.mjs. Deterministic for a given game: the bot's
 // choices depend only on its own seeded PRNG and on C's screens.
 // Batch 5's bot plus family behaviour chosen by each segment's `mode`:
@@ -13,23 +13,23 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { makeRng } from './lib.mjs';
-import { REPO } from './repo.mjs';
-import { FAMILIES7, install as install7 } from './bot7.mjs';
-import { FAMILIES8, install as install8 } from './bot8.mjs';
-import { FAMILIES9, install as install9 } from './bot9.mjs';
-import { FAMILIES10, install as install10 } from './bot10.mjs';
-import { FAMILIES11, install as install11 } from './bot11.mjs';
-import { FAMILIES12, install as install12 } from './bot12.mjs';
-import { FAMILIES13, install as install13 } from './bot13.mjs';
-import { install as install14 } from './bot14.mjs';
-import { install as install19 } from './bot19.mjs';
-import { install as install22 } from './bot22.mjs';
-// Batch 23: imported after bot22.mjs so its family names reach FAMILIES13
-// and FAMILIES22 before any install() runs.
-import { install as install23 } from './bot23.mjs';
-// Batch 24: imported after bot23.mjs (its names join FAMILIES23 too).
-import { install as install24 } from './bot24.mjs';
+import { makeRng } from '../lib.mjs';
+import { REPO } from '../repo.mjs';
+import { LATE_GAME_FAMILIES, install as installLateGame } from './late-game.mjs';
+import { SAVE_RESTORE_FAMILIES, install as installSaveRestore } from './save-restore.mjs';
+import { VAULT_CASTLE_FAMILIES, install as installVaultCastle } from './vault-castle.mjs';
+import { DEPTH_FAMILIES, install as installDepth } from './depth.mjs';
+import { RC_OPTION_FAMILIES, install as installRcOptions } from './rc-options.mjs';
+import { COMMAND_PROBE_FAMILIES, install as installCommandProbes } from './command-probes.mjs';
+import { RAW_KEY_FAMILIES, install as installRawKeys } from './raw-keys.mjs';
+import { install as installDirected } from './directed.mjs';
+import { install as installSavedGames } from './saved-games.mjs';
+import { install as installLongNatural } from './long-natural.mjs';
+// Batch 23: imported after long-natural.mjs so its family names reach RAW_KEY_FAMILIES
+// and LONG_NATURAL_FAMILIES before any install() runs.
+import { install as installDisplayProbes } from './display-probes.mjs';
+// Batch 24: imported after display-probes.mjs (its names join DISPLAY_PROBE_FAMILIES too).
+import { install as installInterfaceProbes } from './interface-probes.mjs';
 
 const args = process.argv.slice(2);
 const gamePath = args[0];
@@ -160,7 +160,7 @@ class Bot {
 
     // ---- start-of-game plans (debug-mode kits and books)
     buildAgenda() {
-        if (FAMILIES7.has(this.mode)) return this.buildAgenda7();
+        if (LATE_GAME_FAMILIES.has(this.mode)) return this.buildAgenda7();
         const a = [];
         const o = this.opts;
         if (this.mode === 'magic' && !o.caster && o.books) {
@@ -259,7 +259,7 @@ class Bot {
         if (getpos) { this.why = 'getpos'; return this.chance(0.5) ? '.' : '\x1b'; }
         // A yes/no question on the top line is a prompt wherever C left the
         // cursor (after a text window it can stay below the top line).
-        if (cy === 0 || (cy >= 22 && !rows[cy]?.text.includes('Dlvl')) || (FAMILIES8.has(this.mode) && /\[[ynaq#]+\](?: \(.\))?$/u.test(top))) {
+        if (cy === 0 || (cy >= 22 && !rows[cy]?.text.includes('Dlvl')) || (SAVE_RESTORE_FAMILIES.has(this.mode) && /\[[ynaq#]+\](?: \(.\))?$/u.test(top))) {
             this.stats.prompt++; this.why = `prompt ${top.slice(0, 40)}`;
             return this.prompt(top);
         }
@@ -321,7 +321,7 @@ class Bot {
             const opts = yn[1];
             if (/Really save\?/u.test(t)) return this.saving ? 'y' : 'n';
             if (/Really quit\?/u.test(t)) return 'n';
-            if (/^Die\?/u.test(t)) return this.chance(FAMILIES7.has(this.mode) ? 0.03 : 0.1) ? 'y' : 'n';
+            if (/^Die\?/u.test(t)) return this.chance(LATE_GAME_FAMILIES.has(this.mode) ? 0.03 : 0.1) ? 'y' : 'n';
             if (/Are you sure you want to pray\?/u.test(t)) return 'y';
             if (/Really attack/u.test(t)) { if (this.angerIntent) { this.angerIntent = false; return 'y'; } return this.style === 'dive' ? (this.chance(0.3) ? 'y' : 'n') : (this.chance(0.03) ? 'y' : 'n'); }
             if (/Still climb\?|no return/u.test(t)) return 'n';
@@ -1005,7 +1005,7 @@ class Bot {
         // Dungeon features: walk to a fountain, altar or throne and use it.
         const fk = this.featureAction(rows, hx, hy, top, info, canPray);
         if (fk) return fk;
-        if (FAMILIES7.has(this.mode)) return this.modeAction7(rows, hx, hy, top, s, info);
+        if (LATE_GAME_FAMILIES.has(this.mode)) return this.modeAction7(rows, hx, hy, top, s, info);
         switch (this.mode) {
         case 'items': {
             if (this.inv.size && this.chance(0.1)) { const k = this.useInv(rows, hx, hy); if (k) return k; }
@@ -1039,7 +1039,7 @@ class Bot {
     }
 
     featureAction(rows, hx, hy, top, info, canPray) {
-        const want = this.mode === 'places' ? 0.6 : this.mode === 'gods' ? 0.5 : FAMILIES7.has(this.mode) ? 0.15 : this.mode === 'wizard' || this.mode === 'items' ? 0.25 : 0.12;
+        const want = this.mode === 'places' ? 0.6 : this.mode === 'gods' ? 0.5 : LATE_GAME_FAMILIES.has(this.mode) ? 0.15 : this.mode === 'wizard' || this.mode === 'items' ? 0.25 : 0.12;
         if (this.feat && this.feat.x === hx && this.feat.y === hy) {
             if (this.featLeft-- <= 0) { this.featDone.add(`${hx},${hy}`); this.feat = null; return null; }
             this.stats.featureUse++;
@@ -1314,40 +1314,40 @@ class Bot {
     }
 }
 
-install7(Bot);
-// Batch 8 families reuse every batch 7 hook (FAMILIES7 gates them) and
-// wrap them with their own (bot8.mjs).
-for (const f of FAMILIES8) FAMILIES7.add(f);
-install8(Bot);
-// Batch 9 families reuse the batch 7 and 8 hooks (FAMILIES7 and FAMILIES8
-// gate them) and wrap them with their own (bot9.mjs).
-for (const f of FAMILIES9) { FAMILIES7.add(f); FAMILIES8.add(f); }
-install9(Bot);
+installLateGame(Bot);
+// Batch 8 families reuse every batch 7 hook (LATE_GAME_FAMILIES gates them) and
+// wrap them with their own (save-restore.mjs).
+for (const f of SAVE_RESTORE_FAMILIES) LATE_GAME_FAMILIES.add(f);
+installSaveRestore(Bot);
+// Batch 9 families reuse the batch 7 and 8 hooks (LATE_GAME_FAMILIES and SAVE_RESTORE_FAMILIES
+// gate them) and wrap them with their own (vault-castle.mjs).
+for (const f of VAULT_CASTLE_FAMILIES) { LATE_GAME_FAMILIES.add(f); SAVE_RESTORE_FAMILIES.add(f); }
+installVaultCastle(Bot);
 // Batch 10 families reuse the batch 7, 8 and 9 hooks and wrap them with
-// their own (bot10.mjs).
-for (const f of FAMILIES10) { FAMILIES7.add(f); FAMILIES8.add(f); FAMILIES9.add(f); }
-install10(Bot);
+// their own (depth.mjs).
+for (const f of DEPTH_FAMILIES) { LATE_GAME_FAMILIES.add(f); SAVE_RESTORE_FAMILIES.add(f); VAULT_CASTLE_FAMILIES.add(f); }
+installDepth(Bot);
 // Batch 11 families reuse the batch 7, 8 and 9 hooks and wrap them with
-// their own (bot11.mjs).
-for (const f of FAMILIES11) { FAMILIES7.add(f); FAMILIES8.add(f); FAMILIES9.add(f); }
-install11(Bot);
-// Batch 12 families reuse every batch 11 hook (bot12.mjs adds them to
-// FAMILIES11) and add the 'seq' probe.
-install12(Bot);
-for (const f of FAMILIES12) { FAMILIES7.add(f); FAMILIES8.add(f); FAMILIES9.add(f); }
-// Batch 13 families reuse every batch 12 hook and add 'raw' and 'ans' (bot13.mjs).
-install13(Bot);
+// their own (rc-options.mjs).
+for (const f of RC_OPTION_FAMILIES) { LATE_GAME_FAMILIES.add(f); SAVE_RESTORE_FAMILIES.add(f); VAULT_CASTLE_FAMILIES.add(f); }
+installRcOptions(Bot);
+// Batch 12 families reuse every batch 11 hook (command-probes.mjs adds them to
+// RC_OPTION_FAMILIES) and add the 'seq' probe.
+installCommandProbes(Bot);
+for (const f of COMMAND_PROBE_FAMILIES) { LATE_GAME_FAMILIES.add(f); SAVE_RESTORE_FAMILIES.add(f); VAULT_CASTLE_FAMILIES.add(f); }
+// Batch 13 families reuse every batch 12 hook and add 'raw' and 'ans' (raw-keys.mjs).
+installRawKeys(Bot);
 // Batch 14 directed families: 'fwd' directions and '@fwd' keys.
-install14(Bot);
+installDirected(Bot);
 // Batch 19: saved-game menu and askname at a nameless segment's start.
-install19(Bot);
-// Batch 22: long natural games (bot22.mjs, mode 'long22').
-install22(Bot);
-// Batch 23: display probes in normal play (bot23.mjs).
-install23(Bot);
-// Batch 24: interface probes (bot24.mjs), after bot23 so its wrapper runs first.
-install24(Bot);
-for (const f of FAMILIES13) { FAMILIES7.add(f); FAMILIES8.add(f); FAMILIES9.add(f); }
+installSavedGames(Bot);
+// Batch 22: long natural games (long-natural.mjs, mode 'long22').
+installLongNatural(Bot);
+// Batch 23: display probes in normal play (display-probes.mjs).
+installDisplayProbes(Bot);
+// Batch 24: interface probes (interface-probes.mjs), after bot23 so its wrapper runs first.
+installInterfaceProbes(Bot);
+for (const f of RAW_KEY_FAMILIES) { LATE_GAME_FAMILIES.add(f); SAVE_RESTORE_FAMILIES.add(f); VAULT_CASTLE_FAMILIES.add(f); }
 
 // ------------------------------------------------------------------ main
 const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'nh-rec-'));

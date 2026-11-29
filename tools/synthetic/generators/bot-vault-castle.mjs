@@ -1,4 +1,4 @@
-// Generate batch 9 game specifications for botrec.mjs (closed-loop play).
+// Generate batch 9 game specifications for bot/play.mjs (closed-loop play).
 // Usage: node gen9.mjs --count 3000 --seed 20261109 [--out inputs/games.jsonl] [--start 1] [--prefix g]
 // Eight families in equal shares, assigned in turn (see FAMILIES): vault
 // (a vault entered by teleport, the guard's questions, following or
@@ -21,7 +21,7 @@
 // Deterministic for a given --seed.
 import fs from 'node:fs';
 import path from 'node:path';
-import { BASE, VALID_CHARACTERS, makeRng } from './lib.mjs';
+import { BASE, VALID_CHARACTERS, makeRng } from '../lib.mjs';
 
 const args = process.argv.slice(2);
 const arg = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };

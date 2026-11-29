@@ -3,11 +3,11 @@
 // rests and prays when hurt, waits for its pet at the stairs, advances
 // skills, uses unknown items when safe, shops, and descends at a pace set
 // by its experience level. Every key is still chosen from C's screen, as in
-// botrec.mjs; nothing reads game state outside the screen.
+// bot/play.mjs; nothing reads game state outside the screen.
 // modeOpts: pace (depth wanted per experience level), shop (enter and use
 //   shops), petWait (wait on the stairs for a visible pet), useRate (share
 //   of idle commands spent on items), restAt (rest below this HP fraction).
-export const FAMILIES22 = new Set(['long22']);
+export const LONG_NATURAL_FAMILIES = new Set(['long22']);
 
 const WORN_RE = /\((?:being worn|on (?:left|right) (?:hand|wrist)|in use|embedded in your skin|lit|attached to you)/u;
 const WIELD_RE = /\((?:weapon in hands?|wielded|alternate weapon|in quiver|at the ready|wielded in other hand|weapons? in hands?)/u;
@@ -16,7 +16,7 @@ const BAD_CORPSE_RE = /cockatrice|chickatrice|Medusa|green slime|Rider|Death|Fam
 
 export function install(Bot) {
     const P = Bot.prototype;
-    const is22 = (b) => FAMILIES22.has(b.mode);
+    const is22 = (b) => LONG_NATURAL_FAMILIES.has(b.mode);
     // Boosted start (debug mode; the generator puts modeOpts.boost on a
     // game's fresh-game segments only): a level change and wished-for
     // armour and amulet, which useItem22 then wears.

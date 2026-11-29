@@ -8,7 +8,7 @@
 // are deep games and the rest cycle through the three older families.
 import fs from 'node:fs';
 import path from 'node:path';
-import { BASE, buildRc, makeRng, pickCharacter, tokenize } from './lib.mjs';
+import { BASE, buildRc, makeRng, pickCharacter, tokenize } from '../lib.mjs';
 
 const args = process.argv.slice(2);
 const arg = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
@@ -20,7 +20,7 @@ const DEEP_SHARE = Number(arg('--deep-share', '0'));
 const MAX_KEYS = 1500;
 const NAMES = ['Arda', 'Borin', 'Celes', 'Dunmor', 'Eowyn', 'Faramir', 'Gilda', 'Hurin', 'Ioreth', 'Jarl', 'Kestrel', 'Lorien', 'Mirabel', 'Nimue', 'Orrin', 'Pell'];
 
-const sources = JSON.parse(fs.readFileSync(path.join(BASE, 'inputs', 'sources.json'), 'utf8'));
+const sources = JSON.parse(fs.readFileSync(arg('--sources', path.join(path.dirname(new URL(import.meta.url).pathname), 'data', 'session-sources.json')), 'utf8'));
 const playable = sources.filter((s) => !s.restore && s.moves.length > 0);
 const tokenized = sources.map((s) => tokenize(s.moves));
 const rng = makeRng(SEED);
@@ -188,7 +188,7 @@ function deepEvent(state, opening) {
     }
 }
 function deepGame(id) {
-    if (!deepNames) deepNames = JSON.parse(fs.readFileSync(path.join(BASE, 'inputs', 'deep-names.json'), 'utf8'));
+    if (!deepNames) deepNames = JSON.parse(fs.readFileSync(arg('--wish-names', path.join(path.dirname(new URL(import.meta.url).pathname), 'data', 'wish-names.json')), 'utf8'));
     const character = pickCharacter(rng);
     character.name = rng.pick(NAMES);
     const legacy = chance(0.25); const tutorial = chance(0.1);

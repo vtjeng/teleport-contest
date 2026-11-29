@@ -1,4 +1,4 @@
-// Generate batch 6 game specifications for botrec.mjs (closed-loop play).
+// Generate batch 6 game specifications for bot/play.mjs (closed-loop play).
 // Usage: node gen6.mjs --count 3000 --seed 20261106 [--out inputs/games.jsonl] [--start 1] [--prefix g]
 // Families, in equal shares and interleaved (see FAMILIES below): items
 // (active use of carried items), shops (find shops, buy, sell, pay, steal),
@@ -11,7 +11,7 @@
 // Deterministic for a given --seed.
 import fs from 'node:fs';
 import path from 'node:path';
-import { BASE, VALID_CHARACTERS, makeRng } from './lib.mjs';
+import { BASE, VALID_CHARACTERS, makeRng } from '../lib.mjs';
 
 const args = process.argv.slice(2);
 const arg = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
@@ -170,7 +170,7 @@ const SPECIAL_SPELL = {
 const EXTRA_BOOKS = ['force bolt', 'sleep', 'healing', 'detect monsters', 'light', 'protection', 'jumping', 'knock', 'confuse monster',
     'slow monster', 'cure blindness', 'drain life', 'wizard lock', 'create monster', 'detect food', 'cause fear', 'extra healing', 'identify',
     'stone to flesh', 'detect unseen', 'remove curse', 'magic missile', 'haste self', 'levitation', 'teleport away', 'fireball', 'cone of cold'];
-// Debug-mode kits (botrec.mjs runs each one): ride (saddle and a tame
+// Debug-mode kits (bot/play.mjs runs each one): ride (saddle and a tame
 // steed, #ride), dig (pick or wand of digging, dig down and sideways), traps
 // (wished traps, #untrap, stepping on them), terrain (wished fountain,
 // throne, sink, altar, grave or tree, and their commands), tour (^V to named

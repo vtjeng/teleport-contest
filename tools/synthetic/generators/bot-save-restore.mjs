@@ -1,4 +1,4 @@
-// Generate batch 8 game specifications for botrec.mjs (closed-loop play).
+// Generate batch 8 game specifications for bot/play.mjs (closed-loop play).
 // Usage: node gen8.mjs --count 3000 --seed 20261108 [--out inputs/games.jsonl] [--start 1] [--prefix g]
 // Seven families in equal shares, assigned in turn (see FAMILIES):
 // saveload (save and restore across segments, with ^P after each restore,
@@ -14,7 +14,7 @@
 // README.md. Deterministic for a given --seed.
 import fs from 'node:fs';
 import path from 'node:path';
-import { BASE, VALID_CHARACTERS, makeRng } from './lib.mjs';
+import { BASE, VALID_CHARACTERS, makeRng } from '../lib.mjs';
 
 const args = process.argv.slice(2);
 const arg = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
@@ -166,7 +166,7 @@ function rcText(c, tokens, lines = []) {
 
 // ---- families and their kits
 const FAMILIES = ['saveload', 'revisit', 'bones', 'menus', 'town', 'gadgets', 'roam'];
-// State a save file (and a level file) carries; bot8.mjs stateKit().
+// State a save file (and a level file) carries; save-restore.mjs stateKit().
 const SAVE_KITS = [['engrave', 4], ['lights', 4], ['timers', 2], ['cloud', 1.5], ['pets', 2], ['traps', 1.5], ['punish', 1], ['poly', 1.5], ['lev', 1], ['invis', 1],
     ['worm', 1], ['named', 1.5], ['container', 1.5], ['hole', 1], ['shop', 1.5], ['engulf', 1], ['light', 1]];
 const REVISIT_KITS = [['engrave', 6], ['lights', 6], ['shopdmg', 3], ['hole', 1.5], ['traps', 1.5], ['timers', 1], ['pets', 1], ['container', 0.7], ['cloud', 0.7], ['light', 0.7]];

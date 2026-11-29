@@ -1,12 +1,12 @@
-// Batch 9 family behaviour for botrec.mjs's Bot: agendas, agenda steps,
+// Batch 9 family behaviour for bot/play.mjs's Bot: agendas, agenda steps,
 // prompts, menus and free play for the vault, wizard, castle, spells,
 // polyplay, shopbill, elbereth and wander families (see gen9.mjs and
-// README.md). Installed onto Bot.prototype after bot7.mjs and bot8.mjs; it
+// README.md). Installed onto Bot.prototype after late-game.mjs and save-restore.mjs; it
 // wraps their hooks and hands everything it does not handle back to them,
 // and reuses bot8's agenda steps (those marked b8). Every choice reads the
 // bot's own seeded PRNG, so the bot stays deterministic for a game
 // specification.
-export const FAMILIES9 = new Set(['vault', 'wizard', 'castle', 'spells', 'polyplay', 'shopbill', 'elbereth', 'wander']);
+export const VAULT_CASTLE_FAMILIES = new Set(['vault', 'wizard', 'castle', 'spells', 'polyplay', 'shopbill', 'elbereth', 'wander']);
 const DIRS8 = [[-1, 0], [0, 1], [0, -1], [1, 0], [-1, -1], [1, -1], [-1, 1], [1, 1]];
 const MON_RE = /[A-HJ-Za-z&;:'@]/u;
 // Spells that ask for a direction (objects.h IMMEDIATE or RAY); the others
@@ -25,24 +25,24 @@ export function install(Bot) {
 
     // ---------------------------------------------------------------- hooks
     const buildAgenda7 = P.buildAgenda7;
-    P.buildAgenda7 = function buildAgenda9w() { return FAMILIES9.has(this.mode) ? this.buildAgenda9() : buildAgenda7.call(this); };
+    P.buildAgenda7 = function buildAgenda9w() { return VAULT_CASTLE_FAMILIES.has(this.mode) ? this.buildAgenda9() : buildAgenda7.call(this); };
     const runAgenda7 = P.runAgenda7;
     P.runAgenda7 = function runAgenda9w(st, rows, hx, hy, top, done) {
         if (st.b9) return this.runAgenda9(st, rows, hx, hy, top, done);
         return runAgenda7.call(this, st, rows, hx, hy, top, done);
     };
     const prompt7 = P.prompt7;
-    P.prompt7 = function prompt9w(t) { const k = FAMILIES9.has(this.mode) ? this.prompt9(t) : null; return k != null ? k : prompt7.call(this, t); };
+    P.prompt7 = function prompt9w(t) { const k = VAULT_CASTLE_FAMILIES.has(this.mode) ? this.prompt9(t) : null; return k != null ? k : prompt7.call(this, t); };
     const menu7 = P.menu7;
-    P.menu7 = function menu9w(rows, all) { const k = FAMILIES9.has(this.mode) ? this.menu9(rows, all) : null; return k != null ? k : menu7.call(this, rows, all); };
+    P.menu7 = function menu9w(rows, all) { const k = VAULT_CASTLE_FAMILIES.has(this.mode) ? this.menu9(rows, all) : null; return k != null ? k : menu7.call(this, rows, all); };
     const modeAction7 = P.modeAction7;
     P.modeAction7 = function modeAction9w(rows, hx, hy, top, s, info) {
-        if (FAMILIES9.has(this.mode)) return this.modeAction9(rows, hx, hy, top, s, info);
+        if (VAULT_CASTLE_FAMILIES.has(this.mode)) return this.modeAction9(rows, hx, hy, top, s, info);
         return modeAction7.call(this, rows, hx, hy, top, s, info);
     };
     const observe = P.observe;
     P.observe = function observe9(top) {
-        if (FAMILIES9.has(this.mode)) {
+        if (VAULT_CASTLE_FAMILIES.has(this.mode)) {
             const b9 = (k) => { this.stats.b9 ??= {}; this.stats.b9[k] = (this.stats.b9[k] || 0) + 1; };
             if (/You return to .* form|You feel like a new|You turn into|You transform into|Your new form doesn't seem|You become (?:a|an) /u.test(top) && top !== this.lastPolyTop) { this.lastPolyTop = top; b9('polyChange'); if (/You return to/u.test(top)) this.polyBack = true; }
             if (/Suddenly one of the Vault's guards enters|Someone else has entered the Vault/u.test(top)) b9('guardEnters');

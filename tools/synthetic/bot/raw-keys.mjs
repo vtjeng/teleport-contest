@@ -1,22 +1,22 @@
-// Batch 13 family behaviour for botrec.mjs's Bot. Batch 13 aims at code the
+// Batch 13 family behaviour for bot/play.mjs's Bot. Batch 13 aims at code the
 // port changed in the two days before 11 November 2026 (see gen13.mjs and
-// README.md). A batch 13 probe is a 'seq' (bot12.mjs) with three more
+// README.md). A batch 13 probe is a 'seq' (command-probes.mjs) with three more
 // operations: 'raw' (a literal agenda step from batches 7-11, whose tag and
 // tag2 fields name the seq's own tags), 'ans' (scripted answers for the
 // prompts the next steps open) and 'opt' as before. Installed after
-// bot12.mjs; batch 13 families reuse every batch 11 hook.
-import { FAMILIES11 } from './bot11.mjs';
+// command-probes.mjs; batch 13 families reuse every batch 11 hook.
+import { RC_OPTION_FAMILIES } from './rc-options.mjs';
 
-export const FAMILIES13 = new Set(['makemonx', 'dropterr', 'mergex', 'timersx', 'levelx', 'detectx', 'kickx', 'luadesx', 'cfgerr', 'terrainv', 'bonesshk', 'visionx', 'msgtypex', 'utf8x', 'symx', 'endx', 'musicx', 'regexx', 'hilitex', 'perminvx', 'rcsyntax', 'wizcmdx', 'symlive', 'symrc', 'makeuniq', 'flipmake', 'symlive2', 'symrc2', 'luasave', 'symutf', 'farlookx']);
+export const RAW_KEY_FAMILIES = new Set(['makemonx', 'dropterr', 'mergex', 'timersx', 'levelx', 'detectx', 'kickx', 'luadesx', 'cfgerr', 'terrainv', 'bonesshk', 'visionx', 'msgtypex', 'utf8x', 'symx', 'endx', 'musicx', 'regexx', 'hilitex', 'perminvx', 'rcsyntax', 'wizcmdx', 'symlive', 'symrc', 'makeuniq', 'flipmake', 'symlive2', 'symrc2', 'luasave', 'symutf', 'farlookx']);
 
 const b13s = (bot, k) => { bot.stats.b13 ??= {}; bot.stats.b13[k] = (bot.stats.b13[k] || 0) + 1; };
 
 export function install(Bot) {
-    for (const f of FAMILIES13) FAMILIES11.add(f);
+    for (const f of RAW_KEY_FAMILIES) RC_OPTION_FAMILIES.add(f);
     const P = Bot.prototype;
     const probe12 = P.probe11;
     P.probe11 = function probe13(p, K) {
-        if (p.k !== 'seq' || !FAMILIES13.has(this.mode)) return probe12.call(this, p, K);
+        if (p.k !== 'seq' || !RAW_KEY_FAMILIES.has(this.mode)) return probe12.call(this, p, K);
         b13s(this, `seq:${p.name}`);
         const tags = {};
         const { a } = K;

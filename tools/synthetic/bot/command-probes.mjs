@@ -1,18 +1,18 @@
-// Batch 12 family behaviour for botrec.mjs's Bot. Batch 12 aims each game at
+// Batch 12 family behaviour for bot/play.mjs's Bot. Batch 12 aims each game at
 // the port's stand-in sites: note_unported() calls and Unsupported*Error
 // refusals (see gen12.mjs, census12.mjs and README.md). A batch 12 probe is
 // a 'seq': a list of agenda operations the generator writes directly, each
 // one a batch 7-11 step (wish, use, create, poly, intrinsic, levelport,
-// keys with scripted answers...). Installed after bot11.mjs; batch 12
-// families reuse every batch 11 hook (FAMILIES11 gates them).
-import { FAMILIES11 } from './bot11.mjs';
+// keys with scripted answers...). Installed after rc-options.mjs; batch 12
+// families reuse every batch 11 hook (RC_OPTION_FAMILIES gates them).
+import { RC_OPTION_FAMILIES } from './rc-options.mjs';
 
-export const FAMILIES12 = new Set(['questx', 'mix12', 'steedx', 'missiles', 'covet', 'dropz', 'castx', 'genesisx', 'cmdsx', 'hiders', 'regions', 'wearx']);
+export const COMMAND_PROBE_FAMILIES = new Set(['questx', 'mix12', 'steedx', 'missiles', 'covet', 'dropz', 'castx', 'genesisx', 'cmdsx', 'hiders', 'regions', 'wearx']);
 
 const b12s = (bot, k) => { bot.stats.b12 ??= {}; bot.stats.b12[k] = (bot.stats.b12[k] || 0) + 1; };
 
 export function install(Bot) {
-    for (const f of FAMILIES12) FAMILIES11.add(f);
+    for (const f of COMMAND_PROBE_FAMILIES) RC_OPTION_FAMILIES.add(f);
     const P = Bot.prototype;
     const probe11 = P.probe11;
     P.probe11 = function probe12(p, K) {

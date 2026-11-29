@@ -1,4 +1,4 @@
-// Generate batch 5 game specifications for botrec.mjs (closed-loop play).
+// Generate batch 5 game specifications for bot/play.mjs (closed-loop play).
 // Usage: node gen5.mjs --count 3000 --seed 20261105 [--out inputs/games.jsonl] [--start 1]
 // Families, in equal shares and interleaved: long (one long ordinary
 // segment), saverestore (2-3 segments ending in saves; a third of them dive
@@ -8,7 +8,7 @@
 // No game uses wizard mode. Deterministic for a given --seed.
 import fs from 'node:fs';
 import path from 'node:path';
-import { BASE, VALID_CHARACTERS, makeRng } from './lib.mjs';
+import { BASE, VALID_CHARACTERS, makeRng } from '../lib.mjs';
 
 const args = process.argv.slice(2);
 const arg = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };

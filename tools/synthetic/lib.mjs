@@ -1,11 +1,15 @@
-// Shared helpers for the C-versus-JS differential run under .cache/c-diff/.
-// Diagnosis only: nothing here is copied into the repository's recipes/ or
-// recordings/.
+// Shared helpers for the synthetic test-case tools (README.md): a seeded PRNG,
+// rc-file helpers, the valid character combinations and screen text.
 import fs from 'node:fs';
 import path from 'node:path';
 
-export const BASE = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-// The repository under test is REPO, which repo.mjs exports and requires.
+// TOOLS is this directory. BASE is the batch's working directory, where a
+// run keeps inputs/, recipes/, recordings/, tmp/ and its results: SYNTH_DIR
+// when set, otherwise the current directory. A generator resolves a relative
+// --out against BASE.
+export const TOOLS = path.dirname(new URL(import.meta.url).pathname);
+export const BASE = path.resolve(process.env.SYNTH_DIR || process.cwd());
+// The repository under test is REPO, which repo.mjs exports.
 
 // ---------------------------------------------------------------- PRNG
 // splitmix32-style generator; deterministic from a 32-bit seed.

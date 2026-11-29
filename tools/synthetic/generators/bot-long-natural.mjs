@@ -1,5 +1,5 @@
-// Generate batch 22 game specifications: long natural games for botrec.mjs
-// in 'long22' mode (bot22.mjs). Normal play (no debug mode), every valid
+// Generate batch 22 game specifications: long natural games for bot/play.mjs
+// in 'long22' mode (long-natural.mjs). Normal play (no debug mode), every valid
 // role/race/gender/alignment in shuffled rounds, a varied option set per
 // game, and a mix of segment splits (one long segment, a few saves, or
 // periodic saves).
@@ -8,7 +8,7 @@
 // Deterministic for a given argument list.
 import fs from 'node:fs';
 import path from 'node:path';
-import { BASE, VALID_CHARACTERS, makeRng } from './lib.mjs';
+import { BASE, VALID_CHARACTERS, makeRng } from '../lib.mjs';
 
 const args = process.argv.slice(2);
 const arg = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };

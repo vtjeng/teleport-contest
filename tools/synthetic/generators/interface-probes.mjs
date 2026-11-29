@@ -1,5 +1,5 @@
 // Generate batch 24 game specifications: interface probes in normal play
-// (bot24.mjs on bot23.mjs and bot22.mjs's 'long22' explorer), aimed at the
+// (interface-probes.mjs on display-probes.mjs and long-natural.mjs's 'long22' explorer), aimed at the
 // display and interface C lines map-current (main f7dadadf) never ran:
 // leaving the game and its disclosures, character selection, the
 // here/there command menus, counts at [yn#aq] prompts, status highlight
@@ -10,7 +10,7 @@
 // Deterministic for a given argument list. Every typed key is one byte.
 import fs from 'node:fs';
 import path from 'node:path';
-import { BASE, VALID_CHARACTERS, makeRng } from './lib.mjs';
+import { BASE, VALID_CHARACTERS, makeRng } from '../lib.mjs';
 
 const args = process.argv.slice(2);
 const arg = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
@@ -605,12 +605,12 @@ function laterDatetime(dt) {
 }
 const probeKeys = (p) => 6 + p.ops.reduce((n, op) => n + (op[0] === 'keys' ? op[1].length + 4 * op[3].length : op[0] === 'opt' ? 12 : op[0] === 'play' ? op[1] * 3 : op[0] === 'raw' ? (op[1].n || 1) * 3 : 2), 0);
 const FAMILY_WEIGHTS = [['end24', 12], ['start24', 8], ['here24', 9], ['count24', 9], ['hl24', 12], ['sym24', 9], ['bind24', 9], ['opts24', 11], ['ins24', 9], ['rc24', 12]];
-const FAMILIES24 = FAMILY_WEIGHTS.map(([f]) => f);
+const INTERFACE_PROBE_FAMILIES = FAMILY_WEIGHTS.map(([f]) => f);
 // rc24's probes are batch 23's and batch 24's display probes: its target
 // is what the rc sets.
 P24.rc24 = () => (chance(0.5) ? P24[pick(['opts24', 'hl24', 'ins24', 'sym24'])]() : P[pick(OLD)]());
 const FAMILIES = Object.keys(P).filter((f) => f !== 'dbg23');
-const anyProbe = () => (chance(0.5) ? P[pick(FAMILIES)]() : P24[pick(FAMILIES24.filter((f) => f !== 'start24' && f !== 'rc24'))]());
+const anyProbe = () => (chance(0.5) ? P[pick(FAMILIES)]() : P24[pick(INTERFACE_PROBE_FAMILIES.filter((f) => f !== 'start24' && f !== 'rc24'))]());
 
 function game(i, famOverride) {
     const id = `${PREFIX}${String(i).padStart(5, '0')}`;
@@ -653,7 +653,7 @@ function game(i, famOverride) {
 // --stratified gives each family the same number of games (in turn), for
 // pilots; otherwise families are drawn by FAMILY_WEIGHTS.
 const out = [];
-for (let i = 1; i <= COUNT; i++) out.push(JSON.stringify(game(i, args.includes('--stratified') ? FAMILIES24[(i - 1) % FAMILIES24.length] : null)));
+for (let i = 1; i <= COUNT; i++) out.push(JSON.stringify(game(i, args.includes('--stratified') ? INTERFACE_PROBE_FAMILIES[(i - 1) % INTERFACE_PROBE_FAMILIES.length] : null)));
 for (const l of out) {
     const g = JSON.parse(l);
     const walk = (x) => { if (Array.isArray(x)) x.forEach(walk); else if (x && typeof x === 'object') for (const [k, v] of Object.entries(x)) { if ((k === 're' || k === 'pick') && typeof v === 'string') new RegExp(v, 'u'); walk(v); } };

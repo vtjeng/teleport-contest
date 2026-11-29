@@ -7,7 +7,7 @@
 //        [--split one:4,few:3,many:3] [--pace 1.3:1] [--plan mines-first:6,main:4]
 import fs from 'node:fs';
 import path from 'node:path';
-import { VALID_CHARACTERS, makeRng } from './lib.mjs';
+import { VALID_CHARACTERS, makeRng } from '../lib.mjs';
 
 const args = process.argv.slice(2);
 const arg = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };

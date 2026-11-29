@@ -1,8 +1,8 @@
-// Batch 14 family names for botrec.mjs and gen14.mjs. Batch 14 probes are
-// bot13.mjs 'seq' probes; this module only adds the new family names to
-// bot13.mjs's FAMILIES13 when it is imported (before install13() runs), so
-// bot13.mjs's probe handler and every batch 11 hook serve them.
-import { FAMILIES13 } from './bot13.mjs';
+// Batch 14 family names for bot/play.mjs and gen14.mjs. Batch 14 probes are
+// raw-keys.mjs 'seq' probes; this module only adds the new family names to
+// raw-keys.mjs's RAW_KEY_FAMILIES when it is imported (before installRawKeys() runs), so
+// raw-keys.mjs's probe handler and every batch 11 hook serve them.
+import { RAW_KEY_FAMILIES } from './raw-keys.mjs';
 
 // Batch 15 adds conflx, detectx, contx, steedx, artix, movex and lookx.
 export const DIRECTED14 = ['wandx', 'alchemy', 'readx', 'eatx', 'polyab', 'mattackx', 'invokex', 'trapx', 'toolx', 'talkx', 'prayx', 'shopx', 'weapx', 'kickx', 'digx', 'bridgex', 'cmdx', 'conflx', 'detectx', 'contx', 'steedx', 'artix', 'movex', 'lookx', 'escapex', 'wearx', 'invx', 'oddx', 'dogx', 'stairy', 'templey', 'shopy', 'polyz', 'insighty', 'trapmony', 'liquidy', 'chaty', 'iacty', 'sity', 'engravy', 'artiy', 'musey', 'endy', 'luay', 'vaulty', 'stealy', 'eaty', 'digy', 'oddz', 'explody', 'telez', 'weapz',
@@ -22,9 +22,9 @@ export const DIRECTED14 = ['wandx', 'alchemy', 'readx', 'eatx', 'polyab', 'matta
     'pack21', 'pack21b', 'pack21c', 'pack21d', 'pack21e', 'pack21f', 'name21', 'name21b', 'name21c', 'name21d', 'name21e', 'name21f', 'eff21', 'eff21b', 'eff21c', 'eff21d', 'eff21e', 'eff21f', 'muse21', 'muse21b', 'muse21c', 'muse21d', 'muse21e', 'muse21f', 'poly21', 'poly21b', 'poly21c', 'poly21d', 'poly21e', 'poly21f', 'look21', 'look21b', 'look21c', 'look21d', 'look21e', 'look21f',
     // Batch 19 multi-segment families (gen19-dfam-*.part.mjs).
     'svmid', 'death19', 'names19', 'optdrift', 'bones19', 'tutor19'];
-export const FAMILIES14 = new Set(['luaprog', 'branchsv', 'towerx', 'minvmake', 'statusopt', 'regex2', 'deepplay', 'longsave', 'census14', 'usym', 'msghide', 'u8text', 'punish', ...DIRECTED14]);
-for (const f of FAMILIES14) FAMILIES13.add(f);
-export { FAMILIES13 };
+export const DIRECTED_FAMILIES = new Set(['luaprog', 'branchsv', 'towerx', 'minvmake', 'statusopt', 'regex2', 'deepplay', 'longsave', 'census14', 'usym', 'msghide', 'u8text', 'punish', ...DIRECTED14]);
+for (const f of DIRECTED_FAMILIES) RAW_KEY_FAMILIES.add(f);
+export { RAW_KEY_FAMILIES };
 
 // Batch 14 directed families: a direction 'fwd' (or the key '@fwd' in a
 // 'keys' step) means toward the square the last stepOff moved to, after

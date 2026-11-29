@@ -1,5 +1,5 @@
 // Generate batch 23 game specifications: display-only commands in normal
-// play (bot23.mjs on bot22.mjs's 'long22' explorer). Each game runs an
+// play (display-probes.mjs on long-natural.mjs's 'long22' explorer). Each game runs an
 // agenda of short 'seq' probes, most of them commands that draw but change
 // no game state (inventory displays, farlook, information windows, help,
 // message history, the options menus, naming, menus paged and cancelled),
@@ -12,7 +12,7 @@
 // (refuses a character above U+00FF).
 import fs from 'node:fs';
 import path from 'node:path';
-import { BASE, VALID_CHARACTERS, makeRng } from './lib.mjs';
+import { BASE, VALID_CHARACTERS, makeRng } from '../lib.mjs';
 
 const args = process.argv.slice(2);
 const arg = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };

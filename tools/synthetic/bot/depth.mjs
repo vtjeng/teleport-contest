@@ -1,14 +1,14 @@
-// Batch 10 family behaviour for botrec.mjs's Bot: agendas, agenda steps,
+// Batch 10 family behaviour for bot/play.mjs's Bot: agendas, agenda steps,
 // prompts, menus and free play for the descent, quest, minetown, polydeep,
 // kits, spellmind and steed families (see gen10.mjs and README.md).
-// Installed onto Bot.prototype after bot7.mjs, bot8.mjs and bot9.mjs; it
+// Installed onto Bot.prototype after late-game.mjs, save-restore.mjs and vault-castle.mjs; it
 // wraps their hooks and hands everything it does not handle back to them,
 // and reuses their agenda steps (b8 and b9 steps). Every family plays for
 // real at depth: the `play` and `descend` steps hand control to the
 // ordinary bot (exploring, fighting, eating, praying, taking stairs) for a
 // number of commands. Every choice reads the bot's own seeded PRNG, so the
 // bot stays deterministic for a game specification.
-export const FAMILIES10 = new Set(['descent', 'quest', 'minetown', 'polydeep', 'kits', 'spellmind', 'steed']);
+export const DEPTH_FAMILIES = new Set(['descent', 'quest', 'minetown', 'polydeep', 'kits', 'spellmind', 'steed']);
 const DIRS8 = [[-1, 0], [0, 1], [0, -1], [1, 0], [-1, -1], [1, -1], [-1, 1], [1, 1]];
 const MON_RE = /[A-HJ-Za-z&;:'@]/u;
 const OBJ_RE = /[)\[%?\/=!("]/u;
@@ -32,19 +32,19 @@ export function install(Bot) {
 
     // ---------------------------------------------------------------- hooks
     const buildAgenda7 = P.buildAgenda7;
-    P.buildAgenda7 = function buildAgenda10w() { return FAMILIES10.has(this.mode) ? this.buildAgenda10() : buildAgenda7.call(this); };
+    P.buildAgenda7 = function buildAgenda10w() { return DEPTH_FAMILIES.has(this.mode) ? this.buildAgenda10() : buildAgenda7.call(this); };
     const runAgenda7 = P.runAgenda7;
     P.runAgenda7 = function runAgenda10w(st, rows, hx, hy, top, done) {
         if (st.b10) return this.runAgenda10(st, rows, hx, hy, top, done);
         return runAgenda7.call(this, st, rows, hx, hy, top, done);
     };
     const prompt7 = P.prompt7;
-    P.prompt7 = function prompt10w(t) { const k = FAMILIES10.has(this.mode) ? this.prompt10(t) : null; return k != null ? k : prompt7.call(this, t); };
+    P.prompt7 = function prompt10w(t) { const k = DEPTH_FAMILIES.has(this.mode) ? this.prompt10(t) : null; return k != null ? k : prompt7.call(this, t); };
     const menu7 = P.menu7;
-    P.menu7 = function menu10w(rows, all) { const k = FAMILIES10.has(this.mode) ? this.menu10(rows, all) : null; return k != null ? k : menu7.call(this, rows, all); };
+    P.menu7 = function menu10w(rows, all) { const k = DEPTH_FAMILIES.has(this.mode) ? this.menu10(rows, all) : null; return k != null ? k : menu7.call(this, rows, all); };
     const modeAction7 = P.modeAction7;
     P.modeAction7 = function modeAction10w(rows, hx, hy, top, s, info) {
-        if (FAMILIES10.has(this.mode)) return this.modeAction10(rows, hx, hy, top, s, info);
+        if (DEPTH_FAMILIES.has(this.mode)) return this.modeAction10(rows, hx, hy, top, s, info);
         return modeAction7.call(this, rows, hx, hy, top, s, info);
     };
     // descent borrows batch 6's places logic (the Mines branch, the
@@ -52,14 +52,14 @@ export function install(Bot) {
     const asPlaces = (bot, f) => { if (bot.mode !== 'descent') return f(); bot.mode = 'places'; try { return f(); } finally { bot.mode = 'descent'; } };
     const chooseStairs0 = P.chooseStairs0;
     P.chooseStairs0 = function chooseStairs10(...a) {
-        if (FAMILIES10.has(this.mode) && this.noStairs) return null;
+        if (DEPTH_FAMILIES.has(this.mode) && this.noStairs) return null;
         // Debug-mode families head down, never back up.
-        if (FAMILIES10.has(this.mode) && this.mode !== 'descent') this.wantUp = false;
+        if (DEPTH_FAMILIES.has(this.mode) && this.mode !== 'descent') this.wantUp = false;
         return asPlaces(this, () => chooseStairs0.apply(this, a));
     };
     const onNewLevel = P.onNewLevel;
     P.onNewLevel = function onNewLevel10(s, prev, now) {
-        if (FAMILIES10.has(this.mode)) {
+        if (DEPTH_FAMILIES.has(this.mode)) {
             this.levelsSeen = (this.levelsSeen || 0) + 1;
             this.stats.b10 ??= {};
             this.stats.b10.maxLevels = this.levelsSeen;
@@ -71,12 +71,12 @@ export function install(Bot) {
     };
     const observe = P.observe;
     P.observe = function observe10(top) {
-        if (FAMILIES10.has(this.mode)) this.observe10(top);
+        if (DEPTH_FAMILIES.has(this.mode)) this.observe10(top);
         return asPlaces(this, () => observe.call(this, top));
     };
     const pickLevelTarget = P.pickLevelTarget;
     P.pickLevelTarget = function pickLevelTarget10(s) {
-        if (!FAMILIES10.has(this.mode)) return pickLevelTarget.call(this, s);
+        if (!DEPTH_FAMILIES.has(this.mode)) return pickLevelTarget.call(this, s);
         const R = this.rng;
         const mult = this.pace || 1;
         let lo; let hi;
@@ -96,7 +96,7 @@ export function install(Bot) {
     const PROTECT = /polymorph control|slow digestion|blindfold|saddle|Amulet of Yendor|wand of sleep/u;
     const useInv = P.useInv;
     P.useInv = function useInv10(...a) {
-        if (!FAMILIES10.has(this.mode)) return useInv.apply(this, a);
+        if (!DEPTH_FAMILIES.has(this.mode)) return useInv.apply(this, a);
         const saved = this.inv;
         this.inv = new Map([...saved].filter(([, v]) => !PROTECT.test(v.name)));
         try { return useInv.apply(this, a); } finally { this.inv = saved; }
@@ -107,7 +107,7 @@ export function install(Bot) {
     const useItem = P.useItem;
     P.useItem = function useItem10(...a) {
         const k = useItem.apply(this, a);
-        if (FAMILIES10.has(this.mode) && (this.mode === 'polydeep' || this.mode === 'spellmind') && (k === 'R' || k === 'T' || k === 'A')) return ':';
+        if (DEPTH_FAMILIES.has(this.mode) && (this.mode === 'polydeep' || this.mode === 'spellmind') && (k === 'R' || k === 'T' || k === 'A')) return ':';
         return k;
     };
 

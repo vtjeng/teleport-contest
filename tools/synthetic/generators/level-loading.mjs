@@ -1,9 +1,9 @@
-// Generate batch 13 game specifications for botrec.mjs (closed-loop play).
+// Generate batch 13 game specifications for bot/play.mjs (closed-loop play).
 // Usage: node gen13.mjs --count 100 --seed 20261113 [--out inputs/games.jsonl] [--start 1] [--prefix g] [--families a,b] [--weights a:2,b:1]
 // Assembled by build-gen13.sh from gen10.mjs, gen11-common.part.mjs and gen13-families.part.mjs; edit those.
 import fs from 'node:fs';
 import path from 'node:path';
-import { BASE, VALID_CHARACTERS, makeRng } from './lib.mjs';
+import { BASE, VALID_CHARACTERS, makeRng } from '../lib.mjs';
 
 const args = process.argv.slice(2);
 const arg = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
@@ -18,7 +18,7 @@ const newSeed = () => 1 + rng.int(0x7fffffff);
 const p2 = (n) => String(n).padStart(2, '0');
 const weighted = (pairs) => { let t = 0; for (const [, w] of pairs) t += w; let r = rng.next() * t; for (const [v, w] of pairs) { r -= w; if (r < 0) return v; } return pairs.at(-1)[0]; };
 function sample(list, n) { const a = [...list]; const out = []; while (out.length < n && a.length) out.push(a.splice(rng.int(a.length), 1)[0]); return out; }
-import { FAMILIES13 } from './bot13.mjs';
+import { RAW_KEY_FAMILIES } from '../bot/raw-keys.mjs';
 // ---- characters: shuffled rounds over all 73 combinations.
 let charPool = [];
 function nextCharacter() {
@@ -173,16 +173,16 @@ function a11yOptions(t, numpadOk) {
 // ---- families (batch 13): each family aims at code the port changed in
 // the two days before 11 November 2026 (see ../README.md), or at an area
 // that found defects before. A probe is a 'seq' of agenda operations
-// (bot12.mjs, bot13.mjs). The comment on each scenario names the C
+// (command-probes.mjs, raw-keys.mjs). The comment on each scenario names the C
 // functions it drives.
 const ALL_FAMILIES = ['makemonx', 'dropterr', 'mergex', 'timersx', 'levelx', 'detectx', 'kickx', 'luadesx', 'cfgerr', 'terrainv', 'bonesshk', 'visionx', 'msgtypex', 'utf8x', 'symx', 'endx', 'musicx', 'regexx', 'hilitex', 'perminvx', 'rcsyntax', 'wizcmdx', 'symlive', 'symrc', 'makeuniq', 'flipmake', 'symlive2', 'symrc2', 'luasave', 'symutf', 'farlookx'];
 const SCENARIO_FAMILIES = ['makemonx', 'dropterr', 'mergex', 'timersx', 'levelx', 'detectx', 'kickx', 'luadesx', 'terrainv', 'visionx'];
 const FAMILIES = (arg('--families', '') || ALL_FAMILIES.join(',')).split(',');
-// bot13.mjs runs a game's probes only for families it lists (round 2 lost
+// raw-keys.mjs runs a game's probes only for families it lists (round 2 lost
 // its new families' probes to this).
-for (const f of ALL_FAMILIES) if (!FAMILIES13.has(f)) throw new Error(`bot13.mjs FAMILIES13 lacks ${f}`);
+for (const f of ALL_FAMILIES) if (!RAW_KEY_FAMILIES.has(f)) throw new Error(`raw-keys.mjs RAW_KEY_FAMILIES lacks ${f}`);
 const WEIGHTS = Object.fromEntries((arg('--weights', '') || '').split(',').filter(Boolean).map((x) => { const [f, w] = x.split(':'); return [f, Number(w)]; }));
-const DATA = JSON.parse(fs.readFileSync(path.join(path.dirname(new URL(import.meta.url).pathname), 'b11data.json'), 'utf8'));
+const DATA = JSON.parse(fs.readFileSync(path.join(path.dirname(new URL(import.meta.url).pathname), 'data', 'rc-option-data.json'), 'utf8'));
 const ARMOR = ['blessed +3 elven mithril-coat', 'blessed +2 dwarvish mithril-coat', 'blessed +3 crystal plate mail', 'blessed +2 plate mail', 'blessed +3 studded leather armor'];
 const line = (s) => [...s, '\n'];
 const seq = (name, ops) => ({ k: 'seq', name, ops });
@@ -190,7 +190,7 @@ const FIGHT = ['jackal', 'hill orc', 'gnome lord', 'giant rat', 'hobgoblin', 'co
 const dirKeys = ['h', 'j', 'k', 'l', 'y', 'u', 'b', 'n'];
 const kick = (d) => ['keys', ['\x04', d || pick(dirKeys)]];
 // Special and unique monsters (monsters.h G_UNIQ / special rows), which
-// b11data.json's 334 names leave out. makemon() now admits every species.
+// data/rc-option-data.json's 334 names leave out. makemon() now admits every species.
 const UNIQUES = ['Medusa', 'Wizard of Yendor', 'Croesus', 'Vlad the Impaler', 'Oracle', 'Death', 'Famine', 'Pestilence', 'Juiblex', 'Orcus', 'Yeenoghu', 'Demogorgon', 'Asmodeus', 'Baalzebub',
     'Dispater', 'Geryon', 'Lord Carnarvon', 'Pelias', 'Shaman Karnov', 'Hippocrates', 'King Arthur', 'Grand Master', 'Arch Priest', 'Orion', 'Master of Thieves', 'Lord Sato', 'Twoflower',
     'Norn', 'Neferet the Green', 'Minion of Huhetotl', 'Thoth Amon', 'Chromatic Dragon', 'Cyclops', 'Ixoth', 'Master Kaen', 'Nalzok', 'Scorpius', 'Master Assassin', 'Ashikaga Takauji',

@@ -1,9 +1,9 @@
-// Batch 7 family behaviour for botrec.mjs's Bot: start-of-game agendas for
+// Batch 7 family behaviour for bot/play.mjs's Bot: start-of-game agendas for
 // the deep, poly, gods, artifacts, hazards and tools families, their agenda
 // steps, the prompts and menus they raise, and their free play. Installed
 // onto Bot.prototype by install(); every method reads the bot's own seeded
 // PRNG, so the bot stays deterministic for a game specification.
-export const FAMILIES7 = new Set(['deep', 'poly', 'gods', 'artifacts', 'hazards', 'tools']);
+export const LATE_GAME_FAMILIES = new Set(['deep', 'poly', 'gods', 'artifacts', 'hazards', 'tools']);
 const DIRS8 = [[-1, 0], [0, 1], [0, -1], [1, 0], [-1, -1], [1, -1], [-1, 1], [1, 1]];
 const MONSTER_RE = /[A-HJ-Za-z&;:'@]/u;
 const ENGULFERS = ['purple worm', 'fog cloud', 'fire vortex', 'air elemental', 'ochre jelly', 'lurker above', 'trapper', 'dust vortex', 'ice vortex', 'energy vortex', 'steam vortex'];

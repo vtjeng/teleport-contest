@@ -1,16 +1,16 @@
-// Batch 11 family behaviour for botrec.mjs's Bot. Batch 11 is designed for
+// Batch 11 family behaviour for bot/play.mjs's Bot. Batch 11 is designed for
 // defect yield: each game reaches, early and directly, an action the port
 // skips (note_unported()) or refuses (Unsupported*Error), or an interface
 // or state path no earlier batch drove (see gen11.mjs and README.md).
 // Every game uses debug mode to set up a state, then runs a short list of
 // probes drawn from its family's catalog, with a little ordinary play
-// between them. Installed after bot10.mjs; wraps the batch 7-10 hooks and
+// between them. Installed after depth.mjs; wraps the batch 7-10 hooks and
 // reuses their agenda steps (b8 key8, dropTag, putIn, dieFlag, takeHits,
 // home, pile, pickAll; b7 use, ext, poly, intrinsic, wait, monster).
 // New here: 'keys' (raw keys with scripted answers for the prompts and
 // menus they open), 'optSet' (an option set through #optionsfull or O),
 // 'play', 'saveNow', 'getpos'. Deterministic for a game specification.
-export const FAMILIES11 = new Set(['optlive', 'extcmd', 'herostate', 'polyodd', 'terrainx', 'trapsx', 'saveodd', 'bonesodd', 'menusx', 'wizcmds',
+export const RC_OPTION_FAMILIES = new Set(['optlive', 'extcmd', 'herostate', 'polyodd', 'terrainx', 'trapsx', 'saveodd', 'bonesodd', 'menusx', 'wizcmds',
     'helpview', 'monsoddity', 'itemsweep', 'bestiary', 'levels', 'rcerrors', 'dropgap', 'mixall', 'rcopts']);
 
 const ENGULFERS = ['fog cloud', 'dust vortex', 'ice vortex', 'energy vortex', 'steam vortex', 'ochre jelly', 'lurker above', 'trapper', 'fire vortex', 'air elemental'];
@@ -33,36 +33,36 @@ export function install(Bot) {
 
     // ---------------------------------------------------------------- hooks
     const buildAgenda7 = P.buildAgenda7;
-    P.buildAgenda7 = function buildAgenda11w() { return FAMILIES11.has(this.mode) ? this.buildAgenda11() : buildAgenda7.call(this); };
+    P.buildAgenda7 = function buildAgenda11w() { return RC_OPTION_FAMILIES.has(this.mode) ? this.buildAgenda11() : buildAgenda7.call(this); };
     const runAgenda7 = P.runAgenda7;
     P.runAgenda7 = function runAgenda11w(st, rows, hx, hy, top, done) {
         if (st.b11) return this.runAgenda11(st, rows, hx, hy, top, done);
         return runAgenda7.call(this, st, rows, hx, hy, top, done);
     };
     const prompt7 = P.prompt7;
-    P.prompt7 = function prompt11w(t) { const k = FAMILIES11.has(this.mode) ? this.prompt11(t) : null; return k != null ? k : prompt7.call(this, t); };
+    P.prompt7 = function prompt11w(t) { const k = RC_OPTION_FAMILIES.has(this.mode) ? this.prompt11(t) : null; return k != null ? k : prompt7.call(this, t); };
     const menu7 = P.menu7;
-    P.menu7 = function menu11w(rows, all) { const k = FAMILIES11.has(this.mode) ? this.menu11(rows, all) : null; return k != null ? k : menu7.call(this, rows, all); };
+    P.menu7 = function menu11w(rows, all) { const k = RC_OPTION_FAMILIES.has(this.mode) ? this.menu11(rows, all) : null; return k != null ? k : menu7.call(this, rows, all); };
     const modeAction7 = P.modeAction7;
     P.modeAction7 = function modeAction11w(rows, hx, hy, top, s, info) {
-        if (FAMILIES11.has(this.mode)) return this.modeAction11(rows, hx, hy, top, s, info);
+        if (RC_OPTION_FAMILIES.has(this.mode)) return this.modeAction11(rows, hx, hy, top, s, info);
         return modeAction7.call(this, rows, hx, hy, top, s, info);
     };
     const chooseStairs0 = P.chooseStairs0;
     P.chooseStairs0 = function chooseStairs11(...a) {
-        if (FAMILIES11.has(this.mode) && this.noStairs) return null;
+        if (RC_OPTION_FAMILIES.has(this.mode) && this.noStairs) return null;
         return chooseStairs0.apply(this, a);
     };
     const onNewLevel = P.onNewLevel;
     P.onNewLevel = function onNewLevel11(s, prev, now) {
-        if (FAMILIES11.has(this.mode) && this.chance(0.6)) return '\x06';
+        if (RC_OPTION_FAMILIES.has(this.mode) && this.chance(0.6)) return '\x06';
         return onNewLevel.call(this, s, prev, now);
     };
     // Free play keeps what a probe set up (rings of levitation, blindfolds).
     const PROTECT = /levitation|blindfold|towel|saddle|polymorph control|unchanging|leash|iron ball|heavy iron/u;
     const useInv = P.useInv;
     P.useInv = function useInv11(...a) {
-        if (!FAMILIES11.has(this.mode)) return useInv.apply(this, a);
+        if (!RC_OPTION_FAMILIES.has(this.mode)) return useInv.apply(this, a);
         const saved = this.inv;
         this.inv = new Map([...saved].filter(([, v]) => !PROTECT.test(v.name)));
         try { return useInv.apply(this, a); } finally { this.inv = saved; }

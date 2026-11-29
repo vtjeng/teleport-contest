@@ -1,9 +1,9 @@
-// Generate batch 12 game specifications for botrec.mjs (closed-loop play).
+// Generate batch 12 game specifications for bot/play.mjs (closed-loop play).
 // Usage: node gen12.mjs --count 100 --seed 20261112 [--out inputs/games.jsonl] [--start 1] [--prefix g] [--families a,b] [--weights a:2,b:1]
 // Assembled by build-gen12.sh from gen10.mjs, gen11-common.part.mjs and gen12-families.part.mjs; edit those.
 import fs from 'node:fs';
 import path from 'node:path';
-import { BASE, VALID_CHARACTERS, makeRng } from './lib.mjs';
+import { BASE, VALID_CHARACTERS, makeRng } from '../lib.mjs';
 
 const args = process.argv.slice(2);
 const arg = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
@@ -172,7 +172,7 @@ function a11yOptions(t, numpadOk) {
 
 // ---- families (batch 12): each probe aims at a group of the port's
 // note_unported() and refusal sites (measure/gaplist.txt). A probe is a
-// 'seq' of agenda operations (bot12.mjs). The comment on each scenario names
+// 'seq' of agenda operations (command-probes.mjs). The comment on each scenario names
 // the JavaScript site and the C function behind it.
 const ALL_FAMILIES = ['steedx', 'missiles', 'covet', 'dropz', 'castx', 'genesisx', 'cmdsx', 'hiders', 'regions', 'wearx', 'questx', 'mix12'];
 const SCENARIO_FAMILIES = ['steedx', 'missiles', 'covet', 'dropz', 'castx', 'genesisx', 'cmdsx', 'hiders', 'regions', 'wearx', 'questx'];

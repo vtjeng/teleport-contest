@@ -1,9 +1,9 @@
-// Generate batch 11 game specifications for botrec.mjs (closed-loop play).
+// Generate batch 11 game specifications for bot/play.mjs (closed-loop play).
 // Usage: node gen11.mjs --count 100 --seed 20261111 [--out inputs/games.jsonl] [--start 1] [--prefix g]
 //        [--families a,b,c] [--weights a:2,b:1]
 // Batch 11 aims at defect yield, not reach: every game is short (500-1,400
 // keys), uses debug mode to set up a state, and reaches its family's rare
-// actions within its first few hundred keys (see bot11.mjs and README.md).
+// actions within its first few hundred keys (see rc-options.mjs and README.md).
 // Families: optlive (options set in play through #optionsfull or O),
 // extcmd (rarely used extended commands), herostate (engulfed, held,
 // trapped, blind, hallucinating, levitating... while doing ordinary
@@ -18,7 +18,7 @@
 // Character, date and rc mixes are batch 10's. Deterministic for --seed.
 import fs from 'node:fs';
 import path from 'node:path';
-import { BASE, VALID_CHARACTERS, makeRng } from './lib.mjs';
+import { BASE, VALID_CHARACTERS, makeRng } from '../lib.mjs';
 
 const args = process.argv.slice(2);
 const arg = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
@@ -241,8 +241,8 @@ const SPECIAL = [['strt', 1], ['loca', 1.5], ['goal', 2], ['fila', 1.5], ['filb'
     ['bigrm', 2], ['rogue', 1.5], ['medusa', 2], ['castle', 1.5], ['valley', 1.5], ['juiblex', 1], ['orcus', 1], ['asmodeus', 1], ['baalz', 1], ['wizard1', 1.5], ['wizard2', 1], ['wizard3', 1],
     ['fakewiz1', 1], ['fakewiz2', 1], ['sanctum', 1], ['tower1', 1.5], ['tower2', 1], ['tower3', 1], ['knox', 1.5], ['earth', 1], ['air', 1], ['fire', 1], ['water', 1], ['astral', 1]];
 // Object and monster names read from objects.h and monsters.h (unique and
-// special monsters left out): tools/b11data.json.
-const DATA = JSON.parse(fs.readFileSync(path.join(path.dirname(new URL(import.meta.url).pathname), 'b11data.json'), 'utf8'));
+// special monsters left out): tools/data/rc-option-data.json.
+const DATA = JSON.parse(fs.readFileSync(path.join(path.dirname(new URL(import.meta.url).pathname), 'data', 'rc-option-data.json'), 'utf8'));
 const ITEM_HOWS = {
     WAND: [['mon', 4], ['rand', 2], ['self', 2], ['down', 1.5], ['up', 0.8], ['engrave', 2], ['break', 1]],
     SCROLL: [['plain', 5], ['confused', 3], ['blind', 0.8], ['halluc', 0.8]],

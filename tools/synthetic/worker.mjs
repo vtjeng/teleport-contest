@@ -51,10 +51,10 @@ let recorded = false; let cError = null;
 // cannot make a recording with whatever recorder REPO holds.
 const JS_ONLY_ENV = process.env.JS_ONLY === '1';
 let JS_ONLY = JS_ONLY_ENV;
-// Batch 5: closed-loop games are recorded by botrec.mjs, which chooses each
+// Batch 5: closed-loop games are recorded by bot/play.mjs, which chooses each
 // key from C's screen; the JavaScript side then replays that recording.
 if (game.bot && !JS_ONLY_ENV && !fs.existsSync(recPath)) {
-    const r = await run(process.execPath, [path.join(TOOLS, 'botrec.mjs'), '-', recPath, '--recipe', recipePath], { timeout: RECORD_TIMEOUT_MS, input: JSON.stringify(game) });
+    const r = await run(process.execPath, [path.join(TOOLS, 'bot/play.mjs'), '-', recPath, '--recipe', recipePath], { timeout: RECORD_TIMEOUT_MS, input: JSON.stringify(game) });
     const i = r.stdout.lastIndexOf('__BOT__');
     if (i >= 0) result.bot = JSON.parse(r.stdout.slice(i + 7).split('\n')[0]);
     attempts.push({ ms: r.ms, code: r.code, timedOut: r.timedOut, fail: r.code === 0 ? null : (r.stderr || '').slice(-600), staged: true });
