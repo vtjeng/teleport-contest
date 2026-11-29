@@ -6,7 +6,7 @@
 //                                   by section number, e.g. "FIELDS 5.1");
 //   phase2/state/livesnap.schema.json   its JSON Schema;
 //   phase2/state/nethack-5.0.0.json the ruleset registry, whose enum keys
-//                                   js/livesnap_registry.js copies;
+//                                   js/livesnap_registry.js reads;
 //   phase2/state/authority.json     which field owns each fact;
 //   phase2/state/derivations.json   what an importer rebuilds.
 //
@@ -38,9 +38,7 @@
 // "O, absent", fields that an object's type does not select, and all-default
 // map columns are left out.
 
-import {
-    CONDITION_SEMANTICS, KEYS, OBJECT_CONDITION, OBJECT_STATE, VALUES,
-} from './livesnap_registry.js';
+import { KEYS, OBJECT_CONDITION, OBJECT_STATE, VALUES } from './livesnap_registry.js';
 import { ROOM_INDEX, depth, ledger_no, ledger_to_dlev, ledger_to_dnum } from './dungeon.js';
 import { isaac64_init } from './isaac64.js';
 import { messageWindow } from './tty_message.js';
@@ -1657,7 +1655,7 @@ export function objectRecord(w, obj) {
     // like (FIELDS 4.1.1; js/extension_api.js record.mod.like).
     const shape = w.state.objects[obj.otyp]?.mod?.like ?? obj.otyp;
     const kind = OBJECT_STATE[shape];
-    const semantics = CONDITION_SEMANTICS[OBJECT_CONDITION[shape]];
+    const semantics = OBJECT_CONDITION[shape];
     const raw = {};
     const placement = objectPlacement(w, obj);
     // otrapped, obroken and olocked are typed only where the registry's
