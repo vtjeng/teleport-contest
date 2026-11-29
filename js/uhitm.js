@@ -2940,6 +2940,7 @@ async function hmon_hitmon_weapon_ranged(hmd, mon, obj, state, env, random) {
         // uwepgone() clears the slot and sets gu.unweapon.
         if (!moreThanOne) await uwepgone({ ...env, state });
         await useup(obj, { ...env, state });
+        hmd.obj_gone = !moreThanOne;
         hmd.hittxt = true;
         if (hmd.mdat !== state.mons[PM_SHADE]) hmd.dmg++;
     }
@@ -3001,6 +3002,7 @@ async function hmon_hitmon_misc_obj(hmd, mon, obj, state, env, random) {
             );
             change_luck(-2, state);
             await useup(obj, lifeEnv);
+            hmd.obj_gone = true;
             hmd.unarmed = false;
             hmd.get_dmg_bonus = false;
             hmd.hittxt = true;
@@ -3079,6 +3081,7 @@ async function hmon_hitmon_misc_obj(hmd, mon, obj, state, env, random) {
             obj.known = true;
             if (hmd.thrown) obfree(obj, null, lifeEnv);
             else await useupall(obj, lifeEnv);
+            hmd.obj_gone = true;
             const { munstone } = await import('./muse.js');
             if (!await munstone(mon, true, state, lifeEnv))
                 await minstapetrify(mon, true, state, lifeEnv);
@@ -3121,6 +3124,7 @@ async function hmon_hitmon_misc_obj(hmd, mon, obj, state, env, random) {
         } else if (obj.corpsenm === PM_PYROLISK) {
             if (hmd.thrown) obfree(obj, null, lifeEnv);
             else await useupall(obj, lifeEnv);
+            hmd.obj_gone = true;
             const { explode } = await import('./explode.js');
             await explode(mon.mx, mon.my, -11, random.d(3, 6), 0, 5,
                 state, lifeEnv);
@@ -3131,6 +3135,7 @@ async function hmon_hitmon_misc_obj(hmd, mon, obj, state, env, random) {
             await message('Splat!', state);
             if (hmd.thrown) obfree(obj, null, lifeEnv);
             else await useupall(obj, lifeEnv);
+            hmd.obj_gone = true;
             await exercise(A_WIS, false, state);
         }
         return;
@@ -3180,6 +3185,7 @@ async function hmon_hitmon_misc_obj(hmd, mon, obj, state, env, random) {
             await message(obj.otyp === CREAM_PIE ? 'Splat!' : 'Splash!', state);
             await setmangry(mon, true, lifeEnv);
         }
+        hmd.obj_gone = obj.quan <= 1;
         if (hmd.thrown) obfree(obj, null, lifeEnv);
         else await useup(obj, lifeEnv);
         hmd.hittxt = true;
@@ -3202,6 +3208,7 @@ async function hmon_hitmon_misc_obj(hmd, mon, obj, state, env, random) {
             );
             hmd.dmg = dmgval(obj, mon, state, lifeEnv);
         }
+        hmd.obj_gone = obj.quan <= 1;
         if (hmd.thrown) obfree(obj, null, lifeEnv);
         else await useup(obj, lifeEnv);
         hmd.hittxt = true;
@@ -3528,7 +3535,7 @@ async function hmon_hitmon_jousting(hmd, mon, obj, state, env, random) {
             `${Yname2(obj, state)} shatters on impact!`, state,
         );
         await useup(obj, { ...env, state });
-        obj = null;
+        hmd.obj_gone = true;
     }
     if (await mhurtle_to_doom(
         mon, hmd.dmg, hmd, state, env, random,
@@ -3791,11 +3798,14 @@ async function hmon_hitmon(mon, obj, thrown, dieroll, state = game, env = {}) {
         dryit: false,
         doreturn: false,
         retval: false,
+        obj_gone: false,
         saved_oname: '',
     };
     let maybe_knockback = false;
 
     await hmon_hitmon_do_hit(hmd, mon, obj, state, env, random);
+    // A helper that used obj up leaves it unusable here.
+    if (hmd.obj_gone) obj = null;
     if (hmd.doreturn) return hmd.retval;
 
     /*
@@ -3833,6 +3843,7 @@ async function hmon_hitmon(mon, obj, thrown, dieroll, state = game, env = {}) {
         await hmon_hitmon_jousting(
             hmd, mon, obj, state, env, random,
         );
+        if (hmd.obj_gone) obj = null; /* lance shattered */
     } else if (hmd.unarmed && hmd.dmg > 1 && !thrown && !obj
                && !Upolyd(state.u)) {
         await hmon_hitmon_stagger(hmd, mon, state, env, random);
