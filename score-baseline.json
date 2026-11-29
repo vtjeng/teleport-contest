@@ -19491,7 +19491,6 @@
     "scripts/apply.test.mjs": 1,
     "scripts/bhit-web.test.mjs": 3,
     "scripts/blind-surface.test.mjs": 1,
-    "scripts/c-diagnostic-markers.test.mjs": 1,
     "scripts/check-c-constants.test.mjs": 1,
     "scripts/check-fixed-datetime.test.mjs": 1,
     "scripts/check-namespace-members.test.mjs": 1,

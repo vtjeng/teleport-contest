@@ -67,7 +67,7 @@ const EQUIVALENT = 'reviewed equivalences: each entry does what C does by anothe
 const SCAN_LIMIT = 'sites a source scan cannot read, not behaviour';
 export const NOT_GAP_LISTS = new Map([
     ['scripts/c-diagnostic-markers.test.mjs', 'C diagnostics that test a resource or state the '
-        + 'port does not have, or that cannot fire in C either'],
+        + 'port does not have, that cannot fire in C either, or that only a C bug fires'],
     ['scripts/check-c-constants.test.mjs', EQUIVALENT],
     ['scripts/front-pushed-lists.test.mjs', EQUIVALENT],
     ['scripts/half-physical-damage.test.mjs', EQUIVALENT],
