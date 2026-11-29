@@ -873,11 +873,12 @@ export class UndoHistory {
         if (this.error) return;
         const s = this.#snapshots;
         try {
-            const writes = this.#pending;
+            let writes = this.#pending;
             this.#pending = [];
             if (this.#amend && s.current >= s.firstId) {
                 s.recapture();
-                writes.unshift(...this.#writes.get(s.current) ?? []);
+                // The amended point keeps its earlier writes ahead of these.
+                writes = [...this.#writes.get(s.current) ?? [], ...writes];
             } else {
                 // A new move discards every move waiting to be redone.
                 for (const id of this.#writes.keys()) if (id > s.current) this.#writes.delete(id);
