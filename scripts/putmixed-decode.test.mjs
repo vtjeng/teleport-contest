@@ -68,9 +68,13 @@ test('a text-window line carries no rendered glyph cells', () => {
     const pager = source('pager.js');
     const calls = [...pager.matchAll(/ttyPutmixedLine\(([^()]*)\)/gu)];
     // look_all(), look_traps() and look_engrs() each build one line form.
-    assert.equal(calls.length, 3);
-    for (const [, args] of calls)
-        assert.equal(args, 'outbuf + description, state');
+    // look_engrs() appends its separate ", obscured by <glyph>" buffer last
+    // (pager.c:2199, 2229).
+    assert.deepEqual(calls.map(([, args]) => args), [
+        'outbuf + description, state',
+        'outbuf + description, state',
+        'outbuf + description + obscbuf, state',
+    ]);
 });
 
 test('both putmixed entries run decode_mixed()', () => {
