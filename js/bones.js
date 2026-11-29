@@ -1141,6 +1141,8 @@ async function purgeDefunctBonesMonsters(state) {
 export async function ghostly_getlev_monsters(state) {
     const { hide_monst } = await import('./restore.js');
     for (let mtmp = state.level?.monlist; mtmp; mtmp = mtmp.nmon) {
+        // getlev()'s placement loop: a bones monster banks no movement.
+        mtmp.movement = 0;
         if (!mtmp.isshk) {
             mtmp.mpeaceful = (is_unicorn(mtmp.data)
                 && Math.sign(state.u.ualign.type)
