@@ -11,7 +11,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { DOOR } from '../js/const.js';
+import { DOOR, ROOM, SDOOR } from '../js/const.js';
 import { QuendorGame } from './quendor-play.mjs';
 
 // A game on `level`, with `body` run on it; the game must end with no
@@ -214,4 +214,154 @@ test('thief: beaten in the house he is life-saved, retires and leaves the egg', 
     // among them, lie where he stood; there is no corpse.
     const bag = OBJECTS_AT(g, 48, 10).find((o) => o.cobj);
     assert.equal(bag?.cobj.o_id, g.state.thief_egg_oid);
+}));
+
+// ── Level 1, the Mirror Box (levels/mirror.mjs) ──
+
+const guardians = (g) => {
+    const found = [];
+    for (let m = g.game.level.monlist; m; m = m.nmon)
+        if (m.data.mod_id === 'quendor:stone_guardian') found.push(m);
+    return found;
+};
+
+// The box starts in slot 1, x = 20..26, y = 8..12; its levers are
+// (21, 9), (25, 11), (25, 9) and (21, 11), whose roles the build shuffles.
+async function mirrorBox() {
+    const g = await QuendorGame.start('colossal-cave');
+    g.state.lever_roles = ['clockwise', 'counterclockwise', 'back', 'forward'];
+    g.messages();
+    return g;
+}
+
+const boxPlay = (body) => async () => {
+    const g = await mirrorBox();
+    try {
+        await body(g);
+        assert.equal(g.error, null, g.error?.stack);
+    } finally {
+        await g.close();
+    }
+};
+
+test('mirror box: a rotate lever turns a mirror', boxPlay(async (g) => {
+    g.state.mirror_a = 4;
+    g.state.mirror_b = 4;
+    await g.place(22, 10);
+    await g.keys('yy');
+    await g.settle();
+    // hero_step asks (api.yn), then rotates mirror A clockwise: 4 to 1.
+    assert.match(g.messages(), /There is a long lever here\. Pull it\? \[yn\] \(n\)\nHidden gears clatter within the walls\./);
+    assert.equal(g.state.mirror_a, 1);
+    assert.equal(g.state.box_slot, 1);
+}));
+
+test('mirror box: the forward lever slides the box one slot', boxPlay(async (g) => {
+    await g.place(22, 10);
+    await g.keys('by');
+    await g.settle();
+    // end_turn's api.map.permuteRectangles carries the box and the hero
+    // 7 squares east: its west secret door moves from (20, 10) to (27, 10).
+    assert.match(g.messages(), /Click! With a grinding of stone, the box slides toward the Guardians\./);
+    assert.equal(g.state.box_slot, 2);
+    assert.deepEqual(g.hero, { x: 28, y: 11 });
+    assert.equal(g.game.level.at(27, 10).typ, SDOOR);
+    assert.equal(g.game.level.at(20, 10).typ, ROOM);
+}));
+
+test('mirror box: the back lever in slot 1 only shudders', boxPlay(async (g) => {
+    await g.place(24, 10);
+    await g.keys('uy');
+    await g.settle();
+    assert.match(g.messages(), /Click! The box shudders against the end of the groove\./);
+    assert.equal(g.state.box_slot, 1);
+}));
+
+test('mirror box: a Guardian refuses a blow and throws the hero back', boxPlay(async (g) => {
+    Object.assign(g.game.u, { uhp: 500, uhpmax: 500 });
+    const [guardian] = guardians(g);
+    const { mx, my, mhp } = guardian;
+    await g.place(mx - 1, my);
+    await g.keys('Fl');
+    // hero_attack_monster refuses the melee, and api.hurtle throws her
+    // west along the row.
+    assert.equal(g.state.guardian_flight, true);
+    await g.settle();
+    assert.match(g.messages(), /^The stone Guardian (regards your attack as a minor breach of etiquette|appears to mistake your assault for a handshake|waits patiently for you to finish|seems more offended by your technique than your weapon|gives you a brief lesson in relative mass|declines your invitation to single combat)\./m);
+    assert.equal(g.hero.y, my);
+    assert.ok(g.hero.x < mx - 1);
+    assert.equal(guardian.mhp, mhp);
+}));
+
+test('mirror box: a Guardian killed by a wand of death is life-saved', boxPlay(async (g) => {
+    Object.assign(g.game.u, { uhp: 500, uhpmax: 500 });
+    await g.keys('\x17wand of death\r');
+    await g.settle();
+    const [guardian] = guardians(g);
+    await g.place(guardian.mx - 4, guardian.my);
+    await g.keys('zel');
+    await g.settle();
+    // The ray passes hero_attack_monster; monster_lifesave saves it.
+    assert.match(g.messages(), /You kill the stone Guardian!  But wait\.\.\.\nThe stone Guardian's shattered pieces grind back together!/);
+    assert.equal(guardians(g).length, 2);
+    assert.equal(guardian.mhp, guardian.mhpmax);
+}));
+
+test('mirror box: a Guardian keeps a stony silence', boxPlay(async (g) => {
+    const [guardian] = guardians(g);
+    await g.place(guardian.mx - 1, guardian.my);
+    await g.keys('#chat\rl');
+    await g.settle();
+    // index.mjs's chat listener.
+    assert.match(g.messages(), /The stone Guardian maintains a stony silence\./);
+}));
+
+test('colossal cave: reading the visitor\'s guide shows its passage', () => play('colossal-cave', async (g) => {
+    await g.place(5, 9);
+    await g.keys(',');
+    await g.settle();
+    await g.keys('re');
+    // object_used "read" on a module novel, then api.passage's window.
+    assert.match(g.screenText(), /A VISITOR'S GUIDE TO THE COLOSSAL CAVE\s*\n\s*and Other Wonders of Quendor/);
+    await g.keys('\x1b');
+    await g.settle();
+}));
+
+// ── Level 5, the White House (levels/white_house.mjs, egg.mjs) ──
+
+// The ajar window is the door at (52, 10).
+test('white house: the ajar window opens with its own words', () => play('white-house', async (g) => {
+    g.state.thief_stage = 'absent';
+    // The open draws rnl(20); try until it gives.
+    for (let i = 0; i < 10 && !g.state.window_hero_opened; i++) {
+        await g.place(53, 10);
+        await g.keys('oh');
+        await g.settle();
+    }
+    // door_message's replacement, and api.map.setDescription.
+    assert.match(g.messages(), /With great effort, you open the window far enough to allow entry\./);
+    assert.deepEqual(g.game.level.mapDescriptions['52,10'], { text: 'an open window' });
+}));
+
+test('white house: the mailbox is a fixture', () => play('white-house', async (g) => {
+    await g.place(16, 9);
+    await g.keys(',');
+    await g.settle();
+    // content `fixed`: lift_object() refuses it with Zork's line.
+    assert.match(g.messages(), /It is securely anchored\./);
+    assert.ok(OBJECTS_AT(g, 16, 9).some((o) => g.game.objects[o.otyp].mod_id === 'quendor:mailbox'));
+}));
+
+test('egg: applying or invoking the locked egg does nothing for the hero', () => play('twisty-maze', async (g) => {
+    await g.keys('\x17locked The Jewel-Encrusted Egg\r');
+    await g.settle();
+    g.messages();
+    await g.keys('#apply\re');
+    await g.settle();
+    await g.keys('#invoke\re');
+    await g.settle();
+    // egg.mjs onUsed(): "apply" is handled; "invoke" answers false, so
+    // NetHack says nothing happens.
+    assert.match(g.messages(), /You have neither the tools nor the expertise\.[^]*Nothing happens\./);
+    assert.equal(g.state.clockwork_form, 'egg');
 }));

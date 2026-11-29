@@ -11,7 +11,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { createSession } from '../phase2-adapter.mjs';
 import { game } from '../js/gstate.js';
-import { teleds } from '../js/teleport.js';
+import { u_on_newpos } from '../js/dungeon.js';
 
 const ROOT = new URL('../', import.meta.url);
 
@@ -106,9 +106,12 @@ export class QuendorGame {
     get hero() { return { x: game.u.ux, y: game.u.uy }; }
     get game() { return game; }
 
-    // Put the hero on (x, y) as a wizard's teleport does (teleds()).
+    // Put the hero on (x, y) with no arrival effects (u_on_newpos()), so
+    // nothing there asks for a key outside the game's own input loop.
     async place(x, y) {
-        await teleds(x, y, 0, game);
+        await u_on_newpos(x, y, game);
+        // The next command's turn brings vision and the map up to date.
+        game.vision_full_recalc = 1;
         return this;
     }
 
