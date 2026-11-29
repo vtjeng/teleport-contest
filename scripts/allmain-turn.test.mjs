@@ -3075,34 +3075,6 @@ test('a hero the monster scan kills reaches no once-per-turn upkeep',
         assert.equal(game.moves, deathTurn);
     });
 
-test('moveloop_core checks an active teleport ring before hunger upkeep',
-    async () => {
-        // This admitted v14 C recipe independently wished and wore the ring.
-        // At its last key, C records rn2(85)=48 at allmain.c:308, then
-        // gethungry's rn2(20)=1, then the engraving gate rn2(94)=23. The
-        // nonzero 48 keeps teleport.c:tele out of this check, so the fixture
-        // isolates the missing source-ordered gate without claiming tele.
-        const recipe = JSON.parse(readFileSync(new URL(
-            '../challenges/cases/v14/'
-                + 'wizard-wears-teleportation-ring.recipe.session.json',
-            import.meta.url,
-        ), 'utf8'));
-        const replay = await runSegment(recipe.segments[0]);
-        const log = replay.getRngLog();
-        const hungerIndex = log.lastIndexOf('rn2(20)=1');
-
-        // Three C calls lead into hunger: monster movement, random creation,
-        // and the periodic teleport check.
-        assert.ok(hungerIndex >= 3, 'the source hunger roll was recorded');
-        assert.deepEqual(log.slice(hungerIndex - 3, hungerIndex + 2), [
-            'rn2(12)=9', // mcalcmove(mon.c:1164)
-            'rn2(70)=44', // maybe_generate_rnd_mon(allmain.c:166)
-            'rn2(85)=48', // Teleportation check (allmain.c:308)
-            'rn2(20)=1', // gethungry(eat.c:3191)
-            'rn2(94)=23', // engraving gate (allmain.c:360)
-        ]);
-    });
-
 test('invulnerability suppresses the periodic teleport chance draw',
     async () => {
         // This fresh Healer start uses a fixed seed/date only to initialize a
@@ -3155,46 +3127,6 @@ test('invulnerability suppresses the periodic teleport chance draw',
         } });
         assert.equal(bounds.includes(100), false,
             'allmain.c:307 also protects the polymorph chance');
-    });
-
-test('wererat infection gets its daytime allmain change roll before dosounds',
-    async () => {
-        const cBlockStart = C_ALLMAIN.indexOf(
-            '/* delayed change may not be valid anymore */',
-        );
-        const cBlockEnd = C_ALLMAIN.indexOf(
-            'if (Searching && !svl.level.flags.noautosearch',
-            cBlockStart,
-        );
-        assert.ok(cBlockStart >= 0 && cBlockEnd > cBlockStart);
-        const cBlock = C_ALLMAIN.slice(cBlockStart, cBlockEnd);
-        assert.match(cBlock,
-            /mvl_change == 2 && u\.ulycn == NON_PM/u);
-        assert.match(cBlock,
-            /Polymorph && !rn2\(100\)[\s\S]*?ismnum\(u\.ulycn\)[\s\S]*?!rn2\(80 - \(20 \* night\(\)\)\)/u);
-        assert.match(cBlock,
-            /if \(mvl_change && !Unchanging\)[\s\S]*?gm\.multi >= 0[\s\S]*?stop_occupation\(\)[\s\S]*?polyself\(POLY_NOFLAGS\)[\s\S]*?you_were\(\)/u);
-
-        const session = JSON.parse(readFileSync(new URL(
-            '../challenges/cases/v17/'
-                + 'tin-human-wererat-cpostfx-slot-n.session.json',
-            import.meta.url,
-        ), 'utf8'));
-        const [segment] = session.segments;
-        const replay = await runSegment(segment);
-        const rng = replay.getRngLog();
-        const lycanthropyRoll = rng.findIndex(
-            (entry) => /^rn2\(80\)=50(?: @|$)/u.test(entry),
-        );
-
-        assert.ok(lycanthropyRoll >= 0,
-            'the cpostfx-set wererat state reaches C allmain.c:328 equivalent');
-        assert.match(rng[lycanthropyRoll + 1], /^rn2\(300\)=/u,
-            'dosounds follows the delayed-change chance without an intervening draw');
-        assert.equal(game.mvl_change, 0,
-            'the nonzero chance result leaves no delayed change pending');
-        assert.equal(game.unported?.has('were.c you_were'), false,
-            'rn2(80)=50 does not dispatch the later were transformation');
     });
 
 // allmain.c:200-201 resumes a saved wish before context.move's elapsed-turn

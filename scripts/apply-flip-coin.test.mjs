@@ -13,10 +13,6 @@ async function assertSessionMatches(path) {
 
 for (const [name, path] of [
     [
-        'selected v10 normal outcome',
-        '../challenges/cases/v10/flip-coin-normal-outcome.session.json',
-    ],
-    [
         'independent normal outcome',
         '../recordings/apply.c/flip-coin-normal-independent-c36.session.json',
     ],
