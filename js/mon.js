@@ -86,7 +86,6 @@ import {
     LEAVESTATUE,
     is_pit,
     ismnum,
-    ismnum_or_module,
     LL_CONDUCT,
     LL_ACHIEVE,
     LL_UMONST,
@@ -572,7 +571,6 @@ import {
     S_VAMPIRE,
     S_VORTEX,
     S_ZOMBIE,
-    HIGH_PM,
     LOW_PM,
     MR_STONE,
     MZ_TINY,
@@ -1085,7 +1083,7 @@ export async function sanity_check_single_mon(
     let mx = mtmp.mx, my = mtmp.my;
     const mndx = monsndx(mptr);
     const legal = Number.isInteger(mndx)
-        && mndx >= LOW_PM && mndx <= HIGH_PM && state.mons?.[mndx] === mptr;
+        && ismnum(mndx, state) && state.mons?.[mndx] === mptr;
 
     if (!legal) {
         /* most sanity checks issue warnings if they detect a problem,
@@ -1628,7 +1626,7 @@ export async function m_consume_obj(mtmp, otmp, rawEnv = {}) {
     // contents' species there, or a non-index value such as NON_PM.
     const ofood = otmp.otyp === CORPSE || otmp.otyp === EGG
         || otmp.otyp === TIN;
-    const foodSpecies = ofood && ismnum_or_module(otmp.corpsenm, state)
+    const foodSpecies = ofood && ismnum(otmp.corpsenm, state)
         ? state.mons?.[otmp.corpsenm] : null;
     const poly = ofood && otmp.corpsenm >= LOW_PM
         && (pm_to_cham(otmp.corpsenm, state) !== NON_PM
@@ -1818,7 +1816,7 @@ export async function meatobj(mtmp, rawEnv = {}) {
         }
 
         const stoning = obj.otyp === CORPSE
-            && ismnum_or_module(obj.corpsenm, state)
+            && ismnum(obj.corpsenm, state)
             && flesh_petrifies(state.mons[obj.corpsenm]);
         const engulf = !isOrganic(obj, state)
             || obj_resists(obj, 5, 95, rawEnv)

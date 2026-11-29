@@ -8,6 +8,7 @@ import { o_unleash } from './apply.js';
 import { a_gname } from './pray.js';
 import {
     ACH_AMUL,
+    ismnum,
     ACH_BELL,
     ACH_BOOK,
     ACH_CNDL,
@@ -177,7 +178,6 @@ import { makeplural } from './fruit.js';
 import { digit, textBytes, ing_suffix, letter, nh_deterministic_qsort, s_suffix, strstri, strsubst, visctrl, upstart, strcmpi, strncmpi } from './hacklib.js';
 import {
     LOW_PM,
-    NUMMONS,
     PM_ARCHEOLOGIST,
     PM_CLERIC,
 } from './monsters.js';
@@ -2805,7 +2805,7 @@ export function check_for_puzzling_nonmerge(objchn, state = game) {
     state.gp.puzzling_criteria = 0;
     state.gp.puzzling_ilets = new Array(53).fill(0);
     for (let obj = objchn; obj; obj = obj.nobj) {
-        if (obj.otyp === CORPSE && obj.corpsenm >= 0 && obj.corpsenm < NUMMONS) {
+        if (obj.otyp === CORPSE && ismnum(obj.corpsenm, state)) {
             const ilet = obj.invlet ?? '';
             const idx = ilet >= 'A' && ilet <= 'Z' ? ilet.charCodeAt(0) - 65
                 : ilet >= 'a' && ilet <= 'z' ? ilet.charCodeAt(0) - 97 + 26 : 53;

@@ -30,7 +30,7 @@ import {
     HAND,
     LL_ARTIFACT,
     LL_CONDUCT,
-    ismnum_or_module,
+    ismnum,
     MALE,
     MD_PAD_BOGONS,
     M_AP_MONSTER,
@@ -1171,7 +1171,8 @@ export function minimal_monnam(monster, ckloc, state = game) {
         return out(`[Invalid mon->data ${fmt_ptr(species)} < ${
             fmt_ptr(state.mons?.[0])}]`);
     }
-    if (index >= NUMMONS) {
+    // ismnum() admits an extension module's species, numbered from NUMMONS.
+    if (!ismnum(index, state)) {
         return out(`[Invalid mon->data ${fmt_ptr(species)} >= ${
             fmt_ptr(state.mons?.[NUMMONS] ?? state.mons)}]`);
     }
@@ -1228,7 +1229,7 @@ export function mon_pmname(monster, state = game) {
 // rather than the monster priest's "aligned cleric" name.
 export function obj_pmname(obj, state = game) {
     if ([CORPSE, STATUE, FIGURINE].includes(obj.otyp)
-        && ismnum_or_module(obj.corpsenm, state)) {
+        && ismnum(obj.corpsenm, state)) {
         const cgend = obj.spe & CORPSTAT_GENDER;
         const mgend = cgend === CORPSTAT_MALE ? MALE
             : cgend === CORPSTAT_FEMALE ? FEMALE : NEUTRAL;

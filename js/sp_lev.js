@@ -68,6 +68,7 @@ import {
 import { coreRandom, rn2, rnd, rn1 } from './rng.js';
 import { l_selection_setpoint } from './nhlsel.js';
 import {
+    ismnum,
     COLNO,
     ROWNO,
     DB_DIR,
@@ -1954,9 +1955,8 @@ export function find_montype(s, env, parsedGender = NEUTRAL) {
         i = s;
         mgend = parsedGender;
     }
-    // An extension module's type follows the native ones
-    // (js/extension_api.js register_extension_content()).
-    if (i >= LOW_PM && (i < NUMMONS || state.mons[i]?.mod_id)) {
+    // ismnum() admits an extension module's type too.
+    if (ismnum(i, state)) {
         const ptr = state.mons[i];
         if (is_male(ptr) || is_female(ptr))
             mgend = is_female(ptr) ? FEMALE : MALE;

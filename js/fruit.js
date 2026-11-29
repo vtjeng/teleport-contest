@@ -18,7 +18,7 @@ import {
     NUM_OBJECTS,
     SLIME_MOLD,
 } from './objects.js';
-import { LOW_PM, NUMMONS } from './monsters.js';
+import { ismnum } from './const.js';
 import { coreRandom } from './rng.js';
 import { sync_impossible } from './source_steps.js';
 
@@ -600,7 +600,7 @@ export function fruit_from_name(fname, exact = false, state = game) {
 
 function monsterName(name, env) {
     const index = name_to_mon(name, { state: env.state });
-    return index >= LOW_PM && index < NUMMONS;
+    return ismnum(index, env.state);
 }
 
 function objectName(state, object) {
