@@ -157,6 +157,7 @@ function buildIndex(state) {
         INDEX[table] = new Map(Object.entries(values).map(([v, k]) => [k, Number(v)]));
     state.objects.forEach((o, i) => o?.mod_id && INDEX.object.set(`mod:${o.mod_id}`, i));
     state.mons.forEach((m, i) => m?.mod_id && INDEX.monster.set(`mod:${m.mod_id}`, i));
+    for (const [id, a] of state.extensionRuntime?.types?.artifacts ?? []) INDEX.artifact.set(`mod:${id}`, a.index);
 }
 const ix = (table, k) => (k == null ? -1 : INDEX[table].get(k) ?? -1);
 const unspecies = (k) => ix('monster', k);

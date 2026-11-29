@@ -213,8 +213,19 @@ export function validateRecord(record) {
     if (typeOf(settings) !== 'object' || Object.keys(settings).join() !== 'historyEnabled'
         || typeof settings.historyEnabled !== 'boolean')
         err('$.settings', 'must be exactly { historyEnabled: boolean }');
-    errors.push(...validate(moduleTypesAsBase(record.game), 'bundle').map((e) => ({
-        path: e.path.replace(/^\$/, '$.game'), message: e.message })));
+    // A module's artifacts are valid wherever NetHack's are (FIELDS.md 4.1.1;
+    // phase2/run-example.mjs extendSchemaForModules() appends them to
+    // enum_artifact), for the duration of this validation.
+    const artifacts = (record.game?.parts?.global?.extensions?.['ai.mazesofmenace.phase2.modules.v1']
+        ?.artifactTypes ?? []).map((a) => a.key);
+    const artifactEnum = SCHEMA.$defs.enum_artifact.enum;
+    artifactEnum.push(...artifacts);
+    try {
+        errors.push(...validate(moduleTypesAsBase(record.game), 'bundle').map((e) => ({
+            path: e.path.replace(/^\$/, '$.game'), message: e.message })));
+    } finally {
+        artifactEnum.length -= artifacts.length;
+    }
     return errors;
 }
 

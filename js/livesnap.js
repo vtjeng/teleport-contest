@@ -84,9 +84,16 @@ export function int64(value) {
 // 4.1.1, "Added types").
 export function key(table, index) {
     const keys = KEYS[table] ?? VALUES[table];
+    if (keys?.[index] != null) return keys[index];
+    // A module artifact follows NetHack's in artilist[] (API.md
+    // content.artifacts); its key is `mod:<id>` too.
+    if (table === 'artifact') {
+        for (const [id, a] of game.extensionRuntime?.types?.artifacts ?? []) if (a.index === index) return `mod:${id}`;
+        return null;
+    }
     const added = table === 'object' ? game.objects?.[index]
         : table === 'monster' ? game.mons?.[index] : null;
-    return keys?.[index] ?? (added?.mod_id ? `mod:${added.mod_id}` : null);
+    return added?.mod_id ? `mod:${added.mod_id}` : null;
 }
 
 // Every object or monster index with a key: the ruleset's, then the
@@ -1210,10 +1217,11 @@ export function progressState(w) {
     KEYS.artifact.forEach((name, i) => {
         if (name) artifacts[name] = bools(state.artiexist?.[i], ARTIFACT_ROWS);
     });
-    // A module's artifacts follow, with the same flags; the host keeps no
-    // artiexist[] entry for them yet (js/extension_api.js), so all are false.
-    for (const id of state.extensionRuntime?.types?.artifacts.keys() ?? [])
-        artifacts[`mod:${id}`] = bools(undefined, ARTIFACT_ROWS);
+    // A module's artifacts follow, with the same flags (FIELDS 4.1.1, "Added
+    // types"): js/extension_api.js gives each an artiexist[] slot after
+    // NetHack's.
+    for (const [id, a] of state.extensionRuntime?.types?.artifacts ?? [])
+        artifacts[`mod:${id}`] = bools(state.artiexist?.[a.index], ARTIFACT_ROWS);
     const monsterVitality = vitality(state, state.mvitals);
     // svk.killer: the head is the immediate killer, `next` the delayed
     // ones, newest first (end.c delayed_killer()).
@@ -1236,7 +1244,7 @@ export function progressState(w) {
         },
         artifacts,
         // svd.artidisco[], 0-terminated discovery order of artifact indexes.
-        artifactDiscoveryOrder: (state.artidisco ?? []).filter(Boolean).map((i) => KEYS.artifact[i]),
+        artifactDiscoveryOrder: (state.artidisco ?? []).filter(Boolean).map((i) => key('artifact', i)),
         monsterVitality,
         remainingOracles: oracles,
         castleTune: state.svt?.tune ?? state.tune ?? '',   // svt.tune

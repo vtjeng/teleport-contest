@@ -9,6 +9,8 @@ import test from 'node:test';
 import { createSession, importLivesnap } from '../phase2-adapter.mjs';
 import { canonicalRecord, diffRecords, validateRecord } from './livesnap-schema.mjs';
 import { memoryStorage } from './phase2-replay.mjs';
+import { kitModule } from './quendor-play.mjs';
+import { readFileSync } from 'node:fs';
 
 // A launch with every character choice set, so that only the welcome
 // message stands before the first command (seed 7 and the date are
@@ -76,4 +78,29 @@ test('an import installs the record\'s rules over the rc file\'s', async () => {
     // FIELDS 4.6: a reader rejects a pattern that does not compile.
     flagsOf(record).messageRules = [{ pattern: '(', action: 'hide' }];
     await assert.rejects(importLivesnap(structuredClone(record), config, { storage: memoryStorage() }));
+});
+
+test('a module artifact is keyed and flagged as NetHack\'s are (FIELDS 4.1.1)', async () => {
+    // The worked example's Quendor launch (a debug-mode Valkyrie), wishing
+    // for Quendor's one artifact by its name: the wish makes it, finds it
+    // and discovers it, as NetHack's own artifacts are.
+    const example = JSON.parse(readFileSync(new URL('../phase2/example/session.json', import.meta.url), 'utf8'));
+    const config = { ...example.segments[2].config, jsModules: [kitModule('quendor')] };
+    const { session } = await createSession(config, { storage: memoryStorage() });
+    let o;
+    for (const key of '?\nnny \x17The Jewel-Encrusted Egg\r\r\r') o = await session.step(key);
+    assert.equal(o.phase, 'command');
+    const record = await session.exportLivesnap();
+    await session.close();
+    assert.deepEqual(validateRecord(record), []);
+    const progress = record.game.parts.global.progress;
+    assert.deepEqual(progress.artifactDiscoveryOrder, ['mod:quendor:egg_artifact']);
+    const flags = progress.artifacts['mod:quendor:egg_artifact'];
+    assert.equal(flags.exists, true);
+    assert.equal(flags.wish, true);
+    const eggs = Object.values(record.game.parts.global.entities.objects)
+        .filter((obj) => obj.artifact === 'mod:quendor:egg_artifact');
+    assert.equal(eggs.length, 1);
+    assert.equal(eggs[0].nameSource, 'artifact');
+    assert.deepEqual(diffRecords(canonicalRecord(await reexport(record, config)), canonicalRecord(record)), []);
 });

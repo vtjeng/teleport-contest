@@ -257,7 +257,7 @@ function kitInputs(options) {
     ];
 }
 
-async function checkSession(path, spec, options, given = null) {
+export async function checkSession(path, spec, options, given = null) {
     const input = given ?? sessionInput(path, spec);
     const lines = [];
     const { observations, saves } = await firstPass(input, options, lines);
