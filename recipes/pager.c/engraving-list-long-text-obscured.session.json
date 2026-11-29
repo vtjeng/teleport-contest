@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "comment": "pager.c look_engrs(): the / command's nearby-engravings list (e) shows a 226-character dust engraving under five dropped apples. f08b2abe (6631a57e7, BUGFIXES #25) keeps \", obscured by <glyph>\" apart from the engraving text and cuts only the text, so the encoded glyph survives; 5.0.0 cut the combined line. Seed, clock and keys follow recipes/pager.c/do_screen_description-engraving-text-226-truncated up to the drop.",
+  "segments": [
+    {
+      "seed": 73195530,
+      "datetime": "20330222161500",
+      "nethackrc": "OPTIONS=name:Rosamund,role:Healer,race:gnome,gender:female,align:neutral\nOPTIONS=!autopickup,!tutorial,!legacy,!tips,pettype:none\n",
+      "moves": "lE-\nsphinx of black quartz judge my vow sphinx of black quartz judge my vow sphinx o\n\u001b\u001bE-y\nf black quartz judge my vow sphinx of black quartz judge my vow sphinx of blackz\n\u001b\u001bE-y\nquartz judge my vow sphinx of black quartz judge my vow sphinx ofz\n\u001b\u001bdlh/e ",
+      "tzOffset": 0,
+      "configfile_path": "/tmp/nhrc/recipes/pager.c/engraving-list-long-text-obscured/.nethackrc"
+    }
+  ]
+}

@@ -83,8 +83,10 @@ const HELP_REPLAY_DIGESTS = new Map(Object.entries({
     // CLR_BLACK (0), not NO_COLOR, since js/display.js recorderMapColor()
     // keeps black; the wire screens are unchanged.
     shell: ['a68876433e29f066c7d811a9d54141d8e10d53378380d0c1d26fc2f0c535e0fc', 'f6f03651a90293a4a244eb3d5a219e3aa6d9c40d0896423c6eaa04bc2d01caa5'],
-    whatdoes: ['7cf0436f9b22df5247246625dfc2d192d6e700d2d7bd1bff05fb1d7198ec81fd', 'ef740e0cf4a1b1f0cd598ce479e9b2a7daa55c7c4db4a0dd252df0ca761c60c7'],
-    version: ['81355b14b16f5ba33dcdb16d4c01d9afd55207ee629c794385aec7386e9045c2', '7eea516c376ea5502e88230792f2d93479609b80e6c6cc6584b438d3a77192c2'],
+    // whatdoes and version: Phase II recordings of these recipes match all
+    // 6 and 5 screens, cursors and PRNG calls.
+    whatdoes: ['2c62f0a1c5ade56946d015a19a346c22a2ad7a238a7b945efb25541088ecbc27', 'abf84589c43035b84dbac399dce9516e6536324cc93a3b209093ba582fbf3375'],
+    version: ['61d12ac3315a60470062b479465cf922cab14f48169b022a7d7ccc3d1b33938d', 'cbd2bd4ccfdc215406f2da143f9171c68d5efe1be83788809662e27e99fccae8'],
     'static:help': ['f09497b040bc3e7ba3b392e5f1b023a9af617cfb87ae3b531d6a1f2b5e88f50f', '6e4d58a12c2736c31e567ea6967c179702d6276cd046e880a3ac3bce5b85c6be'],
     'static:hh': ['c536a7ac4ad8b23c4cbc8b7d439d14aa64756348c57ab220c5bcafe3d998566d', '328ad57a88ca664a4deca5186b89afb527b8f3aaef1fd067792502399e40be31'],
     'static:history': ['6ee9eb8b0f512b980253d294b55cb9d5412cc76ccc38ea74e466f850ab46941c', 'efe43c525e0ac0b65672e1c6d434b796088a9aa447b89f81a82e28292e160795'],
@@ -607,9 +609,9 @@ test('help version information returns through the next command boundary',
         assert.equal(boundary, undefined);
         assert.equal(game.context.pendingCommand, undefined);
         assert.equal(game.moves, baselineMoves);
-        // nhlua.c nhl_init() loads nhlib.lua, whose three-entry alignment
-        // shuffle adds the only two draws made by this command.
-        assert.equal(replay.getRngLog().length, baselineRng + 2);
+        // f08b2abe's get_lua_version() no longer starts Lua, so this command
+        // makes no draws; a Phase II recording of the recipe makes none.
+        assert.equal(replay.getRngLog().length, baselineRng);
         // Fresh C seed 918273 records startup, the menu, two text pages, and
         // the repaired map screen through five observable boundaries.
         assert.equal(replay.getScreens().length, 5);
@@ -630,7 +632,7 @@ test('help version information returns through the next command boundary',
         assert.equal(replay.getCursors().length, cursorsBeforeSecondDisplay + 3);
         assert.equal(
             digest(replay.getScreens().slice(screensBeforeSecondDisplay)),
-            '59d7917739c20eb23537db101f4cf5600abf6627a83718e0dfb2311e8b8c3ceb',
+            'de59744769c2ac11a65bca36f4051d2feab9c6ff326ba5a9c9ed61dcb5df7bb5',
         );
         assert.equal(
             digest(replay.getCursors().slice(cursorsBeforeSecondDisplay)),

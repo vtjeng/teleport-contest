@@ -293,7 +293,7 @@ test('a member held on the state is never named through its group', () => {
 // Members js/ keeps in a group that decl.h does not declare there, with the
 // number of uses the scan finds. C keeps most of them as file statics:
 // botl.c's status highlight tables (status_hilite_*, now_or_before_idx),
-// glyphs.c's glyphid_cache and glyph_customizations, dog.c's
+// glyphs.c's glyph_customizations, dog.c's
 // failed_arrivals, nhlua.c's nhcore_call_available, mon.c's last_hider and
 // symbols.c's UTF-8 symbol tables. Lower a count when uses go away.
 const PORT_ONLY_MEMBERS = {
@@ -314,7 +314,12 @@ const PORT_ONLY_MEMBERS = {
     'gb.status_hilite_type': 4,
     'gb.status_hilite_value': 3,
     'gg.glyph_customizations': 15,
-    'gg.glyphid_cache': 15,
+    // js/glyphs.js keeps 5.0.0's glyphid_cache, a glyphs.c static there,
+    // where f08b2abe's glyphs.c has a sorted glyphname_hash_indices index
+    // that answers the same lookups. 14 since 39930be538 deleted
+    // find_glyphid_in_cache_by_glyphnum(): f08b2abe's wizcustom_glyphnames()
+    // names every glyph whether or not the index is populated.
+    'gg.glyphid_cache': 14,
     'gg.glyphmap_use_color': 2,
     'gl.nhcore_call_available': 5,
     'gm.failed_arrivals': 4,

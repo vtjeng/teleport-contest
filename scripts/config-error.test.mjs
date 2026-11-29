@@ -417,11 +417,16 @@ test('a segment with a bad option value reports it and plays on', async () => {
         // Once the Return lands, the game starts and repaints the screen.
         assert.notDeepEqual(screens[3], screens[0]);
 
-        // Every recorded cursor is the raw-print one, because nothing clears
-        // patch 006's nomux_raw_active.  Six is the row the three pline()
-        // calls left it on.
-        for (const cursor of replay.getCursors())
+        // The cursors of the wait are the raw-print one: six is the row the
+        // three pline() calls left it on. Once the game clears the screen,
+        // patch 006's nomux_reset_raw_mode() gives the cursor back to the
+        // windows (the Phase II recordings under recordings/cfgfiles.c show
+        // the same).
+        const cursors = replay.getCursors();
+        for (const cursor of cursors.slice(0, 3))
             assert.deepEqual(cursor, [0, 6, 1]);
+        for (const cursor of cursors.slice(3))
+            assert.notDeepEqual(cursor, [0, 6, 1]);
 
         // A segment that stopped on the error would draw no level at all, so
         // a non-empty PRNG log is the coarsest proof that it did not.

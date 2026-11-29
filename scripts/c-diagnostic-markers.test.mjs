@@ -39,7 +39,10 @@ const EXCEPTIONS = new Map([
     ['src/dungeon.c get_dgn_flags', { count: 2, reason: DUNGEON_LUA }],
     ['src/dungeon.c init_dungeon_levels', { count: 1, reason: DUNGEON_LUA }],
     ['src/dungeon.c init_dungeon_branches', { count: 1, reason: DUNGEON_LUA }],
-    ['src/dungeon.c init_dungeon_dungeons', { count: 2, reason: DUNGEON_LUA }],
+    // dungeon.c:1062 and :1071 check the table's Lua types; :1086, :1090,
+    // :1094 and :1098, new in f08b2abe, check that a name fits the fixed
+    // char array it is copied into, which a JS string does not have.
+    ['src/dungeon.c init_dungeon_dungeons', { count: 6, reason: `${DUNGEON_LUA}; ${NO_C_RESOURCE}` }],
     // dungeon.c:1218 is the panic1() for a failed nhl_init(), which the
     // port's Lua state setup cannot report.
     ['src/dungeon.c init_dungeons', { count: 3, reason: DUNGEON_LUA }],
@@ -47,13 +50,15 @@ const EXCEPTIONS = new Map([
     ['src/cmd.c get_count', { count: 1, reason: DEAD_IN_C }],
     // youprop.h defines Punished as (uball != 0).
     ['src/insight.c status_enlightenment', { count: 1, reason: DEAD_IN_C }],
-    ['src/glyphs.c parse_id', { count: 1, reason: NO_C_RESOURCE }],
     // MAX_BMASK bounds C's fixed bmask[] table (mkmaze.c:1900).
     ['src/mkmaze.c mk_bubble', { count: 1, reason: NO_C_RESOURCE }],
     ['src/nhlua.c l_nhcore_init', { count: 1, reason: NO_C_RESOURCE }],
-    // The sandbox's Lua version check: the recorder builds Lua 5.4.8, the
-    // version NHL_VERSION_EXPECTED names.
-    ['src/nhlua.c nhl_init', { count: 1, reason: DEAD_IN_C }],
+    // The sandbox's Lua version check, nhlua.c:2311-2320: the recorder builds
+    // the in-tree Lua 5.5.1, whose LUA_VERSION_NUM 505
+    // (nhlua/lua/src/lua.h:20-24) lies inside NHL_MIN_VERSION_NUM_EXPECTED
+    // ..NHL_MAX_VERSION_NUM_EXPECTED, 505..505 (nhlua.c:10-11), so neither
+    // panic() arm runs.
+    ['src/nhlua.c nhl_init', { count: 2, reason: DEAD_IN_C }],
     ['src/nhlua.c nhl_loadlua', { count: 1, reason: NO_C_RESOURCE }],
     // "NULL lua_newstate" checks an allocation; "steps and perpcall both
     // non-zero" cannot hold, because every caller's nhl_sandbox_info sets
@@ -62,6 +67,12 @@ const EXCEPTIONS = new Map([
     // js/pager.js reads the generated DATA_BASE_ENTRIES, not the data file.
     ['src/pager.c checkfile', { count: 3, reason: NO_C_RESOURCE }],
     ['src/rect.c init_rect', { count: 1, reason: NO_C_RESOURCE }],
+    // f08b2abe sets NH_DEVEL_STATUS to NH_STATUS_WIP and patchlevel.h defines
+    // DEBUG, so these development-build checks of C buffers are compiled in:
+    // cfgfiles.c:1916-1918 reports a config error longer than buf[BIGBUFSZ],
+    // files.c:1112-1116 a save file name that overflowed SAVEF[SAVESIZE].
+    ['src/cfgfiles.c vconfig_error_add', { count: 1, reason: NO_C_RESOURCE }],
+    ['src/files.c set_savefile_name', { count: 1, reason: NO_C_RESOURCE }],
     // C's msg[BUFSZ] read buffer; the port's save already cuts each message.
     ['src/restore.c restore_msghistory', { count: 1, reason: NO_C_RESOURCE }],
     // tty create_nhwindow() panics rather than return WIN_ERR.
@@ -75,6 +86,17 @@ const EXCEPTIONS = new Map([
     ['src/restore.c restobjchn', { count: 1, reason: SAVE_GRAPH }],
     ['src/restore.c restmonchn', { count: 1, reason: SAVE_GRAPH }],
     ['src/save.c savelev', { count: 1, reason: SAVE_GRAPH }],
+    // save.c:945-946, new in f08b2abe: outside an idle checkpoint savelev()
+    // runs dmonsfree() first (save.c:525-526), which frees every dead monster
+    // but a vault guard (mon.c:2509), and grddead() drops a guard's whole
+    // inventory before it sets mhp to 0 (vault.c:185-186); during an idle
+    // checkpoint savemonchn() skips dead monsters before the test.
+    ['src/save.c savemonchn', { count: 1, reason: DEAD_IN_C }],
+    // shk.c:1092 is the wizard-mode "untrustworthy null shkp" report, new in
+    // f08b2abe; recorder patch 007-phase2-visible-deviations compiles it out
+    // with #if 0. js/shk.js shop_keeper() marks the other report, :1066.
+    ['src/shk.c shop_keeper', { count: 1,
+        reason: 'recorder patch 007 compiles out the debug impossible() (#if 0)' }],
     ['src/botl.c percentage', { count: 1,
         reason: 'js/themerooms.js percentage() is the Lua selection filter, not botl.c percentage()' }],
     ['src/windows.c choose_classes_menu', { count: 2,
@@ -85,7 +107,7 @@ const EXCEPTIONS = new Map([
         reason: 'the port keeps the status window in state._ttyStatus and has no WIN_STATUS record to be missing' }],
 ]);
 // The sum of the counts above.
-const EXCEPTION_PIN = 35;
+const EXCEPTION_PIN = 43;
 
 test('each ported C function ports or marks its missing diagnostics', async () => {
     const { deficits } = await scanDeficits({

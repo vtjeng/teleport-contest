@@ -38,17 +38,17 @@ test('the attributes matrix moves every term its rows claim to move', () => {
     // one of them would pass with the other two wrong. Each must take both of
     // the values a recorded case can reach.
     const values = (key) => new Set(ATTRIBUTE_CASES.map((entry) => entry[key]));
-    // insight.c:420-423, the MAGICENLIGHTENMENT gate.
+    // insight.c:421-424, the MAGICENLIGHTENMENT gate.
     assert.deepEqual(values('discover'), new Set([true, false]));
-    // insight.c:2014-2015 gives the same magic half to authorized wizard mode
+    // insight.c:2015-2016 gives the same magic half to authorized wizard mode
     // while keeping it separate from explore mode.
     assert.deepEqual(
         new Set(ATTRIBUTE_CASES.map((entry) => Boolean(entry.wizard))),
         new Set([true, false]),
     );
-    // insight.c:1800, magic_negation() answering 0 and 1.
+    // insight.c:1801, magic_negation() answering 0 and 1.
     assert.deepEqual(values('mc'), new Set([0, 1]));
-    // insight.c:435-437 against :439-441, the two reachable bones arms.
+    // insight.c:436-438 against :440-442, the two reachable bones arms.
     assert.deepEqual(values('bones'), new Set([true, false]));
 
     // Only the explore rows can hold an "Attributes:" section, so the mc and
@@ -64,16 +64,16 @@ test('the matrix cites insight.c lines that still say what it claims', () => {
     // Each line the matrix names is re-read here, so a renumbered or rewritten
     // insight.c fails this test rather than leaving the comments quietly
     // pointing at the wrong source.
-    assert.match(lineAt(420), /if \(mode & MAGICENLIGHTENMENT\)/u);
-    assert.match(lineAt(430), /"running in %s mode", wizard \? "debug"/u);
-    assert.match(lineAt(436), /"disabled loading%s of bones levels"/u);
-    assert.match(lineAt(440), /"haven't encountered", "didn't encounter"/u);
-    assert.match(lineAt(1509), /piousness\(TRUE, "aligned"\)/u);
-    assert.match(lineAt(1800), /armpro = magic_negation\(&gy\.youmonst\)/u);
-    // :1946 is the same Sprintf inside `#if 0`; :1949 is the compiled one, and
+    assert.match(lineAt(421), /if \(mode & MAGICENLIGHTENMENT\)/u);
+    assert.match(lineAt(431), /"running in %s mode", wizard \? "debug"/u);
+    assert.match(lineAt(437), /"disabled loading%s of bones levels"/u);
+    assert.match(lineAt(441), /"haven't encountered", "didn't encounter"/u);
+    assert.match(lineAt(1510), /piousness\(TRUE, "aligned"\)/u);
+    assert.match(lineAt(1801), /armpro = magic_negation\(&gy\.youmonst\)/u);
+    // :1947 is the same Sprintf inside `#if 0`; :1950 is the compiled one, and
     // js/insight.js ports that spelling rather than the disabled one.
-    assert.match(lineAt(1946), /safely pray%s", can_pray\(FALSE\)/u);
-    assert.match(lineAt(1949), /"%ssafely pray", can_pray\(FALSE\)/u);
-    assert.match(lineAt(2014), /if \(wizard \|\| discover\)/u);
-    assert.match(lineAt(2015), /mode \|= MAGICENLIGHTENMENT;/u);
+    assert.match(lineAt(1947), /safely pray%s", can_pray\(FALSE\)/u);
+    assert.match(lineAt(1950), /"%ssafely pray", can_pray\(FALSE\)/u);
+    assert.match(lineAt(2015), /if \(wizard \|\| discover\)/u);
+    assert.match(lineAt(2016), /mode \|= MAGICENLIGHTENMENT;/u);
 });

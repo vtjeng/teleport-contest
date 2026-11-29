@@ -4,29 +4,29 @@
 // reference. Every segment contains replay inputs only; runFreshMatrix()
 // records new reference output in an isolated temporary workspace.
 //
-// insight.c doattributes():2014-2015 adds MAGICENLIGHTENMENT when `discover`
+// insight.c doattributes():2015-2016 adds MAGICENLIGHTENMENT when `discover`
 // is set, which is what OPTIONS=playmode:explore turns on, and that is the
 // only thing separating the two windows this matrix compares. The explore rows
 // therefore carry a second page holding attributes_enlightenment()'s
-// "Attributes:" section and enlightenment():428-447's reminder block; the
+// "Attributes:" section and enlightenment():429-448's reminder block; the
 // normal-mode row carries neither, and is here so a port that ignored the mode
 // bit and always emitted them would fail.
 //
 // The attributes_enlightenment() lines are chosen for properties that vary
 // between rows:
 //
-// - the piousness() line at insight.c:1509. The Archeologist and Ranger rows
+// - the piousness() line at insight.c:1510. The Archeologist and Ranger rows
 //   exercise automatic searching, and the elven Ranger also exercises racial
 //   infravision. scripts/insight.test.mjs pins the remaining record wordings.
-// - the magic-cancellation line at insight.c:1800. The Caveman's leather
+// - the magic-cancellation line at insight.c:1801. The Caveman's leather
 //   armor has objects.c a_can 1, so mhitu.c magic_negation() answers 1 and the
 //   line reads "warded"; the Tourist wears only a Hawaiian shirt, whose a_can
 //   is 0, so the line is absent. Factors 2 and 3 need armor no role starts in.
-// - the can_pray() line at insight.c:1949. u_init.c fixes u.ublesscnt at 300,
+// - the can_pray() line at insight.c:1950. u_init.c fixes u.ublesscnt at 300,
 //   above every threshold pray.c:2151-2154 tests, so a recorded case can only
 //   reach the "not" wording.
 //
-// enlightenment():435-446 chooses between three bones lines, and the first two
+// enlightenment():436-447 chooses between three bones lines, and the first two
 // are reachable: OPTIONS=!bones takes the "disabled loading" arm and the
 // default takes "haven't encountered". The third needs u.uroleplay.numbones
 // above zero, which only a loaded bones file produces.
@@ -91,7 +91,7 @@ export const ATTRIBUTE_CASES = [
         nethackrc: nethackrc(TOURIST, EXPLORE),
         discover: true,
         // A Hawaiian shirt has a_can 0 and the Tourist wears nothing else, so
-        // insight.c:1800's `> 0` fails and the section skips the line.
+        // insight.c:1801's `> 0` fails and the section skips the line.
         mc: 0,
         bones: true,
     },

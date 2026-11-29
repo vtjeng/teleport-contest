@@ -76,7 +76,6 @@ import {
 import { lcase, lowc } from './hacklib.js';
 import { queuedVpline, ttyPline } from './tty_message.js';
 import { impossible } from './pline.js';
-import { NH_abort } from './end.js';
 
 // mhidden_description() is owned by pager.c.  Keep this compatibility export
 // for status-line and startup callers while pager.js remains the sole JS
@@ -443,22 +442,19 @@ export function queueGlyphUpdateNotice(
 
     const description = describeGlyphUpdate(current, x, y, state);
     if (!description) return false;
-    const message = description.aborted ? null : messageAt(
+    const message = messageAt(
         `${description.firstmatch}.`,
         x,
         y,
         state,
         true,
     );
-    // An aborted description ends the process inside C's show_glyph(); the
-    // port ends it when the queue drains to this notice, after the notices
-    // before it have printed.
     queueNoticeLine({
         x,
         y,
         previous,
         current,
-        ...(description.aborted ? { abort: true } : { message }),
+        message,
         visionSpent: true,
     }, state, { nestedLocation: true });
     return true;
@@ -614,7 +610,6 @@ export async function emitGlyphUpdateNotices(state, env = {}) {
                     status.screen[at] = row;
                 });
             }
-            if (notice.abort) await NH_abort(state);
             if (notice.youBuf) (state.gy ??= {}).you_buf = notice.youBuf;
             // queueGlyphUpdateNotice() ran this line's vpline() vision
             // recalculation when it queued the line.
@@ -720,7 +715,7 @@ function describeGlyphUpdate(glyph, x, y, state) {
     const description = do_screen_description(
         { x, y }, true, 0, state,
     );
-    return description.aborted || description.found ? description : null;
+    return description.found ? description : null;
 }
 
 function visibleSubjectAt(x, y, state) {
@@ -740,7 +735,7 @@ function visibleSubjectAt(x, y, state) {
     // then use the pager's complete generic collection and lookat refinement
     // so this caller cannot drift from the ordinary what-is path.
     const description = do_screen_description({ x, y }, true, 0, state);
-    return description.aborted || description.found ? description : null;
+    return description.found ? description : null;
 }
 
 export function collectLookaroundMessages(state) {
@@ -764,17 +759,9 @@ export function collectLookaroundMessages(state) {
                     const corridorDescription = do_screen_description(
                         { x, y }, true, 0, state,
                     );
-                    if (corridorDescription.aborted
-                        || corridorDescription.found)
+                    if (corridorDescription.found)
                         description = corridorDescription;
                 }
-            }
-            // C prints each square's line before describing the next, so
-            // an abort there follows the lines already collected; the
-            // caller prints them, then calls NH_abort().
-            if (description?.aborted) {
-                messages.aborted = true;
-                return messages;
             }
             if (description) {
                 messages.push(messageAt(

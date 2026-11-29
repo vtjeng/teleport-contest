@@ -296,14 +296,20 @@ test('priest.c ghod_hitsu preserves boundary selection and response order', () =
     assert.match(cFunction, /if \(!linedup\(u\.ux, u\.uy, x, y, 1\)\)\s*return;/u);
     assert.match(cFunction, /switch \(rn2\(3\)\)/u);
     assert.match(cFunction, /buzz\(BZ_M_SPELL\(BZ_OFS_AD\(AD_ELEC\)\), 6,/u);
-    assert.ok(cFunction.indexOf('gb.buzzer = oldbuzzer;')
-        < cFunction.indexOf('gc.current_wand = oldcurrwand;'));
-    assert.match(cFunction, /exercise\(A_WIS, FALSE\);/u);
+    // f08b2abe restores only gb.buzzer after the bolt and leaves
+    // gc.current_wand alone, so a wand the bolt destroys stays cleared;
+    // 5.0.0 also saved and restored current_wand around buzz().
+    assert.match(cFunction,
+        /gb\.buzzer = 0;\s*buzz\([^;]*\);\s*gb\.buzzer = oldbuzzer;\s*exercise\(A_WIS, FALSE\);/u);
+    assert.doesNotMatch(cFunction, /current_wand =/u);
 
     assert.equal(typeof ghod_hitsu, 'function');
     assert.match(PRIEST_JS_SOURCE, /export async function ghod_hitsu\(priest, rawEnv = \{\}\)/u);
     assert.match(PRIEST_JS_SOURCE, /await buzz\([\s\S]*?rawEnv\.random,[\s\S]*?rawEnv,/u);
     assert.match(PRIEST_JS_SOURCE, /await exercise\(A_WIS, false, state, rawEnv\.random\)/u);
+    const jsStart = PRIEST_JS_SOURCE.indexOf('export async function ghod_hitsu(');
+    const jsFunction = PRIEST_JS_SOURCE.slice(jsStart, PRIEST_JS_SOURCE.indexOf('\n}\n', jsStart));
+    assert.doesNotMatch(jsFunction, /current_wand =/u);
 });
 
 test('priestini creates its priest with MM_EPRI as C does', () => {

@@ -903,7 +903,9 @@ function costState(charisma = 11) {
 
 test('gem_learned reprices matching bill entries and all gems for STRANGE_OBJECT', () => {
     // C shk.c:gem_learned() walks each bill-bearing live shopkeeper, resolves
-    // bo_id with find_oid(), and updates each matching bill price.
+    // bo_id with find_oid(), and updates each matching bill price. Its loop
+    // advances bp in the for header, so an entry find_oid() misses (a used-up
+    // object on billobjs) is skipped and the entries after it still reprice.
     const state = costState();
     const diamond = pricedObject(state, DIAMOND, { o_id: 41 });
     const ruby = pricedObject(state, RUBY, { o_id: 42 });
@@ -912,11 +914,14 @@ test('gem_learned reprices matching bill entries and all gems for STRANGE_OBJECT
     ruby.nobj = potion;
     state.invent = diamond;
 
+    // Prices 900-904 are sentinels no get_cost() result equals, so each
+    // shows whether its entry was repriced. Id 44 names no object, and it
+    // sits ahead of the ruby so the ruby reprices only if bp moves past it.
     const bill = [
         { bo_id: 41, price: 900 },
-        { bo_id: 42, price: 901 },
-        { bo_id: 43, price: 902 },
-        { bo_id: 44, price: 903 },
+        { bo_id: 44, price: 901 },
+        { bo_id: 42, price: 902 },
+        { bo_id: 43, price: 903 },
         { bo_id: 41, price: 904 }, // outside billct
     ];
     const keeper = billShopkeeper(ROOMOFFSET, bill);
@@ -931,22 +936,23 @@ test('gem_learned reprices matching bill entries and all gems for STRANGE_OBJECT
     const identifiedDiamondPrice = get_cost(diamond, keeper, state);
     gem_learned(DIAMOND, state);
     assert.equal(bill[0].price, identifiedDiamondPrice);
-    assert.equal(bill[1].price, 901);
-    assert.equal(bill[2].price, 902);
-    assert.equal(bill[3].price, 903); // The missing final id leaves C's pointer there.
+    assert.equal(bill[1].price, 901); // find_oid() misses id 44.
+    assert.equal(bill[2].price, 902); // A ruby is not a diamond.
+    assert.equal(bill[3].price, 903);
     assert.equal(bill[4].price, 904);
 
     state.objects[RUBY].oc_name_known = 1;
     const identifiedRubyPrice = get_cost(ruby, keeper, state);
     gem_learned(STRANGE_OBJECT, state);
     assert.equal(bill[0].price, identifiedDiamondPrice);
-    assert.equal(bill[1].price, identifiedRubyPrice);
-    assert.equal(bill[2].price, 902);
+    assert.equal(bill[1].price, 901);
+    assert.equal(bill[2].price, identifiedRubyPrice);
+    assert.equal(bill[3].price, 903); // A potion is not in GEM_CLASS.
     assert.equal(bill[4].price, 904);
 
     const cBody = sourceBody(C_SHK, '\ngem_learned(int oindx)');
     assert.match(cBody,
-        /for \(shkp = next_shkp\(fmon, TRUE\); shkp;[\s\S]*?obj = find_oid\(bp->bo_id\);[\s\S]*?if \(!obj\)[\s\S]*?continue;[\s\S]*?oindx != STRANGE_OBJECT[\s\S]*?obj->oclass == GEM_CLASS[\s\S]*?bp->price = get_cost\(obj, shkp\);[\s\S]*?\+\+bp;/u);
+        /for \(shkp = next_shkp\(fmon, TRUE\); shkp;[\s\S]*?for \(ct = ESHK\(shkp\)->billct, bp = ESHK\(shkp\)->bill_p; ct > 0;\s*--ct, \+\+bp\) \{[\s\S]*?obj = find_oid\(bp->bo_id\);\s*if \(!obj\)\s*continue;[\s\S]*?oindx != STRANGE_OBJECT[\s\S]*?obj->oclass == GEM_CLASS[\s\S]*?bp->price = get_cost\(obj, shkp\);\s*\}/u);
 });
 
 test('ordinary charge helpers preserve source quantity and id partitions',

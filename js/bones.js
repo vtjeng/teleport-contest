@@ -73,6 +73,7 @@ import {
     obj_extract_self,
     add_to_minv,
     add_to_container,
+    delete_contents,
 } from './invent.js';
 import { y_n } from './cmd.js';
 import { dmonsfree, makemon, mongets } from './makemon_create.js';
@@ -104,6 +105,7 @@ import {
     objectType,
     obj_no_longer_held,
     place_object,
+    dealloc_obj,
     weight,
     curse,
     free_omonst,
@@ -309,11 +311,17 @@ function cloneBonesRooms(rooms) {
 // 65-100) does the artifact bookkeeping for the new game and marks partly
 // eaten food in a tended shop as not for sale.
 function resetobjs(ochain, restore, state) {
-    for (let otmp = ochain; otmp; otmp = otmp.nobj) {
+    for (let otmp = ochain, nobj; otmp; otmp = nobj) {
+        nobj = otmp.nobj;
         if (otmp.cobj) resetobjs(otmp.cobj, restore, state);
-        // in_use objects: C calls obj_extract_self and dealloc_obj. The port
-        // skips extraction (no dealloc equivalent) and leaves them in place.
-        // They should not appear in normal play at this point.
+        if (otmp.in_use) {
+            // a bag of holding that was blowing up when the hero died takes
+            // what it still holds with it
+            if (otmp.cobj) delete_contents(otmp, { state });
+            obj_extract_self(otmp, { state });
+            dealloc_obj(otmp, { state });
+            continue;
+        }
 
         if (restore) {
             // artifact bookkeeping needs to be done during restore; other

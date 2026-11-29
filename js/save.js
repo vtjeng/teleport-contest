@@ -530,8 +530,14 @@ export async function dosave0(state = game) {
     // same object in every chain and map cell that points to it, and the
     // monster and object chains keep C's order through their nmon and nobj
     // links.
+    // C ref: save.c savegamestate(): youmonst isn't saved, so the hero's
+    // disguise (a mimic hiding via #monster) rides in u.uspare1, cleared
+    // once written.
+    const ym = state.youmonst ?? {};
+    state.u.uspare1 = ((ym.mappearance ?? 0) << 8) | (ym.m_ap_type ?? 0);
     const snapshot = serializeGameState(state);
     create_savefile(serializeSnapshot(snapshot), state);
+    state.u.uspare1 = 0;
 
     return 1;
 }
@@ -725,8 +731,9 @@ function save_level_info(state) {
 // C ref: save.c dosave0():190-218. u.uz is zeroed for the loop, so the
 // getlev() of each level runs no elapsed-time catch-up (restore.c
 // 1200-1201) and only reads the level back; savelev() then writes it with
-// svm.moves as its timestamp (save.c:512-513), so a saved level's omoves
-// becomes the turn of the save. The level snapshot that savelev() kept when
+// its own timestamp kept (save.c:556-559, svo.omoves), so the level's
+// idle time survives, while save_regions() stamps its regions with
+// svm.moves (`regionMoves`, region.c's region-tmstamp). The level snapshot that savelev() kept when
 // the hero left (`state._savedLevels`) is this port's level file.
 function save_other_levels(state) {
     const current = ledger_no(state.u.uz, state);
@@ -740,8 +747,8 @@ function save_other_levels(state) {
         // snapshot together, so a missing one is a port defect.
         if (!saved)
             throw new Error(`dosave0: no saved level for ledger ${ltmp}`);
-        rest_saved_level_regions(saved.level, saved.omoves, state.moves);
-        levels.push({ ledger: ltmp, ...saved, omoves: state.moves });
+        rest_saved_level_regions(saved.level, saved.regionMoves ?? saved.omoves, state.moves);
+        levels.push({ ledger: ltmp, ...saved, regionMoves: state.moves });
     }
     return levels;
 }

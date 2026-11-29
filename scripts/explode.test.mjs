@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { acknowledgeTopline } from './acknowledge-topline.mjs';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
@@ -333,6 +334,7 @@ test('explode supplies rnl to blessed-armor fire damage', async () => {
         ].join('\n'),
         moves: '                                                  ',
     });
+    acknowledgeTopline(game);
 
     // explode.c:614 calls trap.c:burnarmor(); blessed gear then reaches
     // trap.c:erode_obj() and consumes the same rnd.c rnl wrapper. Keep one

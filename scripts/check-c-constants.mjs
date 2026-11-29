@@ -220,7 +220,15 @@ export const PORT_ONLY = new Map([
     ...portOnly('options.c doset() and doset_simple_menu() local values (indexoffset,'
         + ' the help entry\'s k = -2)', ['DOSET_INDEXOFFSET', 'SIMPLE_HELP_A_INT', 'SIMPLE_HELP_K']),
     ...portOnly('the OR of C flags that are checked by their own names',
-        ['CUSTOMPLINE_FLAGS', 'ORIGIN_MASK']),
+        ['CUSTOMPLINE_FLAGS', 'M1_DIET', 'MSTATE_MODELED', 'ORIGIN_MASK']),
+    ...portOnly('a limit of the Phase II extension API\'s api.state (API.md, "Persistent'
+        + ' State"), which has no C counterpart', ['MAX_DEPTH', 'MAX_STRING']),
+    ...portOnly('an Amiga amiconf.h define that f08b2abe removed (its fixes5-0-1.txt makes'
+        + ' INTUI_NEW_LOOK unconditional); js/const.js keeps the 5.0.0 import, which no'
+        + ' js/ code reads', [
+        'AMII_LOUDER_VOLUME', 'AMII_MUFFLED_VOLUME', 'AMII_OKAY_VOLUME', 'AMII_SOFT_VOLUME',
+        'INTUI_NEW_LOOK',
+    ]),
     ['DONAME_BODY_CAPACITY', 'BUFSZ - PREFIX - 1; objnam.c\'s PREFIX is checked as PREFIX'],
     ['FEATURE_NOTICE_3_7_0', 'hack.h FEATURE_NOTICE_VER(3, 7, 0), as cfgfiles.c:178 writes it'],
     ['OVERWRITE_FILENAME_LIMIT', 'derived from the length of cfgfiles.c\'s prompt format'],

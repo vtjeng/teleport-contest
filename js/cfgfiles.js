@@ -18,11 +18,27 @@ import {
     ECMD_OK,
     FEATURE_NOTICE_VER,
     PREFIX_COUNT,
+    STONE,
     WARNCOUNT,
     WIZKIT_MAX,
 } from './const.js';
 import { add_menu_coloring } from './coloratt.js';
 import { rn2 } from './rng.js';
+
+// C ref: cfgfiles.c rcfile_only_this_option(opt_mention_decor), the one
+// option options.c initoptions_finish() disregards during the startup read
+// (f08b2abe). Re-reading the options file for that option alone applies the
+// value the file gave, which jsmain.js keeps as rcfileMentionDecor (null
+// when the file never names it); setting it resets iflags.prev_decor, as
+// optfn_boolean() does.
+export function rcfile_only_this_option(state = game) {
+    // Each OPTIONS line of the re-read reaches parseoptions(..., TRUE), which
+    // sets go.opt_initial, disregarded or not.
+    if (state.rcfileHasOptions) (state.go ??= {}).opt_initial = true;
+    if (state.rcfileMentionDecor == null) return;
+    state.flags.mention_decor = state.rcfileMentionDecor;
+    state.iflags.prev_decor = STONE;
+}
 
 // C ref: cfgfiles.c default_configfile (126-139), the UNIX arm.
 export const DEFAULT_CONFIGFILE = '.nethackrc';

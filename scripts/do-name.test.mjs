@@ -55,6 +55,7 @@ import {
 } from '../js/do_name.js';
 import { ART_EXCALIBUR, ART_STING, init_artifacts } from '../js/artifact.js';
 import {
+    A_CHA,
     ARTICLE_A,
     ARTICLE_NONE,
     ARTICLE_THE,
@@ -974,9 +975,14 @@ test('do_mgivenname uses apply.c beautiful for the hero square', async () => {
 
     await do_mgivenname(game);
 
-    // apply.c:beautiful() returns cute for the Wizard's starting CHA 11.
+    // apply.c:beautiful() returns plain for the Wizard's starting CHA 10
+    // (apply.c:1011, `cha >= 9`). The f08b2abe themerms.lua "Meat" fill
+    // added an rn2() to level creation, which allmain.c newgame() runs
+    // before u_init_inventory_attrs() rolls the attributes; under 5.0.0
+    // this seed rolled CHA 11, "cute".
+    assert.equal(game.u.acurr.a[A_CHA], 10);
     assert.equal(game._pending_message,
-        `This cute creature is called ${game.plname} and cannot be renamed.`);
+        `This plain creature is called ${game.plname} and cannot be renamed.`);
 });
 
 test('oname names an object and converts a matching artifact', () => {
@@ -1555,9 +1561,10 @@ test('djinni_from_bottle names the djinni with a_monnam()', () => {
 // hack.c notice_mon() 1720-1727 names the monster it announces with one
 // x_monnam() call, which js/hack.js notice_mon() makes for its printing
 // callers and for vision.c vision_recalc()'s queueing one alike; this pins
-// its arguments to C's.
+// its arguments to C's. f08b2abe gives a hallucinating hero "a" rather than
+// "your" for a pet (hack.c:1722).
 test('notice_mon names the monster with C\'s x_monnam() arguments', () => {
     const body = portedFunctionBody('hack.js', 'notice_mon');
     assert.match(body, /const given = has_mgivenname\(mtmp\);/u);
-    assert.match(body, /const name = x_monnam\(mtmp,\s*mtmp\.mtame \? ARTICLE_YOUR\s*: !given && !type_is_pname\(mtmp\.data\) \? ARTICLE_A\s*: ARTICLE_NONE,\s*mtmp\.mpeaceful && !mtmp\.mtame \? 'peaceful' : null,\s*given \? SUPPRESS_SADDLE : 0, false, state,/u);
+    assert.match(body, /const name = x_monnam\(mtmp,\s*mtmp\.mtame && !Hallucination\(state\.u\) \? ARTICLE_YOUR\s*: !given && !type_is_pname\(mtmp\.data\) \? ARTICLE_A\s*: ARTICLE_NONE,\s*mtmp\.mpeaceful && !mtmp\.mtame \? 'peaceful' : null,\s*given \? SUPPRESS_SADDLE : 0, false, state,/u);
 });

@@ -67,12 +67,15 @@ function scriptedRandom(script) {
 
 test('generated random-text data matches the pinned source and byte layout', () => {
     const sourceHashes = {
-        // These hashes pin the upstream data inputs at revision 16ff591.
+        // These hashes pin the upstream data inputs at revision f08b2abe.
+        // From 5.0.0 (16ff591) it changes only the $NHDT-Header$ comment line
+        // of engrave.txt, epitaph.txt and bogusmon.txt, which makedefs drops,
+        // so the generated files' hashes below are unchanged.
         'rumors.tru': '86464822e8e09ca653f9e588f696b7af3d986fe17145454a5c101e2bdf98b012',
         'rumors.fal': '2f1ca072a66c1ee83aa3e87762f84721c91ea97dc1949fd01d65ecc55f6fda06',
-        'engrave.txt': '9dbe56e0a14786d9a406778ddb1bcaba31fbba758b21149dff5210f32df93585',
-        'epitaph.txt': '35e7176fa4cab2496c23b46b8ae39babcb8681c067750d491782e0497e1f7a1d',
-        'bogusmon.txt': '3a788fee5f241732f4da8072e2d7790052b27a8b2792320afc1bf85d96248731',
+        'engrave.txt': '33c991707dfbd0411a7c8f97deb37b873585f5462785a1704c90317c1fb0a23e',
+        'epitaph.txt': '26e4837a2e7f99bdd36063c46ba7bac3d9abb54fc839d32691e261b28f85e152',
+        'bogusmon.txt': '444b74252156916bb60c2814bd6f8798f0b24095656c22ccc6b3f6c395092fa3',
     };
     for (const [filename, expected] of Object.entries(sourceHashes)) {
         const source = readFileSync(

@@ -17,12 +17,12 @@
 //
 // - TARGET_CASES vary only the answer to "Talk to whom? (in what direction)".
 // - CONDUCT_CASES repeat the wall answer under the two roleplay conducts that
-//   gate the wall reply: OPTIONS=deaf clears sounds.c:1342's `!Deaf`, and
-//   OPTIONS=blind reaches :1347, where an unmapped wall answers nothing.
+//   gate the wall reply: OPTIONS=deaf clears sounds.c:1344's `!Deaf`, and
+//   OPTIONS=blind reaches :1349, where an unmapped wall answers nothing.
 // - STATUE_CASES need their own start, because only the level generator can
 //   put a statue on the floor.
 // - CANCEL_CASES answer the prompt with Escape, which is cmd.c getdir()'s
-//   quitchars arm and the only route to sounds.c:1294's ECMD_CANCEL.
+//   quitchars arm and the only route to sounds.c:1296's ECMD_CANCEL.
 
 import { BLINDED, IS_WALL, SDOOR, STONE } from '../js/const.js';
 import { vobj_at } from '../js/display.js';
@@ -37,9 +37,9 @@ import { runFreshMatrix, runMatrixCli } from './fresh-matrix.mjs';
 const DATETIME = '20310203040506';
 const WAIT = '.';
 // cmd.c extcmdlist[] binds '#' to doextcmd(); "chat" names the M-c row at
-// cmd.c:1691.
+// cmd.c:1697.
 const CHAT = '#chat\n';
-// decl.c quitchars, the set cmd.c getdir():4060 cancels on without printing.
+// decl.c quitchars, the set cmd.c getdir():4077 cancels on without printing.
 const ESCAPE = '\x1B';
 
 // One start for every case that varies only the direction. cmd.c getdir()
@@ -63,10 +63,10 @@ function targetTyp(dx, dy) {
     return game.level.at(game.u.ux + dx, game.u.uy + dy)?.typ;
 }
 
-// sounds.c:1352. A secret door prints the same line as a wall, which is what
+// sounds.c:1354. A secret door prints the same line as a wall, which is what
 // keeps it secret.
 const WALL_REPLY = "It's like talking to a wall.";
-// sounds.c:1292, the getdir() question.
+// sounds.c:1294, the getdir() question.
 const PROMPT = 'Talk to whom? (in what direction)';
 // Marks an arm that returns without printing. topl.c show_topl() left the
 // question and the echoed answer on the top line, and gt.toplines still holds
@@ -88,61 +88,61 @@ function answered(dir) {
 // `reaches` restates that line's condition against the live map rather than
 // against a remembered observation.
 export const TARGET_CASES = [
-    // sounds.c:1342-1352. The room's northwest corner is a wall glyph, so
+    // sounds.c:1344-1354. The room's northwest corner is a wall glyph, so
     // IS_WALL() holds and a sighted, hearing hero gets the wall reply.
-    { dir: 'y', arm: 'sounds.c:1342 IS_WALL',
+    { dir: 'y', arm: 'sounds.c:1344 IS_WALL',
       says: WALL_REPLY,
       reaches: () => IS_WALL(targetTyp(-1, -1)) },
-    // sounds.c:1342-1343, the `|| levl[tx][ty].typ == SDOOR` disjunct. A
+    // sounds.c:1344-1345, the `|| levl[tx][ty].typ == SDOOR` disjunct. A
     // secret door answers exactly as a wall does, which is what keeps it
     // hidden; only this case separates the two halves of that test.
-    { dir: 'k', arm: 'sounds.c:1343 SDOOR',
+    { dir: 'k', arm: 'sounds.c:1345 SDOOR',
       says: WALL_REPLY,
       reaches: () => targetTyp(0, -1) === SDOOR },
-    // sounds.c:1334 with a non-statue pile head. vobj_at() answers the wand
+    // sounds.c:1336 with a non-statue pile head. vobj_at() answers the wand
     // of digging, `otmp->otyp == STATUE` is false, and floor is neither a
-    // wall nor a secret door, so control falls to :1374's ECMD_OK and
+    // wall nor a secret door, so control falls to :1376's ECMD_OK and
     // nothing is printed.
-    { dir: 'l', arm: 'sounds.c:1334 vobj_at',
+    { dir: 'l', arm: 'sounds.c:1336 vobj_at',
       says: SILENCE,
       reaches: () => {
           const head = vobj_at(game.u.ux + 1, game.u.uy);
           return Boolean(head) && head.otyp !== STATUE;
       } },
-    // sounds.c:1374. Bare floor: no monster, no object, no wall.
-    { dir: 'h', arm: 'sounds.c:1374 mundetected',
+    // sounds.c:1376. Bare floor: no monster, no object, no wall.
+    { dir: 'h', arm: 'sounds.c:1376 mundetected',
       says: SILENCE,
       reaches: () => !m_at(game.u.ux - 1, game.u.uy)
           && !vobj_at(game.u.ux - 1, game.u.uy)
           && !IS_WALL(targetTyp(-1, 0)) },
-    // sounds.c:1310-1323. getdir() writes <0,0,0> for the self key without
+    // sounds.c:1312-1325. getdir() writes <0,0,0> for the self key without
     // consulting movecmd(), so u.dz is zero and the self arm runs.
-    { dir: '.', arm: 'sounds.c:1310 u.dx',
+    { dir: '.', arm: 'sounds.c:1312 u.dx',
       says: 'Talking to yourself is a bad habit for a dungeoneer.',
       reaches: () => true },
-    // sounds.c:1305-1308 with u.dz < 0.
-    { dir: '<', arm: 'sounds.c:1305 u.dz up',
+    // sounds.c:1307-1310 with u.dz < 0.
+    { dir: '<', arm: 'sounds.c:1307 u.dz up',
       says: "They won't hear you up there.", reaches: () => true },
-    // sounds.c:1305-1308 with u.dz > 0. u.usteed is null, so :1297 cannot
+    // sounds.c:1307-1310 with u.dz > 0. u.usteed is null, so :1299 cannot
     // intercept the downward answer.
-    { dir: '>', arm: 'sounds.c:1305 u.dz down',
+    { dir: '>', arm: 'sounds.c:1307 u.dz down',
       says: "They won't hear you down there.",
       reaches: () => !game.u.usteed },
 ];
 
-// Both conducts are config-file booleans (optlist.h:210 blind, :267 deaf), so
+// Both conducts are config-file booleans (optlist.h:217 blind, :274 deaf), so
 // they need no keystroke and change nothing about which square 'y' names.
 export const CONDUCT_CASES = [
-    // youprop.h:125 folds u.uroleplay.deaf into Deaf, so sounds.c:1342's
+    // youprop.h:125 folds u.uroleplay.deaf into Deaf, so sounds.c:1344's
     // `!Deaf` fails, the wall arm is skipped entirely and control falls to
-    // :1374 having printed nothing.
-    { dir: 'y', conduct: 'deaf', arm: 'sounds.c:1342 !Deaf',
+    // :1376 having printed nothing.
+    { dir: 'y', conduct: 'deaf', arm: 'sounds.c:1344 !Deaf',
       says: SILENCE,
       reaches: () => Boolean(game.u.uroleplay?.deaf) },
-    // sounds.c:1347. u_init.c:1027 turns OPTIONS=blind into HBlinded, and a
+    // sounds.c:1349. u_init.c:1027 turns OPTIONS=blind into HBlinded, and a
     // hero blind from turn one has mapped nothing, so lastseentyp is STONE
     // and the wall arm prints nothing even though it ran.
-    { dir: 'y', conduct: 'blind', arm: 'sounds.c:1347 lastseentyp',
+    { dir: 'y', conduct: 'blind', arm: 'sounds.c:1349 lastseentyp',
       says: SILENCE,
       reaches: () => Boolean(game.u.uprops[BLINDED].intrinsic)
           && !IS_WALL(game.level.lastseentyp?.[game.u.ux - 1]?.[game.u.uy - 1]
@@ -151,21 +151,21 @@ export const CONDUCT_CASES = [
 
 // The statue arm is the one branch of dochat() that needs its own start.
 export const STATUE_CASES = [
-    // sounds.c:1334-1340. vobj_at() answers the statue, so the sighted hero
+    // sounds.c:1336-1342. vobj_at() answers the statue, so the sighted hero
     // is told it does not notice her and the wall test below never runs.
-    { seed: STATUE_SEED, dir: 'u', arm: 'sounds.c:1334 STATUE',
+    { seed: STATUE_SEED, dir: 'u', arm: 'sounds.c:1336 STATUE',
       says: 'The statue seems not to notice you.',
       reaches: () => vobj_at(game.u.ux + 1, game.u.uy - 1)?.otyp === STATUE },
-    // sounds.c:1336 `if (!Blind)`. The same statue, unseen: the arm still
+    // sounds.c:1338 `if (!Blind)`. The same statue, unseen: the arm still
     // returns ECMD_OK, and prints nothing on the way.
     { seed: STATUE_SEED, dir: 'u', conduct: 'blind',
-      arm: 'sounds.c:1336 !Blind', says: SILENCE,
+      arm: 'sounds.c:1338 !Blind', says: SILENCE,
       reaches: () => vobj_at(game.u.ux + 1, game.u.uy - 1)?.otyp === STATUE
           && Boolean(game.u.uprops[BLINDED].intrinsic) },
 ];
 
 export const CANCEL_CASES = [
-    { dir: ESCAPE, arm: 'sounds.c:1294 ECMD_CANCEL', says: SILENCE,
+    { dir: ESCAPE, arm: 'sounds.c:1296 ECMD_CANCEL', says: SILENCE,
       reaches: () => true },
 ];
 

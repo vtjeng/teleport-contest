@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { acknowledgeTopline } from './acknowledge-topline.mjs';
 import { isok } from '../js/cmd_isok.js';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
@@ -1593,6 +1594,7 @@ test('a peaceful non-pet reaches the source swap helper', async () => {
 // source-order tseen write.
 test('domove_swap_with_pet preserves trapped-monster refusal gates', async () => {
     const replay = await runSegment(petDoorwaySegment(840026, 'SwapGates'));
+    acknowledgeTopline(game);
     const { pet, x, y } = petOnRefusedDiagonal('SwapGates');
     const start = [game.u.ux, game.u.uy];
     game.u.ux0 = start[0];
@@ -1623,6 +1625,7 @@ test('domove_swap_with_pet preserves trapped-monster refusal gates', async () =>
     assert.ok(replay.getRngLog().length > 0, 'startup replay was initialized');
 
     const second = await runSegment(petDoorwaySegment(840026, 'TrappedPet'));
+    acknowledgeTopline(game);
     const { pet: trappedPet, x: tx, y: ty } = petOnRefusedDiagonal('TrappedPet');
     game.u.ux0 = game.u.ux;
     game.u.uy0 = game.u.uy;

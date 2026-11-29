@@ -132,7 +132,13 @@ test('every js/ constant that names a C constant has its C value', async () => {
     // from the glibc header the check compiles, to KNOWN_MISMATCHES (5).
     // leftovers (23 November 2026) added EACCES, the errno access() gives
     // files.c fopen_wizkit_file() for /etc/sudoers: 111.
-    const PINS = { known: 5, uncompared: 91, portOnly: 111 };
+    // The f08b2abe C reference (Phase II) drops five Amiga amiconf.h defines
+    // that js/const.js still declares, AMII_{MUFFLED,SOFT,OKAY,LOUDER}_VOLUME
+    // and INTUI_NEW_LOOK: no header defines them now, so they move from the
+    // uncompared names (86) to PORT_ONLY. The Phase II extension API adds
+    // MAX_DEPTH, MAX_STRING and M1_DIET, and js/livesnap.js MSTATE_MODELED:
+    // 111 + 5 + 4 = 120.
+    const PINS = { known: 5, uncompared: 86, portOnly: 120 };
     assertExceptionCount(KNOWN_MISMATCHES.size, PINS.known, {
         what: 'KNOWN_MISMATCHES entries',
         pin: 'PINS.known in scripts/check-c-constants.test.mjs',

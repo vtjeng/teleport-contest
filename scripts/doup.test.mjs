@@ -263,7 +263,10 @@ test('a level left and reloaded keeps pet and stasis times relative',
         // f08b2abe getlev() takes the 200 elapsed turns back off hungrytime.
         assert.match(RESTORE_C, /EDOG\(mtmp\)->hungrytime -= elapsed;/u);
         assert.equal(monster.mextra.edog.hungrytime, leftAt + 900);
-        assert.equal(state.level.flags.stasis_until, leftAt + 5 + 200);
+        // f08b2abe rest_adjust_levelflags() subtracts elapsed too, so
+        // stasis_until keeps its absolute turn.
+        assert.match(RESTORE_C, /stasis_until -= elapsed;/u);
+        assert.equal(state.level.flags.stasis_until, leftAt + 5);
     });
 
 test('savelev() captures level state and getlev() restores it', async () => {
