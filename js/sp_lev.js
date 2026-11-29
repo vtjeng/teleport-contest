@@ -4568,9 +4568,13 @@ export function createSpecialLevelApi(state, lua) {
                     } else {
                         for (let i = LOW_PM; i < NUMMONS; ++i) {
                             const names = state.mons[i].pmnames;
-                            if ([names[NEUTRAL], names[MALE], names[FEMALE]]
-                                .some(name => name != null && lcase(name) === token)) {
+                            // A gendered name also sets that gender's flag.
+                            const g = [NEUTRAL, MALE, FEMALE].find(
+                                (n) => names[n] != null && lcase(names[n]) === token);
+                            if (g != null) {
                                 species = state.mons[i];
+                                if (g === MALE) spec = { ...spec, male: true };
+                                if (g === FEMALE) spec = { ...spec, female: true };
                                 break;
                             }
                         }

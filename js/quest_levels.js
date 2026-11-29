@@ -2781,13 +2781,20 @@ async function touStrt(des) {
     } });
     await des.object('chest', 64, 3);
     for (const coord of TOU_STRT_GUIDES) await des.monster('guide', ...coord);
-    await des.monster('watchman', 35, 8);
-    await des.monster('watchman', 36, 8);
+    await des.monster({ id: 'watchman', x: 35, y: 8, name: 'Sergeant Colon', female: 0 });
+    await des.monster({ id: 'watchman', x: 36, y: 8, name: 'Corporal Nobbs', female: 0 });
     await des.monster('giant eel', 62, 12);
     await des.monster('piranha', 47, 10);
     await des.monster('piranha', 29, 11);
     await des.monster('kraken', 34, 9);
     await des.monster('kraken', 37, 9);
+    await des.monster({ id: 'barbarian', peaceful: 1, name: 'Bravd', female: 0, keep_default_invent: false });
+    await des.monster({ id: 'rogue', peaceful: 1, name: 'the Weasel', female: 0, keep_default_invent: false });
+    await des.monster({ id: 'werewolf', peaceful: 1, name: 'Angua', female: 1 });
+    await des.monster({ id: 'rock troll', peaceful: 1, name: 'Detritus', female: 0 });
+    // the Brass Bridge is lined with statues of 'hippos'
+    for (const [x, y] of [[34, 8], [37, 8], [34, 10], [37, 10]])
+        await des.object({ id: 'statue', montype: 'wumpus', x, y, historic: 1, contents: 0 });
     for (let i = 0; i < 9; ++i) await des.trap();
 }
 
