@@ -227,7 +227,8 @@ test('repeat queue selection and command binding helpers follow cmd.c', async ()
     // overwrite/remove/swap semantics for key bindings.
     assert.equal(extcmds_getentry(-1), null);
     assert.equal(extcmds_getentry(0).ef_txt, '#');
-    assert.equal(extcmds_getentry(170), null);
+    // The recorder's 173 rows end at index 172.
+    assert.equal(extcmds_getentry(173), null);
     const state = {};
     cmdbind_freeall(state);
     bind_key(90, 'toggle(example)', true, state);
