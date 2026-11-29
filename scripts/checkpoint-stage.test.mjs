@@ -23,7 +23,9 @@ test('CI includes every local checkpoint check', () => {
     const identities = commands => commands.map(({ summarize, ...command }) =>
         ({ ...command, summarize: Boolean(summarize) }));
     assert.deepEqual(identities(Object.values(groups).flat()), identities(checkpointCommands()));
-    assert.deepEqual(groups.score.map(({ label }) => label), ['fixed sessions', 'worked example']);
+    assert.deepEqual(groups.score.map(({ label }) => label), ['fixed sessions', 'worked example',
+        'in-process isolation', 'Livesnap round trips (worked example)',
+        'Livesnap round trips (sample sessions)', 'undo exactness (sample sessions)']);
 });
 
 test('CI jobs may finish in any order without changing the combined checkpoint', () => {
