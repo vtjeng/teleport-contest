@@ -99,8 +99,8 @@ test('the recorder configuration decides the conditional members', () => {
     for (const present of ['done_hup', 'preserve_locks', 'in_paniclog',
         'resize_pending', 'getting_char'])
         assert.equal(program_state[present], 0, present);
-    // struct sinfo has 30 members in this build (hack.h:776-819).
-    assert.equal(Object.keys(program_state).length, 30);
+    // struct sinfo has 31 members in this build (hack.h:784-831).
+    assert.equal(Object.keys(program_state).length, 31);
 });
 
 test('struct flag holds its char arrays as the port does', () => {
