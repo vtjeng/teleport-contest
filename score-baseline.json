@@ -11310,15 +11310,15 @@
       "rng": 2462
     },
     "pickup.c/deferred-decor-fumble-independent.session.json": {
-      "screens": 45,
+      "screens": 47,
       "rng": 3277
     },
     "pickup.c/deferred-decor-fumble-variation.session.json": {
-      "screens": 45,
+      "screens": 47,
       "rng": 3458
     },
     "pickup.c/describe-decor-door-fresh.session.json": {
-      "screens": 6,
+      "screens": 10,
       "rng": 7957
     },
     "pickup.c/describe-decor-stone-fresh.session.json": {

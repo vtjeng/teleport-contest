@@ -1,4 +1,5 @@
 import { lift_covet_and_placebc, override_restriction } from './ball.js';
+import { rcfile_only_this_option } from './cfgfiles.js';
 // end.js -- the end of the game.
 // C ref: src/end.c.
 //
@@ -624,6 +625,8 @@ export async function done2(state = game) {
             state.u.usleep = 0;
         }
         if (abandonTutorial) {
+            // mention_decor can be processed now
+            rcfile_only_this_option(state);
             schedule_goto(
                 state.u.ucamefrom,
                 UTOTYPE_ATSTAIRS,

@@ -5163,8 +5163,10 @@ function applyBooleanOption(result, name, row, statement, value, negated) {
         });
     } else if (row.name === 'mention_decor') {
         // C ref: options.c opt_mention_decor. A toggle forgets the terrain
-        // described under the previous setting.
+        // described under the previous setting. jsmain.js defers the value
+        // (cfgfiles.js rcfile_only_this_option()).
         result.iflags.prev_decor = STONE;
+        result.mention_decor_set = true;
     }
 }
 

@@ -50,6 +50,7 @@ import {
 } from './options.js';
 import {
     config_error_done,
+    rcfile_only_this_option,
     RECORDER_CONFIGFILE,
     set_configfile_name,
 } from './cfgfiles.js';
@@ -430,6 +431,10 @@ export class NethackGame {
         const opts = parseNethackrc(this._nethackrc);
         g.plname = opts.name ?? '';
         g.flags = { ...opts.flags };
+        // options.c initoptions_finish() disregards mention_decor during
+        // this read; cfgfiles.js rcfile_only_this_option() applies it later.
+        g.rcfileMentionDecor = opts.mention_decor_set ? g.flags.mention_decor : null;
+        g.flags.mention_decor = false;
         // options.c initoptions() writes the process's zeroed iflags;
         // js/options.js parseNethackrc() builds that result from the same
         // zero_instance_flags() js/gstate.js created at process start, which
@@ -793,6 +798,8 @@ export class NethackGame {
                 // resuming=true applies new date-dependent effects (moon phase,
                 // Friday the 13th) but skips gear-equip, pickup, and seer_turn.
                 await runMoveloopPreambleAtStartupBoundary(true, g);
+                // allmain.c moveloop(): the one deferred option.
+                rcfile_only_this_option(g);
                 return true;
             }
 
@@ -837,6 +844,8 @@ export class NethackGame {
         // the segment on.
         await runMoveloopPreambleAtStartupBoundary(false, g);
         await maybe_do_tutorial(g);
+        // allmain.c moveloop(): the one deferred option, after the tutorial.
+        rcfile_only_this_option(g);
         return true;
     }
 
