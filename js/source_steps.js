@@ -29,7 +29,6 @@
 
 import { emitGlyphUpdateNotices, queueImpossibleNotice } from './startup_a11y.js';
 import { game } from './gstate.js';
-import { setRandomReport } from './rng.js';
 
 // The text of one impossible() call, yielded where C makes it.
 export class ImpossibleCall {
@@ -95,5 +94,3 @@ export function finish_steps(steps, onImpossible, state) {
 export function sync_impossible(text, state) {
     queueImpossibleNotice(text, state);
 }
-// js/rng.js reports a bad rnd.c argument through it.
-setRandomReport(sync_impossible);

@@ -201,7 +201,7 @@ import {
     S_vwall,
     S_water,
 } from './symbols.js';
-import { PRINT_QUEUED, finish_steps, sync_impossible } from './source_steps.js';
+import { finish_steps, sync_impossible } from './source_steps.js';
 
 // A zero room record: what a gs.subrooms[] slot holds when restore.c getlev()
 // reads a level. gs.subrooms[] lies inside svr.rooms[] (decl.c:1169,
@@ -741,9 +741,6 @@ export function morguemon(state = game, random = coreRandom) {
 export function* morguemon_steps(state = game, random = coreRandom) {
     const i = random.rn2(100);
     const hd = random.rn2(yield* level_difficulty_steps(state));
-    // On a dungeon -1 level that is rn2(-2), whose queued "attempted"
-    // report (js/rng.js) C prints here.
-    yield PRINT_QUEUED;
 
     if (hd > 10 && i < 10) {
         if (In_hell(state.u.uz, state)

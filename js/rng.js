@@ -35,9 +35,13 @@ export function pushRngLogEntry(entry) {
 }
 
 // C ref: rnd.c RND() (60-64): `isaac64_next_uint64(...) % x`, returned as
-// int. Every caller below passes a positive x.
+// int. C converts a negative int x to uint64 before the division (2^64 + x)
+// and the int return keeps the remainder's low 32 bits.
 function coreDraw(context, x) {
-    return Number(isaac64_next_uint64(context) % BigInt(x));
+    const val = isaac64_next_uint64(context);
+    if (x < 0)
+        return Number(BigInt.asIntN(32, val % BigInt.asUintN(64, BigInt(Math.trunc(x)))));
+    return Number(val % BigInt(x));
 }
 
 function logResult(name, args, result) {
@@ -232,34 +236,24 @@ export async function raceTermination(body) {
     return outcome;
 }
 
-// C ref: rnd.c rn2() (94-107), rnd() (154-166), rnl() (111-121) and d()
-// (174-187). f08b2abe is a work-in-progress build (patchlevel.h:35
-// NH_STATUS_WIP), so each reports a bad argument with impossible() and
-// returns without a draw or a log line: rn2() and rnl() 0, rnd() and d() 1.
-// mkroom.c morguemon()'s rn2(level_difficulty()) on a dungeon -1 level is
-// one. The callers are synchronous, so attempted() queues the report on the
-// live game (source_steps.js sync_impossible()), whichever context drew;
-// every caller of createCoreRandom() and coreRandomFor() passes the live
-// state. source_steps.js installs sync_impossible() here: importing it
-// closes an import cycle back to this module, under which
-// js/makemon_create.js reads S_upstair before js/symbols.js defines it.
-let sync_impossible;
-export function setRandomReport(report) {
-    sync_impossible = report;
-}
-function attempted(call, value) {
-    sync_impossible(`${call} attempted`, game);
-    return value;
-}
+// C ref: rnd.c rn2() (94-107), as the 5.0.0 release built it: a non-positive
+// x reaches RND(x) with no impossible(), so a negative x draws, and zero,
+// which divides by zero in C, answers 0 here. f08b2abe is a work-in-progress
+// build (patchlevel.h:35), whose rn2(), rnl(), rnd() and d() instead report a
+// bad argument and return without a draw (rnd.c:97-101, 116-121, 157-161,
+// 179-184). Only a C bug passes one; the one recorded case is morguemon()'s
+// rn2(level_difficulty()) on a dungeon -1 level, which C reports as program
+// disorder (recordings/mkroom.c/mkundead-cursed-bell-dungeon-minus-one).
+// scripts/c-diagnostic-markers.test.mjs lists these reports as known gaps.
 function rn2From(context, x, log) {
-    if (x <= 0) return attempted(`rn2(${x})`, 0);
+    if (x === 0) return 0;
     const val = coreDraw(context, x);
     log?.('rn2', x, val);
     return val;
 }
 
 function rndFrom(context, x, log) {
-    if (x <= 0) return attempted(`rnd(${x})`, 1);
+    if (x <= 0) return 0;
     const val = coreDraw(context, x) + 1;
     log?.('rnd', x, val);
     return val;
@@ -270,7 +264,7 @@ function rn1From(context, x, y, log) {
 }
 
 function rnlFrom(context, state, x, log) {
-    if (x <= 0) return attempted(`rnl(${x})`, 0);
+    if (x <= 0) return 0;
 
     // you.h: Luck is the sum of u.uluck and u.moreluck.
     let adjustment = (state.u?.uluck ?? 0) + (state.u?.moreluck ?? 0);
@@ -292,7 +286,6 @@ function rnlFrom(context, state, x, log) {
 }
 
 function dFrom(context, n, x, log) {
-    if (x < 0 || n < 0 || (x === 0 && n !== 0)) return attempted(`d(${n},${x})`, 1);
     let result = n;
     for (let i = 0; i < n; i++) result += coreDraw(context, x);
     log?.('d', `${n},${x}`, result);
