@@ -7,13 +7,14 @@
 // it); --verbatim uses the kit's scripts/record-session.mjs unchanged, which
 // drops the final capture of a game that exits whenever it loses the race
 // recorder.mjs describes.
-// Usage: node rerecord-check.mjs [--jobs 4] [--verbatim] <recording.session.json>...
+// Usage, from the batch directory:
+//   node rerecord-check.mjs [--jobs 4] [--verbatim] <recording.session.json>...
 // Prints one line per recording and exits 1 when any differs.
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { TOOLS } from './lib.mjs';
+import { BASE, TOOLS } from './lib.mjs';
 import { KIT_RECORDER, withPrivateInstall } from './recorder.mjs';
 
 const argv = process.argv.slice(2);
@@ -25,11 +26,17 @@ const RECORDER = vi >= 0 ? KIT_RECORDER : path.join(TOOLS, 'record-session.mjs')
 const files = argv;
 if (!files.length) { console.error('usage: node rerecord-check.mjs [--jobs 4] <recording.session.json>...'); process.exit(2); }
 const work = fs.mkdtempSync(path.join(os.tmpdir(), 'rerecord-check-'));
+// C prints the config file's path, under the recorder's HOME in TMPDIR, in
+// its rc-error summary and the options help. Run from the batch directory
+// (or set SYNTH_DIR) so the recorder uses the batch's tmp/, as worker.mjs
+// does when it records.
+const TMP = path.join(BASE, 'tmp');
+fs.mkdirSync(TMP, { recursive: true });
 
 function recordWithKit(recipe, out) {
     return withPrivateInstall((dir) => new Promise((resolve) => {
         const child = spawn(process.execPath, [RECORDER, recipe, out], {
-            env: { ...process.env, NETHACK_INSTALL: dir, NETHACK_BINARY: path.join(dir, 'nethack') },
+            env: { ...process.env, TMPDIR: TMP, NETHACK_INSTALL: dir, NETHACK_BINARY: path.join(dir, 'nethack') },
             stdio: ['ignore', 'ignore', 'pipe'],
         });
         let err = '';
@@ -37,6 +44,12 @@ function recordWithKit(recipe, out) {
         child.on('close', (code) => resolve({ code, err }));
     }));
 }
+
+// The recorder's HOME is a new temporary directory, TMPDIR/nh-rec-XXXXXX/home
+// (scripts/record-session.mjs main()), and C prints the config file's path
+// in its rc-error summary and the options help, so two recordings of such a
+// game differ in those six characters and nowhere else.
+const withoutHome = (text) => text.replace(/nh-rec-([A-Za-z0-9]{1,6})/gu, (m, id) => `nh-rec-${'X'.repeat(id.length)}`);
 
 let bad = 0; let next = 0;
 async function lane() {
@@ -53,6 +66,7 @@ async function lane() {
         let verdict;
         if (r.code !== 0 || !fs.existsSync(outPath)) verdict = `KIT FAILED (exit ${r.code}): ${r.err.split('\n').filter(Boolean).at(-1) || ''}`;
         else if (fs.readFileSync(outPath, 'utf8') === original) verdict = 'same';
+        else if (withoutHome(fs.readFileSync(outPath, 'utf8')) === withoutHome(original)) verdict = 'same apart from the temporary HOME';
         else {
             const again = JSON.parse(fs.readFileSync(outPath, 'utf8'));
             const where = [];
@@ -65,7 +79,7 @@ async function lane() {
             });
             verdict = `DIFFERENT ${where.join('; ') || '(field order or top-level fields)'}`;
         }
-        if (verdict !== 'same') bad++;
+        if (!verdict.startsWith('same')) bad++;
         console.log(`${name}: ${verdict}`);
     }
 }

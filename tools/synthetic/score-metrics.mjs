@@ -118,7 +118,7 @@ export async function scoreMetrics({ recording, recordingPath, js, root }) {
 // host-substituted screens is listed but not compared: the judge sees only
 // the recorded file.
 if (process.argv[2] === '--check' && fs.realpathSync(process.argv[1]) === fs.realpathSync(new URL(import.meta.url).pathname)) {
-    const recs = process.argv.slice(3);
+    const recs = process.argv.slice(3).map((f) => path.resolve(f));
     const { REPO: repo } = await import('./repo.mjs');
     const tools = path.dirname(new URL(import.meta.url).pathname);
     if (!recs.length) { console.error('usage: node score-metrics.mjs --check <recording>...'); process.exit(2); }
