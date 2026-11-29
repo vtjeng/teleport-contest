@@ -23,9 +23,10 @@
 //      replay stops being compared once a screen lists the conduct ("You
 //      used undo once." in an end-of-game disclosure).
 //   5. Undo once more on that new branch, back to m.
-// At every capture it also checks that no object under a parked level
-// changed since it was recorded (js/undo.js Snapshots skips parked levels it
-// has walked once).
+// At every capture it also checks that every reachable object, parked levels
+// and the terminal's cells included, still matches its latest record: a
+// capture passes over parked levels it has walked once, and over leaves
+// whose parent's leaf cache matches (js/undo.js Snapshots).
 //
 // `--limit L` launches with config.historyLimit L and moves k up to m - L when
 // needed (default 250, the largest). Without explicit boundaries it picks
@@ -90,11 +91,12 @@ function sessionInput(file) {
     };
 }
 
-// The number of objects reachable from `game`, parked levels included, whose
-// own enumerable slots differ from the current point's record of them, or
-// that have none. Right after a capture this is 0 unless a parked level
-// changed after Snapshots walked it.
-function parkedLevelDrift(snapshots) {
+// The number of objects reachable from `game`, parked levels and the
+// terminal's cells included, whose own enumerable slots or array elements
+// differ from the current point's record of them, or that have none. Right
+// after a capture this is 0 unless a parked level changed after Snapshots
+// walked it, or a capture passed over a leaf that had changed.
+function recordDrift(snapshots) {
     let drift = 0;
     const seen = new Set();
     const stack = [game];
@@ -103,8 +105,13 @@ function parkedLevelDrift(snapshots) {
         const obj = stack.pop();
         if (seen.has(obj)) continue;
         seen.add(obj);
-        // The display's host fields are covered by the fingerprints instead.
-        if (obj === game.nhDisplay || ArrayBuffer.isView(obj)) continue;
+        // The display's host fields are covered by the fingerprints instead;
+        // its terminal's cells are checked here.
+        if (obj === game.nhDisplay) {
+            stack.push(obj.terminal.grid);
+            continue;
+        }
+        if (ArrayBuffer.isView(obj)) continue;
         const rec = snapshots.holders.get(obj)?.at(snapshots.current);
         const frozen = Object.isFrozen(obj) && !(obj instanceof Map) && !(obj instanceof Set);
         if (!frozen && !rec) drift++;
@@ -113,6 +120,9 @@ function parkedLevelDrift(snapshots) {
             if (keys.length !== rec.keys.length
                 || keys.some((k, i) => k !== rec.keys[i]
                     || (!host.has(k) && !Object.is(obj[k], rec.vals[i])))) drift++;
+        } else if (!frozen && Array.isArray(obj)) {
+            if (obj.length !== rec.vals.length
+                || obj.some((v, i) => !Object.is(v, rec.vals[i]))) drift++;
         }
         const children = obj instanceof Map ? [...obj].flat()
             : obj instanceof Set ? [...obj]
@@ -200,7 +210,7 @@ async function checkPair(input, ref, k, m, limit, fail) {
             if (!sameObs(o, ref.obs[step])) return fail(`second run differs at step ${step}`);
             if (o.phase !== 'command') continue;
             boundary++;
-            drift += parkedLevelDrift(snapshots);
+            drift += recordDrift(snapshots);
             if (boundary === k && (why = differs(fingerprint(), ref.fps.get(k))))
                 fail(`second run's state at k differs before any undo [${why}]`);
         }
@@ -230,7 +240,7 @@ async function checkPair(input, ref, k, m, limit, fail) {
             }
             if (o.phase !== 'command') continue;
             boundary++;
-            drift += parkedLevelDrift(snapshots);
+            drift += recordDrift(snapshots);
             if (boundary === m && (why = differs(fingerprint(conduct), ref.fps.get(m))))
                 fail(`state at m after the replay differs [${why}]`);
         }

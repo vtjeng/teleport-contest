@@ -70,6 +70,21 @@ import { liveVisionBufferViews, transparencyIndexViews } from './vision.js';
 // object stays parked, since nothing writes a parked level until getlev() takes
 // it back. scripts/undo-exactness.mjs checks that by walking every parked level
 // at every capture.
+//
+// Leaf caches. Most reachable objects are leaves: a map location, a display
+// cell, a monster attack, whose slots hold no object a walk follows. Visiting
+// each through its holder costs several times more than comparing its slots,
+// so a holder also keeps an unversioned copy of its leaf children's slots,
+// taken when a walk last checked them. While the holder matches its record
+// and every leaf still matches that copy, a walk passes over the leaves and
+// follows only the other children. Each leaf keeps its own holder and
+// versions, so restore(), truncate() and prune() work as before. The copy is
+// trusted only when it was taken or confirmed at the last capture, and when
+// nothing has since changed an object behind the walk's back: a write by
+// revert() or restore(), or truncate() popping a record, drops the copy of
+// the object's own parent (its `owner`) and of its children (invalidate()).
+// Then each leaf the walk passes over still equals both the copy and its own
+// latest record, and at a travel the record at the current point.
 
 // Module state that undo must restore beyond `game`: the vision.c file buffers.
 // Every other module-level binding in js/ is registered as a session value or a
@@ -284,6 +299,14 @@ class Holder {
         this.ids = [];
         this.recs = [];
         this.frozen = frozen;
+        // The leaf cache: the capture serial it is good for (0 when it is
+        // not), the leaf children, their slots in one flat list, the other
+        // children's holders, and the holder whose cache holds this one.
+        this.cacheAt = 0;
+        this.leaves = null;
+        this.leafVals = null;
+        this.others = null;
+        this.owner = null;
     }
 
     // The record current at point `id`, or null when the object was made
@@ -305,6 +328,36 @@ class Holder {
 
 const NO_KIDS = Object.freeze([]);
 
+// A leaf cache's slots are, per leaf, an object's key count and then each key
+// and value, or an array's length as -1 - length and then its elements.
+// True when every leaf still holds them, by the rules of matches().
+function leavesMatch(leaves, vals) {
+    let p = 0;
+    for (let i = 0; i < leaves.length; i++) {
+        const o = leaves[i];
+        let n = vals[p++];
+        if (n < 0) {
+            n = -1 - n;
+            if (o.length !== n) return false;
+            for (let j = 0; j < n; j++) if (differ(o[j], vals[p++])) return false;
+        } else {
+            let j = 0;
+            for (const k in o) {
+                if (j++ >= n || k !== vals[p] || differ(o[k], vals[p + 1])) return false;
+                p += 2;
+            }
+            if (j !== n) return false;
+        }
+    }
+    return true;
+}
+
+// The holder no longer matches what the caches that cover it copied.
+function invalidate(h) {
+    h.cacheAt = 0;
+    if (h.owner) h.owner.cacheAt = 0;
+}
+
 export class Snapshots {
     constructor() {
         // Weak, so that an object the game has dropped is collected once no
@@ -322,6 +375,8 @@ export class Snapshots {
         this.parkedSeen = new WeakSet();
         this.parkedAt = [];
         this.epoch = 0;
+        // Counts captures, for the leaf caches.
+        this.serial = 0;
     }
 
     get lastId() { return this.firstId + this.changed.length - 1; }
@@ -359,8 +414,61 @@ export class Snapshots {
         return kids;
     }
 
+    // Append `obj`'s slots to a leaf cache's `vals` when it is a leaf: a
+    // plain object or array, no host fields, holding no object but frozen
+    // ones with no object children.
+    pushLeaf(obj, vals) {
+        const kind = kindOf(obj);
+        if (kind > ARRAY || hostKeys(obj)) return false;
+        const start = vals.length;
+        if (kind === ARRAY) {
+            vals.push(-1 - obj.length);
+            for (let i = 0; i < obj.length; i++) vals.push(obj[i]);
+        } else {
+            vals.push(0);
+            for (const k in obj) {
+                if (!Object.hasOwn(obj, k)) {
+                    vals.length = start;
+                    return false;
+                }
+                vals.push(k, obj[k]);
+                vals[start]++;
+            }
+        }
+        for (let i = start + 1; i < vals.length; i++) {
+            const v = vals[i];
+            if (v !== null && typeof v === 'object' && this.holderOf(v).frozen?.kids !== NO_KIDS) {
+                vals.length = start;
+                return false;
+            }
+        }
+        return true;
+    }
+
+    // Copy the leaves among `kids`, h's children, into h's leaf cache, good
+    // for capture `serial`. A leaf another cache held moves to this one.
+    cache(h, kids, serial) {
+        const leaves = [];
+        const vals = [];
+        const others = [];
+        for (const k of kids) {
+            if (!this.pushLeaf(k.obj, vals)) others.push(k);
+            else {
+                leaves.push(k.obj);
+                if (k.owner !== h) {
+                    if (k.owner) k.owner.cacheAt = 0;
+                    k.owner = h;
+                }
+            }
+        }
+        h.leaves = leaves;
+        h.leafVals = vals;
+        h.others = others;
+        h.cacheAt = serial;
+    }
+
     // Walk the graph from the roots, calling visit(h) once on each holder
-    // and following the children of the record it returns. Parked levels go
+    // and following the children it returns. Parked levels go
     // last, so that an object a parked level shares with the live game is
     // reached through the live game. A parked entry is marked as reached but
     // walked only when `walkParked` (a list for the entries walked) is given
@@ -377,7 +485,7 @@ export class Snapshots {
         for (;;) {
             while (stack.length) {
                 const h = stack.pop();
-                const kids = visit(h).kids;
+                const kids = visit(h);
                 if (h.obj === savedLevels) {
                     for (let i = 0; i < kids.length; i++) parked.push(kids[i]);
                     continue;
@@ -407,17 +515,26 @@ export class Snapshots {
         const id = this.lastId + 1;
         const changed = [];
         const parked = [];
+        const serial = ++this.serial;
         this.walk((h) => {
-            if (h.frozen) return h.frozen;
+            if (h.frozen) return h.frozen.kids;
             const recs = h.recs;
-            const last = recs[recs.length - 1];
-            if (last && matches(h.obj, last)) return last;
-            const rec = makeRecord(h.obj, kindOf(h.obj));
-            rec.kids = this.kidsOf(rec);
-            h.ids.push(id);
-            recs.push(rec);
-            changed.push(h);
-            return rec;
+            let rec = recs[recs.length - 1];
+            if (rec && matches(h.obj, rec)) {
+                if (rec.kids === NO_KIDS) return NO_KIDS;
+                if (h.cacheAt === serial - 1 && leavesMatch(h.leaves, h.leafVals)) {
+                    h.cacheAt = serial;
+                    return h.others;
+                }
+            } else {
+                rec = makeRecord(h.obj, kindOf(h.obj));
+                rec.kids = this.kidsOf(rec);
+                h.ids.push(id);
+                recs.push(rec);
+                changed.push(h);
+            }
+            this.cache(h, rec.kids, serial);
+            return rec.kids;
         }, parked);
         // Dropped: an object the current point reached and this capture did
         // not. A move can change an object and then let go of it, and an
@@ -459,10 +576,13 @@ export class Snapshots {
     revert() {
         const id = this.current;
         this.walk((h) => {
-            if (h.frozen) return h.frozen;
+            if (h.frozen) return h.frozen.kids;
             const rec = h.at(id);
-            if (!matches(h.obj, rec)) writeRecord(h.obj, rec);
-            return rec;
+            if (!matches(h.obj, rec)) {
+                writeRecord(h.obj, rec);
+                invalidate(h);
+            } else if (h.cacheAt === this.serial && leavesMatch(h.leaves, h.leafVals)) return h.others;
+            return rec.kids;
         }, null);
     }
 
@@ -481,7 +601,10 @@ export class Snapshots {
                 // An object made after `target` is unreachable once every
                 // object reachable there is restored, so it is left alone.
                 const rec = h.at(target);
-                if (rec) writeRecord(h.obj, rec);
+                if (rec) {
+                    writeRecord(h.obj, rec);
+                    invalidate(h);
+                }
             }
         }
         this.current = target;
@@ -499,6 +622,7 @@ export class Snapshots {
                 while (h.ids.length && h.ids[h.ids.length - 1] === id) {
                     h.ids.pop();
                     h.recs.pop();
+                    invalidate(h);
                 }
             }
         }

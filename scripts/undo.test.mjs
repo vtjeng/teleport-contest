@@ -432,6 +432,117 @@ test('historyLimit keeps exactly that many moves behind the current point', asyn
     }
 });
 
+// js/undo.js Snapshots passes over a leaf (an object or array holding no
+// object a walk follows) while its parent's leaf cache matches it. These
+// drive Snapshots directly on rows of leaves hung under `game.undoTest`, in
+// the cases where a cache could be stale: a leaf that moves to another
+// parent while its old parent is detached, a record popped by recapture()
+// with the leaf unchanged since, a leaf that gains an object, and keys typed
+// after a travel. Each restore must give every object its slots at that
+// point.
+async function leafCacheGame() {
+    const g = await Game.start();
+    const s = g.session.history.snapshots;
+    // Each step changes the game and captures the next point.
+    const point = (change) => {
+        change?.();
+        s.capture();
+        return s.current;
+    };
+    return { g, s, point };
+}
+
+test('a leaf that changes and changes back while its parent is detached is restored at every point', async () => {
+    const { g, s, point } = await leafCacheGame();
+    const leaf = { v: 1 };
+    const rowR = [leaf, { v: 0 }];
+    const p1 = point(() => { game.undoTest = { r: rowR, q: null }; });
+    // R detached and the leaf reached through Q instead, where it changes;
+    // then R reattached with the leaf back at the value R's cache from p1
+    // holds, which is not the leaf's latest record. Q is frozen, so it keeps
+    // no leaf cache that would take the leaf over from R's.
+    const p2 = point(() => {
+        game.undoTest.r = null;
+        game.undoTest.q = Object.freeze({ l: leaf });
+        leaf.v = 2;
+    });
+    const p3 = point(() => {
+        game.undoTest.q = null;
+        game.undoTest.r = rowR;
+        leaf.v = 1;
+    });
+    const p4 = point(() => { leaf.v = 3; });
+    s.restore(p2);
+    assert.equal(leaf.v, 2);
+    assert.equal(game.undoTest.r, null);
+    s.restore(p3);
+    assert.equal(leaf.v, 1);
+    assert.equal(game.undoTest.r, rowR);
+    s.restore(p1);
+    assert.equal(leaf.v, 1);
+    assert.equal(game.undoTest.q, null);
+    s.restore(p4);
+    assert.equal(leaf.v, 3);
+    s.restore(p3);
+    assert.equal(leaf.v, 1);
+    await g.close();
+});
+
+test('recapture() after a leaf changed records the leaf again', async () => {
+    const { g, s, point } = await leafCacheGame();
+    const leaf = { v: 1 };
+    const p1 = point(() => { game.undoTest = [[leaf, { v: 0 }]]; });
+    const p2 = point(() => { leaf.v = 2; });
+    // Replacing p2 pops the leaf's record of v = 2 while the leaf still
+    // holds 2, as its parent's cache does.
+    s.recapture();
+    assert.equal(s.current, p2);
+    s.restore(p1);
+    assert.equal(leaf.v, 1);
+    s.restore(p2);
+    assert.equal(leaf.v, 2);
+    await g.close();
+});
+
+test('a leaf that gains an object is walked into, and both are restored', async () => {
+    const { g, s, point } = await leafCacheGame();
+    const leaf = { v: 1 };
+    const p1 = point(() => { game.undoTest = [leaf]; });
+    const inner = { x: 1 };
+    const p2 = point(() => { leaf.v = inner; });
+    const p3 = point(() => { inner.x = 2; });
+    const p4 = point(() => { inner.x = 3; leaf.w = 0; });
+    s.restore(p2);
+    assert.equal(leaf.v, inner);
+    assert.equal(inner.x, 1);
+    s.restore(p1);
+    assert.deepEqual(Object.keys(leaf), ['v']);
+    assert.equal(leaf.v, 1);
+    s.restore(p3);
+    assert.equal(inner.x, 2);
+    s.restore(p4);
+    assert.deepEqual({ ...leaf }, { v: inner, w: 0 });
+    assert.equal(inner.x, 3);
+    await g.close();
+});
+
+test('after a travel, a leaf the keys change back to its newer value is reverted', async () => {
+    const { g, s, point } = await leafCacheGame();
+    const leaf = { v: 1 };
+    const array = [1, 2];
+    const p1 = point(() => { game.undoTest = [[leaf, array]]; });
+    point(() => { leaf.v = 2; array.push(3); });
+    s.restore(p1);
+    // The keys typed after the travel put back what the newer point held,
+    // which is what the parent's cache copied at the last capture.
+    leaf.v = 2;
+    array.push(3);
+    s.revert();
+    assert.equal(leaf.v, 1);
+    assert.deepEqual(array, [1, 2]);
+    await g.close();
+});
+
 test('a finished game reads no more keys, undo included', async () => {
     const g = await Game.start();
     await g.type('s');
