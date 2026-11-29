@@ -38,8 +38,13 @@ const CLASSES = new Set(['panic', 'lua-error', 'guard', 'invariant', 'unported']
 // Branches ops4-a and ops4-b removed 45 more whose reasons named a missing
 // operation or owner (allmain.js, attrib.js, eat.js, engrave.js, invent.js,
 // light.js, muse.js, o_init.js and others); argument-shape and random-source
-// checks stay.
-const LIST_PINS = { entries: 628, sites: 632 };
+// checks stay. 673 under 669 keys since the Phase II host (29 November 2026): 42
+// invariant throws, one site each, in js/extension_api.js,
+// js/extension_permute.js and js/extensions.js (API.md's refusals of a
+// module's arguments and its host configuration and saves) and js/undo.js
+// (undo-history invariants); sp_lev_object.js normalizeSpecification()'s
+// throw went with the dat/Tou-strt.lua port.
+const LIST_PINS = { entries: 669, sites: 673 };
 
 test('every throw in js/ is on the list with a class and a reason', () => {
     const current = scanThrowSites(readJsSources());

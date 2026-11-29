@@ -27,7 +27,7 @@ const JS_ROOT = join(PROJECT_ROOT, 'js');
 const IMPOSSIBLE = 'a site scripts/impossible-sites.test.mjs lists with its reason';
 
 const EXCEPTIONS = new Map([
-    ['pline.c impossible', { count: 8, reason: IMPOSSIBLE }],
+    ['pline.c impossible', { count: 7, reason: IMPOSSIBLE }],
     // js/shknam.js shkname() must stay synchronous (its value is used inside
     // expressions) and js/end.js panic() never settles; no valid state
     // reaches the arm.

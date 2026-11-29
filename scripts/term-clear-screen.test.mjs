@@ -41,10 +41,16 @@ const EXCEPTIONS = new Map([
         'the port\'s flush_screen() repaints the whole grid from the glyph '
         + 'buffer; C erases nothing there, and the function restores the '
         + 'message, status and cursor it found'],
+    ['extensions.js extension_selector',
+        'the Phase II module selector (phase2/extensions/API.md, "Module '
+        + 'identity and loading") has no C counterpart: it draws a page of '
+        + 'its own over the "Shall I pick ...?" prompt and puts back the '
+        + 'cells, cursor and top line it found, so no tty window changes'],
 ]);
 // One call in each excepted function. Lower the count when one goes; give
-// a new exception a reason above.
-const EXCEPTION_CALLS = 3;
+// a new exception a reason above. 4 since the module selector (29 November
+// 2026).
+const EXCEPTION_CALLS = 4;
 
 // The name of the function a source offset lies in: the nearest preceding
 // declaration that starts in column 0, which is how js/ declares functions.

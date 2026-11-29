@@ -57,6 +57,10 @@ const ALLOWED = {
     'teleport.js | rloc | In_W_tower': [1,
         'rloc() is synchronous and relocates every monster; C reaches '
         + 'In_W_tower() only when the Wizard of Yendor teleports'],
+    'extension_api.js | hero_view | In_W_tower': [1,
+        'phase2/extensions/API.md api.hero() returns its record to module '
+        + 'code synchronously, so it cannot wait; its zone asks only while '
+        + 'the hero is not in the endgame or the sanctum'],
 };
 
 const FUNCTION_TYPES = new Set([

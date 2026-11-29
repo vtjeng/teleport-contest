@@ -40,16 +40,21 @@
 
 import SCHEMA from '../phase2/state/livesnap.schema.json' with { type: 'json' };
 import { KEYS, OBJECT_CONDITION, OBJECT_STATE, VALUES } from './livesnap_registry.js';
-import { ROOM_INDEX, depth, ledger_no, ledger_to_dlev, ledger_to_dnum } from './dungeon.js';
+import {
+    ROOM_INDEX, depth, lastseentyp_grid, ledger_no, ledger_to_dlev, ledger_to_dnum,
+} from './dungeon.js';
+import { dungeon_at } from './dungeon_table.js';
+import { menuOverlay } from './tty_menu.js';
 import { isaac64_init } from './isaac64.js';
 import { messageWindow } from './tty_message.js';
 import { game } from './gstate.js';
 import { enabled_extension_records, extension_save_identity } from './extensions.js';
 import { init_oracles } from './rumors.js';
 import { RANDOM_TEXT_FILES } from './random_text_data.js';
+import { lcase } from './hacklib.js';
 import {
     ALTAR, DBWALL, DOOR, DRAWBRIDGE_DOWN, DRAWBRIDGE_UP, FOUNTAIN, G_EXTINCT, G_GENOD,
-    GRAVE, I_SPECIAL, ICE, IRONBARS, LADDER, LS_OBJECT, MV_KNOWS_EGG,
+    GRAVE, I_SPECIAL, ICE, IRONBARS, LADDER, LS_OBJECT, MGIVENNAME, MV_KNOWS_EGG,
     NON_PM, OBJ_BURIED, OBJ_CONTAINED, OBJ_DELETED, OBJ_FLOOR, OBJ_INVENT, OBJ_MIGRATING,
     OBJ_MINVENT, OBJ_ONBILL, ORACLEFILE, ROOMOFFSET, SDOOR, SHOPBASE, SINK, STONE,
     THRONE, TIMER_LEVEL, TOPLINE_EMPTY, TOPLINE_NEED_MORE, TREE, VISITED,
@@ -100,7 +105,7 @@ export const objectId = (obj) => `object:${obj.o_id}`;
 // level:<ledger> of a C d_level { dnum, dlevel }; null for C's "no level"
 // (dlevel 0, or a dnum outside the dungeon table).
 export function levelId(state, dlev) {
-    if (!dlev || dlev.dlevel <= 0 || !state.dungeons?.[dlev.dnum]) return null;
+    if (!dlev || dlev.dlevel <= 0 || !(dlev.dnum >= 0 && dlev.dnum < state.n_dgns)) return null;
     return `level:${ledger_no(dlev, state)}`;
 }
 
@@ -108,7 +113,7 @@ export function levelId(state, dlev) {
 export function levelAddress(state, dlev) {
     return {
         levelId: levelId(state, dlev),
-        dungeon: state.dungeons[dlev.dnum].dname,
+        dungeon: dungeon_at(dlev.dnum, state).dname,
         depth: depth(dlev, state),
         ledger: ledger_no(dlev, state),
     };
@@ -192,7 +197,7 @@ export function retainedLevels(state) {
         level: state.level,
         stairs: state.stairs,
         head_engr: state.head_engr,
-        lastseentyp: state.lastseentyp,
+        lastseentyp: lastseentyp_grid(state),
         track: state.track,
         updest: state.updest,
         dndest: state.dndest,
@@ -427,7 +432,7 @@ function gameplayFlags(w) {
             genocided: disclose(3), conduct: disclose(4), overview: disclose(5),
         },
         directionKeyLayout: directionKeyLayout(s.iflags),
-        menuInvertBehavior: MENU_INVERT[s.iflags.menuinvertmode ?? 1],
+        menuInvertBehavior: MENU_INVERT[s.iflags.menuinvertmode],
         previousMessageDisplay: PREVMSG[s.iflags.prevmsg_window] ?? 'single message',
         // The rule chains and key bindings: options.c apelist, the MSGTYPE
         // chain and non-default BIND/AUTOCOMPLETE entries. Not yet mapped
@@ -692,7 +697,7 @@ function commandContext(w) {
         wizardCount: c.no_of_wizards,
         runMode: key('commandRunMode', c.run),
         startingPet: historicalId('monster', c.startingpet_mid),
-        startingPetSpecies: species(c.startingpet_typ ?? -1),
+        startingPetSpecies: species(c.startingpet_typ),
         currentFruit: historicalId('fruit', c.current_fruit),
         mysteriousForceCounter: c.mysteryforce,
         randomizedEscapeIntroducer: c.rndencode,
@@ -733,7 +738,7 @@ function commandContext(w) {
             position: xy(c.engraving.pos), actionCount: c.engraving.actionct },
         warningTarget: { objectTraits: traits(c.warntype.obj),
             polymorphedTraits: traits(c.warntype.polyd),
-            species: species(c.warntype.speciesidx ?? -1) },
+            species: species(c.warntype.speciesidx) },
         polearm: { lastTarget: w.monsterRef(c.polearm.hitmon) },
         splitObjects: { parent: historicalId('object', c.objsplit.parent_oid),
             child: historicalId('object', c.objsplit.child_oid) },
@@ -772,7 +777,7 @@ function commandContext(w) {
         // No such counters in the port's C source.
         unsafeWaitWarningCount: 0,
         unsafeSearchWarningCount: 0,
-        lastHitPosition: xy(s.gb.bhitpos),
+        lastHitPosition: [s.gb.bhitpos.x, s.gb.bhitpos.y],
         lastMonsterCorpseDestroyed: Boolean(s.gd?.disintegested),
         // eat.c's statics save_hs / saved_hs.
         savedMealHungerCategory: s.saved_hs ? hs(s.save_hs) : null,
@@ -964,10 +969,10 @@ const LUA_ALIGN = { law: 'lawful', neutral: 'neutral', chaos: 'chaotic' };
 // DungeonState (FIELDS 11.1).
 export function dungeonState(w) {
     const state = w.state;
-    const dungeons = {};
+    const records = {};
     state.dungeons.slice(0, state.n_dgns).forEach((d, dnum) => {
         const order = state._luathemes_loaded?.[dnum] && state.themeroom_align?.[dnum];
-        dungeons[d.dname] = {
+        records[d.dname] = {
             displayName: d.dname,           // dungeon.dname
             prototype: d.proto,             // dungeon.proto
             bonesKey: d.boneid || '',       // dungeon.boneid ('\0' -> "")
@@ -1030,10 +1035,10 @@ export function dungeonState(w) {
             annotation: mapseen.get(id)?.custom ?? null,   // mapseen.custom
         };
     }
-    const name = (dnum) => state.dungeons[dnum].dname;
+    const name = (dnum) => dungeon_at(dnum, state).dname;
     const pos = state.inv_pos;                             // svi.inv_pos
     return {
-        dungeons,
+        dungeons: records,
         branches,
         branchOrder: branchList.map((b) => `branch:${b.id}`),
         specialLevels,
@@ -1479,7 +1484,7 @@ function monsterExtra(w, mon, away) {
     const parentMonster = monsterId(mon);
     const { egd, epri, eshk, emin, edog, ebones } = x;
     return {
-        givenName: x.mgivenname || null, // MGIVENNAME
+        givenName: MGIVENNAME(mon) || null,
         vaultGuard: egd ? { // EGD
             parentMonster,
             restoreCursor: egd.fcbeg,
@@ -2392,13 +2397,13 @@ export function presentationDocument(w) {
             hitPointBar: Boolean(i.wc2_hitpointbar),
             statusLines: i.wc2_statuslines === 3 ? 'three' : 'two',
             statusHighlightTurns: i.hilite_delta ?? 0,
-            statusConditions: CONDITIONS.filter((c) => i.status_conditions?.[c.toLowerCase()]),
+            statusConditions: CONDITIONS.filter((c) => i.status_conditions?.[lcase(c)]),
             persistentInventory: Boolean(i.perm_invent),
             persistentInventoryMode: PERMINV[i.perminv_mode] ?? 'none',
             menuHeadingColor: MENU_COLORS[headings.color] ?? 'no color',
             menuHeadingAttribute: ATTRS[headings.attr] ?? 'inverse',
             menuObjectSymbols: MENU_OBJSYMS[i.menuobjsyms] ?? 'entries without headers',
-            menuOverlay: Boolean(i.menu_overlay),
+            menuOverlay: menuOverlay(state),
             useMenuColor: Boolean(i.use_menu_color),
             topScoresWindow: Boolean(i.toptenwin),
         },

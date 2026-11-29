@@ -98,6 +98,8 @@ function makeShopState({ ux = 10, uy = 10 } = {}) {
             uy,
             uz: { dnum: 0, dlevel: 1 },
         },
+        // shk.c empty_shops[], which js/gstate.js starts empty.
+        shk_empty_shops: new Array(5).fill(0),
         level: {
             locations,
             monsters: Array.from({ length: COLNO }, () =>

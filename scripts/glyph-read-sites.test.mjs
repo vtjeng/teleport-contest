@@ -148,6 +148,18 @@ const SITES = [
     ['dogmove.js', 'dog_move', 'remembered', 1, ['dogmove.c dog_move']],
     ['dokick.js', 'dokick', 'drawn', 2, ['dokick.c dokick']],
     ['dothrow.js', 'hurtle_step', 'drawn', 1, ['dothrow.c hurtle_step']],
+    // phase2/extensions/API.md api.map.getmap(), "matching nhlua.c
+    // nhl_getmap": its glyph is levl[x][y].glyph.
+    ['extension_api.js', 'getmap', 'remembered', 1, ['nhlua.c nhl_getmap']],
+    // API.md api.map.permuteRectangles(), which C has no function for: each
+    // image is what its squares show when the slide starts, and a square a
+    // frame vacates outside the image footprints shows the remembered glyph.
+    ['extension_permute.js', 'permute_rectangles', 'remembered', 1, [],
+        'API.md permuteRectangles paint order step 1, "restore the remembered '
+        + 'map glyph"'],
+    ['extension_permute.js', 'take_image', 'drawn', 1, [],
+        'API.md permuteRectangles: the images hold what each square shows at '
+        + 'the start, as gg.gbuf holds it'],
     // One read; the second match is the fallback for an injected reader.
     ['fountain.js', 'dryup', 'drawn', 2, ['fountain.c dryup']],
     ['game.js', 'makeLocation', 'remembered', 1, [],
@@ -239,7 +251,6 @@ const DIFFERENT = [
 const UNPORTED = new Map([
     ['allmain.c do_positionbar remembered',
         'compiled only with POSITIONBAR, which the recorder does not define'],
-    ['nhlua.c nhl_getmap remembered', 'nhl_getmap() is not ported'],
     ['display.c <top> drawn',
         'the _glyph_at() and Glyphinfo_at() macro definitions'],
     ['display.c get_bkglyph_and_framecolor drawn',
@@ -305,13 +316,15 @@ test('the exception counts are the ones last reviewed', () => {
     // selectionBoundsSeen() and describeKnownRoom() were deleted. A new row
     // needs the same review a new SITES row does.
     assert.equal(DIFFERENT.length, 0);
-    // 4: POSITIONBAR, nhl_getmap(), display.c's macros, and the background
-    // glyph. A new row needs its reason.
-    assert.equal(UNPORTED.size, 4);
-    // 9: cls(), makeLocation(), resetAirLocation(), three glyph-buffer
-    // snapshot helpers in js/startup_a11y.js, and the Livesnap export's
-    // three reads in js/livesnap.js, which no C function does.
-    assert.equal(SITES.filter((row) => row[4].length === 0).length, 9);
+    // 3: POSITIONBAR, display.c's macros, and the background glyph;
+    // nhl_getmap() left when js/extension_api.js getmap() ported it. A new
+    // row needs its reason.
+    assert.equal(UNPORTED.size, 3);
+    // 11: cls(), makeLocation(), resetAirLocation(), three glyph-buffer
+    // snapshot helpers in js/startup_a11y.js, the Livesnap export's
+    // three reads in js/livesnap.js, and js/extension_permute.js's two
+    // reads for the permuteRectangles() slide, which no C function does.
+    assert.equal(SITES.filter((row) => row[4].length === 0).length, 11);
 });
 
 test('the scan finds the access however it is spelled', () => {

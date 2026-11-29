@@ -290,6 +290,30 @@ test('a member held on the state is never named through its group', () => {
     }
 });
 
+// The other direction: a member the port holds in its group is never kept
+// on the game state as well. mon.js, allmain.js and restore.js once kept
+// gp.pending_terrain_effects as state.pending_terrain_effects, which the
+// group scan above cannot see, so the group's copy was never read.
+// gg.gy, a coordinate, shares its name with the gy group, which is what
+// `state.gy` names.
+test('a member held in its group is never named on the state', () => {
+    const files = jsFiles(JS_DIR).filter(([name]) => name !== 'decl.js');
+    const found = [];
+    for (const group of GROUPS) {
+        for (const name of generatedNames(group)) {
+            if (GROUPS.includes(name)) continue;
+            const onState = new RegExp(`\\b(?:state|game|g|env\\.state)\\??\\.${name}\\b`, 'u');
+            for (const [file, source] of files) {
+                source.split('\n').forEach((line, index) => {
+                    if (onState.test(line.replace(/\/\/.*$/u, '')))
+                        found.push(`${file}:${index + 1} ${group}.${name}`);
+                });
+            }
+        }
+    }
+    assert.deepEqual(found, []);
+});
+
 // Members js/ keeps in a group that decl.h does not declare there, with the
 // number of uses the scan finds. C keeps most of them as file statics:
 // botl.c's status highlight tables (status_hilite_*, now_or_before_idx),

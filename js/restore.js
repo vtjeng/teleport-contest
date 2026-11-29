@@ -803,7 +803,7 @@ export function loadfruitchn(saved) {
 // effects pending gets them when the level is read back.
 function rearm_terrain_effects(state) {
     for (let mtmp = state.level.monlist; mtmp; mtmp = mtmp.nmon)
-        state.pending_terrain_effects |= mtmp.mstate & TERRAIN_FALLOUT_MASK;
+        state.gp.pending_terrain_effects |= mtmp.mstate & TERRAIN_FALLOUT_MASK;
 }
 
 function find_lev_obj(objlist, state, heroLevel) {

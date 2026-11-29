@@ -30,7 +30,7 @@ import { requireCompiler } from './recorder-headers.mjs';
 // seffect_blank_paper()'s two lines pair with js/read.js seffects(), whose
 // comment now names it (branch cleanup-low-risk, 25 November 2026).
 const UNPAIRED_STATUSES = ['no JS text', 'too little text', 'format not a literal', 'no JS function'];
-const UNPAIRED_CEILING = 278;
+const UNPAIRED_CEILING = 277;
 
 test('every paired JS message makes its C site\'s location choice', async () => {
     requireCompiler('the scan needs the C preprocessor');

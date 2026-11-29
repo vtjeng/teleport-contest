@@ -119,10 +119,15 @@ export function cellWrites(source) {
         if (name === 'putCaptured') count(captured, current);
         if (name === 'restoreCell') count(restored, current);
         // `const { setCell } = display` takes the method without a member
-        // expression.
-        if (node.type === 'Property' && !node.computed
-            && BANNED.has(node.key?.name ?? node.key?.value))
-            banned.push({ line: node.loc.start.line, name: node.key.name ?? node.key.value });
+        // expression. A key of an object literal (`{ terminal: ... }`, a
+        // Livesnap record's field) names no member and writes nothing.
+        if (node.type === 'ObjectPattern') {
+            for (const property of node.properties) {
+                const key = property.type === 'Property' && !property.computed
+                    ? property.key?.name ?? property.key?.value : null;
+                if (BANNED.has(key)) banned.push({ line: property.loc.start.line, name: key });
+            }
+        }
         if ((node.type === 'AssignmentExpression' && intoGrid(node.left))
             || (node.type === 'UpdateExpression' && intoGrid(node.argument)))
             banned.push({ line: node.loc.start.line, name: 'grid' });
@@ -178,9 +183,11 @@ test('the scan finds each way around the writers', () => {
         '}',
         "const paint = (display) => display.putCaptured(1, 0, 'q');",
         "display.putch(0, 0, 'x');", // a writer: allowed
+        'const size = { terminal: { columns: 80 } };', // a record's key: allowed
+        'const { terminal } = display;', // 16: the Terminal, destructured
         'const ch = display.grid[0][0].ch;', // a read: allowed
     ].join('\n'));
-    assert.deepEqual(banned.map(({ line }) => line), [1, 2, 3, 4, 5, 6, 7, 8]);
+    assert.deepEqual(banned.map(({ line }) => line), [1, 2, 3, 4, 5, 6, 7, 8, 16]);
     assert.deepEqual(Object.fromEntries(captured), { redraw: 1, paint: 1 });
     assert.deepEqual(Object.fromEntries(restored), { redraw: 1 });
 });

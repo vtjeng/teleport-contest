@@ -1,7 +1,9 @@
 // The reason for every C call the port skips.
 //
 // A note_unported('<file>.c <function>') call in js/ stands for a C call the
-// port does not make (js/unported.js). SKIPPED_CALL_REASONS gives each label
+// port does not make, and a note_unported('API.md <operation>') call for a
+// part of a Phase II extension API operation the host does not build
+// (js/unported.js). SKIPPED_CALL_REASONS gives each label
 // its pinned number of calls and the reason they are skipped;
 // scripts/skipped-call-reasons.test.mjs fails when js/ uses a label the
 // registry lacks, when a label's calls differ from its pin in either
@@ -29,8 +31,11 @@ import { parse } from 'acorn';
 const PROJECT_ROOT = fileURLToPath(new URL('..', import.meta.url));
 const JS_ROOT = join(PROJECT_ROOT, 'js');
 
-// A label names the C file and the function whose call is skipped.
-const LABEL = /^([A-Za-z0-9_-]+\.c) ([A-Za-z_]\w*)/u;
+// A label names the C file and the function whose call is skipped, or, for
+// the Phase II extension host, which has no C source, the
+// phase2/extensions/API.md operation whose part is not built
+// ('API.md permuteRectangles').
+const LABEL = /^([A-Za-z0-9_-]+\.c) ([A-Za-z_]\w*)|^(API\.md) ([A-Za-z_][\w.]*)/u;
 // A skipped impossible() or panic() is an internal-error report.
 const INTERNAL_ERROR = /^[\w-]+\.c (?:impossible|panic)$/u;
 
@@ -46,7 +51,20 @@ const LISTED_SITE = 'an internal-error report at a site that '
 // Each label's pinned call count and reason. The reasons for the calls that
 // are not internal-error reports restate the comment at each call site.
 export const SKIPPED_CALL_REASONS = new Map([
-    ['pline.c impossible', { count: 8, reason: LISTED_SITE }],
+    ['pline.c impossible', { count: 7, reason: LISTED_SITE }],
+    // js/extension_api.js getmap(): nhl_getmap()'s per-square flags for
+    // altars, thrones, trees, fountains and sinks; Quendor reads none of them.
+    ['nhlua.c nhl_getmap', { count: 1, reason: 'the getmap flags for altars, thrones, '
+        + 'trees, fountains and sinks are not built; the supplied Quendor module reads none' }],
+    // js/extension_permute.js: a permuted rectangle that holds a split trap,
+    // a teleport destination or launch point, or an ice-melt timer.
+    ['API.md permuteRectangles', { count: 2, reason: 'moving split traps, teleport '
+        + 'endpoints and ice-melt timers with a permuted rectangle is not built; no '
+        + 'Quendor rectangle holds one in the worked example' }],
+    // js/extension_api.js reflect(): a reflection drawn while the hero
+    // hallucinates.
+    ['API.md api.map.reflect', { count: 1, reason: 'hallucinated reflections are not '
+        + 'built; the reflection is drawn as when the hero sees normally' }],
     ['end.c panic', { count: 1, reason: LISTED_SITE }],
     // js/files.js: a playground file other than the config file, or a name
     // outside the playground or HOME.
@@ -109,7 +127,8 @@ export function skippedCalls(jsFiles) {
         walk(ast, (node) => {
             if (!isMarker(node)) return;
             const texts = labelTexts(node.arguments[0]);
-            const labels = texts?.map((text) => LABEL.exec(text)).map((m) => m && `${m[1]} ${m[2]}`);
+            const labels = texts?.map((text) => LABEL.exec(text))
+                .map((m) => m && (m[1] ? `${m[1]} ${m[2]}` : `${m[3]} ${m[4]}`));
             calls.push({
                 site: `${path}:${node.loc.start.line}`,
                 labels: labels && !labels.includes(null) ? [...new Set(labels)] : null,
