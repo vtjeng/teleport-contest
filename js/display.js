@@ -3100,6 +3100,25 @@ function glyphPresentationChanged(prior, next) {
         || priorRgb !== nextRgb;
 }
 
+// One frozen buffered presentation per distinct content: nothing writes a
+// gbuf glyphinfo in place, so equal ones can be the same object, and a
+// redraw of an unchanged map (^R, or cls() and docrt()) then stores the
+// objects already there, which undo (js/undo.js) need not record again. A
+// presentation whose accessibility subject refers to a live object (a
+// monster) stays its own.
+const SHARED_PRESENTATIONS = new Map();
+function sharedPresentation(p) {
+    const subject = p.a11ySubject;
+    if (subject && Object.values(subject).some((v) => v !== null && typeof v === 'object'))
+        return p;
+    const key = [p.ch, p.color, p.dec, p.displayCh, p.displayColor, p.a11yKind,
+        p.a11yDescription, p.rgb?.join(), p.glyph, p.glyphflags, p.a11yIdentity,
+        subject && JSON.stringify(subject)].join('\u0000');
+    let shared = SHARED_PRESENTATIONS.get(key);
+    if (!shared) SHARED_PRESENTATIONS.set(key, shared = Object.freeze(p));
+    return shared;
+}
+
 // ── show_glyph_cell ──
 export function show_glyph_cell(x, y, glyph) {
     if (!glyph || typeof glyph !== 'object'
@@ -3131,7 +3150,7 @@ export function show_glyph_cell(x, y, glyph) {
     const entry = glyph_buffer_at(x, y);
     const cell = tty_map_cell_at(x, y);
     const shadow = nomux_cell_at(x, y);
-    const logicalPresentation = {
+    let logicalPresentation = {
         ch,
         color,
         dec: !!decgfx,
@@ -3151,6 +3170,7 @@ export function show_glyph_cell(x, y, glyph) {
             });
         }
     }
+    logicalPresentation = sharedPresentation(logicalPresentation);
     // display.c show_glyph() (2031-2044) leaves an entry alone when the new
     // glyphinfo equals the buffered one. An entry with no glyphinfo holds
     // nul_gbuf, so writing GLYPH_UNEXPLORED there is a no-op only while the
@@ -3444,11 +3464,21 @@ export function glyph_at(x, y, state = game) {
  * its snapshots. They stay non-enumerable so that every existing copy of a
  * remembered record keeps the shape it already had.
  */
+const REMEMBERED_GLYPHS = new Map();
 export function remembered_glyph_from_presentation(glyph) {
     if (!Number.isInteger(glyph?.glyph)) {
         throw new TypeError(
             'remembered glyph conversion requires a resolved glyph number',
         );
+    }
+    // Without sidecars the record is the glyph number alone, so one frozen
+    // record per number serves every square: nothing writes a remembered
+    // record in place, and a redraw that leaves a square's memory as it was
+    // then stores the same object (which undo, js/undo.js, need not record).
+    if (glyph.a11yIdentity === undefined && glyph.a11ySubject === undefined) {
+        let shared = REMEMBERED_GLYPHS.get(glyph.glyph);
+        if (!shared) REMEMBERED_GLYPHS.set(glyph.glyph, shared = Object.freeze({ glyph: glyph.glyph }));
+        return shared;
     }
     const remembered = { glyph: glyph.glyph };
     for (const field of ['a11yIdentity', 'a11ySubject']) {
@@ -3475,9 +3505,9 @@ export function remembered_glyph_presentation(remembered, state = game) {
 /**
  * C ref: lock.c pick_lock() (579, 584), which holds `int oldglyph =
  * door->glyph` across a feel_location() call and asks whether it changed. C
- * compares two glyph numbers with `!=`; this port wraps each number in a fresh
- * record on every map-memory write, so `!==` would answer "changed" for a
- * square feel_location() left exactly as it found it.
+ * compares two glyph numbers with `!=`; this port wraps each number in a
+ * record, fresh whenever it carries accessibility sidecars, so `!==` could
+ * answer "changed" for a square feel_location() left exactly as it found it.
  *
  * Compare the numbers instead, which is C's own comparison.
  */
@@ -5985,18 +6015,30 @@ function _newStatusRow() {
     return { clear, finish, write };
 }
 
+// A status cell's owner is a value. Each distinct one is a single frozen
+// object, so that a redrawn status line stores the owners, and the cells
+// (js/wintty.js tty_putstatusfield()), it already held; undo (js/undo.js)
+// then has nothing new to record.
+const STATUS_OWNERS = new Map();
+function sharedOwner(owner) {
+    const key = JSON.stringify(owner);
+    let shared = STATUS_OWNERS.get(key);
+    if (!shared) STATUS_OWNERS.set(key, shared = Object.freeze(owner));
+    return shared;
+}
+
 function _fieldOwner(field, value = null) {
-    return value === null
+    return sharedOwner(value === null
         ? { kind: 'field', field }
-        : { kind: 'field', field, value };
+        : { kind: 'field', field, value });
 }
 
 function _conditionOwner(option) {
-    return { kind: 'condition', option };
+    return sharedOwner({ kind: 'condition', option });
 }
 
 function _hpBarOwner() {
-    return { kind: 'hitpoint-bar' };
+    return sharedOwner({ kind: 'hitpoint-bar' });
 }
 
 function _writeConditions(row, start, entries) {
@@ -6430,6 +6472,14 @@ function _statusFlush(layouts, forced) {
 // row as the terminal now shows it ({text, owners} and one {color, attr} per
 // column), with the field list the row was last laid out from, which
 // _stat_update_time() lays out again.
+const STATUS_STYLES = new Map();
+function sharedStyle(color, attr) {
+    const key = `${color},${attr}`;
+    let shared = STATUS_STYLES.get(key);
+    if (!shared) STATUS_STYLES.set(key, shared = Object.freeze({ color, attr }));
+    return shared;
+}
+
 function _recordRenderedStatus(layouts) {
     const tty = tty_status_state(game);
     const rendered = [];
@@ -6450,9 +6500,8 @@ function _recordRenderedStatus(layouts) {
             fields: layout.fields,
             hungerX: layout.hungerX,
         });
-        styles.push(shown.map((cell) => ({
-            color: cell?.color ?? NO_COLOR, attr: cell?.attr ?? ATR_NONE,
-        })));
+        styles.push(shown.map((cell) => sharedStyle(
+            cell?.color ?? NO_COLOR, cell?.attr ?? ATR_NONE)));
     });
     game._renderedStatusLayouts = rendered;
     game._renderedStatusStyles = styles;

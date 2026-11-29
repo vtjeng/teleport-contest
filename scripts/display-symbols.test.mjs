@@ -2759,13 +2759,13 @@ test('same_remembered_glyph separates S_room from S_darkroom', () => {
         terrainGlyphAt(floor, x, y, state),
     );
     assert.equal(glyph_to_cmap(lit.glyph), S_room);
-    // A second record for the same square is a different object holding the
-    // same identity, which is what C's `oldglyph != door->glyph` would call
-    // unchanged.
+    // A second record for the same square holds the same identity, which is
+    // what C's `oldglyph != door->glyph` would call unchanged; without
+    // accessibility sidecars it is even the same shared, frozen record.
     const again = remembered_glyph_from_presentation(
         terrainGlyphAt(floor, x, y, state),
     );
-    assert.notEqual(lit, again);
+    assert.equal(lit, again);
     assert.equal(same_remembered_glyph(lit, again), true);
 
     floor.remembered_glyph = lit;

@@ -377,7 +377,6 @@ export const REGISTRY = {
     'teleport.js:in_tele_trap': ['session', 'teleport.c recursion guard; false at every boundary; NethackGame.start() resets it.'],
     'hack.js:spoteffectsStatics': ['session', 'hack.c spoteffects() recursion statics, one record per state object (WeakMap); transient.'],
     'do_name.js:nextMbufIndex': ['session', 'do_name.c nextmbuf() ring index; the ring holds immutable strings, so the index is unobservable.'],
-    'undo.js:hosts': ['session', 'The three objects that carry host fields, looked up again at every capture, revert and restore.'],
 
     // Host diagnostics and process plumbing.
     'gstate.js:misuseLog': ['session', 'Argument-misuse diagnostics; runSegment() resets it.'],
@@ -403,6 +402,11 @@ export const REGISTRY = {
     'const.js:gr': ['constant', 'As const.js:gs.'],
     'undo.js:KIND': ['constant', 'Record kind cached per prototype; a prototype\'s kind never changes.'],
     'undo.js:KEY_LISTS': ['constant', 'Interned key lists shared by records of the same shape; a list never changes once made.'],
+    'display.js:REMEMBERED_GLYPHS': ['constant', 'One frozen remembered-glyph record per glyph number; a value, identical in every game.'],
+    'display.js:SHARED_PRESENTATIONS': ['constant', 'One frozen gbuf presentation per distinct content; values, identical in every game.'],
+    'display.js:STATUS_OWNERS': ['constant', 'One frozen status-cell owner per distinct owner; values.'],
+    'display.js:STATUS_STYLES': ['constant', 'One frozen {color, attr} per pair; values.'],
+    'wintty.js:STATUS_CELLS': ['constant', 'One frozen status cell per content and shared owner; values.'],
 };
 
 // State the scan cannot see because it lives on instances, registered by
