@@ -28,8 +28,9 @@
 //               Quendor one up to its first undo key, and compare their
 //               observations with the example's reference screens,
 //               animation frames and PRNG calls (checkExample()).
-//               phase2/run-example.mjs stops at the first game's Livesnap
-//               export, before it compares anything.
+//               phase2/run-example.mjs plays all four segments, imports
+//               included; this option is the narrower, per-observation view
+//               of the two new games.
 //
 // Each directory is listed directly, not recursively, for *.session.json
 // files, as frozen/ps_test_runner.mjs lists one. All sessions run in this one

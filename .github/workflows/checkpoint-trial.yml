@@ -59,8 +59,11 @@ jobs:
             name: Tests — remaining shard 4
           - group: sources
             name: Generated data and source checks
+          # The Phase II judge's runtime (phase2/README.md, "What your
+          # adapter receives"); every other stage keeps Node 22.
           - group: score
             name: Fixed sessions and worked example
+            node: '25.6.0'
           - group: recordings-1
             name: Recordings — batch 1 of 4
           - group: recordings-2
@@ -78,7 +81,7 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-node@v6
         with:
-          node-version: '22'
+          node-version: ${{ matrix.node || '22' }}
       - run: npm ci
       - run: node scripts/checkpoint-stage.mjs run '${{ matrix.group }}' .cache/checkpoint-stages
       - uses: actions/upload-artifact@v7
