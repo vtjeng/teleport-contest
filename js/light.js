@@ -311,7 +311,7 @@ export async function transient_light_cleanup(state = game, env = {}) {
     for (let monster = state.level?.monlist ?? null;
         monster;
         monster = monster.nmon) {
-        if (monster.mhp < 1) continue;
+        if (monster.mhp < 1 || (monster.isgd && !monster.mx)) continue;
         if (!monster.mtemplit) continue;
         monster.mtemplit = 0;
         ++temporaryCount;
