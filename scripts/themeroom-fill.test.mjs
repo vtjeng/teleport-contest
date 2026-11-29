@@ -1476,6 +1476,11 @@ test('Massacre preserves the source species table order', () => {
         PM_BARBARIAN,
         PM_ARCHEOLOGIST,
     ];
+    // f08b2abe lspo_object(): a montype's female name ("priestess",
+    // "cavewoman", indices 18 and 23) or male name ("priest", "caveman",
+    // 19 and 24) sets that gender's flag.
+    const gender = { 18: { female: true }, 19: { male: true },
+        23: { female: true }, 24: { male: true } };
     const { level, room } = twoByTwoRoom();
 
     for (const [tableIndex, species] of sourceSpecies.entries()) {
@@ -1509,7 +1514,7 @@ test('Massacre preserves the source species table order', () => {
             requests,
             Array.from(
                 { length: 5 },
-                () => ({ id: CORPSE, corpsenm: species }),
+                () => ({ id: CORPSE, corpsenm: species, ...gender[tableIndex] }),
             ),
             `source table index ${tableIndex + 1}`,
         );

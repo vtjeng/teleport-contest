@@ -125,10 +125,16 @@ function packedCoordinate(specification) {
 function normalizedSpe(specification, nonpmobj) {
     if (specification.id === CORPSE || specification.id === STATUE
         || specification.id === FIGURINE) {
-        // Without flags, a statue's, figurine's or corpse's spe stays 0.
-        return (specification.historic ? CORPSTAT_HISTORIC : 0)
+        // A montype's neutral name (or a loader's resolved species) sets
+        // spe 0. With neither flags nor such a name, spe stays the table's
+        // (-127, which keeps mksobj()'s gender, by default).
+        const lflags = (specification.historic ? CORPSTAT_HISTORIC : 0)
             | (specification.male ? CORPSTAT_MALE : 0)
             | (specification.female ? CORPSTAT_FEMALE : 0);
+        if (lflags !== 0) return lflags;
+        if ((specification.corpsenm ?? NON_PM) !== NON_PM
+            && !(typeof specification.montype === 'string' && specification.montype.length === 1))
+            return 0;
     }
     if (specification.id === EGG)
         return (specification.laid_by_you ?? specification.laidByYou) ? 1 : 0;
