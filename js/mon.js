@@ -1431,9 +1431,13 @@ export async function movemon_singlemon(monster, env = {}) {
             await guardMove(monster, normalized);
             monster.mlstmv = state.moves;
         }
+        monster.movement = 0;
         return false;
     }
-    if (monster.mhp < 1 || !monsterOnMap(monster)) return false;
+    if (monster.mhp < 1 || !monsterOnMap(monster)) {
+        monster.movement = 0;
+        return false;
+    }
 
     const everyTurnEffect = env.everyTurnEffect ?? m_everyturn_effect;
     const willSpendMovement = monster.movement >= NORMAL_SPEED;
