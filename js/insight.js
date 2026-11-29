@@ -390,7 +390,9 @@ import {
 } from './youprop.js';
 import { dungeon_at } from './dungeon_table.js';
 import { sync_impossible } from './source_steps.js';
-import { branch_text_name, extension_branch_definition, extension_runtime } from './extensions.js';
+import {
+    branch_text_name, dungeon_display_name, extension_branch_definition, extension_runtime,
+} from './extensions.js';
 
 // C ref: insight.c trap_predicament() (233-270). The pager self-look
 // description and the status window share this source-owned wording. The
@@ -752,7 +754,8 @@ function background_enlightenment(final, state, lines) {
         /* this gives away the fact that the knox branch is only 1 level */
         buf = `on the ${dungeon_at(u.uz.dnum, state).dname} level`;
     } else {
-        let dgnbuf = dungeon_at(u.uz.dnum, state).dname;
+        // API.md, "Branch name in game text": ^X's "You are in ...".
+        let dgnbuf = dungeon_display_name(u.uz.dnum, state);
         if (lcase(dgnbuf.slice(0, 4)) === 'the ')
             dgnbuf = lowc(dgnbuf[0]) + dgnbuf.slice(1);
         tmpbuf = `level ${In_quest(u.uz, state) ? dunlev(u.uz) : depth(u.uz, state)}`;

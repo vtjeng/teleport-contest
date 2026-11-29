@@ -7,6 +7,7 @@
 // mkobj.c rndmonnum_adj(); questpgr.c qt_montype().
 
 import {
+    ismnum,
     A_NONE,
     A_NEUTRAL,
     ALIGNWEIGHT,
@@ -710,10 +711,8 @@ export async function create_critters(cnt, mptr, neverask, state = game,
 // is gone; ghostly restoration alone suppresses a tally which cannot live.
 export function propagate(mndx, tally, ghostly, env = {}) {
     const state = generationState(env);
-    // An extension module's species follows the native ones
-    // (js/extension_api.js register_extension_content()).
-    if (!Number.isInteger(mndx) || mndx < LOW_PM
-        || (mndx >= NUMMONS && !state.mons[mndx]?.mod_id))
+    // ismnum() admits an extension module's species too.
+    if (!ismnum(mndx, state))
         throw new RangeError(`propagate: invalid monster index ${mndx}`);
 
     const monster = state.mons[mndx];
@@ -805,8 +804,7 @@ export function* newmonhp_steps(mon, mndx, env = {}) {
     const { random, state } = hitPointEnv(env);
     if (!mon || typeof mon !== 'object')
         throw new TypeError('newmonhp requires a monster instance');
-    if (!Number.isInteger(mndx) || mndx < LOW_PM
-        || (mndx >= NUMMONS && !state.mons[mndx]?.mod_id))
+    if (!ismnum(mndx, state))
         throw new RangeError(`newmonhp: invalid monster index ${mndx}`);
 
     const ptr = state.mons[mndx];

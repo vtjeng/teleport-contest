@@ -887,6 +887,18 @@ export function extension_level_id(uz, state = game) {
     return Is_special(uz, state)?.proto ?? null;
 }
 
+// API.md, "`definition.displayName` and `level.completionState`": whether
+// #overview calls the branch level `uz` solved, which is its module's
+// api.state value of the level's completionState being true, read without
+// running module code; null for a level outside the branch.
+export function extension_level_solved(uz, state = game) {
+    const id = extension_level_id(uz, state);
+    const { branch } = extension_runtime(state) ?? {};
+    const level = id && branch.namespace.definition.levels.find((l) => l.id === id);
+    if (!level) return null;
+    return state.extensions.moduleState[branch.module.id]?.[level.completionState] === true;
+}
+
 // API.md, "Branch name in game text" and `level.displayName`: the name the
 // game shows for dungeon `dnum`, which for the replaced Sokoban is the
 // definition's displayName (its internal name stays "Sokoban"), and the

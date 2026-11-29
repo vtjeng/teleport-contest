@@ -19,7 +19,6 @@ import {
     ExtensionModuleError, extension_hook, extension_level_id,
     extension_runtime, has_extension_listeners, is_extension_hook,
 } from './extensions.js';
-import { note_unported } from './unported.js';
 import { COLOR_NAMES } from './color_data.js';
 import { materialnm } from './const.js';
 import {
@@ -34,6 +33,8 @@ import { mstrength } from './mondata.js';
 import { DEFAULT_PRIMARY_SYMBOLS, SYMBOL_INDEX_BY_NAME, SYM_OFF_O } from './symbol_data.js';
 import { MAXPCHARS, S_darkroom, S_room } from './symbols.js';
 import {
+    ALTAR, AM_SHRINE, F_LOOTED, F_WARNED, S_LDWASHER, S_LPUDDING, S_LRING, T_LOOTED,
+    TREE_LOOTED, TREE_SWARM,
     A_CHA, A_DEX, In_endgame, In_sokoban, MGIVENNAME, ONAME, has_mgivenname,
     has_oname,
 } from './const.js';
@@ -87,7 +88,9 @@ import { add_to_migration, bless, curse, isContainer, mksobj, uncurse, weight } 
 import { christen_monst, oname } from './do_name.js';
 import { createSpecialLevelApi, create_des_coder, sp_lev_frame } from './sp_lev.js';
 import { displayTtyMenuTextWindow } from './tty_menu.js';
-import { dunlevs_in_dungeon, find_level, ledger_no, u_on_newpos } from './dungeon.js';
+import {
+    dunlevs_in_dungeon, find_level, ledger_no, ledger_to_dlev, ledger_to_dnum, u_on_newpos,
+} from './dungeon.js';
 import { enexto } from './teleport.js';
 import { impossible } from './pline.js';
 import { liquid_flow } from './dig.js';
@@ -190,10 +193,41 @@ export function object_view(obj, state = game) {
 }
 
 // The module artifact id of `obj`, or null for a native artifact or none.
-function extension_artifact_of(obj, state) {
+export function extension_artifact_of(obj, state = game) {
     for (const [id, artifact] of extension_runtime(state)?.types?.artifacts ?? [])
         if (obj.oartifact && artifact.index === obj.oartifact) return id;
     return null;
+}
+
+// API.md, `level.stashState`: the end-of-game stashes. Each branch level
+// with a stashState key designates, while that key holds a positive safe
+// integer oid, the uncarried container of that oid lying on that level's
+// floor or buried there (the current level or a level kept in memory), or
+// on migrating_objs. Anything else resolves to no stash. No module code
+// runs and nothing is drawn.
+export function extension_stashes(state = game) {
+    const branch = extension_runtime(state)?.branch;
+    if (!branch) return [];
+    const moduleState = state.extensions.moduleState[branch.module.id] ?? {};
+    const levels = [[state.level, state.u.uz]];
+    for (const [ledger, saved] of Object.entries(state._savedLevels ?? {})) {
+        const n = Number(ledger);
+        levels.push([saved.level, { dnum: ledger_to_dnum(n, state), dlevel: ledger_to_dlev(n, state) }]);
+    }
+    const stashes = [];
+    for (const { id, stashState } of branch.namespace.definition.levels) {
+        const oid = stashState && moduleState[stashState];
+        if (!Number.isSafeInteger(oid) || oid < 1) continue;
+        const lists = levels.filter(([, uz]) => extension_level_id(uz, state) === id)
+            .flatMap(([level]) => [level.objlist, level.buriedobjlist]);
+        lists.push(state.gm?.migrating_objs);
+        for (const list of lists) {
+            let box = list;
+            while (box && box.o_id !== oid) box = box.nobj;
+            if (box && isContainer(box)) { stashes.push(box); break; }
+        }
+    }
+    return stashes;
 }
 
 // API.md, `api.createObject`'s `artifact` and `api.consume`: an artifact
@@ -551,8 +585,17 @@ function getmap(state, x, y) {
     } else if (loc.typ === STAIRS || loc.typ === LADDER) {
         const stway = stairway_at(x, y, state);
         if (stway) flags.up = Boolean(stway.up);
-    } else if (loc.typ !== ROOM && loc.typ !== CORR && loc.typ !== STONE && !IS_WALL(loc.typ)) {
-        note_unported('nhlua.c nhl_getmap flags of altars, thrones, trees, fountains and sinks');
+    } else {
+        // nhlua.c nhl_getmap: the other terrains' bits of levl[x][y].flags
+        // (an altar's altarmask is the same field).
+        const bits = loc.flags ?? 0;
+        const named = {
+            [ALTAR]: { shrine: AM_SHRINE }, [THRONE]: { looted: T_LOOTED },
+            [TREE]: { looted: TREE_LOOTED, swarm: TREE_SWARM },
+            [FOUNTAIN]: { looted: F_LOOTED, warned: F_WARNED },
+            [SINK]: { pudding: S_LPUDDING, dishwasher: S_LDWASHER, ring: S_LRING },
+        }[loc.typ] ?? {};
+        for (const [name, bit] of Object.entries(named)) flags[name] = Boolean(bits & bit);
     }
     return {
         glyph: loc.remembered_glyph?.glyph ?? cmap_to_glyph(S_stone, state),
@@ -613,7 +656,12 @@ async function set_structure(state, x, y, kind) {
 // there, else the top floor object, as a glyph presentation; or null.
 function reflected_glyph(state, sx, sy) {
     const shown = (value) => (typeof value === 'number' ? map_glyphinfo(value, state) : value);
-    if (u_at(sx, sy, state)) return shown(hero_glyph_info(state));
+    // API.md, `reflect`: "Hallucination substitutes random monsters or
+    // objects from the display PRNG, the hero included": mon_to_glyph() and
+    // obj_to_glyph() draw them so, and the hero is drawn as a monster then.
+    if (u_at(sx, sy, state))
+        return shown(Hallucination(state.u) ? mon_to_glyph(state.youmonst, state)
+            : hero_glyph_info(state));
     const mon = m_at(sx, sy, state);
     if (mon) return shown(mon_to_glyph(mon, state));
     const top = state.level.objects[sx]?.[sy];
@@ -624,7 +672,6 @@ function reflected_glyph(state, sx, sy) {
 export function reflected_presentation(x, y, presentation, state = game) {
     const source = extension_runtime(state)?.reflections?.get(`${x},${y}`);
     if (!source) return presentation;
-    if (Hallucination(state.u)) note_unported('API.md api.map.reflect hallucinated reflection');
     return reflected_glyph(state, ...source) ?? presentation;
 }
 
@@ -947,7 +994,9 @@ async function reveal(state, x1, y1, x2, y2) {
             const boulder = sobj_at(BOULDER, x, y, state);
             if (boulder) map_object(boulder, 1, state);
         }
-    for (let trap = state.level.traps; trap; trap = trap.ntrap)
+    // level.traps is C's ftrap chain in order, as js/mklev.js premap_detect()
+    // walks it.
+    for (const trap of state.level.traps)
         if (trap.tx >= x1 && trap.tx <= x2 && trap.ty >= y1 && trap.ty <= y2) {
             trap.tseen = 1;
             map_trap(trap, 1, state);
@@ -1465,6 +1514,10 @@ function build_monster_type(state, module, spec) {
     state.mons.push(record);
     // mvitals: born and died 0, mvflags geno & G_NOCORPSE (API.md, "Never
     // random, never genocided, no bones").
+    // The native terminator's slot, NUMMONS, gets an empty row, so the
+    // table has no hole for a save's JSON to turn into null.
+    while (state.mvitals.length < record.pmidx)
+        state.mvitals.push({ born: 0, died: 0, seen_close: 0, mvflags: 0 });
     state.mvitals[record.pmidx] = { born: 0, died: 0, seen_close: 0,
         mvflags: record.geno & G_NOCORPSE };
     return record.pmidx;

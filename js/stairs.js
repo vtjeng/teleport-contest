@@ -4,6 +4,7 @@
 // stands for C's gs.stairs. Every lookup below walks that list, so the list is
 // the single owner of stairway state and nothing else may keep its own copy.
 
+import { dungeon_display_name } from './extensions.js';
 import {
     depth,
     dunlev,
@@ -14,7 +15,6 @@ import {
 } from './dungeon.js';
 import { game } from './gstate.js';
 import { strsubst } from './hacklib.js';
-import { dungeon_at } from './dungeon_table.js';
 
 // C ref: stairs.c stairway_add(). C also clears u_traversed here; the object
 // literal omits it, and js/mklev.js sets it on the D:1 upstairs exactly where
@@ -196,7 +196,8 @@ export function stairs_description(stway, stcase, state = game) {
     }
     // Known branch stairs; naming the destination level too would be verbose.
     return strsubst(
-        `branch ${stairs} ${updown} to ${dungeon_at(tolev.dnum, state).dname}`,
+        // API.md, "Branch name in game text": a stair's description.
+        `branch ${stairs} ${updown} to ${dungeon_display_name(tolev.dnum, state)}`,
         'The ',
         'the ',
     );

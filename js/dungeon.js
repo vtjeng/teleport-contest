@@ -13,7 +13,7 @@ import { isok } from './cmd_isok.js';
 import { rn2, rnd } from './rng.js';
 import { DUNGEON_DATA } from './dungeon_data.js';
 import {
-    dungeon_display_name, extension_branch_definition, extension_dungeon_data,
+    dungeon_display_name, extension_branch_definition, extension_dungeon_data, extension_level_solved,
     special_level_label,
 } from './extensions.js';
 import {
@@ -2013,9 +2013,10 @@ export function interest_mapseen(mptr, state = game) {
     }
 
     const inSokoban = mptr.lev?.dnum === state.sokoban_dnum;
+    const solved = extension_level_solved(mptr.lev, state) ?? flags.sokosolved;
     if (inSokoban
         && (state.u?.uz?.dnum === state.sokoban_dnum
-            || !flags.sokosolved)) {
+            || !solved)) {
         return true;
     }
 
@@ -2210,13 +2211,15 @@ export function* print_mapseen_steps(
     if (printdun) {
         let header;
         const reached = Math.trunc(dungeon.dunlev_ureached ?? 0);
+        // API.md, "`definition.displayName`": #overview's branch title.
+        const dname = dungeon_display_name(mptr.lev.dnum, state);
         if (reached === dungeon.entry_lev || in_endgame_level(mptr.lev, state)) {
-            header = `${dungeon.dname}:`;
+            header = `${dname}:`;
         } else if (yield* builds_up_steps(mptr.lev, state)) {
-            header = `${dungeon.dname}: levels ${depthstart
+            header = `${dname}: levels ${depthstart
                 + dungeon.entry_lev - 1} up to ${depthstart + reached - 1}`;
         } else {
-            header = `${dungeon.dname}: levels ${depthstart} to `
+            header = `${dname}: levels ${depthstart} to `
                 + `${depthstart + reached - 1}`;
         }
         items.push(add_menu_heading(header, state));
@@ -2228,7 +2231,8 @@ export function* print_mapseen_steps(
     let levelText = `${final !== -1 ? '   ' : ''}${levelName}:`;
     if (state.wizard) {
         const slev = Is_special(mptr.lev, state);
-        if (slev) levelText += ` [${slev.proto}]`;
+        // API.md, `level.displayName`: it labels a branch level here too.
+        if (slev) levelText += ` [${special_level_label(slev.proto, state)}]`;
     }
     if (mptr.custom) levelText += ` "${mptr.custom}"`;
     if (on_level(state.u?.uz, mptr.lev)) {
@@ -2290,7 +2294,8 @@ export function* print_mapseen_steps(
     let annotation = '';
     if (flags.oracle) annotation = '      Oracle of Delphi.';
     else if (in_sokoban_level(mptr.lev, state))
-        annotation = `      ${flags.sokosolved ? 'Solved' : 'Unsolved'}.`;
+        annotation = `      ${(extension_level_solved(mptr.lev, state) ?? flags.sokosolved)
+            ? 'Solved' : 'Unsolved'}.`;
     else if (flags.bigroom) annotation = '      A very big room.';
     else if (flags.roguelevel) annotation = '      A primitive area.';
     else if (on_level(mptr.lev, state.qstart_level)) {
@@ -2312,7 +2317,7 @@ export function* print_mapseen_steps(
 
     if (mptr.br) {
         let branchText = `      ${br_string2(mptr.br, state)} to `
-            + `${dungeon_at(mptr.br.end2.dnum, state).dname}`;
+            + `${dungeon_display_name(mptr.br.end2.dnum, state)}`;
         if (mptr.br.end1_up && !in_endgame_level(mptr.br.end2, state))
             branchText += `, level ${depth(mptr.br.end2, state)}`;
         appendInterest(items, `${branchText}.`);

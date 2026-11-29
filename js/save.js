@@ -668,6 +668,13 @@ function serializeGameState(state) {
         // C save.c:save_gamelog() serializes each gg.gamelog_line before
         // releasing the linked list. Preserve order, turn, flags, and text;
         // the restore path recreates the canonical in-memory list.
+        // phase2/extensions/API.md, "Loading" and "Persistence": the save
+        // names the modules enabled in the game, which a restore loads
+        // before it reads the rest, and keeps each one's api.state map.
+        extensions: {
+            enabled: [...(state.extensions?.enabled ?? [])],
+            moduleState: structuredClone(state.extensions?.moduleState ?? {}),
+        },
         gamelog: state.gamelog?.map((entry) => ({
             turn: entry.turn,
             flags: entry.flags,

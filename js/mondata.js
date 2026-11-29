@@ -5,6 +5,7 @@
 
 import {
     A_CHA,
+    ismnum,
     ALL_TRAPS,
     ACID_RES,
     ANTIMAGIC,
@@ -1474,7 +1475,7 @@ export function can_be_hatched(mnum, env = {}) {
 
     // These two exceptions do not consult mons[] or consume BREEDER_EGG.
     if (mnum === M.PM_KILLER_BEE || mnum === M.PM_GARGOYLE) return mnum;
-    if (mnum < M.LOW_PM || mnum >= M.NUMMONS) return M.NON_PM;
+    if (!ismnum(mnum, env.state ?? game)) return M.NON_PM;
 
     const monster = initializedMonster(env.state ?? game, mnum,
         'can_be_hatched');
@@ -1496,7 +1497,7 @@ export function dead_species(m_idx, egg = false, env = {}) {
     m_idx = monsterIndexOrNonPm(m_idx);
     // Generic and malformed species are not viable; this also avoids looking
     // through mvitals with the NON_PM sentinel used by generic eggs.
-    if (m_idx < M.LOW_PM || m_idx >= M.NUMMONS) return true;
+    if (!ismnum(m_idx, env.state ?? game)) return true;
 
     const state = env.state ?? game;
     const mvitals = state?.svm?.mvitals;

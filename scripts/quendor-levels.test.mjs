@@ -83,6 +83,23 @@ test('quarry: resting beside the seam finds the passage', () => play('quarry', a
     assert.equal(g.game.level.at(41, 19).typ, DOOR);
 }));
 
+// quarry.mjs mapHall reveals the hall when the hero first sees it from
+// inside; API.md, api.map.reveal: every trap in the rectangle becomes seen
+// and is mapped, here the lane x = 53..69 on y = 8 (holes and a rolling
+// boulder trap at (54, 8), built unseen).
+test('quarry: mapping the hall shows its lane traps', () => play('quarry', async (g) => {
+    const { t_at } = await import('../js/trap.js');
+    await g.place(58, 10);
+    await g.keys('s');
+    await g.settle();
+    assert.equal(g.state.puzzle_hall_mapped, true);
+    for (let x = 53; x <= 69; x++) {
+        const trap = t_at(x, 8, g.game);
+        if (trap) assert.equal(trap.tseen, 1, `trap at (${x}, 8)`);
+    }
+    assert.ok(t_at(54, 8, g.game), 'the rolling boulder trap');
+}));
+
 // ── Level 3, Flood Control Dam #3 (levels/reservoir.mjs, raft.mjs) ──
 
 // The console's six buttons are (36..41, 18); the yellow one powers it.
@@ -317,6 +334,76 @@ test('mirror box: a Guardian keeps a stony silence', boxPlay(async (g) => {
     assert.match(g.messages(), /The stone Guardian maintains a stony silence\./);
 }));
 
+// API.md, "Loading": a game saved with S and resumed in a new launch on
+// the same storage loads its modules before it reads the save; the
+// Guardians keep their module type and the module its state and hooks.
+// API.md, permuteRectangles: traps move with their launch points
+// (teledest/launch endpoints), and a permutation that would split a trap
+// from them is refused (split_trap), which mirror.mjs reports as "The box
+// will not budge." A wizard wish makes a rolling boulder trap where the
+// hero stands, with random launch points; this seed's are (30, 15) and
+// (30, 3) outside the box from (30, 9), and (21, 9) and (25, 9) inside it
+// from (23, 9). The forward lever is (21, 11), pulled from (22, 11).
+async function trapThenPull(g, x, y) {
+    await g.place(x, y);
+    await g.keys('\x17rolling boulder trap\r');
+    await g.settle();
+    await g.place(22, 11);
+    g.messages();
+    await g.keys('hy');
+    await g.settle();
+    return g.game.level.traps.find((t) => t.launch2);
+}
+
+test('mirror box: a trap split from its launch points stops the box', boxPlay(async (g) => {
+    const trap = await trapThenPull(g, 30, 9);
+    assert.match(g.messages(), /The box will not budge\./);
+    assert.equal(g.state.box_slot, 1);
+    assert.deepEqual([trap.tx, trap.ty], [30, 9]);
+}));
+
+test('mirror box: a trap inside the box moves with its launch points', boxPlay(async (g) => {
+    const trap = await trapThenPull(g, 23, 9);
+    assert.equal(g.state.box_slot, 2);
+    // Slot 2 is seven columns east.
+    assert.deepEqual([trap.tx, trap.ty, trap.launch.x, trap.launch2.x], [30, 9, 28, 32]);
+}));
+
+// API.md, `reflect`: hallucination substitutes random monsters from the
+// display PRNG for what a mirror reflects, the hero included. With
+// mirror_b at 2 the hero on (29, 10) is reflected on (23, 10)
+// (the survey's .cache/quendor-survey/mirror/halluc.mjs).
+test('mirror box: a hallucinating hero\'s reflection is a random monster', boxPlay(async (g) => {
+    g.state.mirror_a = 4;
+    g.state.mirror_b = 2;
+    await g.keys('\x17potion of hallucination\r');
+    await g.settle();
+    await g.keys('qe');
+    await g.settle();
+    await g.place(29, 10);
+    await g.keys('s');
+    await g.settle();
+    const cell = g.last.screen.cells[10 + 1][23 - 1];
+    assert.notEqual(cell.ch, '@');
+}));
+
+test('mirror box: a saved and resumed game keeps Quendor', boxPlay(async (g) => {
+    const state = JSON.stringify(g.state);
+    await g.saveAndResume();
+    assert.equal(g.error, null, g.error?.stack);
+    assert.equal(JSON.stringify(g.state), state);
+    // mvitals has a row at every index, the native terminator's included,
+    // so the save's JSON left no null for list_vanquished() to read.
+    assert.ok(Array.from(g.game.mvitals, Boolean).every(Boolean));
+    const [guardian] = guardians(g);
+    assert.ok(guardian, 'the Guardians are module monsters again');
+    g.messages();
+    await g.place(guardian.mx - 1, guardian.my);
+    await g.keys('#chat\rl');
+    await g.settle();
+    assert.match(g.messages(), /The stone Guardian maintains a stony silence\./);
+}));
+
 test('colossal cave: reading the visitor\'s guide shows its passage', () => play('colossal-cave', async (g) => {
     await g.place(5, 9);
     await g.keys(',');
@@ -326,6 +413,76 @@ test('colossal cave: reading the visitor\'s guide shows its passage', () => play
     assert.match(g.screenText(), /A VISITOR'S GUIDE TO THE COLOSSAL CAVE\s*\n\s*and Other Wonders of Quendor/);
     await g.keys('\x1b');
     await g.settle();
+}));
+
+// ── Level 4, the Twisty Passages (levels/sliding_maze.mjs, troll_room.mjs) ──
+
+// A room's center control is (x + 4, y + 2) from its top left corner;
+// (x + 4, y + 3) is the floor below it. Stepping on the center queues the
+// shuffle that end_turn runs (sliding_maze.mjs onStep, onTurn).
+const mazeRooms = (g) => g.game.level.rooms.slice(0, g.game.level.nroom);
+
+test('maze: stepping on a center control slides the rooms, their rooms and the hero', () => play('twisty-maze', async (g) => {
+    const [id, start] = Object.entries(g.state.maze_room_positions)[0];
+    const roomOf = (x, y) => mazeRooms(g).find((r) => r.lx <= x && x <= r.hx && r.ly <= y && y <= r.hy);
+    const before = roomOf(start.x + 2, start.y + 1);
+    assert.ok(before, 'each maze room is a NetHack room (troll_room.mjs h.lit, irregular)');
+    await g.place(start.x + 4, start.y + 3);
+    await g.keys('k');
+    // The room's own line waits at --More-- before the frames (API.md,
+    // "Drawing the frames"); the key that dismisses it shows them.
+    const frames = [];
+    for (let i = 0; i < 5 && /--More--/.test(g.top); i++) {
+        await g.keys('\r');
+        frames.push(g.last.animationFrames.length);
+    }
+    // sliding_maze.mjs SHUFFLE_FRAMES: five eased frames.
+    assert.ok(frames.includes(5), `frames per key: ${frames}`);
+    await g.settle();
+    assert.equal(g.state.maze.shuffles, 1);
+    const now = g.state.maze_room_positions[id];
+    assert.notDeepEqual(now, start);
+    // The hero rode the room: still on its center control.
+    assert.deepEqual(g.hero, { x: now.x + 4, y: now.y + 2 });
+    // API.md, permuteRectangles: rooms move with their rectangle.
+    assert.equal(before.lx, now.x + 1);
+    assert.equal(before.ly, now.y + 1);
+    assert.equal(g.game.level.at(now.x + 2, now.y + 1).roomno - 3, mazeRooms(g).indexOf(before));
+}));
+
+test('maze: the terminal pad leads to the troll room, its chute to the quarry', () => play('twisty-maze', async (g) => {
+    const { terminal } = g.state.maze;
+    const room = g.state.maze_room_positions[terminal.room];
+    // maze_logic.mjs PAD: a pad's offset in its room; step on it from the
+    // square inside the room beside it.
+    const pad = { nw: [1, 1], ne: [7, 1], sw: [1, 3], se: [7, 3] }[terminal.corner];
+    const west = pad[0] === 1;
+    await g.place(room.x + pad[0] + (west ? 1 : -1), room.y + pad[1]);
+    await g.keys(west ? 'h' : 'l');
+    await g.settle();
+    // troll_room.mjs: the arrival square beside the return pad, and Zork's line.
+    assert.deepEqual(g.hero, { x: 6, y: 10 });
+    assert.match(g.messages(), /A nasty-looking troll, brandishing a bloody axe, blocks all passages out of/);
+    assert.equal(g.state.maze_complete, true);
+    // The chute (2, 12) lands on the quarry's (59, 3).
+    await g.place(3, 12);
+    await g.keys('h');
+    await g.settle();
+    assert.match(g.messages(), /You slide down a long sooty coal chute!/);
+    assert.deepEqual(g.hero, { x: 59, y: 3 });
+}));
+
+// ── The branch's name in game text (API.md, "Branch name in game text") ──
+
+test('branch name: ^X and #overview call the branch Quendor', () => play('quarry', async (g) => {
+    await g.keys('\x18');
+    assert.match(g.screenText(), /You are in Quendor, on level 8\./);
+    await g.keys('\x1b\x1b\x1b');
+    await g.settle();
+    await g.keys('\x0f');
+    // The quarry is the branch's second level, at depth 8.
+    assert.match(g.screenText(), /Quendor: levels 9 up to 8/);
+    assert.doesNotMatch(g.screenText(), /Sokoban/);
 }));
 
 // API.md, the object type fields: a module object "is drawn with the
@@ -360,6 +517,40 @@ test('white house: the ajar window opens with its own words', () => play('white-
     assert.deepEqual(g.game.level.mapDescriptions['52,10'], { text: 'an open window' });
 }));
 
+// API.md, door_message: a ray's door line (zap.c zap_over_floor) is
+// asked of the hook, and white_house.mjs onDoorMessage rewords it.
+test('white house: a fire ray burns the ajar window in its own words', () => play('white-house', async (g) => {
+    await g.place(54, 10);
+    // The wish gives a wand as item e; zap it west at the window (52, 10).
+    await g.keys('\x17wand of fire\r');
+    await g.settle();
+    g.messages();
+    await g.keys('zeh');
+    await g.settle();
+    assert.match(g.messages(), /The window is consumed in flames!/);
+}));
+
+// API.md, `level.stashState`: the trophy case, once looted at home
+// (white_house.mjs records its oid as trophy_case), is a stash: the
+// possessions disclosure lists its contents after the inventory's.
+test('white house: the trophy case\'s contents are disclosed at the end', () => play('white-house', async (g) => {
+    g.state.thief_stage = 'absent';
+    await g.keys('\x17leaflet\r');
+    await g.settle();
+    await g.place(36, 13);
+    // #loot, i (put in), e (spellbooks), e (the leaflet).
+    await g.keys('#loot\rie\re\r');
+    await g.settle();
+    assert.equal(typeof g.state.trophy_case, 'number');
+    await g.keys('#quit\ry');
+    let seen = '';
+    for (let i = 0; i < 25 && !g.ended; i++) {
+        seen += `${g.screenText()}\n`;
+        await g.keys(/Dump core/.test(g.screenText()) ? 'n' : /\[ynq\]/.test(g.screenText()) ? 'y' : '\r');
+    }
+    assert.match(seen, /Contents of the trophy case:[\s\S]*an uncursed leaflet/);
+}));
+
 test('white house: the mailbox is a fixture', () => play('white-house', async (g) => {
     await g.place(16, 9);
     await g.keys(',');
@@ -367,6 +558,32 @@ test('white house: the mailbox is a fixture', () => play('white-house', async (g
     // content `fixed`: lift_object() refuses it with Zork's line.
     assert.match(g.messages(), /It is securely anchored\./);
     assert.ok(OBJECTS_AT(g, 16, 9).some((o) => g.game.objects[o.otyp].mod_id === 'quendor:mailbox'));
+}));
+
+// API.md, `content.artifacts`: a blunt #force breaks the egg's lock but never
+// destroys it, though the !rn2(3) is drawn. On Dlvl 1 of this seed, three
+// waits before forcing bring the success where that draw is 0.
+test('egg: a blunt #force breaks the egg artifact open, never destroys it', () => play(null, async (g) => {
+    g.state.thief_stage = 'absent';
+    await g.keys('\x17locked The Jewel-Encrusted Egg\r');
+    await g.settle();
+    await g.keys('de');
+    await g.settle();
+    for (let i = 0; i < 3; i++) await g.keys('ms');
+    await g.settle();
+    g.messages();
+    await g.keys('#force\ry');
+    let shown = '';
+    for (let i = 0; i < 60 && !/forcing the lock/.test(shown); i++) {
+        await g.keys(/--More--/.test(g.top) ? '\r' : 'ms');
+        shown += g.messages();
+    }
+    await g.settle();
+    shown += g.messages();
+    assert.match(shown, /You succeed in forcing the lock\./);
+    assert.doesNotMatch(shown, /totally destroyed/);
+    const egg = OBJECTS_AT(g, g.hero.x, g.hero.y).find((o) => o.oartifact);
+    assert.equal(egg?.obroken, 1);
 }));
 
 test('egg: applying or invoking the locked egg does nothing for the hero', () => play('twisty-maze', async (g) => {
@@ -443,4 +660,56 @@ test('grue: its corpse is named and eaten as a gremlin-like corpse', () => play(
     const lines = g.messages();
     assert.match(lines, /There is a grue corpse here; eat it\?/);
     assert.doesNotMatch(lines, /Program in disorder/);
+}));
+
+// API.md, "`definition.displayName` and `level.completionState`" and
+// `level.displayName`: #overview reads each level's completionState and
+// labels it by its displayName (white-house's is "house").
+test('overview: a branch level is solved by its completionState and labelled by its displayName', () => play('white-house', async (g) => {
+    await g.keys('\x0f');
+    assert.match(g.screenText(), /Level 5: \[house\] <- You are here\./);
+    assert.match(g.screenText(), / Unsolved\./);
+    await g.keys('\x1b');
+    await g.settle();
+    g.state.egg_recovered = true;
+    await g.keys('\x0f');
+    assert.match(g.screenText(), / Solved\./);
+    assert.doesNotMatch(g.screenText(), /Unsolved/);
+}));
+
+// ── Wizard mode (API.md, "Never random, never genocided, no bones") ──
+
+test('wizard ^G makes a module monster by its name', () => play('quarry', async (g) => {
+    await g.keys('\x07grue\r');
+    await g.settle();
+    assert.match(g.messages(), /A grue appears next to you\./);
+    let grue = null;
+    for (let m = g.game.level.monlist; m; m = m.nmon) if (m.data.mod_id === 'quendor:grue') grue = m;
+    assert.ok(grue);
+}));
+
+test('a wish names a module object type by its name', () => play('quarry', async (g) => {
+    await g.keys('\x17leaflet\r');
+    await g.settle();
+    assert.match(g.messages(), /e - a leaflet\./);
+}));
+
+// ── The host's map record (js/extension_api.js getmap) ──
+
+// nhlua.c nhl_getmap: each terrain's flag bits, read from levl[x][y].flags.
+// The square (2, 2) is rebuilt as each terrain in turn; the bit values are
+// rm.h's (AM_SHRINE 8, T_LOOTED 1, TREE_LOOTED 1, TREE_SWARM 2, F_LOOTED 1,
+// F_WARNED 2, S_LPUDDING 1, S_LDWASHER 2, S_LRING 4).
+test('api.map.getmap: the flags of altars, thrones, trees, fountains and sinks', () => play('quarry', async (g) => {
+    const { ALTAR, THRONE, TREE, FOUNTAIN, SINK } = await import('../js/const.js');
+    const api = g.game.extensionRuntime.installed[0].api;
+    const loc = g.game.level.at(2, 2);
+    const saved = { typ: loc.typ, flags: loc.flags };
+    const flagsOf = (typ, bits) => { loc.typ = typ; loc.flags = bits; return api.map.getmap(2, 2).flags; };
+    assert.deepEqual(flagsOf(ALTAR, 8 | 1), { shrine: true }); // a lawful shrine
+    assert.deepEqual(flagsOf(THRONE, 1), { looted: true });
+    assert.deepEqual(flagsOf(TREE, 2), { looted: false, swarm: true });
+    assert.deepEqual(flagsOf(FOUNTAIN, 1 | 2), { looted: true, warned: true });
+    assert.deepEqual(flagsOf(SINK, 4), { pudding: false, dishwasher: false, ring: true });
+    Object.assign(loc, saved);
 }));

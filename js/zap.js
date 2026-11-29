@@ -784,7 +784,7 @@ import { boxlock, doorlock, picking_at, reset_pick } from './lock.js';
 import { breaks, breakobj, hero_breaks, mhurtle } from './dothrow.js';
 import { canseemon, canspotmon } from './display.js';
 import { setuwep } from './wield.js';
-import { magic_kind, monster_attack_allowed, ray_kind } from './extension_api.js';
+import { door_line, magic_kind, monster_attack_allowed, ray_kind } from './extension_api.js';
 import {
     Acid_resistance, Antimagic, BInvis, Blind, Cold_resistance, Deaf,
     Disint_resistance, Drain_resistance, EInvis, Fire_resistance, Fumbling,
@@ -4514,7 +4514,9 @@ export async function zap_map(
             recalc_block_point(x, y, state);
             await newsym_async(x, y);
             if (cansee(x, y, state)) {
-                await ttyPline('Probing reveals a secret door.', state, rawEnv);
+                // API.md, door_message: probing (zap.c:3779).
+                await ttyPline(await door_line(x, y, 'revealed', 'magic',
+                    'Probing reveals a secret door.', state), state, rawEnv);
                 learnIt = true;
             } else if (Is_rogue_level(state.u.uz, state)) {
                 await draft_message(false, {
@@ -5964,18 +5966,26 @@ export async function zap_over_floor(
         let seeText = null;
         let senseText = null;
         let hearText = null;
+        // API.md, door_message: each line below is asked of the hook
+        // (zap.c:5451, 5503-5508, 5522), with what happened to the door.
+        let action = 'absorbed';
+        const say = async (text) => message(await door_line(x, y, action, 'magic', text, state),
+            state, env);
         switch (damgtype) {
         case ZT_FIRE:
+            action = 'burned';
             newDoormask = D_NODOOR;
             seeText = 'The door is consumed in flames!';
             senseText = 'You smell smoke.';
             break;
         case ZT_COLD:
+            action = 'shattered';
             newDoormask = D_NODOOR;
             seeText = 'The door freezes and shatters!';
             hearText = 'a deep cracking sound.';
             break;
         case ZT_LIGHTNING:
+            action = 'splintered';
             newDoormask = D_BROKEN;
             seeText = 'The door splinters!';
             hearText = 'crackling.';
@@ -5983,6 +5993,7 @@ export async function zap_over_floor(
         case ZT_DEATH:
             /* death spells/wands don't disintegrate; C jumps to def_case */
             if (Math.abs(type) === 20 + ZT_DEATH) {
+                action = 'disintegrated';
                 newDoormask = D_NODOOR;
                 seeText = 'The door disintegrates!';
                 hearText = 'crashing wood.';
@@ -5992,17 +6003,15 @@ export async function zap_over_floor(
         default:
             if (exploding_wand_typ > 0
                 && exploding_wand_typ === WAN_STRIKING) {
+                action = 'crashed_open';
                 newDoormask = D_BROKEN;
                 seeText = 'The door crashes open!';
                 senseText = 'You feel a burst of cool air.';
             } else if (seeIt) {
-                await message(
-                    exploding_wand_typ ? 'The door remains intact.'
-                        : `The door absorbs ${yourzap ? 'your' : 'the'} ${zapverb}!`,
-                    state, env,
-                );
+                await say(exploding_wand_typ ? 'The door remains intact.'
+                    : `The door absorbs ${yourzap ? 'your' : 'the'} ${zapverb}!`);
             } else {
-                await message(youFeel('vibrations.', state), state, env);
+                await say(youFeel('vibrations.', state));
             }
             break;
         }
@@ -6016,13 +6025,13 @@ export async function zap_over_floor(
             lev.flags = newDoormask;
             recalc_block_point(x, y, state);
             if (seeIt) {
-                await message(seeText, state, env);
+                await say(seeText);
                 await printQueued(redrawAt(x, y, state));
             } else if (senseText) {
-                await message(senseText, state, env);
+                await say(senseText);
             } else if (hearText) {
                 const heard = youHear(hearText, state);
-                if (heard) await message(heard, state, env);
+                if (heard) await say(heard);
             }
             if (picking_at(x, y, state)) {
                 await stop_occupation(state, { message: ttyPline });

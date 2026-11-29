@@ -3118,17 +3118,18 @@ export function helpless(mon) {
 // generated data (u.ulycn, corpsenm, cham), and an index at or past NUMMONS
 // answers TRUE without the upper test and then indexes past the end of
 // state.mons.
-// Copies: monst.h ismnum() is also ported as eat.js ismnum(). A change to it
-// must reach every copy.
-export function ismnum(pm) {
-    return Number.isInteger(pm) && pm >= LOW_PM && pm < NUMMONS;
-}
-
-// ismnum() that also accepts a monster type an extension module added after
-// the native table's terminator (phase2/extensions/API.md, "Where types
-// go"), for the checks a module monster's corpse reaches.
-export function ismnum_or_module(pm, state) {
-    return ismnum(pm) || (Number.isInteger(pm) && Boolean(state?.mons?.[pm]?.mod_id));
+//
+// It also accepts a monster type an extension module added after the native
+// table's terminator (phase2/extensions/API.md, "Where types go": monsters
+// are numbered from NUMMONS), so every validity test on a monster index (a
+// corpse's, statue's, egg's or tin's corpsenm, a monster's own species)
+// admits a module species. Testing an index against NUMMONS directly would
+// reject one; scripts/monster-index-range.test.mjs fails if such a test
+// returns. Loops over the native table (random generation, genocide, name
+// lookup) still stop at NUMMONS, as C's do.
+export function ismnum(pm, state = game) {
+    return Number.isInteger(pm) && pm >= LOW_PM
+        && (pm < NUMMONS || Boolean(state?.mons?.[pm]?.mod_id));
 }
 
 // ── Level classification predicates (C: dungeon.h macros) ──
