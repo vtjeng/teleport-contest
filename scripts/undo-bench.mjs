@@ -44,6 +44,13 @@ function summary(values) {
     return { n: s.length, p50: quantile(s, 0.5), p95: quantile(s, 0.95), max: s.at(-1) };
 }
 
+// This process's CPU time in ms: on a loaded machine it moves far less
+// than wall time, which counts the time other processes hold the core.
+function cpuMs() {
+    const u = process.cpuUsage();
+    return (u.user + u.system) / 1000;
+}
+
 function memory() {
     globalThis.gc?.();
     globalThis.gc?.();
@@ -65,10 +72,12 @@ async function runOne() {
             : new VersionedHistory({ skipParkedLevels: design !== 'versioned-noskip' });
     const limit = fill;
     const captureMs = [];
+    const captureCpu = [];
     const ids = [];
     const capture = () => {
         if (!history) return;
         const t = performance.now();
+        const c = cpuMs();
         if (history instanceof FullHistory) {
             ids.push(history.capture());
             while (history.snaps.length > limit) { history.dropOldest(); ids.shift(); }
@@ -78,6 +87,7 @@ async function runOne() {
             while (ids.length > limit) ids.shift();
         }
         captureMs.push(performance.now() - t);
+        captureCpu.push(cpuMs() - c);
     };
 
     const d = new Driver(seg);
@@ -103,6 +113,7 @@ async function runOne() {
     if (history instanceof VersionedHistory) objects = history.lastWalked;
     for (let i = 0; i < warmup; i++) { await d.step(CTRL_R); capture(); }
     captureMs.length = 0;
+    captureCpu.length = 0;
 
     // Fill: history grows from here; the judge measures RSS growth from
     // before these moves.
@@ -116,16 +127,21 @@ async function runOne() {
     }
     const afterFill = memory();
     const fillCaptureMs = captureMs.splice(0);
+    const fillCaptureCpu = captureCpu.splice(0);
 
     // Timed ^R steps with history on.
     const stepMs = [];
+    const stepCpu = [];
     for (let i = 0; i < samples; i++) {
         const t = performance.now();
+        const c = cpuMs();
         await d.step(CTRL_R);
         capture();
         stepMs.push(performance.now() - t);
+        stepCpu.push(cpuMs() - c);
     }
     const sampleCaptureMs = captureMs.splice(0);
+    const sampleCaptureCpu = captureCpu.splice(0);
 
     // Counted undo to the oldest kept boundary, then redo back to the tip,
     // and the same for 1 and 100 moves.
@@ -135,17 +151,20 @@ async function runOne() {
             if (n >= ids.length) continue;
             const undo = [];
             const redo = [];
+            const undoCpu = [];
             for (let r = 0; r < 10; r++) {
                 const tip = ids.at(-1);
                 const target = ids.at(-1 - n);
                 let t = performance.now();
+                const c = cpuMs();
                 history.restore(target);
                 undo.push(performance.now() - t);
+                undoCpu.push(cpuMs() - c);
                 t = performance.now();
                 history.restore(tip);
                 redo.push(performance.now() - t);
             }
-            restore[n] = { undo: summary(undo), redo: summary(redo) };
+            restore[n] = { undo: summary(undo), undoCpu: summary(undoCpu), redo: summary(redo) };
         }
     }
 
@@ -196,7 +215,9 @@ async function runOne() {
         design, session: file, boundary: boundaryTarget, turn: game.moves, objects,
         fill, samples,
         fillStep: summary(fillStepMs), fillCapture: summary(fillCaptureMs),
-        step: summary(stepMs), capture: summary(sampleCaptureMs),
+        fillCaptureCpu: summary(fillCaptureCpu),
+        step: summary(stepMs), stepCpu: summary(stepCpu),
+        capture: summary(sampleCaptureMs), captureCpu: summary(sampleCaptureCpu),
         ordinary: summary(ordinaryMs), levelChange: summary(levelChangeMs),
         restore,
         memory: {
@@ -226,8 +247,13 @@ function runAll(repeats) {
                 '--expose-gc', '--max-old-space-size=768', SCRIPT, '--design', design, ...extra,
             ], { encoding: 'utf8', maxBuffer: 1 << 26 });
             if (child.status !== 0) {
-                console.error(child.stderr);
-                throw new Error(`${design} run failed`);
+                // A design that runs out of the judge's 768 MiB heap is a
+                // result, not a harness error.
+                const reason = /heap out of memory/.test(child.stderr) ? 'heap out of memory'
+                    : child.stderr.trim().split('\n').slice(-3).join(' | ');
+                results.push({ design, failed: reason, load });
+                console.error(`run ${r + 1} ${design}: FAILED ${reason}`);
+                continue;
             }
             const result = JSON.parse(child.stdout.trim().split('\n').at(-1));
             result.load = load;

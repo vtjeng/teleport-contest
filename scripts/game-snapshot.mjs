@@ -111,6 +111,12 @@ function kindOf(obj) {
     return kind;
 }
 
+// Frozen and not a Map or Set (freezing those leaves their entries
+// mutable): such an object cannot change, so it needs no versions.
+function immutable(obj, kind) {
+    return kind < 3 && Object.isFrozen(obj);
+}
+
 // A record: { kind, keys, vals }. keys only for kind 0; for a Map, vals
 // alternates key, value. A host field keeps its place in `keys` with the
 // value HOST, so that a restore keeps the key order without touching it.
@@ -278,7 +284,7 @@ export class FullHistory {
             const obj = stack.pop();
             if (records.has(obj) || frozen.has(obj)) continue;
             const kind = kindOf(obj);
-            if (Object.isFrozen(obj)) {
+            if (immutable(obj, kind)) {
                 frozen.add(obj);
                 forEachLiveChild(obj, kind, push);
                 continue;
@@ -347,77 +353,93 @@ export class VersionedHistory {
 
     get lastId() { return this.firstId + this.changed.length - 1; }
 
+    // The holder for `obj`, made on first sight. Holders are never deleted
+    // while the history lives: a kept record's `kids` may point at one.
+    holderOf(obj) {
+        let h = this.holders.get(obj);
+        if (!h) {
+            h = {
+                obj, seen: 0, mark: 0, ids: [], recs: [],
+                // A frozen object never changes: one record, kept for its
+                // children only and never listed as a version.
+                frozen: immutable(obj, kindOf(obj)) ? makeRecord(obj, kindOf(obj)) : null,
+            };
+            if (h.frozen) h.frozen.kids = this.kidsOf(h.frozen);
+            this.holders.set(obj, h);
+        }
+        return h;
+    }
+
+    // The holders of the objects a record refers to, resolved once per
+    // record: while an object matches its record, its children are the
+    // record's, so the walk follows these without looking anything up.
+    kidsOf(rec) {
+        const kids = [];
+        if (rec.kind === 2) return kids;
+        for (const v of rec.vals) if (v !== null && typeof v === 'object') kids.push(this.holderOf(v));
+        return kids;
+    }
+
     capture() {
         if (this.current !== this.lastId)
             throw new Error('capture() after an undo must follow truncate()');
         bindHosts();
         const id = this.lastId + 1;
         const epoch = ++this.epoch;
-        const holders = this.holders;
         const changed = [];
         const live = [];
         let reached = live;
-        const fresh = new Set(); // reached objects with no holder yet
         const stack = [];
         const parked = [];
         let walked = 0;
-        const push = (v) => {
-            const h = holders.get(v);
-            if (h) {
-                if (h.seen === epoch) return;
-                h.seen = epoch;
-            } else {
-                if (fresh.has(v)) return;
-                fresh.add(v);
-            }
-            stack.push(v, h);
-        };
         const savedLevels = game._savedLevels;
-        const pushChild = (v) => {
-            if (v !== null && typeof v === 'object') push(v);
+        const skipParked = this.skipParkedLevels;
+        const visit = (h) => {
+            if (h.seen === epoch) return;
+            h.seen = epoch;
+            stack.push(h);
         };
         const drain = () => {
             while (stack.length) {
-                let h = stack.pop();
-                const obj = stack.pop();
+                const h = stack.pop();
+                const obj = h.obj;
                 walked++;
-                const kind = kindOf(obj);
-                let rec;
-                if (h) {
-                    rec = h.recs[h.recs.length - 1];
-                    if (rec.kind !== kind || !matches(obj, rec)) {
-                        rec = makeRecord(obj, kind);
+                let rec = h.frozen;
+                if (!rec) {
+                    const n = h.recs.length;
+                    rec = n ? h.recs[n - 1] : null;
+                    if (!rec || rec.kind !== kindOf(obj) || !matches(obj, rec)) {
+                        rec = makeRecord(obj, kindOf(obj));
+                        rec.kids = this.kidsOf(rec);
                         h.ids.push(id);
                         h.recs.push(rec);
                         this.recordCount++;
                         changed.push(h);
                     }
-                } else if (Object.isFrozen(obj)) {
-                    forEachLiveChild(obj, kind, pushChild);
-                    continue;
-                } else {
-                    rec = makeRecord(obj, kind);
-                    h = { obj, seen: epoch, mark: 0, ids: [id], recs: [rec] };
-                    holders.set(obj, h);
-                    this.recordCount++;
-                    changed.push(h);
+                    reached.push(h);
                 }
-                reached.push(h);
-                if (obj === savedLevels && this.skipParkedLevels) {
+                const kids = rec.kids;
+                if (obj === savedLevels && skipParked) {
                     // Parked levels go last, so that an object one shares
                     // with the live game is reached through the live game.
-                    for (const v of rec.vals) if (v !== null && typeof v === 'object') parked.push(v);
+                    for (const k of kids) parked.push(k);
                     continue;
                 }
-                forEachChild(rec, push);
+                for (let i = 0; i < kids.length; i++) {
+                    const k = kids[i];
+                    if (k.seen !== epoch) { k.seen = epoch; stack.push(k); }
+                }
             }
         };
-        for (const r of snapshotRoots()) push(r);
+        for (const r of snapshotRoots()) visit(this.holderOf(r));
         drain();
-        for (const entry of parked) {
+        const present = new Set();
+        for (const k of parked) {
+            const entry = k.obj;
+            present.add(entry);
             if (this.parkedSeen.has(entry)) continue;
             reached = [];
-            push(entry);
+            visit(k);
             drain();
             this.parkedSeen.add(entry);
             this.entryHolders.set(entry, reached);
@@ -435,7 +457,6 @@ export class VersionedHistory {
                 }
             };
             for (const h of this.live[p]) drop(h);
-            const present = new Set(parked);
             for (const entry of this.entries[p]) {
                 if (present.has(entry)) continue;
                 for (const h of this.entryHolders.get(entry) ?? []) drop(h);
@@ -443,7 +464,7 @@ export class VersionedHistory {
         }
         this.changed.push(changed);
         this.live.push(live);
-        this.entries.push(parked);
+        this.entries.push([...present]);
         this.current = id;
         this.lastWalked = walked;
         return id;
@@ -489,7 +510,6 @@ export class VersionedHistory {
                     h.recs.pop();
                     this.recordCount--;
                 }
-                if (!h.ids.length) this.holders.delete(h.obj);
             }
         }
     }
@@ -538,9 +558,10 @@ export function parkedLevelDrift(history) {
         if (obj === null || typeof obj !== 'object' || seen.has(obj)) continue;
         seen.add(obj);
         const kind = kindOf(obj);
-        const frozen = Object.isFrozen(obj);
+        const frozen = immutable(obj, kind);
         const h = history.holders.get(obj);
         if (!frozen) {
+            if (h && !h.recs.length) { drift.push({ obj, why: 'never captured' }); forEachLiveChild(obj, kind, (v) => stack.push(v)); continue; }
             if (!h) drift.push({ obj, why: 'never captured' });
             else if (!matches(obj, h.recs[h.recs.length - 1])) drift.push({ obj, why: 'changed' });
         }
