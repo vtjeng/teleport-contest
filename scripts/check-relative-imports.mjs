@@ -101,6 +101,17 @@ export function isRelativeSpecifier(specifier) {
  * counts everything the scan looked at, so a scan that silently matched nothing
  * is visible in the summary line.
  */
+// The computed import() calls allowed, by file, with the number each holds.
+// The check fails when a listed file holds another number, in either
+// direction, so a new one has to be added here with its reason.
+export const COMPUTED_IMPORTS = Object.freeze({
+    // js/extensions.js import_module_tree(): an extension module's entry, a
+    // data: URL the host builds from the module's own files after checking
+    // that every import inside them stays in the module tree
+    // (phase2/extensions/API.md, "Module identity and loading").
+    'js/extensions.js': 1,
+});
+
 export async function checkFiles(files) {
     const problems = [];
     let specifiers = 0;
@@ -108,8 +119,13 @@ export async function checkFiles(files) {
     for (const file of files) {
         const source = await readFile(file, 'utf8');
         const label = displayPath(file);
+        let computedHere = 0;
         for (const { specifier, line, computed } of findSpecifiers(source)) {
             specifiers += 1;
+            if (computed && Object.hasOwn(COMPUTED_IMPORTS, label)) {
+                computedHere += 1;
+                continue;
+            }
             if (computed) {
                 problems.push(`${label}:${line}: import() with a computed `
                     + 'specifier cannot be checked, so it cannot be allowed');
@@ -119,6 +135,10 @@ export async function checkFiles(files) {
                 problems.push(`${label}:${line}: '${specifier}' is not a `
                     + "relative specifier; js/ must import only './' paths");
             }
+        }
+        if (Object.hasOwn(COMPUTED_IMPORTS, label) && computedHere !== COMPUTED_IMPORTS[label]) {
+            problems.push(`${label}: holds ${computedHere} computed import() calls, `
+                + `not the ${COMPUTED_IMPORTS[label]} COMPUTED_IMPORTS allows`);
         }
     }
     return { problems, specifiers };

@@ -15,7 +15,8 @@ import { rn2, rn2_on_display_rng } from './rng.js';
 import { ttyPline } from './tty_message.js';
 import { yn_function } from './cmd.js';
 import {
-    ExtensionModuleError, extension_level_id, extension_runtime, is_extension_hook,
+    ExtensionModuleError, HOOKS_WITH_CALL_SITES, extension_level_id, extension_runtime,
+    is_extension_hook,
 } from './extensions.js';
 import { note_unported } from './unported.js';
 import { COLOR_NAMES } from './color_data.js';
@@ -169,8 +170,9 @@ function extension_artifact_of(obj, state) {
 
 export function monster_view(mon, state = game) {
     const data = mon.data ?? state.mons[mon.mnum];
-    // pmnames[MALE] for a gendered species, else the neutral name.
-    const name = data.pmnames[1] ?? data.pmnames[0] ?? data.pmnames[2];
+    // pmnames[MALE] (index 0) for a gendered species, else the neutral
+    // name (index 2).
+    const name = data.pmnames[0] ?? data.pmnames[2];
     return {
         mid: mon.m_id,
         name,
@@ -533,11 +535,6 @@ async function unreflect(state, tx, ty) {
     return true;
 }
 
-// js/do.js goto_level() clears the overlays right after the level_leave
-// listeners.
-export function clear_reflections(state = game) {
-    extension_runtime(state)?.reflections?.clear();
-}
 
 // ── Building the api object ──
 
@@ -551,6 +548,7 @@ export function make_extension_api(state, installed) {
         on(event, callback) {
             if (!is_extension_hook(event)) throw new TypeError(`api.on: no hook named ${event}`);
             if (typeof callback !== 'function') throw new TypeError('api.on: the listener must be a function');
+            if (!HOOKS_WITH_CALL_SITES.has(event)) note_unported(`API.md hook ${event} (no call site)`);
             (runtime.listeners[event] ??= []).push(callback);
         },
         // API.md, "Core & Inventory Operations".
@@ -864,8 +862,8 @@ export function register_extension_content(state = game, installed = []) {
                     throw new ExtensionModuleError(module.id, `${spec.id}: object must be one of its own types`);
                 if (typeof spec.name !== 'string' || !/^[\x20-\x7e]{1,40}$/.test(spec.name) || spec.name.includes(':'))
                     throw new ExtensionModuleError(module.id, `${spec.id}: name must be 1 to 40 plain characters`);
-                // The artifact table entry itself (artilist) is not built
-                // yet: see the report in js/extensions.js's header.
+                // The artifact table entry itself (artilist, artiexist[])
+                // is not built yet; this records the declaration only.
                 note_unported('API.md content.artifacts artilist entry');
                 return { otyp, name: spec.name, cost: spec.cost ?? state.objects[otyp].oc_cost,
                     identified: Boolean(spec.identified) };

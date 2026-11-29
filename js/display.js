@@ -1021,7 +1021,12 @@ function withGlyphflags(presentation, glyphflags) {
     return presentation;
 }
 
+// An extension module's species has no glyphs of its own: it is drawn
+// with the glyph of the native type it is `like` (phase2/extensions/API.md,
+// `color`), whose index js/extension_api.js keeps as data.mod.like. Every
+// monster glyph is made here, so no module index reaches a glyph number.
 function genderedMonsterGlyph(mnum, female, maleOffset, femaleOffset) {
+    if (mnum >= NUMMONS) mnum = game.mons[mnum]?.mod?.like ?? mnum;
     return Number.isInteger(mnum)
         ? mnum + (female ? femaleOffset : maleOffset)
         : undefined;

@@ -703,7 +703,8 @@ export async function load_enabled_extensions(state = game, ids = null) {
 // level is made (a restored game, after it loads the modules).
 export async function build_extension_types(state = game) {
     const runtime = extension_runtime(state);
-    if (!runtime?.installed.length) return;
+    // Once per game: the types are appended to the game's own tables.
+    if (!runtime?.installed.length || runtime.types) return;
     const { register_extension_content } = await import('./extension_api.js');
     register_extension_content(state, runtime.installed);
 }
@@ -772,6 +773,13 @@ const HOOK_RULES = {
 export function is_extension_hook(event) {
     return Object.hasOwn(HOOK_RULES, event);
 }
+
+// The hooks whose call sites exist in js/ (an extension_hook() call at the
+// C function API.md names). A listener for any other hook is registered but
+// never called; api.on() records that gap with note_unported(). Add a hook
+// here in the change that adds its call site.
+export const HOOKS_WITH_CALL_SITES = new Set(['cmd_before', 'end_turn', 'hero_step',
+    'hero_bump', 'level_leave', 'level_travel']);
 
 // Whether any enabled module listens to `event`. A hook site tests this
 // first, so a game with no listener runs exactly as NetHack does.
@@ -887,4 +895,29 @@ export function dungeon_display_name(dnum, state = game) {
 export function special_level_label(proto, state = game) {
     const level = extension_branch_definition(state)?.levels.find((l) => l.id === proto);
     return level?.displayName ?? proto;
+}
+
+// API.md, `level.reflectionState`: the active level's reflection overlays
+// are display state (extensionRuntime.reflections, js/extension_api.js
+// api.map.reflect). goto_level() clears them after the level_leave
+// listeners; a restore rebuilds them from the module state.
+export function clear_extension_reflections(state = game) {
+    extension_runtime(state)?.reflections?.clear();
+}
+
+// For a restore (a save, a Livesnap import, an undo): rebuild the current
+// level's overlays from its reflectionState key, the
+// [sourceX, sourceY, targetX, targetY] tuples the module keeps, with no
+// module code run and no random number drawn. The screen redraw that
+// follows a restore draws them.
+export function restore_extension_reflections(state = game) {
+    const runtime = extension_runtime(state);
+    if (!runtime?.branch) return;
+    runtime.reflections = new Map();
+    const id = extension_level_id(state.u.uz, state);
+    const level = runtime.branch.namespace.definition.levels.find((l) => l.id === id);
+    const tuples = level?.reflectionState
+        ? state.extensions.moduleState[runtime.branch.module.id]?.[level.reflectionState] : null;
+    for (const [sx, sy, tx, ty] of Array.isArray(tuples) ? tuples : [])
+        runtime.reflections.set(`${tx},${ty}`, [sx, sy]);
 }

@@ -13,7 +13,8 @@ import { isok } from './cmd_isok.js';
 import { rn2, rnd } from './rng.js';
 import { DUNGEON_DATA } from './dungeon_data.js';
 import {
-    dungeon_display_name, extension_dungeon_data, special_level_label,
+    dungeon_display_name, extension_branch_definition, extension_dungeon_data,
+    special_level_label,
 } from './extensions.js';
 import {
     BRANCH_LIMIT,
@@ -2936,7 +2937,10 @@ export function fixup_level_locations(state, roleFilecode) {
         topology[`d_${target}`] = { dnum: 0, dlevel: 0 };
 
     for (const [name, target] of LEVEL_MAP) {
-        const special = find_level(name, state);
+        // An enabled Sokoban replacement's top level takes soko1's role as
+        // sokoend_level (phase2/extensions/API.md, "The rewritten entry").
+        const top = name === 'soko1' ? extension_branch_definition(state)?.levels.at(-1)?.id : null;
+        const special = find_level(top ?? name, state);
         if (!special)
             continue;
 
