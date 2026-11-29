@@ -30,6 +30,7 @@
 import { restore_extension_reflections } from './extensions.js';
 import { GameDisplay } from './game_display.js';
 import { game } from './gstate.js';
+import { lcase } from './hacklib.js';
 import { neverSettles } from './rng.js';
 import { Terminal } from './terminal.js';
 import { liveVisionBufferViews, transparencyIndexViews } from './vision.js';
@@ -646,9 +647,8 @@ export class UndoHistory {
             return null;
         }
         if (!state.iflags.undo) return s.current;
-        return request.kind === 'undo'
-            ? Math.max(s.firstId, s.current - request.count)
-            : Math.min(s.lastId, s.current + request.count);
+        const to = s.current + (request.kind === 'undo' ? -request.count : request.count);
+        return to < s.firstId ? s.firstId : to > s.lastId ? s.lastId : to;
     }
 
     // Put the game back at point `id`: first take back whatever happened
@@ -688,8 +688,8 @@ export async function requestHistory(request, state = game) {
 // Counts are recognized only while the undo option is on and a host keeps
 // history.
 export function historyCommand(line, state = game) {
-    const match = /^(undo|redo) (\d+)$/i.exec(line);
+    const match = /^(undo|redo) (\d+)$/.exec(lcase(line));
     if (!match || !state.iflags.undo || !state._undoHook) return null;
     const count = Number(match[2]);
-    return count >= 1 ? { kind: match[1].toLowerCase(), count } : null;
+    return count >= 1 ? { kind: match[1], count } : null;
 }
