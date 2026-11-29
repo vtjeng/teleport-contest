@@ -52,10 +52,6 @@ const LISTED_SITE = 'an internal-error report at a site that '
 // are not internal-error reports restate the comment at each call site.
 export const SKIPPED_CALL_REASONS = new Map([
     ['pline.c impossible', { count: 7, reason: LISTED_SITE }],
-    // js/extension_api.js getmap(): nhl_getmap()'s per-square flags for
-    // altars, thrones, trees, fountains and sinks; Quendor reads none of them.
-    ['nhlua.c nhl_getmap', { count: 1, reason: 'the getmap flags for altars, thrones, '
-        + 'trees, fountains and sinks are not built; the supplied Quendor module reads none' }],
     // js/extension_permute.js: a permuted rectangle that holds a split trap,
     // a teleport destination or launch point, or an ice-melt timer.
     ['API.md permuteRectangles', { count: 2, reason: 'moving split traps, teleport '

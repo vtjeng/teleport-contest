@@ -413,3 +413,23 @@ test('grue: its corpse is named and eaten as a gremlin-like corpse', () => play(
     assert.match(lines, /There is a grue corpse here; eat it\?/);
     assert.doesNotMatch(lines, /Program in disorder/);
 }));
+
+// ── The host's map record (js/extension_api.js getmap) ──
+
+// nhlua.c nhl_getmap: each terrain's flag bits, read from levl[x][y].flags.
+// The square (2, 2) is rebuilt as each terrain in turn; the bit values are
+// rm.h's (AM_SHRINE 8, T_LOOTED 1, TREE_LOOTED 1, TREE_SWARM 2, F_LOOTED 1,
+// F_WARNED 2, S_LPUDDING 1, S_LDWASHER 2, S_LRING 4).
+test('api.map.getmap: the flags of altars, thrones, trees, fountains and sinks', () => play('quarry', async (g) => {
+    const { ALTAR, THRONE, TREE, FOUNTAIN, SINK } = await import('../js/const.js');
+    const api = g.game.extensionRuntime.installed[0].api;
+    const loc = g.game.level.at(2, 2);
+    const saved = { typ: loc.typ, flags: loc.flags };
+    const flagsOf = (typ, bits) => { loc.typ = typ; loc.flags = bits; return api.map.getmap(2, 2).flags; };
+    assert.deepEqual(flagsOf(ALTAR, 8 | 1), { shrine: true }); // a lawful shrine
+    assert.deepEqual(flagsOf(THRONE, 1), { looted: true });
+    assert.deepEqual(flagsOf(TREE, 2), { looted: false, swarm: true });
+    assert.deepEqual(flagsOf(FOUNTAIN, 1 | 2), { looted: true, warned: true });
+    assert.deepEqual(flagsOf(SINK, 4), { pudding: false, dishwasher: false, ring: true });
+    Object.assign(loc, saved);
+}));

@@ -34,6 +34,8 @@ import { mstrength } from './mondata.js';
 import { DEFAULT_PRIMARY_SYMBOLS, SYMBOL_INDEX_BY_NAME, SYM_OFF_O } from './symbol_data.js';
 import { MAXPCHARS, S_darkroom, S_room } from './symbols.js';
 import {
+    ALTAR, AM_SHRINE, F_LOOTED, F_WARNED, S_LDWASHER, S_LPUDDING, S_LRING, T_LOOTED,
+    TREE_LOOTED, TREE_SWARM,
     A_CHA, A_DEX, In_endgame, In_sokoban, MGIVENNAME, ONAME, has_mgivenname,
     has_oname,
 } from './const.js';
@@ -551,8 +553,17 @@ function getmap(state, x, y) {
     } else if (loc.typ === STAIRS || loc.typ === LADDER) {
         const stway = stairway_at(x, y, state);
         if (stway) flags.up = Boolean(stway.up);
-    } else if (loc.typ !== ROOM && loc.typ !== CORR && loc.typ !== STONE && !IS_WALL(loc.typ)) {
-        note_unported('nhlua.c nhl_getmap flags of altars, thrones, trees, fountains and sinks');
+    } else {
+        // nhlua.c nhl_getmap: the other terrains' bits of levl[x][y].flags
+        // (an altar's altarmask is the same field).
+        const bits = loc.flags ?? 0;
+        const named = {
+            [ALTAR]: { shrine: AM_SHRINE }, [THRONE]: { looted: T_LOOTED },
+            [TREE]: { looted: TREE_LOOTED, swarm: TREE_SWARM },
+            [FOUNTAIN]: { looted: F_LOOTED, warned: F_WARNED },
+            [SINK]: { pudding: S_LPUDDING, dishwasher: S_LDWASHER, ring: S_LRING },
+        }[loc.typ] ?? {};
+        for (const [name, bit] of Object.entries(named)) flags[name] = Boolean(bits & bit);
     }
     return {
         glyph: loc.remembered_glyph?.glyph ?? cmap_to_glyph(S_stone, state),
