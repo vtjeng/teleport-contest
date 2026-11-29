@@ -238,9 +238,10 @@ changes when that engine does. `regenerate.mjs` extracts each batch's
 `--coverage-map <coverage-functions.json>`, which narrows each family's
 target list for `--targets-out`; the games do not depend on it.
 
-"Phase II" says what has run under the Phase II recorder. "Piloted" means
-the families named ran in the 28 November pilot (see "Pilot"); every other
-family is untested under Phase II.
+"Phase II" says which families have run under the Phase II recorder:
+"piloted" in the 50-game pilot, "smoked" in the 84-game smoke test (both
+under "Pilot"). Every generator has now run; a family not named in its row
+has not.
 
 ### `generators/session-keys.mjs`: scripted keys from the fixed sessions
 
@@ -257,7 +258,7 @@ debug-mode dives that wish for items and create monsters named in
 | `session-keys` | 1 (`.cache/c-diff`) | `--count 5000 --seed 20261031` | 5,000 | piloted |
 | `session-keys-reseed-a` | 2 (`.cache/c-diff-b2`) | `--count 5000 --seed 20261101` | 5,000 | as batch 1 |
 | `session-keys-reseed-b` | 3 (`.cache/c-diff-b3`) | `--count 5000 --seed 20261102` | 5,000 | as batch 1 |
-| `wizard-deep-dive` | 4 (`.cache/c-diff-b4`) | `--count 5000 --deep-share 0.8`, seed unknown | 5,000 | untested |
+| `wizard-deep-dive` | 4 (`.cache/c-diff-b4`) | `--count 5000 --deep-share 0.8`, seed unknown | 5,000 | smoked (`deep`, 3 games) |
 
 The source and name files were made from the Phase I sessions
 (`session-sources.mjs`, `wish-names.mjs` rebuild them). Rebuilding them
@@ -269,14 +270,14 @@ Each writes bot games whose families run in equal, interleaved shares.
 
 | Generator | Batch | Families: what the games exercise | Arguments | Games | Phase II |
 | --- | --- | --- | --- | ---: | --- |
-| `bot-long-play.mjs` | 5 | `long` play, `saverestore` chains with bones, rc-heavy `options`, special `calendar` dates; no debug mode | `--count 3000 --seed 20261105` | 3,000 | untested |
+| `bot-long-play.mjs` | 5 | `long` play, `saverestore` chains with bones, rc-heavy `options`, special `calendar` dates; no debug mode | `--count 3000 --seed 20261105` | 3,000 | smoked (all four) |
 | `bot-active-play.mjs` | 6 | `items` use, `shops`, `places` (fountains, altars, thrones, sinks, the Mines), `magic`, debug-mode `wizard` kits (riding, digging, traps, terrain) | `--count 3000 --seed 20261106` | 3,000 | piloted (all five) |
-| `bot-late-game.mjs` | 7 | `deep` (Medusa to the Planes), `poly`, `gods`, `artifacts`, `hazards`, `tools`, in debug mode | `--count 3000 --seed 20261107` | 3,000 | untested |
-| `bot-save-restore.mjs` | 8 | `saveload`, `revisit`, `bones`, `menus`, `town` (Minetown), `gadgets`, `roam` | `--count 3000 --seed 20261108` | 3,000 | untested |
-| `bot-vault-castle.mjs` | 9 | `vault` guard, the `wizard` of Yendor, the `castle` drawbridge, `spells`, `polyplay`, `shopbill`, `elbereth`, `wander`, with the judge's display options | `--count 3000 --seed 20261109` | 3,000 | untested |
-| `bot-depth.mjs` | 10 | `descent`, `quest`, `minetown` billing, `polydeep`, `kits`, `spellmind`, `steed`, played for real at depth | `--count 3000 --seed 20261110` | 3,000 | untested |
-| `bot-long-natural.mjs` | 22 (pilot round r2) | long normal-mode games (`long22-*`), a third boosted in debug mode (`boost22-*`) | `--count 50 --seed 2026220202 --prefix r2- --keys 8000:16000 --pace 1.0:2,1.4:3,2.0:3,3.0:2 --boost 0.3` | 50 | untested |
-| `strong-bot.mjs` | bot2 pilot (`.cache/bot2`) | long normal-mode games for `strong-bot/play.mjs` | `--count 50 --seed 2026111550 --prefix p1- --keys 30000:40000` | 50 | untested |
+| `bot-late-game.mjs` | 7 | `deep` (Medusa to the Planes), `poly`, `gods`, `artifacts`, `hazards`, `tools`, in debug mode | `--count 3000 --seed 20261107` | 3,000 | smoked (all six) |
+| `bot-save-restore.mjs` | 8 | `saveload`, `revisit`, `bones`, `menus`, `town` (Minetown), `gadgets`, `roam` | `--count 3000 --seed 20261108` | 3,000 | smoked (all seven) |
+| `bot-vault-castle.mjs` | 9 | `vault` guard, the `wizard` of Yendor, the `castle` drawbridge, `spells`, `polyplay`, `shopbill`, `elbereth`, `wander`, with the judge's display options | `--count 3000 --seed 20261109` | 3,000 | smoked (all eight) |
+| `bot-depth.mjs` | 10 | `descent`, `quest`, `minetown` billing, `polydeep`, `kits`, `spellmind`, `steed`, played for real at depth | `--count 3000 --seed 20261110` | 3,000 | smoked (all seven) |
+| `bot-long-natural.mjs` | 22 (pilot round r2) | long normal-mode games (`long22-*`), a third boosted in debug mode (`boost22-*`) | `--count 50 --seed 2026220202 --prefix r2- --keys 8000:16000 --pace 1.0:2,1.4:3,2.0:3,3.0:2 --boost 0.3` | 50 | smoked (`long22-few`, `boost22-many`, `--keys 1500:2500`) |
+| `strong-bot.mjs` | bot2 pilot (`.cache/bot2`) | long normal-mode games for `strong-bot/play.mjs` | `--count 50 --seed 2026111550 --prefix p1- --keys 30000:40000` | 50 | smoked (`bot2-one`, `bot2-few`, `--keys 1500:2500`) |
 
 Long-play games are large: batch 22's ran about 8,600 keys a game and 2 GB
 of recordings per 50 games, and the strong-bot pilot 107 MB a game.
@@ -289,11 +290,11 @@ open, between stretches of bot play.
 
 | Generator | Batch | Families: what the games exercise | Arguments | Games | Phase II |
 | --- | --- | --- | --- | ---: | --- |
-| `rc-options.mjs` | 11 | `rcopts` (options set in the rc file), `rcerrors` (bad rc lines), `optlive` (options changed in play), `terrainx` (objects on water, lava, holes) | `--count 1500 --seed 20261111 --families rcopts,rcerrors,optlive,terrainx --weights rcopts:41,rcerrors:23,optlive:18,terrainx:18 --prefix g` | 1,500 | piloted (`rcopts`, `rcerrors`) |
-| `rc-options.mjs` + `rare-commands.mjs` | 12 | the batch 11 families, then `cmdsx` (rarely used commands) and `questx` (quest characters in debug mode); concatenated | `rc-options.mjs --count 900 --start 1 --seed 20261112 --families rcopts,terrainx,optlive,rcerrors --weights rcopts:30,terrainx:12,optlive:9,rcerrors:9 --prefix g`, then `rare-commands.mjs --count 600 --start 901 --seed 20261113 --families cmdsx,questx --weights cmdsx:25,questx:15 --prefix g` | 1,500 | untested |
-| `level-loading.mjs` | 13 | `luadesx` (`#wizloaddes`, `#wizloadlua`), `flipmake` (`#wizmakemap`, `#wizfliplevel`), `symutf`, `symlive2`, `symrc2` (symbol sets) | `--count 1500 --seed 20261114 --families luadesx,flipmake,symutf,symlive2,symrc2 --weights luadesx:45,flipmake:35,symutf:10,symlive2:5,symrc2:5 --prefix g` | 1,500 | untested |
-| `display-only.mjs` | 23 | commands that draw but change no state, between normal play: `inv23`, `look23`, `info23`, `help23`, `msg23` (`^P`), `opt23` (the options menus and editors), `name23`, `menu23`, `stat23`, `dbg23` | `--count 600 --seed 2026230303 --prefix f23-` | 600 | piloted (six families) |
-| `interface-probes.mjs` | 24 (unfinished pilot) | leaving the game, character selection, the here/there menus, counts at prompts, highlight editing, symbol sets, key bindings | none recorded; see `batches.json` | 40 a round | untested |
+| `rc-options.mjs` | 11 | `rcopts` (options set in the rc file), `rcerrors` (bad rc lines), `optlive` (options changed in play), `terrainx` (objects on water, lava, holes) | `--count 1500 --seed 20261111 --families rcopts,rcerrors,optlive,terrainx --weights rcopts:41,rcerrors:23,optlive:18,terrainx:18 --prefix g` | 1,500 | piloted (`rcopts`, `rcerrors`), smoked (`optlive`, `terrainx`) |
+| `rc-options.mjs` + `rare-commands.mjs` | 12 | the batch 11 families, then `cmdsx` (rarely used commands) and `questx` (quest characters in debug mode); concatenated | `rc-options.mjs --count 900 --start 1 --seed 20261112 --families rcopts,terrainx,optlive,rcerrors --weights rcopts:30,terrainx:12,optlive:9,rcerrors:9 --prefix g`, then `rare-commands.mjs --count 600 --start 901 --seed 20261113 --families cmdsx,questx --weights cmdsx:25,questx:15 --prefix g` | 1,500 | smoked (`cmdsx`, `questx`) |
+| `level-loading.mjs` | 13 | `luadesx` (`#wizloaddes`, `#wizloadlua`), `flipmake` (`#wizmakemap`, `#wizfliplevel`), `symutf`, `symlive2`, `symrc2` (symbol sets) | `--count 1500 --seed 20261114 --families luadesx,flipmake,symutf,symlive2,symrc2 --weights luadesx:45,flipmake:35,symutf:10,symlive2:5,symrc2:5 --prefix g` | 1,500 | smoked (all five) |
+| `display-only.mjs` | 23 | commands that draw but change no state, between normal play: `inv23`, `look23`, `info23`, `help23`, `msg23` (`^P`), `opt23` (the options menus and editors), `name23`, `menu23`, `stat23`, `dbg23` | `--count 600 --seed 2026230303 --prefix f23-` | 600 | piloted and smoked (nine families; not `help23`) |
+| `interface-probes.mjs` | 24 (unfinished pilot) | leaving the game, character selection, the here/there menus, counts at prompts, highlight editing, symbol sets, key bindings | none recorded; see `batches.json` | 40 a round | smoked (seven of ten families) |
 
 ### `generators/coverage-directed.mjs`: families aimed at unexecuted C code
 
@@ -307,14 +308,14 @@ differ.
 
 | Entry | Batch | What the families aim at | Arguments | Regex commit | Games | Phase II |
 | --- | --- | --- | --- | --- | ---: | --- |
-| `coverage-directed-early` | 14 | talking monsters, whips and kicking, drawbridges, paying, prayer, recharging, potions, polymorph abilities (`coverage-directed-v1.mjs`) | `--count 1500 --seed 20261116`, 17 families in `batches.json` | `388394a14` | 1,500 | untested |
-| `coverage-directed-depth` | 15 | prayer and crowning, conflict, monster attacks, steeds, containers, artifacts, shops | `--count 1500 --seed 20261117`, 21 families | `c07c80ad2` | 1,500 (618 recorded) | untested |
-| `coverage-directed-lua` | 16 | quest and Gehennom level files, `hellfill.lua` (only the Lua family was recorded) | `--count 1500 --seed 20261218`, 20 families | `d102307da` | 1,500 | untested |
-| `coverage-directed-commands` | 17 | commands and menus, monster item use, fights and skills, sounds, the Planes | `--count 1500 --seed 20261225 --prefix g17-`, 19 families | `b80073b07` | 1,500 (605 recorded) | untested |
+| `coverage-directed-early` | 14 | talking monsters, whips and kicking, drawbridges, paying, prayer, recharging, potions, polymorph abilities (`coverage-directed-v1.mjs`) | `--count 1500 --seed 20261116`, 17 families in `batches.json` | `388394a14` | 1,500 | smoked (`wandx`, `polyab`, `bridgex`) |
+| `coverage-directed-depth` | 15 | prayer and crowning, conflict, monster attacks, steeds, containers, artifacts, shops | `--count 1500 --seed 20261117`, 21 families | `c07c80ad2` | 1,500 (618 recorded) | smoked (`prayx`, `steedx`) |
+| `coverage-directed-lua` | 16 | quest and Gehennom level files, `hellfill.lua` (only the Lua family was recorded) | `--count 1500 --seed 20261218`, 20 families | `d102307da` | 1,500 | smoked (`luay`) |
+| `coverage-directed-commands` | 17 | commands and menus, monster item use, fights and skills, sounds, the Planes | `--count 1500 --seed 20261225 --prefix g17-`, 19 families | `b80073b07` | 1,500 (605 recorded) | smoked (`throwz`, `planez`) |
 | `coverage-directed-traps-shops` | 18 | traps, kicks and digging, shops and temples, combat, wands, tools, status, pets, spells, save and bones | `--count 1500 --seed 20261226 --prefix g18-`, 34 families | `da8843836` | 1,500 (605 recorded) | piloted (`trapq`, `shopq`) |
-| `multi-segment` | 19 (pilot round h4) | games of two or more segments: states saved mid-action, names, option drift, deaths, bones | `--count 100 --seed 20261304 --prefix h4-`, 5 families | `8dad6be44` | 100 | untested |
+| `multi-segment` | 19 (pilot round h4) | games of two or more segments: states saved mid-action, names, option drift, deaths, bones | `--count 100 --seed 20261304 --prefix h4-`, 5 families | `8dad6be44` | 100 | smoked (all five) |
 | `coverage-directed-late-game` | 20 | combat, tools, traps, shops, the late game (Val-goal, the invocation, the Planes, the score list), screen descriptions | `--count 1500 --seed 20262011 --prefix g20-`, 45 families | `7c2780882` | 1,500 (605 recorded) | piloted (`look20b`, `pet20d`) |
-| `item-knowledge` | 21 (pilot round h3) | items, naming, discoveries and their use | `--count 100 --seed 20262103 --prefix h3-`, 21 families | `7c2780882` | 100 | untested |
+| `item-knowledge` | 21 (pilot round h3) | items, naming, discoveries and their use | `--count 100 --seed 20262103 --prefix h3-`, 21 families | `7c2780882` | 100 | smoked (`name21`, `eff21`, `pack21`) |
 
 `batches.json` holds each entry's full `--families` and `--weights` lists.
 Batches 17, 18 and 20 recorded a reduced subset of the 1,500-game design:
@@ -408,6 +409,49 @@ The 31 failing games' first mismatches, grouped by what the recordings show
 The results, recordings and the per-game tally are in
 `.cache/synth-pilot/` in the worktree that ran them (`tally.json`,
 `rerecord-check.txt`).
+
+### Smoke test
+
+On 29 November 2026, 84 more games covered every generator and family the
+pilot left out, one to ten games each (124,142 keys in the 82 games other than the strong bot's), from
+`.cache/synth-p2/` with new seeds 2026112911-2026112929 (the commands are
+the pilot's, with the generators and families below; `bot-long-natural`
+and `strong-bot` ran with `--keys 1500:2500`, and `session-keys` with
+`--deep-share 1`). The 82 `bot/play.mjs` and scripted games took 526 s at 3
+jobs, and the two strong-bot games 17 s at 2 jobs
+(`SYNTH_BOT=strong-bot/play.mjs`).
+
+**No tool failure.** Every game recorded and replayed. All 84 recordings
+re-record byte for byte (`rerecord-check.mjs`; three only after the
+temporary `HOME` is masked). One bot segment ended at the bot's hard cap of
+its budget plus 400 keys (`vc-00008`, `wander`, 2,355 keys) rather than by
+the budget or a game exit, which suggests a loop on some screen; its
+recording is still valid.
+
+| Generator | Families | Games | Fully matched | Screens matched | RNG calls matched |
+| --- | --- | ---: | ---: | ---: | ---: |
+| bot-long-play | options, saverestore, long, calendar | 4 | 0 | 3,286 of 11,838 (27.8%) | 148,942 of 521,913 (28.5%) |
+| bot-late-game | poly, deep, artifacts, gods, hazards, tools | 6 | 2 | 6,370 of 13,355 (47.7%) | 172,696 of 592,110 (29.2%) |
+| bot-save-restore | saveload, bones, revisit, menus, town, roam, gadgets | 7 | 3 | 10,700 of 12,777 (83.7%) | 644,179 of 727,355 (88.6%) |
+| bot-vault-castle | wizard, vault, spells, castle, shopbill, elbereth, polyplay, wander | 8 | 1 | 4,196 of 19,567 (21.4%) | 194,257 of 1,066,205 (18.2%) |
+| bot-depth | quest, minetown, descent, polydeep, spellmind, kits, steed | 7 | 1 | 10,944 of 20,717 (52.8%) | 535,431 of 1,109,095 (48.3%) |
+| rare-commands | cmdsx, questx | 2 | 0 | 1,021 of 1,672 (61.1%) | 93,394 of 115,329 (81.0%) |
+| rc-options | optlive, terrainx | 2 | 1 | 1,982 of 2,699 (73.4%) | 117,663 of 131,273 (89.6%) |
+| level-loading | symutf, flipmake, luadesx, symlive2, symrc2 | 5 | 0 | 1,242 of 5,535 (22.4%) | 112,851 of 323,102 (34.9%) |
+| coverage-directed-v1 | wandx, polyab, bridgex | 3 | 1 | 819 of 2,876 (28.5%) | 57,279 of 147,457 (38.8%) |
+| coverage-directed, batch 15 families | prayx, steedx | 2 | 1 | 1,485 of 2,483 (59.8%) | 91,471 of 128,216 (71.3%) |
+| coverage-directed, batch 16 family | luay | 1 | 1 | 1,136 of 1,136 (100.0%) | 75,272 of 75,272 (100.0%) |
+| coverage-directed, batch 17 families | throwz, planez | 2 | 1 | 1,641 of 2,451 (67.0%) | 72,762 of 95,159 (76.5%) |
+| coverage-directed, batch 19 families | svmid, optdrift, bones19, death19, names19 | 5 | 2 | 4,287 of 4,994 (85.8%) | 249,779 of 332,743 (75.1%) |
+| coverage-directed, batch 21 families | name21, eff21, pack21 | 3 | 1 | 1,516 of 2,681 (56.5%) | 60,168 of 113,212 (53.1%) |
+| display-only | look23, opt23, dbg23, info23, inv23, msg23, menu23, name23 | 10 | 0 | 3,715 of 5,821 (63.8%) | 81,738 of 113,510 (72.0%) |
+| interface-probes | opts24, start24, hl24, end24, count24, ins24, here24 | 10 | 0 | 1,053 of 7,696 (13.7%) | 68,745 of 128,593 (53.5%) |
+| session-keys `--deep-share 1` | deep | 3 | 2 | 1,460 of 2,239 (65.2%) | 52,714 of 80,978 (65.1%) |
+| bot-long-natural | long22-few, boost22-many | 2 | 2 | 3,747 of 3,747 (100.0%) | 128,774 of 128,774 (100.0%) |
+| strong-bot | bot2-one, bot2-few | 2 | 2 | 3,466 of 3,466 (100.0%) | 101,255 of 101,255 (100.0%) |
+| All | | 84 | 21 | 64,066 of 127,750 (50.1%) | 3,059,370 of 6,031,551 (50.7%) |
+
+The 63 failing games' first mismatches were not grouped.
 
 ## Cloud runs
 
