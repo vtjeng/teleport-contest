@@ -18,7 +18,8 @@
 //               boundary. Every K-th export (default 25), each export on a
 //               new level and the last one are validated with
 //               scripts/livesnap-check.mjs checkRecord() and exported a
-//               second time, which must give the same record. The session
+//               second time, which must give the same record apart from
+//               manifest.generation, the export count. The session
 //               digest covers every observation, so a run with --export and
 //               one without must print the same digests: exporting must not
 //               change play.
@@ -331,8 +332,10 @@ async function exportAt(session, observation, stats, options, last) {
     if (!sampled) return;
     stats.checked++;
     const problems = checkRecord(record);
-    const again = JSON.stringify(await session.exportLivesnap());
-    if (again !== text) problems.push('a second export differs');
+    // manifest.generation counts exports, so it alone may differ.
+    const again = await session.exportLivesnap();
+    again.game.manifest.generation = record.game.manifest.generation;
+    if (JSON.stringify(again) !== text) problems.push('a second export differs');
     if (problems.length) {
         stats.invalid++;
         stats.problems.push(`turn ${observation.turn}: ${problems.slice(0, 3).join('; ')}`);

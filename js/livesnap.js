@@ -295,7 +295,9 @@ function playerIdentity(w, launch) {
         name: s.plname,
         role: key('role', s.flags.initrole),
         race: key('race', s.flags.initrace),
-        gender: gender(s.flags.female),
+        // Human-form gender: flags.female, or u.mfemale while polymorphed
+        // (Upolyd: u.umonnum != u.umonster), when flags.female is the form's.
+        gender: gender(s.u.umonnum !== s.u.umonster ? s.u.mfemale : s.flags.female),
         initialGender: gender(s.flags.initgend === 1),
         alignment: key('alignment', s.u.ualignbase[1]),
         characterCode: s.pl_character,
