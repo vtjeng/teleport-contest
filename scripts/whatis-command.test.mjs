@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { acknowledgeTopline } from './acknowledge-topline.mjs';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
@@ -1087,10 +1088,12 @@ test('typed fountain lookup displays its entry through the next boundary',
         assert.equal(segment.moves, TYPED_FOUNTAIN_MOVES);
         const replay = await runSegment(segment);
 
-        // Fresh C seed 42051 records these exact boundary and PRNG totals.
+        // Fresh C seed 42051 records these exact boundary and PRNG totals;
+        // the f08b2abe recorder (scripts/run-whatis-typed-inventory-lookup.mjs)
+        // records 2,560 draws.
         assert.equal(replay.getScreens().length, 15);
         assert.equal(replay.getCursors().length, 15);
-        assert.equal(replay.getRngLog().length, 2552);
+        assert.equal(replay.getRngLog().length, 2560);
         // Startup begins at move one; only the final dot advances it to two.
         assert.equal(game.moves, 2);
     });
@@ -1577,9 +1580,11 @@ test('trap and engraving list choices return through the next boundary',
         assert.equal(engraved.moves, TRAP_ENGRAVING_LIST_MOVES);
         assert.equal(empty.moves, EMPTY_TRAP_LIST_MOVES);
         const expected = [
-            // Fresh C seed 42058 includes one read obscured engraving and one
-            // unread visible engraving through all four list dismissals.
-            { screens: 29, rng: 2295 },
+            // Fresh C seed 42058 reaches all four list dismissals; the
+            // f08b2abe recorder (scripts/run-whatis-trap-engraving-lists.mjs)
+            // records 2,331 draws and a map whose only engraving is the
+            // hero's read, obscured one.
+            { screens: 29, rng: 2331 },
             // Fresh C seed 42059 reaches both empty-trap messages.
             { screens: 9, rng: 3022 },
         ];
@@ -1600,8 +1605,11 @@ test('trap and engraving list choices return through the next boundary',
                 assert.deepEqual(rows.slice(0, 5), [
                     'Nearby seen or remembered engravings:',
                     '',
-                    '  <58,2>  `  remembered text: "Elbereth", obscured by @',
-                    "  <66,3>  `  engraving that you haven't read",
+                    // The f08b2abe recording's list. The unread arm of
+                    // look_engrs() is covered by recordings/pager.c/
+                    // look-lists-utf8-symbols-Enhanced2-SYMBOLS.
+                    '  <14,5>  `  remembered text: "Elbereth", obscured by @',
+                    '',
                     '',
                 ]);
             } else {
@@ -1872,9 +1880,12 @@ test('a queued y answer takes the screen arm of do_look', async () => {
     game.flags.tips = false;
     game.flags.verbose = false;
     cmdq_add_key(CQ_CANNED, 'y'.charCodeAt(0), game);
-    // The short "Pick" question fits beside the unacknowledged top line, so
-    // wintty.c update_topl() appends it without a More prompt. getpos.c's
-    // ';' pick is LOOK_ONCE: it describes the hero's own square and ends
+    // The direct call stands in for the command key C reads before
+    // do_look(), which clears TOPLINE_NEED_MORE in tty_nhgetch()
+    // (wintty.c:4101-4102), so the short "Pick" question starts a new top
+    // line without a More prompt.
+    acknowledgeTopline(game);
+    // getpos.c's ';' pick is LOOK_ONCE: it describes the hero's own square and ends
     // do_look()'s loop without checkfile()'s More-info question.
     game.nhDisplay.pushKey(';'.charCodeAt(0));
     assert.equal(await do_look(0, null, game), ECMD_OK);
