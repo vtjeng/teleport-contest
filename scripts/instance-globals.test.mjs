@@ -345,7 +345,9 @@ const PORT_ONLY_MEMBERS = {
     // names every glyph whether or not the index is populated.
     'gg.glyphid_cache': 14,
     'gg.glyphmap_use_color': 2,
-    'gl.nhcore_call_available': 5,
+    // 9 since the Livesnap tutorialTransitionAvailable field (FIELDS 11.5)
+    // reads it in js/livesnap.js and sets it in js/livesnap_import.js.
+    'gl.nhcore_call_available': 9,
     'gm.failed_arrivals': 4,
     'go.ov_primary_utf8_syms': 2,
     'go.ov_rogue_utf8_syms': 2,

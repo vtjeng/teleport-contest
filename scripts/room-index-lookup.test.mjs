@@ -50,6 +50,9 @@ const ROOM_ARRAY_HOMES = {
     'extralev.js': 'builds the Rogue level rooms',
     // mkmaze.c reads rooms[0] of a maze level made with one room.
     'mkmaze.js': 'reads the first room of a single-room level',
+    // phase2/extensions/API.md permuteRectangles moves every top-level room
+    // with its rectangle, walking [0, nroom).
+    'extension_permute.js': 'moves the top-level rooms with their rectangles',
 };
 
 // A member index `.rooms[...]` or `.rooms?.[...]`, or a bare `rooms[...]`
@@ -124,7 +127,8 @@ test('ROOM_ARRAY_HOMES holds the pinned number of files', () => {
     // 5 files on 19 November 2026: dungeon.js, mklev.js, mkroom.js,
     // extralev.js and mkmaze.js. 6 since sp_lev.c's code moved from mklev.js
     // to sp_lev.js (25 November 2026).
-    const PINNED_HOMES = 6;
+    // 7 since js/extension_permute.js (API.md permuteRectangles) joined.
+    const PINNED_HOMES = 7;
     assertExceptionCount(Object.keys(ROOM_ARRAY_HOMES).length, PINNED_HOMES, {
         what: 'ROOM_ARRAY_HOMES files',
         pin: 'PINNED_HOMES in scripts/room-index-lookup.test.mjs',

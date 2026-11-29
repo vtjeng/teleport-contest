@@ -4019,6 +4019,24 @@
       "class": "invariant",
       "c": null,
       "reason": "phase2/README.md: importLivesnap() \"must refuse (throw) a record unless its modules are configured in config, in the same order, with the same bytes and identities\"."
+    },
+    "js/livesnap_import.js | restoreRules | `bad binding ${b.key}:${b.command}`": {
+      "count": 1,
+      "class": "invariant",
+      "c": null,
+      "reason": "A command binding in the record names a key or command this build does not have; FIELDS 4.6 makes such a record invalid, and phase2/README.md lets importLivesnap() refuse it."
+    },
+    "js/livesnap_import.js | restoreRules | `unknown command ${command}`": {
+      "count": 1,
+      "class": "invariant",
+      "c": null,
+      "reason": "The record's direction layout names a command this build does not have; FIELDS 4.6 makes such a record invalid, and phase2/README.md lets importLivesnap() refuse it."
+    },
+    "js/livesnap_import.js | rules | `invalid pattern ${JSON.stringify(rule.pattern)}`": {
+      "count": 1,
+      "class": "invariant",
+      "c": null,
+      "reason": "FIELDS 4.6: a reader compiles every autopickup-exception and message-rule pattern and rejects a record whose pattern does not compile."
     }
   }
 }
