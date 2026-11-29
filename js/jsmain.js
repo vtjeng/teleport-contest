@@ -434,6 +434,7 @@ export class NethackGame {
         // options.c initoptions_finish() disregards mention_decor during
         // this read; cfgfiles.js rcfile_only_this_option() applies it later.
         g.rcfileMentionDecor = opts.mention_decor_set ? g.flags.mention_decor : null;
+        g.rcfileHasOptions = /^[ \t]*OPTIONS[ \t]*=/imu.test(this._nethackrc ?? '');
         g.flags.mention_decor = false;
         // options.c initoptions() writes the process's zeroed iflags;
         // js/options.js parseNethackrc() builds that result from the same

@@ -32,6 +32,9 @@ import { rn2 } from './rng.js';
 // when the file never names it); setting it resets iflags.prev_decor, as
 // optfn_boolean() does.
 export function rcfile_only_this_option(state = game) {
+    // Each OPTIONS line of the re-read reaches parseoptions(..., TRUE), which
+    // sets go.opt_initial, disregarded or not.
+    if (state.rcfileHasOptions) (state.go ??= {}).opt_initial = true;
     if (state.rcfileMentionDecor == null) return;
     state.flags.mention_decor = state.rcfileMentionDecor;
     state.iflags.prev_decor = STONE;

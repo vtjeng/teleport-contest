@@ -1982,12 +1982,12 @@
       "rng": 3232
     },
     "botl.c/version-change-new-text.session.json": {
-      "screens": 27,
-      "rng": 2592
+      "screens": 31,
+      "rng": 2614
     },
     "botl.c/version-change-same-text.session.json": {
-      "screens": 27,
-      "rng": 2592
+      "screens": 31,
+      "rng": 2614
     },
     "botl.c/wounded-status-bear.session.json": {
       "screens": 55,
@@ -3286,7 +3286,7 @@
       "rng": 2556
     },
     "display.c/rogue-epyx-glyph-colors.session.json": {
-      "screens": 1,
+      "screens": 27,
       "rng": 2724
     },
     "display.c/rogue-level-ignores-utf8-customization.session.json": {
@@ -3306,11 +3306,11 @@
       "rng": 3268
     },
     "display.c/rogue-level-no-colour-roguesymset-unknown-showrace.session.json": {
-      "screens": 1,
+      "screens": 12,
       "rng": 2617
     },
     "display.c/rogue-level-no-colour-roguesymset-valid-then-unknown.session.json": {
-      "screens": 1,
+      "screens": 12,
       "rng": 2907
     },
     "display.c/rogue-level-showrace-hero-corner-menu.session.json": {
@@ -10638,11 +10638,11 @@
       "rng": 5837
     },
     "options.c/petattr-first-pick-redraws-pet.session.json": {
-      "screens": 25,
+      "screens": 27,
       "rng": 2389
     },
     "options.c/petattr-none-clears-pet-highlight.session.json": {
-      "screens": 24,
+      "screens": 26,
       "rng": 2726
     },
     "options.c/pickup-types-combination-menu.session.json": {
@@ -10934,7 +10934,7 @@
       "rng": 2844
     },
     "options.c/versinfo-handler-game.session.json": {
-      "screens": 27,
+      "screens": 28,
       "rng": 2836
     },
     "options.c/versinfo-handler-menu.session.json": {
@@ -10942,7 +10942,7 @@
       "rng": 2836
     },
     "options.c/versinfo-menu-digit-group-accelerator.session.json": {
-      "screens": 24,
+      "screens": 25,
       "rng": 3154
     },
     "options.c/versinfo-startup-control.session.json": {
