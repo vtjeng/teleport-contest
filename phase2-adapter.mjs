@@ -9,8 +9,9 @@
 //
 // Extension modules in config.jsModules are listed and checked here
 // (js/extensions.js list_extension_modules()) and loaded by the game once
-// its selection is final. Livesnap saves and undo and redo are later work;
-// each refuses with an error that says so.
+// its selection is final. session.exportLivesnap() writes a Livesnap save
+// (js/livesnap.js). Livesnap import and undo and redo are later work; each
+// refuses with an error that says so.
 //
 // How a game is stepped one key at a time
 // ---------------------------------------
@@ -55,6 +56,7 @@ import { getRngLog, isTerminated } from './js/rng.js';
 import { moveloop_core } from './js/allmain.js';
 import { nomux_get_cursor } from './js/tty_rawprint.js';
 import { list_extension_modules } from './js/extensions.js';
+import { exportLivesnap } from './js/livesnap.js';
 
 const ROWS = 24;
 const COLS = 80;
@@ -195,6 +197,12 @@ class Phase2Session {
     #passes = 0;
     #ended = false;
     #closed = false;
+    // The launch config, which a Livesnap record repeats (FIELDS.md 0).
+    #config;
+    // Keys stepped and records exported: the process-local
+    // manifest.checkpoint.inputSequence and manifest.generation.
+    #keys = 0;
+    #exports = 0;
     // The engine error that ended the game, as { name, message, stack }, or
     // null. js/jsmain.js runSegment() keeps the same record as
     // game.segmentError; nothing in an observation reports it, so it is
@@ -202,6 +210,7 @@ class Phase2Session {
     segmentError = null;
 
     constructor(config, storage, extensionListing) {
+        this.#config = config;
         this.#display = new GameDisplay(null);
         // A pending read is the boundary the caller is waiting for. Returning
         // nothing lets readKey() wait for the key that step() pushes.
@@ -348,13 +357,23 @@ class Phase2Session {
             return next;
         }
         this.#passes = 0;
+        this.#keys++;
         this.#display.pushKey(codes[0]);
         return next;
     }
 
+    // A Livesnap record of the game (js/livesnap.js), only at a command
+    // boundary. An export error throws from here; it never reaches step().
     async exportLivesnap() {
         this.#checkOpen();
-        throw new Error('Livesnap export is not implemented in this adapter yet');
+        if (this.#ended || this.#boundary?.phase !== 'command')
+            throw new Error('exportLivesnap() needs a command boundary');
+        return exportLivesnap(game, this.#config, {
+            gameId: 'game:phase2-session',
+            generation: ++this.#exports,
+            inputSequence: this.#keys,
+            turns: game.moves,
+        });
     }
 
     // Release the game. It stays suspended in readKey(), which nothing can

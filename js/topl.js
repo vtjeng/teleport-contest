@@ -50,21 +50,28 @@ function topline(state) {
 // calls one of the two functions below, naming the C path it ports;
 // scripts/toplines-writer.test.mjs rejects any other assignment to these
 // fields and any `toplines` property that could hold a second copy.
-function writeToplines(text, state, unsplit) {
+//
+// state._ttyToplinesMove is the move on which update_topl() started the
+// line, which Livesnap saves with each history entry (phase2/state/FIELDS.md
+// 12.2, MessageEntry.move): a line joined onto it keeps it, and a direct
+// write or a restored history line has none (null).
+function writeToplines(text, state, unsplit, move) {
     const line = String(text);
     state._ttyToplines = line;
     state._ttyUnsplitToplines = unsplit ? line : null;
+    state._ttyToplinesMove = move;
 }
 
-// A write of gt.toplines inside update_topl() (topl.c:266-267, 281).
-export function setToplinesViaUpdateTopl(text, state) {
-    writeToplines(text, state, false);
+// A write of gt.toplines inside update_topl() (topl.c:266-267, 281); `move`
+// is the joined line's when the message joins the current one.
+export function setToplinesViaUpdateTopl(text, state, move = state.moves) {
+    writeToplines(text, state, false, move);
 }
 
 // A write of gt.toplines that bypasses update_topl(): strcpy(), Sprintf(),
 // Strcpy() or a NUL store.
 export function setToplinesDirectly(text, state) {
-    writeToplines(text, state, true);
+    writeToplines(text, state, true, null);
 }
 
 function historyRows(state) {
@@ -90,6 +97,8 @@ export function remember_topl(state = game) {
     // terminal edge; see toplineRows().
     cw.unsplit ??= Array(rows).fill(false);
     cw.unsplit[idx] = text === state._ttyUnsplitToplines;
+    cw.moves ??= Array(rows).fill(null);
+    cw.moves[idx] = state._ttyToplinesMove ?? null;
     // C pads the allocation size to a multiple of eight, including a full
     // eight bytes when the terminator already lands on a multiple of eight.
     const byteLength = textBytes(`${text}\0`).length;
@@ -228,9 +237,10 @@ export function appendRecorderTtyLine(display, startColumn, row, value) {
     display.clearToEol();
 }
 
-function rememberPendingMessage(state, message) {
+function rememberPendingMessage(state, message, joined = false) {
     state._pending_message = message;
-    setToplinesViaUpdateTopl(message, state);
+    setToplinesViaUpdateTopl(message, state,
+        joined ? state._ttyToplinesMove : state.moves);
     if (state.nhDisplay) {
         state.nhDisplay.topMessage = message;
         state.nhDisplay.toplin = TOPLINE_NEED_MORE;
@@ -275,7 +285,8 @@ function rememberSuppressedMessage(state, message, columns) {
         && fitsOnTtyTopline(current, next, columns);
     if (current && !sharesTopline) remember_topl(state);
     const toplines = sharesTopline ? `${current}  ${next}` : next;
-    setToplinesViaUpdateTopl(toplines, state);
+    setToplinesViaUpdateTopl(toplines, state,
+        sharesTopline ? state._ttyToplinesMove : state.moves);
 }
 
 // The layout of a top line, as redotoplin() paints it.  A line that
@@ -391,7 +402,7 @@ export async function update_topl(message, state = game, context = {}) {
     if (current
         && !deathMessage
         && fitsOnTtyTopline(current, next, columns)) {
-        rememberPendingMessage(state, `${current}  ${next}`);
+        rememberPendingMessage(state, `${current}  ${next}`, true);
         if (!stoppedAtEntry && state.nhDisplay) {
             appendRecorderTtyLine(
                 state.nhDisplay,
@@ -600,6 +611,7 @@ function snapshot(state, purge) {
         cw.data = Array(historyRows(state)).fill(null);
         cw.datlen = Array(historyRows(state)).fill(0);
         cw.unsplit = Array(historyRows(state)).fill(false);
+        cw.moves = Array(historyRows(state)).fill(null);
         cw.maxcol = cw.maxrow = 0;
     }
     return entries;
@@ -667,7 +679,7 @@ export function tty_putmsghistory(message, restoring = false, state = game) {
 function setTopline(message, state) {
     const text = String(message);
     if (text.includes('\n'))
-        setToplinesViaUpdateTopl(text.replaceAll('\n', ' '), state);
+        setToplinesViaUpdateTopl(text.replaceAll('\n', ' '), state, null);
     else setToplinesDirectly(text, state);
     if (state.nhDisplay) state.nhDisplay.topMessage = state._ttyToplines;
 }
