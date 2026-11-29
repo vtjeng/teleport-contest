@@ -108,6 +108,7 @@ import {
     vision_reset,
 } from './vision.js';
 import { initUnported } from './unported.js';
+import { lcase } from './hacklib.js';
 import { initial_instance_globals } from './decl.js';
 import { zero_context_info } from './context.js';
 import { process_options, recorderArguments } from './unixmain.js';
@@ -434,7 +435,7 @@ export class NethackGame {
         // options.c initoptions_finish() disregards mention_decor during
         // this read; cfgfiles.js rcfile_only_this_option() applies it later.
         g.rcfileMentionDecor = opts.mention_decor_set ? g.flags.mention_decor : null;
-        g.rcfileHasOptions = /^[ \t]*OPTIONS[ \t]*=/imu.test(this._nethackrc ?? '');
+        g.rcfileHasOptions = /^[ \t]*options[ \t]*=/mu.test(lcase(this._nethackrc ?? ''));
         g.flags.mention_decor = false;
         // options.c initoptions() writes the process's zeroed iflags;
         // js/options.js parseNethackrc() builds that result from the same

@@ -20,6 +20,10 @@
       "count": 4,
       "reason": "curse() returns a promise only while the hero studies the book or for a lit object whose light radius changes. resetobjs() runs after death, so no study is active, and the Amulet, the Bell, the Book and the Candelabrum (its burn ended first) are not lit."
     },
+    "js/bones.js | resetobjs | obj_extract_self": {
+      "count": 1,
+      "reason": "bones.c resetobjs() walks monster inventories, the floor and the buried objects (savebones() 548-563, getbones() 732-735), never the hero's inventory, which drop_upon_death() has already emptied; obj_extract_self() returns a Promise only from its OBJ_INVENT arm (freeinv()), and every other arm only unlinks the object."
+    },
     "js/dig.js | expose | obj_extract_self": {
       "count": 1,
       "reason": "dig.c unearth_objs() (2086-2116) walks level.buriedobjlist, so obj is OBJ_BURIED. obj_extract_self() returns a Promise only from its OBJ_INVENT arm (freeinv()); every other arm only unlinks the object."
