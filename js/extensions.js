@@ -348,7 +348,7 @@ function resolve_in_tree(fromPath, specifier) {
     return parts.join('/');
 }
 
-const DATA_URL_PREFIX = 'data:text/javascript;charset=utf-8,';
+const DATA_URL_PREFIX = 'data:text/javascript;base64,';
 
 // The data: URL of every file reachable from the module's entry, keyed by
 // path, with each relative import rewritten to its target's URL. Throws an
@@ -382,7 +382,14 @@ export function module_tree_urls(listing) {
         // Names the file in stack traces in place of its data: URL.
         rewritten += `\n//# sourceURL=${listing.id}/${path}\n`;
         visiting.delete(path);
-        const url = DATA_URL_PREFIX + encodeURIComponent(rewritten);
+        // Base64 of the UTF-8 bytes: a file's URL is nested inside every
+        // file that imports it, and base64 grows by a third per level where
+        // percent-encoding would triple each escape.
+        const bytes = new TextEncoder().encode(rewritten);
+        let binary = '';
+        for (let i = 0; i < bytes.length; i += 0x8000)
+            binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+        const url = DATA_URL_PREFIX + globalThis.btoa(binary);
         urls.set(path, url);
         return url;
     };

@@ -147,7 +147,7 @@ test('a module tree imports in memory, each file as a data: URL', async () => {
     const urls = module_tree_urls(listing);
     // Every reachable file, and only those, gets a URL.
     assert.deepEqual([...urls.keys()].sort(), ['leaf.mjs', 'lib/part.mjs', 'main.mjs']);
-    for (const url of urls.values()) assert.match(url, /^data:text\/javascript;charset=utf-8,/);
+    for (const url of urls.values()) assert.match(url, /^data:text\/javascript;base64,/);
     const namespace = await import_module_tree(listing);
     assert.equal(typeof namespace.install, 'function');
     const stored = {};
