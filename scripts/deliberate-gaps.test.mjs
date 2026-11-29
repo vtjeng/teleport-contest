@@ -20,7 +20,7 @@ import { assertExceptionCount } from './exception-count.mjs';
 // Pin files classified on 24 November 2026: 9 gap lists and 24 lists that
 // hold no gap, this check among them. A new pin file must be classified,
 // which moves one of these counts.
-const PINS = { gaps: 9, notGaps: 24 };
+const PINS = { gaps: 9, notGaps: 23 };
 
 const pinFiles = findPinFiles();
 

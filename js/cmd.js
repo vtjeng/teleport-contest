@@ -5396,7 +5396,14 @@ export async function rhack(key, state = game) {
             if (pending) {
                 key = restoreParsedCommand(pending, state);
             } else {
+                // Not a C value: while it is set, phase2-adapter.mjs reports
+                // the first key wait inside this parse() as a command
+                // boundary. The parse() at got_prefix_input below, after F, m,
+                // g or G, leaves it clear, so the key a prefix waits for is a
+                // prompt, as phase2/README.md defines.
+                state.awaitingCommandKey = true;
                 key = await parseCommand(state);
+                state.awaitingCommandKey = false;
                 state.context.pendingCommand =
                     captureParsedCommand(key, state);
                 newLogicalCommand = true;

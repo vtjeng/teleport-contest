@@ -752,11 +752,10 @@ test('wd_message preserves denied-mode message and cleanup order', async () => {
 });
 
 test('set_playmode applies recorder authorization before new-game state', () => {
-    // No loginName means RECORDER_ACCOUNT. js/jsmain.js holds that account and
-    // the sysopt.wizards list as two separate constants, and the port is
-    // correct only while the list names the account; this case pins the pair
-    // through the same predicate set_playmode() applies, so editing either one
-    // alone fails here rather than as a whole-session PRNG divergence.
+    // No loginName means state.loginName, else RECORDER_ACCOUNT. The Phase II
+    // recorder's sysconf has WIZARDS=* (nethack-c/build-recorder.sh), so
+    // js/jsmain.js's sysopt.wizards is '*' and every account, a Phase II
+    // launch's unix_username among them, may enter debug mode.
     const authorized = {
         plname: 'FreshDiff',
         flags: { debug: true, explore: false },
@@ -773,7 +772,7 @@ test('set_playmode applies recorder authorization before new-game state', () => 
     assert.equal(authorized.iflags.wiz_error_flag, undefined);
     assert.deepEqual(authorized.sysopt, {
         livelog: 0,
-        wizards: 'root games',
+        wizards: '*',
         // The recorder's linux-minimal hints omit SYSCF, so cnf_line_WIZARDS()
         // never runs and fmtd_wizard_list stays unset.
         explorers: '*',
@@ -781,12 +780,27 @@ test('set_playmode applies recorder authorization before new-game state', () => 
         genericusers: 'play player game games nethack nethacker ec2-user',
     });
 
-    // An account outside sysopt.wizards falls through to explore mode.
+    // Any account passes WIZARDS=*, a launch's unix_username included.
+    const anyAccount = {
+        plname: 'FreshDiff',
+        loginName: 'nobody',
+        flags: { debug: true, explore: false },
+        iflags: {},
+        gp: {},
+    };
+    set_playmode(anyAccount);
+    assert.equal(anyAccount.wizard, true);
+    assert.equal(anyAccount.plname, 'wizard');
+
+    // An account outside a sysconf WIZARDS list falls through to explore mode.
+    // The list 'root games' is upstream sys/unix/sysconf's own, before the
+    // recorder build edits it.
     const denied = {
         plname: 'FreshDiff',
         flags: { debug: true, explore: false },
         iflags: {},
         gp: {},
+        sysopt: { wizards: 'root games' },
     };
     set_playmode(denied, { loginName: 'nobody' });
     assert.equal(denied.wizard, false);
@@ -806,6 +820,7 @@ test('set_playmode applies recorder authorization before new-game state', () => 
         flags: { debug: true, explore: false },
         iflags: {},
         gp: {},
+        sysopt: { wizards: 'root games' },
     };
     set_playmode(nameless, { loginName: '' });
     assert.equal(nameless.wizard, false);

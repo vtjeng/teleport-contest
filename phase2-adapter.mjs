@@ -1,0 +1,381 @@
+// phase2-adapter.mjs — the Phase II judge's entry point to this port.
+//
+// phase2/README.md, "Launch `config` and `observation`", is the contract. The
+// judge imports this module once per worker and drives one game at a time:
+//
+//   const { session, observation } = await createSession(config, { storage });
+//   for (const key of keys) observation = await session.step(key);
+//   await session.close();
+//
+// This version plays ordinary NetHack only. Livesnap saves, undo and redo, and
+// extension modules are later work; each refuses with an error that says so.
+//
+// How a game is stepped one key at a time
+// ---------------------------------------
+// The engine is the Phase I one (js/jsmain.js): NethackGame.start() runs
+// startup, then each moveloop_core() call runs one pass of allmain.c
+// moveloop(). Every key the game reads goes through js/input.js nhgetch(),
+// which first calls game._preNhgetchHook (the point where the C recorder
+// captures an input boundary) and then awaits display.readKey(). When the
+// key queue is empty, js/terminal.js readKey() calls onEmptyQueue() and
+// returns a promise that the next pushKey() resolves. So:
+//
+//   1. the hook captures the screen, cursor and phase of the boundary;
+//   2. onEmptyQueue() hands that observation to the caller waiting in
+//      createSession() or step(), and the game stays suspended in readKey();
+//   3. step(key) pushes the key, which resumes the game, and waits for the
+//      next boundary.
+//
+// A game that ends goes through js/end.js nh_terminate(), which marks the
+// game terminated, calls the same hook for its final screen and never
+// returns; the loop in drive() then stops, and that capture is the
+// 'terminal' observation. An engine error ends the game too, without
+// throwing to the caller (see #settle()).
+//
+// Process-wide engine state
+// -------------------------
+// The engine keeps one game per process: the `game` object of js/gstate.js,
+// the random-number log of js/rng.js and the termination state beside it.
+// NethackGame.start() replaces all three, so a new session starts clean.
+// A closed session's game stays suspended in readKey() with nothing left to
+// resume it, and is garbage once unreferenced. Only one session can be live:
+// a second createSession() retires the first, whose later calls then throw,
+// so an old session can never push a key into the new session's game.
+
+import {
+    NethackGame,
+    recordedInputCodes,
+    segmentIterationLimit,
+} from './js/jsmain.js';
+import { game, resetArgumentMisuses } from './js/gstate.js';
+import { GameDisplay } from './js/game_display.js';
+import { getRngLog, isTerminated } from './js/rng.js';
+import { moveloop_core } from './js/allmain.js';
+import { nomux_get_cursor } from './js/tty_rawprint.js';
+
+const ROWS = 24;
+const COLS = 80;
+const DEFAULT_CONFIGFILE_PATH = '/home/rodney/.nethackrc';
+// The observation's PRNG call form (phase2/README.md, `rng`). js/rng.js
+// already logs core calls this way, without caller annotations, logs rn1()
+// as its inner rn2(), and never logs the display generator; the filter keeps
+// any other entry out of an observation.
+const RNG_CALL = /^(?:rn2|rnd|rn1|rnl|rne|rnz|d)\(-?\d+(?:,-?\d+)?\)=-?\d+$/;
+
+let liveSession = null;
+
+// ── Screens ──
+//
+// An observed screen is the recorder's: patch 006 captures the tty's cells,
+// scripts/record-session.mjs encodes each row, and the judge decodes that
+// back into cells. GameDisplay.serialize() reproduces the encoding, and the
+// cells below are what decoding it gives, except where Phase II tells colours
+// apart that Phase I's decoder merged:
+//
+// - A row's cells before its first and after its last visible cell, and every
+//   run of five or more spaces with one colour and attribute, are written as
+//   cursor movement, which decodes as plain blanks.
+// - Patch 006 nomux_set_fg() records CLR_BLACK as 8, bright black, when
+//   use_darkgray (iflags.wc2_darkgray) is on, and nomux_capture_screen() turns
+//   any other 0 and CLR_GRAY (7) into the default colour. The grid keeps
+//   CLR_BLACK as 0 (js/display.js recorderMapColor()); its 8 is NetHack's
+//   NO_COLOR, the default.
+// - attr keeps inverse (1), bold (2) and underline (4).
+// - DECgraphics cells already hold Unicode (js/display.js SCORER_DEC_MAP).
+function observedColor(color, darkgray) {
+    if (color === 0) return darkgray ? 8 : 'default';
+    if (!Number.isInteger(color) || color < 1 || color > 15 || color === 7
+        || color === 8) return 'default';
+    return color;
+}
+
+function blankCell() {
+    return { ch: ' ', color: 'default', attr: 0 };
+}
+
+// A space shows only with inverse video or underline, as in
+// js/game_display.js visibleCell().
+function isVisible(cell) {
+    return cell.ch !== ' ' || (cell.attr & 5) !== 0;
+}
+
+function observedRow(row, darkgray) {
+    const cells = Array.from({ length: COLS }, blankCell);
+    const first = row.findIndex(isVisible);
+    const last = row.findLastIndex(isVisible);
+    for (let col = first; first >= 0 && col <= last; col++) {
+        const color = observedColor(row[col].color, darkgray);
+        const attr = row[col].attr & 7;
+        if (row[col].ch === ' ') {
+            let run = 1;
+            while (col + run <= last && row[col + run].ch === ' '
+                && observedColor(row[col + run].color, darkgray) === color
+                && (row[col + run].attr & 7) === attr) run++;
+            if (run >= 5) {
+                col += run - 1;
+                continue;
+            }
+        }
+        cells[col] = { ch: row[col].ch || ' ', color, attr };
+    }
+    return cells;
+}
+
+// The cursor is the one the recorder reports (js/tty_rawprint.js
+// nomux_get_cursor()), held inside the 24×80 grid; the recording does not
+// track cursor visibility, so `visible` is always true.
+function observedScreen(display) {
+    const darkgray = Boolean(game.iflags?.wc2_darkgray);
+    const [col, row] = nomux_get_cursor(display);
+    return {
+        cells: display.grid.slice(0, ROWS)
+            .map((cells) => observedRow(cells.slice(0, COLS), darkgray)),
+        cursor: {
+            row: Math.min(Math.max(row, 0), ROWS - 1),
+            col: Math.min(Math.max(col, 0), COLS - 1),
+            visible: true,
+        },
+    };
+}
+
+// ── Phase ──
+//
+// 'command' means the next key starts a new command: rhack() has called C
+// parse() for a new command and parse() is reading its first key.
+// js/cmd.js rhack() raises game.awaitingCommandKey around that call, and the
+// hook clears it at the first boundary inside it (iflags.in_parse is set), so
+// a count's later digits and the key after number_pad's `n` are prompts.
+// rhack() calls parse() again for the key after a prefix (F, m, g, G) without
+// the flag, so that key is a prompt too, as phase2/README.md defines. Every
+// other wait is a 'prompt': a menu, --More--, a direction, text input.
+function boundaryPhase() {
+    if (isTerminated()) return 'terminal';
+    if (!game.iflags?.in_parse || !game.awaitingCommandKey) return 'prompt';
+    game.awaitingCommandKey = false;
+    return 'command';
+}
+
+// ── Launch config ──
+
+function checkConfig(config) {
+    if (!config || typeof config !== 'object')
+        throw new TypeError('createSession() needs a config object');
+    const { seed, datetime, tzOffset, nethackrc } = config;
+    if (!Number.isSafeInteger(seed))
+        throw new TypeError('config.seed must be a safe integer');
+    if (typeof datetime !== 'string' || !/^\d{14}$/.test(datetime))
+        throw new TypeError('config.datetime must be a "YYYYMMDDhhmmss" string');
+    if (tzOffset !== undefined && !Number.isInteger(tzOffset))
+        throw new TypeError('config.tzOffset must be an integer number of minutes');
+    if (typeof nethackrc !== 'string')
+        throw new TypeError('config.nethackrc must be a string');
+    if (Array.isArray(config.jsModules) && config.jsModules.length) {
+        throw new Error('Extension modules (config.jsModules) are not '
+            + 'implemented in this adapter yet');
+    }
+}
+
+// ── Session ──
+
+class Phase2Session {
+    #nh;
+    #display;
+    // The boundary the hook captured last: { phase, turn, screen }.
+    #boundary = null;
+    // Animation frames drawn since the last observation.
+    #frames = [];
+    // How much of js/rng.js's log earlier observations reported.
+    #rngReported = 0;
+    // The caller waiting for the next observation.
+    #resolve = null;
+    // moveloop_core() passes since the last key, for the runaway guard.
+    #passes = 0;
+    #ended = false;
+    #closed = false;
+    // The engine error that ended the game, as { name, message, stack }, or
+    // null. js/jsmain.js runSegment() keeps the same record as
+    // game.segmentError; nothing in an observation reports it, so it is
+    // here for local diagnosis.
+    segmentError = null;
+
+    constructor(config, storage) {
+        this.#display = new GameDisplay(null);
+        // A pending read is the boundary the caller is waiting for. Returning
+        // nothing lets readKey() wait for the key that step() pushes.
+        this.#display.onEmptyQueue = () => {
+            this.#settle();
+            return null;
+        };
+        const session = this;
+        // js/jsmain.js NethackGame, with this adapter's capture in place of
+        // the Phase I per-segment capture; startup is unchanged.
+        class AdapterGame extends NethackGame {
+            _installCaptureHook() {
+                // hack.c nh_delay_output(): one frame per call.
+                game._animationFrameHook = async () => {
+                    session.#frames.push(observedScreen(game.nhDisplay));
+                    await null;
+                };
+                game._preNhgetchHook = async () => {
+                    session.#boundary = {
+                        phase: boundaryPhase(),
+                        turn: game.moves ?? 0,
+                        screen: observedScreen(game.nhDisplay),
+                    };
+                };
+            }
+        }
+        this.#nh = new AdapterGame({
+            seed: config.seed,
+            datetime: config.datetime,
+            nethackrc: config.nethackrc,
+            tzOffset: config.tzOffset ?? 0,
+            // phase2/README.md: an omitted unix_username matches no sysconf
+            // list except `*`, which an empty account name gives.
+            unixUsername: config.unix_username ?? '',
+            configfilePath: config.configfile_path ?? DEFAULT_CONFIGFILE_PATH,
+            storage: storage ?? null,
+        });
+        this.#nh._pendingDisplay = this.#display;
+    }
+
+    // Start the game and resolve with its first observation.
+    start() {
+        resetArgumentMisuses();
+        const first = this.#next();
+        this.#drive();
+        return first;
+    }
+
+    // The whole game, run as one background task: startup, then
+    // moveloop_core() until the game terminates (js/jsmain.js playSegment()
+    // runs the same loop over a recorded key list). It ends only on
+    // termination or an engine error; otherwise it stays suspended in
+    // readKey() between keys.
+    async #drive() {
+        const limit = segmentIterationLimit(1);
+        try {
+            if (await this.#nh.start()) {
+                while (!isTerminated() && !game.program_state?.gameover) {
+                    // A counted command can run up to MAX_COMMAND_COUNT
+                    // passes on one key (the bound playSegment() uses).
+                    if (++this.#passes > limit)
+                        throw new Error(`no key was read in ${limit} turns`);
+                    await moveloop_core();
+                }
+            }
+        } catch (error) {
+            // An engine error, an unported path's Unsupported*Error included,
+            // ends the game the way js/jsmain.js runSegment() ends a segment:
+            // the caller gets what was captured before it, and nothing
+            // throws. In Phase I a runSegment() that threw cost the judge
+            // that segment and every later one.
+            this.segmentError = {
+                name: error instanceof Error ? error.name : typeof error,
+                message: String(error instanceof Error ? error.message : error),
+                stack: error instanceof Error ? error.stack ?? null : null,
+            };
+        }
+        this.#ended = true;
+        this.#settle();
+    }
+
+    #next() {
+        return new Promise((resolve) => { this.#resolve = resolve; });
+    }
+
+    // Answer the waiting caller with the boundary the hook captured last, and
+    // the PRNG calls and animation frames since the previous observation.
+    //
+    // Once the game has ended, by termination or by an engine error, the
+    // phase is 'terminal'. After an error the screen is the last one
+    // captured before it, as runSegment() keeps only captured screens; the
+    // observation still carries the calls and frames up to the error.
+    // 'terminal' is the phase for a game that reads no more keys, so the
+    // judge stops sending them instead of comparing a frozen screen with
+    // the rest of the recording. Every later step() answers with the same
+    // screen and no calls or frames.
+    #settle() {
+        const resolve = this.#resolve;
+        if (!resolve) return;
+        this.#resolve = null;
+        const log = getRngLog();
+        const rng = log.slice(this.#rngReported).filter((e) => RNG_CALL.test(e));
+        this.#rngReported = log.length;
+        const animationFrames = this.#frames;
+        this.#frames = [];
+        // A game that ended in startup before any boundary shows a blank
+        // screen.
+        const boundary = this.#boundary ?? {
+            phase: 'terminal',
+            turn: 0,
+            screen: observedScreen(this.#display),
+        };
+        resolve({
+            phase: this.#ended ? 'terminal' : boundary.phase,
+            turn: boundary.turn,
+            screen: boundary.screen,
+            rng,
+            animationFrames,
+        });
+    }
+
+    #checkOpen() {
+        if (this.#closed) throw new Error('this session is closed');
+        if (liveSession !== this) {
+            throw new Error('a later createSession() or importLivesnap() '
+                + 'replaced this session');
+        }
+    }
+
+    // Feed one key: a one-character string, as the recorder sends one byte
+    // per key, or its character code. A carriage return arrives as a newline
+    // (js/jsmain.js recordedInputCodes()).
+    async step(key) {
+        this.#checkOpen();
+        const codes = typeof key === 'number' ? [key]
+            : recordedInputCodes(String(key));
+        if (codes.length !== 1 || !Number.isInteger(codes[0]))
+            throw new TypeError(`step() takes one key, not ${JSON.stringify(key)}`);
+        const next = this.#next();
+        if (this.#ended) {
+            // After the game ends, a key changes nothing.
+            this.#settle();
+            return next;
+        }
+        this.#passes = 0;
+        this.#display.pushKey(codes[0]);
+        return next;
+    }
+
+    async exportLivesnap() {
+        this.#checkOpen();
+        throw new Error('Livesnap export is not implemented in this adapter yet');
+    }
+
+    // Release the game. It stays suspended in readKey(), which nothing can
+    // now resume.
+    async close() {
+        this.#closed = true;
+        this.#resolve = null;
+        this.#display = null;
+        this.#nh = null;
+        if (liveSession === this) liveSession = null;
+    }
+
+    static async create(config, storage) {
+        checkConfig(config);
+        const session = new Phase2Session(config, storage);
+        liveSession = session;
+        const observation = await session.start();
+        return { session, observation };
+    }
+}
+
+export async function createSession(config, context = {}) {
+    return Phase2Session.create(config, context?.storage);
+}
+
+export async function importLivesnap(_record, _config, _context) {
+    throw new Error('Livesnap import is not implemented in this adapter yet');
+}
