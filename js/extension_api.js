@@ -50,7 +50,8 @@ import {
 } from './const.js';
 import { BOULDER } from './objects.js';
 import { m_at, place_monster, remove_monster } from './monst.js';
-import { goodpos, rloc_to_async } from './teleport.js';
+import { goodpos, rloc_to_async, teleds } from './teleport.js';
+import { hurtle } from './dothrow.js';
 import { canspotmon, hero_glyph_info, mon_to_glyph, newsym, obj_to_glyph, show_glyph_cell } from './display.js';
 import { obj_extract_self } from './invent.js';
 import { place_object } from './mkobj.js';
@@ -500,22 +501,23 @@ async function set_structure(state, x, y, kind) {
 // through reflected_presentation(); the module's reflectionState key is what
 // a save keeps, and a restore rebuilds the overlays from it.
 
+// What the source square shows a reflection: the hero, else any monster
+// there, else the top floor object, as a glyph presentation; or null.
 function reflected_glyph(state, sx, sy) {
-    if (u_at(sx, sy, state)) return hero_glyph_info(state).glyph;
+    const shown = (value) => (typeof value === 'number' ? map_glyphinfo(value, state) : value);
+    if (u_at(sx, sy, state)) return shown(hero_glyph_info(state));
     const mon = m_at(sx, sy, state);
-    if (mon) return mon_to_glyph(mon, state);
+    if (mon) return shown(mon_to_glyph(mon, state));
     const top = state.level.objects[sx]?.[sy];
-    if (top) return obj_to_glyph(top, state);
+    if (top) return shown(obj_to_glyph(top, state));
     return null;
 }
 
 export function reflected_presentation(x, y, presentation, state = game) {
     const source = extension_runtime(state)?.reflections?.get(`${x},${y}`);
     if (!source) return presentation;
-    const glyph = reflected_glyph(state, ...source);
-    if (glyph === null) return presentation;
     if (Hallucination(state.u)) note_unported('API.md api.map.reflect hallucinated reflection');
-    return map_glyphinfo(glyph, state);
+    return reflected_glyph(state, ...source) ?? presentation;
 }
 
 async function reflect(state, sx, sy, tx, ty) {
@@ -523,9 +525,9 @@ async function reflect(state, sx, sy, tx, ty) {
     check_square('api.map.reflect', tx, ty);
     const runtime = extension_runtime(state);
     (runtime.reflections ??= new Map()).set(`${tx},${ty}`, [sx, sy]);
-    const glyph = reflected_glyph(state, sx, sy);
-    if (glyph !== null) show_glyph_cell(tx, ty, map_glyphinfo(glyph, state));
-    return glyph !== null;
+    const shown = reflected_glyph(state, sx, sy);
+    if (shown) show_glyph_cell(tx, ty, shown);
+    return shown !== null;
 }
 
 async function unreflect(state, tx, ty) {
@@ -607,6 +609,39 @@ export function make_extension_api(state, installed) {
         obj_extract_self(obj, { state });
         place_object(obj, x, y, { state });
         newsym(ox, oy);
+        newsym(x, y);
+        return true;
+    };
+    // API.md, `api.teleport(x, y)`: teleds() onto an open square; the form
+    // with no arguments (u_on_rndspot()'s place_lregion()) is not ported.
+    api.teleport = async (...args) => {
+        if (!args.length) throw new Error('api.teleport() with no square is not implemented by this host');
+        const [x, y] = args;
+        check_square('api.teleport', x, y);
+        if (!ACCESSIBLE(state.level.at(x, y).typ) || m_at(x, y, state)) {
+            if (extension_runtime(state).branch?.namespace.definition.levels.some((l) => l.floatState))
+                note_unported('API.md api.teleport floatState landing');
+            return false;
+        }
+        await teleds(x, y, 0, state); // TELEDS_NO_FLAGS
+        return true;
+    };
+    // API.md, `api.hurtle`: dothrow.c hurtle(dx, dy, distance, FALSE).
+    api.hurtle = async (dx, dy, distance) => { await hurtle(dx, dy, distance, false, state); };
+    api.map.setDescription = async (x, y, text, color, glyph) => {
+        check_square('api.map.setDescription', x, y);
+        const old = map_description_at(x, y, state);
+        if (text === null) {
+            if (color != null || glyph != null)
+                throw new TypeError('api.map.setDescription: clearing takes no color or glyph');
+            if (!old) return false;
+            delete state.level.mapDescriptions[`${x},${y}`];
+        } else {
+            check_description(text, glyph, color);
+            const entry = { text, ...(glyph != null && { glyph }), ...(color != null && { color }) };
+            if (old && JSON.stringify(old) === JSON.stringify(entry)) return false;
+            set_description(state, x, y, text, glyph, color, true);
+        }
         newsym(x, y);
         return true;
     };

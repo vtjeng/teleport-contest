@@ -1500,7 +1500,9 @@ export function dead_species(m_idx, egg = false, env = {}) {
 
     const state = env.state ?? game;
     const mvitals = state?.svm?.mvitals;
-    if (!Array.isArray(mvitals) || mvitals.length !== M.NUMMONS)
+    // Extension module species' rows follow the native ones
+    // (js/extension_api.js register_extension_content()).
+    if (!Array.isArray(mvitals) || mvitals.length < M.NUMMONS)
         throw new Error('dead_species requires initialized mvitals');
 
     const alt_idx = egg ? big_to_little(m_idx) : m_idx;
