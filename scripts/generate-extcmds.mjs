@@ -16,7 +16,7 @@ const CMD_PATH = join(UPSTREAM_ROOT, 'src', 'cmd.c');
 const FUNC_TAB_PATH = join(UPSTREAM_ROOT, 'include', 'func_tab.h');
 const DEFSYM_PATH = join(UPSTREAM_ROOT, 'include', 'defsym.h');
 const OUTPUT_PATH = join(PROJECT_ROOT, 'js', 'extcmdlist_data.js');
-const PINNED_REVISION = '16ff59115315917b93185d026aeefea06db9b0f4';
+const PINNED_REVISION = 'f08b2abe387955a52602b0e2e9495f402bd9b703';
 
 // Every preprocessor condition that appears inside extcmdlist[], keyed by the
 // exact directive text and resolved against the recorder build rather than

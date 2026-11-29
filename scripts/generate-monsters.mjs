@@ -22,7 +22,7 @@ const UPSTREAM_ROOT = join(PROJECT_ROOT, 'nethack-c', 'upstream');
 const UPSTREAM_INCLUDE = join(UPSTREAM_ROOT, 'include');
 const UPSTREAM_UNIX = join(UPSTREAM_ROOT, 'sys', 'unix');
 const OUTPUT_PATH = join(PROJECT_ROOT, 'js', 'monsters.js');
-const PINNED_REVISION = '16ff59115315917b93185d026aeefea06db9b0f4';
+const PINNED_REVISION = 'f08b2abe387955a52602b0e2e9495f402bd9b703';
 const checkOnly = process.argv.length === 3 && process.argv[2] === '--check';
 if (process.argv.length > (checkOnly ? 3 : 2))
     throw new Error('Usage: node scripts/generate-monsters.mjs [--check]');

@@ -41,7 +41,7 @@ import { MACROS as STRUCT_MACROS, preprocessBody } from './generate-zero-structs
 
 const PROJECT_ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 const UPSTREAM_ROOT = join(PROJECT_ROOT, 'nethack-c', 'upstream');
-const PINNED_REVISION = '16ff59115315917b93185d026aeefea06db9b0f4';
+const PINNED_REVISION = 'f08b2abe387955a52602b0e2e9495f402bd9b703';
 const OUTPUT = 'js/decl.js';
 
 export const GROUP_LETTERS = [...'abcdefghijklmnopqrstuvwxyz'];

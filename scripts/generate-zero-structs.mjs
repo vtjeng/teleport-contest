@@ -43,7 +43,7 @@ import { fileURLToPath } from 'node:url';
 const PROJECT_ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 const UPSTREAM_ROOT = join(PROJECT_ROOT, 'nethack-c', 'upstream');
 const INCLUDE = join(UPSTREAM_ROOT, 'include');
-const PINNED_REVISION = '16ff59115315917b93185d026aeefea06db9b0f4';
+const PINNED_REVISION = 'f08b2abe387955a52602b0e2e9495f402bd9b703';
 
 // The macros the struct bodies test, as the recorder build defines them.
 // The recorder is built from sys/unix/hints/linux-minimal or

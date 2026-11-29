@@ -20,7 +20,7 @@ const DEFAULT_NETHACK = join(
     PROJECT_ROOT, 'nethack-c', 'recorder', 'install', 'games', 'nethack',
 );
 const OUTPUT_PATH = join(PROJECT_ROOT, 'scripts', 'glyph-id-reference.txt.gz');
-// nethack-c/upstream's gitlink pins 16ff59115315917b93185d026aeefea06db9b0f4.
+// nethack-c/upstream's gitlink pins f08b2abe387955a52602b0e2e9495f402bd9b703.
 // The recorder binary is built from that checkout by the repository's normal
 // recorder workflow; unlike the generated JS tables, it is not committed.
 

@@ -19,7 +19,7 @@ const UPSTREAM_INCLUDE = join(UPSTREAM_ROOT, 'include');
 const UPSTREAM_UNIX = join(UPSTREAM_ROOT, 'sys', 'unix');
 const CFGFILES_C = join(UPSTREAM_ROOT, 'src', 'cfgfiles.c');
 const OUTPUT_PATH = join(PROJECT_ROOT, 'js', 'config_statement_data.js');
-const PINNED_REVISION = '16ff59115315917b93185d026aeefea06db9b0f4';
+const PINNED_REVISION = 'f08b2abe387955a52602b0e2e9495f402bd9b703';
 
 // makedefs creates these headers during a build. Neither contributes a macro
 // that selects a config_line_stmt[] row.

@@ -17,7 +17,7 @@ const COLOR_PATH = join(UPSTREAM_ROOT, 'include', 'color.h');
 const DEFSYM_PATH = join(UPSTREAM_ROOT, 'include', 'defsym.h');
 const SYMBOLS_PATH = join(UPSTREAM_ROOT, 'dat', 'symbols');
 const OUTPUT_PATH = join(PROJECT_ROOT, 'js', 'symbol_data.js');
-const PINNED_REVISION = '16ff59115315917b93185d026aeefea06db9b0f4';
+const PINNED_REVISION = 'f08b2abe387955a52602b0e2e9495f402bd9b703';
 
 const MAXPCHARS = 105;
 const MAXOCLASSES = 18;

@@ -16,7 +16,7 @@ const PROJECT_ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 const UPSTREAM_ROOT = join(PROJECT_ROOT, 'nethack-c', 'upstream');
 const SOURCE_PATH = join(UPSTREAM_ROOT, 'src', 'wizard.c');
 const OUTPUT_PATH = join(PROJECT_ROOT, 'js', 'nasties_data.js');
-const PINNED_REVISION = '16ff59115315917b93185d026aeefea06db9b0f4';
+const PINNED_REVISION = 'f08b2abe387955a52602b0e2e9495f402bd9b703';
 
 // Parse the nasties[] initializer from wizard.c. The table starts with
 // "static NEARDATA const int nasties[] = {" and ends at the next "};".
