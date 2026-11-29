@@ -13,6 +13,11 @@
 //               (default: the adapter's, /home/rodney/.nethackrc). A local
 //               recording shows its temporary HOME there instead.
 //   --json      Print one JSON line per session instead of the table.
+//   --example   Instead, play the first, ordinary-NetHack game of
+//               phase2/example/session.json and compare its observations
+//               with the start of the example's reference screens and PRNG
+//               calls. phase2/run-example.mjs stops at that game's Livesnap
+//               export, before it compares anything.
 //
 // Each directory is listed directly, not recursively, for *.session.json
 // files, as frozen/ps_test_runner.mjs lists one. All sessions run in this one
@@ -62,16 +67,19 @@ const ROWS = 24;
 const COLS = 80;
 
 function parseArgs(argv) {
-    const options = { dst: false, json: false, configfile: null, targets: [] };
+    const options = {
+        dst: false, json: false, example: false, configfile: null, targets: [],
+    };
     for (const arg of argv) {
         if (arg === '--json') options.json = true;
+        else if (arg === '--example') options.example = true;
         else if (arg.startsWith('--configfile=')) options.configfile = arg.slice(13);
         else if (arg === '--dst=0') options.dst = false;
         else if (arg === '--dst=1') options.dst = true;
         else if (arg.startsWith('--')) throw new Error(`unknown option ${arg}`);
         else options.targets.push(arg);
     }
-    if (!options.targets.length) {
+    if (!options.targets.length && !options.example) {
         throw new Error('usage: node scripts/phase2-replay.mjs [--dst=0|1] '
             + '[--configfile=PATH] [--json] <file-or-dir>...');
     }
@@ -410,8 +418,35 @@ async function replaySession(path, options) {
     };
 }
 
+// The worked example's first game against the start of its reference.
+async function checkExample() {
+    const example = JSON.parse(readFileSync(
+        new URL('../phase2/example/session.json', import.meta.url), 'utf8'));
+    const [game] = example.segments;
+    const { session, observation } = await createSession(
+        game.config, { storage: memoryStorage() });
+    const observations = [observation];
+    for (const key of game.keys) observations.push(await session.step(key));
+    await session.close();
+    const screens = observations.flatMap(
+        (o) => [...o.animationFrames, o.screen]);
+    const matched = screens.filter((screen, i) => strictScreensEqual(
+        screen, example.reference.screens[i])).length;
+    const rng = observations.flatMap((o) => o.rng);
+    let same = 0;
+    while (same < rng.length && rng[same] === example.reference.rng[same]) same++;
+    console.log(`  example game 1: screens ${matched}/${screens.length} `
+        + `equal to reference.screens[0..${screens.length - 1}]; `
+        + `PRNG ${same}/${rng.length} equal to the start of reference.rng; `
+        + `phases ${observations.map((o) => o.phase).join(' ')}`);
+}
+
 async function main() {
     const options = parseArgs(process.argv.slice(2));
+    if (options.example) {
+        await checkExample();
+        return;
+    }
     const totals = {
         sessions: 0, passed: 0, rng: [0, 0], screens: [0, 0], frames: [0, 0],
         strict: [0, 0], strictFrames: [0, 0],
