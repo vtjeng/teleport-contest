@@ -1067,9 +1067,11 @@ export async function look_engrs(nearby, state = game) {
             let glyph = glyph_at(x, y, state);
             const symbol = glyph_is_cmap(glyph)
                 ? glyph_to_cmap(glyph) : null;
+            // pager.c obscbuf: kept apart so that cutting the engraving
+            // text cannot cut the encoded glyph in half
+            let obscbuf = '';
             if (!isCmapEngraving(symbol) && symbol !== S_grave) {
-                description += `, obscured by ${encglyph(glyph, state)}`;
-                description = description.slice(0, BUFSZ - 1);
+                obscbuf = `, obscured by ${encglyph(glyph, state)}`;
                 glyph = headstone
                     ? cmap_to_glyph(S_grave, state)
                     : engraving_to_glyph(engraving, state);
@@ -1088,8 +1090,8 @@ export async function look_engrs(nearby, state = game) {
                 prefix = prefix.padStart(mode === GPCOORDS_MAP ? 8 : 12);
             const outbuf = `${prefix}  ${encglyph(glyph, state)} `;
             /* guard against potential overflow */
-            description = description.slice(0, BUFSZ - 1 - outbuf.length);
-            lines.push(ttyPutmixedLine(outbuf + description, state));
+            description = description.slice(0, BUFSZ - 1 - outbuf.length - obscbuf.length);
+            lines.push(ttyPutmixedLine(outbuf + description + obscbuf, state));
         }
     }
     if (lines.length) {
