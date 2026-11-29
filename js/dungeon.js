@@ -12,6 +12,7 @@ import { finish_steps, ImpossibleCall, sync_impossible } from './source_steps.js
 import { isok } from './cmd_isok.js';
 import { rn2, rnd } from './rng.js';
 import { DUNGEON_DATA } from './dungeon_data.js';
+import { extension_dungeon_data } from './extensions.js';
 import {
     BRANCH_LIMIT,
     D_ALIGN_CHAOTIC,
@@ -3012,7 +3013,9 @@ export function init_dungeons(
 
     let dngidx = 0;
     let initializedLevelCount = 0;
-    for (const rawDungeon of DUNGEON_DATA) {
+    // An enabled extension's branch replaces Sokoban's entry
+    // (phase2/extensions/API.md, "Replacing Sokoban during dungeon setup").
+    for (const rawDungeon of extension_dungeon_data(DUNGEON_DATA, state)) {
         if (!init_dungeon_dungeons(
             rawDungeon,
             pd,

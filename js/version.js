@@ -143,6 +143,12 @@ export async function doextversion(
     { displayTextWindow, random },
 ) {
     const lines = [{ text: getversionstring() }];
+    // phase2/extensions/API.md, "In the game": the enabled extension
+    // modules, on the line below the banner. Imported here, not at the top,
+    // to keep this file a leaf of const.js's imports.
+    const { extensions_version_line } = await import('./extensions.js');
+    const extensions = extensions_version_line(state);
+    if (extensions) lines.push({ text: extensions });
     const runtimeLines = runtime_info_init();
     const runtimeContext = { index: 0 };
     let prolog = true;
