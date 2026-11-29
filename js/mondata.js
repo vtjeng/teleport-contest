@@ -1133,10 +1133,14 @@ export function name_to_monplus(in_str, env = {}) {
     let matchedLength = 0;
     let matchedGender = -1;
 
+    // C's loop stops at NUMMONS. With `env.modules` (wizard ^G alone) it runs
+    // on through the module types after the terminator: API.md, "Never
+    // random, never genocided, no bones", makes them by name there.
+    const end = env?.modules ? mons.length : M.NUMMONS;
     canonical:
-    for (let index = M.LOW_PM; index < M.NUMMONS; ++index) {
+    for (let index = M.LOW_PM; index < end; ++index) {
         for (let gender = MALE; gender < NUM_MGENDERS; ++gender) {
-            const name = mons[index].pmnames[gender];
+            const name = mons[index].pmnames?.[gender];
             if (!name || name.length <= matchedLength
                 || !asciiStartsWith(input, name)) {
                 continue;
