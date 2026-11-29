@@ -1432,7 +1432,7 @@ export async function dozap(state = game) {
     }
     if (await check_capacity(null, state))
         return ECMD_OK;
-    const obj = await getobj('zap', zap_ok, GETOBJ_NOFLAGS, state);
+    let obj = await getobj('zap', zap_ok, GETOBJ_NOFLAGS, state);
     if (!obj)
         return ECMD_CANCEL;
 
@@ -1467,6 +1467,7 @@ export async function dozap(state = game) {
             + killer_xname(obj, state);
         state.current_wand = obj;
         const damage = await zapyourself(obj, true, state);
+        obj = state.current_wand;
         state.current_wand = null;
         if (damage !== 0) {
             await losehp(
@@ -1482,20 +1483,11 @@ export async function dozap(state = game) {
          * useup -> obfree -> dealloc_obj -> free(obj)
          */
         // That chain is why C reloads `obj` from gc.current_wand afterwards
-        // and tests it for NULL below: weffects() can free the wand. Nothing
-        // this port reaches inside weffects() frees it -- the priest whose
-        // temple the chain names is behind the monster arm dobuzz() refuses --
-        // so the wand below is still the one getobj() answered and C's
-        // `obj &&` term has no reachable false case.
-        //
-        // gc.current_wand is what makes the wand reachable from the bottom of
-        // that chain without being passed down it. zhitu():4563 is this port's
-        // one reader, telling a wand's "zapped" from a horn's "played" in the
-        // killer it builds. muse.c, music.c, priest.c and apply.c are C's
-        // other writers, and none of them is ported.
+        // and tests it for NULL below: dealloc_obj() clears it.
         state.current_wand = obj;
         try {
             await weffects(obj, state);
+            obj = state.current_wand;
         } finally {
             // JavaScript's fail-closed boundaries unwind where C's call would
             // complete. Do not let that artificial exit retain the transient
@@ -1506,7 +1498,7 @@ export async function dozap(state = game) {
     // end.c done() is NORETURN in C: a fatal self-zap or ray never reaches
     // this tail, and done_object_cleanup() has already freed the wand.
     if (state.program_state?.gameover) return ECMD_TIME;
-    if (obj.spe < 0) {
+    if (obj && obj.spe < 0) {
         await ttyPline(`${Tobjnam(obj, 'turn', state)} to dust.`, state);
         await useupall(obj, { state }); /* calls freeinv() -> update_inventory() */
     } else {
@@ -4696,6 +4688,7 @@ export async function bhit(
 
     const tetheredWeapon = weapon === THROWN_TETHERED_WEAPON && Boolean(obj);
     const zapped = weapon === ZAPPED_WAND;
+    const tracked = zapped && obj === state.current_wand;
     const flashed = weapon === FLASHED_LIGHT;
     const invisBeam = weapon === INVIS_BEAM;
     const kicked = weapon === KICKED_WEAPON;
@@ -4904,6 +4897,12 @@ export async function bhit(
             } else if (zapped) {
                 if (fhitm && await fhitm(mtmp, obj, state, random, rawEnv))
                     return mtmp;
+                // angering a temple priest brings down his god's lightning,
+                // which might have destroyed the wand
+                if (tracked && !state.current_wand) {
+                    pobj.obj = null;
+                    break;
+                }
                 range -= 3;
             } else {
                 state.gn ??= {};
