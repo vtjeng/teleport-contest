@@ -16,9 +16,14 @@
 //
 // `--history off` replaces the session's UndoHistory.reached() with a no-op,
 // so that the same steps run with no capture: the cost of a bare step.
+// `--workload replay` times, in place of the ^R steps of 4., the session's own
+// recorded keys after the boundary, each step that reaches a command
+// boundary until --samples of them, so that the moves change the game; the
+// undo of 5. then goes back over those moves. Each timed step's CPU time
+// (process.cpuUsage(), all threads) is reported beside its wall time.
 //
 // One run prints one JSON line:
-//   node --expose-gc scripts/undo-bench.mjs [--history on|off]
+//   node --expose-gc scripts/undo-bench.mjs [--history on|off] [--workload ^R|replay]
 //        [--session FILE] [--boundary 150] [--fill 250] [--samples 200]
 //        [--undo 100] [--repeats 20] [--limit 250]
 // `--pair DIR_A,DIR_B --runs N` runs this script from two checkouts (each a
@@ -60,10 +65,14 @@ function rss() {
     return process.memoryUsage().rss;
 }
 
-async function timed(session, key) {
+const cpuMs = (c) => (c.user + c.system) / 1000;
+async function timed(session, key, cpu) {
+    const c = process.cpuUsage();
     const t = performance.now();
     const o = await session.step(key);
-    return [performance.now() - t, o];
+    const ms = performance.now() - t;
+    cpu?.push(cpuMs(process.cpuUsage(c)));
+    return [ms, o];
 }
 
 async function runOne() {
@@ -75,6 +84,7 @@ async function runOne() {
     const repeats = Number(opt('repeats', 20));
     const limit = Number(opt('limit', 250));
     const history = opt('history', 'on');
+    const workload = opt('workload', '^R');
     const seg = JSON.parse(readFileSync(file, 'utf8')).segments[0];
     const keys = recordedInputCodes(seg.moves ?? '');
     const { session, observation } = await createSession({
@@ -95,14 +105,28 @@ async function runOne() {
     for (let i = 0; i < fill; i++) await session.step(CTRL_R);
     const afterFill = rss();
     const capture = [];
-    for (let i = 0; i < samples; i++) capture.push((await timed(session, CTRL_R))[0]);
+    const captureCpu = [];
+    if (workload === 'replay') {
+        while (capture.length < samples && step < keys.length) {
+            const cpu = [];
+            const [ms, next] = await timed(session, keys[step++], cpu);
+            if (next.phase === 'command') {
+                capture.push(ms);
+                captureCpu.push(cpu[0]);
+            } else if (next.phase === 'terminal') break;
+        }
+        if (capture.length < undoMoves) throw new Error(`only ${capture.length} replayed moves`);
+    } else {
+        for (let i = 0; i < samples; i++) capture.push((await timed(session, CTRL_R, captureCpu))[0]);
+    }
     const undo = [];
+    const undoCpu = [];
     const redo = [];
     let checks = 0;
     if (history === 'on') {
         for (let r = 0; r < repeats; r++) {
             for (const ch of String(undoMoves)) await session.step(ch);
-            const [ms, back] = await timed(session, CTRL_Z);
+            const [ms, back] = await timed(session, CTRL_Z, undoCpu);
             undo.push(ms);
             for (const ch of `#redo ${undoMoves}`) await session.step(ch);
             const [redoMs, ahead] = await timed(session, '\n');
@@ -114,9 +138,11 @@ async function runOne() {
         }
     }
     const result = {
-        history, session: file, boundary, fill, samples, undoMoves, repeats, limit,
+        history, workload, session: file, boundary, fill, samples, undoMoves, repeats, limit,
         capture: summary(capture),
+        captureCpu: captureCpu.length ? summary(captureCpu) : null,
         undo: undo.length ? summary(undo) : null,
+        undoCpu: undoCpu.length ? summary(undoCpu) : null,
         redo: redo.length ? summary(redo) : null,
         checks: `${checks}/${undo.length}`,
         rssBeforeFill: before,
@@ -132,7 +158,7 @@ function runPair() {
     const dirs = opt('pair').split(',').map((d) => resolve(d));
     const runs = Number(opt('runs', 4));
     const passOn = ['--session', resolve(opt('session', 'sessions/seed0360-wizard-world-tour.session.json'))];
-    for (const name of ['history', 'boundary', 'fill', 'samples', 'undo', 'repeats', 'limit']) {
+    for (const name of ['history', 'workload', 'boundary', 'fill', 'samples', 'undo', 'repeats', 'limit']) {
         const v = opt(name, null);
         if (v !== null) passOn.push(`--${name}`, name === 'session' ? resolve(v) : v);
     }
