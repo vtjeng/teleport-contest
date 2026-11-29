@@ -513,6 +513,11 @@ async function checkExample() {
     const undo = second.keys.indexOf('\x1a');
     await checkExampleGame('game 2 (Quendor)', second, second.keys.slice(0, undo),
         11, 2907, example.reference);
+    // The judge runs games one after another in one process, which keeps
+    // the imported module instances (js/extensions.js), so the Quendor game
+    // must play the same the second time.
+    await checkExampleGame('game 2 again', second, second.keys.slice(0, undo),
+        11, 2907, example.reference);
 }
 
 async function main() {

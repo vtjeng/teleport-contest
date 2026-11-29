@@ -2,8 +2,9 @@
 // `api` object each enabled module's install(api) and level builders
 // receive. Spec: phase2/extensions/API.md, sections 1, 4 and 5 (cited
 // below as "API.md, <section>"). js/extensions.js loads the modules and
-// dispatches the hooks; it imports this file only once a module is
-// enabled, so an ordinary game never loads it.
+// dispatches the hooks. js/display.js imports this file for
+// extension_presentation(), which changes nothing in a game with no module
+// enabled.
 //
 // Every operation copies values in and out: engine structs never reach a
 // module (API.md, "Semantic Entity Views"). Every operation names its
@@ -52,7 +53,9 @@ import { BOULDER } from './objects.js';
 import { m_at, place_monster, remove_monster } from './monst.js';
 import { goodpos, rloc_to_async, teleds } from './teleport.js';
 import { hurtle } from './dothrow.js';
-import { canspotmon, hero_glyph_info, mon_to_glyph, newsym, obj_to_glyph, show_glyph_cell } from './display.js';
+import {
+    canspotmon, hero_glyph_info, mon_to_glyph, newsym_async, obj_to_glyph, show_glyph_cell,
+} from './display.js';
 import { obj_extract_self } from './invent.js';
 import { place_object } from './mkobj.js';
 import { levltyp_to_name } from './cmd.js';
@@ -417,8 +420,8 @@ async function step_toward(state, mon, x, y) {
     const [ox, oy] = [mon.mx, mon.my];
     remove_monster(ox, oy, state);
     place_monster(mon, best[0], best[1], state);
-    newsym(ox, oy);
-    newsym(best[0], best[1]);
+    await newsym_async(ox, oy, { state });
+    await newsym_async(best[0], best[1], { state });
     return true;
 }
 
@@ -490,7 +493,7 @@ async function set_structure(state, x, y, kind) {
     recalc_block_point(x, y, state);
     state.vision_full_recalc = 1;
     await vision_recalc_async(0);
-    newsym(x, y);
+    await newsym_async(x, y, { state });
     return true;
 }
 
@@ -533,7 +536,7 @@ async function reflect(state, sx, sy, tx, ty) {
 async function unreflect(state, tx, ty) {
     check_square('api.map.unreflect', tx, ty);
     extension_runtime(state).reflections?.delete(`${tx},${ty}`);
-    newsym(tx, ty);
+    await newsym_async(tx, ty, { state });
     return true;
 }
 
@@ -608,8 +611,8 @@ export function make_extension_api(state, installed) {
         const [ox, oy] = [obj.ox, obj.oy];
         obj_extract_self(obj, { state });
         place_object(obj, x, y, { state });
-        newsym(ox, oy);
-        newsym(x, y);
+        await newsym_async(ox, oy, { state });
+        await newsym_async(x, y, { state });
         return true;
     };
     // API.md, `api.teleport(x, y)`: teleds() onto an open square; the form
@@ -642,7 +645,7 @@ export function make_extension_api(state, installed) {
             if (old && JSON.stringify(old) === JSON.stringify(entry)) return false;
             set_description(state, x, y, text, glyph, color, true);
         }
-        newsym(x, y);
+        await newsym_async(x, y, { state });
         return true;
     };
     api.monster.current = (mid) => {

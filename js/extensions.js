@@ -60,6 +60,13 @@
 // every module's files, the imported namespaces, the registered listeners,
 // level builders and notices, and the api object each module got.
 //
+// Each module's `api` object (js/extension_api.js make_extension_api())
+// holds the game object it was installed on. An undo or an import that
+// replaces the game object itself must therefore install the modules again
+// (load_enabled_extensions() and build_extension_types() on the new game);
+// one that restores the game's fields in place keeps them working, as long
+// as it carries game.extensions and leaves game.extensionRuntime alone.
+//
 // No state is kept at module level here: the judge runs many games in one
 // process. Imported module namespaces are cached by the JavaScript engine
 // under their data: URL, which depends only on the files' bytes, so the
