@@ -665,6 +665,53 @@ test('a copied object that changes and is let go in the same move is written bac
     await g.close();
 });
 
+// UNDO.md: undo rolls back all gameplay, storage included (js/undo.js
+// UndoHistory.journal()). The bones recipe's first game dies on D:3 and
+// leaves the bones file bonD0.3; its second game, in the same storage,
+// searches once, then level-teleports to D:3 and loads and unlinks them.
+test('undoing a bones arrival puts the bones file back, and redo takes it again', async () => {
+    const recipe = JSON.parse(await readFile(new URL(
+        '../recipes/bones.c/bones-lit-lamp-keeps-light-source.session.json', import.meta.url), 'utf8'));
+    const values = new Map();
+    const storage = {
+        getItem: (k) => values.get(k) ?? null,
+        setItem: (k, v) => values.set(k, String(v)),
+        removeItem: (k) => values.delete(k),
+        key: (i) => [...values.keys()][i] ?? null,
+        get length() { return values.size; },
+    };
+    const config = ({ seed, datetime, tzOffset, nethackrc, configfile_path }) =>
+        ({ seed, datetime, tzOffset, nethackrc, configfile_path });
+    const play = async (session, keys) => {
+        let o;
+        for (const key of keys) o = await session.step(key);
+        return o;
+    };
+    const BONES = 'vfs:bonD0.3';
+    let { session } = await createSession(config(recipe.segments[0]), { storage });
+    await play(session, recipe.segments[0].moves);
+    await session.close();
+    const bones = values.get(BONES);
+    assert.ok(bones);
+    ({ session } = await createSession(config(recipe.segments[1]), { storage }));
+    // ' ' reaches the first command boundary; 's' is the move to go back to.
+    const afterSearch = await play(session, ' s');
+    // ^V 3: "Get bones?" y, "Unlink bones?" y, then the arrival's --More--.
+    const arrival = '\x163\nyy';
+    let o = await play(session, `${arrival}${ESC}`);
+    assert.equal(o.phase, 'command');
+    assert.equal(values.has(BONES), false);
+    assertShows(await play(session, `#undo 1\n`), afterSearch);
+    assert.equal(values.get(BONES), bones);
+    o = await play(session, `#redo 1\n`);
+    assert.equal(values.has(BONES), false);
+    assertShows(await play(session, `#undo 1\n`), afterSearch);
+    // Played again, the arrival finds the bones as the first time.
+    o = await play(session, '\x163\n');
+    assert.equal(o.screen.cells[0].map((c) => c.ch).join('').trimEnd(), 'Get bones? [yn] (n)');
+    await session.close();
+});
+
 test('a finished game reads no more keys, undo included', async () => {
     const g = await Game.start();
     await g.type('s');

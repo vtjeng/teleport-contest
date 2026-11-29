@@ -840,6 +840,16 @@ export class UndoHistory {
     // The error that stopped history, if a capture failed. Play goes on
     // without undo: the undo key and #undo then reach the game.
     error = null;
+    // Storage writes. UNDO.md: undo rolls back all gameplay, so "A B C D,
+    // undo 3, B C" plays as "A B C"; a move that consumes a bones file
+    // (js/bones.js getbones() deletes it) must find it again when it is
+    // replayed. Storage is the host's, outside the snapshot, so journal()
+    // logs each write as { key, before, after }: per point in #writes, the
+    // writes of the move that reached it, and in #pending those made since
+    // the current point. travel() writes them back or forward.
+    #storage = null;
+    #writes = new Map();
+    #pending = [];
 
     // `limit` is config.historyLimit, the moves kept behind the current
     // point (phase2/README.md: 1 to 250, default 100).
@@ -863,17 +873,57 @@ export class UndoHistory {
         if (this.error) return;
         const s = this.#snapshots;
         try {
-            if (this.#amend && s.current >= s.firstId) s.recapture();
-            else {
+            const writes = this.#pending;
+            this.#pending = [];
+            if (this.#amend && s.current >= s.firstId) {
+                s.recapture();
+                writes.unshift(...this.#writes.get(s.current) ?? []);
+            } else {
                 // A new move discards every move waiting to be redone.
+                for (const id of this.#writes.keys()) if (id > s.current) this.#writes.delete(id);
                 s.truncate();
                 s.capture();
             }
+            if (writes.length) this.#writes.set(s.current, writes);
             s.prune(s.current - this.#limit);
+            for (const id of this.#writes.keys()) if (id <= s.firstId) this.#writes.delete(id);
         } catch (error) {
             this.error = error;
         }
         this.#amend = false;
+    }
+
+    // The game's view of the host's `storage`, which logs each write for
+    // travel() (see #writes).
+    journal(storage) {
+        this.#storage = storage;
+        const log = (key, after) => this.#pending.push({ key: String(key), before: storage.getItem(key), after });
+        return Object.freeze({
+            getItem: (key) => storage.getItem(key),
+            setItem: (key, value) => {
+                log(key, String(value));
+                storage.setItem(key, value);
+            },
+            removeItem: (key) => {
+                log(key, null);
+                storage.removeItem(key);
+            },
+            key: (index) => storage.key(index),
+            get length() { return storage.length; },
+        });
+    }
+
+    // Put storage back as it was at point `to`, from point `from`: undo the
+    // writes made since `from`, then those of each move back to `to`, or
+    // make again those of each move forward to `to`.
+    #travelStorage(from, to) {
+        const storage = this.#storage;
+        const put = ({ key }, value) => (value === null ? storage.removeItem(key) : storage.setItem(key, value));
+        const back = (writes) => { for (let i = writes.length - 1; i >= 0; i--) put(writes[i], writes[i].before); };
+        back(this.#pending);
+        this.#pending = [];
+        for (let id = from; id > to; id--) back(this.#writes.get(id) ?? []);
+        for (let id = from + 1; id <= to; id++) for (const w of this.#writes.get(id) ?? []) put(w, w.after);
     }
 
     // Called with each key before the game reads it. Returns the undo the
@@ -918,8 +968,10 @@ export class UndoHistory {
     // reaches is this point again, not a new move.
     travel(id) {
         this.#traveling = true;
+        const from = this.#snapshots.current;
         this.#snapshots.revert();
         this.#snapshots.restore(id);
+        if (this.#storage) this.#travelStorage(from, id);
         // A restore rebuilds the reflection overlays from the module state
         // (js/extensions.js), with no module code run and no PRNG call.
         restore_extension_reflections(game);

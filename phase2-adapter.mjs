@@ -301,7 +301,9 @@ class Phase2Session {
             // list except `*`, which an empty account name gives.
             unixUsername: config.unix_username ?? '',
             configfilePath: config.configfile_path ?? DEFAULT_CONFIGFILE_PATH,
-            storage: storage ?? null,
+            // js/undo.js UndoHistory.journal(): undo puts back what moves
+            // wrote to storage, such as a bones file a level arrival used.
+            storage: storage ? this.#history.journal(storage) : null,
             extensionListing,
             livesnap,
         });
