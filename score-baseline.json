@@ -7458,7 +7458,7 @@
       "rng": 2053
     },
     "light.c/wiz-light-sources-lit-archeologist.session.json": {
-      "screens": 37,
+      "screens": 38,
       "rng": 2791
     },
     "lock.c/close-door-mimic.session.json": {
@@ -13546,7 +13546,7 @@
       "rng": 2526
     },
     "restore.c/light-source-order-after-return-and-restore.session.json": {
-      "screens": 106,
+      "screens": 109,
       "rng": 9197
     },
     "restore.c/monster-carried-item-drop-after-restore.session.json": {
@@ -13670,7 +13670,7 @@
       "rng": 2123
     },
     "restore.c/timer-tie-order-after-restore.session.json": {
-      "screens": 72,
+      "screens": 74,
       "rng": 2948
     },
     "restore.c/travel-prompt-cursor-after-restore.session.json": {
@@ -15490,7 +15490,7 @@
       "rng": 3276
     },
     "timeout.c/restore-keeps-timer-id-counter.session.json": {
-      "screens": 81,
+      "screens": 82,
       "rng": 2497
     },
     "timeout.c/restored-level-timer-order-glob.session.json": {
@@ -15562,7 +15562,7 @@
       "rng": 2683
     },
     "timeout.c/wiz-timeout-visible-region-valkyrie.session.json": {
-      "screens": 45,
+      "screens": 46,
       "rng": 2976
     },
     "topl.c/autodescribe-replaces-decgraphics-look-glyph.session.json": {
@@ -18362,7 +18362,7 @@
       "rng": 3557
     },
     "wizcmds.c/sanity-check-melting-ice-timer-underwater-valkyrie.session.json": {
-      "screens": 100,
+      "screens": 101,
       "rng": 3124
     },
     "wizcmds.c/sanity-check-punished-knight-turns.session.json": {
@@ -18378,7 +18378,7 @@
       "rng": 5938
     },
     "wizcmds.c/sanity-check-tutorial-lost-leash.session.json": {
-      "screens": 57,
+      "screens": 58,
       "rng": 2723
     },
     "wizcmds.c/sanity-check-wizloadlua-vision-engraving.session.json": {
@@ -18682,7 +18682,7 @@
       "rng": 2219
     },
     "wizcmds.c/wizintrinsic-glib-int-cast-elf-ranger.session.json": {
-      "screens": 55,
+      "screens": 56,
       "rng": 2176
     },
     "wizcmds.c/wizmap-direct.session.json": {
