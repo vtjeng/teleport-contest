@@ -105,7 +105,8 @@ function punctuatedBuildOptions() {
 export function build_options() {
     return [
         '',
-        `${OPTION_INDENT}NetHack version ${mdlib_version_string('.')}`,
+        // C ref: mdlib.c build_options() STATUS_ARG for NH_STATUS_WIP.
+        `${OPTION_INDENT}NetHack version ${VERSION_MAJOR}.${VERSION_MINOR}.${PATCHLEVEL} [work-in-progress]`,
         'Options compiled into this edition:',
         '',
         ...wrapWords(punctuatedBuildOptions()),

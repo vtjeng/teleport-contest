@@ -4255,7 +4255,8 @@ async function handler_versinfo(state, helpers) {
         items: [
             [1, 'n', 'version number'],
             [2, 'g', 'game name'],
-            [4, 'b', '(not applicable)'],
+            // NH_DEVEL_STATUS is not NH_STATUS_RELEASED.
+            [4, 'b', '(not available)'],
         ].map(([value, selector, text]) => ({
             value,
             selector,
