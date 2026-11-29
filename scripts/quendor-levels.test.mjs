@@ -365,3 +365,33 @@ test('egg: applying or invoking the locked egg does nothing for the hero', () =>
     assert.match(g.messages(), /You have neither the tools nor the expertise\.[^]*Nothing happens\./);
     assert.equal(g.state.clockwork_form, 'egg');
 }));
+
+test('egg: invoked, it sings the hero home and unfolds into the canary', () => play('twisty-maze', async (g) => {
+    await g.keys('\x17unlocked The Jewel-Encrusted Egg\r');
+    await g.settle();
+    g.messages();
+    await g.keys('#invoke\re');
+    await g.settle();
+    // egg.mjs: one of four songs, api.transfer('white-house', ''), then
+    // at level_travel api.teleport before the trophy case and
+    // api.monster.create of the tame canary.
+    assert.match(g.messages(), /(you find yourself|you are set gently down|you are standing) before the trophy case\./);
+    assert.equal(g.game.u.uz.dlevel, 1);
+    assert.deepEqual(g.hero, { x: 36, y: 12 });
+    assert.equal(g.state.clockwork_form, 'canary');
+    assert.equal(g.state.xyzzy_used, true);
+    let bird = null;
+    for (let m = g.game.level.monlist; m; m = m.nmon)
+        if (m.data.mod_id === 'quendor:canary') bird = m;
+    assert.ok(bird?.mtame);
+}));
+
+test('conduct: the branch names its rules and its own conduct', () => play('twisty-maze', async (g) => {
+    await g.keys('#conduct\r');
+    // definition.rulesName and definition.conducts (insight.c
+    // show_conduct()).
+    assert.match(g.screenText(), /You haven't violated any Quendor rules\./);
+    assert.match(g.screenText(), /You have entered Quendor\./);
+    assert.match(g.screenText(), /You have been xyzzyless \(no egg flight, no mirror return\)\./);
+    await g.keys('\x1b');
+}));
