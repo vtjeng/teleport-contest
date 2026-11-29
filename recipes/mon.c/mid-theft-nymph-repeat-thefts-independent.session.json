@@ -5,6 +5,8 @@
     {
       "seed": 92310117,
       "datetime": "20410209112743",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/mon.c/mid-theft-nymph-repeat-thefts-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:Kestrel,role:Monk,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!acoustics,!safe_wait\n",
       "moves": " \u0017uncursed ring of adornment\n\u0007water nymph\nh m. \u0007water nymph\nh m. m. m. m. \u0007water nymph\nn m. m. m. m. m. m. m. m. m. m. m. m. m. m. m. m. m. m. m. m. m. m. m. m. m. m. m. m. m. i"
     }

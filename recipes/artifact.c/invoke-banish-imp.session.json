@@ -5,6 +5,8 @@
     {
       "seed": 15329011,
       "datetime": "20710209123011",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/artifact.c/invoke-banish-imp/.nethackrc",
       "nethackrc": "OPTIONS=name:Banish153,role:Priest,race:human,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen,time\n",
       "moves": "\u0017blessed Demonbane\n\u0007peaceful imp\n#invoke\ni."
     }

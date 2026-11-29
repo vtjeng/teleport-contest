@@ -5,6 +5,8 @@
     {
       "seed": 4418206,
       "datetime": "20380602201500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/o_init.c/doclassdisco-traditional-class-answer/.nethackrc",
       "nethackrc": "OPTIONS=name:Kaito,role:Samurai,race:human,gender:male,align:lawful,menustyle:traditional,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
       "moves": " `\"s`\u001bs`! s"
     }

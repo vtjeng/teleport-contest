@@ -5,6 +5,8 @@
     {
       "seed": 8411034,
       "datetime": "20261022130000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/second-strike-life-saving/.nethackrc",
       "nethackrc": "OPTIONS=name:SecondStrike,role:Samurai,race:human,gender:male,align:lawful,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!acoustics,!debug_mongen\n",
       "moves": " wb  x  #twoweapon\n   #wizwish\namulet of life saving\nPg   \u0007blue jelly\nFj          Fj          "
     }

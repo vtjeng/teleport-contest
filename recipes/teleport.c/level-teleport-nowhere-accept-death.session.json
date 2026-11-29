@@ -4,6 +4,8 @@
     {
       "seed": 77215,
       "datetime": "20390527203344",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/teleport.c/level-teleport-nowhere-accept-death/.nethackrc",
       "nethackrc": "OPTIONS=name:Nowhere,role:Archeologist,race:gnome,gender:male,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
       "moves": "\u00160\ny  y nnnnn \u001b"
     }

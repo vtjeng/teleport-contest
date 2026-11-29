@@ -5,6 +5,8 @@
     {
       "seed": 830404,
       "datetime": "20480923161500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/files.c/wizkit-after-config-error/.nethackrc",
       "nethackrc": "OPTIONS=name:Rawly,role:Priest,race:human,gender:male,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\nOPTIONS=frobnicate\nWIZKIT=kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk\n",
       "moves": "\n  jjjj i  "
     }

@@ -5,6 +5,8 @@
     {
       "seed": 17110127,
       "datetime": "20661008171931",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/Kni-loca.lua/kni-loca-female-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:KniLocaProbe,role:Knight,race:human,gender:female,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": ".\n#wizloaddes\nKni-loca.lua\n"
     }

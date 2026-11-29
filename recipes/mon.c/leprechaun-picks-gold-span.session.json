@@ -5,6 +5,8 @@
     {
       "seed": 7770020,
       "datetime": "20261026100000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mon.c/leprechaun-picks-gold-span/.nethackrc",
       "nethackrc": "OPTIONS=name:LepGold,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug\n",
       "moves": "  #wizwish\ngold\ndol\u0007leprechaun\n....................   "
     }

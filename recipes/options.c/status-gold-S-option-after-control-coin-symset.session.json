@@ -4,6 +4,8 @@
     {
       "seed": 8431207,
       "datetime": "20291003064512",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/status-gold-S-option-after-control-coin-symset/.nethackrc",
       "nethackrc": "OPTIONS=name:Brisa,role:Priest,race:elf,gender:female,align:chaotic\nOPTIONS=playmode:debug,!legacy,!tutorial,pettype:none,!autopickup,color\nOPTIONS=symset:RogueEpyx\nOPTIONS=S_boulder:0\n",
       "moves": "s\u00162\ns\u00161\ns"
     }

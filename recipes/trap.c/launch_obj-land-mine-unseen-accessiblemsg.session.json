@@ -4,6 +4,8 @@
     {
       "seed": 91823,
       "datetime": "20381104120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/launch_obj-land-mine-unseen-accessiblemsg/.nethackrc",
       "nethackrc": "OPTIONS=name:Roller,role:Archeologist,race:gnome,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!acoustics,!tips,pettype:none,!autopickup,accessiblemsg\n",
       "moves": " hh\u0017rolling boulder trap\nh\u0017land mine\n\u0017blindfold\najPkl: \u001b"
     }

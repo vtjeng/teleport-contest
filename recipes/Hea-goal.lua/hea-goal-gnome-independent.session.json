@@ -5,6 +5,8 @@
     {
       "seed": 19461019,
       "datetime": "20461022123456",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/Hea-goal.lua/hea-goal-gnome-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:HeaGoalgnome,role:Healer,race:gnome,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": ".\u0016?\n>A    #wizmap\n    "
     }

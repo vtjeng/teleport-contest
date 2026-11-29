@@ -4,6 +4,8 @@
     {
       "seed": 52817,
       "datetime": "20360714093000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/getpos.c/location-cycle-objects-piletop-rock/.nethackrc",
       "nethackrc": "OPTIONS=name:Pebble,role:Wizard,race:elf,gender:female,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips,!autopickup,pettype:none,playmode:debug\n",
       "moves": " dj\u0017rock\ndp\u0017rock\nhhdql_ooO\u001b"
     }

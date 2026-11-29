@@ -4,6 +4,8 @@
     {
       "seed": 77402918,
       "datetime": "20381119223004",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/display.c/redraw-map-reprints-unexplored-getpos/.nethackrc",
       "nethackrc": "OPTIONS=name:Ignatius,role:Monk,race:human,gender:male,align:neutral\nOPTIONS=!tutorial,!autopickup,symset:IBMGraphics_2,time\nSYMBOLS=S_unexplored:\\x60,S_stone:\\x25\n",
       "moves": " i\u001b;  \u0012ll. kk"
     }

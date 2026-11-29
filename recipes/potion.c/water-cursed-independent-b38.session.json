@@ -5,6 +5,8 @@
     {
       "seed": 92838103,
       "datetime": "20260928120633",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/potion.c/water-cursed-independent-b38/.nethackrc",
       "nethackrc": "OPTIONS=name:WaterCursedB38,role:Wizard,race:human,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none\n",
       "moves": " \u0017cursed potion of water\nqo"
     }

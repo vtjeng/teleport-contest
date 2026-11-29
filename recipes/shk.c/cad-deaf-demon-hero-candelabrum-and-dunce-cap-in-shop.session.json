@@ -5,6 +5,8 @@
     {
       "seed": 7051301,
       "datetime": "20370325152000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/shk.c/cad-deaf-demon-hero-candelabrum-and-dunce-cap-in-shop/.nethackrc",
       "nethackrc": "OPTIONS=name:Sacker,role:Valkyrie,race:dwarf,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time",
       "moves": "\u001b#wizloaddes\nminetn-7\n \u0014  ljjj.  #wizintrinsic\nj\n #polyself\nbarbed devil\n\u0017pick-axe\n\u0017sack\nafseafoa\na\n\u0017Candelabrum of Invocation\ndg \u0017+12 ring of adornment\nPhr\u0017dunce cap\nWi  ,b\n "
     }

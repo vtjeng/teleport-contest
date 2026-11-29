@@ -5,6 +5,8 @@
     {
       "seed": 16040012,
       "datetime": "20521018131500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wizcmds.c/wizard-seenv-blind/.nethackrc",
       "nethackrc": "OPTIONS=name:Seenv16040012,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "  \u0017uncursed blindfold\n  Pe#wizseenv\n .#wizseenv\n "
     }

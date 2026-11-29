@@ -5,6 +5,8 @@
     {
       "seed": 114261007,
       "datetime": "20650211101000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/c114-trapped-tin/.nethackrc",
       "nethackrc": "OPTIONS=name:TinTrap,role:Wizard,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": " \u0017blessed trapped tin of newt\n eo    "
     }

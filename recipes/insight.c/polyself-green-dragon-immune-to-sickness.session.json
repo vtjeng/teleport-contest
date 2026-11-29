@@ -5,6 +5,8 @@
     {
       "seed": 1301,
       "datetime": "20261104120000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/insight.c/polyself-green-dragon-immune-to-sickness/.nethackrc",
       "nethackrc": "OPTIONS=name:Wizard,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,time\n",
       "moves": " #polyself\ngreen dragon\n    \u0018  "
     }

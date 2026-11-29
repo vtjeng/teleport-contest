@@ -4,6 +4,8 @@
     {
       "seed": 471208,
       "datetime": "20230914061500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/getpos.c/high-byte-key-decgraphics-symbol-travel/.nethackrc",
       "nethackrc": "OPTIONS=name:Ottilie,role:Priest,race:elf,gender:female,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips,!autopickup\nOPTIONS=symset:DECgraphics\n",
       "moves": " _çþüyáø\u001b"
     }

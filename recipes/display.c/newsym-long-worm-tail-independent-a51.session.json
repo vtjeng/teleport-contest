@@ -4,6 +4,8 @@
     {
       "seed": 840041,
       "datetime": "20340917101000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/display.c/newsym-long-worm-tail-independent-a51/.nethackrc",
       "nethackrc": "OPTIONS=name:WormA51,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug\n",
       "moves": ".\u0007long worm\n"
     }

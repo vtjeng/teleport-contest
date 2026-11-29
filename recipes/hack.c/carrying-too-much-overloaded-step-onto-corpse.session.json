@@ -5,6 +5,8 @@
     {
       "seed": 2290178,
       "datetime": "20461112093000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/hack.c/carrying-too-much-overloaded-step-onto-corpse/.nethackrc",
       "nethackrc": "OPTIONS=name:Overload,role:Knight,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug,autopickup\nOPTIONS=pickup_types:%\n",
       "moves": "\u0007newt\nFh\u001710 cursed loadstones\nh"
     }

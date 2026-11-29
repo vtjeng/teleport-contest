@@ -5,6 +5,8 @@
     {
       "seed": 7301,
       "datetime": "20451103140000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/monmove.c/tame-minion-slimed-guardian-angel/.nethackrc",
       "nethackrc": "OPTIONS=name:Seraph,role:Priest,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips\nOPTIONS=playmode:debug,!autopickup,!acoustics\n",
       "moves": "#wizgenesis\nimp\n#wizkill\nh.\u001b#wizgenesis\nimp\n#wizkill\nu.\u001b\u0016?\n>J       food ration\n#levelchange\n30\n\u001b\u001b\u001b\u001b#polyself\ngreen slime\n\u001b\u001b\u001b\u001bFk\u001b\u001b\u001b\u001bFk\u001b\u001b\u001b\u001bFj\u001b\u001b\u001b\u001bFl\u001b\u001b\u001b\u001bFl\u001b\u001b\u001b\u001bms\u001b\u001bms\u001b\u001bms\u001b\u001bms\u001b\u001bms\u001b\u001bms\u001b\u001bms\u001b\u001bms\u001b\u001bms\u001b\u001bms\u001b\u001bms\u001b\u001bms\u001b\u001b"
     }

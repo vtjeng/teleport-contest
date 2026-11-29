@@ -5,6 +5,8 @@
     {
       "seed": 5530182,
       "datetime": "20340912163000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/display.c/warning-only-square-keeps-memory/.nethackrc",
       "nethackrc": "OPTIONS=name:Lookout,role:Valkyrie,race:human,gender:female,align:lawful,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
       "moves": "  #wizintrinsic\n5i>500v\n\u001b\u0014 KK.\u001b\u001b#wizgenesis\nhidden trapper\n\u001b\u001bkkkl#wizintrinsic\n5i\n\u001b\u0014 KK.\u001b\u001b"
     }

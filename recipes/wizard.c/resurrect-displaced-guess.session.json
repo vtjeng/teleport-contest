@@ -5,6 +5,8 @@
     {
       "seed": 50318826,
       "datetime": "20440312201837",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/wizard.c/resurrect-displaced-guess/.nethackrc",
       "nethackrc": "OPTIONS=name:Sigrun,role:Valkyrie,race:human,gender:female,align:lawful,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,time\n",
       "moves": "\n\u0017cloak of displacement\nWe\n\u0017Amulet of Yendor\n\n\nnothing\n\u0016?\n  N\n\n\n\nmsmsms\n\n"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 64019003,
       "datetime": "20401226100745",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/Ran-goal.lua/ran-goal-direct-female-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:RanGoalFemale,role:Ranger,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "  #wizloaddes\nRan-goal.lua\n "
     }

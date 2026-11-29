@@ -5,12 +5,16 @@
     {
       "seed": 61212,
       "datetime": "20270424183000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/role.c/incompatible-role-history-after-save-and-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:Hale,race:dwarf,align:neutral,gender:female\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "as\u0010\u0010\u0010\u001bSy"
     },
     {
       "seed": 61213,
       "datetime": "20270425183000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/role.c/incompatible-role-history-after-save-and-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:Hale,race:dwarf,align:neutral,gender:female\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "\u0010\u0010\u0010\u0010\u0010\u0010\u0010\u0010\u001b"
     }

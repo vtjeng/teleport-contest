@@ -5,6 +5,8 @@
     {
       "seed": 14029013,
       "datetime": "20510604101112",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/potion.c/upward-speed-potion-naming/.nethackrc",
       "nethackrc": "OPTIONS=name:NamingProbe,role:Barbarian,race:human,gender:female,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug\nOPTIONS=pettype:none,!acoustics,rest_on_space,!safe_wait\n",
       "moves": " \u0017potion of speed\nte<     \u001b"
     }

@@ -4,6 +4,8 @@
     {
       "seed": 660137,
       "datetime": "20250720050607",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/display.c/rogue-level-no-colour-roguesymset-default-symbols-name/.nethackrc",
       "nethackrc": "OPTIONS=name:Ugo,role:Caveman,race:gnome,gender:male,align:neutral\nOPTIONS=playmode:debug,!legacy,!tutorial,!autopickup,color,roguesymset:Default symbols\n",
       "moves": "\u001617\n\u0006shk:s"
     }

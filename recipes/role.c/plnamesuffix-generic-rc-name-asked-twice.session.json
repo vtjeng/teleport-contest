@@ -4,6 +4,8 @@
     {
       "seed": 41873,
       "datetime": "20240917143000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/role.c/plnamesuffix-generic-rc-name-asked-twice/.nethackrc",
       "nethackrc": "OPTIONS=name:game,role:Healer,race:gnome,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "nethacker\rUna\r \u001bi\u001b"
     }

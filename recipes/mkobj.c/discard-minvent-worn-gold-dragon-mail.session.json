@@ -5,6 +5,8 @@
     {
       "seed": 7302215,
       "datetime": "20480313141500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mkobj.c/discard-minvent-worn-gold-dragon-mail/.nethackrc",
       "nethackrc": "OPTIONS=name:Gilded,role:Valkyrie,race:dwarf,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!acoustics,!autopickup\n",
       "moves": " \u0017gold dragon scale mail\n\u0007tame dwarf\nde j s s s s hhhhh#wizmakemap\n s "
     }

@@ -5,6 +5,8 @@
     {
       "seed": 30418862,
       "datetime": "20460903163000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/questpgr.c/find-quest-artifact-dead-newt-then-sack/.nethackrc",
       "nethackrc": "OPTIONS=name:Seeker,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,!tips,time\n",
       "moves": " \u0017the Orb of Fate\n \u0017sack\nafse\u0017uncursed scroll of genocide\n#wizlevelport\n?\n>A  #wizgenesis\nnewt\n#wizlevelport\n?\n>z rg  newt\n#wizlevelport\n?\n>A df#wizlevelport\n?\n>z #wizlevelport\n?\n>A  \u001b"
     }

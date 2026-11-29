@@ -5,6 +5,8 @@
     {
       "seed": 17409113,
       "datetime": "20621009183119",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/Rog-goal.lua/rog-goal-direct-female-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:RogGoalProbe,role:Rogue,race:human,gender:female,align:chaotic,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "  #wizloaddes\nRog-goal\n "
     }

@@ -5,6 +5,8 @@
     {
       "seed": 8420129,
       "datetime": "20261023180000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mkmaze.c/phase-boundary-control/.nethackrc",
       "nethackrc": "OPTIONS=name:PriestAway,role:Healer,race:human,gender:male,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!acoustics,!debug_mongen,!autopickup\n",
       "moves": " #wizlevelport\nvalley\n   #migratemons\n -88\n   #wizlevelport\n27\n  \u0017blessed potion of monster detection\n   ql   "
     }

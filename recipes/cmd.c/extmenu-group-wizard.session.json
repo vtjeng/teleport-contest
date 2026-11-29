@@ -4,6 +4,8 @@
     {
       "seed": 421039,
       "datetime": "20000110090000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/extmenu-group-wizard/.nethackrc",
       "nethackrc": "OPTIONS=name:ExtMenu,role:Ranger,race:human,gender:male,align:neutral,pettype:none,!legacy,!tutorial,!splash_screen,!acoustics,extmenu,playmode:debug\n",
       "moves": ".# "
     }

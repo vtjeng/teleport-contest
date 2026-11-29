@@ -4,6 +4,8 @@
     {
       "seed": 730418,
       "datetime": "20270314162045",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/do.c/counted-rest-stopped-by-attacker/.nethackrc",
       "nethackrc": "OPTIONS=name:Restless,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,playmode:debug,!autopickup\n",
       "moves": "\u0007soldier\n\u001bm.20.    \u001b"
     }

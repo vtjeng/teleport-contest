@@ -5,6 +5,8 @@
     {
       "seed": 115261103,
       "datetime": "20800309101000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/timeout.c/c115-levitation-three-turn-variation/.nethackrc",
       "nethackrc": "OPTIONS=name:LeviWatch,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": " #wizintrinsic\n3q\n .   "
     }

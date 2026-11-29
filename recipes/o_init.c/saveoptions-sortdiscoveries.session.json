@@ -4,6 +4,8 @@
     {
       "seed": 771904,
       "datetime": "20361203201544",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/o_init.c/saveoptions-sortdiscoveries/.nethackrc",
       "nethackrc": "OPTIONS=name:Saver,role:Wizard,race:elf,gender:male,align:chaotic,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen\nOPTIONS=sortdiscoveries:c,suppress_alert:3.7.0\n",
       "moves": "\u001b#saveoptions\nyes\n"
     }

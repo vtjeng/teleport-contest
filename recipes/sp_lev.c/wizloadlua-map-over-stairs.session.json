@@ -5,6 +5,8 @@
     {
       "seed": 30418867,
       "datetime": "20480622091531",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/sp_lev.c/wizloadlua-map-over-stairs/.nethackrc",
       "nethackrc": "OPTIONS=name:Stairmap,role:Priest,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,autodescribe\n",
       "moves": "#wizloadlua\nearth\n\u001b\u0006;  <.\u001b;>\u001b\u001b"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 4400107,
       "datetime": "20320405060708",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/rocktrap-monster-independent-c44/.nethackrc",
       "nethackrc": "OPTIONS=name:RockProbe,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,time\n",
       "moves": "ssssssssssssssssssssssssssssssssssssssss"
     }

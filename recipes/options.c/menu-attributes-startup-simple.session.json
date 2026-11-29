@@ -5,6 +5,8 @@
     {
       "seed": 18032043,
       "datetime": "20561117132435",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/menu-attributes-startup-simple/.nethackrc",
       "nethackrc": "OPTIONS=name:Lysa,role:Healer,race:human,gender:female,align:neutral,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\nOPTIONS=menu_headings:blue&bold,petattr:underline\n",
       "moves": ".O:petattr\n\u001b\u001b."
     }

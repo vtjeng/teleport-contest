@@ -5,6 +5,8 @@
     {
       "seed": 9632057,
       "datetime": "20340910123456",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/read.c/create-particular-invisible-newt/.nethackrc",
       "nethackrc": "OPTIONS=name:FlashProbe,role:Barbarian,race:human,gender:female,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug\nOPTIONS=pettype:none,!acoustics,rest_on_space,!safe_wait\n",
       "moves": " \u0007invisible newt\n"
     }

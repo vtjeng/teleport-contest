@@ -5,6 +5,8 @@
     {
       "seed": 3307715,
       "datetime": "20400506081500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/bigrm-2.lua/wizloaddes-repeated-random-variants/.nethackrc",
       "nethackrc": "OPTIONS=name:Tiler,role:Ranger,race:elf,gender:male,align:chaotic,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "\u001b\u001b#wizloaddes\nbigrm-2\n\u001b\u001b\u001b#wizloaddes\nbigrm-2\n\u001b\u001b\u001b#wizloaddes\nbigrm-2\n\u001b\u001b\u001b#wizloaddes\nbigrm-2\n\u001b\u001b\u001b#wizloaddes\nbigrm-2\n\u001b\u001b\u001b#wizloaddes\nbigrm-2\n\u001b\u001b\u001b"
     }

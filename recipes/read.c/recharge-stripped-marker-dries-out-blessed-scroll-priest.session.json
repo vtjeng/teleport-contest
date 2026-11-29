@@ -5,6 +5,8 @@
     {
       "seed": 2290614,
       "datetime": "20370904170000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/read.c/recharge-stripped-marker-dries-out-blessed-scroll-priest/.nethackrc",
       "nethackrc": "OPTIONS=name:Hugo,role:Priest,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none",
       "moves": " \u0017magic marker\n\u0017cursed scroll of charging\n\u0017blessed scroll of charging\nrj irk i"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 40817263,
       "datetime": "20620922153000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dig.c/rot-organic-buried-sack-arrival/.nethackrc",
       "nethackrc": "OPTIONS=name:SackRot,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": "\u0017uncursed sack\n  aesb  de  #wizbury\n  \u00162\n  20s  20s  20s  20s  20s  20s  20s  20s  20s  20s  20s  20s  20s  20s  20s  20s  20s  20s  20s  20s  20s  20s  20s  20s  20s  20s  20s  20s  20s  20s  20s  20s  \u00161\n  s  "
     }

@@ -5,6 +5,8 @@
     {
       "seed": 24100921,
       "datetime": "20461011130917",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/minion.c/guardian-angel-conflict-dogmove-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:GuardianConflict,role:Knight,race:human,gender:male,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:dog,!autopickup,!debug_mongen,!acoustics\n",
       "moves": ".#wizlevelport\n?\n>J                                             amulet of reflection\n#wizintrinsic\n>>h\n ........................"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 17937117,
       "datetime": "20420315181920",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/display.c/newsym-replacement-ranger/.nethackrc",
       "nethackrc": "OPTIONS=name:MapGuard,role:Ranger,race:human,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "#wizmakemap\n"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 38190427,
       "datetime": "20571119140100",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/dig.c/dwarf-archeologist-grave-branch-b63/.nethackrc",
       "nethackrc": "OPTIONS=name:DwarfDelver,role:Archeologist,race:dwarf,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": " hjh\u0017grave\nae  > . . ."
     }

@@ -5,6 +5,8 @@
     {
       "seed": 3871195,
       "datetime": "20410922110000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/read.c/do_class_genocide-unchanging-dwarf-form-genocides-own-class-ranger/.nethackrc",
       "nethackrc": "OPTIONS=name:Orla,role:Ranger,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none",
       "moves": " \u0017amulet of unchanging\n\u0017blessed scroll of genocide\n#polyself\ndwarf\nPgrh  h\n    n "
     }

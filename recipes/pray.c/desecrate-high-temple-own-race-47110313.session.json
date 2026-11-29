@@ -5,6 +5,8 @@
     {
       "seed": 47110313,
       "datetime": "20581120121314",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/pray.c/desecrate-high-temple-own-race-47110313/.nethackrc",
       "nethackrc": "OPTIONS=name:A2HighAltar,role:Knight,race:human,gender:male,align:lawful,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,!acoustics\n",
       "moves": ".#wizlevelport\n?\n>J       gold piece\n#teleport\n   kkuuuuuuuu. #wizwish\nhuman corpse\n #offer\ny     n   n n "
     }

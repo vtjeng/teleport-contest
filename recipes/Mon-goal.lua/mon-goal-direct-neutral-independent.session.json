@@ -5,6 +5,8 @@
     {
       "seed": 64018317,
       "datetime": "20380714103220",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/Mon-goal.lua/mon-goal-direct-neutral-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:MonGoalNeutral,role:Monk,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "  #wizloaddes\nMon-goal.lua\n "
     }

@@ -5,6 +5,8 @@
     {
       "seed": 75210616,
       "datetime": "20981103131800",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/insight.c/ustatusline-zap-probing-self-independent-b75/.nethackrc",
       "nethackrc": "OPTIONS=name:ProbeStatusB75,role:Wizard,race:orc,gender:male,align:chaotic,playmode:debug,pettype:none,time,!legacy,!tutorial,!splash_screen,!autopickup\n",
       "moves": "\u0017wand of probing\nzn."
     }

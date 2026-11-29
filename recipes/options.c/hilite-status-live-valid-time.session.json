@@ -5,6 +5,8 @@
     {
       "seed": 31774109,
       "datetime": "20380722113355",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/hilite-status-live-valid-time/.nethackrc",
       "nethackrc": "OPTIONS=name:Sigrun,role:Valkyrie,race:human,gender:female,align:neutral,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,time\n",
       "moves": " #optionsfull\n:hilite_status\n\ntime/always/inverse\nll"
     }

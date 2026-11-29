@@ -4,6 +4,8 @@
     {
       "seed": 13226010,
       "datetime": "20800406121500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/do.c/multiple-drop-paranoid-accept/.nethackrc",
       "nethackrc": "OPTIONS=name:MultiBranch10,role:Valkyrie,race:human,gender:female,align:lawful,!legacy,!tutorial,!splash_screen,pettype:none,!acoustics,!autopickup,menustyle:full,paranoid_confirmation:Autoall\n",
       "moves": " DA\ny        ."
     }

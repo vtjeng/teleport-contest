@@ -4,6 +4,8 @@
     {
       "seed": 551207,
       "datetime": "20440322100000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/pager.c/help-file-clears-message-window/.nethackrc",
       "nethackrc": "OPTIONS=name:Odd,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips,!autopickup,pettype:none,playmode:debug,spot_monsters,!menu_overlay\n",
       "moves": "\u0007brown mold\n?d\u001b?h\u001b"
     }

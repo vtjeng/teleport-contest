@@ -5,12 +5,16 @@
     {
       "seed": 4417203,
       "datetime": "20300415103000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/worn.c/merged-dragon-scale-mail-after-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:Scaly,role:Healer,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!autopickup\n",
       "moves": "\u0017gray dragon scale mail\nWk #polyself\ngray dragon\n    Sy"
     },
     {
       "seed": 4417204,
       "datetime": "20300415111500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/worn.c/merged-dragon-scale-mail-after-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:Scaly,role:Healer,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!autopickup\n",
       "moves": " nTi\u001b"
     }

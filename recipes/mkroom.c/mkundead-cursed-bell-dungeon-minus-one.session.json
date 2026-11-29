@@ -5,6 +5,8 @@
     {
       "seed": 6390284,
       "datetime": "20530422190500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mkroom.c/mkundead-cursed-bell-dungeon-minus-one/.nethackrc",
       "nethackrc": "OPTIONS=name:Sigrun,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "#wizwish\nwooden flute\naeyh\u0017magic portal\nlh         \u0017cursed +2 Bell of Opening\n   af                              s"
     }

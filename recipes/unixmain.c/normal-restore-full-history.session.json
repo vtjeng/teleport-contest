@@ -4,12 +4,16 @@
     {
       "seed": 640213,
       "datetime": "20310412093000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/unixmain.c/normal-restore-full-history/.nethackrc",
       "nethackrc": "OPTIONS=name:Tamsin,role:Archeologist,race:gnome,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,msg_window:full\n",
       "moves": " ssSy"
     },
     {
       "seed": 640214,
       "datetime": "20310412101500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/unixmain.c/normal-restore-full-history/.nethackrc",
       "nethackrc": "OPTIONS=name:Tamsin,role:Archeologist,race:gnome,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,msg_window:full\n",
       "moves": "\u0010 s"
     }

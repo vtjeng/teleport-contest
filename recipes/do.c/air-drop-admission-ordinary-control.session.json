@@ -5,6 +5,8 @@
     {
       "seed": 8432190,
       "datetime": "20270505100000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/do.c/air-drop-admission-ordinary-control/.nethackrc",
       "nethackrc": "OPTIONS=name:KnightAirProbe,role:Knight,race:human,gender:male,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,acoustics,!autopickup,!tips\n",
       "moves": "  da "
     }

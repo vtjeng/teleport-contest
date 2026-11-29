@@ -4,6 +4,8 @@
     {
       "seed": 384627,
       "datetime": "20360611075940",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/potion.c/intrinsic-free-action-still-paralyzed/.nethackrc",
       "nethackrc": "OPTIONS=name:Frozen,role:Healer,race:gnome,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips,!autopickup,pettype:none,playmode:debug\n",
       "moves": " #wizintrinsic\n:free action\n\n \u0017uncursed potion of paralysis\nql   "
     }

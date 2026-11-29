@@ -5,6 +5,8 @@
     {
       "seed": 122061001,
       "datetime": "21110304123400",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/hack.c/pickup-counted-stack.recipe/.nethackrc",
       "nethackrc": "OPTIONS=name:Picker,role:Samurai,race:human,gender:female,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!acoustics,!autopickup,pettype:none,time\n",
       "moves": " \u00173 elven daggers\ndf 2,   "
     }

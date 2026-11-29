@@ -5,6 +5,8 @@
     {
       "seed": 17933001,
       "datetime": "20410923153000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/hack.c/empty-explosion-yellow/.nethackrc",
       "nethackrc": "OPTIONS=name:A179Probe,role:Valkyrie,race:human,gender:female,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": ".#polyself\nyellow light\n        Fl         ."
     }

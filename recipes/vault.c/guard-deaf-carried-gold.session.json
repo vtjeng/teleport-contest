@@ -5,6 +5,8 @@
     {
       "seed": 43050614,
       "datetime": "20541021193000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/vault.c/guard-deaf-carried-gold/.nethackrc",
       "nethackrc": "OPTIONS=name:VaultDeafPurse,role:Wizard,race:human,gender:female,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,!acoustics\n\nOPTIONS=permadeaf\n",
       "moves": " #wizlevelport\n8\n#wizwish\nwand of teleportation\nzn.  llllllllllllllllllllllllllllllllllllllll. ........zn.  j. ,..................... VaultDeafPurse\n "
     }

@@ -4,6 +4,8 @@
     {
       "seed": 67102113,
       "datetime": "20871119225110",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/shk.c/make-happy-shopkeeper-migration-blocked.recipe/.nethackrc",
       "nethackrc": "OPTIONS=name:ShkMigrationProbe,role:Wizard,race:human,gender:female,align:lawful,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup\n",
       "moves": "#wizlevelport\n3\n#detect monsters\n"
     }

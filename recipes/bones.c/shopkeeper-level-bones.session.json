@@ -5,6 +5,8 @@
     {
       "seed": 1002,
       "datetime": "20260608140000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/bones.c/shopkeeper-level-bones/.nethackrc",
       "nethackrc": "OPTIONS=name:Bonesmith,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": "\u00162\n\u0017wand of death\nzf.  yy  y    y"
     }

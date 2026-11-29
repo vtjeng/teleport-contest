@@ -5,6 +5,8 @@
     {
       "seed": 4410927,
       "datetime": "20440117083000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/mkmaze.c/wizloaddes-missing-file-lregions/.nethackrc",
       "nethackrc": "OPTIONS=name:Loader,role:Archeologist,race:dwarf,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": " #wizloaddes\nmissing\n          "
     }

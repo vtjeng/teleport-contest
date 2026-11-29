@@ -5,6 +5,8 @@
     {
       "seed": 6128844,
       "datetime": "20400601120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/zap.c/bhit-probing-clears-remembered-unseen-monster/.nethackrc",
       "nethackrc": "OPTIONS=name:Prober,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time\n",
       "moves": " \u0017blindfold\nPe\u0007newt\nmsmsmslllR\u0017wand of probing\nzfh "
     }

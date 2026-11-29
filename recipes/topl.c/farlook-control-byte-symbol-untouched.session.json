@@ -4,6 +4,8 @@
     {
       "seed": 52817,
       "datetime": "20100320143000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/topl.c/farlook-control-byte-symbol-untouched/.nethackrc",
       "nethackrc": "OPTIONS=name:Ysolde,role:Healer,race:gnome,gender:female,align:neutral,pettype:none,!legacy,!tutorial,!splash_screen,!tips,symset:RogueEpyx\n",
       "moves": ";.s"
     }

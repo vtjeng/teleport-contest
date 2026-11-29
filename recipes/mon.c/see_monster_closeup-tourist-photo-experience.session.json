@@ -5,6 +5,8 @@
     {
       "seed": 5092261,
       "datetime": "20510914083000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mon.c/see_monster_closeup-tourist-photo-experience/.nethackrc",
       "nethackrc": "OPTIONS=name:Wendell,role:Tourist,race:human,gender:male,align:neutral,playmode:debug,pettype:dog,showexp,!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
       "moves": " ajy  \u0007peaceful dwarf lord\n  ajj    ajj    "
     }

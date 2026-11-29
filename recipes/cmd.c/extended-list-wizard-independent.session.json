@@ -5,6 +5,8 @@
     {
       "seed": 18634011,
       "datetime": "20581014102030",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/extended-list-wizard-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:ListReader,role:Wizard,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!acoustics,!tips,pettype:none,!debug_mongen\n",
       "moves": ".#?\n:WIZ*kill\nszaa\u001b\u001b."
     }

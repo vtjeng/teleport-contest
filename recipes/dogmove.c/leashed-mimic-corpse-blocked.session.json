@@ -4,6 +4,8 @@
     {
       "seed": 13727011,
       "datetime": "20821114103000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/dogmove.c/leashed-mimic-corpse-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:LeashField,role:Wizard,race:human,gender:male,align:chaotic,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": " \u0017uncursed leash\n\u0007tame kitten\n  aoy  \u0017uncursed small mimic corpse\n  dp  k    .    h    "
     }

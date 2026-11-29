@@ -5,6 +5,8 @@
     {
       "seed": 97241063,
       "datetime": "20361002142309",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/chest-trap-shock-resistance-shieldeff-a45/.nethackrc",
       "nethackrc": "OPTIONS=name:ShieldChestProbe,role:Wizard,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,time\n",
       "moves": " #wizintrinsic\n>m\n \u0017unlocked trapped chest\ndo#loot\n "
     }

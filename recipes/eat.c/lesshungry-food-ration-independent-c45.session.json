@@ -4,6 +4,8 @@
   "segments": [{
     "seed": 5821739,
     "datetime": "20261104142330",
+    "tzOffset": 300,
+    "configfile_path": "/tmp/nhrc/recipes/eat.c/lesshungry-food-ration-independent-c45/.nethackrc",
     "nethackrc": "OPTIONS=name:LessFull,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,!autopickup,time\n",
     "moves": ".ed ."
   }]

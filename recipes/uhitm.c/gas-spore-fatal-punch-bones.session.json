@@ -5,6 +5,8 @@
     {
       "seed": 55190342,
       "datetime": "20550611093000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/gas-spore-fatal-punch-bones/.nethackrc",
       "nethackrc": "OPTIONS=name:SporeBones,role:Tourist,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": " \u0007gas spore\n Fu Fu Fu Fu  ynnnnny  "
     }

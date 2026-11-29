@@ -5,6 +5,8 @@
     {
       "seed": 8830126,
       "datetime": "20341122161000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/chest_trap-free-action-stiffen/.nethackrc",
       "nethackrc": "OPTIONS=name:Odo,role:Monk,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time\n",
       "moves": "\u001b\u0017ring of free action\n\u001bPlr\u001b\u0017unlocked trapped large box\n\u001bdm\u001b#loot\n\r\u001b\u001b"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 2604415,
       "datetime": "20380820154500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mthrowu.c/hit_bars-wielded-acid-potion-dissolves-bars/.nethackrc",
       "nethackrc": "OPTIONS=name:Etcher,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time\n",
       "moves": " \u0017iron bars\nl\u0017iron bars\nll\u00172 potions of acid\nhwfFh \u001b"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 31877,
       "datetime": "20300611083000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/detect.c/mfind0-unseen-monster-dream/.nethackrc",
       "nethackrc": "OPTIONS=name:Tamsin,role:Archeologist,race:dwarf,gender:female,align:lawful\nOPTIONS=playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": " \u0017ring of warning\n\u0017blindfold\n\u0017potion of sleeping\nPirPj\u0007iron piercer\nqk          ssss"
     }

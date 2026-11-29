@@ -5,6 +5,8 @@
     {
       "seed": 92650103,
       "datetime": "20761111124000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/zap.c/makewish-harmless-newt/.nethackrc",
       "nethackrc": "OPTIONS=name:WishSafety,role:Wizard,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!acoustics,!autopickup,!debug_mongen\n",
       "moves": " \u0017newt corpse\n."
     }

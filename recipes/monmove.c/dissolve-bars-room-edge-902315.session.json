@@ -4,6 +4,8 @@
     {
       "seed": 902315,
       "datetime": "20470220080000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/monmove.c/dissolve-bars-room-edge-902315/.nethackrc",
       "nethackrc": "OPTIONS=name:Rusty,role:Barbarian,race:orc,gender:male,align:chaotic,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "_  d.\u0017iron bars\nl#polyself\nrust monster\n\u001bhhhl\u001b;h."
     }

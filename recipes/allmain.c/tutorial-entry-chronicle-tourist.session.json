@@ -4,6 +4,8 @@
     {
       "seed": 61822,
       "datetime": "20330217153000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/allmain.c/tutorial-entry-chronicle-tourist/.nethackrc",
       "nethackrc": "OPTIONS=name:Odile,role:Tourist,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!splash_screen,pettype:none,showexp\n",
       "moves": " y   #chronicle\n "
     }

@@ -5,6 +5,8 @@
     {
       "seed": 3390214,
       "datetime": "20290112063012",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/traps-option-saveoptions/.nethackrc",
       "nethackrc": "OPTIONS=name:Trapa,role:Rogue,race:human,gender:male,align:chaotic,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,suppress_alert:3.7.0\nOPTIONS=traps:^\n",
       "moves": "#saveoptions\nyes\ns"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 1483004,
       "datetime": "20930819151617",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mhitu.c/mattacku-trapper-discovery/.nethackrc",
       "nethackrc": "OPTIONS=name:HiddenEncounter,role:Caveman,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips,!verbose,!acoustics,!autopickup,!debug_mongen,pettype:none\n",
       "moves": ".#polyself\ntrapper\n       #monster\n#wizgenesis\nhostile sewer rat\n. . . . . . . . . . . . . . . ."
     }

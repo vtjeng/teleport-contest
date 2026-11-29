@@ -5,6 +5,8 @@
     {
       "seed": 6104104,
       "datetime": "21110404151600",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/b104-hero-to-monster-wrap-sleeping-newt/.nethackrc",
       "nethackrc": "OPTIONS=name:B104Eel,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!autopickup,!acoustics,!safe_wait\n",
       "moves": "#polyself\ngiant eel\n   #wizgenesis\nhostile sleeping newt\nFn"
     }

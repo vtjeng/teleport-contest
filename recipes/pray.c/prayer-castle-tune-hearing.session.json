@@ -5,6 +5,8 @@
     {
       "seed": 89374133,
       "datetime": "20431217092600",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/pray.c/prayer-castle-tune-hearing/.nethackrc",
       "nethackrc": "OPTIONS=name:TuneHint,role:Barbarian,race:human,gender=female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": " \u0017neutral altar\n\u0017red dragon corpse\n #offer\ny \u0017red dragon corpse\n #offer\ny \u0017red dragon corpse\n #offer\ny \u0017white unicorn corpse\n #offer\ny  \u0017white unicorn corpse\n #offer\ny  \u0017white unicorn corpse\n #offer\ny  \u0017blessed luckstone\n #pray\ny y            #pray\ny y            #pray\ny y            #pray\ny y            #pray\ny y            #pray\ny y            #pray\ny y            #pray\ny y            #pray\ny y            #pray\ny y            #pray\ny y            #pray\ny y            #pray\ny y          "
     }

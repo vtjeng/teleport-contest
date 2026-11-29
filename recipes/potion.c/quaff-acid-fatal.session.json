@@ -4,6 +4,8 @@
     {
       "seed": 27719,
       "datetime": "20330611140500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/potion.c/quaff-acid-fatal/.nethackrc",
       "nethackrc": "OPTIONS=name:Basil,role:Tourist,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": " \u0017cursed potion of acid\nqp  y qn"
     }

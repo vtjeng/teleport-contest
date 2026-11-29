@@ -5,6 +5,8 @@
     {
       "seed": 61174283,
       "datetime": "20440811140922",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wield.c/ready-weapon-cursed-weld-blocked-b59/.nethackrc",
       "nethackrc": "OPTIONS=name:B59Weld,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!acoustics,playmode:debug\n",
       "moves": "#wizwish\ncursed katana\nwe"
     }

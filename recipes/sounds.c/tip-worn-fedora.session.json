@@ -5,6 +5,8 @@
     {
       "seed": 8124,
       "datetime": "20260908124500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/sounds.c/tip-worn-fedora/.nethackrc",
       "nethackrc": "OPTIONS=name:Tipper,role:Wizard,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!acoustics\n",
       "moves": "  #wizwish\nuncursed fedora\nWe#tip\nel"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 6620433,
       "datetime": "20451104075530",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/hack.c/xorn-through-closed-door/.nethackrc",
       "nethackrc": "OPTIONS=name:Phaser,role:Caveman,race:human,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen\n",
       "moves": "#polyself\nxorn\nhhhhhss"
     }

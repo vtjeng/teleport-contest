@@ -5,12 +5,16 @@
     {
       "seed": 5150103,
       "datetime": "20380214081500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/bones.c/bones-artifact-recorded-on-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:Brynja,role:Valkyrie,race:dwarf,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!autopickup\n",
       "moves": "\u00168\n\u0006\u0014 \u001b<l.\u0017Mjollnir\ndel\u0017wand of death\nzf.  y qy"
     },
     {
       "seed": 5150104,
       "datetime": "20380216193000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/bones.c/bones-artifact-recorded-on-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:Hiro,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!autopickup\n",
       "moves": "\u00166\nyy \u0006\u0014 \u001b<. l\u0017Mjollnir\n"
     }

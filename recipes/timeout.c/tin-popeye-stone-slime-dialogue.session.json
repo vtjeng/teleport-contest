@@ -5,6 +5,8 @@
     {
       "seed": 7310531,
       "datetime": "20470915101500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/timeout.c/tin-popeye-stone-slime-dialogue/.nethackrc",
       "nethackrc": "OPTIONS=name:Popeye,role:Valkyrie,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!autopickup\n",
       "moves": "\u00172 tins\n#wizintrinsic\n4b\n 2ee    #wizintrinsic\n7c\n 2ee          #wizintrinsic\n3c\n 5s"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 50418236,
       "datetime": "20640921083000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/invent.c/horn-of-plenty-comparison/.nethackrc",
       "nethackrc": "OPTIONS=name:Cornu,role:Monk,race:human,gender:female,align:neutral,playmode:debug,pettype:none\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
       "moves": "\u0017uncursed horn of plenty (0:20)\nak\u001bak\u001bak\u001bak\u001bak\u001bak\u001bak\u001bak\u001bak\u001bak\u001bak\u001bak\u001bak\u001bak\u001bak\u001b"
     }

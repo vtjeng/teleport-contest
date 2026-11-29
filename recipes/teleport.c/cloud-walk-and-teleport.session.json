@@ -5,6 +5,8 @@
     {
       "seed": 3851297,
       "datetime": "20450612090510",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/teleport.c/cloud-walk-and-teleport/.nethackrc",
       "nethackrc": "OPTIONS=name:Nimbus,role:Archeologist,race:dwarf,gender:female,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen\n",
       "moves": " \u0017cloud\nhlh\u0014 \nl.ss"
     }

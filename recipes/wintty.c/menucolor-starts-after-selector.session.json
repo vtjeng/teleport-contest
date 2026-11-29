@@ -5,6 +5,8 @@
     {
       "seed": 4180227,
       "datetime": "20470615082000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wintty.c/menucolor-starts-after-selector/.nethackrc",
       "nethackrc": "OPTIONS=name:Hilde,race:dwarf,gender:female,align:lawful,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\nMENUCOLOR=\"^n - \"=green&bold\nMENUCOLOR=\"^Yes\"=red&underline\nMENUCOLOR=\"Archeologist\"=cyan&inverse\n",
       "moves": "nay"
     }

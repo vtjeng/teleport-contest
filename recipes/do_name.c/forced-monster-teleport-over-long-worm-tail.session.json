@@ -4,6 +4,8 @@
     {
       "seed": 66203,
       "datetime": "20460214161616",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/do_name.c/forced-monster-teleport-over-long-worm-tail/.nethackrc",
       "nethackrc": "OPTIONS=playmode:debug\nOPTIONS=name:Wormy,role:Priest,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,suppress_alert:3.7.0,!autopickup,montelecontrol,!tips\n",
       "moves": "\u0007sleeping long worm\n\u0007sleeping newt\n\u0007sleeping newt\n\u0017wand of teleportation\nziyljj.y\n\n\nzibk.y\n\n\n\ns"
     }

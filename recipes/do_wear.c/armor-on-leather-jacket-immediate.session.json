@@ -5,6 +5,8 @@
     {
       "seed": 1473004,
       "datetime": "20920718141516",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/do_wear.c/armor-on-leather-jacket-immediate/.nethackrc",
       "nethackrc": "OPTIONS=name:GoldArmor,role:Caveman,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!verbose,!tips,!acoustics,!autopickup,!debug_mongen,pettype:none\n",
       "moves": " Te      \u0017uncursed leather jacket\nWf       .i "
     }

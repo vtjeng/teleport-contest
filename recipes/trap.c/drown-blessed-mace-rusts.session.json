@@ -5,6 +5,8 @@
     {
       "seed": 7720031,
       "datetime": "20350614091500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/drown-blessed-mace-rusts/.nethackrc",
       "nethackrc": "OPTIONS=name:PoolPriest,role:Priest,race:human,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": "\u0017pool\nlmh    s"
     }

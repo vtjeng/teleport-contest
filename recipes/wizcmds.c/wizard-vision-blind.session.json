@@ -5,6 +5,8 @@
     {
       "seed": 15940012,
       "datetime": "20520711114500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wizcmds.c/wizard-vision-blind/.nethackrc",
       "nethackrc": "OPTIONS=name:Vision15940012,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "  \u0017uncursed blindfold\n  Pe#vision\n .#vision\n "
     }

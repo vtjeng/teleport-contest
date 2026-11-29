@@ -5,6 +5,8 @@
     {
       "seed": 14629039,
       "datetime": "20650716132800",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wizcmds.c/wizard-kill-gas/.nethackrc",
       "nethackrc": "OPTIONS=name:Killgas,role:Barbarian,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!acoustics,!tips,!verbose,!debug_mongen,pettype:none\nBINDINGS=V:wizkill\n",
       "moves": " #levelchange\n5\n           \u0007peaceful newt\n \u0007peaceful gas spore\n 3mVm. m.       \u001b "
     }

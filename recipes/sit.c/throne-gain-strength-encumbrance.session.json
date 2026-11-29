@@ -5,6 +5,8 @@
     {
       "seed": 7340019,
       "datetime": "20360105081000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/sit.c/throne-gain-strength-encumbrance/.nethackrc",
       "nethackrc": "OPTIONS=name:ThroneGain,role:Healer,race:gnome,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": " \u0017throne\n#sit\n 2\n\u001b"
     }

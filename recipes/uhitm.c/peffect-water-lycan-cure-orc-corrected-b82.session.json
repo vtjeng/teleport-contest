@@ -5,6 +5,8 @@
     {
       "seed": 83199213,
       "datetime": "20290725163000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/peffect-water-lycan-cure-orc-corrected-b82/.nethackrc",
       "nethackrc": "OPTIONS=name:B82OrcWater,role:Barbarian,race:orc,gender:female,align:chaotic,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": "\u0017blessed homemade tin of human wererat meat\neg  y \u0017blessed potion of full healing\nqh \u0017blessed potion of water\nqi"
     }

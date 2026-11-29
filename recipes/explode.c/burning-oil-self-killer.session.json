@@ -5,6 +5,8 @@
     {
       "seed": 5172093,
       "datetime": "20431030201500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/explode.c/burning-oil-self-killer/.nethackrc",
       "nethackrc": "OPTIONS=name:Ottilie,role:Healer,race:gnome,gender:female,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips\nOPTIONS=disclose:-i -a -v -g -c -o\n",
       "moves": " \u0017lit potion of oil\ntk<      y n  "
     }

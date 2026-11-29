@@ -5,6 +5,8 @@
     {
       "seed": 79021037,
       "datetime": "21010204131500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/wizard.c/amulet-sleeping-wizard-valkyrie/.nethackrc",
       "nethackrc": "OPTIONS=name:ValkyrieWakeProbe,role:Valkyrie,race:human,gender:female,align:lawful,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup\n",
       "moves": "#wizwish\nAmulet of Yendor\n  nothing\n#wizgenesis\nsleeping hostile Wizard of Yendor\ny...................................................................................................."
     }

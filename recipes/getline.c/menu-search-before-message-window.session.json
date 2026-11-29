@@ -6,12 +6,16 @@
     {
       "seed": 90417,
       "datetime": "20190611142000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/getline.c/menu-search-before-message-window/.nethackrc",
       "nethackrc": "OPTIONS=role:Archeologist,race:dwarf,gender:female,align:lawful\nOPTIONS=!autopickup,!legacy,!tutorial\nOPTIONS=symset:DECgraphics\n",
       "moves": "Odile\rjSy"
     },
     {
       "seed": 90423,
       "datetime": "20190612142000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/getline.c/menu-search-before-message-window/.nethackrc",
       "nethackrc": "OPTIONS=role:Archeologist,race:dwarf,gender:female,align:lawful\nOPTIONS=!autopickup,!legacy,!tutorial\nOPTIONS=symset:DECgraphics\n",
       "moves": ">:dw\bArc\r",
       "terminalInputKey": "\r",
@@ -20,6 +24,8 @@
     {
       "seed": 90427,
       "datetime": "20190612150000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/getline.c/menu-search-before-message-window/.nethackrc",
       "nethackrc": "OPTIONS=role:Archeologist,race:dwarf,gender:female,align:lawful\nOPTIONS=!autopickup,!legacy,!tutorial\nOPTIONS=symset:DECgraphics\n",
       "moves": ":an archeologist digs through the saved games for lost dwarfs\u001b",
       "terminalInputKey": "\u001b",
@@ -28,6 +34,8 @@
     {
       "seed": 90431,
       "datetime": "20190613142000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/getline.c/menu-search-before-message-window/.nethackrc",
       "nethackrc": "OPTIONS=role:Archeologist,race:dwarf,gender:female,align:lawful\nOPTIONS=!autopickup,!legacy,!tutorial\nOPTIONS=symset:DECgraphics\n",
       "moves": "a i"
     }

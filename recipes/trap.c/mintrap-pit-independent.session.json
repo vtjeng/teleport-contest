@@ -5,6 +5,8 @@
     {
       "seed": 6202761,
       "datetime": "20310203040506",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/mintrap-pit-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:PetPit,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:dog\n",
       "moves": "sss......."
     }

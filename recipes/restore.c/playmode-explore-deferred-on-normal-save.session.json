@@ -5,12 +5,16 @@
     {
       "seed": 80417735,
       "datetime": "20610302201544",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/playmode-explore-deferred-on-normal-save/.nethackrc",
       "nethackrc": "OPTIONS=name:Ledger,role:Tourist,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!tips,time\n",
       "moves": "Sy"
     },
     {
       "seed": 80417736,
       "datetime": "20610302203012",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/playmode-explore-deferred-on-normal-save/.nethackrc",
       "nethackrc": "OPTIONS=name:Ledger,role:Tourist,race:human,gender:female,align:neutral,playmode:explore\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!tips,time\n",
       "moves": " y "
     }

@@ -4,6 +4,8 @@
     {
       "seed": 40917,
       "datetime": "20040611093000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/count-msgtype-stop/.nethackrc",
       "nethackrc": "OPTIONS=name:Tally,role:Samurai,race:human,gender:male,align:lawful,pettype:none,!legacy,!tutorial,!splash_screen\nMSGTYPE=stop \"^Count: 1[0-9]$\"\n",
       "moves": "12 s23s15\u001b4s"
     }

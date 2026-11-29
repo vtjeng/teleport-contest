@@ -4,6 +4,8 @@
     {
       "seed": 42180243,
       "datetime": "20530416111700",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/spell.c/cursed-book-explosive-rune-followup-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:BSpellFollowup,role:Barbarian,race:human,gender=female,align=neutral,playmode=debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,!acoustics\n",
       "moves": " #wizwish\ncursed spellbook of finger of death\nrf\nRune\n"
     }

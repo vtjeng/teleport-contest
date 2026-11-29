@@ -5,6 +5,8 @@
     {
       "seed": 38270615,
       "datetime": "20420804102233",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/rolling-boulder-blocks-trap-sighting/.nethackrc",
       "nethackrc": "OPTIONS=name:Kenji,role:Samurai,race:human,gender:male,align:lawful,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,time\n",
       "moves": "\n\u0017rolling boulder trap\n\u0014 \nllllll.\u0007hobbit\n\u0007hobbit\n\u0007hobbit\n\u0007kobold\n\u0007kobold\n\u0014hhhhhhh.ms\u001bms\u001bms\u001bms\u001bms\u001bms\u001bms\u001bms\u001bms\u001bms\u001bms\u001bms\u001bms\u001bms\u001bms\u001bms\u001bms\u001bms\u001bms\u001bms\u001bms\u001bms\u001bms\u001bms\u001bms\u001bms\u001bms\u001bms\u001bms\u001bms\u001bms\u001bms\u001bms\u001bms\u001bms\u001bms\u001bms\u001bms\u001bms\u001bms\u001bms\u001bms\u001bms\u001bms\u001bms\u001b"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 65391127,
       "datetime": "20310612121500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/zap.c/a83-melting-ice-timer-flying-hero-square-expiry-cfirst/.nethackrc",
       "nethackrc": "OPTIONS=name:A83IceExpiry,role:Wizard,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!acoustics\nOPTIONS=pettype:none,time\n",
       "moves": " #wizintrinsic\n600a>>600k\n \u0017melting ice\n511."
     }

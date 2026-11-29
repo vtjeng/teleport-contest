@@ -5,6 +5,8 @@
     {
       "seed": 55190237,
       "datetime": "20280916134455",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/role.c/player-selection-race-menu-extras-and-filter/.nethackrc",
       "nethackrc": "OPTIONS=name:Gudrun\nOPTIONS=!tutorial,!autopickup,!legacy\n",
       "moves": "n/\"?/[/~GO\nadfy hjkl"
     }

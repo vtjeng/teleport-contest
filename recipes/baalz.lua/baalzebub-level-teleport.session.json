@@ -4,6 +4,8 @@
     {
       "seed": 7617,
       "datetime": "20070610141500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/baalz.lua/baalzebub-level-teleport/.nethackrc",
       "nethackrc": "OPTIONS=name:BaalzPort,role:Ranger,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none\n",
       "moves": " \u0016?\nn"
     }

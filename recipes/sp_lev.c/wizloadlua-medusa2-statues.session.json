@@ -5,6 +5,8 @@
     {
       "seed": 61840275,
       "datetime": "20510917203344",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/sp_lev.c/wizloadlua-medusa2-statues/.nethackrc",
       "nethackrc": "OPTIONS=name:Luacheck,role:Samurai,race:human,gender:male,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": " \u0016?\nh#wizloadlua\nmedusa-2\n   ss"
     }

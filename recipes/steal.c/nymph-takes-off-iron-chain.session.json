@@ -5,6 +5,8 @@
     {
       "seed": 70224519,
       "datetime": "20410622101500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/steal.c/nymph-takes-off-iron-chain/.nethackrc",
       "nethackrc": "OPTIONS=name:Ugg,role:Caveman,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!autopickup,!legacy,!tutorial,!splash_screen,!tips,pettype:none\n",
       "moves": "\u0017scroll of punishment\nrf T\u0017tin whistle\n\u0007water nymph\nagDAa\n    ms"
     }

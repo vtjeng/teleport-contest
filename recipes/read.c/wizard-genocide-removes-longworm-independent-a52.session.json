@@ -5,6 +5,8 @@
     {
       "seed": 104205038,
       "datetime": "20420403151628",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/read.c/wizard-genocide-removes-longworm-independent-a52/.nethackrc",
       "nethackrc": "OPTIONS=name:A52WizardGenocideWorm,role:Wizard,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen\n",
       "moves": "  .\u0007long worm\n\u0017blessed scroll of genocide\nro  *\n"
     }

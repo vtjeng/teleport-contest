@@ -5,6 +5,8 @@
     {
       "seed": 6610427,
       "datetime": "20330214091530",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/topl.c/reversed-history-full-ring/.nethackrc",
       "nethackrc": "OPTIONS=name:Rewind,role:Priest,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,msg_window:reversed\n",
       "moves": ":_\u001b:_\u001b:_\u001b:_\u001b:_\u001b:_\u001b:_\u001b:_\u001b:_\u001b:_\u001b:_\u001b:_\u001b:_\u001b\u0010"
     }

@@ -4,6 +4,8 @@
     {
       "seed": 8562103,
       "datetime": "20261001093000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/objnam.c/readobjnam-hammer-wish/.nethackrc",
       "nethackrc": "OPTIONS=name:HammerWish,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug\n",
       "moves": ".\u0017hammer\n."
     }

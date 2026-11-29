@@ -5,6 +5,8 @@
     {
       "seed": 135272,
       "datetime": "20420513102100",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/do.c/drop-engraving-carved-ration.recipe/.nethackrc",
       "nethackrc": "OPTIONS=name:DropCamp,role:Valkyrie,race:human,gender:female,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": " Eb mark\n            dd  "
     }

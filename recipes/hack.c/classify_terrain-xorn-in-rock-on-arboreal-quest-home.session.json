@@ -5,6 +5,8 @@
     {
       "seed": 5521873,
       "datetime": "20391204193000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/hack.c/classify_terrain-xorn-in-rock-on-arboreal-quest-home/.nethackrc",
       "nethackrc": "OPTIONS=name:Ranger,role:Ranger,race:elf,gender:female,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time,terrainstatus",
       "moves": " \u0016?\n>y \u001b#polyself\nxorn\n h"
     }

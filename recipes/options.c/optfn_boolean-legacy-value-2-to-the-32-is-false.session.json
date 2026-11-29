@@ -5,6 +5,8 @@
   {
    "seed": 8822025,
    "datetime": "20450722100000",
+   "tzOffset": 240,
+   "configfile_path": "/tmp/nhrc/recipes/options.c/optfn_boolean-legacy-value-2-to-the-32-is-false/.nethackrc",
    "nethackrc": "OPTIONS=name:Quiet,role:Rogue,race:orc,gender:female,align:chaotic\nOPTIONS=playmode:debug,pettype:none,!tutorial,!splash_screen,!autopickup\nOPTIONS=legacy:4294967296\n",
    "moves": "i\u001b"
   }

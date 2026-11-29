@@ -5,6 +5,8 @@
     {
       "seed": 6610526,
       "datetime": "20320615223000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/lookaround-cant-guess-dark-room-side-unseen/.nethackrc",
       "nethackrc": "OPTIONS=playmode:debug,name:Peeker,role:Wizard,race:elf,gender:male,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,time\n",
       "moves": "\u001620\nkllllhhhhjjjjllll#lookaround\n"
     }

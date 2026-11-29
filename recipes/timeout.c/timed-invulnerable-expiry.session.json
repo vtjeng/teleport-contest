@@ -4,6 +4,8 @@
     {
       "seed": 7704504,
       "datetime": "20310912091500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/timeout.c/timed-invulnerable-expiry/.nethackrc",
       "nethackrc": "OPTIONS=name:Invuln,role:Wizard,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!acoustics,playmode:debug\n",
       "moves": ".#wizintrinsic\na\n kkkkkkkkkkkkkkkkkkkkkkkkkkkkkk"
     }

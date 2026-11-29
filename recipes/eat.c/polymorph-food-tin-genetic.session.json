@@ -5,6 +5,8 @@
     {
       "seed": 15129012,
       "datetime": "20681223171100",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/eat.c/polymorph-food-tin-genetic/.nethackrc",
       "nethackrc": "OPTIONS=name:Foodtin-genetic,role:Ranger,race:human,gender:male,align:chaotic,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!acoustics,!tips,!debug_mongen,pettype:none\n",
       "moves": " \u0017blessed tin of genetic engineer meat\neg  y            i "
     }

@@ -5,6 +5,8 @@
     {
       "seed": 61107304,
       "datetime": "20850312101500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/monkey-steals-steed-saddle/.nethackrc",
       "nethackrc": "OPTIONS=name:Saddler,role:Knight,race:human,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!autoopen,!debug_mongen\n",
       "moves": " #ride\njy#levelchange\n14\n             dbdg dh k\u0007hostile monkey\nmsms  \u001b  ms msms"
     }

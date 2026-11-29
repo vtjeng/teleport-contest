@@ -5,12 +5,16 @@
     {
       "seed": 81726354,
       "datetime": "20280317091500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/end.c/stoning-killer-kept-across-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:Basalt,role:Samurai,race:human,gender:female,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!safe_wait\n",
       "moves": "\u0017cockatrice egg\nefSy"
     },
     {
       "seed": 81726355,
       "datetime": "20280317100000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/end.c/stoning-killer-kept-across-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:Basalt,role:Samurai,race:human,gender:female,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!safe_wait\n",
       "moves": " nsss  ynnnnn  "
     }

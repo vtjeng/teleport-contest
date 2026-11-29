@@ -5,12 +5,16 @@
     {
       "seed": 29384751,
       "datetime": "20440720193000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/coloratt.c/pick-one-cleared-default-is-not-escape/.nethackrc",
       "nethackrc": "OPTIONS=name:Hueless,role:Samurai,race:human,gender:male,align:lawful,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "O:menu colors\nadagger\n-\nb\u001b\u001b"
     },
     {
       "seed": 29384752,
       "datetime": "20440721084500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/coloratt.c/pick-one-cleared-default-is-not-escape/.nethackrc",
       "nethackrc": "OPTIONS=name:Hueless,role:Samurai,race:human,gender:male,align:lawful,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "O:menu colors\nadagger\nb-\n\u001b\u001b"
     }

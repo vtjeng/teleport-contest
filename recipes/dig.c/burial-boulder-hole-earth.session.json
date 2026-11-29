@@ -5,6 +5,8 @@
     {
       "seed": 92671005,
       "datetime": "20780113140500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/dig.c/burial-boulder-hole-earth/.nethackrc",
       "nethackrc": "OPTIONS=name:BoulderBurial,role:Knight,race:human,gender:female,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": " \u0017cursed scroll of earth\nhdg#polyself\nstone golem\n    \u0017hole\nri   "
     }

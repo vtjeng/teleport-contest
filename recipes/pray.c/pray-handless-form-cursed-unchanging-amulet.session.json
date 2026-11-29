@@ -4,6 +4,8 @@
     {
       "seed": 9150223,
       "datetime": "20420503101827",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/pray.c/pray-handless-form-cursed-unchanging-amulet/.nethackrc",
       "nethackrc": "OPTIONS=name:Brynja,role:Valkyrie,race:human,gender:female,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!tips\n",
       "moves": "\u001b\u0017cursed amulet of unchanging\n#polyself\npurple worm\n\u001b\u001b\u001bPe\u001b\u001b#pray\ny\ny\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b"
     }

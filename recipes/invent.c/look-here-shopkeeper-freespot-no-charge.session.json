@@ -5,6 +5,8 @@
     {
       "seed": 52240117,
       "datetime": "20290922171500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/invent.c/look-here-shopkeeper-freespot-no-charge/.nethackrc",
       "nethackrc": "OPTIONS=name:Tibbet,role:Healer,race:gnome,gender:male,align:neutral\nOPTIONS=playmode:debug,!legacy,!tutorial,!autopickup,!splash_screen,pettype:none\n",
       "moves": "\u0016?\n>w\u0014  Jjjhhh.  ssshdc:dj: s"
     }

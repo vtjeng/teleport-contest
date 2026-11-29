@@ -5,6 +5,8 @@
   {
    "seed": 7328,
    "datetime": "20261031193000",
+   "tzOffset": 240,
+   "configfile_path": "/tmp/nhrc/recipes/vault.c/guard-parked-telepathic-see-monsters/.nethackrc",
    "nethackrc": "OPTIONS=name:Telma,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen\n",
    "moves": " \u0017helm of telepathy\n\u001bWe\u001b\u0014  Hhhhhhjjjjjjj. 40s  Telma\rsskkkkkk         "
   }

@@ -5,6 +5,8 @@
     {
       "seed": 6640219,
       "datetime": "20380611170000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/do_wear.c/put-on-silver-ring-silver-hater/.nethackrc",
       "nethackrc": "OPTIONS=name:SilverBurn,role:Healer,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!tips\n",
       "moves": "#polyself\nvampire\n\u0017silver ring\nPkr:"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 1483044,
       "datetime": "20930819151617",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mhitu.c/mattacku-shopkeeper-visible-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:SpecialCallers,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips,!verbose,!acoustics,!autopickup,!debug_mongen,pettype:none\n",
       "moves": "\u00165\n #levelchange\n20\n                          \u0017ring of conflict\nPel     \u0014hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhkkkkkkk.     m. m. m. m. m. m."
     }

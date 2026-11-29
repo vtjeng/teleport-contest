@@ -5,6 +5,8 @@
     {
       "seed": 64019001,
       "datetime": "20520819112233",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/Ran-goal.lua/ran-goal-direct-male-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:RanGoalMale,role:Ranger,race:human,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "  #wizloaddes\nRan-goal.lua\n "
     }

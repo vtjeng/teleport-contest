@@ -5,6 +5,8 @@
     {
       "seed": 9917345,
       "datetime": "20230918210000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wintty.c/status-row3-stale-letter-corner-menu/.nethackrc",
       "nethackrc": "OPTIONS=name:Pilar,role:Samurai,race:human,gender:female,align:lawful\nOPTIONS=playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!tips\nOPTIONS=terrainstatus,statuslines:3,deaf\n",
       "moves": "\u0017apple\n\u0017orange\n\u0017potion of water\n\u0017scroll of light\n\u0017wand of light\n\u0017amulet versus poison\n\u0017spellbook of light\n\u0017flint\n\u001710 gold pieces\nd$i\u001bsi\u001b"
     }

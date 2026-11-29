@@ -5,6 +5,8 @@
     {
       "seed": 9032602,
       "datetime": "20360925103100",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/apply.c/banana-hallucination-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:BananaRinger,role:Wizard,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,showexp,time\n",
       "moves": "#wizintrinsic\ni\n #wizintrinsic\nh\n \u0017banana\nap"
     }

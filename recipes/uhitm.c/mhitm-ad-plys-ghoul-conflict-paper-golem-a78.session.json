@@ -5,6 +5,8 @@
     {
       "seed": 8806631,
       "datetime": "20311015101010",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/mhitm-ad-plys-ghoul-conflict-paper-golem-a78/.nethackrc",
       "nethackrc": "OPTIONS=name:PlysConflict,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!acoustics,!safe_wait\n",
       "moves": " #wizintrinsic\na>>h\n  #wizgenesis\nhostile ghoul\n #wizgenesis\n3 hostile paper golem\n .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . "
     }

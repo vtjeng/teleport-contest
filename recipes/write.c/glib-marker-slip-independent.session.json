@@ -5,6 +5,8 @@
     {
       "seed": 63827149,
       "datetime": "20370927112210",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/write.c/glib-marker-slip-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:GlibMarker,role:Rogue,race:human,gender:female,align:chaotic,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen\n",
       "moves": "#wizintrinsic\n1l\n \u0017magic marker\na?h"
     }

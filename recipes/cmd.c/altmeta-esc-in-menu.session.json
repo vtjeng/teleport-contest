@@ -5,6 +5,8 @@
     {
       "seed": 8820014,
       "datetime": "20390214081500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/altmeta-esc-in-menu/.nethackrc",
       "nethackrc": "OPTIONS=name:Rasmus,role:Priest,race:human,gender:male,align:lawful,!legacy,!tutorial,!splash_screen,!autopickup,pettype:none,altmeta\n",
       "moves": " i\u001bs #enhance\n\u001bs"
     }

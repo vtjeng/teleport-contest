@@ -5,12 +5,16 @@
     {
       "seed": 84120577,
       "datetime": "20530221063307",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/sp_lev.c/flip-level-restored-game/.nethackrc",
       "nethackrc": "OPTIONS=name:Flipper,role:Archeologist,race:dwarf,gender:male,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "  ssSy"
     },
     {
       "seed": 84120578,
       "datetime": "20530221073307",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/sp_lev.c/flip-level-restored-game/.nethackrc",
       "nethackrc": "OPTIONS=name:Flipper,role:Archeologist,race:dwarf,gender:male,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": " n#wizfliplevel\n2  ssss"
     }

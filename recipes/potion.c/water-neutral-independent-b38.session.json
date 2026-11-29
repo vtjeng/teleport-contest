@@ -5,6 +5,8 @@
     {
       "seed": 92838102,
       "datetime": "20260928120632",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/potion.c/water-neutral-independent-b38/.nethackrc",
       "nethackrc": "OPTIONS=name:WaterNeutralB38,role:Wizard,race:human,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none\n",
       "moves": " \u0017uncursed potion of water\nqo"
     }

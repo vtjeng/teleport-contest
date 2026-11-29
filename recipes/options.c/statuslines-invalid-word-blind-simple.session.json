@@ -5,6 +5,8 @@
     {
       "seed": 561093827,
       "datetime": "20260128065911",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/statuslines-invalid-word-blind-simple/.nethackrc",
       "nethackrc": "OPTIONS=name:Tamsin,role:Rogue,race:human,gender:female,align:chaotic,playmode:debug,!legacy,!tutorial,pettype:none,!autopickup\nOPTIONS=terrainstatus,statuslines:3\n",
       "moves": "\u0017blindfold\nPgO:statuslines\nmany\n\n\u001bs:\n\ns"
     }

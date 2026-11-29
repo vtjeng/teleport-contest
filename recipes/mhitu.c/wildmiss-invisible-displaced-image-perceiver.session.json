@@ -5,6 +5,8 @@
     {
       "seed": 7340211,
       "datetime": "20610314101500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mhitu.c/wildmiss-invisible-displaced-image-perceiver/.nethackrc",
       "nethackrc": "OPTIONS=name:Imagine,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips\nOPTIONS=playmode:debug,pettype:none,!autopickup\n",
       "moves": "#levelchange\n14\n\u001b\u0017cloak of displacement\nWe \u0017ring of invisibility\nPfr \u0007hostile Woodland-elf\nh l j k "
     }

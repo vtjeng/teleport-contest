@@ -5,6 +5,8 @@
     {
       "seed": 88120547,
       "datetime": "20481205213000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/questpgr.c/wizkit-own-quest-artifact-skips-pager/.nethackrc",
       "nethackrc": "OPTIONS=name:Kitted,role:Wizard,race:elf,gender:male,align:chaotic,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!tips\nWIZKIT=.nethackrc\nThe Eye of the Aethiopica\n",
       "moves": "\n   i  \u001b"
     }

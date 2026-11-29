@@ -5,6 +5,8 @@
     {
       "seed": 936271001,
       "datetime": "20320409111327",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/potion.c/sleeping-potion-cursed-independent-a36/.nethackrc",
       "nethackrc": "OPTIONS=name:SleepCursedA36,role:Wizard,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none\n",
       "moves": " \u0017cursed potion of sleeping\nqn"
     }

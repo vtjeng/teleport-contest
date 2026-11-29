@@ -6,6 +6,8 @@
     {
       "seed": 77320514,
       "datetime": "20410619063322",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/handler_msgtype-trailing-backslash-regex-error-dwarf-valkyrie/.nethackrc",
       "nethackrc": "OPTIONS=name:Brunhild,role:Valkyrie,race:dwarf,gender:female,align:lawful,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "\n#optionsfull\n:message types\n\naYou hear\\\n \u001bh"
     }

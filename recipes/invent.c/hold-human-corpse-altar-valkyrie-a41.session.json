@@ -5,6 +5,8 @@
     {
       "seed": 83001617,
       "datetime": "20290911093400",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/invent.c/hold-human-corpse-altar-valkyrie-a41/.nethackrc",
       "nethackrc": "OPTIONS=name:A41Drop,role:Valkyrie,race:human,gender:female,align:chaotic,playmode:debug,!legacy,!tutorial,!splash_screen,showexp,time,pettype:none\n",
       "moves": " \u0017chaotic altar\n\u0017human corpse\n "
     }

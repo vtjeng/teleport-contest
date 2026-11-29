@@ -5,6 +5,8 @@
     {
       "seed": 5520301,
       "datetime": "20670522191407",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/keylist-number-pad-run-help/.nethackrc",
       "nethackrc": "OPTIONS=name:Sigrun,role:Valkyrie,race:dwarf,gender:female,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,number_pad:1\n",
       "moves": "   ?j                    \u001b"
     }

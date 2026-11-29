@@ -5,6 +5,8 @@
     {
       "seed": 60917346,
       "datetime": "20611207141730",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/do.c/drop-tree-ruby/.nethackrc",
       "nethackrc": "OPTIONS=name:TreeGem,role:Valkyrie,race:human,gender:female,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!tips,!debug_mongen\n",
       "moves": " h\u0017tree\n   \u0017ruby\n   de  :    "
     }

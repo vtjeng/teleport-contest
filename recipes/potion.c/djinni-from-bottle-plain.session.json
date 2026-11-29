@@ -4,6 +4,8 @@
     {
       "seed": 915413,
       "datetime": "20270614093000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/potion.c/djinni-from-bottle-plain/.nethackrc",
       "nethackrc": "OPTIONS=name:Bottler,role:Samurai,race:human,gender:female,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "\u00176 smoky potions\nqfqf   "
     }

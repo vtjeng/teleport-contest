@@ -4,6 +4,8 @@
     {
       "seed": 4829331,
       "datetime": "20390112121212",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/levitation-boots-takeoff-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:BootsLanding,role:Wizard,race:human,gender:male,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!acoustics,!autopickup,time\n",
       "moves": ". \u0017levitation boots\nWoTo "
     }

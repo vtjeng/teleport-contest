@@ -4,6 +4,8 @@
     {
       "seed": 60217733,
       "datetime": "20410621160000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/explode.c/explode-flaming-sphere-burns-paper-golem-master-key/.nethackrc",
       "nethackrc": "OPTIONS=name:Keyholder,role:Rogue,race:human,gender:male,align:chaotic\nOPTIONS=playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,time\n",
       "moves": "\u0017the Master Key of Thievery\n #polyself\nmastodon\n u\u0007hostile paper golem\n\u0007hostile flaming sphere\nmsms   "
     }

@@ -5,6 +5,8 @@
     {
       "seed": 16540032,
       "datetime": "20540711124500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wizcmds.c/wizard-wmodes-ranger/.nethackrc",
       "nethackrc": "OPTIONS=name:Wmode16540032,role:Ranger,race:human,gender:male,align:chaotic,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "  .#wmode\n .#wmode\n "
     }

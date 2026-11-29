@@ -5,6 +5,8 @@
     {
       "seed": 61221,
       "datetime": "20270515183000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/role.c/incompatible-role-pending-at-generic-name-prompt/.nethackrc",
       "nethackrc": "OPTIONS=name:player,race:gnome,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "nethack\raPell\r\u0010\u0010\u0010\u0010\u001b"
     }

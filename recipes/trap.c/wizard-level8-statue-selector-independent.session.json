@@ -4,6 +4,8 @@
     {
       "seed": 736201,
       "datetime": "20370918113347",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/wizard-level8-statue-selector-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:ValleyProbe,role:Valkyrie,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none\n",
       "moves": " \u00168\n",
       "comment": "Independent wizard level teleport to D:8 reaches ordinary mklev.c:mktrap selection; C records rnd(25)=19 at traptype_rnd (STATUE_TRAP)."

@@ -5,6 +5,8 @@
     {
       "seed": 79304125,
       "datetime": "20541012104521",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/zap.c/upward-force-bolt-spell-entrypoint-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:ZapSpell,role:Wizard,race:human,gender:male,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "     #levelchange\n20\n                    Za<"
     }

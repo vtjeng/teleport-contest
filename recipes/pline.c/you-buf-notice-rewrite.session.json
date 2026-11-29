@@ -4,6 +4,8 @@
     {
       "seed": 70411,
       "datetime": "20020611083000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/pline.c/you-buf-notice-rewrite/.nethackrc",
       "nethackrc": "OPTIONS=name:Fog,role:Barbarian,race:human,gender:male,align:neutral,!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,spot_monsters,!tips,pettype:none\n",
       "moves": " \u0007yellow mold\nlll\u0017scroll of stinking cloud\nre  . s s s s s s s  s"
     }

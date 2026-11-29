@@ -5,6 +5,8 @@
     {
       "seed": 5170423,
       "datetime": "20390612094500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wintty.c/conduct-window-reaches-status/.nethackrc",
       "nethackrc": "OPTIONS=name:Ottilie,role:Priest,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,playmode:debug,!autopickup\n",
       "moves": " #levelchange\n30\n\u001b#quit\nynnny n"
     }

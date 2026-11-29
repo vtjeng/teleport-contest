@@ -6,6 +6,8 @@
     {
       "seed": 73195530,
       "datetime": "20330222161500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/pager.c/do_screen_description-engraving-text-226-aborts/.nethackrc",
       "nethackrc": "OPTIONS=name:Rosamund,role:Healer,race:gnome,gender:female,align:neutral\nOPTIONS=!autopickup,!tutorial,!legacy,!tips,pettype:none\n",
       "moves": "lE-\nsphinx of black quartz judge my vow sphinx of black quartz judge my vow sphinx o\n\u001b\u001bE-y\nf black quartz judge my vow sphinx of black quartz judge my vow sphinx of blackz\n\u001b\u001bE-y\nquartz judge my vow sphinx of black quartz judge my vow sphinx ofz\n\u001b\u001bh_l",
       "terminalInputKey": "l",
@@ -14,6 +16,8 @@
     {
       "seed": 73195537,
       "datetime": "20330223161500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/pager.c/do_screen_description-engraving-text-226-aborts/.nethackrc",
       "nethackrc": "OPTIONS=name:Rosamund,role:Healer,race:gnome,gender:female,align:neutral\nOPTIONS=!autopickup,!tutorial,!legacy,!tips,pettype:none\n",
       "moves": "s:"
     }

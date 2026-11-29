@@ -4,6 +4,8 @@
     {
       "seed": 582213,
       "datetime": "20360614101530",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/getpos.c/autodescribe-replaces-toggle-message/.nethackrc",
       "nethackrc": "OPTIONS=name:Describer,role:Priest,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips,!autopickup,pettype:none,playmode:debug,autodescribe\n",
       "moves": ";!mlm."
     }

@@ -5,6 +5,8 @@
     {
       "seed": 5501731,
       "datetime": "20310402064500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wizcmds.c/wizintrinsic-count-above-2-53-human-tourist/.nethackrc",
       "nethackrc": "OPTIONS=name:Bertha,role:Tourist,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\nOPTIONS=playmode:debug\n",
       "moves": "\n#wizintrinsic\n9007199254741022m\n\n#timeout\n\u001b"
     }

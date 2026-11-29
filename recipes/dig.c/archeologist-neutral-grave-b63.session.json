@@ -5,6 +5,8 @@
     {
       "seed": 91873209,
       "datetime": "20571119140100",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/dig.c/archeologist-neutral-grave-b63/.nethackrc",
       "nethackrc": "OPTIONS=name:CryptTester,role:Archeologist,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "hj\u0017grave\nae  > . . ."
     }

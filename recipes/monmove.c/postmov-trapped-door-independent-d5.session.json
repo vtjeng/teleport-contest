@@ -4,6 +4,8 @@
     {
       "seed": 6201035,
       "datetime": "20350714112233",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/monmove.c/postmov-trapped-door-independent-d5/.nethackrc",
       "nethackrc": "OPTIONS=name:DoorTrapFresh,role:Valkyrie,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!safe_wait\n",
       "moves": " \u00165\n                              s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s ",
       "comment": "D:5 numeric wizard teleport followed by prompt dismissals and wait inputs; the naturally generated trapped doorway is exercised by a monster at step 49."

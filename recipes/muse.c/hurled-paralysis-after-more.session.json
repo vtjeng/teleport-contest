@@ -5,6 +5,8 @@
     {
       "seed": 5520731,
       "datetime": "20261104141500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/muse.c/hurled-paralysis-after-more/.nethackrc",
       "nethackrc": "OPTIONS=name:Hurler,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!safe_wait,time\n",
       "moves": "\u0017ring of searching\n\u001bPer\u001b\u0017uncursed tin whistle\n\u001b\u0017uncursed potion of paralysis\n\u001b\u0017heavy iron ball\n\u001b\u0017plate mail\n\u001b\u0007hill orc\n\u001bdg   l   af   af   af   af   af   af   af   af   af   af   "
     }

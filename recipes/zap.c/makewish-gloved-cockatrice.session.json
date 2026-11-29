@@ -5,6 +5,8 @@
     {
       "seed": 92650102,
       "datetime": "20761111124000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/zap.c/makewish-gloved-cockatrice/.nethackrc",
       "nethackrc": "OPTIONS=name:WishSafety,role:Knight,race:human,gender:female,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!acoustics,!autopickup,!debug_mongen\n",
       "moves": " \u0017cockatrice corpse\n."
     }

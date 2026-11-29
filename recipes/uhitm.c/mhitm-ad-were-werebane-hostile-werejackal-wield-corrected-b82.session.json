@@ -5,6 +5,8 @@
     {
       "seed": 19284017,
       "datetime": "20340507103000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/mhitm-ad-were-werebane-hostile-werejackal-wield-corrected-b82/.nethackrc",
       "nethackrc": "OPTIONS=name:WerebaneBite,role:Wizard,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!safe_wait\n",
       "moves": "#levelchange\n10\n        \u0017Werebane\nwo#wizgenesis\nhostile werejackal\n...................."
     }

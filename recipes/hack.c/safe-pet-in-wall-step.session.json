@@ -5,6 +5,8 @@
     {
       "seed": 61107410,
       "datetime": "20850312101500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/hack.c/safe-pet-in-wall-step/.nethackrc",
       "nethackrc": "OPTIONS=name:Rockswap,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,mention_walls\n",
       "moves": " \u0007tame earth elemental\n\u0007tame earth elemental\n\u0007tame earth elemental\nhyb"
     }

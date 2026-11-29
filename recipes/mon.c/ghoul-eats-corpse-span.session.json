@@ -5,6 +5,8 @@
     {
       "seed": 7770019,
       "datetime": "20261025100000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mon.c/ghoul-eats-corpse-span/.nethackrc",
       "nethackrc": "OPTIONS=name:GhoulHuman,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug\n",
       "moves": "  #wizwish\nhuman corpse\ndol\u0007ghoul\n..............................   "
     }

@@ -5,6 +5,8 @@
     {
       "seed": 7310503,
       "datetime": "20470915101500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/bell-opening-untrapped-web/.nethackrc",
       "nethackrc": "OPTIONS=name:Ringer,role:Priest,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!autopickup\n",
       "moves": "j\u0017web\n\u0017blessed Bell of Opening\n#apply\ni:"
     }

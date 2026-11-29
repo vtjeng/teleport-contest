@@ -5,6 +5,8 @@
     {
       "seed": 960102,
       "datetime": "20360102120000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/wizard.c/cuss-hostile-wizard-chat-variation-map-corrected/.nethackrc",
       "nethackrc": "OPTIONS=name:CussWizardTwo,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!acoustics\n",
       "moves": " #wizgenesis\nhostile Wizard of Yendor\ny#chat\nk\n . . . . . . . . . . . ."
     }

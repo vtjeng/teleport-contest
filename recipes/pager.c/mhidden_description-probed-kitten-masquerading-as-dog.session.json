@@ -5,6 +5,8 @@
     {
       "seed": 6641207,
       "datetime": "20380322090000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/pager.c/mhidden_description-probed-kitten-masquerading-as-dog/.nethackrc",
       "nethackrc": "OPTIONS=name:Mira,role:Wizard,race:elf,gender:female,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:cat,time",
       "moves": " \u0017small mimic corpse\ndph  \u0017wand of probing\nzql "
     }

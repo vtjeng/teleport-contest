@@ -5,6 +5,8 @@
     {
       "seed": 93371139,
       "datetime": "20790317130911",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/insight.c/enlightenment-fountain/.nethackrc",
       "nethackrc": "OPTIONS=name:Knowledge,role:Wizard,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": " \u0017fountain\nqy        "
     }

@@ -5,6 +5,8 @@
     {
       "seed": 73190589,
       "datetime": "20381123135428",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/read.c/charging-overloaded-wishing-wand-c31-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:WandOverloadC31,role:Wizard,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen\n",
       "moves": " .\u0017amulet of life saving\nWn\u0017uncursed wand of wishing (1:0)\n\u0017uncursed scroll of charging\nrq p"
     }

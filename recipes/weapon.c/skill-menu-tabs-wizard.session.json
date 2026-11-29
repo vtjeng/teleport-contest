@@ -5,6 +5,8 @@
     {
       "seed": 17160081,
       "datetime": "20591216113000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/weapon.c/skill-menu-tabs-wizard/.nethackrc",
       "nethackrc": "OPTIONS=name:Tabs171wizard,role:Ranger,race:elf,gender:female,align:chaotic,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,menu_tab_sep,!debug_mongen\n",
       "moves": "  #enhance\nn>\u001b "
     }

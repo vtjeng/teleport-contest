@@ -5,6 +5,8 @@
     {
       "seed": 4127,
       "datetime": "20410317142000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/pline.c/wizloadlua-tut1-sensed-appearance-lines/.nethackrc",
       "nethackrc": "OPTIONS=name:Tamsin,role:Samurai,race:human,gender:female,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!tips\n",
       "moves": " \u0017blessed potion of monster detection\nqg #wizloadlua\ntut-1\n      "
     }

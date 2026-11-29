@@ -4,6 +4,8 @@
   "segments": [{
     "seed": 4829106,
     "datetime": "20390111101010",
+    "tzOffset": 300,
+    "configfile_path": "/tmp/nhrc/recipes/trap.c/levitation-boots-independent/.nethackrc",
     "nethackrc": "OPTIONS=name:LevitationBoots,role:Wizard,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!acoustics,!autopickup,time\n",
     "moves": ". \u0017levitation boots\nWo"
   }]

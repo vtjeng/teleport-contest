@@ -5,12 +5,16 @@
     {
       "seed": 7254113,
       "datetime": "20470321081500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/save.c/wizloadlua-random-rooms-after-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:Rectus,role:Archeologist,race:gnome,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": "\u001bSy"
     },
     {
       "seed": 7254114,
       "datetime": "20470321093000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/save.c/wizloadlua-random-rooms-after-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:Rectus,role:Archeologist,race:gnome,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": "\u001bn\u001b#wizloadlua\nPri-fila\n\u001bs\u0006\u001b"
     }

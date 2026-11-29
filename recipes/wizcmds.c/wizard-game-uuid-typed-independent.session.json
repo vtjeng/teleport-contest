@@ -5,6 +5,8 @@
     {
       "seed": 18634041,
       "datetime": "20441119103333",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/wizcmds.c/wizard-game-uuid-typed-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:Uuidtyped,role:Priest,race:human,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!acoustics,!tips,!verbose,!debug_mongen,pettype:none\n",
       "moves": " .#wizshownhuuid\n.#wizshownhuuid\n"
     }

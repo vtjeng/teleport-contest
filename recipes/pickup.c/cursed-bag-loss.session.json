@@ -4,6 +4,8 @@
   "segments": [{
     "seed": 19760928,
     "datetime": "20060928142900",
+    "tzOffset": 240,
+    "configfile_path": "/tmp/nhrc/recipes/pickup.c/cursed-bag-loss/.nethackrc",
     "nethackrc": "OPTIONS=name:BagLossProbe,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!acoustics\n",
     "moves": "  #wizwish\ncursed bag of holding\n#wizwish\nfood ration\ndo#loot\n"
   }]

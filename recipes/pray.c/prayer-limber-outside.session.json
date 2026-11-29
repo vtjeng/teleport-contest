@@ -5,6 +5,8 @@
     {
       "seed": 17571071,
       "datetime": "20671109101327",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/pray.c/prayer-limber-outside/.nethackrc",
       "nethackrc": "OPTIONS=name:Limber17571071,role:Valkyrie,race:human,gender:female,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": " #pray\ny y .."
     }

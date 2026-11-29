@@ -4,6 +4,8 @@
     {
       "seed": 93628153,
       "datetime": "20391204152651",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/apply.c/flip-coin-hallucination-blinded-independent-c36/.nethackrc",
       "nethackrc": "OPTIONS=name:HiddenCoin,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!acoustics,!autopickup,time,showexp\n",
       "moves": " \u0017100 gold pieces\n#wizintrinsic\n30h30i\n  a*$ "
     }

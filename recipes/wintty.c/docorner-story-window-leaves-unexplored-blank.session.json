@@ -4,6 +4,8 @@
     {
       "seed": 48211973,
       "datetime": "20270314061233",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wintty.c/docorner-story-window-leaves-unexplored-blank/.nethackrc",
       "nethackrc": "OPTIONS=name:Halvard,role:Knight,race:human,gender:male,align:lawful\nOPTIONS=!tutorial,!autopickup\nSYMBOLS=S_unexplored::\n",
       "moves": " lli\u001bkk5s"
     }

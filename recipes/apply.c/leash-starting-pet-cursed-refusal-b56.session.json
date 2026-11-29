@@ -4,6 +4,8 @@
     {
       "seed": 19420763,
       "datetime": "20461103090000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/apply.c/leash-starting-pet-cursed-refusal-b56/.nethackrc",
       "nethackrc": "OPTIONS=name:StartingLeashCursedB56,role:Healer,race:human,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:dog,!autopickup\n",
       "moves": "\u0017cursed leash\nakyaky"
     }

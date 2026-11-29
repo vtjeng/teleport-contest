@@ -5,6 +5,8 @@
     {
       "seed": 58092901,
       "datetime": "20410929101530",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/spell.c/magic-mapping-wizcast-a58-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:A58MapSpell,role:Wizard,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": " #wizcast\n>j"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 51840281,
       "datetime": "20480512143005",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/makemon.c/counted-search-statue-trap-occupation/.nethackrc",
       "nethackrc": "OPTIONS=name:Kenta,role:Samurai,race:human,gender:male,align:lawful,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup\n",
       "moves": "\nh\u0017statue trap\nl40s...."
     }

@@ -5,6 +5,8 @@
     {
       "seed": 8450201,
       "datetime": "20320415101723",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mthrowu.c/giant-boulder-earth-elemental-pronoun/.nethackrc",
       "nethackrc": "OPTIONS=name:MissileImpact,role:Healer,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug\nOPTIONS=pettype:none,!autopickup,!debug_mongen,!acoustics,!safe_wait\n",
       "moves": ".\u0007giant\n\u0007shrieker\n\u0007peaceful earth elemental\n\u0007shrieker\n\u0007shrieker\n\u0007shrieker\n\u0007peaceful earth elemental\n\u0007shrieker\n\u0014  hhh.. . . . . . . . .  . . . . . . . . . . . . . ."
     }

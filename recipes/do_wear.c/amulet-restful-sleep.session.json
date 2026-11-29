@@ -5,6 +5,8 @@
     {
       "seed": 1492904,
       "datetime": "20660819141722",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/do_wear.c/amulet-restful-sleep/.nethackrc",
       "nethackrc": "OPTIONS=name:AmuletWitness,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips\nOPTIONS=playmode:debug,pettype:none,!acoustics,!autopickup\n",
       "moves": "   \u0017uncursed amulet of restful sleep\nPe   ."
     }

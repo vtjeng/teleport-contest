@@ -5,6 +5,8 @@
     {
       "seed": 9130458,
       "datetime": "20270520224500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wintty.c/condattr-bold-italic-underline-blink/.nethackrc",
       "nethackrc": "OPTIONS=name:Kenji,role:Samurai,race:human,gender:male,align:lawful,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips,color\nOPTIONS=statushilites:5,hilite_status:condition/blind/magenta&underline&blink&bold&italic condition/conf/yellow&italic\n",
       "moves": "\n\u0017potion of blindness\nqf\u0017potion of booze\nqgss"
     }

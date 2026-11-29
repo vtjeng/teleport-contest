@@ -4,6 +4,8 @@
     {
       "seed": 821002,
       "datetime": "20300714122400",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/sounds.c/death-quote/.nethackrc",
       "nethackrc": "OPTIONS=name:DeathProbe,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug\n",
       "moves": " \u0007Death\ny#chat\ny"
     }

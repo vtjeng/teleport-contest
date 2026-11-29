@@ -5,6 +5,8 @@
     {
       "seed": 2246081,
       "datetime": "20360129074500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/trapeffect_anti_magic-carried-orb-of-detection/.nethackrc",
       "nethackrc": "OPTIONS=name:Ilse,role:Knight,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips,playmode:debug,!autopickup,pettype:none\n",
       "moves": "\u001b#levelchange\n14\n\u001b\u0017The Orb of Detection\n\u001bl\u0017anti-magic field\nhl"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 17832011,
       "datetime": "20541117102133",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/options-tab-full-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:Lila,role:Healer,race:human,gender:female,align:neutral,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,menu_tab_sep\n",
       "moves": ".#optionsfull\n      \u001bmO      \u001b."
     }

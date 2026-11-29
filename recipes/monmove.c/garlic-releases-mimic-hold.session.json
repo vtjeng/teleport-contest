@@ -5,6 +5,8 @@
     {
       "seed": 40571839,
       "datetime": "20620403161000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/monmove.c/garlic-releases-mimic-hold/.nethackrc",
       "nethackrc": "OPTIONS=name:Hlif,role:Valkyrie,race:human,gender:female,align:lawful,playmode:debug,pettype:none\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
       "moves": "\u0017clove of garlic\n\u0007large mimic\ny\u001bee\u001b\u001b"
     }

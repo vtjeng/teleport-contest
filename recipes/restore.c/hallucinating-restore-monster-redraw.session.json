@@ -5,12 +5,16 @@
     {
       "seed": 66120419,
       "datetime": "20260407193000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/hallucinating-restore-monster-redraw/.nethackrc",
       "nethackrc": "OPTIONS=name:Sigrun,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=playmode:debug,!legacy,!tutorial,!autopickup,!splash_screen,pettype:none\n",
       "moves": "\u0017potion of hallucination\nqe\u0007newt\n\u0007jackal\nSy"
     },
     {
       "seed": 66120420,
       "datetime": "20260407194500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/hallucinating-restore-monster-redraw/.nethackrc",
       "nethackrc": "OPTIONS=name:Sigrun,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=playmode:debug,!legacy,!tutorial,!autopickup,!splash_screen,pettype:none\n",
       "moves": "  nss"
     }

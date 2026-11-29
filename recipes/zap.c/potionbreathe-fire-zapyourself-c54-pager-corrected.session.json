@@ -5,6 +5,8 @@
     {
       "seed": 8421104,
       "datetime": "20480825103841",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/zap.c/potionbreathe-fire-zapyourself-c54-pager-corrected/.nethackrc",
       "nethackrc": "OPTIONS=name:VaporZap,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!acoustics,menustyle:traditional\n",
       "moves": " #wizwish\nring of fire resistance\nPor#wizwish\npotion of invisibility\n #wizwish\nwand of fire\nzq."
     }

@@ -5,6 +5,8 @@
     {
       "seed": 80641327,
       "datetime": "20580529120300",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dig.c/downward-wand-grave-corrected-b63/.nethackrc",
       "nethackrc": "OPTIONS=name:DownGrave,role:Wizard,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "hjh\u0017grave\n\u0017wand of digging\nzn>"
     }

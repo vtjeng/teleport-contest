@@ -5,6 +5,8 @@
     {
       "seed": 17681460,
       "datetime": "20710719112344",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mcastu.c/death-touch-spell-tourist/.nethackrc",
       "nethackrc": "OPTIONS=name:FirstDeath17681401,role:Tourist,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": " #levelchange\n30\n                                                            #wizgenesis\nhostile arch-lich\nm. m.                    "
     }

@@ -4,6 +4,8 @@
   "segments": [{
     "seed": 8420017,
     "datetime": "20381117091623",
+    "tzOffset": 300,
+    "configfile_path": "/tmp/nhrc/recipes/eat.c/doeat-nonfood-fire-independent/.nethackrc",
     "nethackrc": "OPTIONS=name:NonFoodWizard,role:Wizard,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!acoustics,!autopickup,time\n",
     "moves": ".\u0017bull whip\n#polyself\nfire elemental\n meo."
   }]

@@ -5,6 +5,8 @@
     {
       "seed": 5120907,
       "datetime": "20610214191500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/monmove.c/monflee-gremlins-shout-bright-light-without-acoustics-healer/.nethackrc",
       "nethackrc": "OPTIONS=name:Brann,role:Healer,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!autopickup,!legacy,!tutorial,!splash_screen,!acoustics,pettype:none\n",
       "moves": "\u001b\u001b\u0017gold dragon scale mail\n\u001bWm\u001b\u001b\u001b\u0007gremlin\n\u001b\u0007gremlin\n\u001b\u0007gremlin\n\u001b\u0007gremlin\n\u001b\u0007gremlin\n\u001b\u0007gremlin\n\u001bms\n\n\nms\n\n\nms\n\n\nms\n\n\nms\n\n\nms\n\n\nms\n\n\nms\n\n\n"
     }

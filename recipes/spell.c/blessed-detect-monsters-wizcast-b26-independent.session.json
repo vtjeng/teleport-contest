@@ -5,6 +5,8 @@
     {
       "seed": 260927266,
       "datetime": "20260927174500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/spell.c/blessed-detect-monsters-wizcast-b26-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:BlessedDetectSpellB26,role:Wizard,race:human,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none\n",
       "moves": " #enhance\nyr r \u001b#wizcast\nh"
     }

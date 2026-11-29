@@ -5,6 +5,8 @@
     {
       "seed": 8111303,
       "datetime": "20270914130600",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mhitu.c/summonmu-werewolf-armored-variation-b81/.nethackrc",
       "nethackrc": "OPTIONS=name:B81Knight,role:Knight,race:human,gender=male,align=lawful,playmode:debug,pettype:none\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!acoustics\n",
       "moves": " #levelchange\n20\n                     #wizgenesis\nhostile werewolf\nm.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m."
     }

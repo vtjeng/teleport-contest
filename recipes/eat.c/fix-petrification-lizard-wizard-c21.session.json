@@ -4,6 +4,8 @@
     {
       "seed": 55210041,
       "datetime": "20260926221500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/eat.c/fix-petrification-lizard-wizard-c21/.nethackrc",
       "nethackrc": "OPTIONS=name:LimberWizard,role:Wizard,race:human,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none\n",
       "moves": " #wizintrinsic\nb\n \u0017lizard corpse\nep "
     }

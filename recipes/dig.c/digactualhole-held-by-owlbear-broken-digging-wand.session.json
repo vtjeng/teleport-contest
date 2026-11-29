@@ -5,6 +5,8 @@
     {
       "seed": 9917324,
       "datetime": "20390808200000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dig.c/digactualhole-held-by-owlbear-broken-digging-wand/.nethackrc",
       "nethackrc": "OPTIONS=name:Hrodny,role:Valkyrie,race:human,gender:female,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!tips,pettype:none,time\n",
       "moves": "\u001b#levelchange\n10\n\u001b\u0017wand of digging (0:6)\n  \u0007owlbear\n  ms  ms  aey            "
     }

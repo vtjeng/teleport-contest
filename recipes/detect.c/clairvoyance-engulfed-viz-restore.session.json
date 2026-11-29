@@ -5,6 +5,8 @@
     {
       "seed": 20261182,
       "datetime": "20390514101500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/detect.c/clairvoyance-engulfed-viz-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:Gulped,role:Wizard,race:elf,gender=female,align:chaotic,playmode=debug,!legacy,!tutorial,!splash_screen,showexp,time,pettype:none,!autopickup,!tips\n",
       "moves": " #levelchange\n14\n\u001b\u0017uncursed cornuthaum\n\u0017uncursed oil lamp\nWqardr\u0017+5 dwarvish mattock\nws\u0007ochre jelly\nms ms ms ms ms ms ms ms ms ms ms ms ms ms \u001bFh Fh Fh "
     }

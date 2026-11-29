@@ -5,18 +5,24 @@
     {
       "seed": 70245118,
       "datetime": "20330907164402",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/save.c/explore-old-save-file-overwritten/.nethackrc",
       "nethackrc": "OPTIONS=name:Odran,role:Healer,race:gnome,gender:male,align:neutral,playmode:explore,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,time\n",
       "moves": "\nsSy"
     },
     {
       "seed": 70245118,
       "datetime": "20330907164402",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/save.c/explore-old-save-file-overwritten/.nethackrc",
       "nethackrc": "OPTIONS=name:Odran,role:Healer,race:gnome,gender:male,align:neutral,playmode:explore,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,time\n",
       "moves": "\n ysSy y"
     },
     {
       "seed": 70245118,
       "datetime": "20330907164402",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/save.c/explore-old-save-file-overwritten/.nethackrc",
       "nethackrc": "OPTIONS=name:Odran,role:Healer,race:gnome,gender:male,align:neutral,playmode:explore,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,time\n",
       "moves": "\n n\u0010\u0010\u0010\u0010s"
     }

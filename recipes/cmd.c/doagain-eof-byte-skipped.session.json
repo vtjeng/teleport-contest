@@ -4,6 +4,8 @@
     {
       "seed": 590263,
       "datetime": "20330621200500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/doagain-eof-byte-skipped/.nethackrc",
       "nethackrc": "OPTIONS=name:Redo,role:Archeologist,race:dwarf,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips,!autopickup,pettype:none\n",
       "moves": "_ll.\u0001ÿÿhh.s"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 8810135,
       "datetime": "20410214120000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/potion.c/H2Opotion_dip-holy-water-uncurses-bought-back-unholy-water-in-shop/.nethackrc",
       "nethackrc": "OPTIONS=name:Ari,role:Archeologist,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none",
       "moves": "\u00163\n \u0017uncursed +1 ring of protection\n\u0017cursed potion of water\ndj ydk y,ab\n   \u0017scroll of charging\n \u0017blessed potion of water\nrl j#dip\nkm  \u001bIu\u001b"
     }

@@ -4,6 +4,8 @@
     {
       "seed": 8410375,
       "datetime": "20320415101723",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/fountain.c/drinksink-warm/.nethackrc",
       "nethackrc": "OPTIONS=name:SinkPilot,role:Healer,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen\n",
       "moves": "klqy",
       "comment": "Independent normal-game sink from the 8410000-8410999 scan (15 nearby sinks in 1000 starts). A different starting sink takes the default warm-water branch."

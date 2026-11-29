@@ -4,6 +4,8 @@
     {
       "seed": 47320989,
       "datetime": "20450311141829",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/cleaver-side-target-47320989/.nethackrc",
       "nethackrc": "OPTIONS=name:CleaverMulti,role:Barbarian,race:human,gender:male,align:chaotic,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!acoustics,!debug_mongen\n",
       "moves": " \u0017Cleaver\nwf3\u0007hostile goblin\nn"
     }

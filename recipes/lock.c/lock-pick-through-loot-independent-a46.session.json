@@ -4,6 +4,8 @@
     {
       "seed": 61243987,
       "datetime": "20491216084327",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/lock.c/lock-pick-through-loot-independent-a46/.nethackrc",
       "nethackrc": "OPTIONS=name:LootA46,role:Rogue,race:orc,gender:male,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!acoustics\n",
       "moves": " #wizwish\nlarge box\n di#loot\n y  "
     }

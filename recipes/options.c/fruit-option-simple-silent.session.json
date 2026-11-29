@@ -5,6 +5,8 @@
     {
       "seed": 15941017,
       "datetime": "20560220114031",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/fruit-option-simple-silent/.nethackrc",
       "nethackrc": "OPTIONS=name:Fay,role:Ranger,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": ".O:fruit\nsnowberry\n\u001b."
     }

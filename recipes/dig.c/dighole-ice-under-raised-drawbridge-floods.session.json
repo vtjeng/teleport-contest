@@ -5,6 +5,8 @@
     {
       "seed": 2290553,
       "datetime": "20390504101000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dig.c/dighole-ice-under-raised-drawbridge-floods/.nethackrc",
       "nethackrc": "OPTIONS=name:Bridger,role:Archeologist,race:dwarf,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time\n",
       "moves": "\u0016?\nj   \u0017scroll of magic mapping\n rj_  llllllj.    \u001b\u0017ring of levitation\nPkr l\u0017ice\n\u0017wand of digging\nzl>     \u001b  \u001b "
     }

@@ -5,6 +5,8 @@
     {
       "seed": 7302205,
       "datetime": "20380604151500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/explode.c/explode-broken-lightning-wand-splinters-shop-door/.nethackrc",
       "nethackrc": "OPTIONS=name:Breaker,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time\n",
       "moves": " \u00163\n  \u0017wand of lightning\nycbcbafy     n  "
     }

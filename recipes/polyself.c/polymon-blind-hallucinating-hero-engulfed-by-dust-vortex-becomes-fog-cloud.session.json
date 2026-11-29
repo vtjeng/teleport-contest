@@ -5,6 +5,8 @@
     {
       "seed": 9034517,
       "datetime": "20620711093000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/polyself.c/polymon-blind-hallucinating-hero-engulfed-by-dust-vortex-becomes-fog-cloud/.nethackrc",
       "nethackrc": "OPTIONS=name:Tarn,role:Wizard,race:human,gender:male,align:neutral,playmode:debug,time\nOPTIONS=!autopickup,!legacy,!tutorial,!splash_screen,!acoustics,pettype:none\n",
       "moves": "\u001b\u001b\u0017blessed potion of monster detection\n\u001bqo\u001b\u001b\u001b\u0017potion of hallucination\n\u001bqp\u001b\u001b\u001b\u0007hostile dust vortex\n\u001bms\u001bms\u001b#polyself\nfog cloud\n\n\n\n\n"
     }

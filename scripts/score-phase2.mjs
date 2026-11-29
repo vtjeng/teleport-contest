@@ -32,10 +32,10 @@ import { PROJECT_ROOT, sizeBalancedBatches } from './scoring-workspace.mjs';
 const SCRIPT_PATH = fileURLToPath(import.meta.url);
 const USAGE = 'usage: node scripts/score-phase2.mjs sessions | recordings [--shard index/count]';
 
-// Every recording in this corpus was made under America/New_York standard
-// time (28 and 29 November 2026), so a segment without tzOffset inherited
-// tm_isdst 0 (phase2-replay.mjs, "Time zone").
-const REPLAY_ARGS = ['--json', '--dst=0'];
+// Every segment names its tzOffset and configfile_path
+// (scripts/corpus-inputs.test.mjs), so phase2-replay.mjs needs neither its
+// --dst nor its --configfile default.
+const REPLAY_ARGS = ['--json'];
 // Each process replays its batch one session after another, as the judge
 // does, so state a session leaves behind could reach the next. A fixed count
 // gives every host the same batches, and so the same figures: four, the

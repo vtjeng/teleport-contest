@@ -5,6 +5,8 @@
     {
       "seed": 7720491,
       "datetime": "20261112101500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/pager.c/self-lookat-invisible-eyes-roleplay-blind/.nethackrc",
       "nethackrc": "OPTIONS=name:Lensmonk,role:Monk,race:human,gender:female,align:neutral,playmode:debug,blind\nOPTIONS=!legacy,!tutorial,!splash_screen,!acoustics,!tips,!debug_mongen,pettype:none\n",
       "moves": " \u0017Eyes of the Overworld\n Pj \u0017uncursed potion of invisibility\nqk  ;.  "
     }

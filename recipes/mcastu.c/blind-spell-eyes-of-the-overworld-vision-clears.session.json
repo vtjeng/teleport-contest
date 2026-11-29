@@ -4,6 +4,8 @@
     {
       "seed": 30411,
       "datetime": "20310722190000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mcastu.c/blind-spell-eyes-of-the-overworld-vision-clears/.nethackrc",
       "nethackrc": "OPTIONS=name:Seer,role:Monk,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips,pettype:none,!autopickup,playmode:debug\n",
       "moves": " \u0017Eyes of the Overworld\n Pj \u0007hostile cleric\nms   ms   ms   ms   ms   ms   ms   ms   ms   ms   ms   ms   ms   ms "
     }

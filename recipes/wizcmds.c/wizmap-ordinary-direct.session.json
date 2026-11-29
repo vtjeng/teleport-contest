@@ -4,6 +4,8 @@
     {
       "seed": 9061203,
       "datetime": "20310912091500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wizcmds.c/wizmap-ordinary-direct/.nethackrc",
       "nethackrc": "OPTIONS=name:Mapo,role:Archeologist,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics\n",
       "moves": ".\u0006."
     }

@@ -4,6 +4,8 @@
     {
       "seed": 681117,
       "datetime": "20340817160000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/lock.c/opening-wand-unlocks-door-independent-b49/.nethackrc",
       "nethackrc": "OPTIONS=name:DoorUnlock,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode=debug,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": " \u0017wand of opening\njjllllllzol"
     }

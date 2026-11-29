@@ -5,6 +5,8 @@
     {
       "seed": 8420180,
       "datetime": "20261024030000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/botl.c/trapped-status-pit/.nethackrc",
       "nethackrc": "OPTIONS=name:TetherStatus,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!acoustics,!debug_mongen,!autopickup,!tips,cond_tethered,cond_trap\n",
       "moves": " h\u0017pit\nlmh      m.      "
     }

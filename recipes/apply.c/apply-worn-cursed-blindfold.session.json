@@ -5,6 +5,8 @@
     {
       "seed": 909,
       "datetime": "20261104120000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/apply.c/apply-worn-cursed-blindfold/.nethackrc",
       "nethackrc": "OPTIONS=name:Wizard,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,time\n",
       "moves": " \u0017cursed blindfold\n Pf#apply\nf"
     }

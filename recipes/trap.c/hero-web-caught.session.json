@@ -5,6 +5,8 @@
     {
       "seed": 8970591,
       "datetime": "20370609112743",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/hero-web-caught/.nethackrc",
       "nethackrc": "OPTIONS=name:Silk,role:Barbarian,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": "jhhhhhjjjjlljjjjjhjj "
     }

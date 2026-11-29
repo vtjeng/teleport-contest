@@ -5,6 +5,8 @@
     {
       "seed": 61220,
       "datetime": "20270514183000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/role.c/generic-name-asked-below-pick4u-prompt/.nethackrc",
       "nethackrc": "OPTIONS=name:games,race:human,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "games\raOrla\r\u0010\u0010\u001b"
     }

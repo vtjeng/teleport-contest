@@ -5,18 +5,24 @@
     {
       "seed": 61147,
       "datetime": "20370221093000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/pager.c/engraving-list-whatis-coordinate-modes/.nethackrc",
       "nethackrc": "OPTIONS=name:Scriber,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips,!autopickup,pettype:none,playmode:debug,whatis_coord:compass\n",
       "moves": "E- Elbereth\n/e l/e /E "
     },
     {
       "seed": 61203,
       "datetime": "20370305181500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/pager.c/engraving-list-whatis-coordinate-modes/.nethackrc",
       "nethackrc": "OPTIONS=name:Etcher,role:Wizard,race:elf,gender:female,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips,!autopickup,pettype:none,playmode:debug,whatis_coord:full compass\n",
       "moves": "E- Ad aerarium\nkk/e /E "
     },
     {
       "seed": 61259,
       "datetime": "20370412071200",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/pager.c/engraving-list-whatis-coordinate-modes/.nethackrc",
       "nethackrc": "OPTIONS=name:Marker,role:Archeologist,race:dwarf,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips,!autopickup,pettype:none,playmode:debug,whatis_coord:screen\n",
       "moves": "E- x marks\ndajj/E "
     }

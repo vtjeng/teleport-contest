@@ -4,6 +4,8 @@
     {
       "seed": 7713,
       "datetime": "20310314112233",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dungeon.c/overview-command-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:OverviewProbe,role:Knight,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none\n",
       "moves": "#overview\n\u001b"
     }

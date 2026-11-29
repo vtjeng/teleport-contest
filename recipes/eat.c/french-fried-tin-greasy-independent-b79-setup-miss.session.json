@@ -5,6 +5,8 @@
     {
       "seed": 47392081,
       "datetime": "20261001113000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/eat.c/french-fried-tin-greasy-independent-b79-setup-miss/.nethackrc",
       "nethackrc": "OPTIONS=name:B79GreasyTin,role:Wizard,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": " \u0017french fried tin of kobold meat\nen  y"
     }

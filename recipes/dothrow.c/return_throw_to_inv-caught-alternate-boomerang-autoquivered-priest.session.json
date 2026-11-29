@@ -5,6 +5,8 @@
     {
       "seed": 1752046,
       "datetime": "20380226101500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/dothrow.c/return_throw_to_inv-caught-alternate-boomerang-autoquivered-priest/.nethackrc",
       "nethackrc": "OPTIONS=name:Anselm,role:Priest,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,autoquiver",
       "moves": " \u0017boomerang\nwiyxtihi\u001b"
     }

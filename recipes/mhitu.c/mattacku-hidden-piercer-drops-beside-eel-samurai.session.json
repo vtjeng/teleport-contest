@@ -5,6 +5,8 @@
     {
       "seed": 6100527,
       "datetime": "20420303223000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/mhitu.c/mattacku-hidden-piercer-drops-beside-eel-samurai/.nethackrc",
       "nethackrc": "OPTIONS=name:Ken,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none\n",
       "moves": "\u0017pool\nl\u0007giant eel\n#polyself\npiercer\n  #monster\n   "
     }

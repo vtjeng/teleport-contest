@@ -5,6 +5,8 @@
     {
       "seed": 2240917,
       "datetime": "20350506141500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/rumors.c/doconsult-declined-then-too-little-gold/.nethackrc",
       "nethackrc": "OPTIONS=playmode:debug,name:Seeker,role:Monk,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,time\n",
       "moves": " \u0016?\nc\u001720 gold pieces\n\u0014 \nhhhh. #chat\nhq#chat\nhy"
     }

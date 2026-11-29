@@ -5,6 +5,8 @@
     {
       "seed": 68420173,
       "datetime": "20321011092317",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/b103-climb-pit-hallucinated-trapname-normal-doup-unrecorded/.nethackrc",
       "nethackrc": "OPTIONS=name:B103PitName,role:Wizard,race:human,gender:male,align:neutral,playmode:debug,pettype:none\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen\n",
       "moves": "l\u0017pit\nhl#wizintrinsic\nh\n <"
     }

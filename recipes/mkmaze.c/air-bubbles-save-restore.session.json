@@ -5,12 +5,16 @@
     {
       "seed": 55661,
       "datetime": "20300810123000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mkmaze.c/air-bubbles-save-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:Planar,role:Priest,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,playmode:debug\nOPTIONS=!autopickup\n",
       "moves": "\u0016?\r>>M      \u001b ssSy"
     },
     {
       "seed": 55662,
       "datetime": "20300810133000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mkmaze.c/air-bubbles-save-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:Planar,role:Priest,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,playmode:debug\nOPTIONS=!autopickup\n",
       "moves": "  nssss"
     }

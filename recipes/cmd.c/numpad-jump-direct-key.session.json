@@ -5,6 +5,8 @@
     {
       "seed": 909090,
       "datetime": "20321212121212",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/numpad-jump-direct-key/.nethackrc",
       "nethackrc": "OPTIONS=name:Ugg,role:Caveman,race:dwarf,gender:male,align:lawful,number_pad:1,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "j"
     }

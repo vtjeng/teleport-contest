@@ -5,6 +5,8 @@
     {
       "seed": 4402817,
       "datetime": "20310226193400",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/hack.c/findtravelpath-travel-debug-hallucination/.nethackrc",
       "nethackrc": "OPTIONS=name:Tripper,role:Valkyrie,race:dwarf,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,travel_debug,!tips\n",
       "moves": " #wizwish\npotion of hallucination\nqe  \u0006_>.    "
     }

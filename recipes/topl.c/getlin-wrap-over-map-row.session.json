@@ -5,6 +5,8 @@
     {
       "seed": 6620417,
       "datetime": "20330207141500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/topl.c/getlin-wrap-over-map-row/.nethackrc",
       "nethackrc": "OPTIONS=name:Annotator,role:Samurai,race:human,gender:male,align:lawful,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup\n",
       "moves": "  #wizlevelport\n?\nh\u0006#annotate\nwhere the stone statues stand watch over dark water\u001bthe gorgon keeps her island far from shore\u007f\u007f\u007f\u007f\u007f\u007f\u007f\u007f\u007f\u007f\n:"
     }

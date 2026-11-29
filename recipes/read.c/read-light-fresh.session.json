@@ -4,6 +4,8 @@
     {
       "seed": 8123579,
       "datetime": "20390515120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/read.c/read-light-fresh/.nethackrc",
       "nethackrc": "OPTIONS=name:LightRead,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!autopickup,!debug_mongen\n",
       "moves": ".\u0017uncursed scroll of light\n ri."
     }

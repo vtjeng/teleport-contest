@@ -5,12 +5,16 @@
     {
       "seed": 730115,
       "datetime": "20280704160000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/end.c/quit-blank-screen-then-new-game/.nethackrc",
       "nethackrc": "OPTIONS=name:Leaver,role:Priest,race:elf,gender:male,align:chaotic\nOPTIONS=!tutorial,!splash_screen,pettype:none,!acoustics\n",
       "moves": " #quit\ny\u001b"
     },
     {
       "seed": 730116,
       "datetime": "20280704163000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/end.c/quit-blank-screen-then-new-game/.nethackrc",
       "nethackrc": "OPTIONS=name:Leaver,role:Priest,race:elf,gender:male,align:chaotic\nOPTIONS=!tutorial,!splash_screen,pettype:none,!acoustics\n",
       "moves": "  s"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 73190455,
       "datetime": "20540309081722",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/autounlock-handler-message/.nethackrc",
       "nethackrc": "OPTIONS=name:Ostra,role:Valkyrie,race:dwarf,gender:female,align:lawful,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "\n#optionsfull\n:autounlock\n\nkf\n#optionsfull\n:autounlock\n\n\n."
     }

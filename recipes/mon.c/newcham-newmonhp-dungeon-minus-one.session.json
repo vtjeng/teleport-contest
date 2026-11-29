@@ -5,6 +5,8 @@
     {
       "seed": 5350001,
       "datetime": "20410317143000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mon.c/newcham-newmonhp-dungeon-minus-one/.nethackrc",
       "nethackrc": "OPTIONS=name:Ilse,role:Valkyrie,race:dwarf,gender:female,align:lawful,playmode:debug,pettype:none\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup\n",
       "moves": "\u001b\u001b#wizwish\nwooden flute\naeyh\u0017magic portal\nlh         \u0007chameleon\n           "
     }

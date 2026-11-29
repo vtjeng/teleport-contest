@@ -5,12 +5,16 @@
     {
       "seed": 6620417,
       "datetime": "20280903160000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/due-corpse-timer-runs-on-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:Frosti,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time,!tips\n",
       "moves": "  \u0017speed boots\n\u0017ice box\n\u0017gecko corpse\nWe100s\u001b100s\u001b100s\u001b100s\u001b10s\u001b10s\u001b#loot\nsg#loot\noa\nSy"
     },
     {
       "seed": 6620418,
       "datetime": "20280903170000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/due-corpse-timer-runs-on-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:Frosti,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time,!tips\n",
       "moves": "  ni\u001bs"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 50301,
       "datetime": "20010704120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mhitu.c/hitmu-hidden-eel-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:Conan,role:Barbarian,race:human,gender:male,align:neutral,playmode:debug,suppress_alert:3.4.3\nOPTIONS=!autopickup,blind\n",
       "moves": " .\u0007hidden hostile giant eel\n"
     }

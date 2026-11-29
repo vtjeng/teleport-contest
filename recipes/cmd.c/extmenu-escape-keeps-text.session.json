@@ -4,6 +4,8 @@
     {
       "seed": 77314,
       "datetime": "20010305141500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/extmenu-escape-keeps-text/.nethackrc",
       "nethackrc": "OPTIONS=name:Cbuf,role:Valkyrie,race:dwarf,gender:female,align:lawful,pettype:none,!legacy,!tutorial,!splash_screen,extmenu\n",
       "moves": ".#a\u001bc\u001b\u001b#c\u001bo"
     }

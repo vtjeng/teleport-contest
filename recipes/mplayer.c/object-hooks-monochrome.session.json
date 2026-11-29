@@ -5,6 +5,8 @@
     {
       "seed": 8432025,
       "datetime": "20261126120000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/mplayer.c/object-hooks-monochrome/.nethackrc",
       "nethackrc": "OPTIONS=name:TwentyFourthHalluc,role:Caveman,race:human,gender:female,align:lawful,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,acoustics,!autopickup,!tips\nOPTIONS=!color\n",
       "moves": "  \u0017uncursed +0 helm of opposite alignment\n    #wizlevelport\n?\n>J     n"
     }

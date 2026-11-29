@@ -5,6 +5,8 @@
     {
       "seed": 1502907,
       "datetime": "20590723123941",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/do_wear.c/eyewear-born-blind-eyes/.nethackrc",
       "nethackrc": "OPTIONS=name:EyewearWitness,role:Monk,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips\nOPTIONS=playmode:debug,pettype:none,!acoustics,!autopickup,blind\n",
       "moves": "   \u0017uncursed Eyes of the Overworld\n    \u0006llllPj    R    ."
     }

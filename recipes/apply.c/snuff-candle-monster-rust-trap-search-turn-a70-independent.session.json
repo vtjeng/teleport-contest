@@ -5,6 +5,8 @@
     {
       "seed": 1000099,
       "datetime": "20310604131300",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/apply.c/snuff-candle-monster-rust-trap-search-turn-a70-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:A70GnomeWater,role:Wizard,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!acoustics,!autopickup\nOPTIONS=!safe_wait\n",
       "moves": " \u0016?\n x#wizmap\n\u0014  hhjjj.s#wizwish\nrust trap\nj "
     }

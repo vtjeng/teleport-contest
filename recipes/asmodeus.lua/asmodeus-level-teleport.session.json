@@ -4,6 +4,8 @@
     {
       "seed": 810003,
       "datetime": "20440909112233",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/asmodeus.lua/asmodeus-level-teleport/.nethackrc",
       "nethackrc": "OPTIONS=name:AsmoProbe,role:Wizard,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none\n",
       "moves": " \u0016?\nl"
     }

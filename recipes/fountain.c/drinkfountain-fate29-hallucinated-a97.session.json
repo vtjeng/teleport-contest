@@ -5,6 +5,8 @@
     {
       "seed": 73519421,
       "datetime": "20370518110642",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/fountain.c/drinkfountain-fate29-hallucinated-a97/.nethackrc",
       "nethackrc": "OPTIONS=name:FountainScareA97,role:Healer,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!autopickup,!acoustics\n",
       "moves": "\u0017fountain\n#wizintrinsic\nh\n qy"
     }

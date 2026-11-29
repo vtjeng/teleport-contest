@@ -5,6 +5,8 @@
     {
       "seed": 5530771,
       "datetime": "20380117090000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/zap.c/zap-striking-down-wipes-engraving/.nethackrc",
       "nethackrc": "OPTIONS=name:Smudger,role:Tourist,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!tips\n",
       "moves": "\u0017wand of striking\nE- Elbereth\nzp>:  "
     }

@@ -5,12 +5,16 @@
     {
       "seed": 6639001,
       "datetime": "20420212071500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/save.c/swallowed-punished-save-places-ball/.nethackrc",
       "nethackrc": "OPTIONS=name:Hideo,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,playmode:debug,!autopickup,!tips\n",
       "moves": " \u0017uncursed scroll of punishment\n\u001brf  \u0007dust vortex\nmsmsms Sy"
     },
     {
       "seed": 6639002,
       "datetime": "20420212093000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/save.c/swallowed-punished-save-places-ball/.nethackrc",
       "nethackrc": "OPTIONS=name:Hideo,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,playmode:debug,!autopickup,!tips\n",
       "moves": " nFh  \u001b"
     }

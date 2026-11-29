@@ -5,6 +5,8 @@
     {
       "seed": 49813077,
       "datetime": "20260830120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/mhitm-ad-curs-conflict-gremlin-paper-golem-missing-prompt-newline-b64/.nethackrc",
       "nethackrc": "OPTIONS=name:ConflictCurseB64,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!acoustics,!safe_wait\n",
       "moves": " #wizintrinsic\n>>h\n  #wizgenesis\nhostile gremlin  #wizgenesis\nhostile paper golem   .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  .  . "
     }

@@ -5,6 +5,8 @@
     {
       "seed": 730642,
       "datetime": "20260724120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/monster-telep-trap/.nethackrc",
       "nethackrc": "OPTIONS=name:TeleScan,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,playmode:debug\n",
       "moves": " #wizgenesis\ngiant rat\nyuk"
     }

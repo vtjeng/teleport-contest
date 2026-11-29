@@ -4,6 +4,8 @@
     {
       "seed": 83026030,
       "datetime": "20320927114503",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/quest.c/artitouch-wizkit-startup/.nethackrc",
       "nethackrc": "OPTIONS=name:QuestTouchWizkitA27,role:Wizard,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,showexp,time,pettype:none\nWIZKIT=.nethackrc\nThe Eye of the Aethiopica\n",
       "moves": "\n i\u001b"
     }

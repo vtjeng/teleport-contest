@@ -4,6 +4,8 @@
     {
       "seed": 8500001,
       "datetime": "20350102030405",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/do.c/reglyph-darkroom-goto-level/.nethackrc",
       "nethackrc": "OPTIONS=name:Reglyph,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,!autopickup,symset:DECgraphics\n",
       "moves": "hhyhykkkkkkkkybbhhhbjbbbbbhhbhbnnbbbykkkkkkkkkkkkkybb> "
     }

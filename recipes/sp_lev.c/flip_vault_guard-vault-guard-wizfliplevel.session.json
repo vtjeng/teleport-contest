@@ -5,6 +5,8 @@
     {
       "seed": 6606,
       "datetime": "20370305101500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/sp_lev.c/flip_vault_guard-vault-guard-wizfliplevel/.nethackrc",
       "nethackrc": "OPTIONS=name:Probe,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!tips\n",
       "moves": "\u001b\u0006\u0014hhhkkkkkkkkkkk.\r30s\r\rProbe\r\r\r\rss#wizfliplevel\n1#wizfliplevel\n2#wizfliplevel\n3ss"
     }

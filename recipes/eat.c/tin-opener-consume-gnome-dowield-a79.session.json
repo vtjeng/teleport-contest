@@ -4,6 +4,8 @@
     {
       "seed": 74126039,
       "datetime": "20261002213500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/eat.c/tin-opener-consume-gnome-dowield-a79/.nethackrc",
       "nethackrc": "OPTIONS=name:TinCallerA79,role:Wizard,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none\n",
       "moves": "\u0017blessed tin opener\n\u0017blessed tin of homemade gnome\nwpeq y"
     }

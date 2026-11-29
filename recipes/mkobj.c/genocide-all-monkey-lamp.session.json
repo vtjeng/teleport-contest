@@ -5,6 +5,8 @@
     {
       "seed": 64093318,
       "datetime": "20670512174500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mkobj.c/genocide-all-monkey-lamp/.nethackrc",
       "nethackrc": "OPTIONS=name:Sigrun,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug,pettype:none\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
       "moves": "\u0017oil lamp\naeTdadbdcddl\u0017blessed scroll of genocide\ndf\u0007hostile monkey\nms\u001bms\u001b,rf  *\n"
     }

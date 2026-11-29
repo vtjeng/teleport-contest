@@ -5,6 +5,8 @@
     {
       "seed": 73190442,
       "datetime": "20370812141516",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/teleport.c/level-tele-partial-quest-name/.nethackrc",
       "nethackrc": "OPTIONS=name:Tomoe,role:Samurai,race:human,gender:female,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": " \u0016goal\n "
     }

@@ -4,6 +4,8 @@
     {
       "seed": 39139032,
       "datetime": "20420316123200",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/zap.c/create-monster-wand-mimic-v39-c/.nethackrc",
       "nethackrc": "OPTIONS=name:WandMimic,role=Valkyrie,race=human,gender=female,align=lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": " \u0017wand of create monster\nzpmimic\n"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 92877603,
       "datetime": "20420302093817",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/acid-damage-zhitu-dual-wield/.nethackrc",
       "nethackrc": "OPTIONS=name:FreshAcidB2,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug,rest_on_space\n",
       "moves": " #levelchange\n12\n           #twoweapon\n         \u0007hostile yellow dragon\nFby       "
     }

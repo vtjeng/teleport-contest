@@ -5,6 +5,8 @@
     {
       "seed": 730418255,
       "datetime": "20240317142209",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/statuslines-same-three-blind-optionsfull/.nethackrc",
       "nethackrc": "OPTIONS=name:Brynja,role:Valkyrie,race:human,gender:female,align:lawful,playmode:debug,!legacy,!tutorial,pettype:none,!autopickup\nOPTIONS=terrainstatus,statuslines:3\n",
       "moves": "\u0017blindfold\nPe#optionsfull\n:statuslines\n\n3\n\u001bs:\n\ns"
     }

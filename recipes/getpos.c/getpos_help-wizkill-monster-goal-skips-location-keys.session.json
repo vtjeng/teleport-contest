@@ -4,6 +4,8 @@
   {
    "seed": 4471903,
    "datetime": "20410322091530",
+   "tzOffset": 240,
+   "configfile_path": "/tmp/nhrc/recipes/getpos.c/getpos_help-wizkill-monster-goal-skips-location-keys/.nethackrc",
    "nethackrc": "OPTIONS=name:Helpless,role:Priest,race:human,gender:female,align:lawful,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
    "moves": "#wizkill\n ? \u001b"
   }

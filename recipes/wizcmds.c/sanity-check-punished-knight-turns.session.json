@@ -5,6 +5,8 @@
     {
       "seed": 4242,
       "datetime": "20010517093000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wizcmds.c/sanity-check-punished-knight-turns/.nethackrc",
       "nethackrc": "OPTIONS=name:Sanguine,role:Knight,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,time\nOPTIONS=playmode:debug,sanity_check\n",
       "moves": "\u0017uncursed scroll of punishment\nri \u0017oil lamp\naj\u0017blessed figurine of a giant mimic\nakh \u0007long worm\nE- Elbereth\n20sFkFkFkFkFkFkFkFk40s jhhhkk#wizmakemap\n30s20sFlFlFlFl50s50s"
     }

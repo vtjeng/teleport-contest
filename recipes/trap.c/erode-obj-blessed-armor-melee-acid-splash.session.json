@@ -5,6 +5,8 @@
     {
       "seed": 8150456,
       "datetime": "20461112093000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/erode-obj-blessed-armor-melee-acid-splash/.nethackrc",
       "nethackrc": "OPTIONS=name:BlessMelee,role:Valkyrie,race:dwarf,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug\n",
       "moves": "#levelchange\n30\n\u001b\u0017blessed +0 plate mail\nWe\u0017blessed +0 iron shoes\nWfw-\u0007spotted jelly\nn\u001bn\u001b"
     }

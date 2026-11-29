@@ -5,6 +5,8 @@
     {
       "seed": 8614201,
       "datetime": "20330914144733",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/potion.c/extra-healing-cursed-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:ExtraCursed,role:Barbarian,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen\n",
       "moves": ".\u0017cursed potion of extra healing\nqf"
     }

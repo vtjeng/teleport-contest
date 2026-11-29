@@ -5,6 +5,8 @@
     {
       "seed": 7734211,
       "datetime": "20390604101500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/eat.c/eataccessory-invisibility-no-extrinsic-xorn/.nethackrc",
       "nethackrc": "OPTIONS=name:Sanna,role:Healer,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none",
       "moves": " #polyself\nxorn\n\u0017uncursed ring of invisibility\nem  "
     }

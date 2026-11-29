@@ -5,6 +5,8 @@
     {
       "seed": 5512347,
       "datetime": "20470715101500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/spell.c/learn-cursed-midstudy-explodes/.nethackrc",
       "nethackrc": "OPTIONS=name:Lector,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,playmode:debug,!acoustics,!tips\n",
       "moves": " \u0017blessed spellbook of finger of death\n\u0017 2 cursed potions of water\n\u0017uncursed scroll of genocide\n\u0007newt\nre  rg  newt\n   #dip\nef \u001b #dip\nef \u001b re                    "
     }

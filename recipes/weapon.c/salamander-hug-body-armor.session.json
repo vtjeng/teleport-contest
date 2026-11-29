@@ -5,6 +5,8 @@
     {
       "seed": 730411,
       "datetime": "20541108093000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/weapon.c/salamander-hug-body-armor/.nethackrc",
       "nethackrc": "OPTIONS=name:Hugger,role:Priest,race:human,gender:male,align:lawful,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,!tips\n",
       "moves": " #polyself\nsalamander\n  \u0007giant mummy\n Fk   Fk    #dip\nbd \u0007giant mummy\n Fl   Fl   Fl   Fl     Fl    "
     }

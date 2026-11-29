@@ -5,6 +5,8 @@
     {
       "seed": 7730412,
       "datetime": "20220619083207",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wintty.c/menu-search-matches-assigned-accelerator-second-page/.nethackrc",
       "nethackrc": "OPTIONS=name:Odile,role:Tourist,race:human,gender:female,align:neutral,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\nOPTIONS=symset:DECgraphics\n",
       "moves": " O>:zz - \n:c - p\n\u001bO\u001bi\u001b"
     }

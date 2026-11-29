@@ -5,6 +5,8 @@
     {
       "seed": 16440023,
       "datetime": "20530615103000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wizcmds.c/wizard-memory-region/.nethackrc",
       "nethackrc": "OPTIONS=name:Memory16440023,role:Wizard,race:orc,gender:female,align:chaotic,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "  .\u0017cursed scroll of stinking cloud\nro    ll.#stats\n  30.#stats\n  "
     }

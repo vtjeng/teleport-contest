@@ -4,6 +4,8 @@
     {
       "seed": 594027,
       "datetime": "20280122195100",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/unixmain.c/name-statement-asks-who-are-you/.nethackrc",
       "nethackrc": "NAME=Grimble\nOPTIONS=role:Archeologist,race:dwarf,gender:male,align:lawful\nOPTIONS=!tutorial,!splash_screen,pettype:none,!autopickup,!legacy\n",
       "moves": "Thorvald\n\u0018\u001b"
     }

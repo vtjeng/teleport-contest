@@ -4,6 +4,8 @@
   "segments": [{
     "seed": 7310091,
     "datetime": "20370102130405",
+    "tzOffset": 300,
+    "configfile_path": "/tmp/nhrc/recipes/do_wear.c/remove-regeneration-independent/.nethackrc",
     "nethackrc": "OPTIONS=name:RemoveRing,role:Wizard,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup\nOPTIONS=pettype:none,!acoustics,time\n",
     "moves": ". \u0017ring of regeneration\nPorR"
   }]

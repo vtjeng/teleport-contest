@@ -5,6 +5,8 @@
     {
       "seed": 6630815,
       "datetime": "20360520091500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/insight.c/attributes-enlightenment-monk-suit-lycanthrope-cling/.nethackrc",
       "nethackrc": "OPTIONS=name:Tenzin,role:Monk,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!autopickup\n",
       "moves": "\u001b\u0017+0 ring mail\nTbWj\u0017+3 ring of increase accuracy\nPkr\u0017werejackal corpse\ney  \u0017amulet of unchanging\nPm\u0018   Rm#polyself\npiercer\n\u001bm\u0016>>L\u001b\u001b\u001b\u001b\u0018   "
     }

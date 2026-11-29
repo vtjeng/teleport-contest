@@ -5,12 +5,16 @@
     {
       "seed": 5180331,
       "datetime": "20350214091500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/bones.c/bones-mummy-pack-ocarry-genocide/.nethackrc",
       "nethackrc": "OPTIONS=name:Brunhild,role:Valkyrie,race:dwarf,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!autopickup\n",
       "moves": " \u00163\n\u0007kobold mummy\nmsmsmsmsmsmsmsmsmsmsmsmsmsmsms  yqy"
     },
     {
       "seed": 5180351,
       "datetime": "20350216101500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/bones.c/bones-mummy-pack-ocarry-genocide/.nethackrc",
       "nethackrc": "OPTIONS=name:Brunhild,role:Valkyrie,race:dwarf,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!autopickup\n",
       "moves": " \u00163\nyy\u001b\u0017uncursed scroll of genocide\nre  dwarf mummy\n\u001bss"
     }

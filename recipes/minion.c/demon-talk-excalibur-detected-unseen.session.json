@@ -4,6 +4,8 @@
     {
       "seed": 29874,
       "datetime": "20330822201500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/minion.c/demon-talk-excalibur-detected-unseen/.nethackrc",
       "nethackrc": "OPTIONS=name:Caliburn,role:Samurai,race:human,gender:male,align:lawful,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
       "moves": "\u0017Excalibur\nwf\u0017blessed potion of monster detection\nqg\u0007peaceful Dispater\nysss  \u0010\u001b"
     }

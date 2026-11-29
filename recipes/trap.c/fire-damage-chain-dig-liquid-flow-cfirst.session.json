@@ -5,6 +5,8 @@
     {
       "seed": 11091824,
       "datetime": "20520721084411",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/fire-damage-chain-dig-liquid-flow-cfirst/.nethackrc",
       "nethackrc": "OPTIONS=name:LavaFlowDig,role:Barbarian,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "#wizintrinsic\nq\n h#wizwish\nwand of digging\nk#wizwish\nlava\nju#wizwish\nlava\nbl#wizwish\nlava\nhn#wizwish\nlava\nyj#wizwish\nlava\nkh#wizwish\nlava\nly#wizwish\nlava\nn#wizwish\nscroll of blank paper\ndgzf> "
     }

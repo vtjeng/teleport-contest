@@ -5,6 +5,8 @@
     {
       "seed": 4077163,
       "datetime": "20371203180542",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/engrave.c/extended-engrave-command-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:ExtendedWriter,role:Wizard,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen\n",
       "moves": "#engrave\n- x\n"
     }

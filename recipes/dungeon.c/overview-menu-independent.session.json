@@ -4,6 +4,8 @@
     {
       "seed": 7714,
       "datetime": "20310415123344",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dungeon.c/overview-menu-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:OverviewMenuProbe,role:Knight,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none\n",
       "moves": "\u0016#overview\n\u001b"
     }

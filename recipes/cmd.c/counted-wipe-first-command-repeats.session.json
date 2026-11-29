@@ -4,6 +4,8 @@
     {
       "seed": 274820,
       "datetime": "20310402064717",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/counted-wipe-first-command-repeats/.nethackrc",
       "nethackrc": "OPTIONS=name:Marit,role:Valkyrie,race:human,gender:female,align:lawful\nOPTIONS=!autopickup,!legacy,!tutorial\nOPTIONS=suppress_alert:3.4.3\nOPTIONS=symset:DECgraphics\n",
       "moves": "3#wipe\n wipe\n wipe\n:"
     }

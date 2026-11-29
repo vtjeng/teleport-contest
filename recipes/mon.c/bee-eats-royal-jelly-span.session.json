@@ -5,6 +5,8 @@
     {
       "seed": 7770011,
       "datetime": "20261017100000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mon.c/bee-eats-royal-jelly-span/.nethackrc",
       "nethackrc": "OPTIONS=name:BeeSpan,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug\n",
       "moves": "  #wizwish\nlump of royal jelly\ndol\u0007killer bee\n..............................   "
     }

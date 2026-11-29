@@ -4,6 +4,8 @@
     {
       "seed": 83317,
       "datetime": "20280420071512",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/region.c/rest-regions-expired-vapor-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:VaporProbe,role:Archeologist,race:dwarf,gender:male,align:lawful,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!tips,time\n",
       "moves": "\u0017cursed scroll of stinking cloud\n\nri\n\nhhhhh.\u00163\nmsmsmsmsmsmsmsmsmsmsmsms\u00161\nmsmsms"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 19136023,
       "datetime": "20660919113241",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/Cav-strt.lua/locate-frontier-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:CaveStart,role:Caveman,race:dwarf,gender:male,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "   #wizloaddes\nCav-loca.lua\n            #wizmap\n        "
     }

@@ -4,6 +4,8 @@
     {
       "seed": 6201035,
       "datetime": "20350715112234",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mon.c/mondied-trapped-door-barbarian-variation-b64/.nethackrc",
       "nethackrc": "OPTIONS=name:TrapCorpseBarbarian,role:Barbarian,race:human,gender:male,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!safe_wait,!acoustics\n",
       "moves": " \u00165\n                              s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s ",
       "comment": "Independent character-choice variation of the established trapped-door route: a male chaotic human Barbarian keeps the source setup inputs and disabled acoustics, while class and starting gear change the startup stream before a monster triggers mb_trapped. The C recording will determine whether the fatal mondied path passes corpse_chance and creates an object."

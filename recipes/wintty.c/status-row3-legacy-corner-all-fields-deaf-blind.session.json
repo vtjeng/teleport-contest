@@ -5,6 +5,8 @@
     {
       "seed": 2290417,
       "datetime": "20260105070000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/wintty.c/status-row3-legacy-corner-all-fields-deaf-blind/.nethackrc",
       "nethackrc": "OPTIONS=name:Ingrid,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!tutorial,!splash_screen,pettype:none,!autopickup,!tips\nOPTIONS=weaponstatus,armorstatus,terrainstatus,statuslines:3,blind,deaf\n",
       "moves": " \ni\u001bsO\u001bsi\u001b"
     }

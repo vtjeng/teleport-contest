@@ -4,6 +4,8 @@
     {
       "seed": 8431211,
       "datetime": "20291003064516",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/status-gold-S_coin-option-left-of-symset/.nethackrc",
       "nethackrc": "OPTIONS=name:Fenna,role:Archeologist,race:dwarf,gender:female,align:lawful\nOPTIONS=playmode:debug,!legacy,!tutorial,pettype:none,!autopickup,color,S_coin:^B,symset:DECgraphics\n",
       "moves": "s\u00162\ns\u00161\ns"
     }

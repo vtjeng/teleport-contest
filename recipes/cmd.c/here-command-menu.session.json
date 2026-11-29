@@ -4,6 +4,8 @@
     {
       "seed": 44021,
       "datetime": "20320417091527",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/here-command-menu/.nethackrc",
       "nethackrc": "OPTIONS=name:HereMenuSpan,role:Wizard,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\n",
       "moves": "#herecmdmenu\u001b",
       "comment": "Reaches cmd.c doherecmdmenu(); Escape cancellation returns ECMD_OK without spending a turn."

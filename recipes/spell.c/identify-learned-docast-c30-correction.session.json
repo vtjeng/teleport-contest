@@ -4,6 +4,8 @@
     {
       "seed": 30270929,
       "datetime": "20420927101700",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/spell.c/identify-learned-docast-c30-correction/.nethackrc",
       "nethackrc": "OPTIONS=name:IdentifyCastC30,role:Wizard,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none\n",
       "moves": "\u0017blessed spellbook of identify\n\u0017uncursed potion of gain level\nqp ro #enhance\nyr r \u001bZc"
     }

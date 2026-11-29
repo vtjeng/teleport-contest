@@ -5,6 +5,8 @@
     {
       "seed": 5528001,
       "datetime": "20390811200000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/do_wear.c/speed-boots-off-while-asleep/.nethackrc",
       "nethackrc": "OPTIONS=name:Isolde,role:Priest,race:human,gender:female,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
       "moves": "\u0017speed boots\nWi\u0017potion of sleeping\n\u0007genetic engineer\nqj            "
     }

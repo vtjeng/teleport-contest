@@ -4,6 +4,8 @@
     {
       "seed": 7818002,
       "datetime": "20320102090000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/rumors.c/fortune-cookie-monk-seed7818002/.nethackrc",
       "nethackrc": "OPTIONS=name:RumorMonk,role:Monk,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!acoustics,pettype:none\n",
       "moves": ".eh  "
     }

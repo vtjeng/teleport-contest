@@ -5,6 +5,8 @@
     {
       "seed": 4418263,
       "datetime": "20560722160340",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/animate-statue-hallucinating-search/.nethackrc",
       "nethackrc": "OPTIONS=name:Ugg,role:Caveman,race:dwarf,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!autopickup\n",
       "moves": "j#wizwish\nstatue trap\n#wizwish\npotion of hallucination\nlqfssssssssssss"
     }

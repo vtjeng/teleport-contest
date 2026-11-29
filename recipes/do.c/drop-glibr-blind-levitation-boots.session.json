@@ -5,6 +5,8 @@
     {
       "seed": 31102026,
       "datetime": "20261031101500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/do.c/drop-glibr-blind-levitation-boots/.nethackrc",
       "nethackrc": "OPTIONS=name:Ukikaze,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips,playmode:debug,pettype:none,!acoustics,!autopickup\n",
       "moves": "\u0017levitation boots\nWf\u0017blindfold\nag\u0017can of grease\nah-l"
     }

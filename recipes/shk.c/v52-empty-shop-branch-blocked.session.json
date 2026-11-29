@@ -4,6 +4,8 @@
     {
       "seed": 8300417,
       "datetime": "20361204110923",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/shk.c/v52-empty-shop-branch-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:EmptyShopProbe,role:Wizard,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug\n",
       "moves": ".\u00165\n ."
     }

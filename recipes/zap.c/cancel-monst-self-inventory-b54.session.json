@@ -3,6 +3,8 @@
   "segments": [{
     "seed": 70299831,
     "datetime": "20491214093817",
+    "tzOffset": 300,
+    "configfile_path": "/tmp/nhrc/recipes/zap.c/cancel-monst-self-inventory-b54/.nethackrc",
     "nethackrc": "OPTIONS=name:B54CancelSelf,role:Wizard,race:human,gender=female,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!acoustics\n",
     "moves": ".\u0017wand of cancellation\n\u0017potion of sickness\ni\nzn."
   }],

@@ -5,12 +5,16 @@
     {
       "seed": 4170016,
       "datetime": "20410315101500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dungeon.c/recbranch-mapseen-after-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:Rejoin,role:Valkyrie,race:dwarf,gender:female,align:lawful\nOPTIONS=playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!tips\n",
       "moves": "\u00163\n\u0006_>>.>\n<\nSy"
     },
     {
       "seed": 4170017,
       "datetime": "20410316194500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dungeon.c/recbranch-mapseen-after-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:Rejoin,role:Valkyrie,race:dwarf,gender:female,align:lawful\nOPTIONS=playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!tips\n",
       "moves": "\nn>\n<\n>\n"
     }

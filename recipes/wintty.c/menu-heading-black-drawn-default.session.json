@@ -5,12 +5,16 @@
     {
       "seed": 6620514,
       "datetime": "20440927071858",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wintty.c/menu-heading-black-drawn-default/.nethackrc",
       "nethackrc": "OPTIONS=name:Oswin,role:Ranger,race:elf,gender:male,align:chaotic,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,menu_headings:black&bold\n",
       "moves": "#optionsfull\n>\u001bs"
     },
     {
       "seed": 6620515,
       "datetime": "20440928071858",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wintty.c/menu-heading-black-drawn-default/.nethackrc",
       "nethackrc": "OPTIONS=name:Odila,role:Archeologist,race:dwarf,gender:female,align:lawful,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,menu_headings:black&underline,!use_darkgray\n",
       "moves": "#optionsfull\n\u001bs"
     }

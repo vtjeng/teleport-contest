@@ -5,6 +5,8 @@
     {
       "seed": 9313602,
       "datetime": "20421105110000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/apply.c/grease-inaccessible-ring-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:GreaseGate,role:Wizard,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!autopickup\n",
       "moves": "\u0017leather gloves\n\u0017ring of regeneration\n\u0017can of grease\nWnPolapo#dip\no"
     }

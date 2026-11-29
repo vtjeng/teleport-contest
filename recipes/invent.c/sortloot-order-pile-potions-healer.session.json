@@ -6,6 +6,8 @@
     {
       "seed": 7031990,
       "datetime": "20320430174500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/invent.c/sortloot-order-pile-potions-healer/.nethackrc",
       "nethackrc": "OPTIONS=name:Imre,role:Healer,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!autopickup,!legacy,!tutorial\nOPTIONS=suppress_alert:3.4.3\n",
       "moves": "\u0017blindfold\nPm\u0017potion of blindness\n\u0017potion of gain energy\n\u0017potion of invisibility\n\u0017potion of monster detection\n\u0017potion of object detection\n\u0017potion of see invisible\n\u0017potion of fruit juice\n\u0017potion of booze\ndndodpdqdrdsdtdudkR,\u001b\\  "
     }

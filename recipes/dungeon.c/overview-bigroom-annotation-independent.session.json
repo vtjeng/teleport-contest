@@ -4,6 +4,8 @@
     {
       "seed": 62401,
       "datetime": "20330711090807",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dungeon.c/overview-bigroom-annotation-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:BigRoomProbe,role:Priest,race:human,gender:female,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen\n",
       "moves": " \u001610\n#overview\n\u001b"
     }

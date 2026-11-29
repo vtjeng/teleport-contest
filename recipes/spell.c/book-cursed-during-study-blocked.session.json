@@ -4,6 +4,8 @@
     {
       "seed": 920141,
       "datetime": "20310903122500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/spell.c/book-cursed-during-study-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:CursedStudyProbe,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!acoustics\n",
       "moves": " #wizgenesis\nhostile master lich\n#wizwish\nspellbook of force bolt\nri. . . . . . . . . "
     }

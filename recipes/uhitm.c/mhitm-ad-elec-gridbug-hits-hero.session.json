@@ -5,6 +5,8 @@
     {
       "seed": 12473862,
       "datetime": "20440215122000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/mhitm-ad-elec-gridbug-hits-hero/.nethackrc",
       "nethackrc": "OPTIONS=name:ShockVictim,role:Wizard,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!safe_wait\n",
       "moves": " #wizgenesis\nhostile grid bug\n......"
     }

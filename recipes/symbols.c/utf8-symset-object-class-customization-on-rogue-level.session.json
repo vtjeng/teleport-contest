@@ -5,6 +5,8 @@
     {
       "seed": 4471903,
       "datetime": "20590830211500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/symbols.c/utf8-symset-object-class-customization-on-rogue-level/.nethackrc",
       "nethackrc": "OPTIONS=name:Glypher,role:Tourist,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,symset:Enhanced2\n",
       "moves": "\u001b\u0016?\ng\u001b\u001b#wizcustom\n>\u001b"
     }

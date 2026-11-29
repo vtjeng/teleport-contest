@@ -5,6 +5,8 @@
     {
       "seed": 8175524,
       "datetime": "20380925063000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/apply.c/polearm-and-grapple-show-valid-spots/.nethackrc",
       "nethackrc": "OPTIONS=name:Reacher,role:Samurai,race:human,gender:female,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "\u001b\u001b#wizwish\nhalberd\n\u001bwf\u001b\u001baf\u001b\u001b$$\u001b\u001b\u001b#wizwish\ngrappling hook\n\u001bag\u001b$$\u001b\u001b\u001b"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 43050614,
       "datetime": "20541021124500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/do.c/drop-solid-rock-boulder/.nethackrc",
       "nethackrc": "OPTIONS=name:VaultCroesus,role:Wizard,race:human,gender:female,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,!acoustics\n",
       "moves": " #wizlevelport\n8\n#wizwish\nwand of teleportation\nzn.  llllllllllllllllllllllllllllllllllllllll. #polyself\nxorn\n    h#wizwish\nboulder\n   "
     }

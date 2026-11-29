@@ -4,6 +4,8 @@
     {
       "seed": 8198303,
       "datetime": "20390928123456",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/zap.c/force-bolt-statue-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:StatueTrial,role:Wizard,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!acoustics,!autopickup,time\n",
       "moves": " \u0017wand of striking\n\u0017statue of newt\ndplzoh"
     }

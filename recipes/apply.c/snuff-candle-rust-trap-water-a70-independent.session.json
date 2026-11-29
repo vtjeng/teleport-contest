@@ -5,6 +5,8 @@
     {
       "seed": 9400060,
       "datetime": "20310604103000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/apply.c/snuff-candle-rust-trap-water-a70-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:A70CandleSplash,role:Wizard,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!acoustics,!autopickup\n",
       "moves": " #wizwish\nlit wax candle\nlllll"
     }

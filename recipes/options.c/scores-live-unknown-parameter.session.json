@@ -5,6 +5,8 @@
     {
       "seed": 9182736,
       "datetime": "20280303120000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/scores-live-unknown-parameter/.nethackrc",
       "nethackrc": "OPTIONS=name:Quill,role:Priest,race:elf,gender:female,align:chaotic\nOPTIONS=!legacy,!tutorial,!autopickup,!splash_screen\n",
       "moves": "#optionsfull\n>>>>>r\n2 top/mail\n#optionsfull\n>>>>>r\n-1 around\ns"
     }

@@ -4,6 +4,8 @@
     {
       "seed": 553085,
       "datetime": "20310416091500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/objnam.c/wizard-terrain-throne-extcmd/.nethackrc",
       "nethackrc": "OPTIONS=name:Throneprobe,role:Priest,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug\n",
       "moves": ".#wizwish\nthrone\n.",
       "comment": "An independently chosen extended-command wizard wish exercises the alternate production dispatcher and throne mutation through makewish() and readobjnam()."

@@ -5,6 +5,8 @@
     {
       "seed": 4418021,
       "datetime": "20290611054500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/steal.c/maybe_absorb_item-blind-door-mimic-unwielded-pick/.nethackrc",
       "nethackrc": "OPTIONS=name:Corvin,role:Rogue,race:human,gender:male,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none\n",
       "moves": "\u001b\u0017blindfold\n.kkk8\u0007small mimic\n\u001bPgaek"
     }

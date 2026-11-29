@@ -5,6 +5,8 @@
     {
       "seed": 61204741,
       "datetime": "20411004191600",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/eat.c/a83-choke-breathless-spinach-tin-uncursed-variation-cfirst/.nethackrc",
       "nethackrc": "OPTIONS=name:TinChokeA83Variation,role:Archeologist,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!acoustics,!autopickup\n",
       "moves": "#wizintrinsic\n>g\n \u0017blessed tin opener\n\u0017tin of spinach\ned wjek y "
     }

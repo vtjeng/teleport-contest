@@ -5,6 +5,8 @@
     {
       "seed": 8102733,
       "datetime": "20391009073000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/artifact.c/finesse_ahriman-drop-invoked-heart-under-ring-of-levitation-barbarian/.nethackrc",
       "nethackrc": "OPTIONS=name:Hild,role:Barbarian,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none",
       "moves": " \u0017ring of levitation\nPer \u0017Heart of Ahriman\n\n#invoke\nfdf "
     }

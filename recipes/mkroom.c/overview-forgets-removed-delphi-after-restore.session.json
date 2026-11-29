@@ -5,12 +5,16 @@
     {
       "seed": 5530217,
       "datetime": "20520908161500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mkroom.c/overview-forgets-removed-delphi-after-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:Seer,role:Healer,race:gnome,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": "\u001b\u00168\n\u001b\u0006\u0014\u001b\n{.\u001b#overview\n\u001b#wizloadlua\nminefill\n\u001b\u001bSy"
     },
     {
       "seed": 5530218,
       "datetime": "20520908170000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mkroom.c/overview-forgets-removed-delphi-after-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:Seer,role:Healer,race:gnome,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": "\u001bn\u001b#overview\n\u001b"
     }

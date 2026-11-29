@@ -5,6 +5,8 @@
     {
       "seed": 708,
       "datetime": "20261104120000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/apply.c/jump-spell-stuck-to-lichen/.nethackrc",
       "nethackrc": "OPTIONS=name:Wizard,role:Wizard,race:human,gender:female,align:neutral\nOPTIONS=playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,time\n",
       "moves": " \u0007lichen\nms ms ms ms ms ms Zb"
     }

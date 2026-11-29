@@ -4,6 +4,8 @@
     {
       "seed": 21098,
       "datetime": "20310412110000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/pline.c/tutorial-msgtype-stop-gnu-space-class-healer/.nethackrc",
       "nethackrc": "OPTIONS=name:Pell,role:Healer,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!splash_screen,pettype:none\nMSGTYPE=stop \"Entering\\sthe\\stutorial\"\n",
       "moves": " y    hhhy    "
     }

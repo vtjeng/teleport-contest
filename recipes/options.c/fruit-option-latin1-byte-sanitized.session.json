@@ -5,6 +5,8 @@
     {
       "seed": 27183041,
       "datetime": "20570703161522",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/fruit-option-latin1-byte-sanitized/.nethackrc",
       "nethackrc": "OPTIONS=name:Ines,role:Priest,race:human,gender:female,align:lawful,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": " #optionsfull\n:fruit\n\npommé\n\u001b"
     }

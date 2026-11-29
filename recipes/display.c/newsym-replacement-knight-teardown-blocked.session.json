@@ -5,6 +5,8 @@
     {
       "seed": 17937111,
       "datetime": "20400113141516",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/display.c/newsym-replacement-knight-teardown-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:MapGuard,role:Knight,race:human,gender:male,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": ".#wizgenesis\nsewer rat\n#wizmakemap\n.#wizmakemap\n"
     }

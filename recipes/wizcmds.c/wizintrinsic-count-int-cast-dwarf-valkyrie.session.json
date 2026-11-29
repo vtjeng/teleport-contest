@@ -5,6 +5,8 @@
     {
       "seed": 917355,
       "datetime": "20280719211200",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wizcmds.c/wizintrinsic-count-int-cast-dwarf-valkyrie/.nethackrc",
       "nethackrc": "OPTIONS=name:Ragna,role:Valkyrie,race:dwarf,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\nOPTIONS=playmode:debug\n",
       "moves": "\n#wizintrinsic\n4294967296f2147483648g4294967326h\n\n#timeout\n\u001b"
     }

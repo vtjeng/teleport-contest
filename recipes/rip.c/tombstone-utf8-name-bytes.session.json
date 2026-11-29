@@ -5,6 +5,8 @@
     {
       "seed": 4417023,
       "datetime": "20591103152207",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/rip.c/tombstone-utf8-name-bytes/.nethackrc",
       "nethackrc": "OPTIONS=name:Zoë\nOPTIONS=role:Tourist,race:human,gender:female,align:neutral,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "ta< ta< ta< ta< ta< nnnn  "
     }

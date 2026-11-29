@@ -5,6 +5,8 @@
     {
       "seed": 20935471,
       "datetime": "20300918052641",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/hilite-status-live-empty/.nethackrc",
       "nethackrc": "OPTIONS=name:Tenzin,role:Monk,race:human,gender:male,align:neutral,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": " #optionsfull\n:hilite_status\n\n\nll"
     }

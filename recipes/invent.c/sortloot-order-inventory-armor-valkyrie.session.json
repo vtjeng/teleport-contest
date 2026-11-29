@@ -6,6 +6,8 @@
     {
       "seed": 880213,
       "datetime": "20280219064500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/invent.c/sortloot-order-inventory-armor-valkyrie/.nethackrc",
       "nethackrc": "OPTIONS=name:Sigrun,role:Valkyrie,race:dwarf,gender:female,align:lawful,playmode:debug\nOPTIONS=!autopickup,!legacy,!tutorial\nOPTIONS=disclose:-i -a -v -g -c -o\nOPTIONS=suppress_alert:3.4.3\nOPTIONS=symset:DECgraphics\n",
       "moves": "\u0017blindfold\nPf\u0017helm of brilliance\n\u0017gauntlets of power\n\u0017levitation boots\n\u0017cloak of displacement\nRi\u001b\\   "
     }

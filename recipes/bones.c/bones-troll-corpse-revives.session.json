@@ -5,12 +5,16 @@
     {
       "seed": 5512093,
       "datetime": "20390118064500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/bones.c/bones-troll-corpse-revives/.nethackrc",
       "nethackrc": "OPTIONS=name:Gudrun,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!autopickup\n",
       "moves": " \u00163\n\u0017troll corpse\ndel\u0017wand of death\nzf.  yqy"
     },
     {
       "seed": 5512123,
       "datetime": "20390120221500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/bones.c/bones-troll-corpse-revives/.nethackrc",
       "nethackrc": "OPTIONS=name:Gudrun,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!autopickup\n",
       "moves": " \u00163\nyy msmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsms"
     }

@@ -5,12 +5,16 @@
     {
       "seed": 4811236,
       "datetime": "20270614093000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/save.c/polearm-target-kept-after-restore-and-level-return/.nethackrc",
       "nethackrc": "OPTIONS=name:Lancelyn,role:Knight,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time,!tips\n",
       "moves": "\u0006_>.lll\u0007tame red mold\nh\u0017blessed potion of monster detection\nqisab  ll.ySy"
     },
     {
       "seed": 4811237,
       "datetime": "20270614103000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/save.c/polearm-target-kept-after-restore-and-level-return/.nethackrc",
       "nethackrc": "OPTIONS=name:Lancelyn,role:Knight,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time,!tips\n",
       "moves": " nhh> < llab\u001b"
     }

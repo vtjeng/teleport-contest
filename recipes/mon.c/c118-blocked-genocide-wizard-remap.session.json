@@ -5,6 +5,8 @@
     {
       "seed": 118261307,
       "datetime": "21111212121200",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/mon.c/c118-blocked-genocide-wizard-remap/.nethackrc",
       "nethackrc": "OPTIONS=name:GenocideSweep,role:Wizard,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen,!safe_wait\n",
       "moves": " #wizmakemap\n"
     }

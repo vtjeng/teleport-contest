@@ -5,6 +5,8 @@
     {
       "seed": 9187503,
       "datetime": "20361112124500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/steed.c/saddle-visible-pickup-control/.nethackrc",
       "nethackrc": "OPTIONS=name:SaddleVisibility,role:Samurai,race:human,gender:female,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,!acoustics,pettype:none,time\n",
       "moves": ".#levelchange\n12\n               \u0017uncursed saddle\n\u0007tame pony\n   afy   #loot\nyy   ."
     }

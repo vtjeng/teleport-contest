@@ -5,6 +5,8 @@
     {
       "seed": 917346,
       "datetime": "20310922101500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/end.c/lifesaved-amulet-tourist-continuation/.nethackrc",
       "nethackrc": "OPTIONS=name:LifeTouristNext,role:Tourist,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,!autopickup\n",
       "moves": " .\u0017amulet of life saving\nWl\u0017wand of death\nzm.   n m. "
     }

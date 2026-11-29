@@ -5,6 +5,8 @@
     {
       "seed": 6021187,
       "datetime": "20380807120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/sounds.c/blind-hero-hears-hungry-humanoid-pet/.nethackrc",
       "nethackrc": "OPTIONS=name:Hild,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time,!tips\n",
       "moves": "#optionsfull\n>r\n#wizintrinsic\nt\n\u001b#wizkill\nm.m.\u001b\u0017ring of slow digestion\n\u001b\u0017leash\n\u001b\u0017blindfold\n\u001b\u0017amulet of ESP\n\u001bPer\u0007tame hobbit\n\u001bafj\u001bag\u001b200.\u001b200.\u001b200.\u001b200.\u001b200.\u001b200.\u001b200.\u001b200.\u001b200.\u001b"
     }

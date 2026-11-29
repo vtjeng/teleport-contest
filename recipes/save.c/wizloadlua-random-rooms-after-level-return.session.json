@@ -5,6 +5,8 @@
     {
       "seed": 9183427,
       "datetime": "20390612142000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/save.c/wizloadlua-random-rooms-after-level-return/.nethackrc",
       "nethackrc": "OPTIONS=name:Returner,role:Valkyrie,race:human,gender:female,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": "\u00163\n\u001b\u00161\n\u001b#wizloadlua\nPri-filb\n\u001bs\u0006\u001b"
     }

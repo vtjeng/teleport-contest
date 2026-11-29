@@ -5,6 +5,8 @@
     {
       "seed": 8410932,
       "datetime": "20261022120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/hack.c/overexertion-fainting-combat/.nethackrc",
       "nethackrc": "OPTIONS=name:FaintProbe,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!acoustics,!debug_mongen\n",
       "moves": " #wizwish\nring of levitation\n#wizwish\n210 rocks\n,y   Pel   #polyself\ngrid bug\n   \u0007lichen\nlFj   Fj          "
     }

@@ -5,6 +5,8 @@
     {
       "seed": 7132107,
       "datetime": "20381021115000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/cold-monster-pair-ice-devil-flesh-golem-b132/.nethackrc",
       "nethackrc": "OPTIONS=name:ColdB132,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!acoustics,!safe_wait,!debug_mongen\n",
       "moves": "#wizintrinsic\na>>h\n \n#wizgenesis\nhostile flesh golem\n #wizgenesis\nhostile ice devil\n. . . . . . . . . . . . . . . . . "
     }

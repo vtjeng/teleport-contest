@@ -5,6 +5,8 @@
     {
       "seed": 5160233,
       "datetime": "20310214163500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/zap.c/poly-obj-invoked-heart-float-down/.nethackrc",
       "nethackrc": "OPTIONS=name:Hoister,role:Barbarian,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!autopickup\n",
       "moves": "db\u0017the Heart of Ahriman\n #invoke\ne\u0017potion of polymorph\n#dip\nef#dip\nef#dip\nef#dip\nef  "
     }

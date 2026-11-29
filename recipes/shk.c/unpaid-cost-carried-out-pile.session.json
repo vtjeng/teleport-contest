@@ -5,6 +5,8 @@
     {
       "seed": 8452217,
       "datetime": "20270314101500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/shk.c/unpaid-cost-carried-out-pile/.nethackrc",
       "nethackrc": "OPTIONS=name:Peddler,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=!tips\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug\n",
       "moves": "\u001b\u00164\n\n\n,\n#wiztelekinesis\nhhhhjj.h\u001b\u0017hole\n>tg>\n\n\n\n\n\n\ndg\n\n\n:\n\n\n\n\n\n\n,\n\n\n\n\n\n\u001b"
     }

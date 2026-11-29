@@ -5,12 +5,16 @@
     {
       "seed": 4161,
       "datetime": "20260608101500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/random-gender-nemesis-after-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:Restorer,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": "\u0007Dark One\nySy"
     },
     {
       "seed": 4162,
       "datetime": "20260608113000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/random-gender-nemesis-after-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:Restorer,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": "\nnmsms"
     }

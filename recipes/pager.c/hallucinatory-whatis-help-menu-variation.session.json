@@ -5,6 +5,8 @@
     {
       "seed": 17432012,
       "datetime": "20500504122134",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/pager.c/hallucinatory-whatis-help-menu-variation/.nethackrc",
       "nethackrc": "OPTIONS=name:MenuProbe17432012,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": ".\u0017uncursed potion of hallucination\nqe      ?em\u001b."
     }

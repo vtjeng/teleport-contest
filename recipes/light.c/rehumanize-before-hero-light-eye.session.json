@@ -5,6 +5,8 @@
     {
       "seed": 5150428,
       "datetime": "20300622103000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/light.c/rehumanize-before-hero-light-eye/.nethackrc",
       "nethackrc": "OPTIONS=name:Lumen,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!autopickup\n",
       "moves": "#levelchange\n14\n\u001b\u0017Eye of the Aethiopica\n\u001bPe\u001b#polyself\nyellow light\n      s"
     }

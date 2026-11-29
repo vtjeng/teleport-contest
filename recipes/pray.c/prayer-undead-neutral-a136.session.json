@@ -5,6 +5,8 @@
     {
       "seed": 13627022,
       "datetime": "20920913173000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/pray.c/prayer-undead-neutral-a136/.nethackrc",
       "nethackrc": "OPTIONS=name:OrisonReturn,role:Priest,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": " #levelchange\n8\n         #polyself\nvampire\n  #pray\ny        "
     }

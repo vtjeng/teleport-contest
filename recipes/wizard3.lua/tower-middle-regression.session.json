@@ -5,6 +5,8 @@
     {
       "seed": 18836013,
       "datetime": "20611210121543",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/wizard3.lua/tower-middle-regression/.nethackrc",
       "nethackrc": "OPTIONS=name:MiddleTower,role:Healer,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "  #wizlevelport\nvalley\n   #wizlevelport\nwizard2\n   #wizmap\n"
     }

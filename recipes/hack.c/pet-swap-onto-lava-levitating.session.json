@@ -5,6 +5,8 @@
     {
       "seed": 2209174,
       "datetime": "20450610151020",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/hack.c/pet-swap-onto-lava-levitating/.nethackrc",
       "nethackrc": "OPTIONS=name:Floaty,role:Priest,race:human,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen\n",
       "moves": "\u0017ring of levitation\nPil\n\u0017lava\n\u0007tame gas spore\nynss"
     }

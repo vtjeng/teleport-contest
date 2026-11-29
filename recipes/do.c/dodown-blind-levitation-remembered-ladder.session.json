@@ -5,6 +5,8 @@
     {
       "seed": 71640213,
       "datetime": "20640517091522",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/do.c/dodown-blind-levitation-remembered-ladder/.nethackrc",
       "nethackrc": "OPTIONS=name:Floater,role:Samurai,race:human,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!tips,time\n",
       "moves": " \u0016?\n>H \u0006\u0014>.#wizintrinsic\niq\n >"
     }

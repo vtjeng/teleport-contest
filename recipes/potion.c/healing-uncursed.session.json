@@ -5,6 +5,8 @@
     {
       "seed": 8460017,
       "datetime": "20320516102347",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/potion.c/healing-uncursed/.nethackrc",
       "nethackrc": "OPTIONS=name:HealingPilot,role:Barbarian,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen\n",
       "moves": ".\u0017uncursed potion of healing\nqe"
     }

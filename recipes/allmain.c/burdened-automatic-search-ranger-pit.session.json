@@ -5,6 +5,8 @@
     {
       "seed": 8411081,
       "datetime": "20261022140000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/allmain.c/burdened-automatic-search-ranger-pit/.nethackrc",
       "nethackrc": "OPTIONS=name:BurdenSearch,role:Ranger,race:human,gender:male,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!acoustics,!debug_mongen\n",
       "moves": " l #wizwish\nheavy iron ball\n  #wizwish\nheavy iron ball\n  #wizwish\npit\n  l   .........."
     }

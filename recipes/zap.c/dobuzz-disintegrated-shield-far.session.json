@@ -5,6 +5,8 @@
     {
       "seed": 4471903,
       "datetime": "20120306101500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/zap.c/dobuzz-disintegrated-shield-far/.nethackrc",
       "nethackrc": "OPTIONS=name:Shieldfar,role:Wizard,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!acoustics,!autopickup\n",
       "moves": "#levelchange\n10\n            #polyself\nblack dragon\n     #wizgenesis\nsleeping Mordor orc\n#wizgenesis\nsleeping Mordor orc\n#wizgenesis\nsleeping Mordor orc\n#wizgenesis\nsleeping Mordor orc\n#wizgenesis\nsleeping Mordor orc\n#wizgenesis\nsleeping Mordor orc\n\u0014  ljjj.#monster\nk      "
     }

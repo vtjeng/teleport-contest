@@ -5,6 +5,8 @@
     {
       "seed": 92681004,
       "datetime": "20800304121000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/zap.c/bhit-drawbridge-zap-map-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:BhitBridge,role:Archeologist,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": ".\u0017open drawbridge\n\u0017wand of locking\nzjl"
     }

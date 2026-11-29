@@ -5,6 +5,8 @@
     {
       "seed": 9831057,
       "datetime": "20301114141200",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/timeout.c/sickness-dialogue-wizard-intrinsic-b93/.nethackrc",
       "nethackrc": "OPTIONS=name:SicknessTimeoutProbe,role:Wizard,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!acoustics,!safe_wait\n",
       "moves": "#wizintrinsic\n3e\n ."
     }

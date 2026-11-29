@@ -4,6 +4,8 @@
     {
       "seed": 71103375,
       "datetime": "20311107091546",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/apply.c/broken-wand-of-digging-pool-boulder-independent-b45/.nethackrc",
       "nethackrc": "OPTIONS=name:B45DunkProbe,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,showexp,time,pettype:none,!acoustics,!autopickup\n",
       "moves": "#wizwish\nboulder\n#wizwish\npool\n#wizwish\nwand of digging\ni\u001bafy        "
     }

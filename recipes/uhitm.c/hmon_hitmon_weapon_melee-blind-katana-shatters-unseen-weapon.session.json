@@ -5,6 +5,8 @@
     {
       "seed": 52217,
       "datetime": "20370214093000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/hmon_hitmon_weapon_melee-blind-katana-shatters-unseen-weapon/.nethackrc",
       "nethackrc": "OPTIONS=name:Kenji,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,playmode:debug,!autopickup,time\n",
       "moves": " \u001720 blessed potions of gain level\n qf qf qf qf qf qf qf qf qf qf qf qf qf qf qf qf qf qf qf qf \u0017blessed +5 gray dragon scale mail\nTe     Wg      #enhance\nyh \u001b \u0017blindfold\nPh 8\u0007soldier\nFh  Fj  Fk  Fl  Fy  Fu  Fb  Fn  Fh  Fj  Fk  Fl  Fy  Fu  Fb  Fn  Fh  Fj  Fk  Fl  Fy  Fu  Fb  Fn  Fh  Fj  Fk  Fl  Fy  Fu  Fb  Fn  Fh  Fj  Fk  Fl  Fy  Fu  Fb  Fn  Fh  Fj  Fk  Fl  Fy  Fu  Fb  Fn  Fh"
     }

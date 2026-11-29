@@ -5,6 +5,8 @@
     {
       "seed": 61177420,
       "datetime": "20470301065845",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/symbol-option-delimiter-errors/.nethackrc",
       "nethackrc": "OPTIONS=name:Saskia,role:Tourist,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\nOPTIONS=S_vwall:\nOPTIONS=S_hwall\nOPTIONS=S_tlcorn=\nOPTIONS=S_room: ,S_corr:%\n",
       "moves": "\nss      "
     }

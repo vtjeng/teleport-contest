@@ -5,6 +5,8 @@
     {
       "seed": 7302205,
       "datetime": "20380604151500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/invent.c/dounpaid-unpaid-item-in-wall-gap/.nethackrc",
       "nethackrc": "OPTIONS=name:Tinker,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time,!fixinv,menustyle:traditional\n",
       "moves": " \u00163\n  \u00172000 gold pieces\n\u0017wand of digging\nu, uzfk y kdgjIu,  Iu "
     }

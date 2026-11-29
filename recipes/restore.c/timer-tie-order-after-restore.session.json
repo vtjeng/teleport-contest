@@ -4,12 +4,16 @@
     {
       "seed": 3058816,
       "datetime": "20410913074211",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/timer-tie-order-after-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:Chandler,role:Healer,race:gnome,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips,!autopickup,pettype:none,!acoustics,playmode:debug\n",
       "moves": "\u001b\u0017lit blessed wax candle\n\u0017lit cursed wax candle\n#timeout\n Sy"
     },
     {
       "seed": 3058817,
       "datetime": "20410913081133",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/timer-tie-order-after-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:Chandler,role:Healer,race:gnome,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips,!autopickup,pettype:none,!acoustics,playmode:debug\n",
       "moves": " n#timeout\n "
     }

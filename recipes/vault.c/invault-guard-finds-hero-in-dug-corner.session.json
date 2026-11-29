@@ -5,6 +5,8 @@
     {
       "seed": 1950007,
       "datetime": "20380614101500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/vault.c/invault-guard-finds-hero-in-dug-corner/.nethackrc",
       "nethackrc": "OPTIONS=name:Indy,role:Archeologist,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!tips,time\n",
       "moves": "\u001b\u0014 LLlllk.  ae  n  n  40s Indy\n    "
     }

@@ -5,6 +5,8 @@
     {
       "seed": 1430801,
       "datetime": "20531118094713",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/dig.c/buried-ball-freedom-scroll/.nethackrc",
       "nethackrc": "OPTIONS=name:FreeBall1430801,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": "  \u0017uncursed scroll of punishment\nre    #wizbury\n  \u0017uncursed scroll of remove curse\nrf        \u001b\nl."
     }

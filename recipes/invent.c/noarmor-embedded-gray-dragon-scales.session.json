@@ -5,6 +5,8 @@
     {
       "seed": 4407725,
       "datetime": "20261114110000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/invent.c/noarmor-embedded-gray-dragon-scales/.nethackrc",
       "nethackrc": "OPTIONS=name:Scaly,role:Valkyrie,race:dwarf,gender:female,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "\u0017gray dragon scales\nWf#polyself\ngray dragon\n\u001b["
     }

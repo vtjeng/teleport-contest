@@ -5,6 +5,8 @@
     {
       "seed": 927315049,
       "datetime": "20370914182737",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/potion.c/sickness-wizard-blessed-independent-b31/.nethackrc",
       "nethackrc": "OPTIONS=name:SickBlessed,role:Wizard,race:gnome,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen\n",
       "moves": " \u0017blessed potion of sickness\nqn "
     }

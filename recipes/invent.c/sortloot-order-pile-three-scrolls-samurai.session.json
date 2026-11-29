@@ -6,6 +6,8 @@
     {
       "seed": 1596,
       "datetime": "20431201113000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/invent.c/sortloot-order-pile-three-scrolls-samurai/.nethackrc",
       "nethackrc": "OPTIONS=name:Kenji,role:Samurai,race:human,gender:male,align:lawful,playmode:debug\nOPTIONS=!autopickup,!legacy,!tutorial\nOPTIONS=disclose:-i -a -v -g -c -o\nOPTIONS=suppress_alert:3.4.3\nOPTIONS=symset:DECgraphics\n",
       "moves": " \u0017blindfold\nPf\u0017scroll of amnesia\n\u0017scroll of punishment\n\u0017scroll of taming\ndgdhdiR ,\u001b\\    "
     }

@@ -4,6 +4,8 @@
     {
       "seed": 84421037,
       "datetime": "20340612091735",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/pray.c/sacrifice-your-race-unaligned-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:RaceOffering,role:Wizard,race:human,gender:male,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!acoustics\n",
       "moves": " \u0017unaligned altar\n\u0017human corpse\n #offer\ny "
     }

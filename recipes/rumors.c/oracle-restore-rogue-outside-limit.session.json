@@ -5,12 +5,16 @@
     {
       "seed": 8144105,
       "datetime": "20430515093000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/rumors.c/oracle-restore-rogue-outside-limit/.nethackrc",
       "nethackrc": "OPTIONS=name:OracleRelay,role:Rogue,race:human,gender:female,align:chaotic,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": " \u00172000 gold pieces\n\u0007peaceful Oracle\ny   #chat\nlny .Sy "
     },
     {
       "seed": 8144106,
       "datetime": "20430516094000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/rumors.c/oracle-restore-rogue-outside-limit/.nethackrc",
       "nethackrc": "OPTIONS=name:OracleRelay,role:Rogue,race:human,gender:female,align:chaotic,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": " n#chat\nlny ."
     }

@@ -5,6 +5,8 @@
     {
       "seed": 10710601,
       "datetime": "20461005112000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/passive-hero-blue-jelly-b107-west-corrected/.nethackrc",
       "nethackrc": "OPTIONS=name:PassiveCold,role:Wizard,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!acoustics,!safe_wait,!autopickup\n",
       "moves": "#wizintrinsic\n100a\n #wizgenesis\nhostile sleeping blue jelly\nh"
     }

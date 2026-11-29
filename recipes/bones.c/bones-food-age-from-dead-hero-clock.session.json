@@ -5,12 +5,16 @@
     {
       "seed": 6620923,
       "datetime": "20380704120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/bones.c/bones-food-age-from-dead-hero-clock/.nethackrc",
       "nethackrc": "OPTIONS=name:Astrid,role:Valkyrie,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!autopickup\n",
       "moves": " \u00163\nddjjjjFhFjFkFlmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsms\u001b\u0017wand of death\nzf.  yqy"
     },
     {
       "seed": 6620941,
       "datetime": "20380706203000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/bones.c/bones-food-age-from-dead-hero-clock/.nethackrc",
       "nethackrc": "OPTIONS=name:Astrid,role:Valkyrie,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!autopickup\n",
       "moves": " \u00163\nyy \u0017blessed potion of object detection\nqf  \u001b\u0014 ky.ey"
     }

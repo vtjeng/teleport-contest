@@ -5,6 +5,8 @@
     {
       "seed": 7302293,
       "datetime": "20380604151500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/shk.c/globby_bill_fixup-loan-repaid-by-donated-glob/.nethackrc",
       "nethackrc": "OPTIONS=name:Tinker,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time\n",
       "moves": " \u00163\n  \u0017200 gold pieces\nd100$l, pa\n  h ,$\n \u0017glob of gray ooze\ndh y\u0017glob of gray ooze\ndi "
     }

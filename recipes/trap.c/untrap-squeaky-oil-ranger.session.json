@@ -5,6 +5,8 @@
     {
       "seed": 1442911,
       "datetime": "20580409103011",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/untrap-squeaky-oil-ranger/.nethackrc",
       "nethackrc": "OPTIONS=name:Untrap1442911,role:Ranger,race:human,gender:male,align:chaotic,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen,time\n",
       "moves": " h\u0017uncursed potion of oil\n   \u0017squeaky board\n  \u0006#untrap\n>g    #untrap\n>g ."
     }

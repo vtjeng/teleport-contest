@@ -5,6 +5,8 @@
     {
       "seed": 3939092,
       "datetime": "20420927170500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/potion.c/restore-ability-blessed-attribute-loop-b39/.nethackrc",
       "nethackrc": "OPTIONS=name:RestoreLevelsB39,role:Monk,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none\n",
       "moves": ".#levelchange\n5\n     #levelchange\n2\n               \u0017blessed potion of restore ability\nqj"
     }

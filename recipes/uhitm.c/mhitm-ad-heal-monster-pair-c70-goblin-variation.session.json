@@ -5,6 +5,8 @@
     {
       "seed": 70423167,
       "datetime": "20370614172509",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/mhitm-ad-heal-monster-pair-c70-goblin-variation/.nethackrc",
       "nethackrc": "OPTIONS=name:C70NurseGoblin,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!acoustics,!safe_wait\n",
       "moves": " #levelchange\n30\n                             #wizintrinsic\na>>h\n #wizgenesis\nhostile goblin\n #wizgenesis\nhostile Nurse\n . ."
     }

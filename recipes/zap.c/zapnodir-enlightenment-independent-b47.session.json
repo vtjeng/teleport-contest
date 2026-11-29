@@ -5,6 +5,8 @@
     {
       "seed": 83047215,
       "datetime": "20330118120516",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/zap.c/zapnodir-enlightenment-independent-b47/.nethackrc",
       "nethackrc": "OPTIONS=name:B47Enlight,role:Wizard,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": " \u0017wand of enlightenment\nzp  "
     }

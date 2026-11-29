@@ -5,6 +5,8 @@
     {
       "seed": 60917345,
       "datetime": "20611207141700",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/do.c/drop-ice-dagger/.nethackrc",
       "nethackrc": "OPTIONS=name:IceDagger,role:Valkyrie,race:dwarf,gender:female,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!tips,!debug_mongen\n",
       "moves": " l\u0017ice\n   db  :    "
     }

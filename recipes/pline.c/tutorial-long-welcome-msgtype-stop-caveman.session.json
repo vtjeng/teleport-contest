@@ -4,6 +4,8 @@
     {
       "seed": 22917,
       "datetime": "20330101000100",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/pline.c/tutorial-long-welcome-msgtype-stop-caveman/.nethackrc",
       "nethackrc": "OPTIONS=name:Bartholomewsonofgrumblefoot,role:Caveman,race:dwarf,gender:male,align:lawful\nOPTIONS=!legacy,!splash_screen,pettype:none\nMSGTYPE=stop \"Hello .*\"\nMSGTYPE=stop \"Entering the tutorial.\"\n",
       "moves": "  y    hhhy    "
     }

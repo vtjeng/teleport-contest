@@ -5,6 +5,8 @@
     {
       "seed": 9238199,
       "datetime": "20360819093427",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/potion.c/extra-healing-timed-blind-variation/.nethackrc",
       "nethackrc": "OPTIONS=name:TimedCureVar,role:Wizard,race:elf,gender:male,align:chaotic,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen\n",
       "moves": "...\u0017blessed potion of extra healing\n#wizintrinsic\n50i\n qp "
     }

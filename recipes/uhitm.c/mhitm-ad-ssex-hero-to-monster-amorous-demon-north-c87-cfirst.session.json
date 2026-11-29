@@ -5,6 +5,8 @@
     {
       "seed": 52087311,
       "datetime": "20410917131425",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/mhitm-ad-ssex-hero-to-monster-amorous-demon-north-c87-cfirst/.nethackrc",
       "nethackrc": "OPTIONS=name:C87SsexHero,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!acoustics,!safe_wait,!autopickup\n",
       "moves": " #polyself\namorous demon\n #wizgenesis\nhostile goblin\nFk"
     }

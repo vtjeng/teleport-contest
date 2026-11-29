@@ -5,6 +5,8 @@
     {
       "seed": 76100317,
       "datetime": "20370417142603",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/potion.c/enlightenment-cursed-branch-b76/.nethackrc",
       "nethackrc": "OPTIONS=name:B76CursedEnl,role:Wizard,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen\n",
       "moves": " \u0017cursed potion of enlightenment\nqo \n"
     }

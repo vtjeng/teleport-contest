@@ -5,6 +5,8 @@
   {
    "seed": 7702931,
    "datetime": "20110519070000",
+   "tzOffset": 240,
+   "configfile_path": "/tmp/nhrc/recipes/getline.c/more-escape-arms-ctrl-a/.nethackrc",
    "nethackrc": "OPTIONS=name:Urk,role:Caveman,race:human,gender:male,align:lawful\nOPTIONS=!autopickup,!legacy,!tutorial\nOPTIONS=suppress_alert:3.4.3\nOPTIONS=symset:DECgraphics\n",
    "moves": "E-\u001b\u001bE-\u0010\u0001Urk\n  "
   }

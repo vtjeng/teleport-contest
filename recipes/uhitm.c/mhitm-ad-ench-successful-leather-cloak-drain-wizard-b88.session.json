@@ -5,6 +5,8 @@
     {
       "seed": 10934827,
       "datetime": "20381122093000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/mhitm-ad-ench-successful-leather-cloak-drain-wizard-b88/.nethackrc",
       "nethackrc": "OPTIONS=name:ArmorDrain4,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!acoustics,!safe_wait,!autopickup\n",
       "moves": "#wizintrinsic\n100a\n \u0017+3 leather cloak\nTWn#wizgenesis\nhostile disenchanter\n. . . . . ."
     }

@@ -5,6 +5,8 @@
     {
       "seed": 202610031,
       "datetime": "20441003093000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/region.c/a83-in-out-region-cursed-cloud-entry-confirmed-cfirst/.nethackrc",
       "nethackrc": "OPTIONS=name:GasEntryA83,role:Wizard,race:orc,gender:male,align:chaotic,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen\n",
       "moves": "\u0017cursed scroll of stinking cloud\nrn    ll.ly."
     }

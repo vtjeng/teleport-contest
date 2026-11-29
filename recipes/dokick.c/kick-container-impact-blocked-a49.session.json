@@ -5,6 +5,8 @@
     {
       "seed": 62917403,
       "datetime": "20490322081100",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dokick.c/kick-container-impact-blocked-a49/.nethackrc",
       "nethackrc": "OPTIONS=name:A49KickBlocker,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=playmode:debug,menustyle:traditional,!legacy,!tutorial,!splash_screen,pettype:none,!acoustics,time,!autopickup\n",
       "moves": "  #wizwish\nempty unlocked chest\ndp#kick\nh"
     }

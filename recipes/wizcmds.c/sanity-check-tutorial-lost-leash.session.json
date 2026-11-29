@@ -5,6 +5,8 @@
     {
       "seed": 8675309,
       "datetime": "20240229064500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/wizcmds.c/sanity-check-tutorial-lost-leash/.nethackrc",
       "nethackrc": "OPTIONS=name:Leashkeeper,role:Archeologist,race:dwarf,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:dog,!autopickup\nOPTIONS=playmode:debug,sanity_check\n",
       "moves": "  \u0017leash\nain\u0016?\n>>P   s\u001bs\u0012s s\u0017wand of death\nzal \u0016?\na    ss"
     }

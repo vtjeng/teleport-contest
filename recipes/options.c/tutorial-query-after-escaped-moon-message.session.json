@@ -4,6 +4,8 @@
     {
       "seed": 29514,
       "datetime": "20250129213000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/tutorial-query-after-escaped-moon-message/.nethackrc",
       "nethackrc": "OPTIONS=name:Tamsin,role:Ranger,race:gnome,gender:male,align:neutral\nOPTIONS=!legacy,!splash_screen,pettype:none\n",
       "moves": "\u001bns"
     }

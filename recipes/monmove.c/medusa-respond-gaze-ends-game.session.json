@@ -5,6 +5,8 @@
     {
       "seed": 83160427,
       "datetime": "20410917071512",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/monmove.c/medusa-respond-gaze-ends-game/.nethackrc",
       "nethackrc": "OPTIONS=name:Ilse,role:Tourist,race:human,gender:female,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,time\n",
       "moves": "\n\u0007Medusa\nymsms\ny\nq\n"
     }

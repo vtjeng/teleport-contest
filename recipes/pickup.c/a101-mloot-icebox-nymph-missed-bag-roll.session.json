@@ -4,6 +4,8 @@
     {
       "seed": 93701155,
       "datetime": "20490901102800",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/pickup.c/a101-mloot-icebox-nymph-missed-bag-roll/.nethackrc",
       "nethackrc": "OPTIONS=name:IceboxMlootProbe,role:Wizard,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": "  #wizwish\nuncursed ice box\n#wizwish\nuncursed newt corpse\n #loot\nsp#wizgenesis\ntame water nymph\nlm.m.m.m."
     }

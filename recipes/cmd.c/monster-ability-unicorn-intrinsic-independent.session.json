@@ -5,6 +5,8 @@
     {
       "seed": 129070103,
       "datetime": "20401204115701",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/monster-ability-unicorn-intrinsic-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:MonAbility,role:Wizard,race:elf,gender:female,align:chaotic,playmode:debug,!legacy,!tutorial,!splash_screen,!autopickup,!acoustics,!debug_mongen,pettype:none\n",
       "moves": " #polyself\nwhite unicorn\n      #monster\n."
     }

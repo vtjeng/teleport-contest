@@ -4,6 +4,8 @@
     {
       "seed": 45024583,
       "datetime": "20650607123456",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/pray.c/offer-real-amulet-moloch-continuation/.nethackrc",
       "nethackrc": "OPTIONS=name:MolochContinuation,role:Wizard,race:human,gender=male,align=neutral,playmode=debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "#wizlevelport\n?\n>v #wizwish\nAmulet of Yendor\n  potion of healing\n#teleport\n  hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhkkk. #wizkill\n  ll. lj. \u001bll#offer\np           ",
       "recorderIsDst": true

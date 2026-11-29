@@ -5,6 +5,8 @@
     {
       "seed": 17932012,
       "datetime": "20531018112133",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/pickup-types-traditional-simple-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:Mara,role:Ranger,race:human,gender:female,align:neutral,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,menustyle:traditional,pickup_types:%\n",
       "moves": ".Oo\n\u001bOo  \n\u001bOo)\n\u001bOo\u001b\u001b."
     }

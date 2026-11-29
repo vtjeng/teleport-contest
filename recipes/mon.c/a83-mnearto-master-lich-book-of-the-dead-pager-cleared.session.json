@@ -5,6 +5,8 @@
     {
       "seed": 948211,
       "datetime": "20341112142200",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/mon.c/a83-mnearto-master-lich-book-of-the-dead-pager-cleared/.nethackrc",
       "nethackrc": "OPTIONS=name:BookTarget,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!acoustics\n",
       "moves": " #wizwish\nThe Book of the Dead\n#wizgenesis\npeaceful master lich\n.... "
     }

@@ -5,6 +5,8 @@
     {
       "seed": 18935001,
       "datetime": "20391010124532",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/apply.c/candle-attachment-explicit-no-wax-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:Candle18935001,role:Barbarian,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics,!tips,!verbose\n",
       "moves": ".\u0017uncursed Candelabrum of Invocation\n\u00173 uncursed wax candles\nagn     "
     }

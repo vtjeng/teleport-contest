@@ -5,6 +5,8 @@
     {
       "seed": 61728394,
       "datetime": "20591230235959",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/whatis-filter-handler-view/.nethackrc",
       "nethackrc": "OPTIONS=name:Vane,role:Rogue,race:human,gender:male,align:chaotic,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!tips\n",
       "moves": " #optionsfull\n:whatis_filter\n\nv;m\u001b"
     }

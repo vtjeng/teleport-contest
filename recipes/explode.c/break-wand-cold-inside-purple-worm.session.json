@@ -5,6 +5,8 @@
     {
       "seed": 5590218,
       "datetime": "20350626220400",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/explode.c/break-wand-cold-inside-purple-worm/.nethackrc",
       "nethackrc": "OPTIONS=name:Chiller,role:Wizard,race:elf,gender:male,align:chaotic,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "\u001b\u001b#levelchange\n20\n\u001b\u001b#wizwish\nwand of cold\n\u001b#wizwish\nwand of death\n\u001b\u0007purple worm\n\u001b\u001bms\u001bms\u001bms\u001bms\u001baqy\u001b\u001b\u001bary\u001b\u001b\u001b\u001b"
     }

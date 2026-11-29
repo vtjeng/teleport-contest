@@ -5,6 +5,8 @@
     {
       "seed": 5520917,
       "datetime": "20290922164500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/do_wear.c/take-off-merged-dragon-scales-item-action/.nethackrc",
       "nethackrc": "OPTIONS=name:Plated,role:Healer,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!autopickup\n",
       "moves": "\u0017uncursed amulet versus poison\nPl\u0017uncursed silver dragon scale mail\nWm #polyself\nsilver dragon\n   TmimT"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 77101317,
       "datetime": "20631105102030",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/mcastu.c/admagm-angel-tourist-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:AngelMissileTourist4,role:Tourist,race:dwarf,gender:female,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!acoustics,!debug_mongen\n",
       "moves": " .#wizgenesis\nhostile Angel\ny          #wizmap\nm. m. m. m. m. m. m. m. m. m. m. m. m. m. m. m. m. m. m. m. m. m. m. m. m. m. m. m."
     }

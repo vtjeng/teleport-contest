@@ -5,6 +5,8 @@
     {
       "seed": 5592408,
       "datetime": "20400830141500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/do_wear.c/armor_or_accessory_off-shirt-under-suit-and-cloak-tourist/.nethackrc",
       "nethackrc": "OPTIONS=name:Ilka,role:Tourist,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none",
       "moves": " \u0017leather armor\n\u0017leather cloak\nWpWq\u0017orcish helm\nWrTm"
     }

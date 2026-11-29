@@ -4,6 +4,8 @@
     {
       "seed": 3306029,
       "datetime": "20330912174455",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/symbols.c/roguesymbols-line-empty-value/.nethackrc",
       "nethackrc": "OPTIONS=name:Ansgar,role:Knight,race:human,gender:male,align:lawful\nROGUESYMBOLS=\nSYMBOLS= \nOPTIONS=!legacy,!tutorial,!autopickup,showexp\nSYMBOLS==\nROGUESYMBOLS=,\n",
       "moves": "\rs:kh"
     }

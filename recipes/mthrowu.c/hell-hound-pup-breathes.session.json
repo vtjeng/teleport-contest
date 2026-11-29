@@ -5,6 +5,8 @@
     {
       "seed": 7780001,
       "datetime": "20261015100000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mthrowu.c/hell-hound-pup-breathes/.nethackrc",
       "nethackrc": "OPTIONS=name:Tester,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug\n",
       "moves": "  qg               \u0007hell hound pup\nkyhhhhhhhhhh...................."
     }

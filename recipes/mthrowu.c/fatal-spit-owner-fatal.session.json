@@ -5,6 +5,8 @@
     {
       "seed": 8432020,
       "datetime": "20261119140000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/mthrowu.c/fatal-spit-owner-fatal/.nethackrc",
       "nethackrc": "OPTIONS=name:SpitOwner,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug\n",
       "moves": "  qh               \u0007black naga\nkyhhhhhhhhhh....................m.    n    \nm.    n    \nm.    n    \nm.    n    \nm.    n    \nm.    n    \nm.    n    \nm.    n    \nm.    n    \nm.    n    \nm.    n    \nm.    n    \nm.    n    \nm.    n    \nm.    n    \nm.    n    \nm.    n    \nm.    n    \nm.    n    \nm.    n    \n"
     }

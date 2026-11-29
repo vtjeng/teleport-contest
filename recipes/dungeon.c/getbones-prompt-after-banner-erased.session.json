@@ -5,12 +5,16 @@
     {
       "seed": 3131,
       "datetime": "20261104120000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/dungeon.c/getbones-prompt-after-banner-erased/.nethackrc",
       "nethackrc": "OPTIONS=name:Wizard,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": " \u0017cockatrice corpse\n, y qy"
     },
     {
       "seed": 3132,
       "datetime": "20261104120500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/dungeon.c/getbones-prompt-after-banner-erased/.nethackrc",
       "nethackrc": "OPTIONS=name:Wizard,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "\nn"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 1201,
       "datetime": "20310203191144",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/botl.c/hilite-empty-fields-always-inverse/.nethackrc",
       "nethackrc": "OPTIONS=name:Hadley,role:Archeologist,race:dwarf,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,color,time\nOPTIONS=statushilites:3\nOPTIONS=hilite_status:hunger/always/inverse\nOPTIONS=hilite_status:carrying-capacity/always/inverse\n",
       "moves": "ssss"
     }

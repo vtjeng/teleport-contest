@@ -5,6 +5,8 @@
     {
       "seed": 71035026,
       "datetime": "20281029111526",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/apply.c/flip-through-deaf-blind-dead-book-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:C34DeadBook,role:Wizard,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,blind,deaf,time,showexp\n",
       "moves": ".\u0017spellbook of the Book of the Dead\nao "
     }

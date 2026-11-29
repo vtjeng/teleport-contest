@@ -5,6 +5,8 @@
     {
       "seed": 5113307,
       "datetime": "20360622104500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/openholdingtrap-buried-ball-anchor/.nethackrc",
       "nethackrc": "OPTIONS=name:Gawain,role:Knight,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup\n",
       "moves": "\u001b\u0017cursed scroll of punishment\n#ride\nnyri #wizbury\n\u0017wand of opening\nzj.s"
     }

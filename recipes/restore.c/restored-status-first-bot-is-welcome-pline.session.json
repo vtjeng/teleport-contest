@@ -5,12 +5,16 @@
     {
       "seed": 30977412,
       "datetime": "20350219160000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/restored-status-first-bot-is-welcome-pline/.nethackrc",
       "nethackrc": "OPTIONS=name:Brunhild,role:Valkyrie,race:human,gender:female,align:neutral,!legacy,!tutorial,!autopickup,pettype:none\nOPTIONS=time,color,statushilites:6\nOPTIONS=hilite_status:hitpoints/up/blue/down/magenta\n",
       "moves": "HKSy"
     },
     {
       "seed": 30977419,
       "datetime": "20350220083000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/restored-status-first-bot-is-welcome-pline/.nethackrc",
       "nethackrc": "OPTIONS=name:Brunhild,role:Valkyrie,race:human,gender:female,align:neutral,!legacy,!tutorial,!autopickup,pettype:none\nOPTIONS=time,color,statushilites:6\nOPTIONS=hilite_status:hitpoints/up/blue/down/magenta\n",
       "moves": " \u0004h:i\u001b3s"
     }

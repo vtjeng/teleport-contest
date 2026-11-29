@@ -5,6 +5,8 @@
     {
       "seed": 2095561,
       "datetime": "20410702083000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dog.c/tamedog-blessed-taming-caps-punched-kitten-wizard/.nethackrc",
       "nethackrc": "OPTIONS=name:Mira,role:Wizard,race:elf,gender:female,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:cat",
       "moves": " \u0017blessed scroll of taming\nw-FjFlsrp "
     }

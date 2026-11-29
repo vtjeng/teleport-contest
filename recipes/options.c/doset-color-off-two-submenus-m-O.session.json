@@ -5,6 +5,8 @@
     {
       "seed": 12007,
       "datetime": "20250217101112",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/doset-color-off-two-submenus-m-O/.nethackrc",
       "nethackrc": "OPTIONS=name:Ilse,role:Healer,race:gnome,gender:female,align:neutral,!legacy,!tutorial,!splash_screen,!autopickup\n",
       "moves": "mO>l>>>>gi\r \u001b \u001bi\u001b"
     }

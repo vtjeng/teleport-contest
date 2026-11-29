@@ -5,6 +5,8 @@
     {
       "seed": 3368021,
       "datetime": "20420606121200",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/invent.c/merged-adjust-rustproof-daggers-with-differing-rknown-valkyrie/.nethackrc",
       "nethackrc": "OPTIONS=name:Thyra,role:Valkyrie,race:dwarf,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none",
       "moves": " \u00174 rustproof daggers\n\u0017potion of confusion\n\u0017scroll of enchant weapon\nwe#adjust\n2ehqfrg   \u001b#adjust\nhe i\u001b"
     }

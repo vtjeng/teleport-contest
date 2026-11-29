@@ -5,6 +5,8 @@
     {
       "seed": 7770031,
       "datetime": "20261028100000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mon.c/shrieker-respond-span/.nethackrc",
       "nethackrc": "OPTIONS=name:ShriekerSpan,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=playmode:debug,pettype:none,!acoustics,!legacy,!tutorial,!splash_screen\n",
       "moves": "  #wizwish\nlump of royal jelly\ndol\u0007shrieker\n...................."
     }

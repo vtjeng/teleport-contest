@@ -5,6 +5,8 @@
     {
       "seed": 7742093,
       "datetime": "20240822183000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wintty.c/status-row3-legacy-full-screen-weapon-blind-showvers/.nethackrc",
       "nethackrc": "OPTIONS=name:Bram,role:Valkyrie,race:dwarf,gender:female,align:lawful\nOPTIONS=!tutorial,!splash_screen,pettype:none,!autopickup,!tips\nOPTIONS=weaponstatus,terrainstatus,showvers,statuslines:3,blind,!menu_overlay\n",
       "moves": " \ni\u001bsi\u001bs"
     }

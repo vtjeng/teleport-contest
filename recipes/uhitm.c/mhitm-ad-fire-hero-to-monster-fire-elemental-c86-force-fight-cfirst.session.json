@@ -4,6 +4,8 @@
     {
       "seed": 8675309,
       "datetime": "20421224101530",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/mhitm-ad-fire-hero-to-monster-fire-elemental-c86-force-fight-cfirst/.nethackrc",
       "nethackrc": "OPTIONS=name:C86FireHero,role:Wizard,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!acoustics,!safe_wait,!autopickup\n",
       "moves": " #polyself\nfire elemental\n #wizgenesis\n8 hostile orc\nFh"
     }

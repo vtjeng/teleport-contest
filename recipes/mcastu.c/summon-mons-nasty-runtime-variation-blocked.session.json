@@ -5,6 +5,8 @@
     {
       "seed": 940030,
       "datetime": "20350101120000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/mcastu.c/summon-mons-nasty-runtime-variation-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:SummonAway030,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!acoustics\n",
       "moves": " #wizgenesis\nhostile master lich\nh m. m. "
     }

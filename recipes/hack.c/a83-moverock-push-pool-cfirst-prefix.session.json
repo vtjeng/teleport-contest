@@ -5,6 +5,8 @@
     {
       "seed": 73142089,
       "datetime": "20421003150700",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/hack.c/a83-moverock-push-pool-cfirst-prefix/.nethackrc",
       "nethackrc": "OPTIONS=name:A83MoverockPush,role:Wizard,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!acoustics\nOPTIONS=pettype:none\n",
       "moves": "#wizwish\nboulder\ni"
     }

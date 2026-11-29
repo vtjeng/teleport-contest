@@ -5,6 +5,8 @@
     {
       "seed": 16840061,
       "datetime": "20571114113000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/wizcmds.c/wizard-mon-diff-ordinary/.nethackrc",
       "nethackrc": "OPTIONS=name:Difficulty16840061,role:Priest,race:human,gender:female,align:chaotic,playmode:debug,!debug_mongen,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": "  .#wizmondiff\n .#wizmondiff\n "
     }

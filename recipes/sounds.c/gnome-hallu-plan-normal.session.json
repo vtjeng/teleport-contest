@@ -5,6 +5,8 @@
     {
       "seed": 20261025124,
       "datetime": "20271025172000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/sounds.c/gnome-hallu-plan-normal/.nethackrc",
       "nethackrc": "OPTIONS=name:GnomeChatProbe,role:Barbarian,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": " #wizintrinsic\n800h\n \u0007peaceful gnome\n#chat\nh#chat\nh "
     }

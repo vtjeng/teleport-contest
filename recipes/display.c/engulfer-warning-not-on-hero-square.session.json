@@ -5,6 +5,8 @@
     {
       "seed": 1401,
       "datetime": "20261104120000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/display.c/engulfer-warning-not-on-hero-square/.nethackrc",
       "nethackrc": "OPTIONS=name:Wizard,role:Healer,race:human,gender:female,align:neutral\nOPTIONS=playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,time\n",
       "moves": " #levelchange\n15\n              \u0017wand of make invisible\n \u0007steam vortex\nzkh ms ms ms ms ms ms ms ms "
     }

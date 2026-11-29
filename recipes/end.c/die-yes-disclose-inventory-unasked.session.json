@@ -5,6 +5,8 @@
     {
       "seed": 7702423,
       "datetime": "20390821093000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/end.c/die-yes-disclose-inventory-unasked/.nethackrc",
       "nethackrc": "OPTIONS=name:Ilsabet,role:Priest,race:elf,gender:female,align:chaotic,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips\nOPTIONS=disclose:+i -a -v -g -c -o\n",
       "moves": " sss\u0017blessed cockatrice corpse\ney y n  "
     }

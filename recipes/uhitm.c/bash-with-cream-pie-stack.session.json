@@ -5,6 +5,8 @@
     {
       "seed": 7370003,
       "datetime": "20310528081500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/bash-with-cream-pie-stack/.nethackrc",
       "nethackrc": "OPTIONS=name:PieBasher,role:Samurai,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!autopickup,time\n",
       "moves": "\u00173 cream pies\n\u0017ring of free action\nPgrwf\u0007newt\nFb \u0007floating eye\nFh  "
     }

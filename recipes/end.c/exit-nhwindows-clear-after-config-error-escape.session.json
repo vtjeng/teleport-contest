@@ -5,6 +5,8 @@
     {
       "seed": 81264310,
       "datetime": "20190412081500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/end.c/exit-nhwindows-clear-after-config-error-escape/.nethackrc",
       "nethackrc": "OPTIONS=name:Indra,role:Archeologist,race:gnome,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,time,time\nOPTIONS=disclose:ni na -v -g -c -o\n",
       "moves": "\n #quit\nyn\u001b"
     }

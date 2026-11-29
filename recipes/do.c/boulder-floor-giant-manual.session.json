@@ -5,6 +5,8 @@
     {
       "seed": 13326002,
       "datetime": "20800407123000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/do.c/boulder-floor-giant-manual/.nethackrc",
       "nethackrc": "OPTIONS=name:BoulderGiant,role:Barbarian,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": " #polyself\nstone giant\n          \u0017boulder\nde          ."
     }

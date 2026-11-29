@@ -5,6 +5,8 @@
     {
       "seed": 6021187,
       "datetime": "20380807120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/sounds.c/blind-telepath-sees-famished-orc-pet/.nethackrc",
       "nethackrc": "OPTIONS=name:Gudrun,role:Valkyrie,race:dwarf,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time,!tips\n",
       "moves": "#optionsfull\n>r\n#wizintrinsic\nt\n\u001b#wizkill\nm.m.\u001b\u0017ring of slow digestion\n\u001b\u0017leash\n\u001b\u0017blindfold\n\u001b\u0017amulet of ESP\n\u001bPer\u001b\u0007tame hill orc\n\u001bafl\u001bPh\u001bag\u001b200.\u001b200.\u001b200.\u001b200.\u001b200.\u001b200.\u001b200.\u001b200.\u001b200.\u001b"
     }

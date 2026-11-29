@@ -5,6 +5,8 @@
   {
    "seed": 2201,
    "datetime": "20261208091100",
+   "tzOffset": 300,
+   "configfile_path": "/tmp/nhrc/recipes/invent.c/probing-minventory-sortloot-names/.nethackrc",
    "nethackrc": "OPTIONS=name:Probe,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
    "moves": "\u001b\u0017blessed wand of probing\n \u0007Woodland-elf\n \u0007Woodland-elf\n \u0007Woodland-elf\n \u0007Woodland-elf\n \u0007Woodland-elf\n zfh      zfj      zfk      zfl      zfy      zfu      zfb      zfn      "
   }

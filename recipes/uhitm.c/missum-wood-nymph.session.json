@@ -5,6 +5,8 @@
     {
       "seed": 16271013,
       "datetime": "20560512131417",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/missum-wood-nymph/.nethackrc",
       "nethackrc": "OPTIONS=name:Ada,role:Healer,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!debug_mongen,!acoustics,!autopickup\n",
       "moves": "     w-     #polyself\nwood nymph\n     #wizgenesis\npeaceful stone golem\n     Fn     Fn     Fn     Fn     Fn     Fn     "
     }

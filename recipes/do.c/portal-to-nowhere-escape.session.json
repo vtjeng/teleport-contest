@@ -5,6 +5,8 @@
     {
       "seed": 6620913,
       "datetime": "20610911201500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/do.c/portal-to-nowhere-escape/.nethackrc",
       "nethackrc": "OPTIONS=name:Nowhere,role:Tourist,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "j\u0017magic portal\nkj      "
     }

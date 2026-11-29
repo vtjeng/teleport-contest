@@ -4,6 +4,8 @@
     {
       "seed": 9176069,
       "datetime": "20350407124530",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dig.c/zap-dig-down-hole-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:DigHole,role:Wizard,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!acoustics\n",
       "moves": "\u0017wand of digging\nzo>"
     }

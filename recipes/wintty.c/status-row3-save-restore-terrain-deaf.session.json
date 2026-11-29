@@ -5,12 +5,16 @@
     {
       "seed": 1274960,
       "datetime": "20250926133000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wintty.c/status-row3-save-restore-terrain-deaf/.nethackrc",
       "nethackrc": "OPTIONS=name:Wendel,role:Archeologist,race:gnome,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!tips\nOPTIONS=whatis_menu,!autodescribe,terrainstatus,weaponstatus,statuslines:3,deaf\n",
       "moves": "li\u001bSy"
     },
     {
       "seed": 1274961,
       "datetime": "20250926140000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wintty.c/status-row3-save-restore-terrain-deaf/.nethackrc",
       "nethackrc": "OPTIONS=name:Wendel,role:Archeologist,race:gnome,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!tips\nOPTIONS=whatis_menu,!autodescribe,terrainstatus,weaponstatus,statuslines:3,deaf\n",
       "moves": "i\u001bhO\u001bl;z\u001b\u001b"
     }

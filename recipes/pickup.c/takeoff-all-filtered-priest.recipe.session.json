@@ -5,6 +5,8 @@
     {
       "seed": 134375,
       "datetime": "20811115130500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/pickup.c/takeoff-all-filtered-priest.recipe/.nethackrc",
       "nethackrc": "OPTIONS=name:TakeoffWitness,role:Priest,race:human,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen,menustyle:full\n",
       "moves": " Ab\na\n   ."
     }

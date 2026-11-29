@@ -5,6 +5,8 @@
     {
       "seed": 5180327,
       "datetime": "20480219141500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/invent.c/archeologist-unblind-deciphers-before-split/.nethackrc",
       "nethackrc": "OPTIONS=name:Indira,role:Archeologist,race:human,gender:female,align:lawful,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
       "moves": " \u0017blindfold\nPi\u00172 scrolls of light\ndj,R w1j i"
     }

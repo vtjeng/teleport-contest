@@ -5,6 +5,8 @@
     {
       "seed": 6100833,
       "datetime": "20421011154500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mon.c/newcham-cancelled-chameleon-uncancelled-by-polymorph-barbarian/.nethackrc",
       "nethackrc": "OPTIONS=name:Lio,role:Barbarian,race:orc,gender:male,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none\n",
       "moves": "#levelchange\n30\n                             \u0017wand of cancellation\n\u0017wand of polymorph\n\u0007chameleon\nzgjzhj"
     }

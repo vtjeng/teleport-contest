@@ -4,6 +4,8 @@
     {
       "seed": 45211,
       "datetime": "20190722064500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/getpos.c/rush-prefix-quitchar-forced-farlook/.nethackrc",
       "nethackrc": "OPTIONS=name:Ines,role:Priestess,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips,!autopickup,pettype:none\n",
       "moves": ";g\u001bl.;G k,;gq\u001b;G\r:"
     }

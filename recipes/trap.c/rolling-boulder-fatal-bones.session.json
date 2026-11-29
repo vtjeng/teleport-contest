@@ -5,6 +5,8 @@
     {
       "seed": 71540928,
       "datetime": "20610730120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/rolling-boulder-fatal-bones/.nethackrc",
       "nethackrc": "OPTIONS=name:Flattened,role:Tourist,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": " kl\u0017rolling boulder trap\n lh  ynnnny  "
     }

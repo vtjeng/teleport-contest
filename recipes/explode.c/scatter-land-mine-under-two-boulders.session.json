@@ -5,6 +5,8 @@
     {
       "seed": 7741206,
       "datetime": "20410703120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/explode.c/scatter-land-mine-under-two-boulders/.nethackrc",
       "nethackrc": "OPTIONS=name:Sapper,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time\n",
       "moves": "hh\u0017boulder\n\u0017boulder\n\u0017land mine\nai#polyself\nhill giant\nlhy      "
     }

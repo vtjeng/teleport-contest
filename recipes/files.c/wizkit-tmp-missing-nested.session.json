@@ -5,6 +5,8 @@
     {
       "seed": 61120420,
       "datetime": "20330214091500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/files.c/wizkit-tmp-missing-nested/.nethackrc",
       "nethackrc": "OPTIONS=name:Tmpkit,role:Rogue,race:orc,gender:male,align:chaotic,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\nWIZKIT=/tmp/quillkit/items.txt\n",
       "moves": "    i  "
     }

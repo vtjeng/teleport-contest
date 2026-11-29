@@ -5,6 +5,8 @@
     {
       "seed": 8629317,
       "datetime": "20370509164217",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/engrave.c/blind-polymorph-existing-engraving-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:BlindPolyWriter,role:Wizard,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen\n",
       "moves": "E- x\n#wizintrinsic\n50i\n \u0017wand of polymorph\nEo "
     }

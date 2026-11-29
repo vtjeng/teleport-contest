@@ -5,6 +5,8 @@
     {
       "seed": 19636113,
       "datetime": "20531009141523",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/Val-loca.lua/locate-human-arrival/.nethackrc",
       "nethackrc": "OPTIONS=name:IceLocate,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "   #wizlevelport\n?\n>z                #wizmap\n                "
     }

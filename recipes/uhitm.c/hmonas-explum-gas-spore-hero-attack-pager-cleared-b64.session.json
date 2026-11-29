@@ -5,6 +5,8 @@
     {
       "seed": 86142957,
       "datetime": "20260830120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/hmonas-explum-gas-spore-hero-attack-pager-cleared-b64/.nethackrc",
       "nethackrc": "OPTIONS=name:ExplumProbeB64,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!acoustics,!safe_wait\n",
       "moves": " #wizintrinsic\na\n  #wizgenesis\n8 hostile newt\n #polyself\ngas spore\n Fh"
     }

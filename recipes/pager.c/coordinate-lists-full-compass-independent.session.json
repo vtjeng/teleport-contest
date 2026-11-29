@@ -5,6 +5,8 @@
     {
       "seed": 17632011,
       "datetime": "20510817122334",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/pager.c/coordinate-lists-full-compass-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:ListProbe17632011,role:Barbarian,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics,whatis_coord:full compass\n",
       "moves": ".dah/m /M /o /O ."
     }

@@ -4,6 +4,8 @@
     {
       "seed": 52211,
       "datetime": "20300305081530",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/wintty.c/askname-give-up-rename/.nethackrc",
       "nethackrc": "OPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "Ab\rya\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b"
     }

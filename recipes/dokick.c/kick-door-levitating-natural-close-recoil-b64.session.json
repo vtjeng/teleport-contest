@@ -5,6 +5,8 @@
     {
       "seed": 8410357,
       "datetime": "20320420110911",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dokick.c/kick-door-levitating-natural-close-recoil-b64/.nethackrc",
       "nethackrc": "OPTIONS=name:KickDoorNaturalCloseB64,role:Healer,race:human,gender=male,align=neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!tips\n",
       "moves": "#wizwish\nblessed gauntlets of power\nWm#wizwish\nblessed potion of levitation\nqnohohhhclcl\u0004l"
     }

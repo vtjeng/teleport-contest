@@ -5,6 +5,8 @@
     {
       "seed": 5208813,
       "datetime": "20261114093000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/eat.c/use-tin-opener-cursed-ynq-default/.nethackrc",
       "nethackrc": "OPTIONS=name:Tinny,role:Priest,race:dwarf,gender:male,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "\u0017cursed tin opener\n\u0017tin of lichen\nai\u001baiy j  n"
     }

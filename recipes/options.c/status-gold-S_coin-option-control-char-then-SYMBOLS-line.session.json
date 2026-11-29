@@ -4,6 +4,8 @@
     {
       "seed": 8431209,
       "datetime": "20291003064514",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/status-gold-S_coin-option-control-char-then-SYMBOLS-line/.nethackrc",
       "nethackrc": "OPTIONS=name:Dagny,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=playmode:debug,!legacy,!tutorial,pettype:none,!autopickup\nOPTIONS=S_coin:^B\nSYMBOLS=S_coin:c\n",
       "moves": "s\u00162\ns\u00161\ns"
     }

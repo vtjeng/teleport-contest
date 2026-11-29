@@ -5,6 +5,8 @@
     {
       "seed": 66120953,
       "datetime": "20250913112754",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wintty.c/menu-gold-selector-inverts-group-with-count/.nethackrc",
       "nethackrc": "OPTIONS=name:Anselm,role:Healer,race:human,gender:male,align:neutral,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": " Da\n$3$4$\n:i\u001b"
     }

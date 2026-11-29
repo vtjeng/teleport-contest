@@ -5,6 +5,8 @@
     {
       "seed": 1452912,
       "datetime": "20590417113521",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/read.c/storm-callback-cloud-cancel/.nethackrc",
       "nethackrc": "OPTIONS=name:CallbackC145,role:Valkyrie,race:human,gender:female,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!tips\n",
       "moves": " \u0017scroll of stinking cloud\nre   $$\u001b     "
     }

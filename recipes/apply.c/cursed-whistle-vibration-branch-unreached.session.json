@@ -4,6 +4,8 @@
     {
       "seed": 73901285,
       "datetime": "20360929113800",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/apply.c/cursed-whistle-vibration-branch-unreached/.nethackrc",
       "nethackrc": "OPTIONS=name:VibrationTrial,role=Wizard,race=human,gender=male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:dog,!autopickup,!acoustics\n",
       "moves": "\u0017cursed magic whistle\nao"
     }

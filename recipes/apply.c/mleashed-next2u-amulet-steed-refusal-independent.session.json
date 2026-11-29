@@ -4,6 +4,8 @@
     {
       "seed": 19420786,
       "datetime": "20471029140200",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/apply.c/mleashed-next2u-amulet-steed-refusal-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:A2Amulet,role:Healer,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!acoustics,!safe_wait,pettype:dog,montelecontrol\n",
       "moves": "\u0007saddled tame red dragon\n\u0017Amulet of Yendor\n  wand of teleportation\ndlh#ride\nly\u00162\n"
     }

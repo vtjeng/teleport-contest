@@ -5,6 +5,8 @@
     {
       "seed": 5520917,
       "datetime": "20260803091500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/toggle-bound-param-config/.nethackrc",
       "nethackrc": "OPTIONS=name:Tally,role:Healer,race:gnome,gender:male,align:neutral,pettype:none,!legacy,!tutorial,!splash_screen,!time\nBINDINGS=~:toggle(time)\n",
       "moves": "~~s"
     }

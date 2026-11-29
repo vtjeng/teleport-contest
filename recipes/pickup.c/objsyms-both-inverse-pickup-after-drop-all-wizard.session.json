@@ -4,6 +4,8 @@
     {
       "seed": 34343,
       "datetime": "20310505151500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/pickup.c/objsyms-both-inverse-pickup-after-drop-all-wizard/.nethackrc",
       "nethackrc": "OPTIONS=name:Cerys,role:Wizard,race:elf,gender:female,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,menu_objsyms:both,menu_headings:red&inverse\n",
       "moves": "DAa\n\u001b,>.\n          "
     }

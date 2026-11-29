@@ -5,6 +5,8 @@
     {
       "seed": 6348291,
       "datetime": "20380411091500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/b91-hero-monster-skeleton-pager-continued/.nethackrc",
       "nethackrc": "OPTIONS=name:SlowProbe,role:Wizard,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!acoustics,!safe_wait\n",
       "moves": " #polyself\nskeleton\n#wizgenesis\nhostile ogre\nu "
     }

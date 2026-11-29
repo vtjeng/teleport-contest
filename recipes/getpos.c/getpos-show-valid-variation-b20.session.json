@@ -4,6 +4,8 @@
     {
       "seed": 613913,
       "datetime": "20390129151837",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/getpos.c/getpos-show-valid-variation-b20/.nethackrc",
       "nethackrc": "OPTIONS=name:ValidVariation,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none\n",
       "moves": " \u0014  $."
     }

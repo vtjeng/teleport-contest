@@ -5,12 +5,16 @@
     {
       "seed": 134356,
       "datetime": "20811115130500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/wield.c/setuwep-restore-pickaxe-blocked.recipe/.nethackrc",
       "nethackrc": "OPTIONS=name:SetterWitness,role:Knight,race:human,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": " \u0017pick-axe\n wi Sy"
     },
     {
       "seed": 134356,
       "datetime": "20811115130500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/wield.c/setuwep-restore-pickaxe-blocked.recipe/.nethackrc",
       "nethackrc": "OPTIONS=name:SetterWitness,role:Knight,race:human,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": "  "
     }

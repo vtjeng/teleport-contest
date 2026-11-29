@@ -5,6 +5,8 @@
     {
       "seed": 58143027,
       "datetime": "20480517131100",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/bones.c/shop-repair-bones-restore-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:B224BonesProbe,role:Wizard,race:human,gender:male,align:neutral,playmode:debug,pettype:dog,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "\u0017leash\naph\u00164\n\u0017wand of death\nzq.  yy  y    y"
     }

@@ -4,6 +4,8 @@
     {
       "seed": 27755,
       "datetime": "20280229141400",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/pline.c/tutorial-legacy-msgtype-stop-healer/.nethackrc",
       "nethackrc": "OPTIONS=name:Galen,role:Healer,race:gnome,gender:male,align:neutral\nOPTIONS=!splash_screen,pettype:none\nMSGTYPE=stop \"Entering the tutorial.\"\n",
       "moves": "   y    hhhy    "
     }

@@ -5,6 +5,8 @@
     {
       "seed": 7310481,
       "datetime": "20470915083000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/trap-confirm-immunity-rows/.nethackrc",
       "nethackrc": "OPTIONS=name:Trapwise,role:Valkyrie,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!autopickup,paranoid_confirmation:trap\n",
       "moves": "l\u0017vibrating square\nhh\u0017magic portal\nh\u0017fire trap\nh\u0017magic trap\nh\u0017level teleporter\nkkkk\u0017dart trap\nl\u0017falling rock trap\nl\u0017squeaky board\nl\u0017land mine trap\nl\u0017spiked pit\nl\u0017hole\nj\u0005knhknhknhknhknhknjjjnljnljn#wizintrinsic\n>i\n jnljnllj."
     }

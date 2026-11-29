@@ -5,6 +5,8 @@
     {
       "seed": 445566,
       "datetime": "20260707070707",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/shell-direct-key/.nethackrc",
       "nethackrc": "OPTIONS=name:Zed,role:Wizard,race:elf,gender:male,align:chaotic,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "!"
     }

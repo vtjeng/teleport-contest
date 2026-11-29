@@ -4,6 +4,8 @@
     {
       "seed": 8304700,
       "datetime": "20310405101500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/apply.c/apply-eyewear-on-off-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:Glasses,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,!autopickup,time,showexp\n",
       "moves": ".an an"
     }

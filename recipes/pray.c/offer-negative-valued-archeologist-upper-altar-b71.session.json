@@ -5,6 +5,8 @@
     {
       "seed": 55512083,
       "datetime": "20591105101500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/pray.c/offer-negative-valued-archeologist-upper-altar-b71/.nethackrc",
       "nethackrc": "OPTIONS=name:B71AltOffer,role:Archeologist,race:human,gender:female,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": "#wizlevelport\n?\n>z  \u0006\u0014  lllllllllllllllllllllllllllllllllllllllllllllllllkkkkkkkkkkk. #wizwish\nwhite unicorn corpse\n #offer\ny  ",
       "recorderIsDst": true

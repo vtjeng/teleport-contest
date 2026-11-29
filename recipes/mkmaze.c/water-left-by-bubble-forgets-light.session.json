@@ -5,6 +5,8 @@
     {
       "seed": 7730093,
       "datetime": "20370922044500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mkmaze.c/water-left-by-bubble-forgets-light/.nethackrc",
       "nethackrc": "OPTIONS=name:Drifter,role:Valkyrie,race:human,gender:female,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!dark_room\n",
       "moves": "\u001b\u0016?\n>>K\u001b\u001bnothing\n\u001b\u001b8s\u001b\u001b\u001b#wizloadlua\nbigrm-2\n\u001b\u001b\u001b\u0006\u001b\u001b\u001b"
     }

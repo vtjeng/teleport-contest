@@ -5,6 +5,8 @@
     {
       "seed": 43050614,
       "datetime": "20541021141800",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/vault.c/guard-settlement-hostileOutside/.nethackrc",
       "nethackrc": "OPTIONS=name:VaultWarning,role:Wizard,race:human,gender:female,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,!acoustics\n",
       "moves": " #wizlevelport\n8\n#wizwish\nwand of teleportation\nzn.  llllllllllllllllllllllllllllllllllllllll. ........zn.  ..................... VaultWarning\n,........   zn.  hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh.   #quit\nyn "
     }

@@ -5,6 +5,8 @@
     {
       "seed": 18233001,
       "datetime": "20440905121314",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/hack.c/oracle-subroom-wizard/.nethackrc",
       "nethackrc": "OPTIONS=name:OracleProbe,role:Wizard,race:human,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "        #wizlevelport\nOracle\n        \u0014        hhhhhhhhhhhhhhhhhhjjj.        "
     }

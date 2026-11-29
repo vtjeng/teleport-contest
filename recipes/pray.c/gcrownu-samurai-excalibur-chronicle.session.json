@@ -4,6 +4,8 @@
     {
       "seed": 7719340,
       "datetime": "20410605071500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/pray.c/gcrownu-samurai-excalibur-chronicle/.nethackrc",
       "nethackrc": "OPTIONS=name:Takeo,role:Samurai,race:human,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!acoustics,!tips,!debug_mongen,pettype:none,!autopickup\n",
       "moves": " #levelchange\n14\n\u001b\u0017long sword\nwf\u0017lawful altar\n\u00175 mastodon corpses\n #offer\ny #offer\ny #offer\ny n #offer\ny n #offer\ny n\u0016?\n>y \u001b\u0014hhhhhhhk.#chat\nb  y \u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001b#pray\ny n    :#chronicle\n \u001b"
     }

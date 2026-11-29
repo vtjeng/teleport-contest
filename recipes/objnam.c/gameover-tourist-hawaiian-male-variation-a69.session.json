@@ -5,6 +5,8 @@
     {
       "seed": 74011932,
       "datetime": "20430712124500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/objnam.c/gameover-tourist-hawaiian-male-variation-a69/.nethackrc",
       "nethackrc": "OPTIONS=name:MotifA69B,role:Tourist,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!acoustics,!autopickup\n",
       "moves": " .\u0017scroll of stinking cloud\nrm    .   yy"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 17050071,
       "datetime": "20581115113000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/wizcmds.c/wizard-telekinesis-newt/.nethackrc",
       "nethackrc": "OPTIONS=name:Witness170newt,role:Priest,race:human,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": "  \u0007peaceful newt\n#wiztelekinesis\n  m.l\u001b "
     }

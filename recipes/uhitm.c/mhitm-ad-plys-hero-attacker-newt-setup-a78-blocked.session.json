@@ -5,6 +5,8 @@
     {
       "seed": 8806622,
       "datetime": "20311014101010",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/mhitm-ad-plys-hero-attacker-newt-setup-a78-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:PlysNewt,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!acoustics,!safe_wait\n",
       "moves": "da#polyself\nghoul\n #wizgenesis\nhostile newt\n "
     }

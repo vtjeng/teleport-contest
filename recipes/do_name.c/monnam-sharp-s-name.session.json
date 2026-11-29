@@ -5,6 +5,8 @@
     {
       "seed": 8162034,
       "datetime": "20410923171500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/do_name.c/monnam-sharp-s-name/.nethackrc",
       "nethackrc": "OPTIONS=name:Oda,role:Samurai,race:human,gender:male,align:lawful,!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
       "moves": "#name\nmm.Ãob\n#chat\nj"
     }

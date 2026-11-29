@@ -5,6 +5,8 @@
     {
       "seed": 7310442,
       "datetime": "20460314101500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/shk.c/shop-bill-listing-and-dig-with-keeper-away/.nethackrc",
       "nethackrc": "OPTIONS=name:Shopper,role:Knight,race:human,gender:male,align:lawful,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
       "moves": " \u0016?\n>w  I\u001b,  aiIx\n \u0017wand of teleportation\n \u0017pick-axe\n \u000740 yellow mold\nzjbI\u001bak >   "
     }

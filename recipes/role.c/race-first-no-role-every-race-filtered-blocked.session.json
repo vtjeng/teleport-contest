@@ -5,6 +5,8 @@
     {
       "seed": 83317240,
       "datetime": "20350617081522",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/role.c/race-first-no-role-every-race-filtered-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:Eadgyth\nOPTIONS=!tutorial,!autopickup,!legacy\n",
       "moves": "n~HEDGO\n/\n\n\n\nyhjkl"
     }

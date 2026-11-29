@@ -5,6 +5,8 @@
     {
       "seed": 11870421,
       "datetime": "20330311094500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/mhitm-ad-were-werebane-hero-defender-probe-b82/.nethackrc",
       "nethackrc": "OPTIONS=name:WerebaneProbe,role:Wizard,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": "#levelchange\n10\n        \u0017Werebane\ni"
     }

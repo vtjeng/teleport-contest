@@ -4,6 +4,8 @@
   "segments": [{
     "seed": 6821437,
     "datetime": "20390318162741",
+    "tzOffset": 240,
+    "configfile_path": "/tmp/nhrc/recipes/uhitm.c/mhitm-ad-were-monmove-conflict-newt-wererat-b82/.nethackrc",
     "nethackrc": "OPTIONS=name:B82ConflictLycan,role:Wizard,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!safe_wait\n",
     "moves": " #wizintrinsic\na>>h\n #wizgenesis\nhostile newt\n#wizgenesis\nhostile rat wererat\n."
   }]

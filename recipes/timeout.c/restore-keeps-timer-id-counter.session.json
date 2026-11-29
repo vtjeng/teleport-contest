@@ -5,12 +5,16 @@
     {
       "seed": 40912877,
       "datetime": "20460515143000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/timeout.c/restore-keeps-timer-id-counter/.nethackrc",
       "nethackrc": "OPTIONS=name:TimerSave,role:Priest,race:dwarf,gender:female,align:lawful,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup\n",
       "moves": "#wizwish\nnewt corpse\n#wizwish\njackal corpse\nSy"
     },
     {
       "seed": 40912878,
       "datetime": "20460515150000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/timeout.c/restore-keeps-timer-id-counter/.nethackrc",
       "nethackrc": "OPTIONS=name:TimerSave,role:Priest,race:dwarf,gender:female,align:lawful,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup\n",
       "moves": "\nn#wizwish\nkobold corpse\n#timeout\n"
     }

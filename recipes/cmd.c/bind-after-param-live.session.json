@@ -6,6 +6,8 @@
     {
       "seed": 30917751,
       "datetime": "20270625120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/bind-after-param-live/.nethackrc",
       "nethackrc": "OPTIONS=name:Rhea,role:Caveman,race:dwarf,gender:female,align:lawful,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "#optionsfull\n      h\na{:toggle:\nautopickup\n\u001ba}:pray:\n\u001b\u001b{}\u001b"
     }

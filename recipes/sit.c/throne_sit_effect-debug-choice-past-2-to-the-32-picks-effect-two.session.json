@@ -5,6 +5,8 @@
   {
    "seed": 8822015,
    "datetime": "20450721093000",
+   "tzOffset": 240,
+   "configfile_path": "/tmp/nhrc/recipes/sit.c/throne_sit_effect-debug-choice-past-2-to-the-32-picks-effect-two/.nethackrc",
    "nethackrc": "OPTIONS=name:Regent,role:Barbarian,race:human,gender:male,align:neutral\nOPTIONS=playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup\n",
    "moves": "l\u0017throne\n#sit\n 4294967298\n "
   }

@@ -5,6 +5,8 @@
     {
       "seed": 92671001,
       "datetime": "20780113140500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/dig.c/burial-organic-expiry-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:BurialProof,role:Archeologist,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": " dd#wizbury\n#wizbury\n.............................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................."
     }

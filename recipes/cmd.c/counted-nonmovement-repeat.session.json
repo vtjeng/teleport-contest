@@ -4,6 +4,8 @@
     {
       "seed": 50263,
       "datetime": "20280611071530",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/counted-nonmovement-repeat/.nethackrc",
       "nethackrc": "OPTIONS=name:Counter,role:Samurai,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!splash_screen,!tutorial,pettype:none,time\n",
       "moves": " 12)3x 3\u0004l l l l"
     }

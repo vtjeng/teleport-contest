@@ -5,6 +5,8 @@
     {
       "seed": 18133001,
       "datetime": "20430715131021",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/potion.c/pool-dip-towel-barbarian/.nethackrc",
       "nethackrc": "OPTIONS=name:PoolDipProbe,role:Barbarian,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "        \u0017uncursed towel\n        #polyself\ngiant eel\n        \u0017pool\n        #dip\ney                 i        "
     }

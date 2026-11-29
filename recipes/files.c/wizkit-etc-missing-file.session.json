@@ -5,6 +5,8 @@
     {
       "seed": 61120419,
       "datetime": "20330213091500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/files.c/wizkit-etc-missing-file/.nethackrc",
       "nethackrc": "OPTIONS=name:Etckit,role:Tourist,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\nWIZKIT=/etc/quillkit\n",
       "moves": "    i  "
     }

@@ -5,6 +5,8 @@
     {
       "seed": 91628503,
       "datetime": "20461112145103",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/mkobj.c/hornoplenty-applied-c50/.nethackrc",
       "nethackrc": "OPTIONS=name:C50AppliedHorn,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!acoustics,!autopickup\n",
       "moves": "  #wizwish\nuncursed horn of plenty\nao"
     }

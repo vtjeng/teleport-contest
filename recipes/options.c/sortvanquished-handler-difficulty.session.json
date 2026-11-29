@@ -5,6 +5,8 @@
     {
       "seed": 55910273,
       "datetime": "20600901063359",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/sortvanquished-handler-difficulty/.nethackrc",
       "nethackrc": "OPTIONS=name:Carter,role:Archeologist,race:human,gender:male,align:neutral,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": " #optionsfull\n:sortvanquished\n\nd#optionsfull\n:sortvanquished\n\n\n"
     }

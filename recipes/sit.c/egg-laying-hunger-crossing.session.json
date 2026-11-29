@@ -5,6 +5,8 @@
     {
       "seed": 15840222,
       "datetime": "20521018123000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/sit.c/egg-laying-hunger-crossing/.nethackrc",
       "nethackrc": "OPTIONS=name:EggNutrition,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "  #polyself\nred dragon\n   l#sit\n  ,  #sit\n  ,  #sit\n  ,  #sit\n  ,  #sit\n  ,  #sit\n  ,  #sit\n  ,  #sit\n  ,  #sit\n  ,  #sit\n  ,  #sit\n  ,  #sit\n  ,  "
     }

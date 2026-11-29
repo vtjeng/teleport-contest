@@ -5,6 +5,8 @@
   {
    "seed": 5517029,
    "datetime": "20261207113000",
+   "tzOffset": 300,
+   "configfile_path": "/tmp/nhrc/recipes/topl.c/prevmsg-answered-yn-wraps-at-edge/.nethackrc",
    "nethackrc": "OPTIONS=name:Probe,role:Monk,race:human,gender:female,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
    "moves": "\u00171 lembas wafer named abcdefghijklmnopqrstuvwxy\n  dkeq\u0010  "
   }

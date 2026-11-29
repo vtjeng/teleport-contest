@@ -5,6 +5,8 @@
     {
       "seed": 64100321,
       "datetime": "20321214103000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/a83-fire-trap-on-cold-ray-iced-moat-recursion-water-walking-ice-melt-cfirst/.nethackrc",
       "nethackrc": "OPTIONS=name:A83FireTrapIce,role:Wizard,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!acoustics\nOPTIONS=pettype:none,time\n",
       "moves": "#wizintrinsic\n>h\n \u0017moat\nh\u0017wand of cold\nzoll#wizintrinsic\n>2500i\n \u0017fire trap\nlh "
     }

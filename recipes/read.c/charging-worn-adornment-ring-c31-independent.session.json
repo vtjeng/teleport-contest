@@ -5,6 +5,8 @@
     {
       "seed": 73190547,
       "datetime": "20380719142306",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/read.c/charging-worn-adornment-ring-c31-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:RingChargeC31,role:Wizard,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen\n",
       "moves": "\u0017uncursed ring of adornment\nPnl\u0017blessed scroll of charging\nroc n"
     }

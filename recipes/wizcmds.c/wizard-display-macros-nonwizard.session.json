@@ -5,6 +5,8 @@
     {
       "seed": 16740053,
       "datetime": "20561023140000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wizcmds.c/wizard-display-macros-nonwizard/.nethackrc",
       "nethackrc": "OPTIONS=name:Macros16740053,role:Tourist,race:human,gender:male,align:neutral,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": "  .#wizdispmacros\n   "
     }

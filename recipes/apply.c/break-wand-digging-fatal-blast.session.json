@@ -4,6 +4,8 @@
     {
       "seed": 44206,
       "datetime": "20330727101500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/apply.c/break-wand-digging-fatal-blast/.nethackrc",
       "nethackrc": "OPTIONS=name:Quill,role:Tourist,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": " \u0017wand of digging\namy  y qn"
     }

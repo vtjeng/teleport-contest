@@ -5,6 +5,8 @@
     {
       "seed": 15533029,
       "datetime": "20541107213243",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/pager.c/command-description-altmeta/.nethackrc",
       "nethackrc": "OPTIONS=name:Lex,role:Barbarian,race:human,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics,altmeta\n",
       "moves": ".& \u001bq   &\u001b\u001b    ."
     }

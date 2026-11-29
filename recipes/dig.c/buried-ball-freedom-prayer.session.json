@@ -5,6 +5,8 @@
     {
       "seed": 1430806,
       "datetime": "20531118094713",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/dig.c/buried-ball-freedom-prayer/.nethackrc",
       "nethackrc": "OPTIONS=name:PrayerFreeBall,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": "  \u0017uncursed wand of death\n\u0007hostile hobgoblin\n  zey    \u0017blessed luckstone\n\u0017neutral altar\n\u0017uncursed scroll of punishment\nrg     #wizbury\n  #pray\ny y          #pray\ny y           #pray\ny y           #pray\ny y           "
     }

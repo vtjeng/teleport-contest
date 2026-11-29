@@ -4,6 +4,8 @@
     {
       "seed": 914002,
       "datetime": "20301225112233",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/potion.c/fruit-juice-quaff-seed914002/.nethackrc",
       "nethackrc": "OPTIONS=name:FruitPort,role:Wizard,race:gnome,gender:female,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!autopickup,!acoustics\n",
       "moves": " \u0017uncursed potion of fruit juice\nqo"
     }

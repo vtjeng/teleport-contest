@@ -5,6 +5,8 @@
     {
       "seed": 6630026,
       "datetime": "20380311090000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/pickup.c/engulfed-pickup-worn-amulet-refused/.nethackrc",
       "nethackrc": "OPTIONS=name:Boomer,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time,!tips,monpolycontrol\n",
       "moves": "\u0017uncursed amulet of life saving\n\u0017wand of polymorph\n\u0017ring of conflict\n\u0007tame djinni\ndehhh\u001bmsmsmsmsmsmsmsmsmsmsmsmsmsdbll msmsmsmsmsmsmsmsmsmszfhfog cloud\nPgrmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsms ,abc\n  ,a\n"
     }

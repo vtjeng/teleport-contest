@@ -5,6 +5,8 @@
     {
       "seed": 4471902,
       "datetime": "20360723201000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/zap.c/bounced-ray-kills-hero/.nethackrc",
       "nethackrc": "OPTIONS=name:Bouncer,role:Tourist,race:human,gender:male,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
       "moves": "  #wizwish\nwand of fire\nzoh   yq        "
     }

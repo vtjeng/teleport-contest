@@ -5,6 +5,8 @@
     {
       "seed": 72319,
       "datetime": "20420822193000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/camera-flash-reveals-door-mimic/.nethackrc",
       "nethackrc": "OPTIONS=name:Mabel,role:Tourist,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!tips\nOPTIONS=playmode:debug,pettype:none\n",
       "moves": "\u001blll8\u0007small mimic\n    all  "
     }

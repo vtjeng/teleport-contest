@@ -4,6 +4,8 @@
     {
       "seed": 61523,
       "datetime": "20190302201500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/posixregex.c/msgtype-unbounded-repeat-backref/.nethackrc",
       "nethackrc": "OPTIONS=name:Tove,role:Valkyrie,race:dwarf,gender:female,align:lawful,pettype:none,!legacy,!tutorial,!splash_screen\nMSGTYPE=hide \"( +a?){2,}\\1*\"\n",
       "moves": ":s:"
     }

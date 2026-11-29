@@ -4,6 +4,8 @@
     {
       "seed": 84402117,
       "datetime": "20470309081500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/explode.c/explode-flaming-sphere-burns-straw-golem-orb-of-fate/.nethackrc",
       "nethackrc": "OPTIONS=name:Fatebearer,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,time\n",
       "moves": "\u0017the Orb of Fate\n #polyself\nmastodon\n \u0007hostile straw golem\n\u0007hostile flaming sphere\nmsms  \u0007hostile flaming sphere\nmsms   "
     }

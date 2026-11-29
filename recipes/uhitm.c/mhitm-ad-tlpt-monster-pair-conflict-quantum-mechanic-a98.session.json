@@ -5,6 +5,8 @@
     {
       "seed": 93281765,
       "datetime": "20390114143217",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/mhitm-ad-tlpt-monster-pair-conflict-quantum-mechanic-a98/.nethackrc",
       "nethackrc": "OPTIONS=name:A98QMPair,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!autopickup,!acoustics,!safe_wait\n",
       "moves": " #levelchange\n30\n                             #wizintrinsic\na>>h\n #wizgenesis\nhostile quantum mechanic\n #wizgenesis\nhostile quantum mechanic\n . . . . . . . ."
     }

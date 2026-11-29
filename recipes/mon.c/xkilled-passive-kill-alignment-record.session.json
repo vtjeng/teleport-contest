@@ -5,6 +5,8 @@
     {
       "seed": 3318207,
       "datetime": "20490722091500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mon.c/xkilled-passive-kill-alignment-record/.nethackrc",
       "nethackrc": "OPTIONS=name:Tamsin,role:Tourist,race:human,gender:female,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
       "moves": " #polyself\nblue jelly\n    \u0007kobold\n  20s     20s     \u0018      "
     }

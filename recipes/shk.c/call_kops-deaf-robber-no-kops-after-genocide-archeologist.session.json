@@ -5,6 +5,8 @@
     {
       "seed": 8810148,
       "datetime": "20410214120000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/shk.c/call_kops-deaf-robber-no-kops-after-genocide-archeologist/.nethackrc",
       "nethackrc": "OPTIONS=name:Ari,role:Archeologist,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none",
       "moves": "\u00163\n  \u0017blessed scroll of genocide\n ri K\n \u0017leather drum\naj, \u0014 \nlllk.  "
     }

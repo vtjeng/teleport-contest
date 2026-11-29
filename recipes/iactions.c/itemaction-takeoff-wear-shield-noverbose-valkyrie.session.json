@@ -4,6 +4,8 @@
     {
       "seed": 11873,
       "datetime": "20290620100000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/iactions.c/itemaction-takeoff-wear-shield-noverbose-valkyrie/.nethackrc",
       "nethackrc": "OPTIONS=name:Sigrun,role:Valkyrie,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!verbose\n",
       "moves": "icTicWib-iaw\u001b"
     }

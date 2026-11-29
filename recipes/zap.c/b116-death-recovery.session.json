@@ -5,6 +5,8 @@
     {
       "seed": 1160611,
       "datetime": "20000711120509",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/zap.c/b116-death-recovery/.nethackrc",
       "nethackrc": "OPTIONS=name:RayRecovery,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!acoustics,!autopickup\n",
       "moves": "\u0017wand of death\nze> n.     "
     }

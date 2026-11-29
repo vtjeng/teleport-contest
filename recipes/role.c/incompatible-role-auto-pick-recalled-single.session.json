@@ -5,6 +5,8 @@
     {
       "seed": 61207,
       "datetime": "20270419183000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/role.c/incompatible-role-auto-pick-recalled-single/.nethackrc",
       "nethackrc": "OPTIONS=name:Brix,race:elf,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "a\u0010\u0010\u0010\u0010\u001b"
     }

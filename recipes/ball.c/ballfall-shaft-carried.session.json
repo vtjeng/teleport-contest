@@ -5,6 +5,8 @@
     {
       "seed": 1432805,
       "datetime": "20551204112213",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/ball.c/ballfall-shaft-carried/.nethackrc",
       "nethackrc": "OPTIONS=name:Ball1432805,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": " l\u0017uncursed scroll of punishment\nre    ,a\n     \u0017uncursed wand of digging\nzg>          ."
     }

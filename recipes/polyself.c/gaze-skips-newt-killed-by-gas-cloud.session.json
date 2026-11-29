@@ -5,6 +5,8 @@
     {
       "seed": 5517203,
       "datetime": "20380911101500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/polyself.c/gaze-skips-newt-killed-by-gas-cloud/.nethackrc",
       "nethackrc": "OPTIONS=name:Gazer,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time,!tips\n",
       "moves": "\u00172 blessed potions of gain energy\n\u0017cursed scroll of stinking cloud\n\u0017blessed potion of speed\nqeqedadbdd#polyself\npyrolisk\n   qg  \u0007sleeping newt\nkkhrf  m.#monster\n "
     }

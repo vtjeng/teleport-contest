@@ -5,6 +5,8 @@
     {
       "seed": 9081123,
       "datetime": "20330411183000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/cfgfiles.c/config-error-long-utf8-line-col80-split/.nethackrc",
       "nethackrc": "OPTIONS=name:Ilka,role:Healer,race:gnome,gender:female,align:neutral,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\nOPTIONS=fruit:xőőőőőőőőőőőőőőőőőőőőőőőőőőőőőőőőőőőőőőőő,nosuchoptionhere\nOPTIONS=boguséé:1\n",
       "moves": "\n s\u001b"
     }

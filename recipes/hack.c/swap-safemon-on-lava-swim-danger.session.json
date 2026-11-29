@@ -5,6 +5,8 @@
     {
       "seed": 3101,
       "datetime": "20350623111500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/hack.c/swap-safemon-on-lava-swim-danger/.nethackrc",
       "nethackrc": "OPTIONS=name:Tamsin,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
       "moves": "\u0017blessed ring of levitation\nPer \u0017lava\n lRe \u0007peaceful salamander\nh..h"
     }

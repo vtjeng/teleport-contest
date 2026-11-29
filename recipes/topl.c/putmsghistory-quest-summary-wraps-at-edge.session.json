@@ -5,6 +5,8 @@
   {
    "seed": 7720413,
    "datetime": "20280304154500",
+   "tzOffset": 300,
+   "configfile_path": "/tmp/nhrc/recipes/topl.c/putmsghistory-quest-summary-wraps-at-edge/.nethackrc",
    "nethackrc": "OPTIONS=name:Seeker,role:Valkyrie,race:human,gender:female,align:lawful,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
    "moves": " \u0016?\n>y  \u0010\u0010\u0010\u0010"
   }

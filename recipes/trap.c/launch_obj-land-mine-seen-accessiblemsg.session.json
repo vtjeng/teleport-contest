@@ -4,6 +4,8 @@
     {
       "seed": 91823,
       "datetime": "20381104120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/launch_obj-land-mine-seen-accessiblemsg/.nethackrc",
       "nethackrc": "OPTIONS=name:Tumbler,role:Archeologist,race:gnome,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!acoustics,!tips,pettype:none,!autopickup,accessiblemsg\n",
       "moves": " hh\u0017rolling boulder trap\nh\u0017land mine\najl  : \u001b"
     }

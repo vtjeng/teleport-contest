@@ -5,6 +5,8 @@
     {
       "seed": 117261219,
       "datetime": "21030506101000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/do.c/c117-mounted-leg-expiry-variation/.nethackrc",
       "nethackrc": "OPTIONS=name:LegRider,role:Knight,race:human,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!acoustics,!debug_mongen\n",
       "moves": " #ride\nj #wizintrinsic\n1m\n #ride\n   ."
     }

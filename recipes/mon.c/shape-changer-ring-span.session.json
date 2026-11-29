@@ -5,6 +5,8 @@
     {
       "seed": 7770042,
       "datetime": "20261029100000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mon.c/shape-changer-ring-span/.nethackrc",
       "nethackrc": "OPTIONS=name:ShapeRing,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=playmode:debug,pettype:none,!acoustics,!legacy,!tutorial,!splash_screen\n",
       "moves": "  #wizwish\nring of protection from shape shifters\nPeTeq"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 30417765,
       "datetime": "20590927211500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/files.c/wizkit-playground-not-directory/.nethackrc",
       "nethackrc": "OPTIONS=name:Rumorkit,role:Healer,race:gnome,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\nWIZKIT=rumors/kit\n",
       "moves": "    i  "
     }

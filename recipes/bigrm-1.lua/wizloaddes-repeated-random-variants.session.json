@@ -5,6 +5,8 @@
     {
       "seed": 2215408,
       "datetime": "20390117120000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/bigrm-1.lua/wizloaddes-repeated-random-variants/.nethackrc",
       "nethackrc": "OPTIONS=name:Mason,role:Archeologist,race:dwarf,gender:female,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "\u001b\u001b#wizloaddes\nbigrm-1\n\u001b\u001b\u001b#wizloaddes\nbigrm-1\n\u001b\u001b\u001b#wizloaddes\nbigrm-1\n\u001b\u001b\u001b#wizloaddes\nbigrm-1\n\u001b\u001b\u001b#wizloaddes\nbigrm-1\n\u001b\u001b\u001b#wizloaddes\nbigrm-1\n\u001b\u001b\u001b#wizloaddes\nbigrm-1\n\u001b\u001b\u001b#wizloaddes\nbigrm-1\n\u001b\u001b\u001b#wizloaddes\nbigrm-1\n\u001b\u001b\u001b#wizloaddes\nbigrm-1\n\u001b\u001b\u001b#wizloaddes\nbigrm-1\n\u001b\u001b\u001b#wizloaddes\nbigrm-1\n\u001b\u001b\u001b"
     }

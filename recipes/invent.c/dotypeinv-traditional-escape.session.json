@@ -5,6 +5,8 @@
     {
       "seed": 6614093,
       "datetime": "20410927164500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/invent.c/dotypeinv-traditional-escape/.nethackrc",
       "nethackrc": "OPTIONS=name:Tobble,role:Archeologist,race:gnome,gender:male,align:neutral,menustyle:traditional,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
       "moves": " I\u001bsI\u001bs"
     }

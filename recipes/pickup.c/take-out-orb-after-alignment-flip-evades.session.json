@@ -4,6 +4,8 @@
     {
       "seed": 8812045,
       "datetime": "20391130164455",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/pickup.c/take-out-orb-after-alignment-flip-evades/.nethackrc",
       "nethackrc": "OPTIONS=name:Sigrun,role:Valkyrie,race:human,gender:female,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!tips\n",
       "moves": "\u001b#levelchange\n14\n\u001b\u001b\u0017The Orb of Detection\n\n\n\u0017sack\n\n\u0017helm of opposite alignment\n\nafse\n\nWg\n\n\nafoa\n\n\n\n"
     }

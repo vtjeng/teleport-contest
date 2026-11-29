@@ -5,6 +5,8 @@
     {
       "seed": 4402917,
       "datetime": "20340522144010",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/blind-look-after-travel/.nethackrc",
       "nethackrc": "OPTIONS=name:Feeler,role:Samurai,race:human,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!tips,time\n",
       "moves": "#wizwish\nblindfold\n_hhh.Pf: : "
     }

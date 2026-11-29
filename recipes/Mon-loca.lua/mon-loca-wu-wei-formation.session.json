@@ -5,6 +5,8 @@
     {
       "seed": 6630417,
       "datetime": "20330305101722",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/Mon-loca.lua/mon-loca-wu-wei-formation/.nethackrc",
       "nethackrc": "OPTIONS=name:MonLocaForm,role:Monk,race:human,gender:female,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "  #wizloaddes\nMon-loca.lua\n "
     }

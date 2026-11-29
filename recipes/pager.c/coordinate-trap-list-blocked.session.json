@@ -5,6 +5,8 @@
     {
       "seed": 17632014,
       "datetime": "20510818122334",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/pager.c/coordinate-trap-list-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:ListOutside,role:Barbarian,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics,whatis_coord:full compass\n",
       "moves": "./t."
     }

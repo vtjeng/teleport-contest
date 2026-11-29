@@ -5,6 +5,8 @@
     {
       "seed": 8813687,
       "datetime": "20370118193000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/detect.c/gold-detect-stale-memory-gold-underfoot/.nethackrc",
       "nethackrc": "OPTIONS=name:Thessaly,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,suppress_alert:3.7.0,!tips\n",
       "moves": " \u0006\u0014Lllkkkk.,\u0014HHhhhhhhhjj.,\u0017cursed scroll of gold detection\nro \u001b\u001bd$\u0017uncursed scroll of gold detection\nrp "
     }

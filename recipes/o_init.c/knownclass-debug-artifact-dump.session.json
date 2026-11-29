@@ -5,6 +5,8 @@
     {
       "seed": 5530917,
       "datetime": "20310214093000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/o_init.c/knownclass-debug-artifact-dump/.nethackrc",
       "nethackrc": "OPTIONS=name:Wren,role:Archeologist,race:dwarf,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,menustyle:traditional,pettype:none\nOPTIONS=playmode:debug\n",
       "moves": "\u001b`ay      \u001bs"
     }

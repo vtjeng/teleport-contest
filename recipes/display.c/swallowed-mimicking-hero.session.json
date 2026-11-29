@@ -5,6 +5,8 @@
     {
       "seed": 640219,
       "datetime": "20261115134500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/display.c/swallowed-mimicking-hero/.nethackrc",
       "nethackrc": "OPTIONS=name:Mimi,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup\nOPTIONS=pettype:none,!acoustics,playmode:debug\n",
       "moves": "\u0017potion of hallucination\n\u0017blessed tin of small mimic meat\n\u0017amulet of magical breathing\nPgqe\u0007hostile fog cloud\nmsmsmsmsmsms ef  y    "
     }

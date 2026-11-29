@@ -5,6 +5,8 @@
     {
       "seed": 60381248,
       "datetime": "20380917104500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dokick.c/kick-dumb-levitating-open-space-hurtle-b64-gate-variation-corrected/.nethackrc",
       "nethackrc": "OPTIONS=name:LevitateKickVarB64,role:Wizard,race:human,gender=female,align=neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!tips\n",
       "moves": "#wizwish\npotion of levitation\nqohhhhhh\u0004l"
     }

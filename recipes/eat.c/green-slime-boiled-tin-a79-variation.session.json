@@ -4,6 +4,8 @@
     {
       "seed": 89057021,
       "datetime": "20261002150000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/eat.c/green-slime-boiled-tin-a79-variation/.nethackrc",
       "nethackrc": "OPTIONS=name:GreenTinBoilA79,role:Wizard,race:human,gender:female,align:chaotic,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none\n",
       "moves": " #wizintrinsic\ng\n \u0017tin of boiled green slime meat\nee y"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 810141,
       "datetime": "20450910123456",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/lava-effects-water-walking-continuation-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:LavaWalker,role:Wizard,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none\n",
       "moves": " #levelchange\n20\n                    \u0016?\nl .#wizintrinsic\n>h\n mb ."
     }

@@ -5,6 +5,8 @@
     {
       "seed": 15940011,
       "datetime": "20520711113000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wizcmds.c/wizard-vision-ordinary/.nethackrc",
       "nethackrc": "OPTIONS=name:Vision15940011,role:Barbarian,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "  .#vision\n .#vision\n "
     }

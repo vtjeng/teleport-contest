@@ -5,6 +5,8 @@
     {
       "seed": 5590213,
       "datetime": "20420122193000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/apply.c/fatal-broken-wand-explosion/.nethackrc",
       "nethackrc": "OPTIONS=name:Tamsin,role:Tourist,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!tips,time,pettype:none\n",
       "moves": " \u0017wand of fire\namy     y qy"
     }

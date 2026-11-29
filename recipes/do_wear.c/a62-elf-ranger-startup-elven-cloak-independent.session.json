@@ -4,6 +4,8 @@
   "segments": [{
     "seed": 7310201,
     "datetime": "20370811121415",
+    "tzOffset": 240,
+    "configfile_path": "/tmp/nhrc/recipes/do_wear.c/a62-elf-ranger-startup-elven-cloak-independent/.nethackrc",
     "nethackrc": "OPTIONS=name:StartCloak,role:Ranger,race:elf,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup\nOPTIONS=pettype:none,!acoustics,time\n",
     "moves": "."
   }]

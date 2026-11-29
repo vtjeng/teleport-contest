@@ -5,6 +5,8 @@
     {
       "seed": 18333003,
       "datetime": "20591009173526",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dothrow.c/upward-petrifier-helmet-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:UpwardDrop,role:Barbarian,race:human,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": ".\u0017uncursed leather gloves\nWe   \u0017uncursed helmet\nWf   \u0017cockatrice corpse\ntg<   n  ."
     }

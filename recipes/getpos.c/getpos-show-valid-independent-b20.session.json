@@ -4,6 +4,8 @@
     {
       "seed": 613907,
       "datetime": "20390127140622",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/getpos.c/getpos-show-valid-independent-b20/.nethackrc",
       "nethackrc": "OPTIONS=name:ValidProbe,role:Valkyrie,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none\n",
       "moves": " \u0014  $."
     }

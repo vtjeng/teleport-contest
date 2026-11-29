@@ -5,6 +5,8 @@
     {
       "seed": 5520417,
       "datetime": "20310322201000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/end.c/done-lifesaved-genocide-own-race/.nethackrc",
       "nethackrc": "OPTIONS=playmode:debug,name:Mortal,role:Archeologist,race:dwarf,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,time\n",
       "moves": "\u0017blessed amulet of life saving\n\u0017uncursed scroll of genocide\n Pirj dwarf\n   n"
     }

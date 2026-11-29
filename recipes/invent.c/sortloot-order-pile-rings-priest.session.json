@@ -6,6 +6,8 @@
     {
       "seed": 62030,
       "datetime": "20300608120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/invent.c/sortloot-order-pile-rings-priest/.nethackrc",
       "nethackrc": "OPTIONS=name:Anselm,role:Priest,race:human,gender:male,align:lawful,playmode:debug\nOPTIONS=!autopickup,!legacy,!tutorial\nOPTIONS=disclose:-i -a -v -g -c -o\nOPTIONS=suppress_alert:3.4.3\nOPTIONS=symset:DECgraphics\n",
       "moves": "\u0017blindfold\nPi\u0017ring of conflict\n\u0017ring of free action\n\u0017ring of slow digestion\n\u0017ring of warning\n\u0017ring of stealth\ndjdkdldmdndeR,\u001b\\ "
     }

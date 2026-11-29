@@ -5,6 +5,8 @@
     {
       "seed": 90417,
       "datetime": "20310922201000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/botl.c/hd-after-tutorial-showexp-three-lines/.nethackrc",
       "nethackrc": "OPTIONS=name:Ysolde,role:Wizard,race:elf,gender:female,align:chaotic\nOPTIONS=playmode:debug,!legacy,!splash_screen,pettype:none,!autopickup,showexp,statuslines:3\n",
       "moves": " y     #polyself\nhill orc\n\u001b\u001bs#quit\ny  ss#polyself\nelf\n\u001b\u001bss"
     }

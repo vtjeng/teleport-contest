@@ -5,6 +5,8 @@
     {
       "seed": 118261303,
       "datetime": "21090810101000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mon.c/c118-genocide-class-live-newt/.nethackrc",
       "nethackrc": "OPTIONS=name:GenocideSweep,role:Wizard,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen,!safe_wait\n",
       "moves": " #wizgenesis\nhostile newt\n\u0017blessed scroll of genocide\nrn  :\n   "
     }

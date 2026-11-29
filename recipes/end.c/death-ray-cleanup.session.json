@@ -4,6 +4,8 @@
     {
       "seed": 7831000,
       "datetime": "20340922101500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/end.c/death-ray-cleanup/.nethackrc",
       "nethackrc": "OPTIONS=name:CleanupFresh,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,!autopickup\n",
       "moves": ".\u0017wand of death\nze.  y"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 5520963,
       "datetime": "20361111214500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/bigrm-5.lua/wizloaddes-repeated-random-variants/.nethackrc",
       "nethackrc": "OPTIONS=name:Paver,role:Tourist,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "\u001b\u001b#wizloaddes\nbigrm-5\n\u001b\u001b\u001b#wizloaddes\nbigrm-5\n\u001b\u001b\u001b#wizloaddes\nbigrm-5\n\u001b\u001b\u001b#wizloaddes\nbigrm-5\n\u001b\u001b\u001b#wizloaddes\nbigrm-5\n\u001b\u001b\u001b#wizloaddes\nbigrm-5\n\u001b\u001b\u001b#wizloaddes\nbigrm-5\n\u001b\u001b\u001b#wizloaddes\nbigrm-5\n\u001b\u001b\u001b#wizloaddes\nbigrm-5\n\u001b\u001b\u001b#wizloaddes\nbigrm-5\n\u001b\u001b\u001b#wizloaddes\nbigrm-5\n\u001b\u001b\u001b#wizloaddes\nbigrm-5\n\u001b\u001b\u001b"
     }

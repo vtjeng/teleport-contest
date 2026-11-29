@@ -5,6 +5,8 @@
     {
       "seed": 994271003,
       "datetime": "20341108142600",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/potion.c/make-stunned-clear-valkyrie-a80-slot-observed/.nethackrc",
       "nethackrc": "OPTIONS=name:A80ValkyrieCure,role:Valkyrie,race:human,gender:female,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": "#wizintrinsic\nf\n \u0017blessed unicorn horn\nae"
     }

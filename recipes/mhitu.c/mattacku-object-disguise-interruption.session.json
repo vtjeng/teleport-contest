@@ -5,6 +5,8 @@
     {
       "seed": 1483024,
       "datetime": "20930819151617",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mhitu.c/mattacku-object-disguise-interruption/.nethackrc",
       "nethackrc": "OPTIONS=name:HiddenCallers,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips,!verbose,!acoustics,!autopickup,!debug_mongen,pettype:none\n",
       "moves": "\u0017uncursed blindfold\nae\u0007sleeping sewer rat\n\u0017blessed tin of large mimic meat\nef  y    m. m. m. m. m. m. m."
     }

@@ -5,6 +5,8 @@
     {
       "seed": 16408013,
       "datetime": "20410318130529",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/invent.c/probing-alternate-name-shortening-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:LongContainer,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "    \u0017uncursed wand of probing\n\u0017trapped unlocked large box named LongContainerLongContainerLongContainerLongContainer\ndfze>            "
     }

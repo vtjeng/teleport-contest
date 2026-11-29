@@ -5,6 +5,8 @@
     {
       "seed": 70831057,
       "datetime": "20590918112943",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/Tou-loca.lua/tou-loca-direct-female-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:TouLocateF,role:Tourist,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "  #wizloaddes\nTou-loca.lua\n "
     }

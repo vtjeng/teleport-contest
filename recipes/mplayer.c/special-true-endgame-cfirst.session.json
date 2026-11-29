@@ -5,6 +5,8 @@
     {
       "seed": 24100919,
       "datetime": "20461009130917",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mplayer.c/special-true-endgame-cfirst/.nethackrc",
       "nethackrc": "OPTIONS=name:FinalKnight,role:Knight,race:human,gender:male,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": ".#wizlevelport\n?\n>J     "
     }

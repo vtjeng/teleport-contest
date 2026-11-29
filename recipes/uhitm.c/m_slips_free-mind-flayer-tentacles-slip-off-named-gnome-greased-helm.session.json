@@ -5,6 +5,8 @@
     {
       "seed": 5120934,
       "datetime": "20410908141200",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/m_slips_free-mind-flayer-tentacles-slip-off-named-gnome-greased-helm/.nethackrc",
       "nethackrc": "OPTIONS=name:Sigrun,role:Valkyrie,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time",
       "moves": " \u0017greased orcish helm\n\u001b\u0007tame gnome\n\u001bdejlssssssss#name\nm\n\ny.Boris\n#polyself\nmind flayer\n\u001bFy\u001b"
     }

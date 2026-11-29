@@ -5,6 +5,8 @@
     {
       "seed": 82946317,
       "datetime": "20261003172500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/eat.c/a83-breathless-acid-brown-pudding-vomit-corrected-cfirst/.nethackrc",
       "nethackrc": "OPTIONS=name:A83VomitPudding,role:Monk,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": "#polyself\nbrown pudding\n \u0017ice\n\u0017food ration\n\u0017food ration\ne? k e k y"
     }

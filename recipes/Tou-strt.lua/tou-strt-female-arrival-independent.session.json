@@ -5,6 +5,8 @@
     {
       "seed": 72014532,
       "datetime": "20560719141327",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/Tou-strt.lua/tou-strt-female-arrival-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:Toufemale,role:Tourist,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "  #wizlevelport\n?\n>y    #wizmap\n    "
     }

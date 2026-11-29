@@ -4,6 +4,8 @@
     {
       "seed": 77032,
       "datetime": "20480203184512",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/engrave.c/drawbridge-up-ice-frost-77032/.nethackrc",
       "nethackrc": "OPTIONS=name:Frostwriter,role:Valkyrie,race:human,gender:female,align:lawful,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,!acoustics\n",
       "moves": " \u0016?\nj\u0014  lllllljjjjjjjj.\u0017wand of cold\nzelllll\u001bl\u001bE- Elbereth\nhl\u001b"
     }

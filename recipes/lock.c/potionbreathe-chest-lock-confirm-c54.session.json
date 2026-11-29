@@ -5,6 +5,8 @@
     {
       "seed": 8421102,
       "datetime": "20480825103841",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/lock.c/potionbreathe-chest-lock-confirm-c54/.nethackrc",
       "nethackrc": "OPTIONS=name:VaporChestLoad,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!acoustics,menustyle:traditional\n",
       "moves": " #wizwish\nmace\nwn#wizwish\nunlocked chest\ndo#wizwish\npotion of sickness\n#loot\nsp#wizwish\nskeleton key\naq.y"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 8103,
       "datetime": "20261101143000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/mthrowu.c/uruk-poisoned-arrow-hits-hero/.nethackrc",
       "nethackrc": "OPTIONS=name:Archer,role:Priest,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug\nOPTIONS=pettype:none,!autopickup,!tips\n",
       "moves": " llllllll\u0007Uruk-hai\n\u0007Uruk-hai\n\u0007Uruk-hai\n\u0007Uruk-hai\n\u0007Uruk-hai\n\u0014 <.s s s s s s s s s s s s "
     }

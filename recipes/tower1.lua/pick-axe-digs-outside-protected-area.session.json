@@ -5,6 +5,8 @@
     {
       "seed": 6620417,
       "datetime": "20520311172000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/tower1.lua/pick-axe-digs-outside-protected-area/.nethackrc",
       "nethackrc": "OPTIONS=name:Delver,role:Archeologist,race:dwarf,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": "\u001b#wizloadlua\ntower1\n\u001b\u001bae  h\u001b s\u001b"
     }

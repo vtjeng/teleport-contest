@@ -5,6 +5,8 @@
     {
       "seed": 93657220,
       "datetime": "20430907143218",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/region.c/inside-gas-cloud-peaceful-monster-independent-b36/.nethackrc",
       "nethackrc": "OPTIONS=name:CloudPeacefulB36,role:Wizard,race:orc,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none\n",
       "moves": " #wizgenesis\npeaceful troll\n\u0017scroll of stinking cloud\nro    .          ."
     }

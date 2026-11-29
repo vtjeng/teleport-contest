@@ -5,6 +5,8 @@
     {
       "seed": 711204,
       "datetime": "20320422091500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/mhitm-ad-slee-monster-pair-conflict-kobold-sleep-call-variation/.nethackrc",
       "nethackrc": "OPTIONS=name:SleepPairGnome,role:Wizard,race:gnome,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!acoustics,!safe_wait\n",
       "moves": "#wizintrinsic\na>>h\n \n#wizgenesis\nhostile kobold\n #wizgenesis\nhostile homunculus\n. . . . . . . . . . . . . . . "
     }

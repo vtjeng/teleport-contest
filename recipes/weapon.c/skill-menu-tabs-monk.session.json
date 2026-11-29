@@ -5,6 +5,8 @@
     {
       "seed": 17160082,
       "datetime": "20591216124500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/weapon.c/skill-menu-tabs-monk/.nethackrc",
       "nethackrc": "OPTIONS=name:Tabs171monk,role:Monk,race:human,gender:male,align:neutral,playmode:normal,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,menu_tab_sep\n",
       "moves": "  #enhance\n\u001b "
     }

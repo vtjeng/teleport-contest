@@ -5,6 +5,8 @@
     {
       "seed": 115261101,
       "datetime": "20790209090800",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/timeout.c/c115-levitation-search-warning/.nethackrc",
       "nethackrc": "OPTIONS=name:LeviWatch,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": " #wizintrinsic\n7q\n 10s   .  .  "
     }

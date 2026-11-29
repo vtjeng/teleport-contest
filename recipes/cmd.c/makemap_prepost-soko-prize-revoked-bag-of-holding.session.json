@@ -4,6 +4,8 @@
     {
       "seed": 5512893,
       "datetime": "20441207094500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/makemap_prepost-soko-prize-revoked-bag-of-holding/.nethackrc",
       "nethackrc": "OPTIONS=name:Prizer,role:Archeologist,race:dwarf,gender:female,align:lawful\nOPTIONS=playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup\n",
       "moves": " \u0016?\n B  ,b\n#wizmakemap\n "
     }

@@ -5,6 +5,8 @@
     {
       "seed": 116261211,
       "datetime": "20920620161200",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/timeout.c/c116-phaze-search-continues/.nethackrc",
       "nethackrc": "OPTIONS=name:PhazeWatch,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": " #wizintrinsic\n>7f\n 6s"
     }

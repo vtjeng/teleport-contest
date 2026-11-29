@@ -5,6 +5,8 @@
     {
       "seed": 86142958,
       "datetime": "20260830120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/gulpum-purple-worm-umber-hulk-independent-b64/.nethackrc",
       "nethackrc": "OPTIONS=name:GulpumProbeB64,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!acoustics,!safe_wait\n",
       "moves": " Tw-#wizintrinsic\na\n  #wizgenesis\nhostile umber hulk\n #polyself\npurple worm\n Fu        ........"
     }

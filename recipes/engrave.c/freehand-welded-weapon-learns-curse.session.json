@@ -5,6 +5,8 @@
     {
       "seed": 4410012,
       "datetime": "20330716141500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/engrave.c/freehand-welded-weapon-learns-curse/.nethackrc",
       "nethackrc": "OPTIONS=name:WeldDip,role:Barbarian,race:orc,gender:male,align:chaotic,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": "\u0017uncursed quarterstaff\nwg\u0017fountain\n#dip\ngy\u001blE-"
     }

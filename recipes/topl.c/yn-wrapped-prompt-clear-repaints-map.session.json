@@ -5,6 +5,8 @@
     {
       "seed": 20261186,
       "datetime": "20400915101500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/topl.c/yn-wrapped-prompt-clear-repaints-map/.nethackrc",
       "nethackrc": "OPTIONS=name:Wren,role:Valkyrie,race:human,gender:female,align:neutral,playmode=debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!tips\n",
       "moves": " \u0016?\n>w\u0006\u0017food ration named Provisions for the long walk to Minetown\n  \u00172 uncursed apples\nde dd ennn  "
     }

@@ -5,6 +5,8 @@
     {
       "seed": 86142958,
       "datetime": "20260830120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/hmonas-explum-yellow-light-startup-pager-miss-b64/.nethackrc",
       "nethackrc": "OPTIONS=name:ExplumNoDropB64,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!acoustics,!safe_wait\n",
       "moves": "Tbw- #wizintrinsic\na\n  #wizgenesis\n8 hostile newt\n #polyself\nyellow light\n Fh"
     }

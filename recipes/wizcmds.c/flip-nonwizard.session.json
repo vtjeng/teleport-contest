@@ -5,6 +5,8 @@
     {
       "seed": 1412809,
       "datetime": "20510506171819",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wizcmds.c/flip-nonwizard/.nethackrc",
       "nethackrc": "OPTIONS=name:FlipOrdinary,role:Barbarian,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,!autopickup\n",
       "moves": ".#wizfliplevel\n."
     }

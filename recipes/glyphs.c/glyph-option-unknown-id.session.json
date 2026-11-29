@@ -5,6 +5,8 @@
     {
       "seed": 85521904,
       "datetime": "20470214221508",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/glyphs.c/glyph-option-unknown-id/.nethackrc",
       "nethackrc": "OPTIONS=name:Ilse,role:Wizard,race:elf,gender:female,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\nOPTIONS=glyph:G_unheard_of_relic/U+0041\n",
       "moves": "ss"
     }

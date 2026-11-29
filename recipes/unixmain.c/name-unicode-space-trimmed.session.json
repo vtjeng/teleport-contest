@@ -4,6 +4,8 @@
     {
       "seed": 731406,
       "datetime": "20310508140300",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/unixmain.c/name-unicode-space-trimmed/.nethackrc",
       "nethackrc": "OPTIONS=name:　Hayato ,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=!tutorial,!splash_screen,pettype:none,!autopickup,!legacy\n",
       "moves": "\u0018\u001bs"
     }

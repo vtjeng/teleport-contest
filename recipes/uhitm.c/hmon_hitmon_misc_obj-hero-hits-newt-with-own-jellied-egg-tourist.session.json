@@ -5,6 +5,8 @@
     {
       "seed": 4766302,
       "datetime": "20410411170000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/hmon_hitmon_misc_obj-hero-hits-newt-with-own-jellied-egg-tourist/.nethackrc",
       "nethackrc": "OPTIONS=name:Bea,role:Tourist,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none",
       "moves": " \u00173 giant ant eggs\n\u0017blessed lump of royal jelly\narqwq\u0007hostile newt\nFhFhFhFhFhFhFh\u0018\u001b"
     }

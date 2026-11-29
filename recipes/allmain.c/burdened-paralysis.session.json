@@ -4,6 +4,8 @@
   "segments": [{
     "seed": 8420013,
     "datetime": "20320415101723",
+    "tzOffset": 240,
+    "configfile_path": "/tmp/nhrc/recipes/allmain.c/burdened-paralysis/.nethackrc",
     "nethackrc": "OPTIONS=name:DelayPilot,role:Healer,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen\n",
     "moves": "\u0017uncursed chain mail\n \u0017uncursed potion of paralysis\nqm "
   }]

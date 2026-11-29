@@ -5,6 +5,8 @@
     {
       "seed": 3150214,
       "datetime": "20350704160000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dokick.c/kick_nondoor-tree-bees-genocided/.nethackrc",
       "nethackrc": "OPTIONS=name:Ilse,role:Priest,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none\n",
       "moves": "\u001b\u0017uncursed scroll of genocide\n\u0017tree\nhri\r\rkiller bee\n\u001b\u0004l\u001b\u001b10s\u001b\u001b\u0004l\u001b\u001b10s\u001b\u001b\u0004l\u001b\u001b10s\u001b\u001b\u0004l\u001b\u001b10s\u001b\u001b\u0004l\u001b\u001b10s\u001b\u001b\u0004l\u001b\u001b10s\u001b\u001b\u0004l\u001b\u001b10s\u001b\u001b\u0004l\u001b\u001b"
     }

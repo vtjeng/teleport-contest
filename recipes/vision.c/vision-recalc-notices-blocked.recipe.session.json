@@ -5,6 +5,8 @@
     {
       "seed": 125070103,
       "datetime": "20491203101529",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/vision.c/vision-recalc-notices-blocked.recipe/.nethackrc",
       "nethackrc": "OPTIONS=name:BlindRedraw,role:Wizard,race:gnome,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen,spot_monsters\n",
       "moves": " \u0007hostile newt\n  #polyself\nfire elemental\n               \u0017floor\n"
     }

@@ -5,6 +5,8 @@
   {
    "seed": 4410933,
    "datetime": "20360229041500",
+   "tzOffset": 300,
+   "configfile_path": "/tmp/nhrc/recipes/apply.c/whip-flick-unseen-soldier-plane-of-water/.nethackrc",
    "nethackrc": "OPTIONS=name:Ferrand,role:Archeologist,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
    "moves": "\u0016?\n>>K\n\n\n                              \u001b\u001b\u001b\u001b\u0007hostile invisible sleeping soldier\n\u001baah\u001b\u001b\u001baah\u001b\u001b\u001b"
   }

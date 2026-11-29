@@ -5,6 +5,8 @@
     {
       "seed": 482637,
       "datetime": "20381107111500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/dothrow.c/upward-boulder-hitfloor-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:UpBoulder,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug\n",
       "moves": ".#wizwish\nboulder\ntp< "
     }

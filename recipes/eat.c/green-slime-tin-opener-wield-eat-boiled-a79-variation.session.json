@@ -4,6 +4,8 @@
     {
       "seed": 62058407,
       "datetime": "20261002204500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/eat.c/green-slime-tin-opener-wield-eat-boiled-a79-variation/.nethackrc",
       "nethackrc": "OPTIONS=name:SlimeTinA79Boiled2,role:Wizard,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none\n",
       "moves": "\u0017blessed tin opener\n\u0017blessed tin of boiled green slime meat\nap eqy"
     }

@@ -4,6 +4,8 @@
   "segments": [{
     "seed": 58204417,
     "datetime": "20240922181536",
+    "tzOffset": 240,
+    "configfile_path": "/tmp/nhrc/recipes/zap.c/wish-history-empty-line-first/.nethackrc",
     "nethackrc": "OPTIONS=name:Blankwish,role:Samurai,race:human,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,pettype:none\n",
     "moves": " \u0017\u001bm\u0017\u001b\u0017scalpel\nm\u0017ai"
   }]

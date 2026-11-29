@@ -5,6 +5,8 @@
     {
       "seed": 38190429,
       "datetime": "20450928111600",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/read.c/remove-curse-magic-trap-fate20-c38-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:TrapProbe,role:Healer,race:human,gender:female,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen\n",
       "moves": " h#wizwish\nmagic trap\nl hlhy          lhy          lhy          lhy          lhy          lhy          lhy          lhy          lhy          lhy          lhy          lhy          "
     }

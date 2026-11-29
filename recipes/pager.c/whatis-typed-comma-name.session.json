@@ -5,6 +5,8 @@
     {
       "seed": 2271830,
       "datetime": "20390214081500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/pager.c/whatis-typed-comma-name/.nethackrc",
       "nethackrc": "OPTIONS=name:Kestrel,role:Wizard,race:elf,gender:male,align:chaotic,!legacy,!tutorial,!splash_screen,!autopickup,pettype:none\n",
       "moves": " /?, newt\n  s"
     }

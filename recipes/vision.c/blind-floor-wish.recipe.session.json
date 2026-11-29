@@ -5,6 +5,8 @@
     {
       "seed": 125070101,
       "datetime": "20491203101529",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/vision.c/blind-floor-wish.recipe/.nethackrc",
       "nethackrc": "OPTIONS=name:BlindRedraw,role:Wizard,race:gnome,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": " #polyself\nfire elemental\n               h\u0017floor\n"
     }

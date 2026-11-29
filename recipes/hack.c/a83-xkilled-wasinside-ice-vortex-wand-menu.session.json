@@ -5,6 +5,8 @@
     {
       "seed": 77482062,
       "datetime": "20261002200000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/hack.c/a83-xkilled-wasinside-ice-vortex-wand-menu/.nethackrc",
       "nethackrc": "OPTIONS=name:A83SwallowedIce,role:Wizard,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!acoustics,!safe_wait\nOPTIONS=pettype:none,time\n",
       "moves": ". \u0017wand of death\n#wizgenesis\n1 hostile ice vortex\n.. z?"
     }

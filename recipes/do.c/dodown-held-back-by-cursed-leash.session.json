@@ -5,6 +5,8 @@
     {
       "seed": 1840551,
       "datetime": "20311120133000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/do.c/dodown-held-back-by-cursed-leash/.nethackrc",
       "nethackrc": "OPTIONS=name:Odo,role:Tourist,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:cat,time,!tips,!safe_wait\n",
       "moves": "\u001b\u0017cursed leash\n\u0017wand of sleep\nanb\u0006\u0014 >h.zohl3\u0007brown mold\n\u001b>"
     }

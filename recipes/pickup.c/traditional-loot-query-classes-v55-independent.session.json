@@ -5,6 +5,8 @@
     {
       "seed": 55449917,
       "datetime": "20611006143327",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/pickup.c/traditional-loot-query-classes-v55-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:V55LootEvidence,role:Wizard,race:human,gender:female,align:neutral,playmode:debug,menustyle:traditional\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": " #wizwish\nunlocked large box\ndo#loot\nii\n \u001b"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 9035517,
       "datetime": "20390614083000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/wielded-egg-hit-cockatrice-singular/.nethackrc",
       "nethackrc": "OPTIONS=name:Brunhild,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup\nOPTIONS=playmode:debug,pettype:none\n",
       "moves": "\u0017uncursed egg\nwe\u0007cockatrice\nFb "
     }

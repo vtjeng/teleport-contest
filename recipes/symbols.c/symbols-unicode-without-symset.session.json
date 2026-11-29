@@ -4,6 +4,8 @@
     {
       "seed": 271828,
       "datetime": "20250203071200",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/symbols.c/symbols-unicode-without-symset/.nethackrc",
       "nethackrc": "OPTIONS=name:Ilse,role:Archeologist,race:dwarf,gender:female,align:lawful,pettype:none,!legacy,!tutorial,!splash_screen,!tips\nSYMBOLS=S_bogus:x,S_tree:u+2663/255-0-0\nROGUESYMBOLS=S_ant:U+263A\n",
       "moves": "\nss"
     }

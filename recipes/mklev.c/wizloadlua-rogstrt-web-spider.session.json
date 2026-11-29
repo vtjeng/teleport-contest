@@ -5,6 +5,8 @@
     {
       "seed": 61840277,
       "datetime": "20510917203344",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mklev.c/wizloadlua-rogstrt-web-spider/.nethackrc",
       "nethackrc": "OPTIONS=name:Luacheck,role:Rogue,race:orc,gender:male,align:chaotic,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": " \u001612\n#wizloadlua\nRog-strt\n   ss"
     }

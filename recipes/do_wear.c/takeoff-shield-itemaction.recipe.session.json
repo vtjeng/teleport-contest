@@ -5,6 +5,8 @@
     {
       "seed": 77123,
       "datetime": "20810304101500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/do_wear.c/takeoff-shield-itemaction.recipe/.nethackrc",
       "nethackrc": "OPTIONS=name:Shieldy,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": " icT\u0001#?\n\u001b"
     }

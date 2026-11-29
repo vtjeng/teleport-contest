@@ -5,6 +5,8 @@
     {
       "seed": 58220461,
       "datetime": "20490812191544",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/topten.c/toptenwin-wizard-mode-window/.nethackrc",
       "nethackrc": "OPTIONS=name:Rurik,role:Barbarian,race:orc,gender:male,align:chaotic,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,toptenwin\n",
       "moves": "\n#quit\nynnnnnn  "
     }

@@ -5,6 +5,8 @@
     {
       "seed": 18935013,
       "datetime": "20561013122334",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/detect.c/showtrap-door-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:Trapdoor,role:Barbarian,race:human,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics,!help\n",
       "moves": " l\u0017horizontal wall\n\u0017trapped locked door\nh#wizintrinsic\n60i\n #wizdetect\n   ^l #whatis\n/   l.\u001b  #wizintrinsic\n60h\n ^l ^l ^l ^l ^l ^l ^l ^l ^l ^l ^l ^l ^l ^l ^l ^l ^l ^l ^l ^l ^l ^l ^l ^l ^l ^l ^l ^l ^l ^l."
     }

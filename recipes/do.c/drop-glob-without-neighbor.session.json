@@ -4,6 +4,8 @@
     {
       "seed": 13927031,
       "datetime": "20900412101112",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/do.c/drop-glob-without-neighbor/.nethackrc",
       "nethackrc": "OPTIONS=name:GlobPlace,role:Valkyrie,race:human,gender:female,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": " \u0017uncursed small glob of gray ooze\nde   "
     }

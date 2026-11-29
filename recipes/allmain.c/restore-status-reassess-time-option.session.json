@@ -5,12 +5,16 @@
     {
       "seed": 7720277,
       "datetime": "20351103201500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/allmain.c/restore-status-reassess-time-option/.nethackrc",
       "nethackrc": "OPTIONS=name:StatusTime,role:Tourist,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,showexp\n",
       "moves": "s.Sy"
     },
     {
       "seed": 7720278,
       "datetime": "20351103203000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/allmain.c/restore-status-reassess-time-option/.nethackrc",
       "nethackrc": "OPTIONS=name:StatusTime,role:Tourist,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,showexp\n",
       "moves": "O>p\ns."
     }

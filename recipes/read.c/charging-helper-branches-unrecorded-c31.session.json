@@ -5,18 +5,24 @@
     {
       "seed": 73190641,
       "datetime": "20390410121731",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/read.c/charging-helper-branches-unrecorded-c31/.nethackrc",
       "nethackrc": "OPTIONS=name:StripChargeC31,role:Wizard,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen\n",
       "moves": " .\u0017uncursed wand of fire\n\u0017cursed scroll of charging\nrq p"
     },
     {
       "seed": 73190642,
       "datetime": "20390411121731",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/read.c/charging-helper-branches-unrecorded-c31/.nethackrc",
       "nethackrc": "OPTIONS=name:GlowTwoC31,role:Wizard,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen\n",
       "moves": " .\u0017uncursed magic marker (0:0)\n\u0017blessed scroll of charging\nrq p"
     },
     {
       "seed": 73190643,
       "datetime": "20390412121731",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/read.c/charging-helper-branches-unrecorded-c31/.nethackrc",
       "nethackrc": "OPTIONS=name:GlowThreeC31,role:Wizard,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen\n",
       "moves": " .\u0017uncursed wand of wishing\n\u0017blessed scroll of charging\nrq p"
     }

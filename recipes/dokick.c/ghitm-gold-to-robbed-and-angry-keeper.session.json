@@ -5,6 +5,8 @@
     {
       "seed": 7302399,
       "datetime": "20380604151500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dokick.c/ghitm-gold-to-robbed-and-angry-keeper/.nethackrc",
       "nethackrc": "OPTIONS=name:Tinker,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time,!tips\n",
       "moves": " \u00165\n  \u00171000 gold pieces\n, \u0014 llllkkk.    t400$jjjjtdh tdh  t$h"
     }

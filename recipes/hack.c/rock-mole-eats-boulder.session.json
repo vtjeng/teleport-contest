@@ -5,6 +5,8 @@
     {
       "seed": 2740663,
       "datetime": "20360917152000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/hack.c/rock-mole-eats-boulder/.nethackrc",
       "nethackrc": "OPTIONS=name:Muncher,role:Barbarian,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "\u001b\u001bDAa\n\u001b\u001b#polyself\nrock mole\n\u001b\u001b\u001b#wizwish\nboulder\n\u001b\u001b\u001b#wizwish\nboulder\n\u001b\u001b\u001bhl\u001bl\u001bl\u001bl\u001bl\u001bl\u001b"
     }

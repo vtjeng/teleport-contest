@@ -5,6 +5,8 @@
     {
       "seed": 8420131,
       "datetime": "20261023190000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/shk.c/shop-residency-death-first-shop/.nethackrc",
       "nethackrc": "OPTIONS=name:PriestAway,role:Healer,race:human,gender:male,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!acoustics,!debug_mongen,!autopickup,!tips\n",
       "moves": " #wizlevelport\n?\n w m#wizkill\n hhhhhhhhhhhhhhhkkkkkkkkkk. \u001b   "
     }

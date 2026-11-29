@@ -5,6 +5,8 @@
     {
       "seed": 3349026,
       "datetime": "20540203071500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/doterrain-preselected-toggled-off/.nethackrc",
       "nethackrc": "OPTIONS=name:Kenji,role:Samurai,race:human,gender:male,align:lawful,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
       "moves": " #terrain\n-\n\u001b  "
     }

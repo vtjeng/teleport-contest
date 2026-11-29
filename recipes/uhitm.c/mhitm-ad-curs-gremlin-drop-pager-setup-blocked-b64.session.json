@@ -4,6 +4,8 @@
     {
       "seed": 7642391,
       "datetime": "20321124231800",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/mhitm-ad-curs-gremlin-drop-pager-setup-blocked-b64/.nethackrc",
       "nethackrc": "OPTIONS=name:CurseProbe,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!acoustics,!safe_wait\n",
       "moves": "Tdadbdcdddedfdgdhdidjdkdldmdn#polyself\ngremlin\n #wizgenesis\nhostile troll\nllb          "
     }

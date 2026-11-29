@@ -5,6 +5,8 @@
   {
    "seed": 6290414,
    "datetime": "20450523183000",
+   "tzOffset": 240,
+   "configfile_path": "/tmp/nhrc/recipes/sit.c/dosit-flying-knight-over-pool-rusts-ring-mail-not-shoes/.nethackrc",
    "nethackrc": "OPTIONS=name:Percival,role:Knight,race:human,gender:male,align:lawful\nOPTIONS=playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup\n",
    "moves": "\u0017iron shoes\nWi\u0017amulet of flying\nPj\u0017pool\n#sit\n#sit\n#sit\n#sit\n"
   }

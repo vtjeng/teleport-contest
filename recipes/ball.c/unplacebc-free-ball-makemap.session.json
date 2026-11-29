@@ -5,6 +5,8 @@
     {
       "seed": 57720419,
       "datetime": "20620214082530",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/ball.c/unplacebc-free-ball-makemap/.nethackrc",
       "nethackrc": "OPTIONS=name:Chained,role:Knight,race:human,gender:male,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "  \u0017cursed scroll of punishment\n ri  #wizlevelport\n?\n>E   hhh#wizmakemap\n   ;  lllljjjjjj.   "
     }

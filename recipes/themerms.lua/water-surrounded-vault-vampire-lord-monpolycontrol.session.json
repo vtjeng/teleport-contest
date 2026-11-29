@@ -5,6 +5,8 @@
     {
       "seed": 5330008,
       "datetime": "20410317143000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/themerms.lua/water-surrounded-vault-vampire-lord-monpolycontrol/.nethackrc",
       "nethackrc": "OPTIONS=name:Gerda,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug,pettype:none\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,monpolycontrol\n",
       "moves": "\u001b\u001b\u001612\n\u001b\u001b\u001b#wizmakemap\n\u001b\u001b\u001b#wizmakemap\n\u001b\u001b\u001bs"
     }

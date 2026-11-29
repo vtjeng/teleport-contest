@@ -5,6 +5,8 @@
     {
       "seed": 71230429,
       "datetime": "20641105091200",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/pickup-types-unknown-class/.nethackrc",
       "nethackrc": "OPTIONS=name:PickTypes,role:Valkyrie,race:human,gender:female,align:neutral,menustyle:traditional,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": "  Ooz\n    Oo$z!\n    O\u001b  "
     }

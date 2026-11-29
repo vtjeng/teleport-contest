@@ -5,6 +5,8 @@
     {
       "seed": 8111531,
       "datetime": "20271119110900",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/mhitu.c/summonmu-werewolf-protection-ring-overrun-b81/.nethackrc",
       "nethackrc": "OPTIONS=name:B81Ring,role:Wizard,race:human,gender=male,align=neutral,playmode:debug,pettype:none\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!acoustics\n",
       "moves": " #wizwish\nblessed +7 ring of protection\nPnr #wizgenesis\nhostile werewolf\nm.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m."
     }

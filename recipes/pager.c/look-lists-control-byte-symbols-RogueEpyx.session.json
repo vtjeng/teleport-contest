@@ -4,6 +4,8 @@
     {
       "seed": 7720451,
       "datetime": "20190817194500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/pager.c/look-lists-control-byte-symbols-RogueEpyx/.nethackrc",
       "nethackrc": "OPTIONS=name:Maeve,role:Healer,race:human,gender:female,align:neutral\nOPTIONS=playmode:debug,!legacy,!tutorial,!autopickup,color,symset:RogueEpyx\n",
       "moves": "E-\rxyzzy\r/e\u001b/m\u001bdc/o\u001bl/O\u001b\u0006/T\u001b/M\u001b/E\u001b/t\u001b;h.s"
     }

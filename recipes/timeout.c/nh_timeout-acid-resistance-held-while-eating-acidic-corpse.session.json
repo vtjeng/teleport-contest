@@ -5,6 +5,8 @@
     {
       "seed": 9031408,
       "datetime": "20340210143000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/timeout.c/nh_timeout-acid-resistance-held-while-eating-acidic-corpse/.nethackrc",
       "nethackrc": "OPTIONS=playmode:debug,name:Sipper,role:Caveman,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,time\n",
       "moves": "\u0017blessed black naga corpse\n#wizintrinsic\n>5c\n ey "
     }

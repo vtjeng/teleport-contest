@@ -5,6 +5,8 @@
     {
       "seed": 4406188,
       "datetime": "20251130120000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/wintty.c/status-row3-getpos-gather-menu-pick-terrain-deaf/.nethackrc",
       "nethackrc": "OPTIONS=name:Sunniva,role:Ranger,race:elf,gender:female,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!tips\nOPTIONS=whatis_menu,!autodescribe,terrainstatus,statuslines:3,deaf,!menu_overlay\n",
       "moves": "l;za.;aa.s;z\u001b\u001bs"
     }

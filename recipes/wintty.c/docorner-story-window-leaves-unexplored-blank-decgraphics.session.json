@@ -4,6 +4,8 @@
     {
       "seed": 90655127,
       "datetime": "20240829194107",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wintty.c/docorner-story-window-leaves-unexplored-blank-decgraphics/.nethackrc",
       "nethackrc": "OPTIONS=name:Ottoline,role:Archeologist,race:dwarf,gender:female,align:lawful\nOPTIONS=!tutorial,!autopickup,symset:DECgraphics,showexp\nSYMBOLS=S_unexplored:+\n",
       "moves": " jj\\\u001bhh3s"
     }

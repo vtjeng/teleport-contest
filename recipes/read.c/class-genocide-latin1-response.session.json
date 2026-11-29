@@ -5,6 +5,8 @@
     {
       "seed": 27183133,
       "datetime": "20570709173402",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/read.c/class-genocide-latin1-response/.nethackrc",
       "nethackrc": "OPTIONS=name:Tove,role:Priest,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics,!tips\n",
       "moves": "\u0017blessed scroll of genocide\nri\n\nÃ©\n\né\n\n\u001b"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 83429173,
       "datetime": "20281014162500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/peffect-water-lycan-cure-independent-b82/.nethackrc",
       "nethackrc": "OPTIONS=name:B82WaterSet,role:Barbarian,race:human,gender:female,align:chaotic,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": " \u0017homemade tin of human wererat meat\neo y \u0017blessed potion of full healing\nqp\u0017blessed potion of water\nqq"
     }

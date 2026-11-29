@@ -5,6 +5,8 @@
     {
       "seed": 61107245,
       "datetime": "20850312101500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/joust-lance-rider-shatter-roll/.nethackrc",
       "nethackrc": "OPTIONS=name:Jouster,role:Knight,race:human,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!autoopen,!debug_mongen\n",
       "moves": " #ride\nkyx \u0007straw golem\n#levelchange\n14\nFh\u001bFj\u001bFk\u001bFl\u001bFy\u001bFu\u001bFb\u001bFn\u001bFh\u001bFj\u001bFk\u001bFl\u001bFy\u001bFu\u001bFb\u001bFn\u001bFh\u001bFj\u001bFk\u001bFl\u001bFy\u001bFu\u001bFb\u001bFn\u001bFh\u001bFj\u001bFk\u001bFl\u001bFy\u001bFu\u001bFb\u001bFn\u001b"
     }

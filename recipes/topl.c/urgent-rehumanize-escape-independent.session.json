@@ -4,6 +4,8 @@
   "segments": [{
     "seed": 821337,
     "datetime": "20320518091500",
+    "tzOffset": 240,
+    "configfile_path": "/tmp/nhrc/recipes/topl.c/urgent-rehumanize-escape-independent/.nethackrc",
     "nethackrc": "OPTIONS=name:B42Probe,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug\n",
     "moves": "#polyself\nraven\n\u001b #polyself\nwizard\n"
   }]

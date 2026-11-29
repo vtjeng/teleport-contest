@@ -5,6 +5,8 @@
     {
       "seed": 122061001,
       "datetime": "21110304123400",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/pickup.c/loot-natural-saddle-identity-blocked.recipe/.nethackrc",
       "nethackrc": "OPTIONS=name:Looter,role:Knight,race:human,gender:female,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!acoustics,!autopickup,time\n",
       "moves": " #loot\nuy   ."
     }

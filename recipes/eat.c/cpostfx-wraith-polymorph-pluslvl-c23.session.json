@@ -5,6 +5,8 @@
     {
       "seed": 260927240,
       "datetime": "20260927061500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/eat.c/cpostfx-wraith-polymorph-pluslvl-c23/.nethackrc",
       "nethackrc": "OPTIONS=name:WraithEaterPolyC23,role:Wizard,race:gnome,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none\n",
       "moves": " \u0017wraith corpse\n#polyself\nred dragon\n   ep"
     }

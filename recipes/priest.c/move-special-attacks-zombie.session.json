@@ -5,6 +5,8 @@
     {
       "seed": 44130,
       "datetime": "20320214160000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/priest.c/move-special-attacks-zombie/.nethackrc",
       "nethackrc": "OPTIONS=name:Corvin,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": " \u0016?\n>w \u0006_  _.  FhFhFh  __.  __.  FjFjFj  __.  __.  __. \u0007kobold zombie\n\u0007kobold zombie\n\u0007kobold zombie\nms ms ms ms ms ms ms ms ms ms ms ms ms ms ms ms ms ms ms ms ms ms ms ms ms "
     }

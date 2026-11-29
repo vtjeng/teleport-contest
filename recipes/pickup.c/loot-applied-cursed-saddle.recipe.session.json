@@ -5,6 +5,8 @@
     {
       "seed": 122061001,
       "datetime": "21110304123400",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/pickup.c/loot-applied-cursed-saddle.recipe/.nethackrc",
       "nethackrc": "OPTIONS=name:Picker,role:Samurai,race:human,gender:female,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!acoustics,!autopickup,pettype:none,time\n",
       "moves": " #levelchange\n12\n               \u0017cursed saddle\n\u0007tame pony\n   afy   #loot\nyy   "
     }

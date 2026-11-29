@@ -5,6 +5,8 @@
     {
       "seed": 31977504,
       "datetime": "20590221191500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/invent.c/engulfed-drop-corpse-merge/.nethackrc",
       "nethackrc": "OPTIONS=name:Bryn,role:Valkyrie,race:dwarf,gender:female,align:lawful,playmode:debug,pettype:none\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
       "moves": "\u00172 uncursed lichen corpses\n\u0007hostile dust vortex\nms\u001bms\u001bd1e\u001bde\u001b"
     }

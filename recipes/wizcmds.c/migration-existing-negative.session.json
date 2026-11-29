@@ -4,6 +4,8 @@
     {
       "seed": 9248102,
       "datetime": "20370312121700",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wizcmds.c/migration-existing-negative/.nethackrc",
       "nethackrc": "OPTIONS=name:MigrationProbe,role:Ranger,race:elf,gender:male,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!acoustics,pettype:none,!debug_mongen,playmode:debug\n",
       "moves": ".\u0007peaceful newt\n#migratemons\n -1\n#migratemons\n n  \n"
     }

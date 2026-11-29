@@ -5,6 +5,8 @@
     {
       "seed": 129070102,
       "datetime": "20401204115701",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/monster-ability-gremlin-dry-floor-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:MonAbility,role:Wizard,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,!autopickup,!acoustics,!debug_mongen,pettype:none\n",
       "moves": " #polyself\ngremlin\n      #monster\n."
     }

@@ -5,6 +5,8 @@
     {
       "seed": 830154,
       "datetime": "20270402091500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/shknam.c/shop-first-door-closed/.nethackrc",
       "nethackrc": "OPTIONS=name:Scan,role:Healer,race:gnome,gender:female,align:neutral\nOPTIONS=playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "\u00163\n\u0006"
     }

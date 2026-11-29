@@ -5,6 +5,8 @@
     {
       "seed": 82061493,
       "datetime": "20560114081224",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/do.c/dropx-hallucination-floor-drop-c55/.nethackrc",
       "nethackrc": "OPTIONS=name:DropHalluC55,role:Archeologist,race:human,gender:female,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen\n",
       "moves": " #wizintrinsic\nh\n dd"
     }

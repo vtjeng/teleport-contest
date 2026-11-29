@@ -5,6 +5,8 @@
     {
       "seed": 18033002,
       "datetime": "20420417131415",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/monmove.c/sunsword-flight-valkyrie/.nethackrc",
       "nethackrc": "OPTIONS=name:FlightProbe,role:Valkyrie,race:human,gender:female,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "        \u0017uncursed Sunsword\nwe        \u0007gremlin\n         m.m.m.m.m.m.m.m.m.m.m.m."
     }

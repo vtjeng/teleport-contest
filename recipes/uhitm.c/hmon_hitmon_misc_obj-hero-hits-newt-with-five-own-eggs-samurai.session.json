@@ -5,6 +5,8 @@
     {
       "seed": 8127743,
       "datetime": "20390801121500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/hmon_hitmon_misc_obj-hero-hits-newt-with-five-own-eggs-samurai/.nethackrc",
       "nethackrc": "OPTIONS=name:Hiro,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none",
       "moves": " \u00175 giant ant eggs\n\u0017blessed lump of royal jelly\nagfwf\u0007hostile newt\nFu \u0018\u001b"
     }

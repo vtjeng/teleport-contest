@@ -4,12 +4,16 @@
     {
       "seed": 61840,
       "datetime": "20290817093012",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/stairs-after-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:Climber,role:Archeologist,race:dwarf,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:dog,!autopickup\n",
       "moves": "Sy"
     },
     {
       "seed": 61841,
       "datetime": "20290817101544",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/stairs-after-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:Climber,role:Archeologist,race:dwarf,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:dog,!autopickup\n",
       "moves": "sss<n"
     }

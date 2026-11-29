@@ -4,6 +4,8 @@
     {
       "seed": 770419,
       "datetime": "20300905110233",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/symbols.c/primary-symset-on-rogue-level/.nethackrc",
       "nethackrc": "OPTIONS=name:Rook,role:Rogue,race:orc,gender:male,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,playmode:debug,suppress_alert:3.4.3,!autopickup,color\n",
       "moves": "\u001617\n\n#optionsfull\n>>>>>>l\nhsss\u001616\nss"
     }

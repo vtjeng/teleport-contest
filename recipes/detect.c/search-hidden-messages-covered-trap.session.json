@@ -5,6 +5,8 @@
     {
       "seed": 7330021,
       "datetime": "20310117221500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/detect.c/search-hidden-messages-covered-trap/.nethackrc",
       "nethackrc": "OPTIONS=name:Quietfind,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!autopickup,time\nMSGTYPE=hide \".*\"\n",
       "moves": "l\u0017squeaky board\nddl20s"
     }

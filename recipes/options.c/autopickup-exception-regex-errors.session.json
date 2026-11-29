@@ -6,6 +6,8 @@
     {
       "seed": 7310452,
       "datetime": "20260419153000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/autopickup-exception-regex-errors/.nethackrc",
       "nethackrc": "OPTIONS=name:Ostrava,role:Priest,race:human,gender:male,align:lawful,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
       "moves": "\n#optionsfull\n>>>>>>g\na(\n\na<*arrow\n\na<arrow\nl\nx"
     }

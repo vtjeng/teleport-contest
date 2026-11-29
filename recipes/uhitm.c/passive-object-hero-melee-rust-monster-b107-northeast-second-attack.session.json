@@ -5,6 +5,8 @@
     {
       "seed": 5082713,
       "datetime": "20311014091500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/passive-object-hero-melee-rust-monster-b107-northeast-second-attack/.nethackrc",
       "nethackrc": "OPTIONS=name:RustPassiveTrace,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!acoustics,!safe_wait,!autopickup\n",
       "moves": "#wizgenesis\nhostile sleeping rust monster\nuu"
     }

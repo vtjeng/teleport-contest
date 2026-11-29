@@ -5,12 +5,16 @@
     {
       "seed": 83306142,
       "datetime": "20520614201133",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/save.c/save-migrating-wizard/.nethackrc",
       "nethackrc": "OPTIONS=name:Tamsin,role:Priest,race:human,gender:female,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,time\n",
       "moves": "\n\u0007Wizard of Yendor\ny\u00163\nSy"
     },
     {
       "seed": 83306142,
       "datetime": "20520614201133",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/save.c/save-migrating-wizard/.nethackrc",
       "nethackrc": "OPTIONS=name:Tamsin,role:Priest,race:human,gender:female,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,time\n",
       "moves": "\n\n\u00161\nmsmsms"
     }

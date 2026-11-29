@@ -5,6 +5,8 @@
     {
       "seed": 6305,
       "datetime": "20410315101500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wintty.c/whatis-inventory-keeps-map-over-three-line-status/.nethackrc",
       "nethackrc": "OPTIONS=name:Tam,role:Wizard,race:human,gender:female,align:neutral\nOPTIONS=playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,statuslines:3\n",
       "moves": "\u0006/ia \u001b"
     }

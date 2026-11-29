@@ -5,6 +5,8 @@
     {
       "seed": 71230437,
       "datetime": "20641106174500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/files.c/wizkit-normal-mode/.nethackrc",
       "nethackrc": "OPTIONS=name:Kitted,role:Monk,race:human,gender:female,align:lawful,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\nWIZKIT=nokit\n",
       "moves": "  i  "
     }

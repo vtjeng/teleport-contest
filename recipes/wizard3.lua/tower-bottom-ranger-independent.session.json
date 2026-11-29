@@ -5,6 +5,8 @@
     {
       "seed": 18836012,
       "datetime": "20610709111537",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wizard3.lua/tower-bottom-ranger-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:TowerBottom,role:Ranger,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "  #wizlevelport\nvalley\n   #wizlevelport\nwizard3\n   #wizmap\n"
     }

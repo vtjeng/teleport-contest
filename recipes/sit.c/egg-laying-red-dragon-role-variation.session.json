@@ -5,6 +5,8 @@
     {
       "seed": 8300010,
       "datetime": "20240517131415",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/sit.c/egg-laying-red-dragon-role-variation/.nethackrc",
       "nethackrc": "OPTIONS=name:EggProbe2,role:Valkyrie,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,!autopickup,time,playmode:debug\n",
       "moves": ".#polyself\nred dragon\n   l#sit\n."
     }

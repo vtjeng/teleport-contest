@@ -4,6 +4,8 @@
   "segments": [{
     "seed": 53101941,
     "datetime": "20491114120538",
+    "tzOffset": 300,
+    "configfile_path": "/tmp/nhrc/recipes/zap.c/bhitm-self-unturn-revive-witness-b53/.nethackrc",
     "nethackrc": "OPTIONS=name:B53ReviveWitness,role:Wizard,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,!autopickup,!acoustics\n",
     "moves": " \u0017wand of undead turning\n\u0017troll corpse\n\u0017cockatrice egg\nz?o.  "
   }]

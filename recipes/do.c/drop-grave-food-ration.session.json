@@ -5,6 +5,8 @@
     {
       "seed": 60917348,
       "datetime": "20611207141530",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/do.c/drop-grave-food-ration/.nethackrc",
       "nethackrc": "OPTIONS=name:GraveFloor,role:Valkyrie,race:human,gender:female,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!tips,!debug_mongen\n",
       "moves": " l\u0017grave\n   dd  :    "
     }

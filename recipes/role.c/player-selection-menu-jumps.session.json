@@ -5,6 +5,8 @@
     {
       "seed": 2408816,
       "datetime": "20270111074500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/role.c/player-selection-menu-jumps/.nethackrc",
       "nethackrc": "OPTIONS=name:Ulla,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
       "moves": "\nn/?a\"/\n[\"*/d\nys"
     }

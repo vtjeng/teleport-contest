@@ -5,6 +5,8 @@
     {
       "seed": 2240988,
       "datetime": "20350507091500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/rumors.c/doconsult-escape-then-49-gold/.nethackrc",
       "nethackrc": "OPTIONS=playmode:debug,name:Asker,role:Archeologist,race:gnome,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,time\n",
       "moves": " \u0016?\nc\u001749 gold pieces\n\u0014 \nllj. #chat\nl\u001b#chat\nly"
     }

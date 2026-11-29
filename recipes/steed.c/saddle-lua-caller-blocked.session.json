@@ -5,6 +5,8 @@
     {
       "seed": 9187504,
       "datetime": "20361113130000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/steed.c/saddle-lua-caller-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:SaddleLuaFrontier,role:Knight,race:human,gender:male,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,!acoustics,pettype:none\n",
       "moves": ".#wizloadlua\nsaddle-carrier.lua\n"
     }

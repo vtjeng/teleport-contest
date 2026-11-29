@@ -5,6 +5,8 @@
     {
       "seed": 5524187,
       "datetime": "20271109194000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/vision.c/rogue-lit-room-doors/.nethackrc",
       "nethackrc": "OPTIONS=name:Rover,role:Samurai,race:human,gender:female,align:lawful\nOPTIONS=playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,time\n",
       "moves": "\u001616\n"
     }

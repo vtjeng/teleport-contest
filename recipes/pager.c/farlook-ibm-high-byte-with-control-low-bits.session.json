@@ -4,6 +4,8 @@
     {
       "seed": 5512093,
       "datetime": "20310217093000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/pager.c/farlook-ibm-high-byte-with-control-low-bits/.nethackrc",
       "nethackrc": "OPTIONS=name:Tove,role:Healer,race:gnome,gender:female,align:neutral\nOPTIONS=playmode:debug,!legacy,!tutorial,!autopickup,color,pettype:dog,!tips,autodescribe,symset:IBMgraphics,msg_window:full\nSYMBOLS=S_dog:\\x85,S_tool:\\x8f,S_human:\\x9b\n",
       "moves": "  dcl;h.\u0010\u001b;m.\u0010\u001b;..\u0010\u001b:s"
     }

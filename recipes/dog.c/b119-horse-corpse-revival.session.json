@@ -5,6 +5,8 @@
     {
       "seed": 1190616,
       "datetime": "20871118153000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/dog.c/b119-horse-corpse-revival/.nethackrc",
       "nethackrc": "OPTIONS=name:WaryCorpse,role:Wizard,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": "#wizwish\nwand of death\n#wizwish\nwand of undead turning\n#wizgenesis\ntame horse\nzmh znh"
     }

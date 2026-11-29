@@ -4,6 +4,8 @@
     {
       "seed": 7319,
       "datetime": "20310405060708",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/getpos.c/help-popup-seed7319/.nethackrc",
       "nethackrc": "OPTIONS=name:GetposHelpFresh,role:Valkyrie,race:dwarf,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips,!autopickup,pettype:none\n",
       "moves": "_?\n\u001b"
     }

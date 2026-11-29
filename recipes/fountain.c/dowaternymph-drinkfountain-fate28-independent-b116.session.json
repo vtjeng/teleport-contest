@@ -4,6 +4,8 @@
     {
       "seed": 8310085,
       "datetime": "20310418123000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/fountain.c/dowaternymph-drinkfountain-fate28-independent-b116/.nethackrc",
       "nethackrc": "OPTIONS=name:NymphDrinkB,role:Wizard,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,pettype:none,!acoustics\n",
       "moves": "\u0017fountain\nqy"
     }

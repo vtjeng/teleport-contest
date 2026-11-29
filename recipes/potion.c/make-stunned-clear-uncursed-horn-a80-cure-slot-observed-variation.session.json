@@ -5,6 +5,8 @@
     {
       "seed": 1289047217,
       "datetime": "20341106142600",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/potion.c/make-stunned-clear-uncursed-horn-a80-cure-slot-observed-variation/.nethackrc",
       "nethackrc": "OPTIONS=name:A80CureUncursed2,role:Wizard,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": "#wizintrinsic\nf\n \u0017uncursed unicorn horn\nao"
     }

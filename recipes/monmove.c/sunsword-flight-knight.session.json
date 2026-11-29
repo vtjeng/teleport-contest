@@ -5,6 +5,8 @@
     {
       "seed": 18033001,
       "datetime": "20420416111213",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/monmove.c/sunsword-flight-knight/.nethackrc",
       "nethackrc": "OPTIONS=name:FlightProbe,role:Knight,race:human,gender:female,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "        \u0017uncursed Sunsword\nwi        \u0007gremlin\n         m.m.m.m.m.m.m.m.m.m.m.m."
     }

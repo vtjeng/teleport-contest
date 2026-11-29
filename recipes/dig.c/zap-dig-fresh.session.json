@@ -4,6 +4,8 @@
     {
       "seed": 9020118,
       "datetime": "20270217112233",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/dig.c/zap-dig-fresh/.nethackrc",
       "nethackrc": "OPTIONS=name:DigFresh,role:Wizard,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!acoustics\n",
       "moves": "\u0017wand of digging\nzol"
     }

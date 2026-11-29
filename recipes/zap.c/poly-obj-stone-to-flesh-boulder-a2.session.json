@@ -5,6 +5,8 @@
     {
       "seed": 9102572,
       "datetime": "20360911122400",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/zap.c/poly-obj-stone-to-flesh-boulder-a2/.nethackrc",
       "nethackrc": "OPTIONS=name:StoneBoulderA2,role:Wizard,race:human,gender=female,align=neutral,playmode=debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": " \u0017boulder\n#wizcast\n>s>"
     }

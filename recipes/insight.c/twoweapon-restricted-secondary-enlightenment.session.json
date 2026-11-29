@@ -5,6 +5,8 @@
     {
       "seed": 7302915,
       "datetime": "20380417093000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/insight.c/twoweapon-restricted-secondary-enlightenment/.nethackrc",
       "nethackrc": "OPTIONS=name:Twoblade,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "\u001b\u001b#wizwish\nuncursed club\n\u001bwf\u001bx\u001bT\u001bX\u001b\u0018    \u001b\u001b"
     }

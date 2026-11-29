@@ -5,6 +5,8 @@
     {
       "seed": 18634013,
       "datetime": "20601016122232",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/extended-list-bound-discover-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:ListReader,role:Valkyrie,race:human,gender:female,align:neutral,playmode:explore\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!acoustics,!tips,pettype:none,!debug_mongen\nBINDINGS=V:?\n",
       "moves": " .3Va\u001b."
     }

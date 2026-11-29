@@ -5,6 +5,8 @@
     {
       "seed": 5120447,
       "datetime": "20260214171500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/botl.c/noneoftheabove-polymorphed-rule-colors-jackal-title/.nethackrc",
       "nethackrc": "OPTIONS=name:Ula,role:Priest,race:human,gender:female,align:lawful,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips,color\nOPTIONS=statushilites:3,hilite_status:title/(polymorphed)/green\n",
       "moves": "#polyself\njackal\ns"
     }

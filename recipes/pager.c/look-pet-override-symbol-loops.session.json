@@ -4,6 +4,8 @@
     {
       "seed": 1873320,
       "datetime": "20410909121212",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/pager.c/look-pet-override-symbol-loops/.nethackrc",
       "nethackrc": "OPTIONS=name:Ylva,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!tips\nSYMBOLS=S_pet_override:@\n",
       "moves": "\u001b;."
     }

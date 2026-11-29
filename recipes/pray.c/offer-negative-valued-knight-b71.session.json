@@ -5,6 +5,8 @@
     {
       "seed": 78102037,
       "datetime": "20590318111700",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/pray.c/offer-negative-valued-knight-b71/.nethackrc",
       "nethackrc": "OPTIONS=name:B71Offering,role:Knight,race:human,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": "#wizwish\nwhite unicorn corpse\n #wizlevelport\n?\n>z  \u0006\u0014  lllllllllllllllllllllllllllllllllllllllllllllllllkkkkkkkkkkk. #offer\ny  "
     }

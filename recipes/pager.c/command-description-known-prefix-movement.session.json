@@ -5,6 +5,8 @@
     {
       "seed": 15533011,
       "datetime": "20541107213243",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/pager.c/command-description-known-prefix-movement/.nethackrc",
       "nethackrc": "OPTIONS=name:Lex,role:Wizard,race:human,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": ".& i   &m   &|   &h   ."
     }

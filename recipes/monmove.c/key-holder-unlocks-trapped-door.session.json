@@ -5,6 +5,8 @@
     {
       "seed": 6021187,
       "datetime": "20380807120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/monmove.c/key-holder-unlocks-trapped-door/.nethackrc",
       "nethackrc": "OPTIONS=name:Hild,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time,!tips,monpolycontrol\n",
       "moves": "#wizkill\nm.\u001b\u0017wand of polymorph\n\u001bll\u0007hostile shopkeeper\ny\u001bzekgnome lord\n\u001bhhh\u0017trapped locked door\n\u001bhs\u001bs\u001bs\u001bs\u001bs\u001bs\u001b"
     }

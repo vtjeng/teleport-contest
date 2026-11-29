@@ -5,6 +5,8 @@
     {
       "seed": 51150505,
       "datetime": "20570214091530",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/topl.c/yn-count-past-2-to-the-53/.nethackrc",
       "nethackrc": "OPTIONS=name:Hideo,role:Samurai,race:human,gender:male,align:lawful,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,menustyle:traditional\n",
       "moves": ".D)\nnnn#99999999999999999\n  i "
     }

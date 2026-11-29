@@ -4,18 +4,24 @@
     {
       "seed": 3391,
       "datetime": "20250222070000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/role.c/plnamesuffix-generic-name-after-saved-games-menu/.nethackrc",
       "nethackrc": "OPTIONS=name:Ann,role:Monk,race:human,gender:female,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "s\u001bSy"
     },
     {
       "seed": 3392,
       "datetime": "20250223070000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/role.c/plnamesuffix-generic-name-after-saved-games-menu/.nethackrc",
       "nethackrc": "OPTIONS=role:Rogue,race:orc,gender:male,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "nplay\rnRay-Wiz\ri\u001b"
     },
     {
       "seed": 3393,
       "datetime": "20250224070000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/role.c/plnamesuffix-generic-name-after-saved-games-menu/.nethackrc",
       "nethackrc": "OPTIONS=role:Rogue,race:orc,gender:male,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "nplayer\rq"
     }

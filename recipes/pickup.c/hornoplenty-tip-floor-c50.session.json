@@ -5,6 +5,8 @@
     {
       "seed": 91628507,
       "datetime": "20461112145307",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/pickup.c/hornoplenty-tip-floor-c50/.nethackrc",
       "nethackrc": "OPTIONS=name:C50FloorTip,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!acoustics,!autopickup\n",
       "moves": "  #wizwish\nuncursed horn of plenty\n#tip\no\n"
     }

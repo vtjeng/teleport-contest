@@ -5,6 +5,8 @@
     {
       "seed": 9061403,
       "datetime": "20460321110000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mon.c/shrieker-summons-norep-group/.nethackrc",
       "nethackrc": "OPTIONS=name:Ugg,role:Caveman,race:dwarf,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "\u0017amulet of ESP\n\u0017blindfold\nPfPg\u0007shrieker\n20s 20s 20s 20s 20s 20s 20s 20s 20s 20s 20s 20s 20s 20s 20s 20s 20s 20s 20s 20s 20s 20s 20s 20s 20s 20s 20s "
     }

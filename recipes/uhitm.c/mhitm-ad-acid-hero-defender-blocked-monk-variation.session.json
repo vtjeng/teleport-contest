@@ -5,6 +5,8 @@
     {
       "seed": 84062027,
       "datetime": "20351009132500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/mhitm-ad-acid-hero-defender-blocked-monk-variation/.nethackrc",
       "nethackrc": "OPTIONS=name:AcidMonk,role:Monk,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!acoustics,!safe_wait\n",
       "moves": "#wizgenesis\nhostile ochre jelly\n...................."
     }

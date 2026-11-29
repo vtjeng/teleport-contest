@@ -5,6 +5,8 @@
     {
       "seed": 83008302,
       "datetime": "20421103090200",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/spell.c/object-detection-wizcast-elf-variation-b83-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:B83Elf,role:Wizard,race:elf,gender:female,align:chaotic,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none\n",
       "moves": " #wizcast\n>h"
     }

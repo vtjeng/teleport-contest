@@ -5,6 +5,8 @@
     {
       "seed": 6620411,
       "datetime": "20261103141500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/display.c/mention-map-hero-leaves-stairs/.nethackrc",
       "nethackrc": "OPTIONS=name:Mapper,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,mention_map,terrainstatus,time\n",
       "moves": "\u001b\u001b\u001blhlhjkjkyunb.."
     }

@@ -5,6 +5,8 @@
     {
       "seed": 9631049,
       "datetime": "20340825172133",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/read.c/create-particular-peaceful/.nethackrc",
       "nethackrc": "OPTIONS=name:DispositionProbe,role:Valkyrie,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug\nOPTIONS=pettype:none,!acoustics,rest_on_space,!safe_wait\n",
       "moves": " \u0007peaceful newt\n"
     }

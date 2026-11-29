@@ -5,6 +5,8 @@
     {
       "seed": 7302245,
       "datetime": "20450822143012",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/explode.c/scatter-stopped-debris-bolt-resume/.nethackrc",
       "nethackrc": "OPTIONS=name:Debris,role:Wizard,race:elf,gender:female,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!autopickup\n",
       "moves": "\u0016?\nj#wizmap\n\u0014  {Hhh.Zal  "
     }

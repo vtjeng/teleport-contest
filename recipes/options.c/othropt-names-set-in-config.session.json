@@ -5,6 +5,8 @@
     {
       "seed": 5208813,
       "datetime": "20270419091522",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/othropt-names-set-in-config/.nethackrc",
       "nethackrc": "OPTIONS=name:Ostrid,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\nOPTIONS=bind keys\nOPTIONS=menu colors\nOPTIONS=status highlight rules\n",
       "moves": "ss"
     }

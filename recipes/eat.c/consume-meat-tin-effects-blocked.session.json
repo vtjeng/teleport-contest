@@ -4,6 +4,8 @@
   "segments": [{
     "seed": 2846117,
     "datetime": "20271105140722",
+    "tzOffset": 240,
+    "configfile_path": "/tmp/nhrc/recipes/eat.c/consume-meat-tin-effects-blocked/.nethackrc",
     "nethackrc": "OPTIONS=name:TinMeatTrial,role:Barbarian,race:human,gender:female,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!acoustics,!autopickup\n",
     "moves": "\u0017tin of kobold meat\nee  y"
   }]

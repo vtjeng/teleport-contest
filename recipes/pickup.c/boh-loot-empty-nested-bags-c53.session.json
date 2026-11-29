@@ -5,6 +5,8 @@
     {
       "seed": 51940377,
       "datetime": "20340416092700",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/pickup.c/boh-loot-empty-nested-bags-c53/.nethackrc",
       "nethackrc": "OPTIONS=name:C53FloorEmpty,role:Wizard,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": "  #wizwish\nuncursed bag of holding\n#wizwish\nuncursed bag of holding\ndp#loot\nso   "
     }

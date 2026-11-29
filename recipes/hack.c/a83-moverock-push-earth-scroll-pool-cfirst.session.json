@@ -5,6 +5,8 @@
     {
       "seed": 84563221,
       "datetime": "20430307131800",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/hack.c/a83-moverock-push-earth-scroll-pool-cfirst/.nethackrc",
       "nethackrc": "OPTIONS=name:A83MoverockEarth,role:Wizard,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!acoustics\nOPTIONS=pettype:none\n",
       "moves": "#wizintrinsic\n>>k\n \u0017pool\nl#wizwish\ncursed scroll of earth\nrp lh"
     }

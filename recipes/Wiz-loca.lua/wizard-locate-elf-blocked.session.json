@@ -4,6 +4,8 @@
     {
       "seed": 618048,
       "datetime": "20430517131500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/Wiz-loca.lua/wizard-locate-elf-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:WizLocaProbe,role:Wizard,race:elf,gender:female,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,playmode:debug,suppress_alert:3.4.3,symset:DECgraphics\nOPTIONS=!autopickup\n",
       "moves": ".#levelchange\n20\n                     \u0016?\n z"
     }

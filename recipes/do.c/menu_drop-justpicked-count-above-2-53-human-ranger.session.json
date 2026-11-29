@@ -5,6 +5,8 @@
     {
       "seed": 2718002,
       "datetime": "20330830194500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/do.c/menu_drop-justpicked-count-above-2-53-human-ranger/.nethackrc",
       "nethackrc": "OPTIONS=name:Faramir,role:Ranger,race:human,gender:male,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\nOPTIONS=playmode:debug\n",
       "moves": "\ndf\u001b,\u001bD9007199254741022P\n\u001b\u001bi"
     }

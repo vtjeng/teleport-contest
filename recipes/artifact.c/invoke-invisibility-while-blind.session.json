@@ -5,6 +5,8 @@
     {
       "seed": 8811,
       "datetime": "20261104120000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/artifact.c/invoke-invisibility-while-blind/.nethackrc",
       "nethackrc": "OPTIONS=name:Wizard,role:Archeologist,race:dwarf,gender:female,align:lawful\nOPTIONS=playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,time\n",
       "moves": " \u0017the Orb of Detection\n \u0017blindfold\n Pj#invoke\ni"
     }

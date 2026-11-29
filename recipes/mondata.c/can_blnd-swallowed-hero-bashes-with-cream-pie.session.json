@@ -5,6 +5,8 @@
     {
       "seed": 5051733,
       "datetime": "20380214101500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/mondata.c/can_blnd-swallowed-hero-bashes-with-cream-pie/.nethackrc",
       "nethackrc": "OPTIONS=name:Pieman,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time\n",
       "moves": " \u0017cream pie\nwe\u0007purple worm\nmsms Fh"
     }

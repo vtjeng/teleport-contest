@@ -5,6 +5,8 @@
     {
       "seed": 8432210,
       "datetime": "20270525100000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/teleport.c/water-teleport-destination-ordinary-control/.nethackrc",
       "nethackrc": "OPTIONS=name:DryTeleportControl,role:Knight,race:human,gender:male,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,acoustics,!autopickup,!tips\n",
       "moves": "  #teleport\nh.    "
     }

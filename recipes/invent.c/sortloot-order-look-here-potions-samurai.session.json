@@ -5,6 +5,8 @@
     {
       "seed": 4418,
       "datetime": "20450103221000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/invent.c/sortloot-order-look-here-potions-samurai/.nethackrc",
       "nethackrc": "OPTIONS=name:Tomoe,role:Samurai,race:human,gender:female,align:lawful,playmode:debug\nOPTIONS=!autopickup,!legacy,!tutorial\nOPTIONS=suppress_alert:3.4.3\n",
       "moves": " \u0017blindfold\nPf\u0017potion of acid\n\u0017potion of polymorph\n\u0017potion of restore ability\n\u0017potion of gain level\n\u0017potion of full healing\ndgdhdidjdkR:\u001b\\    "
     }

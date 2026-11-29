@@ -5,6 +5,8 @@
     {
       "seed": 93058172,
       "datetime": "20260930154500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/sit.c/throne-magic-mapping-a58-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:A58ThroneMap,role:Wizard,race:human,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,showexp,time,!autopickup,pettype:none\n",
       "moves": " \u0017cursed luckstone\n \u0017throne\n#sit\n 10\n "
     }

@@ -5,6 +5,8 @@
     {
       "seed": 7734021,
       "datetime": "20310611093000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/invent.c/pickup-cursed-figurine-timer/.nethackrc",
       "nethackrc": "OPTIONS=name:Figgy,role:Priest,race:human,gender:female,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
       "moves": "#wizwish\ncursed figurine of a newt\ndi,ss"
     }

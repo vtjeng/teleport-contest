@@ -5,6 +5,8 @@
     {
       "seed": 90416035,
       "datetime": "20421202114700",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/passive-object-hero-melee-wizard-glove-drain-survival-b88/.nethackrc",
       "nethackrc": "OPTIONS=name:ArmorPassiveB88D,role:Wizard,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!acoustics,!safe_wait,!autopickup\n",
       "moves": "#wizintrinsic\n100a\n \u0017uncursed amulet of life saving\nPo\u0017uncursed +9 gauntlets of dexterity\nWp\u0017uncursed +9 ring of increase accuracy\nPql\u0017uncursed +9 ring of increase accuracy\nPrw-#wizgenesis\nhostile sleeping disenchanter\nl  l "
     }

@@ -5,6 +5,8 @@
     {
       "seed": 118261311,
       "datetime": "21130214141400",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/mon.c/c118-blocked-genocide-carried-egg/.nethackrc",
       "nethackrc": "OPTIONS=name:GenocideSweep,role:Rogue,race:human,gender:male,align:chaotic,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen,!safe_wait\n",
       "moves": " \u0017cockatrice egg\n\u0017uncursed scroll of genocide\nrh  cockatrice\n...."
     }

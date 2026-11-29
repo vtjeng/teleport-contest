@@ -5,6 +5,8 @@
     {
       "seed": 48113,
       "datetime": "20330918101112",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/getpos.c/help-refresh-keeps-mapped-trap-blind/.nethackrc",
       "nethackrc": "OPTIONS=name:Refresh,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,!tips,!autopickup,pettype:none\n",
       "moves": "h\u0017magic trap\n\u0017blindfold\nPf#wizmap\n;?\n\u001b"
     }

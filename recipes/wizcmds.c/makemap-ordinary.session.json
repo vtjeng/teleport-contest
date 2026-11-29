@@ -5,6 +5,8 @@
     {
       "seed": 1464601,
       "datetime": "20520707101500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wizcmds.c/makemap-ordinary/.nethackrc",
       "nethackrc": "OPTIONS=name:Remap1464601,role:Wizard,race:human,gender:male,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!acoustics,!autopickup\n",
       "moves": "   .#wizmakemap\n   ."
     }

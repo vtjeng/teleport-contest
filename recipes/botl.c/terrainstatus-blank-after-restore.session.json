@@ -5,12 +5,16 @@
     {
       "seed": 6620421,
       "datetime": "20261103150000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/botl.c/terrainstatus-blank-after-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:Terrain,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,terrainstatus,time\n",
       "moves": "\u001bjjSy"
     },
     {
       "seed": 6620422,
       "datetime": "20261103153000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/botl.c/terrainstatus-blank-after-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:Terrain,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,terrainstatus,time\n",
       "moves": "\u001bkhlkkkllllhhhh"
     }

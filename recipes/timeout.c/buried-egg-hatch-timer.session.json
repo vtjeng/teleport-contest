@@ -5,6 +5,8 @@
     {
       "seed": 2750148,
       "datetime": "20510613190000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/timeout.c/buried-egg-hatch-timer/.nethackrc",
       "nethackrc": "OPTIONS=name:Digger,role:Archeologist,race:gnome,gender:male,align:neutral,playmode:debug,pauper,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,!acoustics,!safe_wait,time\n",
       "moves": "\u0017cockatrice egg\nda#wizbury\n50s50s50s50s50s"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 24019736,
       "datetime": "20610215133000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/pray.c/offer-negative-valued-lawful-priest-b71/.nethackrc",
       "nethackrc": "OPTIONS=name:B71Offering,role:Priest,race:human,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": ".#wizwish\nlawful altar\n#wizwish\nwhite unicorn corpse\n#offer\ny ",
       "recorderIsDst": true

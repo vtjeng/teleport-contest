@@ -4,6 +4,8 @@
   {
    "seed": 60417233,
    "datetime": "20450611083000",
+   "tzOffset": 240,
+   "configfile_path": "/tmp/nhrc/recipes/pager.c/checkfile-query-menu-priest/.nethackrc",
    "nethackrc": "OPTIONS=name:Lookup,role:Priest,race:human,gender:male,align:lawful,query_menu\nOPTIONS=!legacy,!tutorial,!splash_screen,!acoustics,!tips,pettype:none,!autopickup\n",
    "moves": " // . y \u001b// . n"
   }

@@ -5,6 +5,8 @@
     {
       "seed": 4410027,
       "datetime": "20380714093000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/minion.c/census-skips-parked-vault-guard/.nethackrc",
       "nethackrc": "OPTIONS=name:Visitor,role:Tourist,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time,!tips\n",
       "moves": "d$\u0014LLLLLLLlllllk. 30s Visitor\njsjjjjjhs   \u0017cursed scroll of genocide\nrm  newt\n "
     }

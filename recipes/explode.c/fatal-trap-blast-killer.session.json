@@ -4,6 +4,8 @@
     {
       "seed": 9102657,
       "datetime": "20360913124500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/explode.c/fatal-trap-blast-killer/.nethackrc",
       "nethackrc": "OPTIONS=name:BlastTrapProbe,role:Valkyrie,race:human,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": " l\u0017polymorph trap\n\u0017wand of cancellation\nzf> yn     "
     }

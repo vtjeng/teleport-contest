@@ -5,6 +5,8 @@
     {
       "seed": 70831992,
       "datetime": "20261002200000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/do_wear.c/a83-amulet-flying-off-spoteffects-variation/.nethackrc",
       "nethackrc": "OPTIONS=name:A83FlyingOffVar,role:Wizard,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!acoustics\nOPTIONS=pettype:none,time\n",
       "moves": ". \u0017uncursed amulet of flying\nPnR "
     }

@@ -5,6 +5,8 @@
   {
    "seed": 5530217,
    "datetime": "20310314101500",
+   "tzOffset": 240,
+   "configfile_path": "/tmp/nhrc/recipes/objnam.c/readobjnam-glass-called-reads-canonical-name/.nethackrc",
    "nethackrc": "OPTIONS=name:Vitra,role:Archeologist,race:dwarf,gender:female,align:lawful\nOPTIONS=playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup\n",
    "moves": " \u0017shiny white glass called plugh\n\u0017dusty green glass called xyzzy\n\u0017shiny red glass called plugh\n\u001b\u001bi\u001b"
   }

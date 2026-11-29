@@ -5,6 +5,8 @@
     {
       "seed": 17932016,
       "datetime": "20531018112133",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/pickup-types-saveoptions-caller-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:Mara,role:Healer,race:human,gender:female,align:neutral,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,menustyle:full,pickup_types:)\n",
       "moves": ".#saveoptions\n"
     }

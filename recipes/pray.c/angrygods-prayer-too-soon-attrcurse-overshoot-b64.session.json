@@ -5,6 +5,8 @@
     {
       "seed": 38092617,
       "datetime": "20260823100000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/pray.c/angrygods-prayer-too-soon-attrcurse-overshoot-b64/.nethackrc",
       "nethackrc": "OPTIONS=name:AngerProbeI,role:Rogue,race:orc,gender:female,align:chaotic,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!acoustics,!autopickup\n",
       "moves": "#pray\ny n  #pray\ny n  #pray\ny n  "
     }

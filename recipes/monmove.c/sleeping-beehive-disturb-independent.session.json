@@ -5,6 +5,8 @@
     {
       "seed": 9383012,
       "datetime": "20380910111213",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/monmove.c/sleeping-beehive-disturb-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:BeeDisturb,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug,!autopickup\n",
       "moves": ".\u001610\n."
     }

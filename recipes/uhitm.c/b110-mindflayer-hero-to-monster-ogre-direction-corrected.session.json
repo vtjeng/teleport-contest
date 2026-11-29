@@ -5,6 +5,8 @@
     {
       "seed": 713580,
       "datetime": "20471102100000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/b110-mindflayer-hero-to-monster-ogre-direction-corrected/.nethackrc",
       "nethackrc": "OPTIONS=name:BrainBiter2,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!autopickup,!acoustics,!safe_wait\n",
       "moves": " #wizgenesis\nhostile ogre\n#polyself\nmind flayer\n l"
     }

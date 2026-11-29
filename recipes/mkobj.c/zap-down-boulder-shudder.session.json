@@ -5,6 +5,8 @@
     {
       "seed": 15062291,
       "datetime": "20730915071500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mkobj.c/zap-down-boulder-shudder/.nethackrc",
       "nethackrc": "OPTIONS=name:Ilse,role:Priest,race:human,gender:female,align:neutral,playmode:debug,pettype:none\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
       "moves": "\u0017boulder\n\u001b\u0017boulder\n\u001b\u0017boulder\n\u001b\u0017wand of polymorph (0:20)\nzl>\u001bzl>\u001bzl>\u001bzl>\u001bzl>\u001bzl>\u001bzl>\u001bzl>\u001b"
     }

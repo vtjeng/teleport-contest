@@ -5,6 +5,8 @@
     {
       "seed": 6915203,
       "datetime": "20340805220000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/do.c/dodown-latent-levitation-ceases-in-bear-trap/.nethackrc",
       "nethackrc": "OPTIONS=name:Ilse,role:Valkyrie,race:dwarf,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time,!tips\n",
       "moves": "\u001b\u0017blessed potion of levitation\nj\u0017trapped bear trap\njkqe> "
     }

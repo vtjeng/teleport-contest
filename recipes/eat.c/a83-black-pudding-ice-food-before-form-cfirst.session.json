@@ -5,6 +5,8 @@
     {
       "seed": 34918305,
       "datetime": "20261003165200",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/eat.c/a83-black-pudding-ice-food-before-form-cfirst/.nethackrc",
       "nethackrc": "OPTIONS=name:A83VomitBlackPudding2,role:Wizard,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": "\u0017ice\n\u0017food ration\n\u0017food ration\n\u0017food ration\n\u0017food ration\n#polyself\nblack pudding\n"
     }

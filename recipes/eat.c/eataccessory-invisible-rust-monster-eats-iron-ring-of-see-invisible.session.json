@@ -5,6 +5,8 @@
     {
       "seed": 4471982,
       "datetime": "20391204101000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/eat.c/eataccessory-invisible-rust-monster-eats-iron-ring-of-see-invisible/.nethackrc",
       "nethackrc": "OPTIONS=name:Vera,role:Rogue,race:human,gender:female,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none",
       "moves": " \u0017potion of invisibility\nqg #polyself\nrust monster\n \u0017ring of see invisible\nenh\u0017ring of see invisible\neni  "
     }

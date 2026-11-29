@@ -4,6 +4,8 @@
     {
       "seed": 3381907,
       "datetime": "20400118220415",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/pager.c/look-remembered-unseen-with-boulder-I/.nethackrc",
       "nethackrc": "OPTIONS=name:Torvi,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!tips\nSYMBOLS=S_boulder:I\n",
       "moves": "\u0017blindfold\nPe\u0007newt\n4s;k.\n\n\n"
     }

@@ -4,6 +4,8 @@
   {
    "seed": 83150426,
    "datetime": "20490919161500",
+   "tzOffset": 240,
+   "configfile_path": "/tmp/nhrc/recipes/do_wear.c/ring-finger-repeat-cursed-gloves/.nethackrc",
    "nethackrc": "OPTIONS=name:Ringer,role:Wizard,race:gnome,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!acoustics,!tips,pettype:none,!autopickup\n",
    "moves": " \u0017cursed leather gloves\n\u0017uncursed ring of adornment\nWo Ppl\u0001r:"
   }

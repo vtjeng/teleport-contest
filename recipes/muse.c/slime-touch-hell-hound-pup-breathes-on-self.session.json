@@ -5,6 +5,8 @@
     {
       "seed": 3916640,
       "datetime": "20360402181500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/muse.c/slime-touch-hell-hound-pup-breathes-on-self/.nethackrc",
       "nethackrc": "OPTIONS=name:Oozer,role:Caveman,race:dwarf,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "\u001b\u001b#levelchange\n20\n\u001b\u001b\u001b#wizwish\nfloating eye corpse\n\u001b\u001bef\u001b\u001b\u001b\u001b\u0007hell hound pup\n\u001b\u001b#polyself\ngreen slime\n\u001b\u001b\u001bFl\u001b\u001bFl\u001b\u001b#polyself\ngreen slime\n\u001b\u001b\u001bFl\u001b\u001bFl\u001b\u001b#polyself\ngreen slime\n\u001b\u001b\u001bFl\u001b\u001bFl\u001b\u001b#polyself\ngreen slime\n\u001b\u001b\u001bFl\u001b\u001bFl\u001b\u001b#polyself\ngreen slime\n\u001b\u001b\u001bFl\u001b\u001bFl\u001b\u001bFl\u001b\u001b#polyself\ngreen slime\n\u001b\u001b\u001bFl\u001b\u001bFl\u001b\u001bFl\u001b\u001b#polyself\ngreen slime\n\u001b\u001b\u001bFl\u001b\u001bFl\u001b\u001bFl\u001b\u001bFl\u001b\u001b#polyself\ngreen slime\n\u001b\u001b\u001bFl\u001b\u001bFl\u001b\u001bFl\u001b\u001b#polyself\ngreen slime\n\u001b\u001b\u001bFl\u001b\u001bFl\u001b\u001bFl\u001b\u001bFl\u001b\u001b#polyself\ngreen slime\n\u001b\u001b\u001bFl\u001b\u001bFl\u001b\u001b#polyself\ngreen slime\n\u001b\u001b\u001bFl\u001b\u001bFl\u001b\u001bFl\u001b\u001b"
     }

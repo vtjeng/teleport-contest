@@ -5,6 +5,8 @@
     {
       "seed": 9174201,
       "datetime": "20631022090001",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/Mon-strt.lua/mon-strt-direct-male-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:MonStrtProbe,role:Monk,race:human,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "  #wizloaddes\nMon-strt.lua\n "
     }

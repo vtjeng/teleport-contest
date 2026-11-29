@@ -5,6 +5,8 @@
     {
       "seed": 61211,
       "datetime": "20270423183000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/role.c/incompatible-race-and-alignment-share-top-line/.nethackrc",
       "nethackrc": "OPTIONS=name:Gus,role:Tourist,race:!human,align:!neutral,msg_window:full\nOPTIONS=!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "y y  \u0010\u001b"
     }

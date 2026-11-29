@@ -5,6 +5,8 @@
     {
       "seed": 9841007,
       "datetime": "20330412111317",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/detect.c/mfind0-stalker-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:SenseProbe,role:Wizard,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!acoustics\n",
       "moves": " \u0007stalker\ns."
     }

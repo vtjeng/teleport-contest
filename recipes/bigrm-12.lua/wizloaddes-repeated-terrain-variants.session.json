@@ -5,6 +5,8 @@
     {
       "seed": 7140258,
       "datetime": "20380610103000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/bigrm-12.lua/wizloaddes-repeated-terrain-variants/.nethackrc",
       "nethackrc": "OPTIONS=name:Builder,role:Monk,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "\u001b\u001b#wizloaddes\nbigrm-12\n\u001b\u001b\u001b#wizloaddes\nbigrm-12\n\u001b\u001b\u001b#wizloaddes\nbigrm-12\n\u001b\u001b\u001b#wizloaddes\nbigrm-12\n\u001b\u001b\u001b#wizloaddes\nbigrm-12\n\u001b\u001b\u001b#wizloaddes\nbigrm-12\n\u001b\u001b\u001b#wizloaddes\nbigrm-12\n\u001b\u001b\u001b#wizloaddes\nbigrm-12\n\u001b\u001b\u001b"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 271828,
       "datetime": "20131105201500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/wizcmds.c/sanity-check-wizloadlua-vision-engraving/.nethackrc",
       "nethackrc": "OPTIONS=name:Cartographer,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\nOPTIONS=playmode:debug,sanity_check\n",
       "moves": "  #wizloadlua\nbigrm-3\n                        "
     }

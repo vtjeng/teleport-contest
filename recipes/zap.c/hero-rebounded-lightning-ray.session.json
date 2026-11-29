@@ -5,6 +5,8 @@
     {
       "seed": 12473861,
       "datetime": "20440215121500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/zap.c/hero-rebounded-lightning-ray/.nethackrc",
       "nethackrc": "OPTIONS=name:ShockRebound,role:Wizard,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!safe_wait\n",
       "moves": " \u0017wand of lightning\n\u0007gas spore\nzol"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 6652071,
       "datetime": "20391122170500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/monmove.c/monflee-gremlin-flees-lit-gold-dragon-scale-mail-tourist/.nethackrc",
       "nethackrc": "OPTIONS=name:Tobias,role:Tourist,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time",
       "moves": " \u0017blessed gold dragon scale mail\nWm \u0007gremlin\nmsmsmsms"
     }

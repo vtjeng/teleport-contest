@@ -4,6 +4,8 @@
   "segments": [{
     "seed": 19760926,
     "datetime": "20060926142700",
+    "tzOffset": 240,
+    "configfile_path": "/tmp/nhrc/recipes/pickup.c/boh-explosion-blocked/.nethackrc",
     "nethackrc": "OPTIONS=name:BagGap,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!acoustics\n",
     "moves": "  #wizwish\nbag of holding\n#wizwish\nbag of holding\n#wizwish\nfood ration\ndo#loot\nia\npy"
   }]

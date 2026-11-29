@@ -5,6 +5,8 @@
     {
       "seed": 61834207,
       "datetime": "20330214080906",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/shared_menu_optfn-abbreviated-select-and-invert-ignored-gnome-wizard/.nethackrc",
       "nethackrc": "OPTIONS=name:Fizzwick,role:Wizard,race:gnome,gender:female,align:neutral,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\nOPTIONS=menu_select_p:Z,menu_invert_a:I\nOPTIONS=MENU_DESELECT_ALL:&\n",
       "moves": "\n?l  j"
     }

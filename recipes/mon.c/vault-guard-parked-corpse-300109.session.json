@@ -4,6 +4,8 @@
     {
       "seed": 300109,
       "datetime": "20470716102030",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mon.c/vault-guard-parked-corpse-300109/.nethackrc",
       "nethackrc": "OPTIONS=name:Vaulter,role:Archeologist,race:human,gender:male,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,!acoustics\n",
       "moves": " \u0014  hhkkkkkkkk.\u001bsae  l\u001bl\u001bael\u001bl\u001bael\u001bhh\u001bssssssssssssssssssssssssssss Indy\nss#wizkill\nll.   \u001b"
     }

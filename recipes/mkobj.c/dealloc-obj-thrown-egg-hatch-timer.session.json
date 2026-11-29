@@ -5,6 +5,8 @@
     {
       "seed": 7731904,
       "datetime": "20340512091733",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mkobj.c/dealloc-obj-thrown-egg-hatch-timer/.nethackrc",
       "nethackrc": "OPTIONS=name:Ovid,role:Valkyrie,race:dwarf,gender:female,align:lawful,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
       "moves": "\u00172 black naga eggs\n\u0007jackal\ntejtek..."
     }

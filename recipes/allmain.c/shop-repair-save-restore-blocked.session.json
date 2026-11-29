@@ -4,6 +4,8 @@
     {
       "seed": 71294513,
       "datetime": "20830417120500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/allmain.c/shop-repair-save-restore-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:RestoreProbe,role:Wizard,race:human,gender:female,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!acoustics\n",
       "moves": "."
     }

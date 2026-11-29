@@ -4,6 +4,8 @@
     {
       "seed": 5630911,
       "datetime": "20190302224500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/getpos.c/high-byte-key-ibmgraphics-symbol-farlook/.nethackrc",
       "nethackrc": "OPTIONS=name:Bertil,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips,!autopickup,number_pad:1\nOPTIONS=symset:IBMgraphics\n",
       "moves": ";ô÷ñú7ð\u001b"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 203,
       "datetime": "20260702081500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/display.c/mention-map-unexplored-revisit/.nethackrc",
       "nethackrc": "OPTIONS=name:Ivo,role:Healer,race:gnome,gender:male,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips,mention_map\n",
       "moves": "     #wizintrinsic\n>500v\n  #wizlevelport\n12\n   s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s s "
     }

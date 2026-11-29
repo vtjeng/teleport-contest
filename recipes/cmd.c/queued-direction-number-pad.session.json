@@ -5,6 +5,8 @@
     {
       "seed": 20261188,
       "datetime": "20400420161000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/queued-direction-number-pad/.nethackrc",
       "nethackrc": "OPTIONS=name:Hilde,role:Valkyrie,race:human,gender:female,align:neutral,number_pad:1,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!tips\n",
       "moves": " 888#therecmdmenu\n8a  "
     }

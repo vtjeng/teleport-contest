@@ -5,6 +5,8 @@
     {
       "seed": 260927234,
       "datetime": "20260927041500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/potion.c/gain-level-blessed-polymorphed-c23/.nethackrc",
       "nethackrc": "OPTIONS=name:GainPolymorphed,role:Valkyrie,race:human,gender:female,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none\n",
       "moves": " \u0017blessed potion of gain level\n#polyself\nred dragon\n   qe"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 51150502,
       "datetime": "20570214091530",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/botl.c/status-menu-threshold-rejects-plus-minus/.nethackrc",
       "nethackrc": "OPTIONS=name:Brynja,role:Valkyrie,race:human,gender:female,align:lawful,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": ".#optionsfull\n:status highlight rules\n\n:armor-class\nn+-5\n\u001b\u001b\u001b\u001b\u001b\u001b."
     }

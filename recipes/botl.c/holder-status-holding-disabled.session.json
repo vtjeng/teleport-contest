@@ -5,6 +5,8 @@
     {
       "seed": 8420170,
       "datetime": "20261024020000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/botl.c/holder-status-holding-disabled/.nethackrc",
       "nethackrc": "OPTIONS=name:StickyStatus,role:Healer,race:human,gender:male,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!acoustics,!debug_mongen,!autopickup,!tips,!cond_holding\n",
       "moves": "#polyself\nbarbed devil\n          #wizgenesis\nsleeping hostile iron golem\n          Fl          Fj          Fn          "
     }

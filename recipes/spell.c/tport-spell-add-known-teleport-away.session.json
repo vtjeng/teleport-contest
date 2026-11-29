@@ -5,6 +5,8 @@
     {
       "seed": 5512411,
       "datetime": "20470802091000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/spell.c/tport-spell-add-known-teleport-away/.nethackrc",
       "nethackrc": "OPTIONS=name:Porter,role:Wizard,race:elf,gender:male,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,playmode:debug,!tips\n",
       "moves": " \u0017blessed spellbook of teleport away\nrp    m\u0014s   "
     }

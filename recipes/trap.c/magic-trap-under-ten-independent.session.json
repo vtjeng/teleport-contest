@@ -5,6 +5,8 @@
     {
       "seed": 95761328,
       "datetime": "20410817142633",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/magic-trap-under-ten-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:TrapFateProbe,role:Valkyrie,race:human,gender:female,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,time\n",
       "moves": " h\u0017magic trap\nlh"
     }

@@ -4,6 +4,8 @@
     {
       "seed": 9001,
       "datetime": "20400101090000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/extralev.c/rogue-level-teleport/.nethackrc",
       "nethackrc": "OPTIONS=name:RogueProbe,role:Wizard,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none\n",
       "moves": " \u0016?\n R\n",
       "comment": "Freshly selected Rogue-level entry: production debug level teleport (Ctrl-V, level menu, Rogue) reaches makeroguerooms() and makerogueghost()."

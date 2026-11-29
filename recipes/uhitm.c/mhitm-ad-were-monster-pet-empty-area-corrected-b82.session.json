@@ -4,6 +4,8 @@
   "segments": [{
     "seed": 6821438,
     "datetime": "20390318162742",
+    "tzOffset": 240,
+    "configfile_path": "/tmp/nhrc/recipes/uhitm.c/mhitm-ad-were-monster-pet-empty-area-corrected-b82/.nethackrc",
     "nethackrc": "OPTIONS=name:B82PetLycanClear,role:Wizard,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!safe_wait\n",
     "moves": " #wizintrinsic\na>>h\n #wizgenesis\nhostile newt\n#wizgenesis\ntame rat wererat\n."
   }]

@@ -5,6 +5,8 @@
     {
       "seed": 917332,
       "datetime": "20310922101500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/end.c/lifesaved-amulet-monster-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:LifeMonster,role:Wizard,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,!autopickup\n",
       "moves": " .\u0017amulet of life saving\nWn\u0007minotaur\n jj   "
     }

@@ -5,6 +5,8 @@
     {
       "seed": 71230431,
       "datetime": "20641106174500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/files.c/wizkit-missing-file/.nethackrc",
       "nethackrc": "OPTIONS=name:Kitless,role:Tourist,race:human,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\nWIZKIT=firstkit\nWIZKIT=my kit list\n",
       "moves": "    i  "
     }

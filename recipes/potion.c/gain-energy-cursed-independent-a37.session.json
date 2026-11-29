@@ -5,6 +5,8 @@
     {
       "seed": 938027103,
       "datetime": "20380621200553",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/potion.c/gain-energy-cursed-independent-a37/.nethackrc",
       "nethackrc": "OPTIONS=name:EnergyCursedA37,role:Wizard,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none\n",
       "moves": " \u0017cursed potion of gain energy\nqn"
     }

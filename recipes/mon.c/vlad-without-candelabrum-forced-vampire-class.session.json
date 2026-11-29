@@ -5,6 +5,8 @@
     {
       "seed": 8810041,
       "datetime": "20380311090000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/mon.c/vlad-without-candelabrum-forced-vampire-class/.nethackrc",
       "nethackrc": "OPTIONS=name:Vlader,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time,!tips,!confirm,monpolycontrol\n",
       "moves": "\u0017blessed scroll of genocide\nrf  V\n\u001b\u0017+60 ring of increase accuracy\n\u0017blindfold\nPgr\u001b\u0007sleeping Vlad the Impaler\ny\u001b#polyself\nwater nymph\n\u001b\u001bFh  \u001bFh  \u001bPh  Ph  n  n  n nms  n  n ms  n n  n ms  n  nms  n  nms n  n n V\n V\n V\n V\n V\n "
     }

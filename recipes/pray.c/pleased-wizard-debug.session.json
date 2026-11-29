@@ -4,6 +4,8 @@
     {
       "seed": 450123,
       "datetime": "20310405112233",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/pray.c/pleased-wizard-debug/.nethackrc",
       "nethackrc": "OPTIONS=name:PleasedProbe,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!acoustics\n",
       "comment": "Independent wizard-mode prayer reaches prayer_done()'s coaligned successful arm and pleased() after the confirmation and force prompts.",
       "moves": " #pray\ny y   "

@@ -5,6 +5,8 @@
     {
       "seed": 182447309,
       "datetime": "20260910142000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/sit.c/vlad-tower-special-throne-attrcurse-independent-b64-seed2/.nethackrc",
       "nethackrc": "OPTIONS=name:B64VladGate,role:Rogue,race:human,gender:female,align:chaotic,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!autopickup,!acoustics\n",
       "moves": " \u0016?\n>Gk\u0017throne\n#sit\n 7\n"
     }

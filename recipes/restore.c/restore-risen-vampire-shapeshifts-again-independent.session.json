@@ -4,12 +4,16 @@
     {
       "seed": 80442917,
       "datetime": "20661122071000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/restore-risen-vampire-shapeshifts-again-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:Nightfall,role:Valkyrie,race:human,gender:female,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips,pettype:none\n",
       "moves": " #levelchange\n30\n\u001b\u0017blindfold\n\u0007vampire\nFjFj Sy"
     },
     {
       "seed": 80442918,
       "datetime": "20661122083000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/restore-risen-vampire-shapeshifts-again-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:Nightfall,role:Valkyrie,race:human,gender:female,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips,pettype:none\n",
       "moves": " n 20s  "
     }

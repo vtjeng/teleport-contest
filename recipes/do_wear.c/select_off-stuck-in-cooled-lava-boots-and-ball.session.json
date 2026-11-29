@@ -5,6 +5,8 @@
     {
       "seed": 7400127,
       "datetime": "20420405100000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/do_wear.c/select_off-stuck-in-cooled-lava-boots-and-ball/.nethackrc",
       "nethackrc": "OPTIONS=name:Sif,role:Valkyrie,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time,!tips",
       "moves": " h\u0017iron shoes\n\u0017ring of fire resistance\n\u0017wand of cold\n\u0017uncursed scroll of punishment\nWePfrrh ,\u0017lava\n zg> Tetil"
     }

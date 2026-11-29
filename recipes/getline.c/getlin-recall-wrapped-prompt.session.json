@@ -5,6 +5,8 @@
     {
       "seed": 51907,
       "datetime": "20380214093000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/getline.c/getlin-recall-wrapped-prompt/.nethackrc",
       "nethackrc": "OPTIONS=name:Genny,role:Priest,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "\u0017uncursed scroll of genocide\nrj  \n ab\u0010 c\u0010 \u001bn\u0010 \bnone\n"
     }

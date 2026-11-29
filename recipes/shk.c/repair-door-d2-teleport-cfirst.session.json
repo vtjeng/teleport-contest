@@ -5,6 +5,8 @@
     {
       "seed": 67110079,
       "datetime": "20900101145920",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/shk.c/repair-door-d2-teleport-cfirst/.nethackrc",
       "nethackrc": "OPTIONS=name:RepairProbe,role:Wizard,race:human,gender:female,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "     #wizlevelport\n2\n#wizmap\n\u0014  lllllllllllllllllllllllllllllllllllllllllkkkk.\u0017wand of digging\n\u0017potion of healing\n \u00171000 gold pieces\nzol yldgh......"
     }

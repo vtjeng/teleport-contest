@@ -4,12 +4,16 @@
     {
       "seed": 482650,
       "datetime": "20270311213000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/wintty.c/menu-search-prompt-then-page-turn/.nethackrc",
       "nethackrc": "OPTIONS=name:Ansgar,role:Knight,race:human,gender:male,align:lawful,pettype:none\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips,!autopickup\n",
       "moves": "  O:zqx\n>:mail\n><\u001bi\u001b"
     },
     {
       "seed": 482651,
       "datetime": "20270311214500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/wintty.c/menu-search-prompt-then-page-turn/.nethackrc",
       "nethackrc": "OPTIONS=name:Ansgar,role:Knight,race:human,gender:male,align:lawful,pettype:none\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips,!autopickup\n",
       "moves": "  O>:zq\u001b\u001b>>\u001b:\u001b"
     }

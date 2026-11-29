@@ -5,6 +5,8 @@
     {
       "seed": 8432098,
       "datetime": "20270222100000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/makemon.c/quantum-container-owner-normal/.nethackrc",
       "nethackrc": "OPTIONS=name:GnomeCaveProbe,role:Caveman,race:gnome,gender:female,align:neutral,playmode:debug,pettype:cat,!legacy,!tutorial,!splash_screen,acoustics,!autopickup,!tips\n",
       "moves": "  \u0017uncursed +0 helm of opposite alignment\n    #wizlevelport\n?\n>J                        nothing\n    #wizintrinsic\n800h800i800j800t>>800h\n    m.    n    \nm.    n    \nm.    n    \nm.    n    \nm.    n    \nm.    n    \nm.    n    \nm.    n    \nm.    n    \nm.    n    \nm.    n    \nm.    n    \nm.    n    \nm.    n    \nm.    n    \nm.    n    \nm.    n    \nm.    n    \nm.    n    \nm.    n    \nm.    n    \nm.    n"
     }

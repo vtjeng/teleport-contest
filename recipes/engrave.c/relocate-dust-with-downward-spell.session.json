@@ -5,6 +5,8 @@
     {
       "seed": 91420135,
       "datetime": "21330519101800",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/engrave.c/relocate-dust-with-downward-spell/.nethackrc",
       "nethackrc": "OPTIONS=name:Relocation,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": "  .E-\nQuartz\n.#wizcast\n>n> ."
     }

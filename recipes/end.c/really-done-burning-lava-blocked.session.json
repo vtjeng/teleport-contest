@@ -5,6 +5,8 @@
     {
       "seed": 812347,
       "datetime": "20470412101623",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/end.c/really-done-burning-lava-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:BurningProbe,role:Valkyrie,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none\n",
       "moves": "  #levelchange\n20\n                    \u0016?\nl .#wizintrinsic\n>h\n mn"
     }

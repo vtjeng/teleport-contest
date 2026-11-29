@@ -5,6 +5,8 @@
     {
       "seed": 8150227,
       "datetime": "20380922174500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/topten.c/config-error-high-bytes-then-score-list/.nethackrc",
       "nethackrc": "OPTIONS=name:Žofie,role:Healer,race:human,gender:female,align:neutral,!legacy,!tutorial,!splash_screen,!autopickup,pettype:none\nOPTIONS=disclose:-i -a -v -g -c -o\nOPTIONS=fruit:šťáva,žádná_volba\nMENUCOLOR=\"ř\"=nebarva\n",
       "moves": "\n #quit\ny "
     }

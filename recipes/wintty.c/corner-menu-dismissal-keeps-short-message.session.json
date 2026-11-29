@@ -5,6 +5,8 @@
     {
       "seed": 40613,
       "datetime": "20381109071244",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/wintty.c/corner-menu-dismissal-keeps-short-message/.nethackrc",
       "nethackrc": "OPTIONS=name:Clipper,role:Valkyrie,race:dwarf,gender:female,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips,!autopickup,pettype:none,!verbose\n",
       "moves": "lldbdd\u0014_. "
     }

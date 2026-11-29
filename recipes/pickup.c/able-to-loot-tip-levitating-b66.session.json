@@ -5,6 +5,8 @@
     {
       "seed": 66021002,
       "datetime": "20420218141200",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/pickup.c/able-to-loot-tip-levitating-b66/.nethackrc",
       "nethackrc": "OPTIONS=name:B66TipCeiling,role:Wizard,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!acoustics,!autopickup\n",
       "moves": "#wizwish\npotion of levitation\nqnl#wizwish\nlarge box\ndo#tip\n"
     }

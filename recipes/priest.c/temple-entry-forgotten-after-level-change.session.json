@@ -5,6 +5,8 @@
     {
       "seed": 4470130,
       "datetime": "20370923100000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/priest.c/temple-entry-forgotten-after-level-change/.nethackrc",
       "nethackrc": "OPTIONS=name:Pilgrim,role:Priest,race:human,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!tips\n",
       "moves": " \u0016?\n>w\u001b\u00161\n\u0016?\n>w\u001b\u0017scroll of magic mapping\nri\u001b\u0014_l.   "
     }

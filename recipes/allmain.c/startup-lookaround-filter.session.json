@@ -4,6 +4,8 @@
     {
       "seed": 27713,
       "datetime": "20040719101500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/allmain.c/startup-lookaround-filter/.nethackrc",
       "nethackrc": "OPTIONS=name:Looker,role:Ranger,race:gnome,gender:male,align:neutral,!legacy,!tutorial,!splash_screen,mention_map,whatis_filter:area\n",
       "moves": "     "
     }

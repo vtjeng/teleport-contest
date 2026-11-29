@@ -5,6 +5,8 @@
     {
       "seed": 64100321,
       "datetime": "20321214103000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/zap.c/a83-cold-ray-flying-pool-wand-cfirst-seed64100321-probe/.nethackrc",
       "nethackrc": "OPTIONS=name:A83ColdRay,role:Wizard,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!acoustics\nOPTIONS=pettype:none,time\n",
       "moves": "#wizintrinsic\n>>k\n \u0017pool\nl\u0017wand of cold\ni"
     }

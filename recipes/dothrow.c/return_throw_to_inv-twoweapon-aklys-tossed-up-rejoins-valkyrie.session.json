@@ -5,6 +5,8 @@
     {
       "seed": 9047213,
       "datetime": "20390513142000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dothrow.c/return_throw_to_inv-twoweapon-aklys-tossed-up-rejoins-valkyrie/.nethackrc",
       "nethackrc": "OPTIONS=name:Sigrun,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none",
       "moves": " \u0017aklys\nweTXte<i\u001b"
     }

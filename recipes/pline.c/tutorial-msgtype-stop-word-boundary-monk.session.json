@@ -4,6 +4,8 @@
     {
       "seed": 32109,
       "datetime": "20280911170000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/pline.c/tutorial-msgtype-stop-word-boundary-monk/.nethackrc",
       "nethackrc": "OPTIONS=name:Yuki,role:Monk,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!splash_screen,pettype:none\nMSGTYPE=stop \"\\btutorial\\b\"\n",
       "moves": " y    hhhy    "
     }

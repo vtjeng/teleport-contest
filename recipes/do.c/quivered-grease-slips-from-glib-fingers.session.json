@@ -4,6 +4,8 @@
     {
       "seed": 23409,
       "datetime": "20430927154023",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/do.c/quivered-grease-slips-from-glib-fingers/.nethackrc",
       "nethackrc": "OPTIONS=name:Slick,role:Rogue,race:orc,gender:female,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,playmode:debug,suppress_alert:3.7.0,!autopickup\n",
       "moves": "\u0017blessed can of grease\nQiai-ais"
     }

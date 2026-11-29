@@ -5,6 +5,8 @@
     {
       "seed": 90311476,
       "datetime": "20421225113045",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/zap.c/bhitm-slow-monster-wand-independent-b48/.nethackrc",
       "nethackrc": "OPTIONS=name:B48SlowWand,role:Wizard,race:human,gender=male,align=neutral,playmode=debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": " \u0007hostile kobold\n\u0017wand of slow monster\nznn"
     }

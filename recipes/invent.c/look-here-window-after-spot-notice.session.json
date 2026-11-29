@@ -4,6 +4,8 @@
     {
       "seed": 663104,
       "datetime": "20420711203000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/invent.c/look-here-window-after-spot-notice/.nethackrc",
       "nethackrc": "OPTIONS=name:Hild,role:Valkyrie,race:dwarf,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips,!autopickup,pettype:none,playmode:debug,spot_monsters\n",
       "moves": "\u0017cursed scroll of light\nre dadb\u0007tame brown mold\n\u0007brown mold\nh nkkkkkkk  "
     }

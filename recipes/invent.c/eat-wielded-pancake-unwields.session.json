@@ -4,6 +4,8 @@
   "segments": [{
     "seed": 46118207,
     "datetime": "20440917131415",
+    "tzOffset": 240,
+    "configfile_path": "/tmp/nhrc/recipes/invent.c/eat-wielded-pancake-unwields/.nethackrc",
     "nethackrc": "OPTIONS=name:WieldPancake,role:Wizard,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!acoustics,pettype:none\n",
     "moves": " \u0017uncursed pancake\nwoeoi"
   }]

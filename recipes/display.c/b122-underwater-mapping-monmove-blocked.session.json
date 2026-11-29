@@ -5,6 +5,8 @@
     {
       "seed": 78122001,
       "datetime": "20961006113000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/display.c/b122-underwater-mapping-monmove-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:WaterProbe,role:Wizard,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": " #wizintrinsic\n>g\n \u0017pool\n.      \u0012#wizmap\n  \u001bm."
     }

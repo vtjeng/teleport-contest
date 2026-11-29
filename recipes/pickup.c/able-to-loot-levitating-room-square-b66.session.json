@@ -5,6 +5,8 @@
     {
       "seed": 66021001,
       "datetime": "20420217141200",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/pickup.c/able-to-loot-levitating-room-square-b66/.nethackrc",
       "nethackrc": "OPTIONS=name:B66LootCeiling,role:Wizard,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!acoustics,!autopickup\n",
       "moves": "#wizwish\npotion of levitation\nqnl#wizwish\nlarge box\ndo#loot\n"
     }

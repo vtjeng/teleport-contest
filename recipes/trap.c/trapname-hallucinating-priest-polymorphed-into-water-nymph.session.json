@@ -5,6 +5,8 @@
     {
       "seed": 6194023,
       "datetime": "20340722141205",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/trapname-hallucinating-priest-polymorphed-into-water-nymph/.nethackrc",
       "nethackrc": "OPTIONS=name:Ilse,role:Priest,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,playmode:debug,!autopickup\n",
       "moves": "#polyself\nwater nymph\n\r\u0017potion of hallucination\nqjl\u0017squeaky board\nhl^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^.^."
     }

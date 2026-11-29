@@ -5,6 +5,8 @@
     {
       "seed": 4726918,
       "datetime": "20330621140500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dokick.c/dokick-levitating-hostile-goblin-recoil-b64-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:DokickRecoilB64,role:Wizard,race:human,gender=female,align=neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!tips\n",
       "moves": "#wizwish\npotion of levitation\nqo#wizgenesis\nhostile goblin\n\u0004h"
     }

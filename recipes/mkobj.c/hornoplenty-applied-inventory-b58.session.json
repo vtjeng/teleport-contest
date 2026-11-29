@@ -5,6 +5,8 @@
     {
       "seed": 84379261,
       "datetime": "20450323111709",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mkobj.c/hornoplenty-applied-inventory-b58/.nethackrc",
       "nethackrc": "OPTIONS=name:B58Horn,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!acoustics,playmode:debug,!autopickup\n",
       "moves": "#wizwish\nblindfold\nae#wizwish\nhorn of plenty\naf"
     }

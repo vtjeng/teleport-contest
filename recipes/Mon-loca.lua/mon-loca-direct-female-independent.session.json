@@ -5,6 +5,8 @@
     {
       "seed": 17209111,
       "datetime": "20591009182317",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/Mon-loca.lua/mon-loca-direct-female-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:MonLocaProbe,role:Monk,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "  #wizloaddes\nMon-loca\n "
     }

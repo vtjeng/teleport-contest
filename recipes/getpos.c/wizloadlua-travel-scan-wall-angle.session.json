@@ -5,6 +5,8 @@
     {
       "seed": 44318820,
       "datetime": "20610305223915",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/getpos.c/wizloadlua-travel-scan-wall-angle/.nethackrc",
       "nethackrc": "OPTIONS=name:Scanner,role:Ranger,race:elf,gender:male,align:chaotic,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": "  #wizloadlua\nknox\n\u0006\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b_  >\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b:"
     }

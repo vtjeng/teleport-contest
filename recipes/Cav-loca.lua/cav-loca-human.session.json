@@ -5,6 +5,8 @@
     {
       "seed": 16991011,
       "datetime": "20650918152631",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/Cav-loca.lua/cav-loca-human/.nethackrc",
       "nethackrc": "OPTIONS=name:CavLocaProbe,role:Cavewoman,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": ".#wizloaddes\nCav-loca.lua\n            #wizmap\n        "
     }

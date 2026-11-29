@@ -5,6 +5,8 @@
     {
       "seed": 71850012,
       "datetime": "20390521163055",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/monmove.c/minetown-subroom-shop-wares-ignored/.nethackrc",
       "nethackrc": "OPTIONS=name:Tamsin,role:Archeologist,race:human,gender:female,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,time\n",
       "moves": "\n\u0016?\n w\n\n\n\u0014 \nLljjj.ohj\u0007gnomish wizard\n\u0014HHhhhhhKkkkk.msmsmsmsmsms"
     }

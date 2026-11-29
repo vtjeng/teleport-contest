@@ -5,6 +5,8 @@
     {
       "seed": 5517302,
       "datetime": "20310214093000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/pager.c/rogue-doorway-mimic-wall-description/.nethackrc",
       "nethackrc": "OPTIONS=name:Wallie,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "#wizlevelport\nrogue\n\njllll\u00076 small mimics\n      "
     }

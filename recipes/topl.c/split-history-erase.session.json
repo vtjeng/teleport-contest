@@ -5,6 +5,8 @@
     {
       "seed": 450207,
       "datetime": "20310406070829",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/topl.c/split-history-erase/.nethackrc",
       "nethackrc": "OPTIONS=name:SplitHistory,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!acoustics,playmode:debug\n",
       "moves": "  #wizwish\n3 food ration\nmiaI32 z\u001b"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 8300041,
       "datetime": "20260927091541",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/sit.c/altar-wrath-sit-independent-b24/.nethackrc",
       "nethackrc": "OPTIONS=name:AltarWitness,role:Wizard,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,!autopickup,time,playmode:debug\n",
       "moves": "\n#wizwish\naltar\n   #sit\n."
     }

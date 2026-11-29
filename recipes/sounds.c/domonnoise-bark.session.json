@@ -5,6 +5,8 @@
     {
       "seed": 8210003,
       "datetime": "20320607080910",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/sounds.c/domonnoise-bark/.nethackrc",
       "nethackrc": "OPTIONS=name:BarkProbe,role:Priest,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=!acoustics\n",
       "moves": " #chat\ny"
     }

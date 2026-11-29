@@ -5,6 +5,8 @@
     {
       "seed": 71004070,
       "datetime": "20310604092500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/apply.c/snuff-candle-throw-hit-a70-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:CandleHitA70,role:Wizard,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!acoustics,!autopickup\n",
       "moves": " #wizwish\nlit wax candle\n#wizgenesis\nhostile gremlin\ntob"
     }

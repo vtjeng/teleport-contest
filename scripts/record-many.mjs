@@ -22,20 +22,19 @@
 // succeeds. Failures are listed at the end with the tail of their log, and
 // the command exits 1 when any recording failed.
 //
-// The options file's path appears on screen (option help, options-file
-// errors). scripts/record-session.mjs puts it in a random temporary directory
-// unless a segment names configfile_path, which would make those screens
-// differ on every recording. phase2/README.md, "Launch `config`", gives the
-// judge's default as /home/rodney/.nethackrc, so each job runs in a bwrap
-// mount namespace with a private /home/rodney, and a segment without
-// configfile_path is recorded with that default. The field is removed again
-// from the output, so the recording reads as if the default had applied.
+// Every segment must carry tzOffset and configfile_path. Without tzOffset the
+// recorder plays in America/New_York, and recorder patch 001 takes the DST
+// flag from the day of recording, so the same input records differently in
+// summer and winter. Without configfile_path the recorder puts the options
+// file, whose path C prints (option help, options-file errors), in a random
+// temporary HOME. The recorder uses the path's directory as HOME, so no two
+// session files may name the same one (scripts/corpus-inputs.test.mjs).
 //
 // Env: NETHACK_INSTALL names the install to copy (default: the one
 // nethack-c/build-recorder.sh writes).
 
 import { spawn } from 'node:child_process';
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { availableParallelism, tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -45,15 +44,17 @@ const INSTALL = process.env.NETHACK_INSTALL
     || join(ROOT, 'nethack-c/recorder/install/games/lib/nethackdir');
 // options.c nh_getenv() discards an environment value longer than BUFSZ / 2.
 const NETHACKDIR_MAX_LENGTH = 128;
-// phase2/README.md, `configfile_path`: "default `/home/rodney/.nethackrc`".
-export const JUDGE_HOME = '/home/rodney';
+// Where the corpus's configfile_path directories live; record-many clears
+// one before recording into it, and nothing outside this root.
+const HOME_ROOT = '/tmp/nhrc/';
 
-// Bind every existing /home entry back over a private tmpfs, then the job's
-// own directory at JUDGE_HOME, which need not exist on the host.
-function sandbox(home) {
-    const keep = readdirSync('/home').flatMap((name) => ['--bind', `/home/${name}`, `/home/${name}`]);
-    return ['--bind', '/', '/', '--dev-bind', '/dev', '/dev', '--tmpfs', '/home', ...keep,
-        '--bind', home, JUDGE_HOME, '--'];
+/** Why `session` cannot be recorded deterministically, or null. */
+export function launchProblem(session) {
+    for (const [index, segment] of (session.segments ?? []).entries()) {
+        if (!Number.isInteger(segment.tzOffset)) return `segment ${index} has no tzOffset`;
+        if (typeof segment.configfile_path !== 'string') return `segment ${index} has no configfile_path`;
+    }
+    return null;
 }
 
 function parseArgs(args) {
@@ -73,26 +74,21 @@ function parseArgs(args) {
 }
 
 function recordOne({ input, output }) {
+    const session = JSON.parse(readFileSync(input, 'utf8'));
+    const problem = launchProblem(session);
+    if (problem) return Promise.resolve({ input, ok: false, why: problem });
+    // A HOME left from an earlier recording could hold files C reads (an
+    // options file #saveoptions wrote). Start each recording without them.
+    for (const { configfile_path: path } of session.segments)
+        if (path.startsWith(HOME_ROOT)) rmSync(dirname(path), { recursive: true, force: true });
     const work = mkdtempSync(join(tmpdir(), 'nhrec-'));
     const install = join(work, 'i');
     if (install.length > NETHACKDIR_MAX_LENGTH) throw new Error(`install path too long: ${install}`);
     cpSync(INSTALL, install, { recursive: true });
-    const home = join(work, 'home');
-    mkdirSync(home);
-    const session = JSON.parse(readFileSync(input, 'utf8'));
-    const injected = [];
-    for (const [index, segment] of (session.segments ?? []).entries()) {
-        if (segment.configfile_path !== undefined) continue;
-        segment.configfile_path = `${JUDGE_HOME}/.nethackrc`;
-        injected.push(index);
-    }
-    const staged = join(work, 'in.session.json');
-    writeFileSync(staged, JSON.stringify(session));
     const partial = join(work, 'out.session.json');
     return new Promise((done) => {
         let log = '';
-        const child = spawn('bwrap', [...sandbox(home), process.execPath,
-            join(ROOT, 'tools/synthetic/record-session.mjs'), staged, partial], {
+        const child = spawn(process.execPath, [join(ROOT, 'tools/synthetic/record-session.mjs'), input, partial], {
             env: { ...process.env, NETHACK_INSTALL: install, NETHACK_BINARY: join(install, 'nethack'),
                 TMPDIR: work },
             stdio: ['ignore', 'pipe', 'pipe'],
@@ -102,10 +98,8 @@ function recordOne({ input, output }) {
         child.on('close', (code, signal) => {
             const ok = code === 0 && existsSync(partial);
             if (ok) {
-                const recorded = JSON.parse(readFileSync(partial, 'utf8'));
-                for (const index of injected) delete recorded.segments[index].configfile_path;
                 mkdirSync(dirname(output), { recursive: true });
-                writeFileSync(output, JSON.stringify(recorded));
+                writeFileSync(output, readFileSync(partial));
             }
             rmSync(work, { recursive: true, force: true });
             done({ input, ok, why: ok ? '' : `exit ${signal ?? code}: ${log.trim().split('\n').slice(-3).join(' | ')}` });
@@ -133,4 +127,5 @@ async function main() {
     if (failures.length) process.exitCode = 1;
 }
 
-main().catch((error) => { console.error(`record-many: ${error.message}`); process.exitCode = 1; });
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url))
+    main().catch((error) => { console.error(`record-many: ${error.message}`); process.exitCode = 1; });

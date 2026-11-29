@@ -5,6 +5,8 @@
     {
       "seed": 91827731,
       "datetime": "20340517112344",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/squeaky-board-monster-wakes-goblin-deaf-variation-c67/.nethackrc",
       "nethackrc": "OPTIONS=name:SqkyMonsterC67,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!acoustics,!autopickup,!safe_wait,time\nOPTIONS=permadeaf\n",
       "moves": "l\u0017squeaky board\n#wizgenesis\nnewt\nh. . . . . . . ."
     }

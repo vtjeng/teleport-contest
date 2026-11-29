@@ -4,6 +4,8 @@
     {
       "seed": 840021,
       "datetime": "20260814101500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/counted-movement/.nethackrc",
       "nethackrc": "OPTIONS=name:CountWalkA,role:Healer,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none\n",
       "moves": " 3h",
       "comment": "Independent positive count reaches cmd.c rhack()'s MOVEMENTCMD walk arm; the existing moveloop_core repeat caller consumes the remaining two steps."
@@ -11,6 +13,8 @@
     {
       "seed": 840031,
       "datetime": "20260814101500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/counted-movement/.nethackrc",
       "nethackrc": "OPTIONS=name:CountWalkB,role:Valkyrie,race:dwarf,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none\n",
       "moves": " 4l",
       "comment": "Changed role, race, direction, count, and seed independently exercise the same counted walk admission."
@@ -18,6 +22,8 @@
     {
       "seed": 840051,
       "datetime": "20260814101500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/counted-movement/.nethackrc",
       "nethackrc": "OPTIONS=name:CountRun,role:Healer,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none\n",
       "moves": " 3H",
       "comment": "A positive count on the direct shifted runwest binding reaches the same MOVEMENTCMD admission with context.run=1."
@@ -25,6 +31,8 @@
     {
       "seed": 840061,
       "datetime": "20260814101500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/counted-movement/.nethackrc",
       "nethackrc": "OPTIONS=name:CountRush,role:Valkyrie,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none\n",
       "moves": " 3\u0019",
       "comment": "A positive count on Ctrl-Y (0x19), cmd.c reset_commands()'s direct rushnorthwest binding, reaches the source MOVEMENTCMD admission with context.run=3."

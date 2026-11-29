@@ -5,6 +5,8 @@
     {
       "seed": 28406611,
       "datetime": "20500207083047",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/sp_lev.c/tutorial-entry-walk/.nethackrc",
       "nethackrc": "OPTIONS=name:Learner,role:Valkyrie,race:dwarf,gender:female,align:lawful,tutorial,!legacy,!splash_screen,pettype:none,!autopickup\n",
       "moves": "    llj"
     }

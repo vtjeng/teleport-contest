@@ -5,6 +5,8 @@
     {
       "seed": 2290417,
       "datetime": "20470915221840",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mon.c/dog-move-mfndpos-tower-no-boundary/.nethackrc",
       "nethackrc": "OPTIONS=name:Mirela,role:Healer,race:gnome,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:cat,!autopickup,!safe_wait\n",
       "moves": "  #wizlevelport\n?\nq    #wizloaddes\ntut-2\n    \u0007newt\n.j                   "
     }

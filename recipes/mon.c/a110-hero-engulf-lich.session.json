@@ -5,6 +5,8 @@
     {
       "seed": 61106110,
       "datetime": "20420217133000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/mon.c/a110-hero-engulf-lich/.nethackrc",
       "nethackrc": "OPTIONS=name:CorpseA110,role:Wizard,race:human,gender:female,align:neutral\nOPTIONS=playmode:debug,pettype:none,pauper,!legacy,!tutorial,!splash_screen,!acoustics,!safe_wait\n",
       "moves": " #polyself\npurple worm\n #wizgenesis\nhostile lich\n Fj      ."
     }

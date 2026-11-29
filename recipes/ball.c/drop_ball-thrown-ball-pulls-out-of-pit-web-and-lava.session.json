@@ -5,6 +5,8 @@
     {
       "seed": 5580001,
       "datetime": "20330522140000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/ball.c/drop_ball-thrown-ball-pulls-out-of-pit-web-and-lava/.nethackrc",
       "nethackrc": "OPTIONS=name:Kim,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time\n",
       "moves": "jl\u0017cursed scroll of punishment\nrf ,\u0017pit\nlh tgjj,k\u0017web\nlhtgjj,\u0017ring of fire resistance\nPhl\u0017lava\n  tgk"
     }

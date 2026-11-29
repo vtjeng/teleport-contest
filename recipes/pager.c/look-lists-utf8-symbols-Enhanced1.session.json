@@ -4,6 +4,8 @@
     {
       "seed": 7720453,
       "datetime": "20190817194502",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/pager.c/look-lists-utf8-symbols-Enhanced1/.nethackrc",
       "nethackrc": "OPTIONS=name:Hana,role:Samurai,race:human,gender:female,align:lawful\nOPTIONS=playmode:debug,!legacy,!tutorial,!autopickup,color,symset:Enhanced1\n",
       "moves": "E-\rxyzzy\r/e\u001b/m\u001bdc/o\u001bl/O\u001b\u0006/T\u001b/M\u001b/E\u001b/t\u001b;h.s"
     }

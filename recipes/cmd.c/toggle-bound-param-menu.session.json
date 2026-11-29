@@ -5,6 +5,8 @@
     {
       "seed": 7310442,
       "datetime": "20261115143000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/toggle-bound-param-menu/.nethackrc",
       "nethackrc": "OPTIONS=name:Probe,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!autopickup,!legacy,!tutorial,!splash_screen,pettype:none\n",
       "moves": "#optionsfull\n      h\na~:toggle:\nautopickup\n\u001b\u001b~"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 84815116,
       "datetime": "20320516102347",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/potion.c/levitation-sink/.nethackrc",
       "nethackrc": "OPTIONS=name:LevitationExtra,role:Barbarian,race:human,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen\n",
       "moves": ".\u0017sink\n\u0017uncursed potion of levitation\nqne       ."
     }

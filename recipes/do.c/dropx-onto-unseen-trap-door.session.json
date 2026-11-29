@@ -5,6 +5,8 @@
     {
       "seed": 8823001,
       "datetime": "20390318120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/do.c/dropx-onto-unseen-trap-door/.nethackrc",
       "nethackrc": "OPTIONS=name:Rurik,role:Valkyrie,race:human,gender:male,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
       "moves": "l\u0017trap door\n db dd \u0017mastodon corpse\n  ...."
     }

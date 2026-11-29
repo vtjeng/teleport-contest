@@ -5,6 +5,8 @@
     {
       "seed": 15029011,
       "datetime": "20671021154900",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/pray.c/anger-sacrifice-neutral/.nethackrc",
       "nethackrc": "OPTIONS=name:Wrathneutral,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!acoustics,!tips,!debug_mongen,pettype:none\n",
       "moves": " l\u0017neutral altar\n\u0017human corpse\n#offer\ne      :"
     }

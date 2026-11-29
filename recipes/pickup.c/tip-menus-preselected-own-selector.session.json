@@ -5,6 +5,8 @@
     {
       "seed": 80417266,
       "datetime": "20460819133000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/pickup.c/tip-menus-preselected-own-selector/.nethackrc",
       "nethackrc": "OPTIONS=name:Spillway,role:Wizard,race:gnome,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!acoustics,!autopickup\n",
       "moves": "  #wizwish\nsack\n#wizwish\nsack\n#wizwish\nsack\n#wizwish\nsack\ndpdq#tip\nir-"
     }

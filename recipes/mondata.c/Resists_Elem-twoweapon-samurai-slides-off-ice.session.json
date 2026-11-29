@@ -5,6 +5,8 @@
     {
       "seed": 6100433,
       "datetime": "20410611090000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mondata.c/Resists_Elem-twoweapon-samurai-slides-off-ice/.nethackrc",
       "nethackrc": "OPTIONS=name:Rin,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none\n",
       "moves": "X\u0017ice\nl"
     }

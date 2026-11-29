@@ -5,6 +5,8 @@
     {
       "seed": 1402806,
       "datetime": "20491112131415",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/engrave.c/nodir-enlightenment/.nethackrc",
       "nethackrc": "OPTIONS=name:Engrave1402806,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!acoustics,!autopickup\n",
       "moves": ".\u0017uncursed wand of enlightenment (0:3)\nEe                   Know\n    ."
     }

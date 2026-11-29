@@ -5,6 +5,8 @@
     {
       "seed": 6230040,
       "datetime": "20350921154500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/teleport.c/fountain-monster-lands-on-level-teleporter/.nethackrc",
       "nethackrc": "OPTIONS=name:PortFount,role:Samurai,race:human,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": "l\u0017level teleporter\nl\u0017fountain\nqy\u001bs"
     }

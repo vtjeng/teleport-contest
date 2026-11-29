@@ -5,6 +5,8 @@
     {
       "seed": 5540001,
       "datetime": "20330522140000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/steal.c/steal-cloak-over-shirt-tourist/.nethackrc",
       "nethackrc": "OPTIONS=name:Kim,role:Tourist,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time\n",
       "moves": "\u0017dwarvish cloak\nWnDAa\n                sssssss\u0007nymph\nFj ms "
     }

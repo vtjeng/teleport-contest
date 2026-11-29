@@ -4,6 +4,8 @@
     {
       "seed": 95876,
       "datetime": "20290620100000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/pline.c/tutorial-msgtype-stop-everything-gnome-wizard/.nethackrc",
       "nethackrc": "OPTIONS=name:Fizzwick,role:Wizard,race:gnome,gender:male,align:neutral\nOPTIONS=!legacy,!splash_screen,pettype:none\nMSGTYPE=stop \".*\"\n",
       "moves": "  y      hhhy        "
     }

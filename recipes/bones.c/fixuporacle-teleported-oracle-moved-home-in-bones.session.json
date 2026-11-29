@@ -5,6 +5,8 @@
     {
       "seed": 8203117,
       "datetime": "20360707201500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/bones.c/fixuporacle-teleported-oracle-moved-home-in-bones/.nethackrc",
       "nethackrc": "OPTIONS=name:Seer,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time",
       "moves": " \u0016?\nc \u0014  ljjj. \u0017wand of teleportation\nzfb\u0017wand of death\nzg.  yqy"
     }

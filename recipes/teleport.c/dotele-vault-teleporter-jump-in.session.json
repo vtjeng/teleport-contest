@@ -5,6 +5,8 @@
     {
       "seed": 7302399,
       "datetime": "20380604151500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/teleport.c/dotele-vault-teleporter-jump-in/.nethackrc",
       "nethackrc": "OPTIONS=name:Oozer,role:Healer,race:gnome,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time,!tips\n",
       "moves": "\u00163\n\u0017cloak of magic resistance\nWl\u0014LLLLLLlj. 15s#wizkill\nn.\u001b20sokk20skk20sk\u0014 y  "
     }

@@ -5,6 +5,8 @@
     {
       "seed": 27183177,
       "datetime": "20570712091530",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/topl.c/autodescribe-wrapped-latin1-name/.nethackrc",
       "nethackrc": "OPTIONS=name:Kai,role:Wizard,race:elf,gender:male,align:chaotic,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:cat,!autopickup,!debug_mongen,!acoustics,!tips\n",
       "moves": "#name\nmm.Ã©Ã©Ã©Ã©Ã©Ã©Ã©Ã©Ã©Ã©Ã©Ã©Ã©Ã©Ã©Ã©Ã©Ã©Ã©Ã©Ã©Ã©Ã©Ã©Ã©Ã©Ã©Ã©Ã©Ã©Ã©Ã©Ã©Ã©Ã©Ã©Ã©Ã©Ã©\n;m."
     }

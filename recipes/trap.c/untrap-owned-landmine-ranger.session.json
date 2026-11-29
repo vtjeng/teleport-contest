@@ -5,6 +5,8 @@
     {
       "seed": 1442907,
       "datetime": "20580409103011",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/untrap-owned-landmine-ranger/.nethackrc",
       "nethackrc": "OPTIONS=name:Untrap1442907,role:Ranger,race:human,gender:male,align:chaotic,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen,time\n",
       "moves": " j\u0017untrapped land mine\nag  ........#untrap\n>     ."
     }

@@ -5,6 +5,8 @@
     {
       "seed": 61120418,
       "datetime": "20330212091500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/files.c/wizkit-dev-null-not-directory/.nethackrc",
       "nethackrc": "OPTIONS=name:Nulldir,role:Caveman,race:gnome,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\nWIZKIT=/dev/null/kit\n",
       "moves": "    i  "
     }

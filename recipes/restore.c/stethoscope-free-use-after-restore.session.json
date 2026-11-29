@@ -5,12 +5,16 @@
     {
       "seed": 5120877,
       "datetime": "20440618143000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/stethoscope-free-use-after-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:Rill,role:Healer,race:gnome,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!tips,time\n",
       "moves": "ssac.Sy"
     },
     {
       "seed": 5120878,
       "datetime": "20440618160000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/stethoscope-free-use-after-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:Rill,role:Healer,race:gnome,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!tips,time\n",
       "moves": "ac.ac.ss"
     }

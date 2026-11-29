@@ -5,6 +5,8 @@
     {
       "seed": 114261030,
       "datetime": "20690218123000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/c114-trapped-door-open-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:CallerGap,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": " \u0017horizontal wall\n\u0017trapped closed door\nhol    "
     }

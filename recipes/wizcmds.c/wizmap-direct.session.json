@@ -4,6 +4,8 @@
     {
       "seed": 9061201,
       "datetime": "20310912091500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wizcmds.c/wizmap-direct/.nethackrc",
       "nethackrc": "OPTIONS=name:Mapd,role:Wizard,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug\n",
       "moves": ".\u0006"
     }

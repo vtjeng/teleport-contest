@@ -5,6 +5,8 @@
     {
       "seed": 17032031,
       "datetime": "20490719140217",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/in-use-direct-empty-tools-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:InUseKeys,role:Barbarian,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!tips,!debug_mongen\n",
       "moves": "  (  ."
     }

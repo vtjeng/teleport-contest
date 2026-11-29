@@ -5,6 +5,8 @@
     {
       "seed": 8558163,
       "datetime": "20351014102917",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/objnam.c/called-samurai-harp-discoveries/.nethackrc",
       "nethackrc": "OPTIONS=name:AliasPilot,role:Samurai,race:human,gender:female,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen\n",
       "moves": ".\u0017uncursed magic harp\n#name\nofstrings\ni \\    "
     }

@@ -5,6 +5,8 @@
     {
       "seed": 19035022,
       "datetime": "20631118152535",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/spell.c/preflight-amulet-healer-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:Preflight,role:Healer,race:human,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "  .\u0017Amulet of Yendor\n  uncursed orange\n  Za      ."
     }

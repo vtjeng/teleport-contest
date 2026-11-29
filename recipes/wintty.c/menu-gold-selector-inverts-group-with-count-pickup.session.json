@@ -5,6 +5,8 @@
     {
       "seed": 15507288,
       "datetime": "20240127235119",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/wintty.c/menu-gold-selector-inverts-group-with-count-pickup/.nethackrc",
       "nethackrc": "OPTIONS=name:Marisol,role:Tourist,race:human,gender:female,align:neutral,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\nOPTIONS=symset:DECgraphics\n",
       "moves": " d$df,$6$f2f\n:i\u001b"
     }

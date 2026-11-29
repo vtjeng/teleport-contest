@@ -5,6 +5,8 @@
     {
       "seed": 5520913,
       "datetime": "20290609171500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/polyself.c/spin-web-over-statue-trap/.nethackrc",
       "nethackrc": "OPTIONS=name:Weaver,role:Healer,race:gnome,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!autopickup\n",
       "moves": "l\u0017statue trap\n#polyself\ngiant spider\n  #monster\n  s"
     }

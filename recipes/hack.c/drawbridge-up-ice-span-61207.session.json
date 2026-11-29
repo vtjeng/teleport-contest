@@ -4,6 +4,8 @@
     {
       "seed": 61207,
       "datetime": "20470614091530",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/hack.c/drawbridge-up-ice-span-61207/.nethackrc",
       "nethackrc": "OPTIONS=name:Icebridge,role:Samurai,race:human,gender:male,align:lawful,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,!acoustics\n",
       "moves": " \u0016?\nj\u0014  llllllk.\u0017wand of cold\nzflllll\u001bl\u001b\u0017tripe ration\ndg\u0007tame kitten\nhsssss"
     }

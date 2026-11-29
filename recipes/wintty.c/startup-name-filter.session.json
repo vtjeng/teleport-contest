@@ -4,6 +4,8 @@
     {
       "seed": 912345,
       "datetime": "20310914112233",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wintty.c/startup-name-filter/.nethackrc",
       "nethackrc": "OPTIONS=role:Healer,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!acoustics,!autopickup\n",
       "moves": "Probe\n  ."
     }

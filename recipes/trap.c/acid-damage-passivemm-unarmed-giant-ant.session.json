@@ -5,6 +5,8 @@
     {
       "seed": 42763123,
       "datetime": "20351104153700",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/acid-damage-passivemm-unarmed-giant-ant/.nethackrc",
       "nethackrc": "OPTIONS=name:AcidAnt,role:Wizard,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!autopickup,!acoustics,!safe_wait\n",
       "moves": " #wizintrinsic\nb\n #wizintrinsic\n>>h\n #wizgenesis\nhostile acid blob\n #wizgenesis\nhostile giant ant\n . . . . . . . . . . . . . . . . . . . ."
     }

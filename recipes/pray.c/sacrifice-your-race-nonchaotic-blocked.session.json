@@ -4,6 +4,8 @@
     {
       "seed": 84421041,
       "datetime": "20340612091739",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/pray.c/sacrifice-your-race-nonchaotic-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:RaceOffense,role:Wizard,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!acoustics\n",
       "moves": " \u0017chaotic altar\n\u0017human corpse\n #offer\ny "
     }

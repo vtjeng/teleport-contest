@@ -4,6 +4,8 @@
     {
       "seed": 402966,
       "datetime": "20280513081544",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/symbols.c/other-symbol-kept-by-new-symset/.nethackrc",
       "nethackrc": "OPTIONS=name:Wren,role:Caveman,race:dwarf,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,playmode:debug,suppress_alert:3.4.3,!autopickup,symset:Blank\n",
       "moves": "\u0017boulder\nhs#optionsfull\n>>>>>>l\njsl"
     }

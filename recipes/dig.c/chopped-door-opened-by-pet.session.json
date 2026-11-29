@@ -5,6 +5,8 @@
     {
       "seed": 6021187,
       "datetime": "20380807120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dig.c/chopped-door-opened-by-pet/.nethackrc",
       "nethackrc": "OPTIONS=name:Hild,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time,!tips\n",
       "moves": "#wizkill\nm.\u001bh\u0017closed door\n\u001bh\u0007tame gnome lord\n\u001b\u0017uncursed -20 axe\n\u001bwe\u0014ll.\u001baehs\u001b"
     }

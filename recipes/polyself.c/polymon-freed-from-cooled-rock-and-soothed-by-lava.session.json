@@ -5,6 +5,8 @@
     {
       "seed": 6290117,
       "datetime": "20391104092500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/polyself.c/polymon-freed-from-cooled-rock-and-soothed-by-lava/.nethackrc",
       "nethackrc": "OPTIONS=name:Magma,role:Valkyrie,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time\n",
       "moves": " \u0017ring of fire resistance\nPer\u0017lava\n \u0017wand of cold\nzf> #polyself\nxorn\nl\u0017lava\n #polyself\nsalamander\n"
     }

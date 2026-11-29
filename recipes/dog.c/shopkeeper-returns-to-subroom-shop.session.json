@@ -5,6 +5,8 @@
     {
       "seed": 71850012,
       "datetime": "20390521163055",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dog.c/shopkeeper-returns-to-subroom-shop/.nethackrc",
       "nethackrc": "OPTIONS=name:Tamsin,role:Archeologist,race:human,gender:female,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,time\n",
       "moves": "\n\u0016?\n w\n\n\n#levelchange\n14\n\u001b\u00172000 gold pieces\n\u0014 \nhjjj.\n\n,\n\u0014hhkkk.\n\n\n\n\u0016?\nbp\n\n\nms\u001bms\u001b\u0016?\n w\u001b\u001b\u001bms\u001bms\u001bms\u001bms\u001bms\u001bms\u001b"
     }

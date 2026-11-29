@@ -5,6 +5,8 @@
     {
       "seed": 1412803,
       "datetime": "20510304151617",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/wizcmds.c/flip-both-floor-object/.nethackrc",
       "nethackrc": "OPTIONS=name:Flip1412803,role:Valkyrie,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!acoustics,!autopickup\n",
       "moves": ".dd#wizfliplevel\n3."
     }

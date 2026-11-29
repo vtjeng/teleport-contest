@@ -4,6 +4,8 @@
   "segments": [{
     "seed": 71032841,
     "datetime": "20510203040506",
+    "tzOffset": 300,
+    "configfile_path": "/tmp/nhrc/recipes/invent.c/a83-sortloot-loot-xname-food-pair-menu-corrected-cfirst/.nethackrc",
     "nethackrc": "OPTIONS=name:A83LootSortFood,role:Wizard,race:human,gender:female,align:neutral,playmode:debug,sortloot:full\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!acoustics,pettype:none\n",
     "moves": " .\u0017food ration\n\u0017cram ration\ne?"
   }]

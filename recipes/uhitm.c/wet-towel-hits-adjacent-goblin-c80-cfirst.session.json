@@ -4,6 +4,8 @@
     {
       "seed": 93581427,
       "datetime": "20370506110000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/wet-towel-hits-adjacent-goblin-c80-cfirst/.nethackrc",
       "nethackrc": "OPTIONS=name:C80TowelHit,role:Wizard,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!acoustics,!autopickup\n",
       "moves": "\u0017wet towel\nwo#wizgenesis\nhostile goblin\nh"
     }

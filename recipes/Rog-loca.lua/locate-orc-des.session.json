@@ -5,6 +5,8 @@
     {
       "seed": 19436143,
       "datetime": "20590810174031",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/Rog-loca.lua/locate-orc-des/.nethackrc",
       "nethackrc": "OPTIONS=name:CavernNagas,role:Rogue,race:orc,gender:male,align:chaotic,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "   #wizloaddes\nRog-loca.lua\n                #wizmap\n                "
     }

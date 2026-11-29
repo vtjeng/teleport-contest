@@ -5,6 +5,8 @@
     {
       "seed": 4417093,
       "datetime": "20310214163500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/zap.c/poly-obj-invoked-sceptre-conflict-off/.nethackrc",
       "nethackrc": "OPTIONS=name:Hoister,role:Caveman,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!autopickup\n",
       "moves": "\u0017the Sceptre of Might\n #invoke\nf\u0017potion of polymorph\n#dip\nfg#dip\nfg#dip\nfg#dip\nfg#dip\nfg"
     }

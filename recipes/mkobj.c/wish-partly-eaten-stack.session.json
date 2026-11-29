@@ -5,6 +5,8 @@
     {
       "seed": 88120547,
       "datetime": "20480706120500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mkobj.c/wish-partly-eaten-stack/.nethackrc",
       "nethackrc": "OPTIONS=name:Ottar,role:Barbarian,race:orc,gender:male,align:chaotic,playmode:debug,pettype:none\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
       "moves": "\u0017uncursed partly eaten cram ration\n\u0017uncursed partly eaten cram ration\n"
     }

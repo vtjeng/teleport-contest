@@ -5,6 +5,8 @@
     {
       "seed": 15641023,
       "datetime": "20560120101433",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/scores-live-signed-counts/.nethackrc",
       "nethackrc": "OPTIONS=name:Holt,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": ".#optionsfull\n:scores\n\n2147483648top/4294967298around\n#optionsfull\n:scores\n\u001b\u001b."
     }

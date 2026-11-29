@@ -5,6 +5,8 @@
     {
       "seed": 6904418,
       "datetime": "20410309130500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/apply.c/knight-jump-out-of-web-and-lava/.nethackrc",
       "nethackrc": "OPTIONS=name:Leaper,role:Knight,race:human,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "\u001b\u001bn#wizwish\nweb\n\u001b\u001blh\u001b\u001b#jump\n\u001b\u001bllj.\u001b\u001b#wizwish\nring of fire resistance\n\u001b\u001bPir\u001b\u001b#wizwish\nlava\n\u001b\u001b#jump\nhhk.\u001b\u001b#wizwish\nwand of cold\n\u001b\u001bzj>\u001b\u001b#jump\nhhk.\u001b\u001b"
     }

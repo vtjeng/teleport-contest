@@ -5,6 +5,8 @@
     {
       "seed": 6123579,
       "datetime": "20360310083000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/zap.c/bhito-undead-turning-eel-twitches-blind-healer-hears/.nethackrc",
       "nethackrc": "OPTIONS=name:Mirela,role:Healer,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips,playmode:debug,!autopickup,pettype:none\n",
       "moves": "\u001b\u0017wand of undead turning\n\u0017giant eel corpse\ndlhzkl\u0017newt corpse\nl\rdmh\u0017potion of hallucination\n\u0017blindfold\nqnPozkl"
     }

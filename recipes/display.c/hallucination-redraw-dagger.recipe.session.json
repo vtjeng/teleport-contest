@@ -5,6 +5,8 @@
     {
       "seed": 127070201,
       "datetime": "20550204162317",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/display.c/hallucination-redraw-dagger.recipe/.nethackrc",
       "nethackrc": "OPTIONS=name:RedrawProbe,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": " dbh#wizintrinsic\nh\n #wizintrinsic\n\u001b"
     }

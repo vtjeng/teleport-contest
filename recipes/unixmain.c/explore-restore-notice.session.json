@@ -4,12 +4,16 @@
     {
       "seed": 52317,
       "datetime": "20340306141522",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/unixmain.c/explore-restore-notice/.nethackrc",
       "nethackrc": "OPTIONS=name:Ostler,role:Priest,race:human,gender:female,align:neutral\nOPTIONS=playmode:explore,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,time\n",
       "moves": "  #annotate\ncamp by the fountain\nSy"
     },
     {
       "seed": 52318,
       "datetime": "20340306150907",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/unixmain.c/explore-restore-notice/.nethackrc",
       "nethackrc": "OPTIONS=name:Ostler,role:Priest,race:human,gender:female,align:neutral\nOPTIONS=playmode:explore,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,time\n",
       "moves": "   nss"
     }

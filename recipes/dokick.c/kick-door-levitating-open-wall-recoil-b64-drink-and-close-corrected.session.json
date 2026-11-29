@@ -5,6 +5,8 @@
     {
       "seed": 8410357,
       "datetime": "20320417110723",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dokick.c/kick-door-levitating-open-wall-recoil-b64-drink-and-close-corrected/.nethackrc",
       "nethackrc": "OPTIONS=name:KickDoorWallRecoilB64,role:Healer,race:human,gender=male,align=neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!tips\n",
       "moves": "#wizwish\npotion of levitation\nqmohhohhclcl\u0004l"
     }

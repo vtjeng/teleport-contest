@@ -5,6 +5,8 @@
     {
       "seed": 7046118,
       "datetime": "20310214093000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/steed.c/forced-monster-teleport-onto-occupied-square/.nethackrc",
       "nethackrc": "OPTIONS=name:Warden,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!autopickup,montelecontrol\n",
       "moves": " \u0007newt\n\u0007newt\n\u0017wand of teleportation\nzfl \u001b j.y   msms"
     }

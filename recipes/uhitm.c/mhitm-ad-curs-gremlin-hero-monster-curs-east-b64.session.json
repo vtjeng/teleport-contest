@@ -4,6 +4,8 @@
     {
       "seed": 9923207,
       "datetime": "20320214231900",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/mhitm-ad-curs-gremlin-hero-monster-curs-east-b64/.nethackrc",
       "nethackrc": "OPTIONS=name:CursEast,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!acoustics,!safe_wait\n",
       "moves": "Tdadbdcdddedfdgdhdid dkdldmdn#polyself\ngremlin\n #wizgenesis\nhostile troll\nllllllll"
     }

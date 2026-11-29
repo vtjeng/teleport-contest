@@ -5,6 +5,8 @@
     {
       "seed": 76106117,
       "datetime": "20930417114600",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/detect.c/automatic-statue-search-healer-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:AutoStatueHealer,role:Healer,race:human,gender:female,align:neutral,pauper,playmode:debug,pettype:none,time,!legacy,!tutorial,!splash_screen,!autopickup\n",
       "moves": "#levelchange\n24\n                        h#optionsfull\n:debug_mongen\n\n\u0017statue trap\nh\u0017ring of searching\nPar m.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m."
     }

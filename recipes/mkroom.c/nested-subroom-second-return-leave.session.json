@@ -5,6 +5,8 @@
     {
       "seed": 5311035,
       "datetime": "20270611093000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mkroom.c/nested-subroom-second-return-leave/.nethackrc",
       "nethackrc": "OPTIONS=name:Inner,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=!tips\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug\n",
       "moves": "\u001b\u00162\n\u00161\n\u00162\n\u00161\n\u0014HHHjjjjjj.\u000f\u001b\u00162\n\n\ns"
     }

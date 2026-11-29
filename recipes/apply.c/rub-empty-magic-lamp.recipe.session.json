@@ -5,6 +5,8 @@
     {
       "seed": 126070101,
       "datetime": "20510314092653",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/apply.c/rub-empty-magic-lamp.recipe/.nethackrc",
       "nethackrc": "OPTIONS=name:RubBranches,role:Wizard,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": " \u0017uncursed magic lamp (0)\n #rub\np"
     }

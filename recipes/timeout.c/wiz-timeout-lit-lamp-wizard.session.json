@@ -5,6 +5,8 @@
     {
       "seed": 4862017,
       "datetime": "20530917214836",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/timeout.c/wiz-timeout-lit-lamp-wizard/.nethackrc",
       "nethackrc": "OPTIONS=name:QueueTrace,role:Wizard,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": ".\u0017uncursed oil lamp\nai#timeout\n "
     }

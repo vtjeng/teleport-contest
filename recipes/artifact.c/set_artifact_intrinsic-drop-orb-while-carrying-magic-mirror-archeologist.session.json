@@ -5,6 +5,8 @@
     {
       "seed": 3917044,
       "datetime": "20420215110000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/artifact.c/set_artifact_intrinsic-drop-orb-while-carrying-magic-mirror-archeologist/.nethackrc",
       "nethackrc": "OPTIONS=name:Ida,role:Archeologist,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none",
       "moves": " \u00172 blessed potions of full healing\nqiqi\u0017Orb of Detection\n\n\u0017Magic Mirror of Merlin\n dj"
     }

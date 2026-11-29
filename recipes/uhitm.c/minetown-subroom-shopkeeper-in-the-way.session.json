@@ -5,6 +5,8 @@
     {
       "seed": 7311905,
       "datetime": "20310514093000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/minetown-subroom-shopkeeper-in-the-way/.nethackrc",
       "nethackrc": "OPTIONS=name:Brakka,role:Valkyrie,race:dwarf,gender:female,align:lawful\nOPTIONS=playmode:debug,!legacy,!tutorial,!autopickup,!splash_screen,pettype:none\n",
       "moves": "\u0016?\n>w\u0014  kkkh.  sJJjs"
     }

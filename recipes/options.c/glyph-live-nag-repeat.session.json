@@ -5,6 +5,8 @@
     {
       "seed": 62009173,
       "datetime": "20170812060722",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/glyph-live-nag-repeat/.nethackrc",
       "nethackrc": "OPTIONS=name:Lirael,role:Wizard,race:elf,gender:female,align:chaotic,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": " #optionsfull\n:glyph\n\nS_ant:U+263A/255-0-0\n\n#optionsfull\n:glyph\n\nG_female_newt:U+2603/red\nll"
     }

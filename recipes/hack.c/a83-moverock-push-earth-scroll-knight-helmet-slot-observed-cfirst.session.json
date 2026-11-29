@@ -5,6 +5,8 @@
     {
       "seed": 85216479,
       "datetime": "20430618094200",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/hack.c/a83-moverock-push-earth-scroll-knight-helmet-slot-observed-cfirst/.nethackrc",
       "nethackrc": "OPTIONS=name:A83KnightBoulder,role:Knight,race:human,gender:female,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!acoustics\nOPTIONS=pettype:none\n",
       "moves": " #wizintrinsic\n>>k\n \u0017pool\nl#wizwish\ncursed scroll of earth\nri  lh"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 13627022,
       "datetime": "20920916161500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/pray.c/prayer-moloch-deaf-a136/.nethackrc",
       "nethackrc": "OPTIONS=name:DarkOrison,role:Archeologist,race:human,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\nOPTIONS=deaf\n",
       "moves": " \u0017unaligned altar\n#pray\ny    "
     }

@@ -4,6 +4,8 @@
     {
       "seed": 84195263,
       "datetime": "20261002220500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/eat.c/tin-opener-consume-gnome-boiled-a79-variation/.nethackrc",
       "nethackrc": "OPTIONS=name:TinCallerA79Var,role:Wizard,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none\n",
       "moves": "\u0017blessed tin opener\n\u0017blessed tin of boiled gnome\nao py"
     }

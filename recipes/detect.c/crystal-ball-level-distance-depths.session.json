@@ -5,6 +5,8 @@
     {
       "seed": 6120443,
       "datetime": "20410128084500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/detect.c/crystal-ball-level-distance-depths/.nethackrc",
       "nethackrc": "OPTIONS=name:Gazer,role:Wizard,race:gnome,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "\u001b\u001b#wizwish\nblessed +7 crystal ball\n\u001b\u001bao\u001b7\u001b\u001b\u001bao\u001b7\u001b\u001b\u001bao\u001b7\u001b\u001b\u001bao\u001b7\u001b\u001b\u001640\n\u001b\u001b\u001b\u001bao\u001b7\u001b\u001b\u001bao\u001b7\u001b\u001b\u001bao\u001b7\u001b\u001b\u001640\n\u001b\u001b\u001b#wizwish\nblessed +7 crystal ball\n\u001b\u001bap\u001b7\u001b\u001b\u001bap\u001b7\u001b\u001b\u001bap\u001b7\u001b\u001b\u001bap\u001b7\u001b\u001b"
     }

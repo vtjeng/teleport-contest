@@ -5,6 +5,8 @@
     {
       "seed": 85027414,
       "datetime": "20321211170937",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/pickup.c/boh-tip-nested-bag-c53-complete/.nethackrc",
       "nethackrc": "OPTIONS=name:C53NestedSackTip,role:Wizard,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!acoustics,!autopickup\n",
       "moves": "  #wizwish\nuncursed sack\n#wizwish\nuncursed bag of holding\n#wizwish\nuncursed bag of holding\ndn#loot\nsp#tip\nyo  "
     }

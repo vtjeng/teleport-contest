@@ -4,6 +4,8 @@
     {
       "seed": 730913,
       "datetime": "20351107102700",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/apply.c/apply-saddle-knight-independent/.nethackrc",
       "nethackrc": "OPTIONS=playmode:debug,name:SteedProbe,role:Knight,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,!autopickup,time,number_pad:1\n",
       "comment": "Independent C entry path for apply.c doapply() -> steed.c use_saddle(): in debug mode (^G and ^W need it), create an adjacent tame pony and wish for a saddle, apply it east (number_pad digit 6), then #ride east, declining the debug-mode forced mount; the unforced attempt slips (steed.c mount_steed).",
       "moves": "\u0007tame pony\n\u0017saddle\n ai6#ride\n6n"

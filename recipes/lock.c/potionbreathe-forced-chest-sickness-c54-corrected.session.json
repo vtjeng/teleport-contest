@@ -5,6 +5,8 @@
     {
       "seed": 8421102,
       "datetime": "20480825103841",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/lock.c/potionbreathe-forced-chest-sickness-c54-corrected/.nethackrc",
       "nethackrc": "OPTIONS=name:VaporChest,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!acoustics,menustyle:traditional\n",
       "moves": " #wizwish\nmace\nwn#wizwish\nlocked chest\ndp#wizwish\npotion of sickness\n#loot\ni+\nnny #force\ny   "
     }

@@ -5,6 +5,8 @@
     {
       "seed": 125070102,
       "datetime": "20491203101529",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/vision.c/blind-ice-wish.recipe/.nethackrc",
       "nethackrc": "OPTIONS=name:BlindRedraw,role:Wizard,race:orc,gender:female,align:chaotic,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": " #polyself\nearth elemental\n               \u0017ice\n"
     }

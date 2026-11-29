@@ -4,6 +4,8 @@
     {
       "seed": 64092804,
       "datetime": "20300928121830",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/read.c/wizard-create-monster-named-troll-blocked-b40/.nethackrc",
       "nethackrc": "OPTIONS=name:B40Named,role=Wizard,race=human,gender=male,align=neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": " \u0017scroll of create monster\nro troll\n",
       "recorderIsDst": true

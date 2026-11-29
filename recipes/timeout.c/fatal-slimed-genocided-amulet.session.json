@@ -5,6 +5,8 @@
     {
       "seed": 1542123,
       "datetime": "20421108122100",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/timeout.c/fatal-slimed-genocided-amulet/.nethackrc",
       "nethackrc": "OPTIONS=name:FatalBranch,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!acoustics,!safe_wait\nOPTIONS=playmode:debug\n",
       "moves": " .\u0017amulet of life saving\nWo\u0017uncursed scroll of genocide\nrp  green slime\n   #wizintrinsic\n1c\n .                n   ."
     }

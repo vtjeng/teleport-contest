@@ -5,6 +5,8 @@
     {
       "seed": 771013,
       "datetime": "20290611143000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wizcmds.c/levelchange-limits-wizbury-amulet-terrain-gehennom-valkyrie/.nethackrc",
       "nethackrc": "OPTIONS=name:Probe,role:Valkyrie,race:human,gender:female,align:neutral,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\nOPTIONS=playmode:debug\n",
       "moves": "\n#levelchange\n0\n\u001b#levelchange\n-3\n\u001b#levelchange\n31\n\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b#levelchange\n40\n\u001b\u0017Amulet of Yendor\n\u001b\u001bapple\n\u001b\u001bde\u001b#wizbury\n\u001b\u001645\n\u001b\u001b\u001b\u001b#terrain\ne\n\u001b\u001b\u001645\n\u001b\u001b\u001b\u001b#terrain\ne\n"
     }

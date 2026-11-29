@@ -5,6 +5,8 @@
     {
       "seed": 517203,
       "datetime": "20541103141500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/pickup.c/sokoban-boulder-lift-refused/.nethackrc",
       "nethackrc": "OPTIONS=name:Lifter,role:Valkyrie,race:dwarf,gender:female,align:lawful,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,!tips\n",
       "moves": " #wizlevelport\n?\n>B\n   #wizwish\ndagger\n de #wizwish\nboulder\n ,,\n  #polyself\ngiant beetle\n  ,,\n "
     }

@@ -5,6 +5,8 @@
     {
       "seed": 98122032,
       "datetime": "20591105121900",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/o_init.c/knownclass-menu-sort-correction/.nethackrc",
       "nethackrc": "OPTIONS=name:KnownClassCorrection,role:Wizard,race:human,gender=male,align=neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": " m#knownclass\rca"
     }

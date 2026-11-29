@@ -5,6 +5,8 @@
     {
       "seed": 8420220,
       "datetime": "20261024050000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/botl.c/incapacitated-status-paralyzed/.nethackrc",
       "nethackrc": "OPTIONS=name:ImmobileStatus,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!acoustics,!debug_mongen,!autopickup,!tips,cond_paralyzed,cond_busy,cond_sleep,cond_unconscious\n",
       "moves": "  \u0017uncursed potion of paralysis\nqe                  \u001b\n\u0012."
     }

@@ -5,12 +5,16 @@
     {
       "seed": 5310076,
       "datetime": "20450311120000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/shk.c/bones-robbed-shopkeeper-mutters-at-new-customer/.nethackrc",
       "nethackrc": "OPTIONS=name:Pilf,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
       "moves": " \u00162\n  \u0017wand of teleportation\n\u0017wand of death\nl, \u0014LLLLLL.    zf.  y     y"
     },
     {
       "seed": 7720096,
       "datetime": "20450315093000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/shk.c/bones-robbed-shopkeeper-mutters-at-new-customer/.nethackrc",
       "nethackrc": "OPTIONS=name:Passerby,role:Archeologist,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips,pettype:none,!autopickup\n",
       "moves": " hae  >ae>  \u001b"
     }

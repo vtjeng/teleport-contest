@@ -4,6 +4,8 @@
     {
       "seed": 50417,
       "datetime": "20300611072000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/engrave.c/tutorial-arrival-engraving-escape/.nethackrc",
       "nethackrc": "OPTIONS=name:Brann,role:Barbarian,race:orc,gender:male,align:chaotic\nOPTIONS=!legacy,!splash_screen,pettype:none\n",
       "moves": " y \u001bjj"
     }

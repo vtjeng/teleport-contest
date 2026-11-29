@@ -5,6 +5,8 @@
     {
       "seed": 6624019,
       "datetime": "20261108110000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/makemon.c/statue-trap-guardian-naga/.nethackrc",
       "nethackrc": "OPTIONS=name:Carver,role:Samurai,race:human,gender:male,align:lawful,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
       "moves": "kk\u0017statue trap\n\u0017statue of a guardian naga\nkj\nmsms "
     }

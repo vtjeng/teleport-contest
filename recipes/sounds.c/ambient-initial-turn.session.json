@@ -4,6 +4,8 @@
     {
       "seed": 8123,
       "datetime": "20260908123456",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/sounds.c/ambient-initial-turn/.nethackrc",
       "nethackrc": "OPTIONS=name:Listener,role:Healer,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none\n",
       "moves": "  ."
     }

@@ -4,12 +4,16 @@
     {
       "seed": 918377,
       "datetime": "20300227171200",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/unixmain.c/early-raw-message-restore-notice/.nethackrc",
       "nethackrc": "OPTIONS=name:Bramble,role:Ranger,race:elf,gender:male,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\nAUTOCOMPLETE=frobnicate\n",
       "moves": "\nssSy"
     },
     {
       "seed": 918378,
       "datetime": "20300227180400",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/unixmain.c/early-raw-message-restore-notice/.nethackrc",
       "nethackrc": "OPTIONS=name:Bramble,role:Ranger,race:elf,gender:male,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\nAUTOCOMPLETE=frobnicate\n",
       "moves": "\n\n\u0010\u0010\u0010s"
     }

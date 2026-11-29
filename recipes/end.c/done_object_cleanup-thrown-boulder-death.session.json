@@ -5,6 +5,8 @@
     {
       "seed": 9183345,
       "datetime": "20470205221000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/end.c/done_object_cleanup-thrown-boulder-death/.nethackrc",
       "nethackrc": "OPTIONS=name:Ysolde,role:Healer,race:gnome,gender:female,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
       "moves": " \u0017boulder\n  h\u0007hill giant\n  hhh  yq "
     }

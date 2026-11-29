@@ -5,6 +5,8 @@
     {
       "seed": 41040138,
       "datetime": "20510410153000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/apply.c/flip-coin-underwater-pool-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:CoinRoute,role:Wizard,race=human,gender=male,align=neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,!acoustics\n",
       "moves": " \u0017amulet of magical breathing\nPo\u0017gold piece\n\u0017pool\nlha$"
     }

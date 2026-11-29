@@ -5,6 +5,8 @@
     {
       "seed": 4417203,
       "datetime": "21041559267599",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/calendar.c/time_from_yyyymmddhhmmss-out-of-range-fields-full-moon/.nethackrc",
       "datetimeOutOfRange": true,
       "nethackrc": "OPTIONS=name:Kaito,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time",
       "moves": " \u0017wand of death\nzg.  y nnnnn  "

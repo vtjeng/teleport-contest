@@ -5,6 +5,8 @@
     {
       "seed": 12635891,
       "datetime": "20360102113248",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/mhitm-ad-conf-yeenoghu-monster-hero-c64-seed-variation/.nethackrc",
       "nethackrc": "OPTIONS=name:C64HeroB,role:Wizard,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!acoustics,!safe_wait\n",
       "moves": " #wizintrinsic\na\n\n\u0007hostile Yeenoghu\ny..\n.\n.\n.\n.\n.\n.\n.\n.\n.\n."
     }

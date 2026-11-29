@@ -5,6 +5,8 @@
     {
       "seed": 44120983,
       "datetime": "20451117213004",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/wintty.c/legacy-utf8-symset-first-byte/.nethackrc",
       "nethackrc": "OPTIONS=name:Hiroko,role:Samurai,race:human,gender:female,align:lawful,playmode:debug,!tutorial,!splash_screen,pettype:none,!autopickup\nOPTIONS=symset:Enhanced1\n",
       "moves": " ss    "
     }

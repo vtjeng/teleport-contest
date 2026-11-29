@@ -5,6 +5,8 @@
     {
       "seed": 17132011,
       "datetime": "20520918122434",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/history-extended-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:Clio,role:Barbarian,race:human,gender:female,align:neutral,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": ".#history\n                  ."
     }

@@ -4,6 +4,8 @@
     {
       "seed": 23232,
       "datetime": "20300411141400",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/pickup.c/objsyms-entries-underline-drop-multipage-wizard/.nethackrc",
       "nethackrc": "OPTIONS=name:Brannoc,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,menu_objsyms:entries,menu_headings:underline\n",
       "moves": "Da\n><\u001b"
     }

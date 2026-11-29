@@ -5,6 +5,8 @@
     {
       "seed": 18133012,
       "datetime": "20571016142536",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/potion.c/dip-dummy-horn-sickness-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:MixWitness,role:Barbarian,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": ".\u0017uncursed unicorn horn\n\u0017uncursed potion of sickness\n#dip\nef oldbrew\n i "
     }

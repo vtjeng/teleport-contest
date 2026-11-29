@@ -5,6 +5,8 @@
     {
       "seed": 7302601,
       "datetime": "20381203081500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/muse.c/muse_unslime-tame-slime-touches-oil-carrier/.nethackrc",
       "nethackrc": "OPTIONS=name:Ooze,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time,!tips\n",
       "moves": "\u0017cloak of invisibility\nWe \u00172 potions of oil\nndf\u0007gnomish wizard\nlll\u0007tame green slime\nms ms ms ms ms ms ms ms ms ms ms ms ms ms ms "
     }

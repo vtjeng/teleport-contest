@@ -5,6 +5,8 @@
     {
       "seed": 17832012,
       "datetime": "20541117102133",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/options-tab-simple-variation/.nethackrc",
       "nethackrc": "OPTIONS=name:Lila,role:Ranger,race:human,gender:female,align:neutral,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,menu_tab_sep\n",
       "moves": ".O \u001bm#optionsfull\n \u001b."
     }

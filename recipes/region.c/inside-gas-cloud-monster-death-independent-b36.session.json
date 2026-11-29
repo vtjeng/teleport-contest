@@ -5,6 +5,8 @@
     {
       "seed": 93657219,
       "datetime": "20430906143218",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/region.c/inside-gas-cloud-monster-death-independent-b36/.nethackrc",
       "nethackrc": "OPTIONS=name:CloudDeathB36,role:Wizard,race:orc,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none\n",
       "moves": " #wizgenesis\nhostile newt\n\u0017scroll of stinking cloud\nro    .          ."
     }

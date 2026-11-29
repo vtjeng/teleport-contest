@@ -5,6 +5,8 @@
     {
       "seed": 4820614,
       "datetime": "20370311073000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/end.c/really-done-stopprint-wizard/.nethackrc",
       "nethackrc": "OPTIONS=name:FinalStop,role:Wizard,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics\n",
       "moves": ".#quit\nyq"
     }

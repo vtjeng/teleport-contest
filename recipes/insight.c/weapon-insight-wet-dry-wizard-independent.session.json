@@ -5,6 +5,8 @@
     {
       "seed": 81726713,
       "datetime": "20400417102739",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/insight.c/weapon-insight-wet-dry-wizard-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:InsightProbe,role:Wizard,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": ".\u0017uncursed wet towel\nwn#attributes\n  \u0017uncursed towel\nwo#attributes\n  "
     }

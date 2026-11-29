@@ -5,6 +5,8 @@
     {
       "seed": 27182,
       "datetime": "20260611143000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/do.c/polymorph-drop-teetering-pit/.nethackrc",
       "nethackrc": "OPTIONS=name:Tomoe,role:Samurai,race:human,gender:female,align:lawful,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
       "moves": " l#wizwish\npit\nlh #wizwish\nblessed potion of levitation\nqf #polyself\nkitten\n   "
     }

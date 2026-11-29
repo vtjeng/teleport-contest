@@ -4,6 +4,8 @@
     {
       "seed": 920109,
       "datetime": "20310817122500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/spell.c/book-dead-uncursed-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:DeadbookUncursed,role:Knight,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug\n",
       "moves": " \u0017Book of the Dead\nri "
     }

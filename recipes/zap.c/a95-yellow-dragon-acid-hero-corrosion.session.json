@@ -5,6 +5,8 @@
     {
       "seed": 9135702,
       "datetime": "20341024093612",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/zap.c/a95-yellow-dragon-acid-hero-corrosion/.nethackrc",
       "nethackrc": "OPTIONS=name:A95Corrode,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug,rest_on_space\n",
       "moves": " \u0007hostile yellow dragon\nhhhhh "
     }

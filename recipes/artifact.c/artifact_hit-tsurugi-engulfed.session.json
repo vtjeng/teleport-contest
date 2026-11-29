@@ -4,6 +4,8 @@
     {
       "seed": 63311,
       "datetime": "20361110101500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/artifact.c/artifact_hit-tsurugi-engulfed/.nethackrc",
       "nethackrc": "OPTIONS=name:Probe,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,playmode:debug,suppress_alert:3.4.3,!autopickup,time\n",
       "moves": "\u001720 blessed potions of gain level\n qg qg qg qg qg qg qg qg qg qg qg qg qg qg qg qg qg qg qg qg \u0017-7 Tsurugi of Muramasa\n wh \u0007air elemental\nFh   Fh   Fh   Fh   Fh   Fh   Fh   Fh   Fh   Fh   Fh   Fh   Fh   Fh   \u0007air elemental\nFh   Fh   Fh   Fh   Fh   Fh   Fh   Fh   Fh   Fh   Fh   Fh   Fh   Fh   \u0007air elemental\nFh   Fh   Fh   Fh   Fh   Fh   Fh   Fh   Fh   Fh   Fh   Fh   Fh   Fh   "
     }

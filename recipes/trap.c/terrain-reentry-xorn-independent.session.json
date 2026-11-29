@@ -5,6 +5,8 @@
     {
       "seed": 90175,
       "datetime": "20390917091515",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/terrain-reentry-xorn-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:TerrainReentry,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!acoustics,!autopickup,time\n",
       "moves": ". \u0017ring of levitation\nPol #polyself\nxorn\nh     l"
     }

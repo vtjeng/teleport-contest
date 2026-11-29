@@ -4,6 +4,8 @@
     {
       "seed": 7720041,
       "datetime": "20440410112233",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/restricted-theft-wizard1/.nethackrc",
       "nethackrc": "OPTIONS=name:RestrictedTheftProbe,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!acoustics,!safe_wait\n",
       "moves": " \u0016?\nq. #wizgenesis\nwater nymph\n..  "
     }

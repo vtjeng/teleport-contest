@@ -5,6 +5,8 @@
     {
       "seed": 40417730,
       "datetime": "20190827201500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dungeon.c/earth-sense-step-onto-buried-object-archeologist/.nethackrc",
       "nethackrc": "OPTIONS=name:Kili,role:Archeologist,race:dwarf,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!autopickup,pettype:none\n",
       "moves": "ndf#wizbury\nyn"
     }

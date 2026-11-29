@@ -5,6 +5,8 @@
     {
       "seed": 7710012,
       "datetime": "20260401120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/steal.c/urgent-theft-wizard-genesis/.nethackrc",
       "nethackrc": "OPTIONS=name:UrgentTheftProbe,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!acoustics,!safe_wait\n",
       "moves": " #wizgenesis\nwater nymph\n..."
     }

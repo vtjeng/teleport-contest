@@ -5,6 +5,8 @@
   {
    "seed": 6604417,
    "datetime": "20261204103000",
+   "tzOffset": 300,
+   "configfile_path": "/tmp/nhrc/recipes/botl.c/unhilite-skipped-xp-while-polymorphed/.nethackrc",
    "nethackrc": "OPTIONS=name:Probe,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips,time,statushilites:20\nOPTIONS=hilite_status:experience-level/up/green\n",
    "moves": "#levelchange\n5\n\u001bss#polyself\nminotaur\n\u001b30s_ll.20s"
   }

@@ -4,6 +4,8 @@
     {
       "seed": 842731,
       "datetime": "20370408101112",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/getpos.c/location-cycle-menu-select-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:MenuCycleProbe,role:Valkyrie,race:dwarf,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips,!autopickup,pettype:none,playmode:debug,whatis_menu\n",
       "moves": " \u0014  Da."
     }

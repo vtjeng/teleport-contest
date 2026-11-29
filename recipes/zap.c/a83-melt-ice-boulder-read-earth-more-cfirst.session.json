@@ -5,6 +5,8 @@
     {
       "seed": 84620173,
       "datetime": "20440718112600",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/zap.c/a83-melt-ice-boulder-read-earth-more-cfirst/.nethackrc",
       "nethackrc": "OPTIONS=name:A83BoulderMelt,role:Wizard,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!acoustics\nOPTIONS=pettype:none\n",
       "moves": "h#wizintrinsic\na>>k\n \u0017ice\n\u0017cursed scroll of earth\n\u0017wand of fire\nrn "
     }

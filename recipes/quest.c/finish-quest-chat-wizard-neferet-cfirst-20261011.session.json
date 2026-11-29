@@ -4,6 +4,8 @@
     {
       "seed": 45111415,
       "datetime": "20581114131415",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/quest.c/finish-quest-chat-wizard-neferet-cfirst-20261011/.nethackrc",
       "nethackrc": "OPTIONS=name:QuestChatWitness,role:Wizard,race:human,gender:female,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "#wizgenesis\npeaceful Neferet the Green\ny#wizmap\n#wizwish\nThe Eye of the Aethiopica\n #chat\nb",
       "recorderIsDst": true

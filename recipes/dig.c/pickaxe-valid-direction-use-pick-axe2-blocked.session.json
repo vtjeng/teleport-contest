@@ -4,6 +4,8 @@
     {
       "seed": 9362119,
       "datetime": "20380917094530",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dig.c/pickaxe-valid-direction-use-pick-axe2-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:DigRoute,role:Archeologist,race:human,gender:male,align:neutral,!legacy,!tutorial,!splash_screen\n",
       "moves": "ae  k"
     }

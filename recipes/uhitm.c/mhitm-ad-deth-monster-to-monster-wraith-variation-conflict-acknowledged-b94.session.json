@@ -5,6 +5,8 @@
     {
       "seed": 9409414,
       "datetime": "20421219153000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/mhitm-ad-deth-monster-to-monster-wraith-variation-conflict-acknowledged-b94/.nethackrc",
       "nethackrc": "OPTIONS=name=DeathWraithB94,role:Healer,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!acoustics,!safe_wait\n",
       "moves": "#levelchange\n30\n                             #wizintrinsic\n>>h\n #wizgenesis\nhostile wraith\n#wizgenesis\nhostile Death\ny.."
     }

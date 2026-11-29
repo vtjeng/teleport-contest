@@ -5,6 +5,8 @@
     {
       "seed": 884210,
       "datetime": "20320410094512",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/mhitm-ad-slim-monster-to-monster-conflict-newt-input-corrected-b106/.nethackrc",
       "nethackrc": "OPTIONS=name:SlimePairWitness,role:Wizard,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!acoustics,!safe_wait\n",
       "moves": " #levelchange\n12\n           #wizintrinsic\n>>h\n \n#wizgenesis\nhostile green slime\n #wizgenesis\nhostile newt\n. . . . . . . . . . . . . . . . . ."
     }

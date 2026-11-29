@@ -5,6 +5,8 @@
     {
       "seed": 512072091,
       "datetime": "20270816120405",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/spell.c/charm-monster-wizcast-hostile-newt-a25-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:CharmTrace,role:Wizard,race:human,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none\n",
       "moves": " \u0007hostile newt\n#wizcast\n>a"
     }

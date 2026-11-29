@@ -5,6 +5,8 @@
     {
       "seed": 89423021,
       "datetime": "20470611091529",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/teleport.c/controlled-relocation-wrappers-a98-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:A98Relocation,role:Wizard,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,montelecontrol,pettype:none,!autopickup,!acoustics,!safe_wait\n",
       "moves": ""
     }

@@ -5,6 +5,8 @@
     {
       "seed": 70222192,
       "datetime": "20451212091505",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/magic-trap-fate19-adjacent-rat-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:TrapTameProbe3,role:Valkyrie,race:human,gender:female,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,time\n",
       "moves": " h\u0017magic trap\n#wizgenesis\nhostile giant rat\nny"
     }

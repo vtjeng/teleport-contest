@@ -5,6 +5,8 @@
     {
       "seed": 260927231,
       "datetime": "20260927033000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/potion.c/gain-level-cursed-first-level-c23/.nethackrc",
       "nethackrc": "OPTIONS=name:GainCursed,role:Healer,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none\n",
       "moves": " \u0017cursed potion of gain level\nqk"
     }

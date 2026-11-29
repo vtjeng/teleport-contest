@@ -4,12 +4,16 @@
     {
       "seed": 418807,
       "datetime": "20330925081147",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/save.c/arrival-regions-kept-across-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:Cartier,role:Priest,race:elf,gender:male,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,playmode:debug,!autopickup\n",
       "moves": " \u001645\n\u001bSy"
     },
     {
       "seed": 418808,
       "datetime": "20330925094630",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/save.c/arrival-regions-kept-across-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:Cartier,role:Priest,race:elf,gender:male,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,playmode:debug,!autopickup\n",
       "moves": " n\u00165\n\u001645\n\u001bs"
     }
