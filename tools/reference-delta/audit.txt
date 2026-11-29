@@ -449,7 +449,7 @@ src/options.c	complain_about_duplicate	function	-3 +3
     js: js/options.js:1061 complain_about_duplicate
     MACOS9 renamed MAC68K; the Unix arm is unchanged (the via-alias fix is in parseoptions).
 src/options.c	doset	function	-3 +4
-    js: js/options.js:8761 doset, js/options.js:7633 dosetEntryFormat, js/options.js:7661 dosetMenuItems
+    js: js/options.js:8764 doset, js/options.js:7636 dosetEntryFormat, js/options.js:7664 dosetMenuItems
     Sprintf+strncat replaced by an equivalent Snprintf with the same truncation; C buffer safety.
 src/options.c	heed_all_options	function	-0 +3
     the port has no allopt[].disregarded table; it defers the one option with rcfileMentionDecor (439907113b)
@@ -459,13 +459,13 @@ src/options.c	initoptions_init	function	-3 +10
     js: js/options.js:492 applyBooleanOptionDefaults
     glyph-name hash prefill renamed and made skippable; a C lookup-speed cache with no gameplay effect.
 src/options.c	optfn_paranoid_confirmation	function	-2 +2
-    js: js/options.js:5332 optfn_paranoid_confirmation
+    js: js/options.js:5335 optfn_paranoid_confirmation
     strncat replaced by Snprintf; the paranoid list is far shorter than BUFSZ, so the output is identical.
 src/options.c	optfn_symset	function	-4 +4
-    js: js/options.js:4191 handler_symset, js/options.js:6071 applyOption
+    js: js/options.js:4191 handler_symset, js/options.js:6074 applyOption
     glyph-name hash cache calls renamed; no behavior change.
 src/options.c	pfxfn_font	function	-1 +1
-    js: js/options.js:5786 pfxfn_font
+    js: js/options.js:5789 pfxfn_font
     MACOS9 renamed MAC68K; non-Unix font arm.
 src/questpgr.c	free_questpager	function	-0 +8
     Frees the cached interpreter at process exit only; the JS cache is released with the game object.
@@ -1096,19 +1096,19 @@ src/objnam.c	doname_with_price_and_cgender	function	-0 +5
     commit: 3430568592 Name the genders of corpses that would otherwise look alike
     js/objnam.js doname_with_cgender(obj, state, true) passes DONAME_WITH_PRICE | DONAME_FORCE_GENDER; look_here() and query_objlist() call it that way.
 src/options.c	handler_disclose	function	-0 +5
-    js: js/options.js:4428 handler_disclose
+    js: js/options.js:4431 handler_disclose
     commit: 48fa907b56 Separate menu columns with tabs under menu_tab_sep
     js/options.js handler_disclose() writes 'name\t[xy]' under menu_tab_sep and the %-12s form otherwise.
 src/options.c	initoptions_finish	function	-2 +3
-    js: js/options.js:7129 initoptions_finish, js/jsmain.js:381 _startGame, js/options.js:7107 finishStartupBooleanOptions
+    js: js/options.js:7132 initoptions_finish, js/jsmain.js:381 _startGame, js/options.js:7110 finishStartupBooleanOptions
     commit: 439907113b Defer the options file's mention_decor until play starts (allmain.c)
     jsmain.js leaves flags.mention_decor at its default after the startup read and keeps the file's value for rcfile_only_this_option()
 src/options.c	optfn_perminv_mode	function	-1 +2
-    js: js/options.js:5033 optfn_perminv_mode
+    js: js/options.js:5036 optfn_perminv_mode
     commit: 113efd4ac4 Port small options.c, invent.c and iactions.c changes
     js/options.js optfn_perminv_mode() sets perm_invent = (mode !== INVOPT_NONE).
 src/options.c	parseoptions	function	-1 +3
-    js: js/options.js:8515 parseoptions, js/options.js:849 splitNameAndValue, js/options.js:868 stripNegation
+    js: js/options.js:8518 parseoptions, js/options.js:849 splitNameAndValue, js/options.js:868 stripNegation
     commit: be03ca2ae6 Clear options.c using_alias after each element's recursion
     parseNethackrc() resets usingAlias for each comma element after the recursion; the added assert has no effect.
 src/options.c	txt2key	function	-0 +2
