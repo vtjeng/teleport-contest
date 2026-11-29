@@ -1364,7 +1364,11 @@ try {
         const numpad = /number_pad:[12]/u.test(seg.nethackrc);
         const bot = new Bot(seg, rng, numpad);
         const tzOffset = Number.isInteger(seg.tzOffset) ? seg.tzOffset : DEFAULT_TZ_OFFSET;
-        const inSeg = { seed: seg.seed, datetime: seg.datetime, tzOffset, nethackrc: seg.nethackrc, moves: seg.prefix || '' };
+        // configfile_path, when the specification gives one, is where the
+        // kit's recorder writes the options file and so the HOME that C
+        // prints (scripts/record-session.mjs recordSegment()).
+        const home = typeof seg.configfile_path === 'string' ? { configfile_path: seg.configfile_path } : {};
+        const inSeg = { seed: seg.seed, datetime: seg.datetime, tzOffset, ...home, nethackrc: seg.nethackrc, moves: seg.prefix || '' };
         const result = await recordSegment({
             seg: inSeg, isFirstSegment: i === 0, binary, installDir: privateInstall, rngLogPath, homeDir,
             tz: segmentTimezone(inSeg, 'America/New_York'), controller: bot,
@@ -1380,8 +1384,9 @@ try {
         for (let k = 1; k < steps.length; k++) if (steps[k].key !== moves[k - 1]) throw new Error(`segment ${i} step ${k} key mismatch`);
         // The judge's sessions encode a typed key as one byte: refuse a key above U+00FF.
         for (const ch of moves) if (ch.codePointAt(0) > 0xff) throw new Error(`segment ${i}: key U+${ch.codePointAt(0).toString(16)} is above U+00FF`);
-        segmentsOut.push({ seed: seg.seed, datetime: seg.datetime, nethackrc: seg.nethackrc, moves, steps, tzOffset });
-        recipeSegs.push({ seed: seg.seed, datetime: seg.datetime, nethackrc: seg.nethackrc, moves, tzOffset });
+        // The kit's field order, so that the kit re-records the keys to the same bytes.
+        segmentsOut.push({ seed: seg.seed, datetime: seg.datetime, nethackrc: seg.nethackrc, moves, steps, tzOffset, ...home });
+        recipeSegs.push({ seed: seg.seed, datetime: seg.datetime, nethackrc: seg.nethackrc, moves, tzOffset, ...home });
         botStats.push({ status: st, keys: moves.length, ...bot.stats });
         // A game that ended (death, escape) well before its budget continues
         // as a new game in a further segment, as a player starting over would.
