@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const upstream = join(root, 'nethack-c/upstream');
 const output = join(root, 'js/wizcmds_data.js');
-const pinnedRevision = '16ff59115315917b93185d026aeefea06db9b0f4';
+const pinnedRevision = 'f08b2abe387955a52602b0e2e9495f402bd9b703';
 const actualRevision = execFileSync('git', ['-C', upstream, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
 if (actualRevision !== pinnedRevision) throw new Error('unexpected NetHack source revision: ' + actualRevision);
 const types = ['obj', 'oextra', 'monst', 'mextra', 'egd', 'epri', 'eshk',

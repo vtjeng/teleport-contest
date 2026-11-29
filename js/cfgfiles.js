@@ -27,13 +27,12 @@ import { rn2 } from './rng.js';
 // C ref: cfgfiles.c default_configfile (126-139), the UNIX arm.
 export const DEFAULT_CONFIGFILE = '.nethackrc';
 
-// The recorder's documented HOME (docs/recording-environment.md) is the
-// process environment used by the C harness.  cfgfiles.c fopen_config_file()
-// stores HOME/.nethackrc in its configfile buffer; keep this one global
+// cfgfiles.c fopen_config_file() stores HOME/.nethackrc in its configfile
+// buffer.  The Phase II judge's default configfile_path is
+// /home/rodney/.nethackrc (phase2/README.md); keep this one global
 // environment value in the source-owned cfgfiles module so startup and every
 // diagnostic reader use the same path.
-export const RECORDER_HOME =
-    '/Users/davidbau/git/mazesofmenace/teleport/maud/test/comparison/c-harness/results';
+export const RECORDER_HOME = '/home/rodney';
 export const RECORDER_CONFIGFILE = `${RECORDER_HOME}/${DEFAULT_CONFIGFILE}`;
 
 // cfgfiles.c:178 compares with the macro. This module must not import

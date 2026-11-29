@@ -63,7 +63,7 @@ export function SIZE(arr) { return arr.length; }
 // Version (patchlevel.h)
 export const VERSION_MAJOR = 5;
 export const VERSION_MINOR = 0;
-export const PATCHLEVEL = 0;
+export const PATCHLEVEL = 1;
 
 // AUTO-IMPORT-BEGIN: CONST_GLOBAL_RM
 // Auto-imported global/rm constants from C headers
@@ -702,7 +702,7 @@ export const NH_STATUS_RELEASED = 0;
 export const NH_STATUS_WIP = 1;
 export const NH_STATUS_BETA = 2;
 export const NH_STATUS_POSTRELEASE = 3;
-export const NH_DEVEL_STATUS = NH_STATUS_RELEASED;
+export const NH_DEVEL_STATUS = NH_STATUS_WIP;
 export const COPYRIGHT_BANNER_A = "NetHack, Copyright 1985-2026";
 export const COPYRIGHT_BANNER_B = "         By Stichting Mathematisch Centrum and M. Stephenson.";
 export const COPYRIGHT_BANNER_D = "         See license for details.";
@@ -1085,7 +1085,8 @@ export const ANY_ULPTR = (ANY_LPTR + 1);
 export const ANY_STR = (ANY_ULPTR + 1);
 export const ANY_NFUNC = (ANY_STR + 1);
 export const ANY_MASK32 = (ANY_NFUNC + 1);
-export const ANY_INVALID = (ANY_MASK32 + 1);
+export const ANY_INT16 = (ANY_MASK32 + 1);
+export const ANY_INVALID = (ANY_INT16 + 1);
 export const NHW_LAST_TYPE = NHW_PERMINVENT;
 export const ATR_DIM = 2;
 export const ATR_ITALIC = 3;
@@ -1401,6 +1402,20 @@ export const MON_ENDGAME_FREE = 0x20;
 export const MON_ENDGAME_MIGR = 0x40;
 export const MON_OBLITERATE = 0x80;
 export const MON_STILL_ARRIVING = 0x100;
+export const MON_PARKED = 0x200;
+// hack.h enum mon_terrain_effects, kept on mon->mstate
+export const no_terrain_effects = 0;
+export const nonflyer_vs_liquid = 0x10000000;
+export const candrown_vs_liquid = 0x20000000;
+// monst.h: bits that match hack.h enum mon_terrain_effects on mstate.
+export const TERRAIN_FALLOUT_MASK = 0x70000000;
+// monst.h: the bits that take a monster off the map; MON_OBLITERATE and
+// MON_STILL_ARRIVING are not among them.
+export const MON_OFF_MAP_BITS = MON_OFFMAP | MON_DETACH | MON_LIMBO
+    | MON_MIGRATING | MON_ENDGAME_FREE | MON_ENDGAME_MIGR | MON_BUBBLEMOVE
+    | MON_PARKED;
+// hack.h: sizeof YYYYMMDDHHMMSS.
+export const NHDATELEN = 14;
 export const M_AP_TYPMASK = 0x7;
 export const M_AP_F_DKNOWN = 0x8;
 export const MAX_NUM_WORMS = 32;
@@ -1601,6 +1616,7 @@ export const CXN_NO_PFX = 2;
 export const CXN_PFX_THE = 4;
 export const CXN_ARTICLE = 8;
 export const CXN_NOCORPSE = 16;
+export const CXN_ADDGNDR = 32;
 export const SELL_NORMAL = (0);
 export const SELL_DELIBERATE = (1);
 export const SELL_DONTSELL = (2);
@@ -2097,9 +2113,9 @@ export const XL_DOWN = 2;
 export const XL_LEFT = 4;
 export const XL_RIGHT = 8;
 
-// Corpse taint/revival age window (src/mkobj.c)
-// Runtime fields: rot/revive scheduling bound for corpse timers.
-export const TAINT_AGE = 50;
+// C ref: hack.h corpse ages.
+export const INEDIBLE_AGE = 50;
+export const TAINT_AGE = 100;
 
 // Artifact naming/origin flags (src/artifact.c)
 // Runtime fields: oname()/artifact_origin() provenance bits.

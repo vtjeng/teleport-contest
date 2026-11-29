@@ -19,7 +19,7 @@ import {
     ROLLING_BOULDER_TRAP,
     ROOM,
     STATUE_TRAP,
-    TAINT_AGE,
+    INEDIBLE_AGE,
     TIMER_OBJECT,
     WEB,
 } from '../js/const.js';
@@ -377,7 +377,7 @@ test('every eligible dungeon-level-one trap receives a prior victim', () => {
     assert.ok(arrow, 'the fired arrow is left at the trap');
     assert.equal(Boolean(arrow.opoisoned), false);
     assert.ok(corpse, 'the shallow-level victim leaves a corpse');
-    assert.equal(corpse.age, state.moves - (TAINT_AGE + 1));
+    assert.equal(corpse.age, state.moves - (INEDIBLE_AGE + 1));
     assert.ok(
         [PM_ELF, PM_DWARF, PM_ORC, PM_GNOME, PM_HUMAN]
             .includes(corpse.corpsenm)

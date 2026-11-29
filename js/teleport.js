@@ -95,6 +95,7 @@ import {
     get_level,
     ledger_no,
     lev_by_name,
+    find_level_substr,
     on_level,
     print_dungeon,
     single_level_branch,
@@ -2256,16 +2257,22 @@ export async function level_tele(state = game) {
                     break;
                 }
                 if (buf === '\x1B') return;
-                if (state.wizard && buf === '?') {
+                const protolev = state.wizard ? find_level_substr(buf, state) : null;
+                if (protolev) {
+                    newlevel = { ...protolev.dlevel };
+                    newlev = depth(state.u.uz, state);
+                    force_dest = true;
+                } else if (state.wizard && buf === '?') {
                     const menu = await levelTeleMenu(state);
                     if (!menu) return;
                     newlevel = menu.newlevel;
                     newlev = menu.newlev;
                     force_dest = true;
                     break;
+                } else {
+                    newlev = lev_by_name(buf, state);
+                    if (!newlev) newlev = atoi(buf);
                 }
-                newlev = lev_by_name(buf, state);
-                if (!newlev) newlev = atoi(buf);
             } while (!newlev
                 && !/^[0-9]/u.test(buf)
                 && (buf[0] !== '-' || !/^[0-9]/u.test(buf[1] ?? ''))

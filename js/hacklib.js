@@ -552,6 +552,12 @@ export function online2(x0, y0, x1, y1) {
     return !dy || !dx || dy === dx || dy === -dx;
 }
 
+// C ref: hacklib.c is_in_usignarr(): whether value is among the first arrlen
+// entries of arr.
+export function is_in_usignarr(value, arr, arrlen) {
+    return arr.slice(0, arrlen).includes(value);
+}
+
 // C ref: hacklib.c strncmpi(). Compare at most `n` source characters,
 // stopping at either NUL terminator, with lowc()'s ASCII-only case fold.
 // strcmpi() passes -1, which keeps C's while(n--) running through NUL.

@@ -158,9 +158,10 @@ import {
     INV_SHOW_GOLD,
     LL_CONDUCT,
     WIN_ERR,
-    WC_PERM_INVENT,
     ALL_FINISHED,
     FIG_TRANSFORM,
+    CORPSTAT_FEMALE,
+    CORPSTAT_MALE,
 } from './const.js';
 import {
     ART_MJOLLNIR, confers_luck, discover_artifact, set_artifact_intrinsic,
@@ -176,6 +177,7 @@ import { makeplural } from './fruit.js';
 import { digit, textBytes, ing_suffix, letter, nh_deterministic_qsort, s_suffix, strstri, strsubst, visctrl, upstart, strcmpi, strncmpi } from './hacklib.js';
 import {
     LOW_PM,
+    NUMMONS,
     PM_ARCHEOLOGIST,
     PM_CLERIC,
 } from './monsters.js';
@@ -259,7 +261,7 @@ import {
     query_objlist_sortflags,
     u_safe_from_fatal_corpse,
 } from './pickup.js';
-import { hide_unhide_msgtypes } from './options.js';
+import { hide_unhide_msgtypes, TTY_WINCAP } from './options.js';
 import { displayTtyMenuTextWindow } from './tty_menu.js';
 import { add_menu_heading, getlin, select_menu } from './windows.js';
 import { def_char_to_objclass } from './drawing.js';
@@ -352,6 +354,7 @@ import {
     obj_no_longer_held,
     pudding_merge_message,
     hands_obj,
+    isBox,
 } from './mkobj.js';
 import { get_obj_location, obj_merge_light_sources } from './light.js';
 import { maybe_reset_pick } from './lock.js';
@@ -361,6 +364,7 @@ import {
     cxname_singular,
     donameFresh,
     doname_with_price,
+    doname_with_cgender,
     distant_name,
     is_plural,
     not_fully_identified,
@@ -2001,6 +2005,7 @@ export async function display_pickinv(
     const unidCount = wizid ? count_unidentified(inventoryHead(state), state) : 0;
     const menuHow = wizid ? PICK_ANY
         : want_reply ? PICK_ONE : PICK_NONE;
+    const puzzling_count = check_for_puzzling_nonmerge(inventoryHead(state), state);
     const items = [];
     let gotsomething = false;
     let skippedGold = false;
@@ -2068,7 +2073,8 @@ export async function display_pickinv(
                     // default class symbol its group accelerator.
                     ...(wizid ? { groupSelector: String.fromCharCode(
                         DEFAULT_PRIMARY_SYMBOLS[SYM_OFF_O + otmp.oclass]) } : {}),
-                    label: donameFresh(otmp, state),
+                    label: puzzling_count ? doname_with_cgender(otmp, state)
+                        : donameFresh(otmp, state),
                     value: wizid ? otmp : otmp.invlet,
                     glyphInfo,
                 });
@@ -2107,7 +2113,8 @@ export async function display_pickinv(
                     // default class symbol its group accelerator.
                     ...(wizid ? { groupSelector: String.fromCharCode(
                         DEFAULT_PRIMARY_SYMBOLS[SYM_OFF_O + otmp.oclass]) } : {}),
-                    label: donameFresh(otmp, state),
+                    label: puzzling_count ? doname_with_cgender(otmp, state)
+                        : donameFresh(otmp, state),
                     value: wizid ? otmp : otmp.invlet,
                     glyphInfo,
                 });
@@ -2563,6 +2570,8 @@ export async function look_here(
     // invent.c look_here() describes the feature before its blind-surface
     // wording. Both helpers can consume display RNG, and dfeature_at() also
     // updates ice_rating; admission must leave these effects to the live call.
+    // C walks otmp's nobj chain, the floor list from the pile's top object.
+    const puzzling_count = check_for_puzzling_nonmerge(otmp, state);
     let dfeature = dfeature_at(ux, uy, state);
     if (dfeature === 'pool of water' && state.u.uinwater) dfeature = null;
     let skip_dfeature = plan.skip_dfeature;
@@ -2664,8 +2673,11 @@ export async function look_here(
             // including on the shopkeeper's square, which costly_spot()
             // excludes.
             lines.push(canFeelCockatrice
-                ? `${donameFresh(object, state)}...`
-                : doname_with_price(object, state, { currencyName: currency }));
+                ? `${puzzling_count ? doname_with_cgender(object, state)
+                    : donameFresh(object, state)}...`
+                : puzzling_count
+                    ? doname_with_cgender(object, state, true, { currencyName: currency })
+                    : doname_with_price(object, state, { currencyName: currency }));
             if (canFeelCockatrice) {
                 feltCockatrice = object;
                 break;
@@ -2780,6 +2792,42 @@ export function count_unidentified(objchn, state = game) {
         if (not_fully_identified(obj, state)) ++unidCount;
     }
     return unidCount;
+}
+
+// C ref: invent.c check_for_puzzling_nonmerge(). Marks the letters of corpses
+// that share a species but not a gender (a neuter corpse counts as female),
+// so that doname_with_cgender() names their gender. Letters with no corpse
+// keep species 0 and gender 0, so a species-0 corpse matches them too.
+export function check_for_puzzling_nonmerge(objchn, state = game) {
+    const mnums = new Array(53).fill(0), gndr = new Array(53).fill(0);
+    let puzzling_cnt = 0, at_least_one = false;
+    state.gp ??= {};
+    state.gp.puzzling_criteria = 0;
+    state.gp.puzzling_ilets = new Array(53).fill(0);
+    for (let obj = objchn; obj; obj = obj.nobj) {
+        if (obj.otyp === CORPSE && obj.corpsenm >= 0 && obj.corpsenm < NUMMONS) {
+            const ilet = obj.invlet ?? '';
+            const idx = ilet >= 'A' && ilet <= 'Z' ? ilet.charCodeAt(0) - 65
+                : ilet >= 'a' && ilet <= 'z' ? ilet.charCodeAt(0) - 97 + 26 : 53;
+            if (idx < 53) {
+                mnums[idx] = obj.corpsenm;
+                gndr[idx] = (obj.spe & CORPSTAT_MALE) ? CORPSTAT_MALE : CORPSTAT_FEMALE;
+                at_least_one = true;
+            }
+        }
+    }
+    if (at_least_one) {
+        for (let i = 0; i < 52; ++i) {
+            for (let k = i + 1; k < 52; ++k) {
+                if (mnums[k] === mnums[i] && gndr[k] !== gndr[i]) {
+                    ++puzzling_cnt;
+                    state.gp.puzzling_ilets[i] = state.gp.puzzling_ilets[k] = 1;
+                }
+            }
+        }
+        if (puzzling_cnt) state.gp.puzzling_criteria = 411;
+    }
+    return puzzling_cnt;
 }
 
 // C ref: invent.c set_cknown_lknown() (2624-2635). Containers and statues
@@ -2957,16 +3005,11 @@ export function update_inventory(env = {}) {
     state.iflags.suppress_price = saveSuppressPrice;
 }
 
-// C ref: invent.c doperminv() (2814-2857). The recorder's tty_procs omit
-// WC_PERM_INVENT (see js/wintty.js tty_update_inventory()), so the #perminv
-// command reports that the interface lacks support. A capability named on
-// the state, as a test of another window port would set it, reaches the
-// remaining branches in C's order.
+// C ref: invent.c doperminv() (2855-2897). Recorder patch 007 gives tty_procs
+// WC_PERM_INVENT (options.js TTY_WINCAP) but draws no window (see js/wintty.js
+// tty_update_inventory()).
 export async function doperminv(state = game) {
-    const capability = Number(state.wincap ?? 0);
-    const namedCapability = state.windowCapabilities instanceof Set
-        && state.windowCapabilities.has('WC_PERM_INVENT');
-    if (!(capability & WC_PERM_INVENT) && !namedCapability) {
+    if (!TTY_WINCAP.has('WC_PERM_INVENT')) {
         await ttyPline(
             `Persistent inventory display is not supported by '${
                 state.windowportName ?? 'tty'
@@ -5222,7 +5265,7 @@ const CURRENCIES = Object.freeze([
     'cirbozoid',
     'credit chit',
     'cubit',
-    'Flanian Pobble Bead',
+    'Flainian Pobble Bead',
     'fretzer',
     'imperial credit',
     'Hong Kong Luna Dollar',
@@ -5955,8 +5998,10 @@ export async function display_minventory(
 // into the container heading without changing the canonical naming owner.
 export function cinv_doname(obj, state = game) {
     let result = donameFresh(obj, state);
-    // sizeof "trapped " includes its terminating byte in C.
-    if (obj.otrapped && textBytes(result).length + 9 <= QBUFSZ) {
+    // sizeof "trapped " includes its terminating byte in C. doname()
+    // already says "trapped" when the trap status is known.
+    if (obj.otrapped && !(isBox(obj) && obj.tknown && obj.dknown)
+        && textBytes(result).length + 9 <= QBUFSZ) {
         const p = strstri(result, ' locked');
         const q = strstri(result, ' unlocked');
         if (p >= 0 && (q < 0 || p < q))

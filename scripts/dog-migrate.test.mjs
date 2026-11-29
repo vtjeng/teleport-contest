@@ -499,7 +499,7 @@ test('dog.c mon_arrive preserves the mounted-steed early return state', async ()
     assert.equal(state.level.monlist, monster);
     assert.deepEqual([monster.mx, monster.my], [0, 6]);
     assert.equal(monster.mstate & MON_MIGRATING, 0);
-    assert.notEqual(monster.mstate & MON_STILL_ARRIVING, 0);
+    assert.equal(monster.mstate & MON_STILL_ARRIVING, 0); // dog.c now clears it for the steed too
     assert.deepEqual(monster.mtrack.slice(0, 3), [
         { x: 0, y: 0 }, { x: 0, y: 0 }, { x: 0, y: 0 },
     ]);

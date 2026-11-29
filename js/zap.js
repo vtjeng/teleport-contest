@@ -48,7 +48,6 @@ import {
 import { isok } from './cmd_isok.js';
 import {
     ACID_RES,
-    ARTICLE_THE,
     A_INT,
     A_STR,
     A_DEX,
@@ -284,7 +283,7 @@ import {
     zapdir_to_glyph,
 } from './display.js';
 import {
-    christen_monst, free_oname, hliquid, a_monnam, noit_Monnam, Monnam, mon_nam, mon_pmname, noname_monnam, rndmonnam, } from './do_name.js';
+    christen_monst, free_oname, hliquid, a_monnam, noit_Monnam, Monnam, mon_nam, mon_pmname, noit_mon_nam, YMonnam, rndmonnam, } from './do_name.js';
 import { get_mtraits } from './corpstat.js';
 import {
     cant_finish_meal, eaten_stat, fix_petrification, vegetarian,
@@ -666,6 +665,7 @@ import {
     set_ustuck,
     unstuck,
     mimic_hit_msg,
+    copy_mextra,
 } from './mon.js';
 import { dmgval } from './weapon.js';
 import { expels, u_slow_down } from './mhitu.js';
@@ -1090,6 +1090,7 @@ export async function revive(corpse, byHero = false, rawEnv = {}) {
     const env = revivalEnv(rawEnv);
     const { state } = env;
     const message = env.message ?? ttyPline;
+    let useCorpseName = true;
     if (!corpse) return null;
     if (corpse.otyp !== CORPSE) {
         await impossible(`Attempting to revive ${xname(corpse, state)}?`,
@@ -1263,6 +1264,13 @@ export async function revive(corpse, byHero = false, rawEnv = {}) {
                 if (await tamedog(monster, null, false, env))
                     monster.mtame = ghost.mtame;
             }
+            // the revived hero takes the ghost's name and struct ebones,
+            // not a name given to the corpse
+            if (ghost.mextra?.mgivenname) {
+                monster = christen_monst(monster, ghost.mextra.mgivenname, { state });
+                useCorpseName = false;
+            }
+            copy_mextra(monster, ghost);
             monster.mconf = true;
             const { mongone } = await import('./mon.js');
             await mongone(ghost, env);
@@ -1270,7 +1278,7 @@ export async function revive(corpse, byHero = false, rawEnv = {}) {
         free_omid(corpse);
     }
 
-    if (corpse.oextra?.oname && !unique_corpstat(monster.data)) {
+    if (useCorpseName && corpse.oextra?.oname && !unique_corpstat(monster.data)) {
         monster = christen_monst(monster, corpse.oextra.oname, {
             state,
         });
@@ -1453,10 +1461,14 @@ export async function dozap(state = game) {
             );
         /* make him pay for knowing !NODIR */
     } else if (need_dir && !state.u.dx && !state.u.dy && !state.u.dz) {
+        // the effect might use up the wand, so name it first and track it
+        // through current_wand, which dealloc_obj() clears
+        const reason = `zapped ${uhim(state)}self with `
+            + killer_xname(obj, state);
+        state.current_wand = obj;
         const damage = await zapyourself(obj, true, state);
+        state.current_wand = null;
         if (damage !== 0) {
-            const reason = `zapped ${uhim(state)}self with `
-                + killer_xname(obj, state);
             await losehp(
                 Maybe_Half_Phys(damage, state.u), reason,
                 NO_KILLER_PREFIX, state,
@@ -1567,7 +1579,7 @@ function probe_objchain(head, state = game) {
             // lock.c SchroedingersBox is LARGE_BOX with spe==1.
             if (!(item.otyp === LARGE_BOX && item.spe === 1))
                 item.cknown = true;
-        } else if (item.otyp === TIN) {
+        } else if (item.otyp === TIN || item.otyp === EGG) {
             item.known = true;
         }
     }
@@ -1674,6 +1686,8 @@ export async function unturn_you(state = game, rawEnv = {}) {
 // no valid object type is routed through an artificial Unsupported error.
 export async function zapyourself(obj, ordinary, state = game) {
     let learn_it = false;
+    // dozap() tracks the wand being zapped through current_wand
+    const tracked = obj === state.current_wand;
     let damage = 0;
     let orig_dmg = 0;
     const random = coreRandom;
@@ -2024,6 +2038,8 @@ export async function zapyourself(obj, ordinary, state = game) {
     // polyself()). C's done() never returns to learnwand(); JS marks
     // gameover instead.
     if (state.program_state?.gameover) return damage;
+    // the effect might have used up the wand
+    if (tracked && !state.current_wand) learn_it = false;
     if (learn_it) learnwand(obj, state);
     return damage;
 }
@@ -2064,7 +2080,7 @@ export async function miss(str, mtmp, state = game, env = {}) {
         + `${((cansee(state.gb.bhitpos.x, state.gb.bhitpos.y, state)
                || canspotmon(mtmp, state))
               && state.flags?.verbose)
-            ? mon_nam(mtmp, state, env) : 'it'}.`,
+            ? (mtmp.mtame ? noit_mon_nam : mon_nam)(mtmp, state, env) : 'it'}.`,
         state,
         env,
     );
@@ -3788,7 +3804,7 @@ export async function bhito(obj, wand, state = game,
                 } else {
                     if (cansee(ox, oy, state)) {
                         if (canspotmon(monster, state)) {
-                            await message(`${upstart(noname_monnam(monster, ARTICLE_THE, state))} is resurrected!`, state, rawEnv);
+                            await message(`${(monster.mtame ? YMonnam : Monnam)(monster, state)} is resurrected!`, state, rawEnv);
                             learn_it = byHero ? true : Boolean(state.gz?.zap_oseen);
                         } else {
                             const species = state.mons?.[corpsenm];
@@ -3897,6 +3913,7 @@ export async function bhitm(monster, wand, state = game,
     let wake = true;
     let ret = 0;
     let helpful_gesture = false;
+    const tracked = wand === state.current_wand;
     const otyp = wand.otyp;
     const forceBolt = otyp === WAN_STRIKING || otyp === SPE_FORCE_BOLT;
     const slowMonster = otyp === WAN_SLOW_MONSTER
@@ -4357,6 +4374,8 @@ export async function bhitm(monster, wand, state = game,
         if (monster.isshk && !state.u?.ushops?.[0])
             hot_pursuit(monster, state);
     }
+    // angering a temple priest might have destroyed the wand
+    if (tracked && !state.current_wand) learn_it = false;
     if (reveal_invis && monster.mhp >= 1
         && cansee(state.gb.bhitpos.x, state.gb.bhitpos.y, state)
         && !canspotmon(monster, state))
@@ -7021,6 +7040,7 @@ export async function weffects(
     const otyp = obj.otyp;
     let disclose = false;
     const was_unkn = !objectType(obj, state).oc_name_known;
+    const tracked = obj === state.current_wand;
     const oc_dir = objectType(obj, state).oc_dir;
 
     await exercise(A_WIS, true, state, random);
@@ -7078,6 +7098,8 @@ export async function weffects(
         }
         disclose = true;
     }
+    // a temple priest's god's lightning might have destroyed the wand
+    if (tracked && !state.current_wand) disclose = false;
     if (disclose) {
         learnwand(obj, state);
         if (was_unkn)

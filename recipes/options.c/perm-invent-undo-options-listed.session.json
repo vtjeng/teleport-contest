@@ -1,0 +1,18 @@
+{
+  "version": 5,
+  "comment": "Recorder patch 007 sets WC_PERM_INVENT in tty_procs, so the options menu lists perm_invent and perminv_mode and the boolean undo; invent.c doperminv() then reports perm_invent's state instead of a missing capability. The first game sets all three in the rc file and pages through #optionsfull; the second keeps the defaults.",
+  "segments": [
+    {
+      "seed": 61213,
+      "datetime": "20260911193000",
+      "nethackrc": "OPTIONS=name:Permia,role:Healer,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,pettype:none\nOPTIONS=perm_invent,perminv_mode:full,!undo\n",
+      "moves": " #optionsfull\n        #perminv\n"
+    },
+    {
+      "seed": 61217,
+      "datetime": "20260912074500",
+      "nethackrc": "OPTIONS=name:Permio,role:Monk,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,pettype:none\n",
+      "moves": " #optionsfull\n        #perminv\n"
+    }
+  ]
+}

@@ -21,6 +21,8 @@ const REVIEWED = new Map([
         + '!ZAP_POS()` condition'],
     ['hack.c domove_fight_empty', 'the extra isok() guards the remembered-glyph read that C '
         + 'makes after moving an off-map target to <0,1>'],
+    ['light.c transient_light_cleanup', 'C\'s PARKEDMONSTER(mon) macro is '
+        + '`mon->isgd && mon->mx == 0`, which the JS spells out'],
     ['region.c add_region', 'C\'s loop variables are i and j; the JS isok(x, y) is the same '
         + 'test'],
     ['teleport.c rloc_to_core', 'C\'s one `if (oldx)` block is two, because the departure '

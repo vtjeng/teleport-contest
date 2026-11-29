@@ -493,15 +493,19 @@ export async function doengrave_sfx_item_WAN(de, state = game, env = {}) {
     case WAN_CANCELLATION:
     case WAN_MAKE_INVISIBLE:
         if (de.oep && de.oep.engr_type !== HEADSTONE) {
-            if (!blind)
+            if (!blind) {
                 await env.message?.(`The engraving on the ${surfaceName} vanishes!`, state);
+                de.hero_told_it_vanished = true;
+            }
             de.dengr = true;
         }
         break;
     case WAN_TELEPORTATION:
         if (de.oep && de.oep.engr_type !== HEADSTONE) {
-            if (!blind)
+            if (!blind) {
                 await env.message?.(`The engraving on the ${surfaceName} vanishes!`, state);
+                de.hero_told_it_vanished = true;
+            }
             de.teleengr = true;
         }
         break;
@@ -991,12 +995,15 @@ export async function doengrave(state = game, env = {}) {
         await printQueued(rloc_engr(de.oep, state, env));
         de.oep.eread = false;
         de.oep.erevealed = false;
+        // the old engraving indicator may still show (an invisible hero)
+        if (de.hero_told_it_vanished) newsym(state.u.ux, state.u.uy, state);
         de.disprefresh = true;
         de.oep = null;
     }
     if (de.dengr) {
         del_engr_at(state.u.ux, state.u.uy, state);
         de.oep = null;
+        if (de.hero_told_it_vanished) newsym(state.u.ux, state.u.uy, state);
         de.disprefresh = true;
     }
     if (de.buf) {

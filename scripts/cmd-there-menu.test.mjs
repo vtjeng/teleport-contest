@@ -42,11 +42,13 @@ test('there_cmd_menu_self adds the source-order resting entries at the hero', ()
     const items = [];
     const count = there_cmd_menu_self(items, 10, 10, { value: MCMD.NOTHING }, state);
 
-    // cmd.c adds Rest, Search, and Look here after optional terrain/object
-    // actions; an empty ordinary room therefore has exactly these three.
-    assert.equal(count, 3);
+    // cmd.c adds Rest, Search, Look here, Pray, Engrave, View attributes
+    // and Access memories after optional terrain/object actions; an empty
+    // ordinary room therefore has exactly these seven.
+    assert.equal(count, 7);
     assert.deepEqual(items.map((item) => item.value), [
-        MCMD.REST, MCMD.SEARCH, MCMD.LOOK_HERE,
+        MCMD.REST, MCMD.SEARCH, MCMD.LOOK_HERE, MCMD.PRAY, MCMD.ENGRAVE,
+        MCMD.ATTRIBUTES, MCMD.PREVIOUS_MESSAGES,
     ]);
 });
 

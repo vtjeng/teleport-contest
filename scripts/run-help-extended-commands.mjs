@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 // Record and replay the default help menu through the initial extended-
-// command list. The case dismisses all six menu pages and reaches the
+// command list. The case dismisses all seven menu pages and reaches the
 // restored map through the next command boundary.
 
 import assert from 'node:assert/strict';
@@ -10,9 +10,10 @@ import { validateCleanRecipe } from './diff-fresh.mjs';
 import { runFreshMatrix, runMatrixCli } from './fresh-matrix.mjs';
 
 // The initial space dismisses the new-game welcome. `k` selects doextlist(),
-// whose 138 menu lines occupy six 23-line TTY pages; the final wait crosses
+// whose 140 menu lines (f08b2abe adds #redo and #undo) occupy seven 23-line
+// TTY pages; the final wait crosses
 // the next command boundary without consuming RNG.
-export const HELP_EXTENDED_COMMANDS_MOVES = ` ?k${' '.repeat(6)}.`;
+export const HELP_EXTENDED_COMMANDS_MOVES = ` ?k${' '.repeat(7)}.`;
 
 function nethackrc() {
     return [

@@ -1,6 +1,6 @@
 // GENERATED FILE - do not edit.
 // Regenerate with: node scripts/generate-glyph-offsets.mjs
-// Source: nethack-c/upstream/include/display.h at 16ff59115315917b93185d026aeefea06db9b0f4.
+// Source: nethack-c/upstream/include/display.h at f08b2abe387955a52602b0e2e9495f402bd9b703.
 //
 // display.h enum glyph_offsets, in source order, plus the NUM_ZAP it reads.
 // Each offset is the first glyph number of one range; the range runs to the

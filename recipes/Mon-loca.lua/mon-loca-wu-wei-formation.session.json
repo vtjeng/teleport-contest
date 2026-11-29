@@ -1,0 +1,12 @@
+{
+  "version": 5,
+  "comment": "Diagnostic #wizloaddes load of the Phase II Mon-loca.lua: a mines-style cavern, a randomly chosen lava formation centered on the map, and a 75% chance of turning its lava into water.",
+  "segments": [
+    {
+      "seed": 6630417,
+      "datetime": "20330305101722",
+      "nethackrc": "OPTIONS=name:MonLocaForm,role:Monk,race:human,gender:female,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
+      "moves": "  #wizloaddes\nMon-loca.lua\n "
+    }
+  ]
+}

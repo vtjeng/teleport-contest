@@ -2286,16 +2286,10 @@ test('free_pickinv_cache destroys and invalidates a cached window', () => {
     assert.equal(free_pickinv_cache(state), WIN_ERR);
 });
 
-test('doperminv follows capability, option, and empty-pack gates', async () => {
-    // The windows are up (wintty.c:1883), so pline() reaches WIN_MESSAGE.
-    const unsupported = windowsUp({ flags: {} });
-    await doperminv(unsupported);
-    assert.equal(
-        unsupported._ttyToplines,
-        "Persistent inventory display is not supported by 'tty'.",
-    );
-
-    // The windows are up (wintty.c:1883), so pline() reaches WIN_MESSAGE.
+test('doperminv follows option and empty-pack gates', async () => {
+    // Recorder patch 007 gives tty WC_PERM_INVENT, so the unsupported branch
+    // is unreachable. The windows are up (wintty.c:1883), so pline() reaches
+    // WIN_MESSAGE.
     const disabled = windowsUp({
         flags: {}, wincap: WC_PERM_INVENT,
     });

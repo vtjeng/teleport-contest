@@ -160,6 +160,7 @@ import {
     is_pit,
     FIRE_RES,
     SLEEP_RES,
+    In_sokoban,
 } from './const.js';
 import {
     is_pool,
@@ -172,8 +173,6 @@ import { bury_an_obj, obj_resists } from './bury.js';
 import {
     newsym,
     newsym_async,
-    newsymOffMapImpossible,
-    newsymReportsOffMap,
     swallowed,
     vobj_at,
 } from './display.js';
@@ -1195,7 +1194,10 @@ export function m_harmless_trap(monster, trap, env = {}) {
     case ROCKTRAP:
     case SQKY_BOARD:
     case LANDMINE:
+        return false;
     case ROLLING_BOULDER_TRAP:
+        /* the Sokoban rolling boulder traps are not dangerous */
+        return In_sokoban(state.u.uz, state);
     case TELEP_TRAP:
     case LEVEL_TELEP:
     case MAGIC_PORTAL:
@@ -3477,18 +3479,9 @@ export async function postmov(
             } else {
                 await swallowed(false, state);
             }
-        } else {
-            // gd_move() returns 1 after gd_move_cleanup() parks a vault
-            // guard at <0,0>, so C's newsym() reports this square.
-            if (newsymReportsOffMap(monster.mx, monster.my)) {
-                await newsymOffMapImpossible(monster.mx, monster.my, state, {
-                    ...env,
-                    message,
-                    urgentMessage: rawEnv.urgentMessage,
-                });
-            } else {
-                await draw(monster.mx, monster.my);
-            }
+        } else if (monster.mx) {
+            // C skips newsym() for a vault guard parked at <0,0>.
+            await draw(monster.mx, monster.my);
         }
     }
 

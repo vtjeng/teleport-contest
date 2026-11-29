@@ -276,7 +276,7 @@ import { canseemon, canspotmon, newsym, obj_to_glyph, tmp_at } from './display.j
 import {
     Acid_resistance, Blind, Confusion, Deaf, Fumbling, HBlinded,
     Hallucination, Maybe_Half_Phys, Sleep_resistance, Stone_resistance,
-    Stoned, Stunned,
+    Stoned, Stunned, Unaware,
 } from './youprop.js';
 
 /* C ref: mthrowu.c:24-28. Breath weapon names indexed by BZ_OFS_AD(typ).
@@ -476,6 +476,7 @@ async function u_catch_thrown_obj(obj, env) {
         && !Confusion(state.u)
         && !Stunned(state.u)
         && !Fumbling(state.u)
+        && !Unaware(state)
         && obj.oclass !== VENOM_CLASS
         && !nohands(state.youmonst.data)
         && freehand(state)

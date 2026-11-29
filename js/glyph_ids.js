@@ -5,7 +5,6 @@
 import * as MONSTERS from './monsters.js';
 import {
     GOLD_PIECE,
-    FIRST_OBJECT,
     LAND_MINE,
     NUM_OBJECTS,
     OBJECT_DESCRIPTIONS,
@@ -209,17 +208,9 @@ function appendObjectFamily(ids, piletop = false) {
             ids.push('');
             continue;
         }
-        if (!piletop) {
-            ids.push(glyphId(detail));
-        } else if (index === FIRST_OBJECT - 1) {
-            // display.h omits generic venom from both pile-top object ranges;
-            // parse_id() consequently emits an empty cache ID for this glyph.
-            ids.push('');
-        } else {
-            const prefix = index === 0 || index >= FIRST_OBJECT
-                ? 'piletop_' : '';
-            ids.push(glyphId(`${prefix}${detail}`));
-        }
+        // compose_glyph_name() prefixes every glyph_is_normal_piletop_obj()
+        // or glyph_is_piletop_generic_obj() glyph, generic venom included.
+        ids.push(glyphId(`${piletop ? 'piletop_' : ''}${detail}`));
     }
 }
 
@@ -270,9 +261,12 @@ function buildSourceGlyphIds() {
         index <= partition.cmapC[1]; ++index) {
         ids.push(glyphId(symbols[index]));
     }
-    for (const monster of monsters) {
+    // compose_glyph_name() names swallow glyphs only for an AT_ENGL monster.
+    for (const [mnum, monster] of monsters.entries()) {
+        const engulfs = MONSTERS.MONSTER_TEMPLATES[mnum].mattk
+            .some((attack) => attack.aatyp === MONSTERS.AT_ENGL);
         for (const position of SWALLOW_POSITIONS)
-            ids.push(glyphId(`swallow ${monster} ${position}`));
+            ids.push(engulfs ? glyphId(`swallow ${monster} ${position}`) : '');
     }
     for (const explosionType of EXPLOSION_TYPES) {
         for (const position of EXPLOSION_POSITIONS)

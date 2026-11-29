@@ -139,12 +139,14 @@ test('the generated G_* catalog remains aligned through every source family', ()
     assert.equal(glyph_find('g_male_healer'), null, 'the G_ gate is case-sensitive');
     for (const id of [
         'G_piletop_body_giant_ant',
-        'G_swallow_giant_ant_top_left',
+        'G_swallow_ochre_jelly_top_left',
         'G_frosty_expl_br',
         'G_statue_of_female_apprentice',
         'G_piletop_statue_of_male_giant_ant',
         'G_nothing',
     ]) assert.equal(glyph_find(id)?.length, 1, id);
+    // compose_glyph_name() names swallow glyphs only for AT_ENGL monsters.
+    assert.equal(glyph_find('G_swallow_giant_ant_top_left'), null);
 });
 
 test('every generated G_* ID and hole equals the patched C dump', () => {
@@ -166,7 +168,7 @@ test('every generated G_* ID and hole equals the patched C dump', () => {
     );
 });
 
-test('duplicate generic IDs resolve to C cache insertion order', () => {
+test('generic and pile-top generic object IDs are distinct', () => {
     // Object classes start at RANDOM_CLASS (0) which has no generic glyph.
     // The 16 named classes map to indices 1-16 inside the object family.
     const names = [
@@ -178,8 +180,10 @@ test('duplicate generic IDs resolve to C cache insertion order', () => {
         const id = `G_generic_${suffix}`;
         const classIndex = index + 1;
         assert.equal(sourceGlyphNumber(id), GLYPH_OBJ_OFF + classIndex, id);
+        // compose_glyph_name() prefixes glyph_is_piletop_generic_obj().
         assert.equal(
-            SOURCE_GLYPH_IDS[GLYPH_OBJ_PILETOP_OFF + classIndex], id, id,
+            sourceGlyphNumber(`G_piletop_generic_${suffix}`),
+            GLYPH_OBJ_PILETOP_OFF + classIndex, id,
         );
     }
 });
@@ -216,10 +220,10 @@ test('S_* expansion covers cmap fanout, generic objects, and eight monster range
     assert.ok(glyph_find('S_vbeam').includes(GLYPH_ZAP_OFF));
     assert.ok(glyph_find('S_sw_tl').includes(GLYPH_SWALLOW_OFF));
     assert.ok(glyph_find('S_expl_tl').includes(GLYPH_EXPLODE_OFF));
-    assert.deepEqual(
+    assert.equal(
         glyph_find('S_nothing'),
-        [],
-        'parse_id() includes the first post-monster loadsyms fencepost',
+        null,
+        'parse_id() stops before the first post-monster loadsyms row',
     );
     assert.equal(glyph_find('S_unexplored'), null);
 
@@ -332,7 +336,7 @@ test('every canonical S_* expansion equals independent source predicates', () =>
     assert.equal(glyph_find(`S_${names[SYM_OFF_M]}`), null);
     for (let absolute = SYM_OFF_W; absolute < SYM_OFF_X; ++absolute)
         assert.equal(glyph_find(`S_${names[absolute]}`), null);
-    assert.deepEqual(glyph_find(`S_${names[SYM_OFF_X]}`), []);
+    assert.equal(glyph_find(`S_${names[SYM_OFF_X]}`), null);
 });
 
 test('Unicode and color parsers retain source prefixes and edge behavior', () => {

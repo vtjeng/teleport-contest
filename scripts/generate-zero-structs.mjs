@@ -40,10 +40,11 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { prepareRecorderIncludes } from './recorder-headers.mjs';
+
 const PROJECT_ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 const UPSTREAM_ROOT = join(PROJECT_ROOT, 'nethack-c', 'upstream');
-const INCLUDE = join(UPSTREAM_ROOT, 'include');
-const PINNED_REVISION = '16ff59115315917b93185d026aeefea06db9b0f4';
+const PINNED_REVISION = 'f08b2abe387955a52602b0e2e9495f402bd9b703';
 
 // The macros the struct bodies test, as the recorder build defines them.
 // The recorder is built from sys/unix/hints/linux-minimal or
@@ -51,8 +52,8 @@ const PINNED_REVISION = '16ff59115315917b93185d026aeefea06db9b0f4';
 // -DNO_TIMED_DELAY on macOS) define none of these, so each follows from the
 // headers alone. `clang -E -dM` of hack.h with those flags agrees, on Linux
 // against the built recorder tree and with -D__APPLE__ -D__MACH__ against
-// the unpatched headers; no patch under nethack-c/patches/ changes a struct
-// below.
+// the unpatched headers. Patch 007 adds iflags.undo, so the headers are
+// read from the recorder's patched copy.
 export const MACROS = {
     // unixconf.h:224, which global.h:164 includes because config.h:18
     // defines UNIX.
@@ -449,8 +450,16 @@ export function renderTarget(target, sources) {
         + tables.join('\n');
 }
 
+// The recorder's patched headers: patch 007 adds iflags.undo to flag.h.
 export function readHeaders(target) {
-    return target.headers.map((name) => readFileSync(join(INCLUDE, name), 'utf8'));
+    const source = prepareRecorderIncludes();
+    try {
+        return target.headers.map(
+            (name) => readFileSync(join(source.includeDir, name), 'utf8'),
+        );
+    } finally {
+        source.cleanup();
+    }
 }
 
 function assertPinnedSource() {

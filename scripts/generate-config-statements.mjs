@@ -7,23 +7,22 @@
 // C before this script reads the initializer.
 
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync }
-    from 'node:fs';
-import { tmpdir } from 'node:os';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+import { prepareRecorderSource } from './recorder-headers.mjs';
 
 const PROJECT_ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 const UPSTREAM_ROOT = join(PROJECT_ROOT, 'nethack-c', 'upstream');
 const UPSTREAM_INCLUDE = join(UPSTREAM_ROOT, 'include');
 const UPSTREAM_UNIX = join(UPSTREAM_ROOT, 'sys', 'unix');
-const CFGFILES_C = join(UPSTREAM_ROOT, 'src', 'cfgfiles.c');
 const OUTPUT_PATH = join(PROJECT_ROOT, 'js', 'config_statement_data.js');
-const PINNED_REVISION = '16ff59115315917b93185d026aeefea06db9b0f4';
+const PINNED_REVISION = 'f08b2abe387955a52602b0e2e9495f402bd9b703';
 
 // makedefs creates these headers during a build. Neither contributes a macro
 // that selects a config_line_stmt[] row.
-const GENERATED_HEADERS = Object.freeze(['nhlua.h', 'date.h']);
+const GENERATED_HEADERS = Object.freeze(['date.h']);
 
 function splitFields(body) {
     const fields = [];
@@ -147,18 +146,19 @@ function assertPinnedSource() {
 }
 
 function expandCfgfiles() {
-    const workDir = mkdtempSync(join(tmpdir(), 'teleport-config-export-'));
+    // The recorder's patched sources: patch 007 adds the undo option.
+    const source = prepareRecorderSource(['src/cfgfiles.c']);
     try {
         for (const header of GENERATED_HEADERS)
-            writeFileSync(join(workDir, header), '');
+            writeFileSync(join(source.includeDir, header), '');
         return execFileSync(
             'clang',
-            ['-E', '-I', workDir, '-I', UPSTREAM_INCLUDE, '-I', UPSTREAM_UNIX,
-                CFGFILES_C],
+            ['-E', '-I', source.includeDir, '-I', UPSTREAM_UNIX,
+                join(source.dir, 'src', 'cfgfiles.c')],
             { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 },
         );
     } finally {
-        rmSync(workDir, { recursive: true, force: true });
+        source.cleanup();
     }
 }
 

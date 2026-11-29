@@ -83,6 +83,10 @@ export async function knox(des) {
     await des.region(selection_area(46, 6, 48, 6), 'lit');
     await des.region(selection_area(19, 13, 21, 13), 'lit');
     await des.region(selection_area(46, 13, 48, 13), 'lit');
+    //  Monsters are not allowed to spawn in the vault and treasuries
+    for (const region of [[21, 8, 35, 11], [19, 6, 21, 6], [19, 13, 21, 13],
+        [46, 6, 48, 6], [46, 13, 48, 13]])
+        await des.exclusion({ type: 'monster-generation', region });
     await des.region({ region: [3, 10, 7, 13],
         lit: 1, type: 'zoo', filled: 1, irregular: 1 });
     await des.region({ region: [6, 15, 9, 16],
