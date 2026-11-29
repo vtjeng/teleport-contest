@@ -1501,7 +1501,9 @@ export async function lava_effects(state = game) {
     let fireResistant = Fire_resistance(state.u);
     let waterWalking = heroLavaWalking(state);
     let survives = fireResistant || (waterWalking && damage < u.uhp);
-    let protectedId = 0;
+    // items a caller still expects to hold: the scroll being read and the
+    // boots it destroys can both be in use
+    const protectedIds = [];
     const random = coreRandom;
 
     // C marks vulnerable inventory before the first message, so a save or
@@ -1511,13 +1513,13 @@ export async function lava_effects(state = game) {
         for (let obj = state.invent; obj;) {
             const next = obj.nobj;
             if (obj.in_use) {
-                if (!protectedId) {
-                    protectedId = obj.o_id;
+                if (protectedIds.length < 4) {
+                    protectedIds.push(obj.o_id);
                     obj.in_use = false;
                 } else {
                     await impossible(
                         `lava_effects: '${simpleonames(obj, state)}' (#${obj.o_id}) `
-                        + `is already in use; so is #${protectedId}.`, state);
+                        + `is in use; so are ${protectedIds.length} others.`, state);
                 }
                 obj = next;
                 continue;
@@ -1544,7 +1546,7 @@ export async function lava_effects(state = game) {
         state.iflags.in_lava_effects++;
         const { Boots_off } = await import('./do_wear.js');
         await Boots_off(state);
-        if (obj.o_id !== protectedId)
+        if (!protectedIds.includes(obj.o_id))
             await useup(obj, { state });
         state.iflags.in_lava_effects--;
         burncount++;
@@ -1589,8 +1591,8 @@ export async function lava_effects(state = game) {
         state.iflags.in_lava_effects++;
 
         for (let obj = state.invent; obj;) {
-            const next = obj.nobj;
-            if (obj.o_id === protectedId) {
+            let next = obj.nobj;
+            if (protectedIds.includes(obj.o_id)) {
                 obj.in_use = true;
             } else if (obj.otyp === SPE_BOOK_OF_THE_DEAD) {
                 if (survives && !Blind(state.u)) {
@@ -1611,8 +1613,14 @@ export async function lava_effects(state = game) {
                     const { remove_worn_item } = await import('./steal.js');
                     await remove_worn_item(obj, true, state);
                 }
+                // life-saving after a stoning glove removal can use up next
+                const nextoid = next?.o_id ?? 0;
                 await useupall(obj, { state });
                 burncount++;
+                // if so, start over; whatever was already burned is gone
+                let o = state.invent;
+                while (o && o.o_id !== nextoid) o = o.nobj;
+                if (nextoid && !o) next = state.invent;
             }
             obj = next;
         }
@@ -2808,16 +2816,20 @@ async function disarm_box(box, force, confused, state = game) {
         await exercise(A_DEX, true, state);
     } else {
         await ttyPline(`That ${xnameFresh(box, state)} was not trapped.`, state);
-        box.tknown = 0;
+        box.tknown = 1; /* known not trapped */
     }
 }
 
 // C ref: trap.c untrap_box() (5821-5844). Check a particular container for a
 // trap and optionally disarm it.
 async function untrap_box(box, force, confused, state = game) {
+    if (box.tknown && !box.otrapped) {
+        await ttyPline(`You know ${the(xnameFresh(box, state), state)} is not trapped.`, state);
+        return;
+    }
     if ((box.otrapped
          && (force || (!confused && rn2(MAXULEV + 1 - state.u.ulevel) < 10)))
-        || box.tknown
+        || (box.tknown && box.otrapped)
         || (!force && confused && !rn2(3))) {
         if (!(box.tknown && box.dknown))
             await ttyPline(`You find a trap on ${the(xnameFresh(box, state), state)}!`, state);
@@ -2878,7 +2890,7 @@ export async function untrap(force, rx, ry, container, state = game) {
 
     if (here) { /* are there one or more containers here? */
         for (let otmp = state.level.objects[x][y]; otmp; otmp = otmp.nexthere) {
-            if (Is_box(otmp)) {
+            if (Is_box(otmp) && !(otmp.tknown && !otmp.otrapped)) {
                 if (++boxcnt > 1) break;
             }
         }
@@ -2969,8 +2981,9 @@ export async function untrap(force, rx, ry, container, state = game) {
         if (boxcnt) {
             for (let otmp = state.level.objects[x][y]; otmp; otmp = otmp.nexthere) {
                 if (!Is_box(otmp)) continue;
+                if (otmp.tknown && !otmp.otrapped) continue;
                 let qbuf;
-                if (otmp.tknown && otmp.dknown) {
+                if (otmp.tknown && otmp.otrapped && otmp.dknown) {
                     qbuf = safe_qbuf('Disarm this ', null, otmp,
                         xnameFresh, ansimpleoname, 'a box', state);
                 } else {
@@ -2981,7 +2994,7 @@ export async function untrap(force, rx, ry, container, state = game) {
                 const answer = await ynq(qbuf, state);
                 if (answer === 'q') return 0;
                 if (answer === 'y') {
-                    if (otmp.tknown && otmp.dknown)
+                    if (otmp.tknown && otmp.otrapped && otmp.dknown)
                         await disarm_box(otmp, force, confused, state);
                     else
                         await untrap_box(otmp, force, confused, state);
