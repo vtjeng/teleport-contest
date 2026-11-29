@@ -2200,6 +2200,7 @@ export async function shrink_glob(obj, expire_time, env = {}) {
     const contnr = obj.where === OBJ_CONTAINED ? obj.ocontainer : null;
     let topcontnr = null;
     let old_top_owt = 0;
+    const old_owt = obj.owt;
 
     if (!obj.globby) {
         await impossible(
@@ -2225,6 +2226,12 @@ export async function shrink_glob(obj, expire_time, env = {}) {
             await shrinking_glob_gone(obj, env);
         } else {
             obj.owt -= delta;
+            // reduce remaining nutrition by the same percentage
+            if (old_owt && obj.oeaten) {
+                const pct = 100 - Math.trunc((obj.owt * 100) / old_owt);
+                const reduction = Math.trunc((pct * obj.oeaten + 50) / 100);
+                if (reduction <= obj.oeaten) obj.oeaten -= reduction;
+            }
             if (contnr)
                 container_weight(contnr, env);
             start_glob_timeout(obj, moddelta, env);
@@ -2954,7 +2961,10 @@ export function place_object(obj, x, y, env = {}) {
         if (obj.timed) obj_timer_checks(obj, x, y, 0, normalized);
         return obj;
     };
-    const released = obj_no_longer_held(obj, normalized);
+    // objects read back from a level file were already on the floor, so a
+    // fixed crysknife gets no new chance to revert
+    const released = state.program_state?.in_getlev
+        ? null : obj_no_longer_held(obj, normalized);
     return released && typeof released.then === 'function'
         ? released.then(insert) : insert();
 }
