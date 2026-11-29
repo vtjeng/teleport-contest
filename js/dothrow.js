@@ -396,6 +396,7 @@ import {
     The,
     Tobjnam,
     thesimpleoname,
+    simpleonames,
     vtense,
     xnameFresh,
 } from './objnam.js';
@@ -444,7 +445,7 @@ import {
     which_armor,
 } from './worn.js';
 import { bhit, boomhit, hit, miss } from './zap.js';
-import { hmon, passive_obj } from './uhitm.js';
+import { check_caitiff, hmon, passive_obj } from './uhitm.js';
 import { m_at, place_monster, remove_monster } from './monst.js';
 import { minliquid, seemimic_async, setmangry, wake_nearto, wakeup } from './mon.js';
 import { mpickobj, mpickobjRuntime, remove_worn_item } from './steal.js';
@@ -2698,7 +2699,10 @@ export async function throwit(obj, wep_mask, twoweap, oldslot, state = game) {
         if (Is_airlevel(u.uz, state) || Levitation(state.u))
             await hurtle(-u.dx, -u.dy, urange, true, state);
         if (!obj) {
-            if (tetheredWeapon) await tmp_at(DISP_END, 0, state);
+            if (tetheredWeapon) {
+                await ttyPline(`The tether comes off your ${body_part(ARM, state.youmonst)}.`, state);
+                await tmp_at(DISP_END, 0, state);
+            }
             throwit_return(false, state);
             return;
         }
@@ -2712,7 +2716,10 @@ export async function throwit(obj, wep_mask, twoweap, oldslot, state = game) {
         }
     }
     if (!thrownObject(state)) {
-        if (tetheredWeapon) await tmp_at(DISP_END, 0, state);
+        if (tetheredWeapon) {
+            await ttyPline(`The tether comes off your ${body_part(ARM, state.youmonst)}.`, state);
+            await tmp_at(DISP_END, 0, state);
+        }
         throwit_return(false, state);
         return;
     }
@@ -2741,7 +2748,19 @@ export async function throwit(obj, wep_mask, twoweap, oldslot, state = game) {
                     await newsym_async(state.gb.bhitpos.x, state.gb.bhitpos.y);
             } else {
                 const damageRoll = rn2(2);
-                if (!damageRoll) {
+                let tetherReleased = false;
+                if (tetheredWeapon) {
+                    // tethered, so it usually returns to the pack anyway
+                    obj = await addinv_before(obj, oldslot, { state });
+                    await encumber_msg(state);
+                    if (obj.owornmask & W_QUIVER) await setuqwep(null, { state });
+                    if (cansee(state.gb.bhitpos.x, state.gb.bhitpos.y, state))
+                        await newsym_async(state.gb.bhitpos.x, state.gb.bhitpos.y);
+                }
+                if (!damageRoll && tetheredWeapon) {
+                    await ttyPline(`Your tethered ${simpleonames(obj, state)} snaps back but the tether slips from your ${body_part(ARM, state.youmonst)}.`, state);
+                    tetherReleased = true;
+                } else if (!damageRoll) {
                     await ttyPline(
                         Blind(state.u)
                             ? `Something lands ${
@@ -2753,8 +2772,9 @@ export async function throwit(obj, wep_mask, twoweap, oldslot, state = game) {
                     );
                 } else {
                     let damage = damageRoll + rnd(3);
-                    await ttyPline(
-                        Blind(state.u)
+                    await ttyPline(tetheredWeapon
+                        ? `Your tethered ${simpleonames(obj, state)} returns and hits your ${body_part(ARM, state.youmonst)}!`
+                        : Blind(state.u)
                             ? `${Tobjnam(obj, 'hit', state)} your ${body_part(ARM, state.youmonst)}!`
                             : `${Tobjnam(obj, 'fly', state)} back toward you, `
                                 + `hitting your ${body_part(ARM, state.youmonst)}!`, state,
@@ -2773,18 +2793,26 @@ export async function throwit(obj, wep_mask, twoweap, oldslot, state = game) {
                     );
                     if (state.program_state?.gameover) return;
                 }
-                if (u.uswallow) {
-                    await swallowThrownObject(obj, state);
-                    return;
+                if (!tetheredWeapon) {
+                    if (u.uswallow) {
+                        await swallowThrownObject(obj, state);
+                        return;
+                    }
+                    if (!await ship_object(obj, u.ux, u.uy, false, { state }))
+                        await dropy(obj, { state });
+                } else if (!tetherReleased) {
+                    await ttyPline(`The ${s_suffix(simpleonames(obj, state))} tether comes off your ${body_part(ARM, state.youmonst)}.`, state);
                 }
-                if (!await ship_object(obj, u.ux, u.uy, false, { state }))
-                    await dropy(obj, { state });
             }
             throwit_return(true, state);
             return;
         }
-        if (tetheredWeapon) await tmp_at(DISP_END, 0, state);
-        await ttyPline(`${Tobjnam(obj, 'fail', state)} to return!`, state);
+        if (tetheredWeapon) {
+            await ttyPline(`The tether comes off your ${body_part(ARM, state.youmonst)}.`, state);
+            await tmp_at(DISP_END, 0, state);
+        } else {
+            await ttyPline(`${Tobjnam(obj, 'fail', state)} to return!`, state);
+        }
         if (u.uswallow) {
             await swallowThrownObject(obj, state);
             return;
@@ -3021,6 +3049,8 @@ export async function thitmonst(mon, obj, state = game, rawEnv = {}) {
     }
 
     const dieroll = random.rnd(20);
+
+    await check_caitiff(mon, state, env);
 
     if (obj.oclass === WEAPON_CLASS || is_weptool(obj, state)
         || obj.oclass === GEM_CLASS) {
