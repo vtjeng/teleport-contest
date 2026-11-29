@@ -37,8 +37,7 @@ const tags = {
     hostOnlyKinds: tally(rows.filter((r) => r.status === "hostOnly").map((r) => ({ status: (r.hostKinds || []).join("+") }))),
     refusalAfterEarlierMismatch: rows.filter((r) => r.status === 'fail' && r.refusal).length,
     crashAfterEarlierMismatch: rows.filter((r) => r.status === 'fail' && (r.crash || r.jsError)).length,
-    stagedInstallEveryRecording: rows.filter((r) => r.status !== 'cfail').every((r) => r.stagedInstall),
-    recorderIsDst: tally(rows.map((r) => ({ status: String(r.recorderIsDst) }))),
+    tzOffset: tally(rows.map((r) => ({ status: String((r.tzOffset || [])[0] ?? null) }))),
     segmentsRecorded: Object.fromEntries([1, 2, 3, 4].map((n) => [n, tally(rows.filter((r) => (r.cKeys || []).length === n))])),
     keysRecordedPerGame: (() => { const v = rows.filter((r) => r.cKeys).map((r) => r.cKeys.reduce((a, b) => a + b, 0)).sort((a, b) => a - b); return v.length ? { median: v[v.length >> 1], min: v[0], max: v.at(-1) } : null; })(),
 };

@@ -25,8 +25,8 @@ const [recPath, root] = process.argv.slice(2);
 const rec = JSON.parse(fs.readFileSync(recPath, 'utf8'));
 
 // The recorder's HOME is a private temporary directory
-// (record-session.mjs: mkdtemp(TMPDIR/nh-rec-XXXXXX)/home); the judge's is
-// js/cfgfiles.js RECORDER_HOME. C prints HOME/.nethackrc in the options help
+// (scripts/record-session.mjs: mkdtemp(TMPDIR/nh-rec-XXXXXX)/home); the
+// port's is js/cfgfiles.js RECORDER_HOME. C prints HOME/.nethackrc in the options help
 // text, where a long path is cut at column 80. Replace the visible part of
 // the local path with the same-width part of the judge's path.
 const { RECORDER_HOME } = await import(pathToFileURL(path.join(root, 'js', 'cfgfiles.js')).href);
@@ -65,15 +65,9 @@ function substituteHomeInRecording(recording) {
 const afterPairs = substituteHostStrings(rec, HOST_PAIRS, false);
 const fullSub = substituteHomeInRecording(afterPairs);
 
-// CENSUS=1: <root> was instrumented by census-lib.mjs
-// instrumentCensusWorkspace(); report the union of note_unported() labels
-// over all segments, the subset reached on the live game rather than only
-// on a planning clone (unportedLive), and every refusal runSegment() swallowed.
-const endCensus = process.env.CENSUS === '1' ? (await import('./census-lib.mjs')).startCensus() : null;
 const t0 = Date.now();
 const js = await runJsSession(rec, root);
 const jsMs = Date.now() - t0;
-const census = endCensus ? endCensus() : null;
 const raw = compareSessionOutputs(rec, js);
 
 // A host string can also be the right text on both hosts (a pear prints
@@ -188,7 +182,7 @@ if (fm) {
     }
     delete fm.detail;
 }
-// The judge's matched and total counts (.cache/lead/cloud/score-metrics.mjs).
+// The judge's matched and total counts (score-metrics.mjs).
 let metrics = null; let metricsError = null;
 try {
     metrics = await (await import('./score-metrics.mjs')).scoreMetrics({ recording: chosenRec, recordingPath: chosenRec === rec ? path.resolve(recPath) : null, js, root });
@@ -208,6 +202,5 @@ const out = {
     metrics,
     metricsError,
     report: formatReport(chosen),
-    ...(census ? { unported: census.unported, unportedLive: census.unportedLive, boundaries: census.boundaries, noteSites: census.noteSites, refusalsMade: census.refusalsMade, ...(census.stackCheck ? { stackCheck: census.stackCheck } : {}) } : {}),
 };
 process.stdout.write(`__RESULT__${JSON.stringify(out)}\n`, () => process.exit(0));

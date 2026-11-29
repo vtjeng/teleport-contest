@@ -1,8 +1,8 @@
-// Closed-loop recorder for batch 11 (batch 6's bot plus late-game.mjs, save-restore.mjs, vault-castle.mjs, depth.mjs and rc-options.mjs): plays one generated game in the patched C
+// Closed-loop recorder: the bot of the bot-active-play family plus the hooks of late-game.mjs, save-restore.mjs, vault-castle.mjs, depth.mjs and the later modules: plays one generated game in the patched C
 // recorder, choosing each key from the screen C shows at that input boundary,
 // and writes the session (recipe keys plus C's steps).
 // Usage: node bot/play.mjs <game.json|-> <out.session.json> [--recipe <recipe.json>] [--trace]
-// The game JSON comes from gen6.mjs. Deterministic for a given game: the bot's
+// The game JSON comes from a generator under ../generators/. Deterministic for a given game: the bot's
 // choices depend only on its own seeded PRNG and on C's screens.
 // Batch 5's bot plus family behaviour chosen by each segment's `mode`:
 // items (reads the inventory with 'i' and uses items by class), shops,
@@ -12,9 +12,9 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { pathToFileURL } from 'node:url';
 import { makeRng } from '../lib.mjs';
-import { REPO } from '../repo.mjs';
+import { RECORDER_BINARY } from '../repo.mjs';
+import { DEFAULT_TZ_OFFSET, loadKitRecorder, withPrivateInstall } from '../recorder.mjs';
 import { LATE_GAME_FAMILIES, install as installLateGame } from './late-game.mjs';
 import { SAVE_RESTORE_FAMILIES, install as installSaveRestore } from './save-restore.mjs';
 import { VAULT_CASTLE_FAMILIES, install as installVaultCastle } from './vault-castle.mjs';
@@ -39,14 +39,10 @@ const recipeOut = recipeIdx >= 0 ? args[recipeIdx + 1] : null;
 const TRACE = args.includes('--trace');
 const game = JSON.parse(fs.readFileSync(gamePath === '-' ? 0 : gamePath, 'utf8'));
 
-const MAIN = '/home/vtjeng/development/vtjeng/teleport-contest';
-const binary = process.env.NETHACK_BINARY || path.join(MAIN, 'nethack-c/recorder/install/games/lib/nethackdir/nethack');
-const installSrc = process.env.NETHACK_INSTALL || path.join(MAIN, 'nethack-c/recorder/install/games/lib/nethackdir');
-const { JUDGE_RECORDER_IS_DST } = await import(pathToFileURL(path.join(REPO, 'js', 'calendar.js')).href);
-// The repository's recorder, so every key goes through its keyByte(), one
-// byte per key as the judge's sessions give it. Its recordSegment() takes
-// the bot as `controller` (eb20712e4 and later).
-const { recordSegment, copyInstall, installDirTooLong } = await import(pathToFileURL(path.join(REPO, 'scripts', 'record-session.mjs')).href);
+// The kit's recorder (scripts/record-session.mjs) with the bot as its
+// controller (recorder.mjs), so every key is written as the kit writes it,
+// one byte per key, and each recording works in its own install copy.
+const { recordSegment, segmentTimezone } = await loadKitRecorder();
 
 // ------------------------------------------------------------------ screen
 // Decode the recorder's screen (ANSI with run-length cursor moves, SO/SI for
@@ -1350,32 +1346,32 @@ installInterfaceProbes(Bot);
 for (const f of RAW_KEY_FAMILIES) { LATE_GAME_FAMILIES.add(f); SAVE_RESTORE_FAMILIES.add(f); VAULT_CASTLE_FAMILIES.add(f); }
 
 // ------------------------------------------------------------------ main
+// As the kit's main() does: one temporary directory for the RNG log and HOME.
 const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'nh-rec-'));
 const rngLogPath = path.join(tmpDir, 'rng.log');
 const homeDir = path.join(tmpDir, 'home');
-const privateInstall = path.join(tmpDir, 'install');
-if (installDirTooLong(privateInstall)) throw new Error(`install path too long: ${privateInstall}`);
 const t0 = Date.now();
 const segmentsOut = []; const recipeSegs = []; const botStats = [];
 try {
-    await copyInstall(installSrc, privateInstall);
+  await withPrivateInstall(async (privateInstall) => {
+    // A private copy's own binary: a game reads its data files from
+    // NETHACKDIR, and the binary sits beside them.
+    const binary = process.env.NETHACK_BINARY ? RECORDER_BINARY : path.join(privateInstall, 'nethack');
     const rng = makeRng(game.botSeed >>> 0);
     for (let i = 0; i < game.segments.length; i++) {
         const seg = game.segments[i];
         if (i > 0 && !seg.seed) Object.assign(seg, { seed: 1 + rng.int(0x7fffffff) });
         const numpad = /number_pad:[12]/u.test(seg.nethackrc);
         const bot = new Bot(seg, rng, numpad);
-        const inSeg = { seed: seg.seed, datetime: seg.datetime, nethackrc: seg.nethackrc, moves: seg.prefix || '' };
+        const tzOffset = Number.isInteger(seg.tzOffset) ? seg.tzOffset : DEFAULT_TZ_OFFSET;
+        const inSeg = { seed: seg.seed, datetime: seg.datetime, tzOffset, nethackrc: seg.nethackrc, moves: seg.prefix || '' };
         const result = await recordSegment({
             seg: inSeg, isFirstSegment: i === 0, binary, installDir: privateInstall, rngLogPath, homeDir,
-            tz: 'America/New_York', controller: bot, onReceipt: async () => {},
+            tz: segmentTimezone(inSeg, 'America/New_York'), controller: bot,
         });
-        // A recorder older than eb20712e4 ignores `controller` and records
-        // the prefix alone, without promptResult.
-        if (!result.promptResult) throw new Error(`${REPO}/scripts/record-session.mjs does not accept a controller; use a commit at or after eb20712e4`);
-        const st = result.promptResult.status;
+        const st = result.status;
         if (TRACE) fs.writeFileSync(`${outPath}.trace${i}.txt`, bot.trace.join('\n'));
-        if (!['budget', 'hard-cap', 'premature-exit'].includes(st)) throw new Error(`segment ${i} ended with status ${st}: ${result.promptResult?.command?.error || ''}`);
+        if (!['budget', 'hard-cap', 'premature-exit'].includes(st)) throw new Error(`segment ${i} ended with status ${st}`);
         const steps = result.steps;
         // Each input boundary precedes one key read; the last boundary of a
         // game that ended (save, death) is the final capture after the last
@@ -1384,8 +1380,8 @@ try {
         for (let k = 1; k < steps.length; k++) if (steps[k].key !== moves[k - 1]) throw new Error(`segment ${i} step ${k} key mismatch`);
         // The judge's sessions encode a typed key as one byte: refuse a key above U+00FF.
         for (const ch of moves) if (ch.codePointAt(0) > 0xff) throw new Error(`segment ${i}: key U+${ch.codePointAt(0).toString(16)} is above U+00FF`);
-        segmentsOut.push({ seed: seg.seed, datetime: seg.datetime, nethackrc: seg.nethackrc, moves, recorderIsDst: JUDGE_RECORDER_IS_DST, steps });
-        recipeSegs.push({ seed: seg.seed, datetime: seg.datetime, nethackrc: seg.nethackrc, moves });
+        segmentsOut.push({ seed: seg.seed, datetime: seg.datetime, nethackrc: seg.nethackrc, moves, steps, tzOffset });
+        recipeSegs.push({ seed: seg.seed, datetime: seg.datetime, nethackrc: seg.nethackrc, moves, tzOffset });
         botStats.push({ status: st, keys: moves.length, ...bot.stats });
         // A game that ended (death, escape) well before its budget continues
         // as a new game in a further segment, as a player starting over would.
@@ -1399,9 +1395,13 @@ try {
         }
         if (TRACE) fs.writeFileSync(`${outPath}.trace${i}.txt`, bot.trace.join('\n'));
     }
+  });
 } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
 }
 fs.writeFileSync(outPath, JSON.stringify({ version: 5, segments: segmentsOut }));
 if (recipeOut) fs.writeFileSync(recipeOut, JSON.stringify({ version: 5, segments: recipeSegs }));
-process.stdout.write(`__BOT__${JSON.stringify({ ms: Date.now() - t0, segs: botStats })}\n`);
+// Exit once the line is written: the kit's recordSegment() can leave a
+// per-key timeout armed after a game that exited by itself, which would hold
+// the process open for up to 20 seconds.
+process.stdout.write(`__BOT__${JSON.stringify({ ms: Date.now() - t0, segs: botStats })}\n`, () => process.exit(0));

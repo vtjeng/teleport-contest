@@ -1,13 +1,17 @@
 // Resumable runner: process generated games with at most --jobs workers
 // (default 4, so at most 4 C recorder processes), appending one line per game
-// to results.jsonl and skipping ids already there.
+// to results.jsonl and skipping ids already there. Paths are relative to the
+// batch directory (SYNTH_DIR, or the current directory); recordings go to
+// recordings/, recipes to recipes/, temporary files to tmp/.
 // Usage: node run.mjs [--games inputs/games.jsonl] [--limit N] [--jobs 4]
 //                     [--results results.jsonl] [--commit <sha>]
-import { spawn } from 'node:child_process';
+// --commit defaults to the short HEAD of REPO, the checkout whose js/ is
+// replayed.
+import { spawn, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { BASE, readJsonl } from './lib.mjs';
+import { BASE, TOOLS, readJsonl } from './lib.mjs';
 import { REPO } from './repo.mjs';
 
 process.env.TMPDIR = path.join(BASE, 'tmp');
@@ -18,8 +22,8 @@ const arg = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] :
 const GAMES = path.resolve(BASE, arg('--games', 'inputs/games.jsonl'));
 const RESULTS = path.resolve(BASE, arg('--results', 'results.jsonl'));
 const LIMIT = Number(arg('--limit', 'Infinity'));
-const JOBS = Math.min(4, Number(arg('--jobs', '4')));
-const COMMIT = arg('--commit', null);
+const JOBS = Number(arg('--jobs', '4'));
+const COMMIT = arg('--commit', null) ?? (spawnSync('git', ['-C', REPO, 'rev-parse', '--short=9', 'HEAD'], { encoding: 'utf8' }).stdout.trim() || null);
 
 const { createScoringWorkspace, removeScoringWorkspace } = await import(pathToFileURL(path.join(REPO, 'scripts', 'scoring-workspace.mjs')).href);
 
@@ -55,17 +59,6 @@ console.log(`${all.length} games, ${done.size} done, ${todo.length} to run, jobs
 const normalRoot = createScoringWorkspace(path.join(REPO, 'sessions'), []);
 const diagRoot = createScoringWorkspace(path.join(REPO, 'sessions'), []);
 prepareDiagWorkspace(diagRoot);
-// CENSUS=1: instrument the normal workspace so js-replay.mjs reports the
-// note_unported() labels and swallowed refusals of every game.
-// Batch 12: GAPLIST=<gaplist.json of the same commit> supplies the plain-Error
-// refusal lines to instrument; census12.mjs maps the recorded sites to it.
-if (process.env.CENSUS === '1') {
-    const gl = process.env.GAPLIST ? JSON.parse(fs.readFileSync(process.env.GAPLIST, 'utf8')) : null;
-    if (!gl) throw new Error('CENSUS=1 needs GAPLIST=<gaplist.json> for the same commit');
-    const plainSites = gl.rows.filter((r) => r.kind === 'refusal (plain Error)').map((r) => r.site);
-    const n = (await import('./census-lib.mjs')).instrumentCensusWorkspace(normalRoot, { plainSites });
-    console.log(`census: ${n.made} Unsupported*Error constructions and ${n.plainMade} plain refusals instrumented`);
-}
 const runStart = Date.now();
 fs.appendFileSync(path.join(BASE, 'run-log.jsonl'), `${JSON.stringify({ event: 'start', at: new Date().toISOString(), commit: COMMIT, repo: REPO, games: all.length, todo: todo.length, jobs: JOBS })}\n`);
 
@@ -73,7 +66,7 @@ let next = 0; let finished = 0; const counts = {};
 const children = new Set();
 function runOne(game) {
     return new Promise((resolve) => {
-        const child = spawn(process.execPath, [path.join(BASE, 'tools', 'worker.mjs'), normalRoot, diagRoot], { stdio: ['pipe', 'pipe', 'pipe'] });
+        const child = spawn(process.execPath, [path.join(TOOLS, 'worker.mjs'), normalRoot, diagRoot], { stdio: ['pipe', 'pipe', 'pipe'] });
         children.add(child);
         let out = ''; let err = '';
         child.stdout.setEncoding('utf8').on('data', (c) => { out += c; });

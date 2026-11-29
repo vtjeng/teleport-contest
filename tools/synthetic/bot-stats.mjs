@@ -1,7 +1,7 @@
 // Statistics over bot-recorded games: node pilotstats.mjs <results.jsonl> [games.jsonl]
 import fs from 'node:fs';
 import path from 'node:path';
-import { BASE, readJsonl, screenText } from './lib.mjs';
+import { BASE, readJsonl } from './lib.mjs';
 const [resPath, gamesPath] = process.argv.slice(2);
 const rows = readJsonl(path.resolve(BASE, resPath));
 const games = gamesPath ? new Map(readJsonl(path.resolve(BASE, gamesPath)).map((g) => [g.id, g])) : new Map();
