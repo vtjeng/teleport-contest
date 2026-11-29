@@ -72,7 +72,7 @@ test('wizcustom callback prints raw base fields and C UTF8 byte diagnostics', ()
     // Healer is the '@' human class (byte64) and C mons[] HI_DOMESTIC=15.
     // customcolor prints eleven lowercase hex digits; UTF8 snowman is E2 98 83.
     assert.deepEqual(items, [{ value: glyph + 1,
-        label: `[${String(glyph).padStart(4, '0')}] ${'G_male_healer'.padEnd(45)} '\\064' 15 00000010203 U+2603 <226> <152> <131>`,
+        label: `[${String(glyph).padStart(4, '0')}] ${'G_male_healer'.padEnd(45)}'\\064' 15 00000010203 U+2603 <226> <152> <131>`,
         color: 8, attr: 0 }]); // NO_COLOR=8; source row uses ATR_NONE.
     state.gg.glyph_customizations[glyph] = { nhcolor: NH_BASIC_COLOR };
     const black = [];

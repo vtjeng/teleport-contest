@@ -4428,8 +4428,8 @@ export function disclosureCategoryItems(disclosureName, current) {
 
 async function handler_disclose(state, helpers) {
     const categoryItems = disclosure_names.map((name, index) => ({
-        text: `${name.padEnd(12)}[${state.flags.end_disclose[index]}`
-            + `${disclosure_options[index]}]`,
+        text: `${state.iflags.menu_tab_sep ? `${name}\t` : name.padEnd(12)}`
+            + `[${state.flags.end_disclose[index]}${disclosure_options[index]}]`,
         value: index + 1,
         selector: disclosure_options[index],
     }));

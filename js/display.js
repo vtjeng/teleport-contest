@@ -8817,7 +8817,8 @@ export async function status_hilite_menu(state = game, helpers) {
         for (const row of STATUS_FIELDS) {
             const count = status_hilite_linestr_countfield(state, row.fld);
             if (row.fld === BL_SCORE && !count) continue;
-            items.push(hiliteItem(row.name.padEnd(18) + (count ? ` (${count} defined)` : ''), row.fld + 1));
+            items.push(hiliteItem((state.iflags?.menu_tab_sep ? `${row.name}\t` : `${row.name.padEnd(18)} `)
+                + (count ? `(${count} defined)` : ''), row.fld + 1));
         }
         const picks = hilitePicks(await hiliteMenu(state, { items, title: 'Status hilites:', how: PICK_ONE }, helpers));
         let redo = false;
