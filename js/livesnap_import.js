@@ -558,16 +558,17 @@ function restoreRules(state, gf) {
     // FIELDS 4.6: a reader rebuilds the default command table with the saved
     // layout and rest_on_space, then installs the overrides. The live table
     // (js/command_bindings.js) is built from the rc file's commandOperations,
-    // so when the record has another layout (number_pad changed in play) or
-    // lists other overrides than that table has, those operations become the
-    // record's: the layout, rest_on_space, then each binding oldest first
-    // (get_changed_key_binds() lists newest first). The rc file's
-    // special-key rows stay, since FIELDS records only commands.
+    // so when the record has another layout or rest_on_space (either changed
+    // in play) or lists other overrides than that table has, those
+    // operations become the record's: the layout, rest_on_space, then each
+    // binding oldest first (get_changed_key_binds() lists newest first). The
+    // rc file's special-key rows stay, since FIELDS records only commands.
     const keyText = (b) => `${b.key}\0${b.command}`;
     const model = state.commandBindings;
     const { num_pad: pad, num_pad_mode: mode } = state.iflags;
     const sameLayout = !model || (model.numPad === Boolean(pad) && model.swapYZ === (Boolean(mode & 1) && !pad)
-        && model.pcHack === (Boolean(mode & 1) && Boolean(pad)) && model.phone === (Boolean(mode & 2) && Boolean(pad)));
+        && model.pcHack === (Boolean(mode & 1) && Boolean(pad)) && model.phone === (Boolean(mode & 2) && Boolean(pad))
+        && model.restOnSpace === Boolean(state.flags.rest_on_space));
     if (sameLayout && changed_key_binds(state).map(([k, c]) => keyText({ key: key2txt(k), command: c })).join()
         === gf.commandBindings.map(keyText).join()) return;
     const named = { '<space>': 32, '<esc>': 27, '<enter>': 10, '<del>': 127 };
