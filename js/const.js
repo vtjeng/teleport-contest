@@ -1402,6 +1402,15 @@ export const MON_ENDGAME_FREE = 0x20;
 export const MON_ENDGAME_MIGR = 0x40;
 export const MON_OBLITERATE = 0x80;
 export const MON_STILL_ARRIVING = 0x100;
+export const MON_PARKED = 0x200;
+// monst.h: bits that match hack.h enum mon_terrain_effects on mstate.
+export const TERRAIN_FALLOUT_MASK = 0x70000000;
+// hack.h enum mon_terrain_effects.
+export const no_terrain_effects = 0;
+export const nonflyer_vs_liquid = 0x10000000;
+export const candrown_vs_liquid = 0x20000000;
+// hack.h: sizeof YYYYMMDDHHMMSS.
+export const NHDATELEN = 14;
 export const M_AP_TYPMASK = 0x7;
 export const M_AP_F_DKNOWN = 0x8;
 export const MAX_NUM_WORMS = 32;
