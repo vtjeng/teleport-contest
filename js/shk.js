@@ -873,22 +873,9 @@ export async function u_left_shop(
 
 // C ref: shk.c block_door() (5791-5821). The caller supplies the message
 // operation because the C helper prints before returning TRUE.
-//
-// C tests IS_SHOP(roomno) with the room number, not roomno - ROOMOFFSET as
-// the other IS_SHOP() callers do, so it reads svr.rooms[index + 3]: another
-// room, a subroom, or a slot past the level's last room. The shopkeeper
-// blocks only when that slot holds a shop, which on most levels it does not.
-// No slot past the last live room holds a shop. savelev() zeroes all of
-// svr.rooms[] before the next level is made or read (save.c:560-564), and a
-// new process starts zeroed, so such a slot holds zeros or a record this
-// level's own generation left there, such as the hx = -1 ending flag, a
-// vault's staged lx and ly, or join_map()'s temporary OROOM rooms
-// (mkmap.c:244-275). None of these has a shop's rtype. mapseen_room()
-// returns the port's record for such a slot, or null where the port holds
-// none, and IS_SHOP() reads either as not a shop.
 export async function block_door(x, y, state = game, { message = ttyPline } = {}) {
     const roomno = in_rooms(x, y, SHOPBASE, state)[0] ?? 0;
-    if (roomno < 0 || !IS_SHOP(roomno, state)) return false;
+    if (roomno < ROOMOFFSET || !IS_SHOP(roomno - ROOMOFFSET, state)) return false;
     if (!IS_DOOR(state.level?.at(x, y)?.typ)) return false;
     if (roomno !== (state.u?.ushops?.[0] ?? 0)) return false;
     const shopkeeper = shop_keeper(roomno, state);
@@ -915,8 +902,7 @@ export async function block_entry(x, y, state = game, { message = ttyPline } = {
     const sourceMask = source?.flags ?? 0;
     if (!IS_DOOR(source?.typ) || sourceMask !== D_BROKEN) return false;
     const roomno = in_rooms(x, y, SHOPBASE, state)[0] ?? 0;
-    // shk.c:5837 passes the room number to IS_SHOP() too; see block_door().
-    if (roomno < 0 || !IS_SHOP(roomno, state)) return false;
+    if (roomno < ROOMOFFSET || !IS_SHOP(roomno - ROOMOFFSET, state)) return false;
     const shopkeeper = shop_keeper(roomno, state);
     const extension = shopkeeper?.mextra?.eshk;
     if (!shopkeeper || !inhishop(shopkeeper, state) || !extension
@@ -2249,7 +2235,8 @@ async function buy_container(shkp, indx, ibillct, ibill, state, env) {
 }
 
 // C ref: shk.c pay_billed_items() (2045-2167).
-async function pay_billed_items(shkp, ibillct, ibill, stashed, paid, state, env) {
+async function pay_billed_items(shkp, ibillct, ibill, stashed, paid, state, env,
+    purchase = null) {
     const eshk = shkp.mextra.eshk;
     const money = money_cnt(state.invent);
     const message = env.message ?? ttyPline;
@@ -2263,7 +2250,7 @@ async function pay_billed_items(shkp, ibillct, ibill, stashed, paid, state, env)
     const ebillct = eshk.billct;
     const multiple = ebillct > 1 || obj.quan < bp.bquan
         || ibill[0].usedup === UndisclosedContainer;
-    if (money + eshk.credit < cheapest_item(ibillct, ibill)) {
+    if (!purchase && money + eshk.credit < cheapest_item(ibillct, ibill)) {
         await message(`You don't have enough gold to buy${multiple ? ' any of' : ''} the item${
             plur(multiple ? 2 : 1)} ${ebillct > 1 ? "you've picked" : 'on your bill'}.`, state);
         if (stashed) await message('Maybe you have some gold stashed away?', state);
@@ -2273,7 +2260,21 @@ async function pay_billed_items(shkp, ibillct, ibill, stashed, paid, state, env)
     if (state.iflags.menu_requested) viaMenu = !viaMenu;
     let queued = false, itemize;
     do {
-        if (viaMenu) {
+        if (purchase) {
+            // A partly used stack can have two bill lines.
+            let price = 0;
+            for (const entry of ibill.slice(0, ibillct)) {
+                if (entry.obj === purchase) {
+                    entry.queuedpay = true;
+                    price += entry.cost;
+                }
+            }
+            if (await insufficient_funds(shkp, purchase, price, state, env))
+                return false;
+            queued = true;
+            itemize = false;
+            viaMenu = false;
+        } else if (viaMenu) {
             if (!await menu_pick_pay_items(ibillct, ibill, state, env)) return true;
             queued = true;
             itemize = false;
@@ -2319,9 +2320,20 @@ async function pay_billed_items(shkp, ibillct, ibill, stashed, paid, state, env)
     return true;
 }
 
-// C ref: shk.c dopay() (1743-2035). Payment is a live hero command: object
-// quantities and billing flags stay changed across the source's prompts.
+// C ref: shk.c ia_buy(): the inventory action buys the selected item.
+export async function ia_buy(obj, state = game, env = {}) {
+    return obj?.unpaid ? pay_for(obj, state, env) : ECMD_CANCEL;
+}
+
+// C ref: shk.c dopay(), the #pay command.
 export async function dopay(state = game, env = {}) {
+    return pay_for(null, state, env);
+}
+
+// C ref: shk.c pay_for() (1743-2035), dopay()'s body; a purchase from the
+// inventory menu pays only for that item. Payment is a live hero command:
+// object quantities and billing flags stay changed across the prompts.
+async function pay_for(purchase, state, env) {
     const message = env.message ?? ttyPline;
     const random = env.random ?? coreRandom;
     const pronoun = (mon, key) => genders[pronoun_gender(mon,
@@ -2343,7 +2355,21 @@ export async function dopay(state = game, env = {}) {
             resident = mon;
     }
     let shkp;
-    if (next && nearby === 1) shkp = next;
+    if (purchase) {
+        if (!resident || !onbill(purchase, resident, true)) {
+            await message("This item is not on this shop's bill.", state);
+            return ECMD_OK;
+        }
+        if (!m_next2u(resident, state) && !canspotmon(resident, state)) {
+            await message('You cannot see the shopkeeper to pay.', state);
+            return ECMD_OK;
+        }
+        if (resident.mextra.eshk.debit) {
+            await message('You must settle your shop debt first.', state);
+            return ECMD_OK;
+        }
+        shkp = resident;
+    } else if (next && nearby === 1) shkp = next;
     else {
         const blind = Blind(state.u);
         if ((!count && (!blind || HTelepat(state.u) || ETelepat(state.u)))
@@ -2502,7 +2528,8 @@ export async function dopay(state = game, env = {}) {
     let done = true;
     if (eshk.billct) {
         const { ibillct, ibill } = make_itemized_bill(shkp, state);
-        if (!await pay_billed_items(shkp, ibillct, ibill, stashed, paid, state, env)) done = false;
+        if (!await pay_billed_items(shkp, ibillct, ibill, stashed, paid, state, env,
+            purchase)) done = false;
     }
     if (done && NOTANGRY(shkp) && paid.value) {
         const shop = SHTYPES[eshk.shoptype - SHOPBASE].name;
@@ -4163,17 +4190,16 @@ export function gem_learned(oindx, state = game) {
     for (let shkp = next_shkp(state.level?.monlist ?? null, true, state); shkp;
         shkp = next_shkp(shkp.nmon, true, state)) {
         const eshk = shkp.mextra.eshk;
-        let ct = eshk.billct;
-        let bpIndex = 0;
-        while (--ct >= 0) {
+        // used-up items are on the billobjs list, which find_oid() does
+        // not search, so they are not repriced
+        for (let ct = eshk.billct, bpIndex = 0; ct > 0; --ct, ++bpIndex) {
             const bp = eshk.bill_p[bpIndex];
             const obj = find_oid(bp.bo_id, state);
-            if (!obj) continue; // C's `continue` leaves bp at the same bill row.
+            if (!obj) continue;
             if (oindx !== STRANGE_OBJECT
                 ? obj.otyp === oindx : obj.oclass === GEM_CLASS) {
                 bp.price = get_cost(obj, shkp, state);
             }
-            ++bpIndex;
         }
     }
 }
@@ -4324,7 +4350,7 @@ export function unpaid_cost(obj, costType = 0, state = game) {
 // original price when bill_dummy_object replaces an altered object.
 export function alter_cost(obj, amount, state = game, env = {}) {
     for (let shkp = next_shkp(state.level.monlist, true, state);
-        shkp; shkp = next_shkp(shkp, true, state)) {
+        shkp; shkp = next_shkp(shkp.nmon, true, state)) {
         const bill = onbill(obj, shkp, true);
         if (bill) {
             const price = !amount ? get_cost(obj, shkp, state)
@@ -4443,7 +4469,8 @@ export async function stolen_value(
             value += get_pricing_units(obj, state) * get_cost(obj, shkp, state);
 
         if (hasContents(obj)) {
-            const ininv = obj.where === OBJ_INVENT || obj.where === OBJ_FREE;
+            // a container in transit is off the hero's person
+            const ininv = obj.where === OBJ_INVENT;
             value += await stolen_container(obj, shkp, 0, ininv, state);
             if (!ininv) gvalue += contained_gold(obj, true);
         }
