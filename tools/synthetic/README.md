@@ -468,8 +468,8 @@ Phase I id and family, and why it was chosen.
 How they were chosen (`tools/coverage-map/README.md`, "What a game adds"):
 
 1. **Pool.** Every game of the 25 entries in `batches.json`, as recorded
-   in Phase I (batches 15, 17, 18 and 20 their reduced subsets; 19, 21 and
-   22 their pilot rounds; 24 its three pilot rounds), the 1,342 gate pilot
+   in Phase I (batches 15, 16, 17, 18 and 20 the subsets they recorded; 19,
+   21 and 22 their pilot rounds; 24 its three pilot rounds), the 1,342 gate pilot
    games of `.cache/c-diff-pilots/`, and the 2,055 admitted cases of
    `challenges/` as scripted games (their recipes' keys): 50,967 games.
    `hazards.py` removed 20. The 50 `strong-bot` and 50 `bot-long-natural`
@@ -494,7 +494,9 @@ How they were chosen (`tools/coverage-map/README.md`, "What a game adds"):
    lines per recorded step (plus 300), until the best game added fewer than
    10 lines, took 199 games, which add 12,605 target lines; then 2 games
    drawn at random from each of the 27 entries that had eligible games, 54
-   games, which add 306 more. 253 games, 211,461 steps, 868 MB.
+   games, which add 306 more. 253 games, 211,461 steps, 868 MB. The draw is
+   per entry, not per `family`: 157 game families with eligible games have
+   none among the 253.
 4. **Two recordings.** `cloud/launch.sh ... rec` recorded the 251 games
    other than the two strong-bot games with the plain recorder through
    `run.mjs`, then re-recorded every recording from its own keys with
@@ -509,8 +511,9 @@ How they were chosen (`tools/coverage-map/README.md`, "What a game adds"):
 are their entries in `score-baseline.json`. The 15 others, with the first
 screen or PRNG call that differs (zero-based steps):
 
-- Step 0, the cursor only (one screen each): `interface-probes-p1-00020`,
-  `-p1-00040`, `-p2-00030`, `-p2-00040`, `-p3-00010`, `-p3-00040`.
+- Step 0, the cursor only: `interface-probes-p1-00020`, `-p1-00040`,
+  `-p2-00030` and `-p3-00010` (one screen each), and `-p2-00040` and
+  `-p3-00040` (two screens each); every PRNG call matches.
 - Step 0, the screen, and no PRNG call where C calls `rn2(2)` in
   `randomize_gem_colors()`: `coverage-directed-depth-g00423` and
   `-g01380`.

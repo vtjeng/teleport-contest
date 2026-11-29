@@ -3,7 +3,8 @@
 //
 //   node tools/coverage-map/select-games.mjs --games <games.jsonl>... --gains <gains.jsonl>...
 //       --targets <targets.json> [--max-game-steps 3000] [--max-game-bytes 12000000]
-//       [--min-gain 20] [--max-games 300] [--draw 2] [--seed 2026112950] > selection.json
+//       [--min-gain 20] [--max-games 300] [--max-steps <n>] [--per-step [--overhead 200]]
+//       [--draw 2] [--seed 2026112950] > selection.json
 //
 // <games.jsonl> are the specifications the pass recorded (tools/synthetic
 // corpus-games.mjs: each game has `entry`), and <gains.jsonl> the rows
@@ -14,7 +15,10 @@
 // 1. Coverage. Greedy set cover over the target lines: repeatedly take the
 //    eligible game that runs the most target lines no game taken so far
 //    runs (ties: fewer steps, then the id), until the best adds fewer than
-//    --min-gain lines or --max-games games are taken.
+//    --min-gain lines or --max-games games are taken. A game that would take
+//    the steps taken past --max-steps is passed over. --per-step ranks by
+//    new lines per recorded step, plus --overhead steps per game, instead.
+//    The draw does not count toward --max-steps.
 // 2. Draw. From every entry, take --draw more of its eligible games at
 //    random (seeded with --seed), so that no generator drops out of the
 //    corpus however little it adds.
