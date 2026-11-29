@@ -52,10 +52,10 @@ export const VERDICT_CATEGORIES = Object.freeze([
 // C_FUNCTION_RULE_OVERRIDES together. Change these in the same commit as the
 // entries; the test fails in either direction.
 export const VERDICT_TOTALS = Object.freeze({
-    otherName: 118,
-    unreachable: 174,
-    noVisibleEffect: 213,
-    unportedVisible: 2,
+    otherName: 140,
+    unreachable: 169,
+    noVisibleEffect: 216,
+    unportedVisible: 3,
 });
 
 const ported = (js, reason = 'ported under another name or inside a caller') =>
@@ -74,6 +74,15 @@ const SYSCF_ONLY = 'a sysconf-only statement: parse_config_line() skips it in a 
 const SYSCF_FIXED = 'a sysconf statement that the recorder\'s fixed sysconf sets; RECORDER_SYSTEM_OPTIONS in js/jsmain.js holds the result';
 const SYSCF_SILENT = 'a sysconf statement that the recorder\'s sysconf sets, with no effect on the screen or the random numbers';
 const WINDOWS_RC = 'part of rcfile_interface_options(), which only sys/windows/windmain.c calls';
+// f08b2abe defers mention_decor: options.c initoptions_finish() disregards it
+// before the rc file is read (options.c:7352), and allmain.c moveloop(),
+// maybe_do_tutorial() and end.c done2() read it again through
+// cfgfiles.c rcfile_only_this_option(). The port reads the rc file once and
+// applies the stored value at those points instead of re-reading.
+const DECOR_REREAD = 'part of cfgfiles.c rcfile_only_this_option()\'s re-read of the rc file '
+    + 'for mention_decor, which js/cfgfiles.js rcfile_only_this_option() replaces by applying '
+    + 'the value the startup read stored; the config-error reports a re-read can repeat are '
+    + 'not modelled';
 const NO_CALLER = 'no caller in the compiled build';
 const LUA_UNUSED = 'a Lua binding that no shipped dat/*.lua program calls';
 const LUA_PLUMBING = 'Lua runtime plumbing (userdata, stack pushes, registration, memory and step accounting) with no game effect';
@@ -182,6 +191,9 @@ export const C_FUNCTION_VERDICTS = Object.freeze({
     'cfgfiles.c cnf_line_CRASHREPORTURL': unreachable(SYSCF_ONLY),
     'cfgfiles.c cnf_line_ACCESSIBILITY': unreachable(SYSCF_ONLY),
     'cfgfiles.c cnf_line_PORTABLE_DEVICE_PATHS': unreachable(SYSCF_ONLY),
+    'cfgfiles.c cnf_line_MAX_REROLL_RATE': noEffect('a sysconf statement; the recorder\'s '
+        + 'sysconf sets MAX_REROLL_RATE=0 (sys/unix/sysconf:60), and 0 turns off the reroll '
+        + 'rate limit (allmain.c:847)'),
     'cfgfiles.c cnf_line_HILITE_STATUS': ported('js/options.js parseNethackrc', CONFIG_STATEMENT),
     'cfgfiles.c cnf_line_QT_TILEWIDTH': noEffect(QT),
     'cfgfiles.c cnf_line_QT_TILEHEIGHT': noEffect(QT),
@@ -194,15 +206,18 @@ export const C_FUNCTION_VERDICTS = Object.freeze({
     'cfgfiles.c cnf_parser_done': noEffect('only frees parser->inbuf and parser->buf '
         + '(cfgfiles.c:1677-1684)'),
     'cfgfiles.c rcfile_interface_options': unreachable(WINDOWS_RC),
-    'cfgfiles.c heed_all_config_statements': unreachable(WINDOWS_RC),
-    'cfgfiles.c disregard_all_config_statements': unreachable(WINDOWS_RC),
-    'cfgfiles.c heed_this_config_statement': unreachable(NO_CALLER),
+    'cfgfiles.c heed_all_config_statements': ported('js/cfgfiles.js rcfile_only_this_option', DECOR_REREAD),
+    'cfgfiles.c disregard_all_config_statements': ported('js/cfgfiles.js rcfile_only_this_option', DECOR_REREAD),
+    // options.c heed_all_options() and heed_this_option() call it (options.c:10231, :10250).
+    'cfgfiles.c heed_this_config_statement': ported('js/cfgfiles.js rcfile_only_this_option', DECOR_REREAD),
     'cfgfiles.c disregard_this_config_statement': unreachable(NO_CALLER),
-    'cfgfiles.c clear_ignore_errors_on_unmatched': unreachable(WINDOWS_RC),
-    'cfgfiles.c set_ignore_errors_on_unmatched': unreachable(WINDOWS_RC),
+    'cfgfiles.c clear_ignore_errors_on_unmatch': ported('js/cfgfiles.js rcfile_only_this_option', DECOR_REREAD),
+    'cfgfiles.c set_ignore_errors_on_unmatched': ported('js/cfgfiles.js rcfile_only_this_option', DECOR_REREAD),
+    'cfgfiles.c rcfile_only_this_statement': unreachable(NO_CALLER),
     'cfgfiles.c config_unmatched_ignored': ported('js/options.js parseNethackrc',
-        'returns FALSE outside rcfile_interface_options(), which the recorder never runs; '
-        + 'parseNethackrc() reports the unmatched entry'),
+        'returns FALSE outside rcfile_interface_options(), which the recorder never runs, and '
+        + 'rcfile_only_this_option(), whose re-read js/cfgfiles.js replaces with the stored '
+        + 'mention_decor value; parseNethackrc() reports the unmatched entry'),
     'cfgfiles.c assure_syscf_file': noEffect('exits only when the sysconf file is unreadable, '
         + 'and the recorder always installs one'),
 
@@ -221,6 +236,10 @@ export const C_FUNCTION_VERDICTS = Object.freeze({
         'initialGameState() and _startGame() build each game\'s globals from decl.c\'s '
         + 'initial values'),
     'decl.c sa_victual': noEffect('empty function for a static analyser'),
+    'decl.c level_status_init': visible('resets level_status, which the port does not keep: '
+        + 'mklev.c makelevel() and restore.c getlev() call it, and level_status.shkready gates '
+        + 'mkobj.c place_object()\'s no_charge clear (mkobj.c:2374-2376), which '
+        + 'js/mkobj.js place_object() lacks'),
 
     // display.c
     'display.c mon_warning': ported('js/display.js monsterWarnsHero'),
@@ -239,6 +258,9 @@ export const C_FUNCTION_VERDICTS = Object.freeze({
 
     // do.c
     'do.c currentlevel_rewrite': noEffect('level-file creation; message only on file error'),
+    'do.c do_idlecheckpoint': unreachable('only the Qt, curses and Windows console input '
+        + 'timeouts call it (win/Qt/qt_bind.cpp, win/curses/cursmisc.c, '
+        + 'sys/windows/consoletty.c); the tty build has no caller'),
 
     // dog.c
     'dog.c free_edog': unreachable('no caller in the compiled build'),
@@ -328,8 +350,24 @@ export const C_FUNCTION_VERDICTS = Object.freeze({
     'glyphs.c shuffle_customizations': ported('js/glyphs.js maybe_shuffle_customizations',
         'second definition (646); the first (591) is #if 0'),
     'glyphs.c purge_all_custom_entries': noEffect('exit-time memory'),
-    'glyphs.c dump_all_glyphids': unreachable('only earlyarg.c dump_glyphids() calls it, '
-        + 'for the --dumpglyphids option; ' + CMDLINE),
+    'glyphs.c dump_all_glyphnames': unreachable('only earlyarg.c dump_glyphnames() calls it, '
+        + 'for the --dumpglyphnames option; ' + CMDLINE),
+    // f08b2abe replaces the glyph ID cache with a sorted hash index. The port
+    // keeps its double-hash cache in js/glyphs.js; the 6610 catalog names are
+    // unique (scripts/glyph-id-reference.txt.gz), so both find the same glyph.
+    'glyphs.c compose_glyph_name': ported('js/glyph_ids.js buildSourceGlyphIds',
+        'builds every name compose_glyph_name() composes into SOURCE_GLYPH_IDS; '
+        + 'scripts/glyph-customization.test.mjs compares it with the C --dumpglyphnames list'),
+    'glyphs.c get_cmap_offset': ported('js/glyph_ids.js buildSourceGlyphIds',
+        'the S_ symbol offset that compose_glyph_name() names cmap glyphs from'),
+    'glyphs.c populate_glyphname_hash_indices': ported('js/glyphs.js fill_glyphid_cache',
+        'fills the port\'s glyph ID cache from the same names'),
+    'glyphs.c cmp_glyphname_entry': ported('js/glyphs.js fill_glyphid_cache',
+        'the sort order of C\'s index; the port\'s hash cache needs none, and unique names '
+        + 'leave no tie for qsort() to break'),
+    'glyphs.c find_glyph_in_hashtable': ported('js/glyphs.js find_glyph_in_cache'),
+    'glyphs.c empty_glyphname_hash_indices': ported('js/glyphs.js free_glyphid_cache'),
+    'glyphs.c glyphname_hash_indices_loaded': ported('js/glyphs.js glyphid_cache_status'),
 
     // hacklib.c
     'hacklib.c c_eos': ported('js/hacklib.js eos', C_STRING),
@@ -541,11 +579,12 @@ export const C_FUNCTION_VERDICTS = Object.freeze({
     'options.c options_free_window_colors': noEffect(MEMORY),
     'options.c enhance_menu_text': noEffect('its body is compiled out (js/options.js '
         + 'dosetMenuItems says which condition)'),
-    'options.c heed_all_options': noEffect('clears the disregard marks only '
-        + 'rcfile_interface_options() sets'),
-    'options.c disregard_all_options': unreachable(WINDOWS_RC),
-    'options.c heed_this_option': unreachable(WINDOWS_RC),
-    'options.c disregard_this_option': unreachable(WINDOWS_RC),
+    'options.c heed_all_options': ported('js/cfgfiles.js rcfile_only_this_option', DECOR_REREAD),
+    'options.c disregard_all_options': ported('js/cfgfiles.js rcfile_only_this_option', DECOR_REREAD),
+    'options.c heed_this_option': ported('js/cfgfiles.js rcfile_only_this_option', DECOR_REREAD),
+    'options.c disregard_this_option': ported('js/jsmain.js _startGame',
+        'initoptions_finish()\'s deferral of mention_decor (options.c:7352): _startGame() '
+        + 'keeps the rc file\'s value as rcfileMentionDecor and starts with the option off'),
 
     // pager.c
     'pager.c monhealthdescr': noEffect('body #if 0, returns ""'),
@@ -571,6 +610,15 @@ export const C_FUNCTION_VERDICTS = Object.freeze({
     'pline.c nhassert_failed': unreachable('called only when an nhassert() or assert() '
         + 'invariant is false, which no valid input is known to cause; if one did, its '
         + 'impossible() message would show'),
+
+    // polyself.c
+    'polyself.c note_uasmon_install': ported('js/polyself.js set_uasmon',
+        'set_uasmon() increments state.uasmon_generation where C calls it (polyself.c:137); '
+        + 'its overflow panic() needs 2^64 installs'),
+
+    // questpgr.c
+    'questpgr.c free_questpager': noEffect('closes the cached quest-text Lua state at game '
+        + 'end (nhlua.c l_nhcore_done()); the port runs no Lua interpreter'),
 
     // region.c
     'region.c free_region': noEffect('memory'),
@@ -608,6 +656,11 @@ export const C_FUNCTION_VERDICTS = Object.freeze({
     'restore.c rest_bubbles': ported('js/restore.js dorestore'),
     'restore.c restore_gamelog': ported('js/restore.js dorestore'),
     'restore.c add_id_mapping': ported('js/bones.js restobjchn_ghostly'),
+    'restore.c bones_time_adjust': ported('js/restore.js rest_adjust_levelflags',
+        'a bones level passes svm.moves as levelMoves, adding it to the stasis_until '
+        + 'offset savebones() made relative'),
+    'restore.c plnabort': unreachable('panics only when get_plname_from_file() reads a '
+        + 'malformed name from a save file; JS has no save file to corrupt'),
 
     // rnd.c
     'rnd.c reseed_random': noEffect('a no-op in the patched build (js/do.js goto_level says '
@@ -644,6 +697,8 @@ export const C_FUNCTION_VERDICTS = Object.freeze({
 
     // selvar.c
     'selvar.c selection_free': noEffect(MEMORY),
+    'selvar.c selection_dupmap': ported('js/themerooms.js clone',
+        'the copy of the point map that selection_clone() and the nhlsel.c bindings make'),
     'selvar.c selection_filter_mapchar': ported('js/themerooms.js filter_mapchar', SELECTION_CLASS),
     'selvar.c selection_rndcoord': ported('js/themerooms.js rndcoord', SELECTION_CLASS),
     'selvar.c selection_do_ellipse': unreachable('its only callers, l_selection_circle() and '
@@ -684,6 +739,15 @@ export const C_FUNCTION_VERDICTS = Object.freeze({
     'symbols.c savedsym_strbuf': noEffect(SAVEOPTIONS),
     'symbols.c match_sym': ported('js/symbols.js applySymbolAssignments',
         'the symbol-name lookup'),
+    // f08b2abe looks the name up in a sorted index with bsearch() instead of
+    // a linear scan; the match is still exact, as 5.0.0's scan was.
+    'symbols.c search_loadsyms': ported('js/symbols.js applySymbolAssignments',
+        'the symbol-name lookup'),
+    'symbols.c symparse_compare': ported('js/symbols.js applySymbolAssignments',
+        'the sort order of the lookup index; symbol names are unique, so it cannot change '
+        + 'which entry matches'),
+    'symbols.c symparse_find': ported('js/symbols.js applySymbolAssignments',
+        'the exact-match comparison of the lookup; a name that is only a prefix does not match'),
 
     // sys.c
     'sys.c sys_early_init': ported('js/jsmain.js set_playmode',
@@ -695,6 +759,9 @@ export const C_FUNCTION_VERDICTS = Object.freeze({
 
     // termcap.c
     'termcap.c term_shutdown': noEffect(ESCAPE),
+    'termcap.c indexed_color_count': noEffect('reads ncurses\' CO count for *-direct '
+        + 'terminals; the recorder\'s xterm-256color has no CO, so it returns Co, 256, and '
+        + 'init_hilite() builds the same escapes as before'),
     'termcap.c tty_number_pad': noEffect(ESCAPE),
     'termcap.c tty_decgraphics_termcap_fixup': noEffect(ESCAPE),
     'termcap.c term_start_screen': noEffect(ESCAPE),
@@ -844,6 +911,9 @@ export const C_FUNCTION_VERDICTS = Object.freeze({
     'wintty.c resize_tty': unreachable('reached only from winch_handler(), or from '
         + 'tty_nhgetch() after a SIGWINCH; the recorder\'s terminal size never changes'),
     'wintty.c tty_get_nh_event': noEffect('its body is empty in the tty build'),
+    'wintty.c status_sanity_check': noEffect('compiled in because f08b2abe\'s NH_DEVEL_STATUS '
+        + 'is NH_STATUS_WIP (wintty.c:4488-4490); it writes only to the paniclog file, and '
+        + 'only when render_status() skipped a field'),
     'wintty.c tty_resume_nhwindows': visible('unixunix.c child(1) calls it after mail.c '
         + 'readmail() runs the mail reader, which reading a spe 0 scroll of mail reaches in '
         + 'debug mode; it restores the terminal and calls docrt(), a full redraw that the '
