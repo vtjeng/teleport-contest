@@ -683,11 +683,13 @@ export async function requestHistory(request, state = game) {
 // The counted forms `undo N` and `redo N` of an extended-command line, once
 // js/hacklib.js mungspaces() has collapsed its spaces: one space and decimal
 // digits worth at least 1. Returns the request, or null when the line is not
-// one; then it is an unknown command (`#undo 0`, `#undo x`). Counts are
-// recognized only while the undo option is on and a host keeps history.
+// one; then it is an unknown command (`#undo 0`, `#undo x`). The name folds
+// case, as js/cmd_autocomplete.js extcmds_match() does for the bare rows.
+// Counts are recognized only while the undo option is on and a host keeps
+// history.
 export function historyCommand(line, state = game) {
-    const match = /^(undo|redo) (\d+)$/.exec(line);
+    const match = /^(undo|redo) (\d+)$/i.exec(line);
     if (!match || !state.iflags.undo || !state._undoHook) return null;
     const count = Number(match[2]);
-    return count >= 1 ? { kind: match[1], count } : null;
+    return count >= 1 ? { kind: match[1].toLowerCase(), count } : null;
 }

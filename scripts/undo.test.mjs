@@ -229,6 +229,9 @@ test('#undo and #redo are never autocompleted, and malformed counts are unknown 
     await g.type('s');
     await g.type('#undo   1\n');
     assertShows(g.last, beforeUnknown);
+    // The name folds case, as the bare rows' lookup does.
+    await g.type('s');
+    assertShows(await g.type('#UNDO 1\n'), beforeUnknown);
     // A count typed before '#' is ignored: 3#undo undoes one move.
     await g.type('ss');
     const afterOneSearch = g.all.at(-2);
