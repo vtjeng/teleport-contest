@@ -129,10 +129,14 @@ async function referenceRun({ config, keys }, fpAt = new Set()) {
     const obs = [observation];
     const boundaries = [];
     const levels = [];
+    // The history point each boundary is: a cancelled '#' prompt makes the
+    // boundary after it replace the previous point instead of adding one.
+    const points = [];
     const fps = new Map();
     const atBoundary = () => {
         boundaries.push(obs.length - 1);
         levels.push(levelKey());
+        points.push(session.history.snapshots.current);
         if (fpAt.has(boundaries.length - 1)) fps.set(boundaries.length - 1, fingerprint());
     };
     if (observation.phase === 'command') atBoundary();
@@ -143,7 +147,7 @@ async function referenceRun({ config, keys }, fpAt = new Set()) {
     }
     if (obs.at(-1).phase !== 'terminal') fps.set('end', fingerprint());
     await session.close();
-    return { obs, boundaries, levels, fps };
+    return { obs, boundaries, levels, points, fps };
 }
 
 // Type the keys that undo `n` moves at a command boundary.
@@ -173,7 +177,13 @@ function choosePairs(ref) {
         }
     }
     if (n >= 2) pairs.push([n - 2, n - 1]);
-    return pairs;
+    // A travel reaches a point as its last boundary left it, so move each
+    // boundary on to the last one of its point.
+    const last = (b) => {
+        while (b + 1 < n && ref.points[b + 1] === ref.points[b]) b++;
+        return b;
+    };
+    return pairs.map(([k, m]) => [last(k), last(m)]).filter(([k, m]) => k < m);
 }
 
 async function checkPair(input, ref, k, m, limit, fail) {
@@ -194,16 +204,17 @@ async function checkPair(input, ref, k, m, limit, fail) {
             if (boundary === k && (why = differs(fingerprint(), ref.fps.get(k))))
                 fail(`second run's state at k differs before any undo [${why}]`);
         }
+        const moves = ref.points[m] - ref.points[k];
         const t0 = performance.now();
-        let o = await undo(session, m - k);
+        let o = await undo(session, moves);
         const undoMs = performance.now() - t0;
         if (!sameBoundary(o, ref.obs[ref.boundaries[k]])) fail('undo to k shows another screen');
         if ((why = differs(fingerprint(), ref.fps.get(k)))) fail(`state after undo to k differs [${why}]`);
-        o = await redo(session, m - k);
+        o = await redo(session, moves);
         if (o) {
             if (!sameBoundary(o, ref.obs[ref.boundaries[m]])) fail('redo to m shows another screen');
             if ((why = differs(fingerprint(), ref.fps.get(m)))) fail(`state after redo to m differs [${why}]`);
-            o = await undo(session, m - k);
+            o = await undo(session, moves);
             if ((why = differs(fingerprint(), ref.fps.get(k)))) fail(`state after the second undo to k differs [${why}]`);
         }
         // Replay from k to the end: a new branch, which discards the redo
@@ -228,8 +239,9 @@ async function checkPair(input, ref, k, m, limit, fail) {
         if (ref.fps.has('end') && (why = differs(fingerprint(conduct), ref.fps.get('end'))))
             fail(`state at the end after the replay differs [${why}]`);
         // Undo on the new branch, back to m.
-        if (o.phase === 'command' && boundary > m && boundary - m <= limit) {
-            await undo(session, boundary - m);
+        const back = snapshots.current - ref.points[m];
+        if (o.phase === 'command' && back > 0 && back <= limit) {
+            await undo(session, back);
             if ((why = differs(fingerprint(conduct), ref.fps.get(m))))
                 fail(`state after undoing the new branch back to m differs [${why}]`);
         }

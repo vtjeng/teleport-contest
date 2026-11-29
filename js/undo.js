@@ -27,8 +27,10 @@
 // before it waits (in_parse, the flush, the message window's WIN_STOP) was
 // already done when the point was captured.
 
+import { GameDisplay } from './game_display.js';
 import { game } from './gstate.js';
 import { neverSettles } from './rng.js';
+import { Terminal } from './terminal.js';
 import { liveVisionBufferViews, transparencyIndexViews } from './vision.js';
 
 // ── 1. Snapshots ──────────────────────────────────────────────────────────
@@ -82,17 +84,12 @@ export const HOST_FIELDS = Object.freeze({
 const HOST_KEYS = Object.fromEntries(Object.entries(HOST_FIELDS)
     .map(([owner, fields]) => [owner, new Set(fields)]));
 
-// The three objects that carry host fields, looked up at each capture or
-// restore and compared by identity.
-let hosts = { game: null, display: null, terminal: null };
-function bindHosts() {
-    const display = game.nhDisplay ?? null;
-    hosts = { game, display, terminal: display?.terminal ?? null };
-}
+// Which host fields `obj` carries: `game` itself, the GameDisplay and its
+// Terminal (one of each per game).
 function hostKeys(obj) {
-    if (obj === hosts.game) return HOST_KEYS.game;
-    if (obj === hosts.display) return HOST_KEYS.GameDisplay;
-    if (obj === hosts.terminal) return HOST_KEYS.Terminal;
+    if (obj === game) return HOST_KEYS.game;
+    if (obj instanceof GameDisplay) return HOST_KEYS.GameDisplay;
+    if (obj instanceof Terminal) return HOST_KEYS.Terminal;
     return null;
 }
 
@@ -304,21 +301,15 @@ export class Snapshots {
         // Weak, so that an object the game has dropped is collected once no
         // kept point lists it.
         this.holders = new WeakMap();
-        // Per kept point, oldest first (index id - firstId):
-        //   changed: holders whose record changed at it, or that it no longer
-        //            reached (see "dropped" in capture());
-        //   live:    holders it reached outside parked levels;
-        //   entries: the parked-level entries present at it.
+        // Per kept point, oldest first (index id - firstId), the holders
+        // whose record changed at it or that it no longer reached (see
+        // "dropped" in capture()).
         this.changed = [];
-        this.live = [];
-        this.entries = [];
         this.firstId = 0;
         // The point the game now matches, or firstId - 1 before the first.
         this.current = -1;
-        // Parked-level entries walked at an earlier capture, and per entry
-        // the holders that walk reached.
+        // Parked-level entries walked at an earlier capture.
         this.parkedSeen = new WeakSet();
-        this.entryHolders = new WeakMap();
         this.epoch = 0;
     }
 
@@ -353,22 +344,26 @@ export class Snapshots {
         return kids;
     }
 
-    // Walk the graph from the roots, calling visit(h) on each holder and
-    // following the children of the record it returns. Parked levels go
+    // Walk the graph from the roots, calling visit(h) once on each holder
+    // and following the children of the record it returns. Parked levels go
     // last, so that an object a parked level shares with the live game is
-    // reached through the live game, and an entry walked before is skipped.
-    // Returns the parked-level entries present.
-    walk(visit, onParkedEntry) {
+    // reached through the live game. A parked entry is marked as reached but
+    // walked only when `walkParked` is set and no earlier capture walked it.
+    walk(visit, walkParked) {
         const epoch = ++this.epoch;
         const stack = [];
         const parked = [];
         const savedLevels = game._savedLevels;
-        const drain = () => {
+        for (const r of snapshotRoots()) {
+            const h = this.holderOf(r);
+            if (h.seen !== epoch) { h.seen = epoch; stack.push(h); }
+        }
+        for (;;) {
             while (stack.length) {
                 const h = stack.pop();
                 const kids = visit(h).kids;
                 if (h.obj === savedLevels) {
-                    for (const k of kids) parked.push(k);
+                    for (let i = 0; i < kids.length; i++) parked.push(kids[i]);
                     continue;
                 }
                 for (let i = 0; i < kids.length; i++) {
@@ -376,20 +371,15 @@ export class Snapshots {
                     if (k.seen !== epoch) { k.seen = epoch; stack.push(k); }
                 }
             }
-        };
-        for (const r of snapshotRoots()) {
-            const h = this.holderOf(r);
-            if (h.seen !== epoch) { h.seen = epoch; stack.push(h); }
+            const entry = parked.pop();
+            if (!entry) return;
+            if (entry.seen === epoch) continue;
+            entry.seen = epoch;
+            if (walkParked && !this.parkedSeen.has(entry.obj)) {
+                this.parkedSeen.add(entry.obj);
+                stack.push(entry);
+            }
         }
-        drain();
-        const present = [];
-        for (const k of parked) {
-            present.push(k.obj);
-            if (this.parkedSeen.has(k.obj) || k.seen === epoch) continue;
-            k.seen = epoch;
-            onParkedEntry(k.obj, () => { stack.push(k); drain(); });
-        }
-        return present;
     }
 
     // Record the game as the point after the current one. Only the tip can
@@ -397,54 +387,46 @@ export class Snapshots {
     capture() {
         if (this.current !== this.lastId)
             throw new Error('Snapshots.capture() with points ahead of the current one');
-        bindHosts();
         const id = this.lastId + 1;
         const changed = [];
-        let reached = [];
-        const live = reached;
-        const visit = (h) => {
+        this.walk((h) => {
             if (h.frozen) return h.frozen;
             const recs = h.recs;
-            let rec = recs.length ? recs[recs.length - 1] : null;
-            if (!rec || !matches(h.obj, rec)) {
-                rec = makeRecord(h.obj, kindOf(h.obj));
-                rec.kids = this.kidsOf(rec);
-                h.ids.push(id);
-                recs.push(rec);
-                changed.push(h);
-            }
-            reached.push(h);
+            const last = recs[recs.length - 1];
+            if (last && matches(h.obj, last)) return last;
+            const rec = makeRecord(h.obj, kindOf(h.obj));
+            rec.kids = this.kidsOf(rec);
+            h.ids.push(id);
+            recs.push(rec);
+            changed.push(h);
             return rec;
-        };
-        const present = this.walk(visit, (entry, walkEntry) => {
-            reached = [];
-            walkEntry();
-            this.parkedSeen.add(entry);
-            this.entryHolders.set(entry, reached);
-        });
+        }, true);
         // Dropped: an object the current point reached and this capture did
-        // not. A move can change an object and then let go of it, and an undo
-        // that reattaches it must still write it back, so it joins this
-        // point's changed list.
-        if (this.current >= this.firstId) {
-            const p = this.current - this.firstId;
-            const epoch = this.epoch;
-            const drop = (h) => {
-                if (h.seen !== epoch && h.mark !== -epoch) {
-                    h.mark = -epoch;
-                    changed.push(h);
-                }
-            };
-            for (const h of this.live[p]) drop(h);
-            const now = new Set(present);
-            for (const entry of this.entries[p]) {
-                if (now.has(entry)) continue;
-                for (const h of this.entryHolders.get(entry) ?? []) drop(h);
+        // not. A move can change an object and then let go of it, and an
+        // undo that reattaches it must still write it back, so it joins this
+        // point's changed list. Only a change can cut an object off, so the
+        // dropped ones are found from the old records of the changed ones,
+        // through the children each object had at the current point.
+        const epoch = this.epoch;
+        const stack = [];
+        const drop = (k) => {
+            if (k.seen !== epoch && k.mark !== -epoch) {
+                k.mark = -epoch;
+                // A frozen object cannot have changed; its children can.
+                if (!k.frozen) changed.push(k);
+                stack.push(k);
             }
+        };
+        for (let i = 0, n = changed.length; i < n; i++) {
+            const old = changed[i].recs[changed[i].recs.length - 2];
+            if (old) for (const k of old.kids) drop(k);
+        }
+        while (stack.length) {
+            const h = stack.pop();
+            const rec = h.frozen ?? h.recs[h.recs.length - 1];
+            if (rec) for (const k of rec.kids) drop(k);
         }
         this.changed.push(changed);
-        this.live.push(live);
-        this.entries.push(present);
         this.current = id;
     }
 
@@ -456,14 +438,13 @@ export class Snapshots {
     // back too. Parked levels are skipped: no key short of a whole move
     // changes them.
     revert() {
-        bindHosts();
         const id = this.current;
         this.walk((h) => {
             if (h.frozen) return h.frozen;
             const rec = h.at(id);
             if (!matches(h.obj, rec)) writeRecord(h.obj, rec);
             return rec;
-        }, () => {});
+        }, false);
     }
 
     // Make the game match point `target`, from the current point: write
@@ -471,7 +452,6 @@ export class Snapshots {
     restore(target) {
         if (target < this.firstId || target > this.lastId)
             throw new RangeError(`no point ${target}`);
-        bindHosts();
         const lo = Math.min(this.current, target);
         const hi = Math.max(this.current, target);
         const mark = ++this.epoch;
@@ -496,8 +476,6 @@ export class Snapshots {
         if (this.lastId > keep) this.parkedSeen = new WeakSet();
         while (this.lastId > keep) {
             const id = this.lastId;
-            this.live.pop();
-            this.entries.pop();
             for (const h of this.changed.pop()) {
                 while (h.ids.length && h.ids[h.ids.length - 1] === id) {
                     h.ids.pop();
@@ -523,8 +501,6 @@ export class Snapshots {
     prune(first) {
         while (this.firstId < first) {
             this.changed.shift();
-            this.live.shift();
-            this.entries.shift();
             this.firstId++;
             for (const h of this.changed[0]) {
                 let i = 0;
