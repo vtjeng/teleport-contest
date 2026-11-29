@@ -179,6 +179,18 @@ function commit(state, moves) {
         const at = shift(stway.sx, stway.sy);
         if (at) [stway.sx, stway.sy] = at;
     }
+    // API.md, `permuteRectangles`: rooms move with their rectangle. A room
+    // that is not split lies wholly inside one moving rectangle, so its
+    // bounds, and its subrooms', shift by that rectangle's move.
+    for (let i = 0; i < (level.nroom ?? 0); i++) {
+        const room = level.rooms[i];
+        const move = moves.find(({ from }) => inside(from, room.lx, room.ly));
+        if (!move) continue;
+        for (const r of [room, ...(room.sbrooms ?? []).slice(0, room.nsubrooms ?? Infinity)]) {
+            r.lx += move.dx; r.hx += move.dx;
+            r.ly += move.dy; r.hy += move.dy;
+        }
+    }
     for (const door of level.doors ?? []) {
         const at = door && shift(door.x, door.y);
         if (at) [door.x, door.y] = at;

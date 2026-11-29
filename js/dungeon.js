@@ -2210,13 +2210,15 @@ export function* print_mapseen_steps(
     if (printdun) {
         let header;
         const reached = Math.trunc(dungeon.dunlev_ureached ?? 0);
+        // API.md, "`definition.displayName`": #overview's branch title.
+        const dname = dungeon_display_name(mptr.lev.dnum, state);
         if (reached === dungeon.entry_lev || in_endgame_level(mptr.lev, state)) {
-            header = `${dungeon.dname}:`;
+            header = `${dname}:`;
         } else if (yield* builds_up_steps(mptr.lev, state)) {
-            header = `${dungeon.dname}: levels ${depthstart
+            header = `${dname}: levels ${depthstart
                 + dungeon.entry_lev - 1} up to ${depthstart + reached - 1}`;
         } else {
-            header = `${dungeon.dname}: levels ${depthstart} to `
+            header = `${dname}: levels ${depthstart} to `
                 + `${depthstart + reached - 1}`;
         }
         items.push(add_menu_heading(header, state));
@@ -2312,7 +2314,7 @@ export function* print_mapseen_steps(
 
     if (mptr.br) {
         let branchText = `      ${br_string2(mptr.br, state)} to `
-            + `${dungeon_at(mptr.br.end2.dnum, state).dname}`;
+            + `${dungeon_display_name(mptr.br.end2.dnum, state)}`;
         if (mptr.br.end1_up && !in_endgame_level(mptr.br.end2, state))
             branchText += `, level ${depth(mptr.br.end2, state)}`;
         appendInterest(items, `${branchText}.`);

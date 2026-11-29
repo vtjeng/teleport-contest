@@ -327,6 +327,76 @@ test('colossal cave: reading the visitor\'s guide shows its passage', () => play
     await g.settle();
 }));
 
+// ── Level 4, the Twisty Passages (levels/sliding_maze.mjs, troll_room.mjs) ──
+
+// A room's center control is (x + 4, y + 2) from its top left corner;
+// (x + 4, y + 3) is the floor below it. Stepping on the center queues the
+// shuffle that end_turn runs (sliding_maze.mjs onStep, onTurn).
+const mazeRooms = (g) => g.game.level.rooms.slice(0, g.game.level.nroom);
+
+test('maze: stepping on a center control slides the rooms, their rooms and the hero', () => play('twisty-maze', async (g) => {
+    const [id, start] = Object.entries(g.state.maze_room_positions)[0];
+    const roomOf = (x, y) => mazeRooms(g).find((r) => r.lx <= x && x <= r.hx && r.ly <= y && y <= r.hy);
+    const before = roomOf(start.x + 2, start.y + 1);
+    assert.ok(before, 'each maze room is a NetHack room (troll_room.mjs h.lit, irregular)');
+    await g.place(start.x + 4, start.y + 3);
+    await g.keys('k');
+    // The room's own line waits at --More-- before the frames (API.md,
+    // "Drawing the frames"); the key that dismisses it shows them.
+    const frames = [];
+    for (let i = 0; i < 5 && /--More--/.test(g.top); i++) {
+        await g.keys('\r');
+        frames.push(g.last.animationFrames.length);
+    }
+    // sliding_maze.mjs SHUFFLE_FRAMES: five eased frames.
+    assert.ok(frames.includes(5), `frames per key: ${frames}`);
+    await g.settle();
+    assert.equal(g.state.maze.shuffles, 1);
+    const now = g.state.maze_room_positions[id];
+    assert.notDeepEqual(now, start);
+    // The hero rode the room: still on its center control.
+    assert.deepEqual(g.hero, { x: now.x + 4, y: now.y + 2 });
+    // API.md, permuteRectangles: rooms move with their rectangle.
+    assert.equal(before.lx, now.x + 1);
+    assert.equal(before.ly, now.y + 1);
+    assert.equal(g.game.level.at(now.x + 2, now.y + 1).roomno - 3, mazeRooms(g).indexOf(before));
+}));
+
+test('maze: the terminal pad leads to the troll room, its chute to the quarry', () => play('twisty-maze', async (g) => {
+    const { terminal } = g.state.maze;
+    const room = g.state.maze_room_positions[terminal.room];
+    // maze_logic.mjs PAD: a pad's offset in its room; step on it from the
+    // square inside the room beside it.
+    const pad = { nw: [1, 1], ne: [7, 1], sw: [1, 3], se: [7, 3] }[terminal.corner];
+    const west = pad[0] === 1;
+    await g.place(room.x + pad[0] + (west ? 1 : -1), room.y + pad[1]);
+    await g.keys(west ? 'h' : 'l');
+    await g.settle();
+    // troll_room.mjs: the arrival square beside the return pad, and Zork's line.
+    assert.deepEqual(g.hero, { x: 6, y: 10 });
+    assert.match(g.messages(), /A nasty-looking troll, brandishing a bloody axe, blocks all passages out of/);
+    assert.equal(g.state.maze_complete, true);
+    // The chute (2, 12) lands on the quarry's (59, 3).
+    await g.place(3, 12);
+    await g.keys('h');
+    await g.settle();
+    assert.match(g.messages(), /You slide down a long sooty coal chute!/);
+    assert.deepEqual(g.hero, { x: 59, y: 3 });
+}));
+
+// ── The branch's name in game text (API.md, "Branch name in game text") ──
+
+test('branch name: ^X and #overview call the branch Quendor', () => play('quarry', async (g) => {
+    await g.keys('\x18');
+    assert.match(g.screenText(), /You are in Quendor, on level 8\./);
+    await g.keys('\x1b\x1b\x1b');
+    await g.settle();
+    await g.keys('\x0f');
+    // The quarry is the branch's second level, at depth 8.
+    assert.match(g.screenText(), /Quendor: levels 9 up to 8/);
+    assert.doesNotMatch(g.screenText(), /Sokoban/);
+}));
+
 // ── Level 5, the White House (levels/white_house.mjs, egg.mjs) ──
 
 // The ajar window is the door at (52, 10).
