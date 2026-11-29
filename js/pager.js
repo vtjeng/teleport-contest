@@ -297,6 +297,7 @@ import {
 import { dungeon_at } from './dungeon_table.js';
 import { impossible } from './pline.js';
 import { sync_impossible } from './source_steps.js';
+import { extension_water_name } from './extensions.js';
 
 export const WHAT_IS_A_LOCATION = 'a monster, object or location';
 
@@ -1162,7 +1163,7 @@ export function waterbody_name(x, y, state = game, env = {}) {
         if (on_level(level, state.juiblex_level)) return 'swamp';
         if (state.urole?.mnum === PM_SAMURAI
             && on_level(level, state.qstart_level)) return 'pond';
-        return 'moat';
+        return extension_water_name(x, y, state) ?? 'moat';
     }
     if (typ === WATER) {
         return on_level(state.u?.uz, state.water_level)

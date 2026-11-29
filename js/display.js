@@ -2510,6 +2510,12 @@ export function map_glyphinfo(glyph, state = game, options = undefined) {
             glyphflags = MG_MALE;
         }
         color = monsterGlyphColor(glyph, color, state);
+        // phase2/extensions/API.md, `color`: a module monster standing here
+        // whose type declares a color, drawn with its `like` type's glyph.
+        const mon = x !== undefined && !isYou && !rogueColor && !Hallucination(state.u)
+            ? m_at(x, y, state) : null;
+        if (mon?.data.mod?.color && mon.data.mod.like === species.pmidx)
+            color = monsterGlyphColor(glyph, mon.data.mcolor, state);
     } else if ((offset = glyph - GLYPH_STATUE_FEM_PILETOP_OFF) >= 0) {
         symbol = statueSymbol(offset, state);
         color = rogueColor ? CLR_RED : statueColor(state);

@@ -899,9 +899,26 @@ export function dungeon_display_name(dnum, state = game) {
     return definition && dnum === state.sokoban_dnum ? definition.displayName : name;
 }
 
+// API.md, "Branch name in game text": the replaced Sokoban's name in a
+// sentence, or before a noun (`adjective`, a leading "The " dropped);
+// "Sokoban" with no replacement.
+export function branch_text_name(adjective = false, state = game) {
+    const name = extension_branch_definition(state)?.displayName ?? 'Sokoban';
+    return adjective ? name.replace(/^The /, '') : name.replace(/^The /, 'the ');
+}
+
 export function special_level_label(proto, state = game) {
     const level = extension_branch_definition(state)?.levels.find((l) => l.id === proto);
     return level?.displayName ?? proto;
+}
+
+// API.md, `level.waterNames`: what the current level's definition calls
+// its deep water at (x, y), or null.
+export function extension_water_name(x, y, state = game) {
+    const id = extension_level_id(state.u.uz, state);
+    const level = id && extension_branch_definition(state).levels.find((l) => l.id === id);
+    return level?.waterNames?.find(({ area: a }) => !a
+        || (x >= a[0] && x <= a[2] && y >= a[1] && y <= a[3]))?.name ?? null;
 }
 
 // API.md, `level.reflectionState`: the active level's reflection overlays

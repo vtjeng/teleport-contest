@@ -1111,6 +1111,8 @@ export function autopick_testobj(otmp, calc_costly, state = game) {
     if (autopickCostly && !otmp.no_charge) return false;
     // or if it's in use, such as a bag of holding blowing up
     if (otmp.in_use) return false;
+    // phase2/extensions/API.md, `fixed`: never a fixture.
+    if (state.objects[otmp.otyp]?.mod?.fixed) return false;
 
     // pickup_thrown/pickup_stolen/nopick_dropped override pickup_types and
     // exceptions, in this order, exactly as pickup.c does.
@@ -2930,6 +2932,12 @@ async function carry_count(obj, container, count, telekinesis, state) {
 // C ref: pickup.c:1704-1794. lift_object().
 // Returns > 0 to lift, 0 to skip, < 0 to stop.
 async function lift_object(obj, container, cnt_p, telekinesis, state) {
+    // phase2/extensions/API.md, `fixed`: refused as Sokoban's boulder is.
+    const fixed = state.objects[obj.otyp]?.mod?.fixed;
+    if (fixed) {
+        await ttyPline(fixed, state);
+        return { result: -1, count: cnt_p };
+    }
     if (obj.otyp === BOULDER && state.level?.flags?.sokoban_rules) {
         await ttyPline(
             `You cannot get your ${body_part(HAND, state.youmonst)} around this `
@@ -3074,8 +3082,12 @@ async function in_container(obj, state) {
     if (await fatal_corpse_mistake(obj, false, state))
         return -1;
 
-    // boxes, boulders, and big statues can't fit into any container
-    if (obj.otyp === ICE_BOX || isBox(obj) || obj.otyp === BOULDER
+    // boxes, boulders, and big statues can't fit into any container; a
+    // module box that holds nothing takes nothing, and is no box to
+    // another (phase2/extensions/API.md, `holds`)
+    const holds = (box) => state.objects[box.otyp].mod?.holds !== false;
+    if (!holds(state.gc.current_container) || obj.otyp === ICE_BOX
+        || (isBox(obj) && holds(obj)) || obj.otyp === BOULDER
         || (obj.otyp === STATUE
             && bigmonst(state.mons[obj.corpsenm]))) {
         const objName = the(xnameFresh(obj, state), state);
@@ -3937,6 +3949,8 @@ async function tipcontainer_gettarget(box, state, onlyCount = false) {
             if (!isContainer(otmp)) continue;
             if (otmp.otyp === BAG_OF_TRICKS && otmp.dknown
                 && state.objects[otmp.otyp].oc_name_known) continue;
+            // phase2/extensions/API.md, `holds`: no target that holds nothing.
+            if (state.objects[otmp.otyp].mod?.holds === false) continue;
             if (!n_conts++) hands_available = await u_handsy(state);
             const exclude_it = !hands_available
                 || (otmp.olocked && otmp.lknown);

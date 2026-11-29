@@ -968,7 +968,9 @@ export function u_have_forceable_weapon(state = game) {
 // Copies: obj.h Is_box() is also ported as mkobj.js isBox(). A change to it
 // must reach every copy.
 export function Is_box(obj) {
-    return obj.otyp === CHEST || obj.otyp === LARGE_BOX;
+    // A module type like a box is one (phase2/extensions/API.md, "Box types").
+    return obj.otyp === CHEST || obj.otyp === LARGE_BOX
+        || Boolean(game.objects?.[obj.otyp]?.mod?.isBox);
 }
 
 // C ref: lock.c doforce() (676-756), the #force command handler. Scans the

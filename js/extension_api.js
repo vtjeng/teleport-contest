@@ -1433,7 +1433,7 @@ function build_monster_type(state, module, spec) {
     }
     if (spec.killer !== undefined && (typeof spec.killer !== 'string' || !/^[\x20-\x7e]{1,40}$/.test(spec.killer)
         || spec.killer.includes(':'))) refuse('killer must be 1 to 40 plain characters without ":"');
-    record.mod = Object.freeze({ like, killer: spec.killer ?? null });
+    record.mod = Object.freeze({ like, killer: spec.killer ?? null, color: spec.color !== undefined });
     record.difficulty = mstrength(record);
     state.mons.push(record);
     // mvitals: born and died 0, mvflags geno & G_NOCORPSE (API.md, "Never
@@ -1481,8 +1481,10 @@ export function register_extension_content(state = game, installed = []) {
                 if (typeof spec.name !== 'string' || !/^[\x20-\x7e]{1,40}$/.test(spec.name) || spec.name.includes(':'))
                     throw new ExtensionModuleError(module.id, `${spec.id}: name must be 1 to 40 plain characters`);
                 const cost = ranged_int(module, spec, 'cost', 0, 100000) ?? state.objects[otyp].oc_cost;
-                return { otyp, name: spec.name, identified: Boolean(spec.identified),
-                    index: add_extension_artifact(spec.name, otyp, cost, state) };
+                const index = add_extension_artifact(spec.name, otyp, cost, state);
+                // Read by js/objnam.js obj_is_pname().
+                state.artilist[index].identified = Boolean(spec.identified);
+                return { otyp, name: spec.name, identified: Boolean(spec.identified), index };
             });
         }
     }

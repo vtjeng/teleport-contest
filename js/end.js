@@ -227,6 +227,7 @@ import {
 } from './youprop.js';
 import { dungeon_at } from './dungeon_table.js';
 import { finish_steps, sync_impossible } from './source_steps.js';
+import { dungeon_display_name } from './extensions.js';
 
 // C ref: end.c deaths[] (44-50), "the array of death". Its index is a
 // game_end_types value, so the rows are in include/hack.h:483-498 order.
@@ -544,6 +545,11 @@ export async function done_in_by(mtmp, how, state = game) {
     }
 
     state.killer.name = buf;
+    // phase2/extensions/API.md, `killer`: a module type's own death notice.
+    if (mptr.mod?.killer) {
+        state.killer.name = mptr.mod.killer;
+        state.killer.format = KILLED_BY_AN;
+    }
 
     // Might need to fix up multi_reason if mtmp caused the reason.
     // C ref: end.c:287-314. JS stores the visible reason separately from
@@ -1642,8 +1648,9 @@ async function really_done(how, state) {
             pbuf = `You ${uz.dlevel < 0 ? 'passed away' : ends[how]}`
                 + ' beyond the confines of the dungeon';
         } else {
-            let where = dungeon_at(uz.dnum, state)?.dname
-                ?? 'The Dungeons of Doom';
+            // phase2/extensions/API.md, "Branch name in game text".
+            let where = (uz.dnum === state.sokoban_dnum ? dungeon_display_name(uz.dnum, state)
+                : dungeon_at(uz.dnum, state)?.dname) ?? 'The Dungeons of Doom';
             if (Is_astralevel(uz, state)) where = 'The Astral Plane';
             pbuf = `You ${ends[how]} in ${where}`;
             if (!In_endgame(uz, state) && !single_level_branch(uz, state)) {

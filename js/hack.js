@@ -2,7 +2,9 @@
 // C refs: hack.c pooleffects() and spoteffects(), plus the selected return
 // helpers named at their definitions below.
 
-import { extension_hook, extension_level_id, has_extension_listeners } from './extensions.js';
+import {
+    branch_text_name, extension_hook, extension_level_id, has_extension_listeners,
+} from './extensions.js';
 import { extension_water_support_at } from './extension_api.js';
 import { zero_dig_info } from './context.js';
 import { rm_doormask } from './game.js';
@@ -2546,7 +2548,8 @@ export async function test_move(
                     await message('That drawbridge is up!', state);
                 } else if (passesWalls && !may_passwall(x, y, state)
                     && In_sokoban(state.u?.uz, state)) {
-                    await message('The Sokoban walls resist your ability.', state);
+                    await message(`The ${branch_text_name(true, state)} walls resist your ability.`,
+                        state);
                 } else if (state.flags?.mention_walls) {
                     const glyph = await finish_steps(
                         back_to_glyph_steps(x, y, state),
