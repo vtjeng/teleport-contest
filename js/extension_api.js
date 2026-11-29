@@ -549,7 +549,7 @@ function getmap(state, x, y) {
         const stway = stairway_at(x, y, state);
         if (stway) flags.up = Boolean(stway.up);
     } else if (loc.typ !== ROOM && loc.typ !== CORR && loc.typ !== STONE && !IS_WALL(loc.typ)) {
-        note_unported('API.md api.map.getmap flags of altars, thrones, trees, fountains and sinks');
+        note_unported('nhlua.c nhl_getmap flags of altars, thrones, trees, fountains and sinks');
     }
     return {
         glyph: loc.remembered_glyph?.glyph ?? cmap_to_glyph(S_stone, state),
