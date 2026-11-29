@@ -79,8 +79,11 @@ async function runOne() {
         const t = performance.now();
         const c = cpuMs();
         if (history instanceof FullHistory) {
-            ids.push(history.capture());
-            while (history.snaps.length > limit) { history.dropOldest(); ids.shift(); }
+            // FullHistory ids are positions, which dropOldest() shifts.
+            history.capture();
+            while (history.snaps.length > limit) history.dropOldest();
+            ids.length = 0;
+            for (let i = 0; i < history.snaps.length; i++) ids.push(i);
         } else {
             ids.push(history.capture());
             history.prune(limit);

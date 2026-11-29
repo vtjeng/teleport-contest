@@ -140,9 +140,20 @@ function makeRecord(obj, kind) {
             keys.push(k);
             vals.push(skip && skip.has(k) ? HOST : obj[k]);
         }
-        return { kind, keys, vals };
+        return { kind, keys: internKeys(keys), vals };
     }
     }
+}
+
+// Records of objects with the same key list share one keys array; most
+// objects a move changes are cells of a few shapes.
+const KEY_LISTS = new Map();
+function internKeys(keys) {
+    const id = keys.join('\u0000');
+    const known = KEY_LISTS.get(id);
+    if (known) return known;
+    KEY_LISTS.set(id, keys);
+    return keys;
 }
 
 // Different values, counting NaN equal to itself (a NaN slot does occur).
@@ -311,6 +322,8 @@ export class FullHistory {
 
 // ── Design "versioned" ───────────────────────────────────────────────────
 
+const NO_KIDS = Object.freeze([]);
+
 // Per object: { obj, seen, mark, ids: [capture id...], recs: [record...] },
 // in increasing id; the last record is the object's current one.
 function recordAt(holder, id) {
@@ -374,9 +387,14 @@ export class VersionedHistory {
     // record: while an object matches its record, its children are the
     // record's, so the walk follows these without looking anything up.
     kidsOf(rec) {
-        const kids = [];
-        if (rec.kind === 2) return kids;
-        for (const v of rec.vals) if (v !== null && typeof v === 'object') kids.push(this.holderOf(v));
+        if (rec.kind === 2) return NO_KIDS;
+        let kids = NO_KIDS;
+        for (const v of rec.vals) {
+            if (v !== null && typeof v === 'object') {
+                if (kids === NO_KIDS) kids = [];
+                kids.push(this.holderOf(v));
+            }
+        }
         return kids;
     }
 
