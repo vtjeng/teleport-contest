@@ -1204,8 +1204,11 @@ export async function getlev(ledger, state = game) {
         // C ref: restore.c:1200-1201. Skip catch-up if dlevel is 0 or
         // restoring == REST_LEVELS (neither applies here).
 
-        // C ref: restore.c:1212-1213. Non-ghostly elapsed-time catch-up.
+        // C ref: restore.c:1286-1291. Non-ghostly elapsed-time catch-up;
+        // restmon() based a pet's hunger on now, so f08b2abe takes the time
+        // away back off it.
         if (elapsed > 0) {
+            if (mtmp.mextra?.edog) mtmp.mextra.edog.hungrytime -= elapsed;
             await printQueued(mon_catchup_elapsed_time(mtmp, elapsed, { state }));
         }
 
