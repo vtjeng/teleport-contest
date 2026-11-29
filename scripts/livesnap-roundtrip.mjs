@@ -182,6 +182,7 @@ async function firstPass(input, options, out) {
 
 // Wall time of every import, for the README's 10-second limit.
 const importTimes = [];
+const slowImports = [];
 
 async function checkSave(input, save, observations, options) {
     const segment = input.segments[save.segment];
@@ -195,6 +196,8 @@ async function checkSave(input, save, observations, options) {
         const started = performance.now();
         opened = await importLivesnap(imported, segment.config, { storage });
         importTimes.push(performance.now() - started);
+        // phase2/README.md: an import over 10 s stops the judge's session.
+        if (importTimes.at(-1) > 5000) slowImports.push(`${label}: import ${importTimes.at(-1).toFixed(0)} ms`);
     } catch (error) {
         return [`${label}: import threw ${error.stack}`];
     }
@@ -346,6 +349,7 @@ async function main() {
         checked += result.checked;
         failed += result.failed;
     }
+    for (const line of slowImports) console.log(`  slow: ${line}`);
     console.log(`${checked - failed}/${checked} boundaries passed; slowest import `
         + `${Math.max(0, ...importTimes).toFixed(0)} ms`);
     if (failed) process.exitCode = 1;
