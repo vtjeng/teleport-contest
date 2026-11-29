@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1331670054,
+      "datetime": "20290823034459",
+      "nethackrc": "OPTIONS=name:Niamh,role:Healer,race:gnome,gender:female,align:neutral\nOPTIONS=playmode:debug,!tutorial,!legacy,suppress_alert:3.4.3,time,pushweapon,pettype:none,!autopickup,pickup_burden:l,sortloot:loot,!verbose,msg_window:combination,menustyle:traditional\n",
+      "moves": "#levelchange\n11\n         \u0017blessed +3 studded leather armor\nWm\u00162\n\u0006\u0006i\u001b_\n\u001b@llll.l_@bbhhhh.30sgj_xxx.JjZaj9hZcnZbnnnFnnZcnnnZanZbnZ\u001bnnnZcnE- Elbereth\nh\u0017blessed gauntlets of power\nWn1s\u0017blessed bag of holding\n\t\t\n  \u0017110 rocks\na\u001790 rocks\na\u0017110 rocks\na\u001790 rocks\na\u001760 rocks\na1sh20sZa lE5slE20slE20sEZ\u001bZa lZa   n#wizkill\nl.\u001bh\u00173 scrolls of scare monster\ndq\u0017799 rocks\n, dp, X\u001bX\u001bA\u001bm\na\n1sll7sZbli>\u001b7hKjacl\\ J,  _x._o._.ny nW\u001by hhy_dd.nn  n \u001bn n E5s E5s20sn E10sEZc\n\nn E20sE10s\u001b#pray\ny n    Zc\u001b n\n#wizkill\nn. \u001bhtGkzi>\u001bGl_o.  j    E10s\n  n #wizkill\nj.\u001by Nz_ddd.y y y y y yZa\ny Zc y Fy\nFyy Zb Zc yy Z\u001by  Zc   Fy   y      n #wizkill\nl.\u001b#wizkill\ny.\u001b8slrL 2hGy_..yH9b_xx.i>\u001bhH Zc\n    E20s     Za   \nn \n #wizkill\nl.\u001blrk_xxx,10sl_<.ll Za lll  u \n    Zc \n l   l  Za  E20s  E10s  E10s        n       \n  #wizkill\nl.\u001b#wizkill\nb.\u001b#wizkill\nu.\u001b5s 20s4hJr_: l  l\n l  l   l  l \nl  E20s  El  E10s   n #wizkill\nl.\u001b",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/item-knowledge-h3-00048/.nethackrc"
+    }
+  ],
+  "comment": "Generated game h3-00048 of tools/synthetic/batches.json entry item-knowledge (family pack21b), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

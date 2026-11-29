@@ -1,0 +1,46 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 409941501,
+      "datetime": "20170510085558",
+      "nethackrc": "OPTIONS=name:Hurin,role:Monk,race:human,gender:female,align:neutral\nOPTIONS=!tutorial,autopickup,pickup_types:$?\"*),mention_walls,symset:DECgraphics,time,statuslines:2,msg_window:reversed,color,hitpointbar,hilite_pet\n",
+      "moves": "  B_ \u001b.jji\u001b_@yhhhhhh.jj\u0004jrj y oj7boj\u0004j7suon20sl_oo.U_ddd.rcghhjGuB_oo.10sh  bubbj5sjj7jhjjjkjbi\u001bjul_o._@bjjj.j_@bbjj.hh_@nnll.k_@bbhh.lb9hLl10s\u001b_dd._@yyhhh.bj,jjh\\\u001byhak\u001bk_xx._@yyh._@hhh.okkk_@lll.u4nhi\u001b_@kkk.WlhkkklYjjak\u001b5shh_@lll._d.n_xxx.Lh_@uukk. k_@bjjjjjjj:_@bhhhh;_@llllll.lljy yl_xxx.hGll_@uulll._xx.jhhli\u001bujkykH9nhkKjnjj_o._@nnnj.jnak\u001bGjhj3y_@yyh.y_xx.h_oo.Lu_xx,Sy",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/bot-long-natural-short-s22-00002/.nethackrc"
+    },
+    {
+      "seed": 1209534695,
+      "datetime": "20170510105252",
+      "nethackrc": "OPTIONS=name:Hurin,role:Monk,race:human,gender:female,align:neutral\nOPTIONS=!tutorial,autopickup,pickup_types:$?\"*),mention_walls,time,showexp,msg_window:combination,color,hilite_pet\n",
+      "moves": " i\u001bak\u001bjj_d.lkllhhljhkjhh_@lll.knllqdhljubb_@bbbj.hhhh_xxx.j_xx.h hhi\u001bh_@llll._oo._.\u001bkqdjhk6uKjj_o.5sl_@hhhh.hhh_@uLlll.juykkkbhh_@nlll.ljjbujnhli\u001blnknyhl _D.hh_xx._xx.j_x.5sjhjh_@jjjjjj,::,_oo._@yhh.uSy",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/bot-long-natural-short-s22-00002/.nethackrc"
+    },
+    {
+      "seed": 666103456,
+      "datetime": "20170513183017",
+      "nethackrc": "OPTIONS=name:Hurin,role:Monk,race:human,gender:female,align:neutral\nOPTIONS=!tutorial,autopickup,pickup_types:$?\"*),mention_walls,symset:DECgraphics,time,statuslines:2,hitpointbar,hilite_pet\n",
+      "moves": " i\u001bh_@ukkk.kynyklynhblllj_@bbbbjj.qy::k_xxx.jqeknjjlhlyjlyj10s_@ukk.kji\u001bu_oo.HhhgllLoll4lhh_oo.lhuuj_@hhhh.llh _@uull.kkkljujhnl_xxx._@ulll:lbklGl_oo.Zah i\u001b_@nnjj.nkhljh u_@yyyHHHh. y_@bHh,> _@uulllllll,olglololl30sl10slak\u001bkk_<.< bjjjhl_@bjjjjj.::::kgu_@bhh;hki\u001bkk_@ulll.kGl_oo.l:ljjj_x,hhkkk3byh_x,hhhhhhhkkk_x.hllhyYhi\u001b_x,lll_xxx.ei  _@yyyyhhhh.j10s7bjKgk_@nnnnnLlllll.ef5sjhn_@ukkkkk.>\nu_@uL.hll6kjjjjj_@ukkkk.lu10sj30suui\u001b_@nllllll.glj5spJh10s7kjulkkk_@bbjjj.j20sjjjn_@uuukk._@ullllll._@llllll.Sy",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/bot-long-natural-short-s22-00002/.nethackrc"
+    },
+    {
+      "seed": 762712101,
+      "datetime": "20170517111223",
+      "nethackrc": "OPTIONS=name:Hurin,role:Monk,race:human,gender:female,align:neutral\nOPTIONS=!tutorial,autopickup,pickup_types:$?\"*),mention_walls,symset:DECgraphics,color,showscore,statushilites:3\nOPTIONS=hilite_status:hitpoints/100%/gray&normal\n",
+      "moves": "i\u001bllgl_<.< bkjjjjk_xxx.Zah rj\u001by _@nnnnjj. ::::7kllklljLuhhnkbklylbk6ni\u001bulhk_@nll.h_D.kJj_@hhhhhhh.jj5sj_@bjj.HhhjJkkj10skB\u0010lnljylhkh_@yyy,hk_x.hi\u001bghhkhkhghhl_X.kk5uhJklhlll20shujjkbl hl_@bbhhh. hbn_@nnnll.10sbuhl5synh_@Kkkkk.i\u001b:,llGjjkkkkhh_X.Sy",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/bot-long-natural-short-s22-00002/.nethackrc"
+    },
+    {
+      "seed": 73961489,
+      "datetime": "20170518192412",
+      "nethackrc": "OPTIONS=name:Hurin,role:Monk,race:human,gender:female,align:neutral\nOPTIONS=!tutorial,autopickup,pickup_types:$?\"*),mention_walls,symset:DECgraphics,time,statuslines:3,statushilites:5\nOPTIONS=hilite_status:hitpoints/<33%/red&bold\nOPTIONS=hilite_status:hitpoints/<15%/red&inverse\nOPTIONS=hilite_status:armor-class/down/green/up/red\nOPTIONS=hilite_status:hunger/Weak/red&bold\nOPTIONS=hilite_status:title/up/bright-blue\n",
+      "moves": "i\u001bh_x._@nnnjjjjjjj.:::K\u0018\u001buly:lllljhkn10sl_xxx,jjlll_dd.hhjjubh_@llll,_@ull.HKi\u001b_@yyk.h_xxx.5slHh_o.bynn_xx.j jhy10sh5s_oo.k_@yyh:kkkh_d.gurj n_@ullll.u:_@lll.ll_@yyH.> _@uuL.hli\u001blkkkk10skkl10s_@uLlll.jjjjjhhjGjjj_<.< _@jjj.hjhllull10sljhhlUli\u001bll_xxx._@Bhh.::::_@yyk.kjj_@kkkk;hhhhh_x,jhhhLhhhju5sb_@nllll._._.uuey  eg#overview\n\u001bbsssssi\u001bss",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/bot-long-natural-short-s22-00002/.nethackrc"
+    }
+  ],
+  "comment": "Generated game s22-00002 of tools/synthetic/batches.json entry bot-long-natural-short (family long22-many), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

@@ -128,7 +128,8 @@ node tools/coverage-map/select-games.mjs --games <games.jsonl>... --gains gains.
 recorder and `SYNTH_PROFILE_DIR`, which gives each game its own profile,
 and writes the target lines each game runs. `select-games.mjs` takes games
 by greedy set cover over those lines, then draws a few from every generator
-entry; each script's header gives its options.
+entry and, with `--every-family`, the shortest game of every family still
+missing; each script's header gives its options.
 
 On 29 November 2026 the 44 fixed sessions and the 4,823 regression
 recordings, run through `covrun.mjs` with the coverage recorder (5,270 s at

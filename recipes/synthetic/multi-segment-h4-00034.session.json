@@ -1,0 +1,38 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1494164590,
+      "datetime": "20140416165930",
+      "nethackrc": "OPTIONS=name:Gawain,role:Archeologist,race:human,gender:male,align:lawful\nOPTIONS=playmode:debug,!tutorial,!legacy,suppress_alert:3.4.3,disclose:+i +a -v -g -c -o,!whatis_menu,!whatis_moveskip\n",
+      "moves": " \u0017blessed +3 crystal plate mail\n Wji\u001bLobhlp_ \u001b@hhhhhhh:n\u0017amulet of strangulation\nPk 7s2s_@uulll.\n y\u001b  n \n",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/multi-segment-h4-00034/.nethackrc"
+    },
+    {
+      "seed": 1251279626,
+      "datetime": "20140428024241",
+      "nethackrc": "OPTIONS=name:Gawain,role:Caveman,race:human,gender:female,align:neutral\nOPTIONS=playmode:debug,!tutorial,!legacy,suppress_alert:3.4.3,disclose:+i +a -v -g -c -o,!whatis_menu,!whatis_moveskip,scores:0 top/0 around,tombstone\n",
+      "moves": " #levelchange\n10\n\u001b\u0017blessed +3 elven mithril-coat\nWfbi\u001b_ \u001b@bhhhhh;j#offer\nj\u0017blessed scroll of genocide\nrg  caveman\n        y\u001b   ",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/multi-segment-h4-00034/.nethackrc"
+    },
+    {
+      "seed": 389340854,
+      "datetime": "20140515021349",
+      "nethackrc": "OPTIONS=name:Xy-Wiz,role:Wizard,race:orc,gender:male,align:chaotic\nOPTIONS=playmode:debug,!tutorial,!legacy,suppress_alert:3.4.3,disclose:+i +a -v -g -c -o,!whatis_menu,!whatis_moveskip,scores:1 top/1 around\n",
+      "moves": " #levelchange\n8\n\n  \n  _\u001b\u001bxx.ui\u001b_@uul.l\u00168\n\u0006\u00061s#wizintrinsic\n2e\n 4s y\n\u001b  ",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/multi-segment-h4-00034/.nethackrc"
+    },
+    {
+      "seed": 2124421977,
+      "datetime": "20140602153107",
+      "nethackrc": "OPTIONS=name:Odo,role:Wizard,race:orc,gender:female,align:chaotic\nOPTIONS=playmode:debug,!tutorial,!legacy,suppress_alert:3.4.3,disclose:+i +a -v -g -c -o,!whatis_menu,!whatis_moveskip,scores:0 top/0 around,toptenwin\n",
+      "moves": "_ \u001bx.y\u00164\n\u0006\u00061s#wizintrinsic\n2e\n 4s\ny\u001b   n   ",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/multi-segment-h4-00034/.nethackrc"
+    }
+  ],
+  "comment": "Generated game h4-00034 of tools/synthetic/batches.json entry multi-segment (family death19), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

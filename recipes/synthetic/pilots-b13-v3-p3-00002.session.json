@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1989080279,
+      "datetime": "20130926235528",
+      "nethackrc": "OPTIONS=name:Maren,role:Valkyrie,race:dwarf,gender:female,align:lawful\nOPTIONS=playmode:debug,!tutorial,!legacy,!autopickup,suppress_alert:3.4.3,symset:DECgraphics\nSYMBOLS=S_ghost:U+263A,S_altar:U+2020\nSYMBOLS=S_vwall:\\m~\n",
+      "moves": "#levelchange\n16\n\n \n  \u001bi\u001b_\n\u001bo.l\u0016?\nc\u0006\u0006j\u0017moat\nk#terrain\nb.\u001b_x._@lllll.\u0007gnome lord\n\u0017wand of striking\nzfu\u001b2sny nnnnynnnnyj\u001614\n   \n\u0006\u0006k\u0017water\nj\u001b#terrain\nf \u001bybh5s_ddd.b#wizcustom\n>r\u001b\u001b\u001bGn_@ULLLLll.\u0016?\nj\u0006\u0006\u0006h\u0017teleportation trap\nl#terrain\nb.\u001bi\u001bY#wizintrinsic\n17h\n \u0007giant rat\n\u0017loadstone\nde7s;m..k8s n  hnh\u0006__:_<,_>. _<,E-\nVlad was here\nE-n  Elbereth\n  1sn#pray\ny y \n     #wizintrinsic\n50g\n \u0016?\n\u0006\u0017blessed crystal ball\nai\u001b1snn\n n\n\nE-y \u001by\u001bE-y \u001byE-\nHELP\n E-n\n Elbereth\n20s  n\n #wizkill\nn.\u001b\u0017sink\nn l\u0017spellbook of fireball\ndj \u0017lit oil lamp\ndk  E- Elbereth\n  n #wizkill\nj.\u001b\u0017scroll of fire\ndl2s10s20s10s5s5s20shhhhhn_o.cu20s10si\u001b10s30s nnnnuGh_ddd.hyqy  x\n#dip\nayqyqyk_x.20sYYbGb_ddd.\u0018\n#overview\n\u001bH,hbcefjdkiag\u001bH_@ykk;h_d.y,eidgkchbjfa\u001bYy_xxx,",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/pilots-b13-v3-p3-00002/.nethackrc"
+    }
+  ],
+  "comment": "Generated game b13-v3-p3-00002 of tools/synthetic/batches.json entry pilots (family symx), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

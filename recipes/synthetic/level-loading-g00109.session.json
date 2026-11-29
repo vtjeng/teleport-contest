@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 685788508,
+      "datetime": "20301104005507",
+      "nethackrc": "OPTIONS=name:Isolde,role:Wizard,race:elf,gender:male,align:chaotic\nOPTIONS=playmode:debug,!tutorial,showexp,time,symset:IBMGraphics_2,roguesymset:RogueEpyx,boulder:8\nSYMBOLS=S_grave:U+2020,S_golem:U+0027\n",
+      "moves": " i\u001b_ \u001bxxx.lFllllO>\u001b#wizintrinsic\n27h\n \u0007jackal\n\u0017lit oil lamp\ndm7s;m..#optionsfull\n>>>>>>o\neljjbO>i\n>\u001b\u00121s#optionsfull\n>>>>>>f\ndyu FyyFkFkZakKyyyyykGuFhlZahlhlhhlhlllllhlhhhlllbO>\u001b\u00162\n\u0006\u0006\u0006\u0007large dog\n\u0007invisible hill orc\n\u0017heavy iron ball\n dm l 3s  n #wizkill\nj.\u001bE- Elbereth\n  n #wizkill\nb.\u001b#wizkill\nn.\u001b#wizkill\nj.\u001b#wizkill\nj.\u001b#wizkill\nn.\u001b#terrain\nf \u001b#optionsfull\n>>>>>>o\n\u001b\u001611\n\u0006\u0006\u0006\u0007leocrotta\n\u0007invisible newt\n\u001710 arrows\ndc  n  n#wizkill\nj.\u001b3s#terrain\nd.\u001bki\u001b#optionsfull\n>>>>>>o\ng#wizintrinsic\n18h\n\u0007gnome lord\n\u0017bag of holding\nde4s;m..#optionsfull\n>>>>>>o\nfhEq Elbereth\ny  n#wizkill\nk.\u001b#wizkill\nj. \u001b#wizkill\nk.\u001b#optionsfull\n>>>>>>o\nd#wizintrinsic\n16h\n\u0007kobold\n\u0017wand of digging\ndr4s;m..#optionsfull\n>>>>>>o\neyZauFuuZbE-\nVlad was here\n",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/level-loading-g00109/.nethackrc"
+    }
+  ],
+  "comment": "Generated game g00109 of tools/synthetic/batches.json entry level-loading (family symlive2), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

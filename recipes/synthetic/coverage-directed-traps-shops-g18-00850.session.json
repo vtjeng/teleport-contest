@@ -1,0 +1,22 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1760694536,
+      "datetime": "20291215094450",
+      "nethackrc": "OPTIONS=name:Gawain,role:Archeologist,race:human,gender:male,align:neutral\nOPTIONS=playmode:debug,!tutorial,!legacy,symset:DECgraphics,!autopickup,color,lit_corridor,pushweapon\n",
+      "moves": "#levelchange\n12\n   \n   \u001b\u00167\n\u0006\u00061s\u0007peaceful Croesus\ny\u0007peaceful Croesus\ny\u0017wand of death\nzi.  y\nnnnny  ",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/coverage-directed-traps-shops-g18-00850/.nethackrc"
+    },
+    {
+      "seed": 1834473139,
+      "datetime": "20291231001432",
+      "nethackrc": "OPTIONS=name:Gawain,role:Archeologist,race:human,gender:male,align:neutral\nOPTIONS=playmode:debug,!tutorial,!legacy,symset:DECgraphics,!autopickup,color,lit_corridor,pushweapon\n",
+      "moves": "#levelchange\n12\n       \n\u001bh\u0007peaceful Croesus\ny\u00167\n\u0006\u00063s\u0007jackal\n2shi\u001b_ \u001b@bbbbbHHHhh;\n\u001bFy Ea Elbereth\n10s10s10s20s   \n 5s5s10s 20s20s5s 5s\nE-n  HELP\n10s\n E-n  Elbereth\n5s#pray\ny y   kuuhhhhh_@bbbHhhhhhhh.kk_@bbbHhhhhhh.hh#dip\nhyhhhhhhhh7shh Fb\n Eh    n #wizkill\nh.\u001b#wizkill\nb.\u001bi\u001bN6bE- Elbereth\n_@uuukk;qy #dip\nhy6bnBn, _@bhhhhhh.\nh  h30s20s_@yhhh; E-\nElbereth\nu30s30s10s9h10s20s_@llll. E-n  Elbereth\n5s10su30s E- x\n20sE-y \u001b5s_<.Eg Elbereth\n10s10s10s20s10s5s5s10s5sE-y\u001b\u001b10s  n #wizkill\nj. \u001b#wizkill\nh.\u001b_@bbbbHH.hhhhhhi\u001b_@bbbH.",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/coverage-directed-traps-shops-g18-00850/.nethackrc"
+    }
+  ],
+  "comment": "Generated game g18-00850 of tools/synthetic/batches.json entry coverage-directed-traps-shops (family saveq), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

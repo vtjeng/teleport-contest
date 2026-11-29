@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 478969323,
+      "datetime": "20291225002020",
+      "nethackrc": "OPTIONS=name:Gawain,role:Healer,race:gnome,gender:male,align:neutral\nOPTIONS=!tutorial,!legacy,!autopickup,time,showexp,!tips\n",
+      "moves": "qdqdqdqdqeqeqe fqe\u001bf   wand of striking (0:12)\nzlkzlki\u001b#conduct\n \u0018>\n#chronicle\n i\u001bghx jL,L_o.wa _xxx.a\u001bHy_ddd.ojgjojoj15sjj8nzgullllHH4lj_D. b6ub#chat\nu15sull_xxx.hhH_@lll.li\u001bLhGn_x. Gl_@hhhh,hhh10slglGhl_xxx.  \n5s\n_xxx.b\u001bbb20sGbb Zajj \u001bbFb Fj_x.jyyjjnh_@bhhhh. ",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/item-knowledge-h3-00031/.nethackrc"
+    }
+  ],
+  "comment": "Generated game h3-00031 of tools/synthetic/batches.json entry item-knowledge (family name21), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

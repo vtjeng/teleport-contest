@@ -1,0 +1,22 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 376690103,
+      "datetime": "20110807025851",
+      "nethackrc": "OPTIONS=name:Maren,role:Wizard,race:human,gender:female,align:neutral\nOPTIONS=playmode:debug,!tutorial,statushilites:20,time,hitpointbar,symset:DECgraphics,rest_on_space,lit_corridor,!sparkle,standout,suppress_alert:3.4.3,!sortpack,statuslines:2,autopickup,pickup_types:$+[,pickup_burden:burdened,!color,dogname:Rex,boulder:0,tombstone,disclose:ni na nv ng nc no\nOPTIONS=hilite_status:gold/up/yellow/down/brown\nOPTIONS=hilite_status:hitpoints/<100%/green&normal\nOPTIONS=hilite_status:hitpoints/<=30%/bright-magenta/normal\nOPTIONS=hilite_status:condition/major/orange&inverse\nOPTIONS=hilite_status:hitpoints/<66%/yellow&normal\n",
+      "moves": "\n#levelchange\n14\n     \n\n     \u0017blessed +3 crystal plate mail\nWoi\u001b_ \u001boo.kqyqy yqh.qg.hl\u0017lava\n\n\n\n  nh#wizintrinsic\n21i\n \u0004h\u0004h1s _@NnLLLlllll. \nh\u0017blessed bag of holding\n\u00075 arch-lich\n3s 3s3s 3s    ynnnqy",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/pilots-b13-v2-p2-00045/.nethackrc"
+    },
+    {
+      "seed": 1385801215,
+      "datetime": "20110808202224",
+      "nethackrc": "OPTIONS=name:Maren,role:Wizard,race:human,gender:female,align:neutral\nOPTIONS=playmode:debug,!tutorial,statushilites:20,time,hitpointbar,symset:DECgraphics,rest_on_space,lit_corridor,!sparkle,standout,suppress_alert:3.4.3,!sortpack,statuslines:2,autopickup,pickup_types:$+[,pickup_burden:burdened,!color,dogname:Rex,boulder:0,tombstone,disclose:ni na nv ng nc no\nOPTIONS=hilite_status:gold/up/yellow/down/brown\nOPTIONS=hilite_status:hitpoints/<100%/green&normal\nOPTIONS=hilite_status:hitpoints/<=30%/bright-magenta/normal\nOPTIONS=hilite_status:condition/major/orange&inverse\nOPTIONS=hilite_status:hitpoints/<66%/yellow&normal\n",
+      "moves": "yn #levelchange\n14\n            \u0017blessed +3 crystal plate mail\nWoi\u001bul   Zan   n   \n    E- Elbereth\n    n      #wizkill\n \u001by. \u001b#wizkill\nk. \u001b#wizkill\nb. \u001bk\u0017lava\n   \n nj#wizintrinsic\n21i\n \u0004j\n\u0004j1s   ny\u0017blessed bag of holding\n\u00075 arch-lich\n3s  ynqn",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/pilots-b13-v2-p2-00045/.nethackrc"
+    }
+  ],
+  "comment": "Generated game b13-v2-p2-00045 of tools/synthetic/batches.json entry pilots (family endx), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

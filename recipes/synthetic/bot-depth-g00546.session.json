@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 304059479,
+      "datetime": "20010822115457",
+      "nethackrc": "OPTIONS=name:Delphine,role:Ranger,race:human,gender:male,align:chaotic\nOPTIONS=playmode:debug,!tutorial,!autopickup,suppress_alert:3.4.3\n",
+      "moves": " #levelchange\n14\n\u001b\u0017blessed +2 dwarvish mithril-coat\nWg\u00172 food rations\n\u00174 lembas wafers\n\u0007tame pony\n\u0017saddle\najh#ride\nhn_ \u001b@nnnnj.3sUi\u001b3s 5sU3sb_xxx.3sll3s_xx.L3sh8l3s Fll3sll 3s  l Y\u0007tame pony\n\u00164\n\u0006\u0006lhp15sNFu uu_ddd.ujN_xx.#ride\n _xx._D.ji\u001b_dd.j  kh\nHhpr\u001bH 15sLjklhyjkj gkKl_X.ljk2jlyj lyj yljyljjylhnnh  k jjly hly hlyn  li\u001bl_dd.H_xx.lL_xxx._x._@bhhhhh:nh,aklkllhjhknyti._@hhh.ohl_xx._@hhhhhh.hGllh_@uuull.blhtdkknkhjljqi\u001b_@nllllll.yhln10slhjy knnnL_o.yjkj kjyi\u001bl\ny  _@nnnnlllll._>.  n \u001bhkkkk _@nnnnL. hhlhlyyllllhhlljkhnljyk_>.lj\n  \u001b_@nnnnnL.  n\n\nnl  n l\n  \u001bl     E- Elbereth\n   n     #wizkill\nk. \u001b#wizkill\nl.\u001b#wizkill\nn.\u001bi\u001bjKn \nFn Fh n n #pray\ny y  \n      n n Fh E- Elbereth\n\n20s 10s  jE-y \u001b10sE-n  Elbereth\nEbn  Elbereth\n5s 20s  E-y \n10s E-n  Elbereth\nE-n \nElbereth\n  n  #wizkill\nj.\u001b#wizkill\nh.\u001buhhFhh h\u0014@BbHHHHhhh. lu u u u uFlgbkFkkkk9ki\u001by_@nnnj.> \u0006_d.30s  ef_@bbbbbbbhhhhh,  j j j E- Elbereth\nj\nE-y\n\u001b10s Ea  Elbereth\n \n  \nn#wizkill\nj.\u001b_@bbbhh.#dip\ncy#dip\ndyqn_@kkkk.k:KjLk_oo._x.bjnl#overview\n jn n nn nnn6s_oo.i\u001b20sBE-\u001bElbereth\n10s_o._@nnjjj.j_oo.diT k_@nnnnjj._@uuk.h20sJllkT_@ukk.zi\u001b_>.>_@uuulllll.l_@uulllll.ol#ride\n>yluullnnlllllE-\nElbereth\n10s5s20s  10sYlGlE- Elbereth\n20s5sE-y \u001b5sE-y \u001b5sE-n  Elbereth\n  n #wizkill\nl.\u001byN\n\nngn20sN  n\nnjjE-\u001bElbereth\n10s 20s20si\u001b10s20sj20sbbjE- Elbereth\nlEdy \u001b10sE-y \u001b5sE-y \n20s  n#wizkill\nl.\u001b13s\nlL15s\u0014@bbbbHHhhh.30s  \n n#wizkill\nu.\u001b#wizkill\nn.\u001b#wizkill\nl.\u001bf  h#untrap\nj> 10s20s4u y_o.bbbb h\u001bh bbbu uu Fj u j\u001bj i\u001bu 10s  h \u0006.30s20s 10s u E- Elbereth\n20s 5s5s10s20s20s10s  5s10s20s \u001b5s5s_@u:5sn10s20s20shhhFhhYl10sL#ride\n.y_@nnnnnnnLLll.Fhh h _@nnnnj: Fl  b   b  _@nnnnj.i\u001b#ride\nln2s2s 2s  2s \n2s2s2s2s #pray\ny n  2s \n2s  l  _@nnnnj.3s  b  b\u001b3s _@nnnnj._@nnnnj.3s\u001bh\n_@nnnnj. 3s \n y hEb Elbereth\n E-n  Elbereth\nEdy \n3s E-n  ad aerarium\nE-n  Elbereth\n \nE-n \nElbereth\n",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/bot-depth-g00546/.nethackrc"
+    }
+  ],
+  "comment": "Generated game g00546 of tools/synthetic/batches.json entry bot-depth (family steed), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 768407599,
+      "datetime": "20221112060729",
+      "nethackrc": "OPTIONS=name:Emrys,role:Priest,race:elf,gender:male,align:chaotic\nOPTIONS=playmode:debug,!tutorial,color,herecmd_menu,showscore,showdamage,menucolors,msg_window:single\nMENUCOLOR=\"spellbook\"=brown\nMENUCOLOR=\"(weapon in hand)\"=magenta&inverse\nMENUCOLOR=\"(being worn)\"=cyan&underline\nMENUCOLOR=\"wand of\"=bright-blue\nMENUCOLOR=\"It.*It\"=white\nAUTOPICKUP_EXCEPTION=\"<kill\\b\"\nMSGTYPE=hide \"You\"\n",
+      "moves": " #levelchange\n20\n       \n \u001616\n\u0006\u0006_ \u001bxxx.i\u001by_o.7u10sjGu3j_xxx.l_oo.kl_xxx.dhujL_@ull.hhhZah_o.hZaZahZahhhhE-Elbereth\nh\u0006_<.\u0007newt\n__.3j20s_dd.kLkkjhuli\u001bGhhh\u00073 giant rat\nFlFhFl2s2s\u0010\u0010u_ddd.hZaZaZaZbtame kitten\ny E-Elbereth\nh\u0017bag of holding\nde\u0017lizard corpse\ndj\u00173 food rations\ndf\u0017iron chain\ndm,dcab\u001b: l\u001010s5s5s5sl\u0007kobold\n6s 28s2sh10sbku10s5sbh\u001bhjj\u00073 newt\nFlFhFuFk\u0010\u0010uh nkh jlh\u001bjly\nlh ny lh nlh l\u0006_<.\u0007hobgoblin\n_<.9lk_@uuuukkk.l\u0017egg\ne*l\u0007kobold\n5s ki\u001b_@uuuuk.dkjk jk jk dlhZ\nnkkdddcbGyljynlyn_xx.KjkK_x.hnNi\u001brgnyGh5sn_@yhh.h_o.bllhklghujlyjl_d._xxx.uuuuuuuuuuk_@uullllll.Wkjyl_@bbj.hhGllhi\u001b_@hhh._oo.lgl_;bbLyhlllnFkyy_>.>\u0006Za_@kkkk.ZakFk5skkk\nl: GbdbLU gu15s \u001buGnu_@bbHhhh._@bbbHh._@bbbH._@bbbH._@bbbH.i\u001b_@bbbH._@bbbH.",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/pilots-b14-v3-p3-00019/.nethackrc"
+    }
+  ],
+  "comment": "Generated game b14-v3-p3-00019 of tools/synthetic/batches.json entry pilots (family msghide), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

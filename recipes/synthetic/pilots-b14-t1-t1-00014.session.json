@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 151721992,
+      "datetime": "20161129103231",
+      "nethackrc": "OPTIONS=name:Isolde,role:Priest,race:human,gender:female,align:neutral\nOPTIONS=playmode:debug,!tutorial,!autopickup,suppress_alert:3.4.3,quick_farsight,showdamage,menu_headings:bold,mention_decor,!verbose,msg_window:combination,statushilites:5,hitpointbar\nOPTIONS=hilite_status:characteristics/up/green&blink\nOPTIONS=hilite_status:strength/changed/bright-green\nOPTIONS=hilite_status:power-max/up/blink/down/brown\n",
+      "moves": "  #levelchange\n13\n     \n  \n  \u0017blessed +3 studded leather armor\nWi\u0016?\n>A \u0006\u0006i\u001b_ \u001bx._xxx,_xxx,_x.13s\n    k   n#wizkill\ny.  \u001bO>\u001b#levelchange\n4\n  2s\u0017blessed potion of gain ability\ndf\u00163\n\u0006\u0006O>g\n2sNi\u001b_@llllll,_X._@BbbbbHHHhh.j#optionsfull\n>>>>>>>\u001b#polyself\nxorn\n5s  #monster\n3s #optionsfull\n>>>>>>>\u001b2s    \nh      Zah    \n    #pray\ny\nn  \n   \u001b   \n          j    #optionsfull\n>>>>>>>\u001bqj   n    #wizkill\nu.  \u001b#wizkill\nb.\u001b#wizkill\ny.\u001b\u00172454 gold pieces\nd$  E- Elbereth\n  \n ,2sO>o\n  >\u001b2s5s    5s  \n \n \n20s  \n   \n \n \u001bO>\u001b#polyself\ngrid bug\n 3s  E10s\u001b10s \n   \u001b10s\u001b10s        \u001b20s      \n      \u001b20s\n        \n \u001b20s \u001b10s      20s              \n\n \u001b10s10s20s \n       #optionsfull\n>>>n\n#monster\n3s   \nn#wizkill\nh. \u001b#wizkill\nl. \u001b#wizkill\nk.\u001bnnu\u001b  \n  _@yyHHH.ln\nl \nE- x\n  n      #wizkill\nk. \u001b",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/pilots-b14-t1-t1-00014/.nethackrc"
+    }
+  ],
+  "comment": "Generated game b14-t1-t1-00014 of tools/synthetic/batches.json entry pilots (family statusopt), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

@@ -1,0 +1,38 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1262186462,
+      "datetime": "20120707112717",
+      "nethackrc": "OPTIONS=name:Soren,role:Caveman,race:human,gender:female,align:lawful\nOPTIONS=playmode:debug,!tutorial,!legacy,symset:DECgraphics,!autopickup,showexp\n",
+      "moves": "#levelchange\n9\n        \u0017blessed +2 plate mail\n\nWf_ \u001bddd. _X.Gu_o.\u0016-5\n   n nq",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/pilots-b13-v1-p1-00020/.nethackrc"
+    },
+    {
+      "seed": 2035422003,
+      "datetime": "20120707185013",
+      "nethackrc": "OPTIONS=name:Soren,role:Caveman,race:human,gender:female,align:lawful\nOPTIONS=playmode:debug,!tutorial,!legacy,symset:DECgraphics,!autopickup,showexp\n",
+      "moves": "#levelchange\n9\n  \n\n    \u0017blessed +2 plate mail\n Wfhbyi\u001bhhdedd dd e\u0016-5\n   n yby  nnn ",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/pilots-b13-v1-p1-00020/.nethackrc"
+    },
+    {
+      "seed": 419502183,
+      "datetime": "20120707202547",
+      "nethackrc": "OPTIONS=name:Soren,role:Caveman,race:human,gender:female,align:lawful\nOPTIONS=playmode:debug,!tutorial,!legacy,symset:DECgraphics,!autopickup,showexp\n",
+      "moves": "#levelchange\n9\n \n      \u0017blessed +2 plate mail\n WfNi\u001b#overview\n ll\u0016-5\n \n n yay\n\u001bq",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/pilots-b13-v1-p1-00020/.nethackrc"
+    },
+    {
+      "seed": 2122490139,
+      "datetime": "20120708233856",
+      "nethackrc": "OPTIONS=name:Soren,role:Caveman,race:human,gender:female,align:lawful\nOPTIONS=playmode:debug,!tutorial,!legacy,symset:DECgraphics,!autopickup,showexp\n",
+      "moves": "#levelchange\n9\n  \n     \u0017blessed +2 plate mail\n Wf_ \u001b@kkk.i\u001bkk_xxx.l\u0016-5\n   n ny\n nn ",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/pilots-b13-v1-p1-00020/.nethackrc"
+    }
+  ],
+  "comment": "Generated game b13-v1-p1-00020 of tools/synthetic/batches.json entry pilots (family levelx), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

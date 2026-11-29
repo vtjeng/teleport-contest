@@ -1,0 +1,134 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1292635524,
+      "datetime": "20200105222216",
+      "nethackrc": "OPTIONS=name:Gawain,role:Archeologist,race:human,gender:female,align:lawful\nOPTIONS=playmode:normal,!tutorial,!legacy,symset:DECgraphics,!dark_room,!menu_overlay,showdamage,menucolors,mention_decor,msg_window:reversed,menustyle:full,scores:3 top/2 around/own,!tips,!whatis_menu,!whatis_moveskip\nMENUCOLOR=\" blessed \"=green\n",
+      "moves": "i\u001bhkgnna?e  >a?e>\n a?e>a?e>  \u000610s10sa?e>a?e>a?e> a?e>\nE-\u001bElbereth\n20s \nnny y\n  ",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/coverage-directed-late-game-g20-01021/.nethackrc"
+    },
+    {
+      "seed": 431503707,
+      "datetime": "20200114033533",
+      "nethackrc": "OPTIONS=name:Brigid,role:Tourist,race:human,gender:male,align:neutral\nOPTIONS=playmode:normal,!tutorial,!legacy,symset:DECgraphics,!dark_room,!menu_overlay,showdamage,menucolors,mention_decor,msg_window:reversed,menustyle:full,scores:2 top/1 around/own,!tips,!whatis_menu,!whatis_moveskip\nMENUCOLOR=\" blessed \"=green\n",
+      "moves": "Gni\u001b_oo._@yhh,_.\u001bbr?h_>..30sl_@hhhh._>..n_d._x._@bbj._>.._>..> \u0006h_@hhhh.r? i_>..jjjjJh hqg_>..hhE- Elbereth\nqg_>.._>..>hhNGhYjlHi\u001bGj_:b_@hhh.h5sritbyh#pray\ny  1s#pray\ny  2s#pray\ny  1s#pray\ny    3s#pray\ny   nnnnn \n",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/coverage-directed-late-game-g20-01021/.nethackrc"
+    },
+    {
+      "seed": 353097958,
+      "datetime": "20200124112925",
+      "nethackrc": "OPTIONS=name:Delphine,role:Tourist,race:human,gender:female,align:neutral\nOPTIONS=!tutorial,!legacy,symset:DECgraphics,!dark_room,!menu_overlay,showdamage,menucolors,mention_decor,msg_window:reversed,menustyle:full,scores:2 top/1 around/own,!tips,!whatis_menu,!whatis_moveskip,toptenwin\nMENUCOLOR=\" blessed \"=green\n",
+      "moves": " gnl l ur? j\n _>. \n.li\u001bH_o._xx._>.._x._@hhhhhh._>.  ._>..> \u0006NamhjGkr?\u001b_>..uNji\u001bj_:k_>..JojJjrjam._>. ._>..> \u00066u15sjr? j _>..bFb20s#pray\ny  E-\nElbereth\n10s_>..bhGb20sj E- Elbereth\n10s 20s_>.._>..>koykYGyT_.,_o.i\u001bn#quit\nynnnnn  ",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/coverage-directed-late-game-g20-01021/.nethackrc"
+    },
+    {
+      "seed": 1405862633,
+      "datetime": "20200127170029",
+      "nethackrc": "OPTIONS=name:Soren,role:Monk,race:human,gender:female,align:neutral\nOPTIONS=!tutorial,!legacy,symset:DECgraphics,!dark_room,!menu_overlay,showdamage,menucolors,mention_decor,msg_window:reversed,menustyle:full,scores:20 top,!tips,!whatis_menu,!whatis_moveskip\nMENUCOLOR=\" blessed \"=green\n",
+      "moves": "\u001b_@bbbh.u_@Llllll.\n\n#overview\n\u001bZa.kk_>..hBi\u001bH10sGh_>..>7l_@bHHHhhhhh.dgdh#offer\n_@ulllll.ll_>.._@uulllll._>..> \u00065y_xx.hkhHlhuuhGhGkk5s_@bbbb.h15s#enhance\n\u001bohhY_o._>.._xx,ok30s_>..>kkkyki\u001b_dd.aju_oo.uuuYk_o.y#quit\nynnnnn ",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/coverage-directed-late-game-g20-01021/.nethackrc"
+    },
+    {
+      "seed": 1763863653,
+      "datetime": "20200206121649",
+      "nethackrc": "OPTIONS=name:Halvard,role:Healer,race:human,gender:female,align:neutral\nOPTIONS=!tutorial,!legacy,symset:DECgraphics,!dark_room,!menu_overlay,showdamage,menucolors,mention_decor,msg_window:reversed,menustyle:full,scores:5 top/5 around/own,!tips,!whatis_menu,!whatis_moveskip\nMENUCOLOR=\" blessed \"=green\n",
+      "moves": "lx i\u001b_@bbhh.h_xxx._;kUhj_X._>..llL5sh_@bjj,_>..>JlKu  jklkK_xx.b#dip\njdh_>..kbNThhluk_>..>_;kk_xxx._@hhhhh:hk_@uuuuuulll._>..i\u001bJhll_o._>..>_D.kGkh_dd._xxx.Zah h h #pray\ny    1s#pray\ny  2s#pray\ny   \nE- Elbereth\n 1s#pray\ny     nnnnn \u001b",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/coverage-directed-late-game-g20-01021/.nethackrc"
+    },
+    {
+      "seed": 2004591956,
+      "datetime": "20200221000341",
+      "nethackrc": "OPTIONS=name:Maren,role:Barbarian,race:orc,gender:male,align:chaotic\nOPTIONS=playmode:normal,!tutorial,!legacy,symset:DECgraphics,!dark_room,!menu_overlay,showdamage,menucolors,mention_decor,msg_window:reversed,menustyle:full,scores:2 top/1 around/own,!tips,!whatis_menu,!whatis_moveskip\nMENUCOLOR=\" blessed \"=green\n",
+      "moves": "i\u001bhh7hbkk_d._X._@uuuuLllll. #dip\ncy_>..gb_o.h_oo._>..>Ukl_x,okkk5s_@bjjj.j_xx.oh\u0004hKn_>..uA\n2nQaygn_>..>8suNNN6ui\u001b9s_o.2ul_o.\u0018>\u001bU\u0004h_>..lGlhH_@ulllllll._>..>l10souHL_xxx.,k\u0004jL 15sl#quit\nynnnnn ",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/coverage-directed-late-game-g20-01021/.nethackrc"
+    },
+    {
+      "seed": 510786536,
+      "datetime": "20200305041507",
+      "nethackrc": "OPTIONS=name:Ansel,role:Wizard,race:human,gender:female,align:neutral\nOPTIONS=!tutorial,!legacy,symset:DECgraphics,!dark_room,!menu_overlay,showdamage,menucolors,mention_decor,msg_window:reversed,menustyle:full,scores:5 top/5 around/own,!tips,!whatis_menu,!whatis_moveskip\nMENUCOLOR=\" blessed \"=green\n",
+      "moves": "i\u001b_@bbj.nyjCo\u001bl30sllL\u0018\u001b_xxx.ln_xx.olllLh_>..qfk#overview\n\u001b_>..>k4jlNal _xxx.Zahukh4yh6hrj B20sLl15s_d.i\u001blri uk_o._>.._@njjjj.j_>..>ll_xx,k kri l ynkj jj:y#enhance\n\n_>..20slhhhkj_>..>i\u001bk30sK_X.hh,llh_x.10sk#pray\ny 3s#pray\ny  2s#pray\ny\n 2s#pray\ny   nnnnn  ",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/coverage-directed-late-game-g20-01021/.nethackrc"
+    },
+    {
+      "seed": 195681119,
+      "datetime": "20200318234002",
+      "nethackrc": "OPTIONS=name:Soren,role:Knight,race:human,gender:female,align:lawful\nOPTIONS=!tutorial,!legacy,symset:DECgraphics,!dark_room,!menu_overlay,showdamage,menucolors,mention_decor,msg_window:reversed,menustyle:full,scores:20 top,!tips,!whatis_menu,!whatis_moveskip\nMENUCOLOR=\" blessed \"=green\n",
+      "moves": "ni\u001b_xx,nJkyb h#sit\n#dip\ncyqyNy,dh_xxx.   gjNjJlllJ #terrain\n\u001bh_o._>..l_oo.Jbu_o._>..>b20sU_@bbbhh.15su_o.E- Vlad was here\n _>..8li\u001b10snh_>..>n_X. UGbUNj_xxx,kkhnnBu#ride\njk_xxx._>.._d.ukkkk_oo._>..>_ddd.uFur\u001bb#quit\nynnnnn ",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/coverage-directed-late-game-g20-01021/.nethackrc"
+    },
+    {
+      "seed": 321597502,
+      "datetime": "20200401130628",
+      "nethackrc": "OPTIONS=name:Niamh,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=!tutorial,!legacy,symset:DECgraphics,!dark_room,!menu_overlay,showdamage,menucolors,mention_decor,msg_window:reversed,menustyle:full,scores:10 top/3 around,!tips,!whatis_menu,!whatis_moveskip,toptenwin\nMENUCOLOR=\" blessed \"=green\n",
+      "moves": "i\u001b_@nllllll.njj30s4kf   b_@jjjj._._x.15sjkjjj5bJ2l30s_>..llll5sj_@bbh._>..>_@yhh.#name\nif\u001bhgyk\u001b10sk_xx.HohU_@bbh._>..h15sjA\u001bi\u001b_>..>kLU_@N._._X,\nh_x.u10s_oo.hh_>..b_@Nl.Bj_<. _>..>_@bbjj.hhGh_@bbb.jj#quit\nyy\ny  y y y\u001b  ",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/coverage-directed-late-game-g20-01021/.nethackrc"
+    },
+    {
+      "seed": 2015119156,
+      "datetime": "20200420002930",
+      "nethackrc": "OPTIONS=name:Soren,role:Archeologist,race:human,gender:male,align:lawful\nOPTIONS=playmode:normal,!tutorial,!legacy,symset:DECgraphics,!dark_room,!menu_overlay,showdamage,menucolors,mention_decor,msg_window:reversed,menustyle:full,scores:3 top/2 around/own,!tips,!whatis_menu,!whatis_moveskip\nMENUCOLOR=\" blessed \"=green\n",
+      "moves": "a?e  >a?e>a?e>a?e>a?e> a?e>a?e>a?e>a?e>a?e>a?e>a?e>gki\u001b_D.ai#rub\nfj#quit\nynnnn ",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/coverage-directed-late-game-g20-01021/.nethackrc"
+    },
+    {
+      "seed": 455022604,
+      "datetime": "20200509232758",
+      "nethackrc": "OPTIONS=name:Fenna,role:Priest,race:human,gender:female,align:chaotic\nOPTIONS=!tutorial,!legacy,symset:DECgraphics,!dark_room,!menu_overlay,showdamage,menucolors,mention_decor,msg_window:reversed,menustyle:full,scores:3 top/2 around/own,!tips,!whatis_menu,!whatis_moveskip\nMENUCOLOR=\" blessed \"=green\n",
+      "moves": " ni\u001bulzlLhi\u001bhJrh nyTb_xxx.h_@bbbbj.#dip\nfy_>..kjqy:qy ag _>..>_@yhh.hL20sGhbhGkGj_xx.ohhjK_x,10szB_.i\u001b_o.ag _@nllll;_>..h_@ukk.j#chat\nb_>..>juuKn\nk K15sybuKlj\u001bZa ueekl#dip\nfdLbhub#loot\n\u001b_>..hjb9h_xx._>..>Ghlll_x._xx.kHok#pray\ny  3s#pray\ny  2s#pray\ny  3s#pray\ny  3s#pray\ny   nnnnn \n",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/coverage-directed-late-game-g20-01021/.nethackrc"
+    },
+    {
+      "seed": 1625007204,
+      "datetime": "20200524094559",
+      "nethackrc": "OPTIONS=name:Ansel,role:Rogue,race:orc,gender:female,align:chaotic\nOPTIONS=!tutorial,!legacy,symset:DECgraphics,!dark_room,!menu_overlay,showdamage,menucolors,mention_decor,msg_window:reversed,menustyle:full,scores:20 top,!tips,!whatis_menu,!whatis_moveskip,toptenwin\nMENUCOLOR=\" blessed \"=green\n",
+      "moves": "\nki\u001buly_o._oo.Gu10s_X.U,#force\nK_ddd.9lhgh_xxx.Wlkbb_,30snh#chat\nl_D.k#quit\nynnnnn   ",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/coverage-directed-late-game-g20-01021/.nethackrc"
+    },
+    {
+      "seed": 191918039,
+      "datetime": "20200605131119",
+      "nethackrc": "OPTIONS=name:Ansel,role:Tourist,race:human,gender:male,align:neutral\nOPTIONS=!tutorial,!legacy,symset:DECgraphics,!dark_room,!menu_overlay,showdamage,menucolors,mention_decor,msg_window:reversed,menustyle:full,scores:5 top/5 around/own,!tips,!whatis_menu,!whatis_moveskip\nMENUCOLOR=\" blessed \"=green\n",
+      "moves": " i\u001b_d._xx.r?\u001b_>..cu:gkj6jgk_>..Gu10sKh_@jjj:_>.._>..>hjUBhu_@ukkkk,_@ukk.j#quit\nyy\u001by  y y\u001b\n",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/coverage-directed-late-game-g20-01021/.nethackrc"
+    },
+    {
+      "seed": 191304418,
+      "datetime": "20200606194329",
+      "nethackrc": "OPTIONS=name:Lorcan,role:Ranger,race:gnome,gender:male,align:neutral\nOPTIONS=playmode:normal,!tutorial,!legacy,symset:DECgraphics,!dark_room,!menu_overlay,showdamage,menucolors,mention_decor,msg_window:reversed,menustyle:full,scores:5 top/5 around/own,!tips,!whatis_menu,!whatis_moveskip\nMENUCOLOR=\" blessed \"=green\n",
+      "moves": " uli\u001b:KT bu20s10s15sny_X.ok_xxx.knn_xxx.kGy10s_oo.hkNlyjll_,_xxx,20s _@hhh.ohlY\u001bbbbbbbbbbbbGjkbbbbbbbi\u001bl#quit\nyy y  y y y  ",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/coverage-directed-late-game-g20-01021/.nethackrc"
+    },
+    {
+      "seed": 1120846767,
+      "datetime": "20200614081731",
+      "nethackrc": "OPTIONS=name:Jory,role:Caveman,race:human,gender:male,align:lawful\nOPTIONS=playmode:normal,!tutorial,!legacy,symset:DECgraphics,!dark_room,!menu_overlay,showdamage,menucolors,mention_decor,msg_window:reversed,menustyle:full,scores:10 top/3 around,!tips,!whatis_menu,!whatis_moveskip,toptenwin\nMENUCOLOR=\" blessed \"=green\n",
+      "moves": "gl i\u001b_D.2nr\u001bny2jnjlJ_x.ghGkNdaNlHhb_oo.nj_xx.kkj_@yyykkkkkkk.y_xx._:.dc5sn  n5sl_x.l_x.k_@nnnnj;_@uukk.j#pray\ny  1s#pray\ny \u001b3s#pray\ny  Sy",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/coverage-directed-late-game-g20-01021/.nethackrc"
+    },
+    {
+      "seed": 1115041980,
+      "datetime": "20200622191317",
+      "nethackrc": "OPTIONS=name:Fenna,role:Valkyrie,race:dwarf,gender:female,align:lawful\nOPTIONS=!tutorial,!legacy,symset:DECgraphics,!dark_room,!menu_overlay,showdamage,menucolors,mention_decor,msg_window:reversed,menustyle:full,scores:own,!tips,!whatis_menu,!whatis_moveskip\nMENUCOLOR=\" blessed \"=green\n",
+      "moves": " lb#terrain\n\u001b_@bjjj.i\u001b5yBGhhl_dd.hi\u001bHFjoj_@lll.hhbjj_xxx._d._@hhh.b#quit\nynnnnn ",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/coverage-directed-late-game-g20-01021/.nethackrc"
+    }
+  ],
+  "comment": "Generated game g20-01021 of tools/synthetic/batches.json entry coverage-directed-late-game (family end20), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

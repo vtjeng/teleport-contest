@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1425924504,
+      "datetime": "20150307020302",
+      "nethackrc": "OPTIONS=name:Emrys,role:Ranger,race:elf,gender:female,align:chaotic\nOPTIONS=playmode:debug,!tutorial,!legacy,symset:DECgraphics,!autopickup,suppress_alert:3.4.3,statushilites:1,showexp,time,statuslines:3\nOPTIONS=hilite_status:experience-level/always/dim\nOPTIONS=hilite_status:carrying-capacity/Stressed/blue&bold\nOPTIONS=hilite_status:hitpoints/=20/red&italic\nOPTIONS=hilite_status:score/changed/orange&underline\nOPTIONS=hilite_status:hitpoints/38%/yellow\nOPTIONS=hilite_status:hitpoints-max/46%/no-color&blink\n",
+      "moves": "\n \u0017blessed +3 elven mithril-coat\nWgjNli\u001bub, _ \u001boo.#optionsfull\n>>>>>>l\n\u001b3sl\u00073 hill orc\nFu\nFu Fk \n2s\u0017wand of drain life\nq4si\u001bnu 10s#untrap\nhl#levelchange\n19\n  \n          \n \n  2s\u0017potion of gain level\ndd\u001610\n \u0006_@bbHHhhhh. b#optionsfull\n>>>n\n3sukd0\nk \u001bl\u0017boulder\n\u001720 rocks\n2s dg  dfhb  y#wizintrinsic\n>>>>\u001b7s     n\n \n E- Elbereth\n #wizintrinsic\n5g\n 5s\u001b10s 20s\n   \n \u00173548 gold pieces\nd$  , E-y \u001b2s k\u00074 soldier ant\nE- Elbereth\n Fh\u001b n \n    #wizkill\nh.\u001b#wizkill\nn.\u001b#wizkill\nb.\u001bFl    n #wizkill\nl.\u001bnFj\n\n\u001b\u0017potion of extra healing\nq*j   \nn     \u001bn\u001b4s  10s   n\n #wizintrinsic\n\n4s   n  \u001b n   n\n #wizintrinsic\n8f\n 5s \u001b\nn\u001bi\u001b10s   n 30s\u001bn   \n n \u001b10s  n   #pray\ny y \u001bj    n  \u001b n j   n \n  \n  n  20s \nn   n \n j   n  10s\u001b\u001bn \u001bn\n 10s\n n    n j   n ",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/pilots-b13-v2-p2-00087/.nethackrc"
+    }
+  ],
+  "comment": "Generated game b13-v2-p2-00087 of tools/synthetic/batches.json entry pilots (family hilitex), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

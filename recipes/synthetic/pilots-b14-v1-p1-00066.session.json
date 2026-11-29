@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 2046125270,
+      "datetime": "20250217235247",
+      "nethackrc": "OPTIONS=name:Odo,role:Wizard,race:orc,gender:male,align:chaotic\nOPTIONS=playmode:debug,!tutorial,!legacy,!autopickup,showexp,disclose:+i +a -v -g -c -o\n",
+      "moves": "#levelchange\n14\n            \u0017blessed +2 dwarvish mithril-coat\nWo\u001625\n\u0006\u0006nli\u001b_\u001b\u001bdd.ri\u001b20s_xx,20sl Zb\u001bZal Zal\u001bGbFl\nEm \u001b10s E- Elbereth\n_<.E- Elbereth\n  n #polyself\ngnome king\n 3s W*\u001bZb\u001b l lqhj_ddd._oo.jh\u0017altar\nlu#offer\n#offer\n2sbh#pray\ny\u001bdgh\u0017scroll of magic mapping\nrp#terrain\nd\u001b\u001b_>.2s_@bbHHhhhhh.\n\u00073 wumpus\nFkFuFhFuukuhhZauE- Elbereth\n20s   10s5s20s E-n  Elbereth\n10s 10s 20s20s k5si\u001bhhdfdjGnGy9brk y_;.uZb. ZbZbE- Elbereth\n5s10s    10s \n\u001b5s5s  #wizintrinsic\n15f\n #pray\ny y  3s20s   10s  \u001bh#wizintrinsic\n>>>\u001b#pray\ny n3sE- Elbereth\n#pray\ny y  3s_xxx.20s        y\u0017sink\nn\nuEa HELP\nqq2sE-n  Elbereth\n20s  \n   \n \n20s   5s10s    20s  10s  5s5s10s\n  20s\u001bu20sZbh10shhE-y\u001b\u001b20s \n5sE-y \u001b10s \n  qEdy \u001b20s\n n #wizkill\nk.\u001b#wizkill\nu.\u001b#wizkill\nh.\u001by\ny nFu uyuZau yE- uEm 10s_<.  n  #wizkill\nu.\u001b#wizkill\ny.\u001bhUi\u001bj6y j#dip\noy 5sUh h hh h hh E- Elbereth\nEdy \u001b10s  n#wizkill\nh.\u001b9s20s 2h,rl y\n_dd.Gk_dd._>.>_@uuLLLLLLLllllll.",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/pilots-b14-v1-p1-00066/.nethackrc"
+    }
+  ],
+  "comment": "Generated game b14-v1-p1-00066 of tools/synthetic/batches.json entry pilots (family deepplay), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

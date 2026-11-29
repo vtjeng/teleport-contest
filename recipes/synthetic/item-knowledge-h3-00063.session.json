@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 562077530,
+      "datetime": "20180808051310",
+      "nethackrc": "OPTIONS=name:Vesna,role:Barbarian,race:human,gender:female,align:neutral\nOPTIONS=playmode:debug,!tutorial,!legacy,symset:DECgraphics,!autopickup,suppress_alert:3.4.3,color,accessiblemsg,mention_walls\n",
+      "moves": "#levelchange\n18\n          \u001b\u00162\n\u0006\u0006i\u001bYkglr\u001b:hchLok#polyself\nraven\n   \u0017floating eye corpse\nefmsms#polyself\nbarbarian\nj_ \u001bx._dd.hLk kFkFk20s _oo.\u00172 pyrolisk eggs\ndg1s#wizintrinsic\n20h\n ey1shk y2h15s\u0004n_dd.l,4j #polyself\nxorn\nh\u0017iron bars\nlheqn1s#polyself\nbarbarian\n_D.i\u001b7k  b_@hhhhhhh._o._@yyk.hl#polyself\nraven\n\n\u0017floating eye corpse\n#wizintrinsic\n20h\n e\u001bmsms#polyself\nbarbarian\n7sHoh2l_o.tdjn_dd. L\n Gn10s_oo._xx._@njj._xxx.jh_xx.b10s_X.kjkkhhh_@nnn.4h_xx.i\u001bjGu_o.\ny y yJnkaej_o. y yyyyyyl5sJghlGn\njjFjjj30sYFkk  kkkkkkku20s10slGli\u001b10sBk2lhllqqi\u001bou5stdj_o.h5s4h_x.k_xxx._D._xxx._xx.Y_@yyhhhh.r\u001bH2l_@llll,_xx.hH2bJ20s_xxx.ojojuLon8hl_x,_X.ll_xxx.l#force\nhHbjji\u001btb.LkKnn_@nll.hhh  h h_@lll.L_x.L_xxx.:UHk \nk  kohwb k,baedcgf  \n  _oo._@bbHH;jWk:jjjahjahj_x.j_oo.gyH _@uuukk:i\u001b",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/item-knowledge-h3-00063/.nethackrc"
+    }
+  ],
+  "comment": "Generated game h3-00063 of tools/synthetic/batches.json entry item-knowledge (family eff21c), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

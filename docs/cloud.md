@@ -2808,3 +2808,4 @@ does the speed estimate for any machine family other than C3D.
 | 2026-11-29 10:35 PST | p2cov-2 | c3d-highcpu-60 | us-central1-a | 0.583 | 0.315 | exit 0 | load 23.9 of 60 mean, peak 6.8 GB | Phase II coverage pass (coverage recorder, C only) at d3ff0d4a, 40 workers, 12712 of 12712 games |
 | 2026-11-29 10:38 PST | p2cov-3 | c3d-highcpu-60 | us-west1-a | 0.562 | 0.303 | exit 0 | load 18.9 of 60 mean, peak 7.2 GB | Phase II coverage pass (coverage recorder, C only) at d3ff0d4a, 40 workers, 12712 of 12712 games |
 | 2026-11-29 11:42 PST | p2rec-1 | c3d-highcpu-60 | us-central1-a | 0.074 | 0.040 | exit 0 | not sampled | Phase II corpus recording, twice (plain recorder) at ed6fd136, 40 workers, 251 of 251 games |
+| 2026-11-29 13:38 PST | p2rec-fam | c3d-highcpu-60 | us-central1-a | 0.097 | 0.052 | exit 0 | not sampled | Phase II corpus recording, twice (plain recorder) at 1597748f, 40 workers, 156 of 156 games |

@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1423696151,
+      "datetime": "20090509164125",
+      "nethackrc": "OPTIONS=name:Galen,role:Valkyrie,race:dwarf,gender:female,align:lawful\nOPTIONS=!tutorial,!legacy,!autopickup,suppress_alert:3.4.3,silent,menustyle:combination,msg_window:single,statuslines:2,time,symset:DECgraphics,!color,menu_headings:blink,perm_invent,showrace,statushilites:10\nOPTIONS=align_status:bogus\nOPTIONS=hilite_status:hitpoints/<66%/yellow&normal\nOPTIONS=hilite_status:hitpoints/100%/green/<50%/red\nOPTIONS=hilite_status:condition/termill/red\nOPTIONS=hilite_status:power/=0/red\nOPTIONS=hilite_status:experience-level/up/green\nMSGTYPE=hide \"You swap places .*\"\nMSGTYPE=hide \"You see here .*\"\nMSGTYPE=stop \"You can't go (up|down) here\\.\"\nMSGTYPE=hide \"You see here .*\"\nBIND=x:attributes\nBIND=x:attributes\nBIND=G:nothing\nBIND=\\xe7:history\n",
+      "moves": "\n i\u001b10sllll_ \u001bxxx.30sllll_@yhhh.l?k\u001b_@yhhhh.?b          n#achievements\ny:::_@nlllll;h#optionsfull\n>>>>>>\u001b1s& vn#optionsfull\n>>>>>>\u001b1sjJ\u001bhhGlh&xhx>|<\u001b\u001bld*\u001b\u001bh?b  \u001b_xx,l\"\u001bi\u001b_o.5s#optionsfull\n>>>>>>\u001b1sh_xx.lhhl?k\u001bh20shlhhl?b    \u001bh_xx,h&*5shlhj?k\u001bu kGbhhjh#optionsfull\n>>>>>>\u001b1shhhb&Rhhi\u001b#name\nd\u001bUyhhbb\u000f^\u001b\u001by&x10sn",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/interface-probes-p1-00017/.nethackrc"
+    }
+  ],
+  "comment": "Generated game p1-00017 of tools/synthetic/batches.json entry interface-probes (family bind24), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

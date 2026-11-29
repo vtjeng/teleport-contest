@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1925593426,
+      "datetime": "20030829053147",
+      "nethackrc": "OPTIONS=name:Gawain,role:Valkyrie,race:dwarf,gender:female,align:lawful\nOPTIONS=playmode:debug,!tutorial,statushilites:10,showexp,hitpointbar,rest_on_space,hilite_pile,showrace,suppress_alert:3.4.3,!autopickup,msg_window:reversed,color\nOPTIONS=hilite_status:hitpoints/<15%/red&inverse\nOPTIONS=hilite_status:condition/lev+fly/red&inverse\nOPTIONS=hilite_status:gold/up/yellow/down/brown\nOPTIONS=hilite_status:condition/lev+fly/red&inverse\nOPTIONS=hilite_status:hitpoints/<=30%/bright-magenta/normal\nOPTIONS=hilite_status:hitpoints/<33%/red&bold\nOPTIONS=hilite_status:alignment/Chaotic/red\n",
+      "moves": "\n \u0017blessed +3 crystal plate mail\nWe\u001619\n\u0006Joj_ \u001bxx.ji\u001b_<.\u0017unchanging amulet\n\u0017holding bag\n\u0017colored white glass\n\u0017worthless piece of coloured yellowish brown glass\ni\u001byjj_D._xxx.h_xxx.h\u0017uncursed rusty -2 Hawaiian shirt\n\u0017uncursed partly eaten tripe ration\n\u0017uncursed rusty orcish chain mail\n\u0017blessed greased rusty +1 elven mithril-coat\n \u0017blessed greased corroded +4 gauntlets of power\n\u0017cursed 13 poisoned burnt +2 silver arrows\ni\u001b#name\niS t ing\nDa\n.\n \u001b:\n,.\n       i\u001bi\u001bLhh6hb blEo Elbereth\n20sy\u0017wand of probing\n\u0007Woodland-elf\nzpk \u001b1sj k     n#wizkill\nj.\u001b#wizkill\nk.\n\u001bn\u0017wand of probing\n\u0007sergeant\nzqb \u001b1sb  bb b b Ea\nElbereth\n  n#wizkill\nb.\u001bk5s15sjGhGh_dd.n_@nnL,_@ukk. < \u0006wo#overview\n\u001bhy10sY:i>\u001bYhkk6k_x.7jKohJ4y_X._x.r\u001bu_@ykk.kK_xx.Gn",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/item-knowledge-h3-00049/.nethackrc"
+    }
+  ],
+  "comment": "Generated game h3-00049 of tools/synthetic/batches.json entry item-knowledge (family name21b), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}

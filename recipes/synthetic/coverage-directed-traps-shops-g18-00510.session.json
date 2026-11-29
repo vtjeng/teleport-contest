@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 2066851155,
+      "datetime": "20210514180628",
+      "nethackrc": "OPTIONS=name:Quill,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=playmode:debug,!tutorial,!legacy,symset:DECgraphics,!autopickup,showexp,lootabc,menu_objsyms,autodig,!spot_monsters,!bones,pile_limit:1\n",
+      "moves": " #levelchange\n19\n                  \u00161\n\u0006ui\u001bu_ \u001b@bbbbHHhhhhhh. \n_@bbbbbbjjjjjjj.l\u0017Sting\nwn\u0007hill orc\n\u0007snaga\n enewt\n mtame kitten\n ejackal\n nnewt\n#wizintrinsic\n40t\n ;h. \u001b;j.\u001b;k.\u001b;l.\u001b;y.\u001b;u.\u001b;b.\u001b;n.\u001b\u0017blindfold\nPo ;h.\u001b;j.\u001b;k.\u001b;l.\u001b;y.\u001b;u.\u001b;b.\u001b;n.\u001bR  j\u001bZay _@bbbbbbbjjjjj. k \u001bhi\u001b\u0017Eyes of the Overworld\n P*>p \u0017Orcrist\nwq\u0007newt\n\u0007newt\n#wizintrinsic\n\n;h.\u001b;j.\u001b;k.\u001b;l. \u001b;y.\u001b;u.\u001b;b.\u001b;n. \u001b;m. \u001bRZan_@bbbbbbjjjjjjj.\u0017Orcrist\nwr\u0007hill orc\n\u0007hill orc\n#wizintrinsic\n40t\n ;h.\u001b;j.\u001b;k.\u001b;l. \u001b;y.\u001b;u.\u001b;b.\u001b;n.\u001b\u0017blindfold\nPs;h.\u001b;j.\u001b;k.\u001b;l.\u001b;y.\u001b;u.\u001b;b.\u001b;n.\u001bRnZanE- Elbereth\nl\u0017Eyes of the Overworld\nP*>p\n Ea\nHELP\n\u0017Orcrist\nwu\u0007newt\n\u0007newt\n#wizintrinsic\n\n;h. \u001b;j. \u001b;k.\u001b;l.\u001b;y.\u001b;u.\u001b;b.\u001b;n.\u001b;m. \u001bR    E-y\n\u001b10s E-n \nElbereth\n #pray\ny n  n   #wizkill\nh. \u001b\u0017Sting\nwv\u0007snaga\n etame kitten\n \u001b",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/coverage-directed-traps-shops-g18-00510/.nethackrc"
+    }
+  ],
+  "comment": "Generated game g18-00510 of tools/synthetic/batches.json entry coverage-directed-traps-shops (family lookq), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it is the shortest eligible game of its family, which no game chosen before it belongs to (tools/synthetic/README.md, \"Phase II corpus\")."
+}
