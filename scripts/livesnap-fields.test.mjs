@@ -8,7 +8,8 @@ import test from 'node:test';
 
 import { createSession, importLivesnap } from '../phase2-adapter.mjs';
 import { canonicalRecord, diffRecords, validateRecord } from './livesnap-schema.mjs';
-import { memoryStorage } from './phase2-replay.mjs';
+import { launchConfig, memoryStorage } from './phase2-replay.mjs';
+import { recordedInputCodes } from '../js/jsmain.js';
 import { kitModule } from './quendor-play.mjs';
 import { readFileSync } from 'node:fs';
 
@@ -119,5 +120,25 @@ test('the refused-wait and refused-search counters are saved (FIELDS 12.1)', asy
     const context = record.game.parts.global.commandContext;
     assert.equal(context.unsafeWaitWarningCount, 2);
     assert.equal(context.unsafeSearchWarningCount, 1);
+    assert.deepEqual(diffRecords(canonicalRecord(await reexport(record, config)), canonicalRecord(record)), []);
+});
+
+test('leaving the tutorial closes its transition hooks in the record (FIELDS 11.5)', async () => {
+    // recordings/do.c/tutorial-leave-restores-gamestate plays the tutorial
+    // and leaves it, after which nhlua.c tutorial() has cleared both gates.
+    const session = JSON.parse(readFileSync(new URL(
+        '../recordings/do.c/tutorial-leave-restores-gamestate.session.json', import.meta.url), 'utf8'));
+    const segment = session.segments.at(-1);
+    const config = launchConfig(segment);
+    const { session: game, observation } = await createSession(config, { storage: memoryStorage() });
+    let o = observation;
+    let record = null;
+    for (const key of recordedInputCodes(segment.moves)) {
+        if (o.phase === 'terminal') break;
+        o = await game.step(key);
+        if (o.phase === 'command') record = await game.exportLivesnap();
+    }
+    await game.close();
+    assert.equal(record.game.parts.global.scriptState.data.tutorialTransitionAvailable, false);
     assert.deepEqual(diffRecords(canonicalRecord(await reexport(record, config)), canonicalRecord(record)), []);
 });

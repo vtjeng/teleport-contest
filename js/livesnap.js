@@ -57,7 +57,7 @@ import { AUTOCOMP_ADJ, AUTOCOMPLETE, extcmdlist } from './extcmdlist_data.js';
 import {
     ALTAR, DBWALL, DOOR, DRAWBRIDGE_DOWN, DRAWBRIDGE_UP, FOUNTAIN, G_EXTINCT, G_GENOD,
     GRAVE, I_SPECIAL, ICE, IRONBARS, LADDER, LS_OBJECT, MGIVENNAME, MV_KNOWS_EGG,
-    NON_PM, OBJ_BURIED, OBJ_CONTAINED, OBJ_DELETED, OBJ_FLOOR, OBJ_INVENT, OBJ_MIGRATING,
+    NHCORE_ENTER_TUTORIAL, NON_PM, OBJ_BURIED, OBJ_CONTAINED, OBJ_DELETED, OBJ_FLOOR, OBJ_INVENT, OBJ_MIGRATING,
     OBJ_MINVENT, OBJ_ONBILL, ORACLEFILE, ROOMOFFSET, SDOOR, SHOPBASE, SINK, STONE,
     THRONE, TIMER_LEVEL, TOPLINE_EMPTY, TOPLINE_NEED_MORE, TREE, VISITED,
 } from './const.js';
@@ -886,7 +886,9 @@ function scriptState(w) {
                 levelEnter: [], levelLeave: [],
                 endTurn: cb?.end_turn ? ['tutorial turn'] : [],
             },
-            tutorialTransitionAvailable: true,
+            // nhlua.c tutorial() clears both nhcore_call_available[] gates
+            // on leaving the tutorial (js/nhlua.js tutorial()).
+            tutorialTransitionAvailable: w.state.gl?.nhcore_call_available?.[NHCORE_ENTER_TUTORIAL] !== false,
             // The quest pager's cached script state (js/questpgr.js
             // initializeQuestPagerLua() keeps it in state.questlua).
             questTextLoaded: Boolean(w.state.questlua),

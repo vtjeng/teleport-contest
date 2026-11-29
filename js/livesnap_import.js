@@ -61,7 +61,7 @@ import {
     OBJ_DELETED, OBJ_FLOOR, OBJ_FREE, OBJ_INVENT, OBJ_MIGRATING, OBJ_MINVENT, OBJ_ONBILL,
     ROOMOFFSET, SDOOR, TIMER_LEVEL, TIMER_OBJECT, TOPLINE_EMPTY, TOPLINE_NEED_MORE, TOPLINE_NON_EMPTY,
     VISITED,
-    I_SPECIAL, MV_KNOWS_EGG, G_GENOD, G_EXTINCT, MAX_TYPE, SHOPBASE,
+    I_SPECIAL, MV_KNOWS_EGG, NHCORE_ENTER_TUTORIAL, NHCORE_LEAVE_TUTORIAL, NUM_NHCORE_CALLS, G_GENOD, G_EXTINCT, MAX_TYPE, SHOPBASE,
 } from './const.js';
 import { GEM_CLASS, SPBOOK_CLASS, WAND_CLASS } from './objects.js';
 import { S_cloud, S_poisoncloud } from './symbols.js';
@@ -1371,6 +1371,12 @@ export async function import_livesnap(record, state = game) {
     restoreHistory(state, global.history);
     // questpgr.c's static Lua state: once made, the pager draws nothing.
     if (global.scriptState.data.questTextLoaded) state.questlua = ['law', 'neutral', 'chaos'];
+    // nhlua.c tutorial()'s two gates change together (FIELDS 11.5).
+    if (!global.scriptState.data.tutorialTransitionAvailable) {
+        state.gl.nhcore_call_available ??= Array(NUM_NHCORE_CALLS).fill(true);
+        state.gl.nhcore_call_available[NHCORE_ENTER_TUTORIAL] = false;
+        state.gl.nhcore_call_available[NHCORE_LEAVE_TUTORIAL] = false;
+    }
     const cb = global.scriptState.data.callbacks;
     if (cb.commandBefore.length || cb.endTurn.length) {
         // js/nhlua.js tutorial_enter().
