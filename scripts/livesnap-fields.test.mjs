@@ -104,3 +104,20 @@ test('a module artifact is keyed and flagged as NetHack\'s are (FIELDS 4.1.1)', 
     assert.equal(eggs[0].nameSource, 'artifact');
     assert.deepEqual(diffRecords(canonicalRecord(await reexport(record, config)), canonicalRecord(record)), []);
 });
+
+test('the refused-wait and refused-search counters are saved (FIELDS 12.1)', async () => {
+    // With cmdassist off, do.c cmd_safety_prevention() shows its "Use 'm'
+    // prefix" hint only while its counter is 0, and counts each refusal: a
+    // debug-mode ^G jackal beside the hero refuses two waits and a search.
+    const config = rc('OPTIONS=playmode:debug,!cmdassist\n');
+    const { session, observation } = await createSession(config, { storage: memoryStorage() });
+    let o = observation;
+    while (o.phase !== 'command') o = await session.step('\x1b');
+    for (const key of '\x07jackal\r..s') o = await session.step(key);
+    const record = await session.exportLivesnap();
+    await session.close();
+    const context = record.game.parts.global.commandContext;
+    assert.equal(context.unsafeWaitWarningCount, 2);
+    assert.equal(context.unsafeSearchWarningCount, 1);
+    assert.deepEqual(diffRecords(canonicalRecord(await reexport(record, config)), canonicalRecord(record)), []);
+});

@@ -794,6 +794,9 @@ function restoreContext(r, cc, moves) {
     s.wailmsg = num(cc.lastWarningWailMove);
     s.gf.followmsg = num(cc.lastShopkeeperFollowMessageMove);
     s.shk_pickmovetime = num(cc.lastShopkeeperPickComplaintMove);
+    // do.c cmd_safety_prevention()'s counters (js/livesnap.js commandContext()).
+    s.did_nothing_flag = cc.unsafeWaitWarningCount;
+    s.already_found_flag = cc.unsafeSearchWarningCount;
     s.iflags.defer_decor = cc.deferredDecorPending;
     if (cc.monsterAlignmentCacheMove !== '0' || cc.monsterAlignmentCacheSpecialLevel) {
         s.align_shift_static = { oldmoves: num(cc.monsterAlignmentCacheMove),

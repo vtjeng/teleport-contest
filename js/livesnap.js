@@ -787,8 +787,7 @@ function commandContext(w) {
         lastMonsterCombatNoiseWasFar: Boolean(s.gf?.far_noise),
         lastWarningWailMove: int64(s.wailmsg),
         lastShopkeeperFollowMessageMove: int64(s.gf?.followmsg),
-        // shk.c's static pickmovetime, which branch p2-undo moves from a
-        // js/shk.js binding to state.shk_pickmovetime; 0 until then.
+        // shk.c pick_pick()'s static pickmovetime (js/shk.js).
         lastShopkeeperPickComplaintMove: int64(s.shk_pickmovetime),
         deferredDecorPending: Boolean(s.iflags.defer_decor),
         monsterAlignmentCacheMove: int64(align?.oldmoves),
@@ -797,9 +796,12 @@ function commandContext(w) {
         inventoryLetterCursor: s.lastinvnr,
         // iflags.travelcc; x 0 is C's "no remembered target".
         rememberedTravelTarget: travelcc?.x ? xy(travelcc) : null,
-        // No such counters in the port's C source.
-        unsafeWaitWarningCount: 0,
-        unsafeSearchWarningCount: 0,
+        // The int counters do.c cmd_safety_prevention() bumps while
+        // cmdassist is off and a monster or danger refuses the command:
+        // gd.did_nothing_flag for donull(), ga.already_found_flag for
+        // dosearch() (js/cmd.js cmdSafetyPrevention()).
+        unsafeWaitWarningCount: s.did_nothing_flag ?? 0,
+        unsafeSearchWarningCount: s.already_found_flag ?? 0,
         lastHitPosition: [s.gb.bhitpos.x, s.gb.bhitpos.y],
         lastMonsterCorpseDestroyed: Boolean(s.gd?.disintegested),
         // eat.c's statics save_hs / saved_hs.
