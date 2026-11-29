@@ -8,6 +8,12 @@
 //       consistency checks below) and list every difference from
 //       phase2/example/base.livesnap.json after FIELDS.md section 0
 //       canonicalization. --json writes the export to PATH.
+//   node scripts/livesnap-check.mjs --quendor [--json=PATH]
+//       The same for the example's Quendor game (its third segment), with
+//       the module files read as phase2/run-example.mjs reads them, against
+//       phase2/example/quendor.livesnap.json. The export is taken after the
+//       game's last key; the kit's save point follows an undo and a redo,
+//       which this branch does not implement, so the history differs.
 //
 // The consistency checks are a subset of phase2/state/authority.json that a
 // schema cannot express: every $ref resolves, each entity occurs once in
@@ -15,7 +21,7 @@
 // the manifest agrees with the parts. checkRecord() also rejects values JSON
 // cannot carry (NaN, Infinity, undefined, BigInt) before serialization.
 
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { createSession } from '../phase2-adapter.mjs';
 import { canonicalRecord, diffRecords, validateRecord } from './livesnap-schema.mjs';
 
@@ -127,11 +133,29 @@ export function checkRecord(record) {
     return errors.length ? errors : consistency(record);
 }
 
+// phase2/run-example.mjs loadModule(): a module's module.json and .mjs
+// files under its kit directory, verbatim.
+function loadModule({ id, entry, source }) {
+    const files = {};
+    const walk = (url, prefix) => {
+        for (const e of readdirSync(url, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+            const rel = `${prefix}${e.name}`;
+            if (e.isDirectory()) walk(new URL(`${e.name}/`, url), `${rel}/`);
+            else if (e.name.endsWith('.mjs') || rel === 'module.json')
+                files[rel] = readFileSync(new URL(e.name, url), 'utf8');
+        }
+    };
+    walk(new URL(`../phase2/${source}`, import.meta.url), '');
+    return { id, entry, files };
+}
+
 async function example(options) {
     const kit = JSON.parse(readFileSync(new URL('../phase2/example/session.json', import.meta.url), 'utf8'));
-    const [first] = kit.segments;
-    const { session } = await createSession(first.config, { storage: memoryStorage() });
-    for (const key of first.keys) await session.step(key);
+    const game = kit.segments[options.quendor ? 2 : 0];
+    const config = { ...game.config };
+    if (config.jsModules) config.jsModules = config.jsModules.map(loadModule);
+    const { session } = await createSession(config, { storage: memoryStorage() });
+    for (const key of game.keys) await session.step(key);
     const started = performance.now();
     const record = await session.exportLivesnap();
     const ms = performance.now() - started;
@@ -142,15 +166,16 @@ async function example(options) {
     const problems = checkRecord(record);
     console.log(`validation: ${problems.length ? problems.length + ' problems' : 'valid'}`);
     for (const p of problems.slice(0, 40)) console.log(`  ${p}`);
-    const reference = JSON.parse(readFileSync(new URL('../phase2/example/base.livesnap.json', import.meta.url), 'utf8'));
+    const name = options.quendor ? 'quendor.livesnap.json' : 'base.livesnap.json';
+    const reference = JSON.parse(readFileSync(new URL(`../phase2/example/${name}`, import.meta.url), 'utf8'));
     const diffs = diffRecords(canonicalRecord(record), canonicalRecord(reference));
-    console.log(`differences from base.livesnap.json: ${diffs.length}`);
+    console.log(`differences from ${name}: ${diffs.length}`);
     const show = (v) => { const t = JSON.stringify(v); return t === undefined ? 'absent' : t.length > 120 ? t.slice(0, 117) + '...' : t; };
     for (const d of diffs) console.log(`  ${d.path}: ours ${show(d.a)} | reference ${show(d.b)}`);
 }
 
 const args = process.argv.slice(2);
-if (args.includes('--example')) {
+if (args.includes('--example') || args.includes('--quendor')) {
     const json = args.find((a) => a.startsWith('--json='))?.slice(7);
-    await example({ json });
+    await example({ json, quendor: args.includes('--quendor') });
 }

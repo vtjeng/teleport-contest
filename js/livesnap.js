@@ -44,6 +44,8 @@ import {
 import { ROOM_INDEX, depth, ledger_no, ledger_to_dlev, ledger_to_dnum } from './dungeon.js';
 import { isaac64_init } from './isaac64.js';
 import { messageWindow } from './tty_message.js';
+import { game } from './gstate.js';
+import { enabled_extension_records, extension_save_identity } from './extensions.js';
 import { init_oracles } from './rumors.js';
 import { RANDOM_TEXT_FILES } from './random_text_data.js';
 import {
@@ -68,11 +70,21 @@ export function int64(value) {
 }
 
 // The registry key of a C index (KEYS) or C value (VALUES); null when the
-// index names nothing, which a nullable field writes as null.
+// index names nothing, which a nullable field writes as null. An object or
+// monster type an extension module appended to the game's tables
+// (js/extension_api.js build_object_type(), build_monster_type()) carries
+// its content id as mod_id, and its key is `mod:<content id>` (FIELDS
+// 4.1.1, "Added types").
 export function key(table, index) {
     const keys = KEYS[table] ?? VALUES[table];
-    return keys?.[index] ?? null;
+    const added = table === 'object' ? game.objects?.[index]
+        : table === 'monster' ? game.mons?.[index] : null;
+    return keys?.[index] ?? (added?.mod_id ? `mod:${added.mod_id}` : null);
 }
+
+// Every object or monster index with a key: the ruleset's, then the
+// enabled modules' added types.
+const keyed = (table, list) => list.map((_, i) => i).filter((i) => key(table, i));
 
 // A monster species key; C's NON_PM (-1) is null.
 export function species(index) {
@@ -876,9 +888,8 @@ const LEVEL_FLAG_ROWS = [['hellish', 'hellish'], ['mazeLike', 'maze_like'],
 function objectSlots(state) {
     const objects = [];
     const appearances = [];
-    KEYS.object.forEach((name, i) => {
-        if (name !== null) (state.obj_descr[i]?.oc_name ? objects : appearances).push(i);
-    });
+    for (const i of keyed('object', state.objects))
+        (state.obj_descr[i]?.oc_name ? objects : appearances).push(i);
     return { objects, appearances };
 }
 
@@ -1066,7 +1077,7 @@ export function knowledgeState(w) {
         const o = state.objects[i];
         const [sellMin, sellMax] = priceBounds(o.oc_sell_minseen, o.oc_sell_maxseen);
         const [buyMin, buyMax] = priceBounds(o.oc_buy_minseen, o.oc_buy_maxseen);
-        objectTypeKnowledge[KEYS.object[i]] = {
+        objectTypeKnowledge[key('object', i)] = {
             nameKnown: Boolean(o.oc_name_known),
             encountered: Boolean(o.oc_encountered),
             userName: o.oc_uname ?? null,
@@ -1075,9 +1086,8 @@ export function knowledgeState(w) {
         };
     }
     const eggKnowledge = {};
-    KEYS.monster.forEach((name, i) => {
-        if (state.mvitals[i]?.mvflags & MV_KNOWS_EGG) eggKnowledge[name] = true;
-    });
+    for (const i of keyed('monster', state.mons))
+        if (state.mvitals[i]?.mvflags & MV_KNOWS_EGG) eggKnowledge[key('monster', i)] = true;
     const levelOverview = {};
     for (const m of state.svm?.mapseenchn ?? []) {
         const memory = levelMemory(state, m);
@@ -1085,7 +1095,7 @@ export function knowledgeState(w) {
     }
     return {
         // svd.disco[], already grouped by class in bases[] order; 0 is empty.
-        objectDiscoveries: (state.svd?.disco ?? []).filter(Boolean).map((i) => KEYS.object[i]),
+        objectDiscoveries: (state.svd?.disco ?? []).filter(Boolean).map((i) => key('object', i)),
         objectTypeKnowledge,
         levelOverview,
         eggKnowledge,
@@ -1131,15 +1141,19 @@ export function progressState(w) {
     KEYS.artifact.forEach((name, i) => {
         if (name) artifacts[name] = bools(state.artiexist?.[i], ARTIFACT_ROWS);
     });
+    // A module's artifacts follow, with the same flags; the host keeps no
+    // artiexist[] entry for them yet (js/extension_api.js), so all are false.
+    for (const id of state.extensionRuntime?.types?.artifacts.keys() ?? [])
+        artifacts[`mod:${id}`] = bools(undefined, ARTIFACT_ROWS);
     const monsterVitality = {};
-    KEYS.monster.forEach((name, i) => {
-        const mv = state.mvitals[i];                      // svm.mvitals[]
-        monsterVitality[name] = {
-            born: mv.born, died: mv.died,
+    for (const i of keyed('monster', state.mons)) {
+        const mv = state.mvitals[i] ?? {};                // svm.mvitals[]
+        monsterVitality[key('monster', i)] = {
             genocided: Boolean(mv.mvflags & G_GENOD), extinct: Boolean(mv.mvflags & G_EXTINCT),
+            born: mv.born ?? 0, died: mv.died ?? 0,
             seenClose: Boolean(mv.seen_close), photographed: Boolean(mv.photographed),
         };
-    });
+    }
     // svk.killer: the head is the immediate killer, `next` the delayed
     // ones, newest first (end.c delayed_killer()).
     const head = state.killer;
@@ -1189,7 +1203,7 @@ function appearance(state, i) {
         color: key('color', o.oc_color),
         material: key('material', o.oc_material),
         tough: Boolean(o.oc_tough),
-        descriptionSource: o.oc_descr_idx === i ? null : KEYS.object[o.oc_descr_idx],
+        descriptionSource: o.oc_descr_idx === i ? null : key('object', o.oc_descr_idx),
     };
 }
 
@@ -1201,14 +1215,14 @@ export function staticOverlays(w) {
     for (const i of slots.objects) {
         const o = state.objects[i];
         const ray = o.oc_class === WAND_CLASS || o.oc_class === SPBOOK_CLASS;
-        objectDefinitions[KEYS.object[i]] = {
+        objectDefinitions[key('object', i)] = {
             ...appearance(state, i),
             generationProbability: o.oc_prob,
             directionBehavior: (ray ? RAY_DIRS : STRIKE_DIRS)[o.oc_dir],
         };
     }
     const appearanceDefinitions = {};
-    for (const i of slots.appearances) appearanceDefinitions[KEYS.object[i]] = appearance(state, i);
+    for (const i of slots.appearances) appearanceDefinitions[key('object', i)] = appearance(state, i);
     return {
         // gf.ffruit chain; save.c savefruitchn() skips negative fids.
         fruits: chain(state.gf?.ffruit, 'nextf').filter((f) => f.fid >= 0)
@@ -1639,8 +1653,11 @@ function typeFields(w, obj, kind, out, raw) {
 }
 
 export function objectRecord(w, obj) {
-    const kind = OBJECT_STATE[obj.otyp];
-    const semantics = CONDITION_SEMANTICS[OBJECT_CONDITION[obj.otyp]];
+    // A module's added type takes the record shape of the base type it is
+    // like (FIELDS 4.1.1; js/extension_api.js record.mod.like).
+    const shape = w.state.objects[obj.otyp]?.mod?.like ?? obj.otyp;
+    const kind = OBJECT_STATE[shape];
+    const semantics = CONDITION_SEMANTICS[OBJECT_CONDITION[shape]];
     const raw = {};
     const placement = objectPlacement(w, obj);
     // otrapped, obroken and olocked are typed only where the registry's
@@ -2234,11 +2251,22 @@ export function levelDocument(w, lev) {
             slots: Array.from({ length: 100 }, (_, i) => (track.utrack[i] ? xy(track.utrack[i]) : [0, 0])) },
         waterLevel: waterLevelRecord(state, lev),
         specialState: { kind: 'none', data: {} },
-        // ai.mazesofmenace.phase2.map-descriptions.v1 is written by the module host.
-        extensions: {},
+        extensions: mapDescriptions(level),
     };
     w.part = saved;
     return doc;
+}
+
+// ai.mazesofmenace.phase2.map-descriptions.v1 (FIELDS 4.1.1): the farlook
+// texts a module gave squares, which js/extension_api.js keeps on the level
+// as level.mapDescriptions { "x,y": { text, glyph?, color? } }; sorted by
+// y, then x, and left out when the level has none.
+function mapDescriptions(level) {
+    const entries = Object.entries(level.mapDescriptions ?? {}).map(([at, d]) =>
+        ({ position: at.split(',').map(Number), ...d }));
+    if (!entries.length) return {};
+    entries.sort((a, b) => a.position[1] - b.position[1] || a.position[0] - b.position[0]);
+    return { 'ai.mazesofmenace.phase2.map-descriptions.v1': { descriptions: entries } };
 }
 
 // ── PresentationDocument (FIELDS 14) ──
@@ -2359,12 +2387,29 @@ function globalDocument(w, launch, counters) {
 }
 
 // ai.mazesofmenace.phase2.modules.v1 (FIELDS 4.1.1): the enabled extension
-// modules, their api.state values and the types they add. The extension
-// host is not built yet, and a game with no module enabled carries no such
-// extension, so this is empty; the host will supply the record here, and
-// manifest.requirements then lists the extension key.
-function moduleExtensions(_w) {
-    return {};
+// modules (js/extensions.js extension_save_identity()), their api.state
+// maps (state.extensions.moduleState, already JSON) and the types they
+// added, in registration order, each with the base type it is `like`
+// (js/extension_api.js keeps an object type's like index in
+// record.mod.like). A game
+// with no module enabled carries no such extension.
+function moduleExtensions(w) {
+    const s = w.state;
+    const modules = extension_save_identity(s);
+    if (!modules.length) return {};
+    // A monster type keeps no like index; its declaration (runtime
+    // types.specs, the spec's JSON) names the base type.
+    const specs = s.extensionRuntime?.types?.specs;
+    const added = (table, list, like) => keyed(table, list).filter((i) => list[i].mod_id)
+        .map((i) => ({ key: key(table, i), like: like(list[i]) }));
+    return { 'ai.mazesofmenace.phase2.modules.v1': {
+        modules,
+        moduleState: structuredClone(s.extensions.moduleState),
+        objectTypes: added('object', s.objects, (o) => key('object', o.mod.like)),
+        monsterTypes: added('monster', s.mons, (m) => JSON.parse(specs.get(m.mod_id)).like),
+        artifactTypes: [...(s.extensionRuntime?.types?.artifacts.keys() ?? [])]
+            .map((id) => ({ key: `mod:${id}` })),
+    } };
 }
 
 // ── Manifest and envelope (FIELDS 0, 2) ──
@@ -2395,6 +2440,9 @@ export function exportLivesnap(state, launch, counters) {
     const config = { seed: launch.seed, datetime: launch.datetime,
         tzOffset: launch.tzOffset ?? 0, nethackrc: launch.nethackrc };
     for (const k of ['unix_username', 'configfile_path']) if (k in launch) config[k] = launch[k];
+    // The enabled modules' { id, entry, files }, verbatim; omitted when none.
+    const jsModules = enabled_extension_records(state);
+    if (jsModules.length) config.jsModules = jsModules;
     return {
         format: 'mazes-phase2-session-3',
         config,

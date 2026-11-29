@@ -27,6 +27,8 @@ const SCHEMA = JSON.parse(readFileSync(
     new URL('../phase2/state/livesnap.schema.json', import.meta.url), 'utf8'));
 
 const regexCache = new Map();
+// Added type key -> base key, set by canonicalRecord() for its duration.
+let likeKeys = new Map();
 function regex(pattern) {
     if (!regexCache.has(pattern)) regexCache.set(pattern, new RegExp(pattern, 'u'));
     return regexCache.get(pattern);
@@ -72,6 +74,9 @@ function check(value, schema, path, errors) {
             return;
         }
     }
+    // A module's added type key stands for its `like` base type
+    // (FIELDS.md 4.1.1) while canonicalRecord() picks schema branches.
+    if (typeof value === 'string' && likeKeys.has(value)) value = likeKeys.get(value);
     if ('const' in schema && !isDeepStrictEqual(value, schema.const))
         errors.push({ path, message: `expected ${JSON.stringify(schema.const)}` });
     if (schema.enum && !schema.enum.some((e) => isDeepStrictEqual(e, value))) {
@@ -285,6 +290,17 @@ function dropFalse(map) {
 }
 
 export function canonicalRecord(record) {
+    const modules = record.game?.parts?.global?.extensions?.['ai.mazesofmenace.phase2.modules.v1'];
+    likeKeys = new Map([...(modules?.objectTypes ?? []), ...(modules?.monsterTypes ?? [])]
+        .map((t) => [t.key, t.like]));
+    try {
+        return canonicalize(record);
+    } finally {
+        likeKeys = new Map();
+    }
+}
+
+function canonicalize(record) {
     const out = structuredClone(record);
     const game = out.game;
     game.manifest = expand(game.manifest, { $ref: '#/$defs/manifest' });
