@@ -15,12 +15,14 @@ import {
 // REGISTRY: a change that moves a binding onto `game` lowers its category's
 // count here in the same commit, and one that adds a binding raises it and
 // says why in REGISTRY.
-// 7 game = gstate.js:game, the four vision.c buffers, and the two shk.c
-// statics (pickmovetime, emptyShops) that undo cannot yet reach;
-// 28 session = 16 transient C statics plus 12 host diagnostics and RNG-log
+// 10 game = gstate.js:game, the four vision.c buffers, and five C statics
+// that outlive a command and that undo cannot yet reach (shk.c
+// pickmovetime and empty_shops, spell.c save_tport, selvar.c
+// selection_flood_check_func, cmd.c's saved mouse buttons);
+// 25 session = 13 transient C statics plus 12 host diagnostics and RNG-log
 // plumbing; 8 constant = lazily built tables and dead autotranslated
 // globals. Measured when the inventory was written, 28 November 2026.
-const EXPECTED = { game: 7, session: 28, constant: 8 };
+const EXPECTED = { game: 10, session: 25, constant: 8 };
 
 const FOUND = scanModuleState();
 

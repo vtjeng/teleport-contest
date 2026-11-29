@@ -12,14 +12,16 @@
 //      the second.
 //   3. Undo to k: the fingerprint must equal the reference's at k. Redo to
 //      m: it must equal the one at m. Undo to k again.
-//   4. Replay the keys after k to the end of the session (or `--tail` keys
-//      past m). Every observation and the fingerprints at m and the end must
-//      equal the reference's.
+//   4. Replay the keys after k to the end of the session. Every observation
+//      and the fingerprints at m and the end must equal the reference's.
+//   5. Undo once more, from the end of that new branch back to m.
+// `--limit L` prunes history to L captures after each one, as
+// config.historyLimit does, and moves k up to m - L + 1 when needed.
 // With the versioned design it also checks, at every capture, that no
 // object under a parked level changed since it was recorded.
 //
 // Usage:
-//   node scripts/undo-exactness.mjs [--design versioned|full] [--tail N]
+//   node scripts/undo-exactness.mjs [--design versioned|full] [--limit L]
 //        SESSION.json[:k,m[;k,m...]] ...
 // Without explicit boundaries it picks three pairs per session: the first
 // boundary and the middle one, a pair that straddles a level change when
@@ -78,6 +80,19 @@ async function referenceRun(seg, fpAt = new Set()) {
     return { obs, boundaries, levels, fps };
 }
 
+// True when the span k..m returns to a level left earlier, so that a
+// restore crosses js/restore.js getlev() taking a parked level back.
+function revisits(levels, k, m) {
+    const left = new Set();
+    for (let b = 1; b <= m; b++) {
+        if (levels[b] !== levels[b - 1]) {
+            if (b > k && left.has(levels[b])) return true;
+            left.add(levels[b - 1]);
+        }
+    }
+    return false;
+}
+
 function choosePairs(ref) {
     const n = ref.boundaries.length;
     const pairs = [];
@@ -92,7 +107,7 @@ function choosePairs(ref) {
     return pairs;
 }
 
-async function checkPair(seg, ref, k, m, design, failures, label) {
+async function checkPair(seg, ref, k, m, design, failures, label, limit) {
     const fail = (what) => { failures.push(`${label} k=${k} m=${m}: ${what}`); };
     const d = new Driver(seg);
     const history = design === 'full' ? new FullHistory() : new VersionedHistory();
@@ -108,6 +123,8 @@ async function checkPair(seg, ref, k, m, design, failures, label) {
         if (design === 'versioned') history.truncate();
         else history.truncate(capIds[boundary - 1] ?? -1);
         capIds[boundary] = history.capture();
+        // History overflow: keep only the last `limit` captures.
+        if (limit && design === 'versioned') history.prune(limit);
         if (design === 'versioned') {
             for (const { why: w } of parkedLevelDrift(history)) {
                 drift++;
@@ -157,6 +174,12 @@ async function checkPair(seg, ref, k, m, design, failures, label) {
         }
     }
     if (ref.fps.has('end') && (why = differs(fingerprint(), ref.fps.get('end')))) fail('state at the end after replay differs' + ` [${why}]`);
+    // Undo again on the new branch: back to m, whose capture was retaken
+    // during the replay after the old ones were dropped.
+    if (o.phase === 'command' && boundary > m && (!limit || boundary - m < limit)) {
+        history.restore(capIds[m]);
+        if ((why = differs(fingerprint(), ref.fps.get(m)))) fail('state after undoing the new branch back to m differs' + ` [${why}]`);
+    }
     if (drift) fail(`${drift} objects not matched by their latest record right after a capture: ${JSON.stringify([...driftKinds])}`);
     return { undoMs, replayed, steps: ref.obs.length - 1 };
 }
@@ -164,9 +187,11 @@ async function checkPair(seg, ref, k, m, design, failures, label) {
 async function main() {
     const args = process.argv.slice(2);
     let design = 'versioned';
+    let limit = 0;
     const targets = [];
     for (let i = 0; i < args.length; i++) {
         if (args[i] === '--design') design = args[++i];
+        else if (args[i] === '--limit') limit = Number(args[++i]);
         else targets.push(args[i]);
     }
     const failures = [];
@@ -177,17 +202,21 @@ async function main() {
         const label = file.replace(/^.*\//, '').replace('.session.json', '');
         // A first pass finds the boundaries; the second fingerprints them.
         const scout = await referenceRun(seg);
-        const pairs = spec
+        let pairs = spec
             ? spec.split(';').map((p) => p.split(',').map(Number))
             : choosePairs(scout);
+        // With a history limit, k must still be kept at m: move it up to the
+        // oldest kept capture.
+        if (limit) pairs = pairs.map(([k, m]) => [Math.max(k, m - limit + 1), m]);
         const fpAt = new Set(pairs.flat());
         const ref = await referenceRun(seg, fpAt);
         if (JSON.stringify(ref.obs) !== JSON.stringify(scout.obs))
             failures.push(`${label}: two reference runs differ`);
         for (const [k, m] of pairs) {
-            const result = await checkPair(seg, ref, k, m, design, failures, label);
+            const result = await checkPair(seg, ref, k, m, design, failures, label, limit);
             checked++;
-            const levelNote = ref.levels[k] !== ref.levels[m] ? ` level ${ref.levels[k]} -> ${ref.levels[m]}` : '';
+            const levelNote = (ref.levels[k] !== ref.levels[m] ? ` level ${ref.levels[k]} -> ${ref.levels[m]}` : '')
+                + (revisits(ref.levels, k, m) ? ' (returns to a parked level)' : '');
             console.log(`${label} k=${k} m=${m} of ${ref.boundaries.length} boundaries${levelNote}: ${result ? `undo ${result.undoMs.toFixed(2)} ms, replayed ${result.replayed} keys` : 'stopped'}`);
         }
     }

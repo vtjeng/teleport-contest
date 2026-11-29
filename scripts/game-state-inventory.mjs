@@ -370,7 +370,7 @@ export const REGISTRY = {
 
     // Transient C statics, dead at every command boundary.
     'artifact.js:touch_blasted': ['session', 'artifact.c static; transient: touch_artifact() sets it and retouch_object() reads it in the same call chain.'],
-    'cmd.js:savedMouseButtons': ['session', 'cmd.c lock_mouse_buttons() save area; transient: saved and put back around one operation.'],
+    'cmd.js:savedMouseButtons': ['game', 'cmd.c lock_mouse_buttons() save area; never cleared once set, though only mouse input, which is not ported, reads it back. NOT REACHABLE by the prototype.'],
     'eat.js:getobj_else': ['session', 'eat.c static; transient: floorfood() clears it at every entry.'],
     'getline.js:suppress_history': ['session', 'getline.c static; transient: both entry points set it before every use.'],
     'invent.js:safeq_xprn_ctx': ['session', 'invent.c static context; transient: set around one askchain() call.'],
@@ -381,9 +381,9 @@ export const REGISTRY = {
     'room_coordinates.js:is_ok_location_func': ['session', 'sp_lev.c static; transient: set and cleared around one level-creation call.'],
     'shk.js:credit_snap': ['session', 'shk.c credit_report() statics; transient: written and compared within one action (js/explode.js).'],
     'sp_lev.js:floodfillchk_match_under_typ': ['session', 'sp_lev.c static; transient: set before each flood fill.'],
-    'spell.js:save_tport': ['session', 'spell.c tport_spell() static; transient: held only while dotelecmd() runs.'],
+    'spell.js:save_tport': ['game', 'spell.c tport_spell() static: its slot index starts at 0 and is MAXSPELL after a use, so it outlives the command. NOT REACHABLE by the prototype.'],
     'teleport.js:in_tele_trap': ['session', 'teleport.c recursion guard; false at every boundary; NethackGame.start() resets it.'],
-    'themerooms.js:selection_flood_check_func': ['session', 'selvar.c static; each flood fill installs its own predicate first.'],
+    'themerooms.js:selection_flood_check_func': ['game', 'selvar.c static: null until the first install, then it stays installed, and selection_floodfill() tests for null. NOT REACHABLE by the prototype.'],
     'hack.js:spoteffectsStatics': ['session', 'hack.c spoteffects() recursion statics, one record per state object (WeakMap); transient.'],
     'do_name.js:nextMbufIndex': ['session', 'do_name.c nextmbuf() ring index; the ring holds immutable strings, so the index is unobservable.'],
 
