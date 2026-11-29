@@ -2470,7 +2470,7 @@
       "rng": 2776
     },
     "cmd.c/suspend-unavailable-without-shellers.session.json": {
-      "screens": 13,
+      "screens": 11,
       "rng": 3367
     },
     "cmd.c/therecmdmenu-here-clicklook-reset.session.json": {
@@ -2570,7 +2570,7 @@
       "rng": 2535
     },
     "cmd.c/undo-redo-rows-do-nothing.session.json": {
-      "screens": 20,
+      "screens": 18,
       "rng": 2347
     },
     "cmd.c/yn-query-truncated-long-corpse-name.session.json": {

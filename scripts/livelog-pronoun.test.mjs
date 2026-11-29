@@ -35,8 +35,16 @@ function callTexts(source, name) {
         let index = match.index + name.length;
         for (; index < source.length; ++index) {
             const ch = source[index];
-            if (ch === '"' || ch === '\'') {
-                for (++index; source[index] !== ch; ++index)
+            // Comments inside a call can hold quotes and backticks, as
+            // js/insight.js record_achievement()'s does; skip them whole.
+            if (ch === '/' && source[index + 1] === '/') {
+                const newline = source.indexOf('\n', index);
+                index = newline < 0 ? source.length : newline;
+            } else if (ch === '/' && source[index + 1] === '*') {
+                const close = source.indexOf('*/', index + 2);
+                index = close < 0 ? source.length : close + 1;
+            } else if (ch === '"' || ch === '\'') {
+                for (++index; index < source.length && source[index] !== ch; ++index)
                     if (source[index] === '\\') ++index;
             } else if (ch === '`') {
                 index = skipTemplateText(source, index + 1, templates, braces);
@@ -64,7 +72,7 @@ function callTexts(source, name) {
 // Advances over template text from `index` to the closing backtick, or to
 // the `{` of the next `${`, whose closing depth it records.
 function skipTemplateText(source, index, templates, braces) {
-    for (; source[index] !== '`'; ++index) {
+    for (; index < source.length && source[index] !== '`'; ++index) {
         if (source[index] === '\\') {
             ++index;
         } else if (source[index] === '$' && source[index + 1] === '{') {
