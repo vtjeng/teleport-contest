@@ -600,6 +600,71 @@ test('a copy that takes an object from another drops the other', async () => {
     await g.close();
 });
 
+// js/undo.js scanCopy() and patchCopies(): a copy whose members change is
+// patched in place when each changed record keeps its keys and the objects
+// it holds, and dropped otherwise; either way every point restores.
+test('a copy whose members change is patched in place, or dropped when its shape changes', async () => {
+    const { g, s, point, settle } = await leafCacheGame();
+    const shared = Object.freeze({ glyph: 1 });
+    const other = Object.freeze({ glyph: 2 });
+    const a = { v: 1, p: shared };
+    const b = { v: 0 };
+    const row = [a, b, 5];
+    // A Map is never part of a tree, so the row is a tree's root.
+    const p1 = point(() => { game.undoTest = new Map([['row', row]]); });
+    settle();
+    const rowCopy = () => s.holderOf(row).copyAt === s.serial;
+    assert.ok(rowCopy());
+    // A member's value, then a frozen leaf swapped for another, then the
+    // root's own number: each patch keeps the copy.
+    const p2 = point(() => { a.v = 2; });
+    assert.ok(rowCopy());
+    const p3 = point(() => { a.p = other; });
+    assert.ok(rowCopy());
+    const p4 = point(() => { row[2] = 6; b.v = 1; });
+    assert.ok(rowCopy());
+    // A new key, then a new object in a slot: the copy is dropped.
+    const p5 = point(() => { b.w = 0; });
+    assert.ok(!rowCopy());
+    settle();
+    assert.ok(rowCopy());
+    const c = { v: 9 };
+    const p6 = point(() => { row[1] = c; a.v = 3; });
+    assert.ok(!rowCopy());
+    // Per point: a.v, a.p, b.v, whether b has w, row[2], row[1].
+    const expect = [
+        [p1, 1, shared, 0, false, 5, b],
+        [p2, 2, shared, 0, false, 5, b],
+        [p3, 2, other, 0, false, 5, b],
+        [p4, 2, other, 1, false, 6, b],
+        [p5, 2, other, 1, true, 6, b],
+        [p6, 3, other, 1, true, 6, c],
+    ];
+    // Back and forth in both directions, by single and multiple points.
+    for (const order of [[5, 0, 3, 1, 4, 2, 5], [2, 4, 0, 5]]) {
+        for (const i of order) {
+            const [id, av, ap, bv, bw, r2, r1] = expect[i];
+            s.restore(id);
+            assert.deepEqual([a.v, a.p, b.v, 'w' in b, row[2], row[1]], [av, ap, bv, bw, r2, r1]);
+        }
+    }
+    await g.close();
+});
+
+test('a copied object that changes and is let go in the same move is written back', async () => {
+    const { g, s, point, settle } = await leafCacheGame();
+    const a = { v: 1 };
+    const row = [a, { v: 0 }];
+    const p1 = point(() => { game.undoTest = new Map([['row', row]]); });
+    settle();
+    // The root changes (it lets go of `a`) and `a` changes with it.
+    point(() => { a.v = 2; row.length = 1; row[0] = { v: 7 }; });
+    s.restore(p1);
+    assert.equal(row[0], a);
+    assert.equal(a.v, 1);
+    await g.close();
+});
+
 test('a finished game reads no more keys, undo included', async () => {
     const g = await Game.start();
     await g.type('s');

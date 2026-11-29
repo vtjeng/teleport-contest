@@ -92,6 +92,15 @@ import { liveVisionBufferViews, transparencyIndexViews } from './vision.js';
 // record, and at a travel the record at the current point. A copy is taken
 // once its root has stayed unchanged for a capture, so that an object that
 // changes at every move makes none, and none is kept under a parked level.
+//
+// A copy that no longer matches is not dropped whole (scanCopy()): a move
+// changes a few cells of a display row, or u.ux and u.uy but not u.uprops.
+// The walk passes over the members that match and visits only those that
+// changed. At the end of a capture each changed member's new record is
+// written into the copy in place (patchCopies()) when it keeps the member's
+// keys and the objects it holds; otherwise the copy is dropped and taken
+// again at the next capture. A revert writes the changed members back, which
+// drops the copy as any write does.
 
 // Module state that undo must restore beyond `game`: the vision.c file buffers.
 // Every other module-level binding in js/ is registered as a session value or a
@@ -306,7 +315,7 @@ class Holder {
         this.ids = [];
         this.recs = [];
         this.frozen = frozen;
-        // The copy of the tree at this object (copyMatches()) and the
+        // The copy of the tree at this object (copyChanges()) and the
         // capture serial it is good for, 0 when it is not; the record at
         // which no copy could be taken; the holder whose copy holds this
         // object; and whether an array holds it.
@@ -340,8 +349,8 @@ const NO_KIDS = Object.freeze([]);
 // re-walks a bounded tree and a failed copy costs little.
 const COPY_LIMIT = 2048;
 
-// A copy lists, per object of its tree, depth first, a tag, the object, and
-// its slots: an object's key count and then each key and value, or an
+// A copy lists, per object of its tree, depth first, a tag, the object's
+// holder, and its slots: an object's key count and then each key and value, or an
 // array's length and then its elements. The tag names the function that
 // compares it: 0 for an object an array holds (a map location, a display
 // cell, a catalogue entry), 1 for any other object, 2 for an array. Separate
@@ -374,14 +383,22 @@ function arrayMatches(o, c, p) {
     for (let j = 0; j < n; j++) if (differ(o[j], c[p++])) return -1;
     return p;
 }
-function copyMatches(c) {
+// Compare each member of copy `c` with its slots. Returns null when all
+// match, else the positions of the members that differ.
+function copyChanges(c) {
+    let changed = null;
     for (let p = 0; p < c.length;) {
-        const o = c[p + 1];
-        p = c[p] === 0 ? elementMatches(o, c, p + 2)
-            : c[p] === 1 ? objectMatches(o, c, p + 2) : arrayMatches(o, c, p + 2);
-        if (p < 0) return false;
+        const tag = c[p];
+        const o = c[p + 1].obj;
+        const q = tag === 0 ? elementMatches(o, c, p + 2)
+            : tag === 1 ? objectMatches(o, c, p + 2) : arrayMatches(o, c, p + 2);
+        if (q >= 0) p = q;
+        else {
+            (changed ??= []).push(p);
+            p += 3 + (tag === 2 ? c[p + 2] : 2 * c[p + 2]);
+        }
     }
-    return true;
+    return changed;
 }
 
 // The object no longer matches the copies that hold it.
@@ -461,7 +478,7 @@ export class Snapshots {
         const k = this.holderOf(obj);
         if (k.frozen || (k.owner && k.owner !== h && k.owner.copyAt === serial)) return false;
         members.push(k);
-        c.push(kind === ARRAY ? 2 : inArray ? 0 : 1, obj);
+        c.push(kind === ARRAY ? 2 : inArray ? 0 : 1, k);
         const start = c.length;
         c.push(0);
         if (kind === ARRAY) {
@@ -515,13 +532,14 @@ export class Snapshots {
     // Walk the graph from the roots, calling visit(h, parking) once on each
     // holder and following the children it returns, but passing over a
     // child whose copy is good for capture `prev` and still matches, which
-    // then is good for capture `now`. Parked levels go last, so that an
+    // then is good for capture `now`, or over the members of that copy that
+    // still match when its root does (scanCopy(); `patches` as there). Parked levels go last, so that an
     // object a parked level shares with the live game is reached through the
     // live game. A parked entry is marked as reached but walked only when
     // `walkParked` (a list for the entries walked) is given and no earlier
     // capture walked it; `parking` is true while one is walked, which passes
     // over no copy.
-    walk(visit, walkParked, prev, now) {
+    walk(visit, walkParked, prev, now, patches = null) {
         const epoch = ++this.epoch;
         const stack = [];
         const parked = [];
@@ -543,7 +561,7 @@ export class Snapshots {
                     const k = kids[i];
                     if (k.seen !== epoch) {
                         k.seen = epoch;
-                        if (!parking && k.copyAt === prev && copyMatches(k.copy)) k.copyAt = now;
+                        if (!parking && k.copyAt === prev) this.scanCopy(k, epoch, now, stack, patches);
                         else stack.push(k);
                     }
                 }
@@ -561,6 +579,71 @@ export class Snapshots {
         }
     }
 
+    // Check the copy of k, good for capture `prev`, against the game. When
+    // every member matches, the copy is good for capture `now`. Otherwise
+    // the walk passes over the members that match, which equal their latest
+    // records, and visits just those that differ (the root among them, when
+    // it does), pushed on `stack`; a capture then patches the copy
+    // (`patches` collects k and the positions, for patchCopies()), and a
+    // revert, which writes the members back, drops it.
+    scanCopy(k, epoch, now, stack, patches) {
+        const c = k.copy;
+        const changed = copyChanges(c);
+        if (!changed) {
+            k.copyAt = now;
+            return;
+        }
+        for (let p = 0, next = 0; p < c.length; p += 3 + (c[p] === 2 ? c[p + 2] : 2 * c[p + 2])) {
+            const m = c[p + 1];
+            m.seen = epoch;
+            if (p === changed[next]) {
+                next++;
+                stack.push(m);
+            }
+        }
+        if (patches) {
+            k.copyAt = now;
+            patches.push(k, changed);
+        } else k.copyAt = 0;
+    }
+
+    // After a capture's walk: write into each copy that scanCopy() found
+    // changed below its root the changed members' new records, or drop the
+    // copy when a record no longer fits it: other keys, another length, or
+    // another object in a slot, unless both are frozen objects with no
+    // children (shared display presentations), which a copy holds as values.
+    patchCopies(patches) {
+        const leaf = (v) => v === null || typeof v !== 'object'
+            || this.holderOf(v).frozen?.kids === NO_KIDS;
+        for (let i = 0; i < patches.length; i += 2) {
+            const k = patches[i];
+            const c = k.copy;
+            if (k.copyAt !== this.serial) continue;
+            for (const p of patches[i + 1]) {
+                const m = c[p + 1];
+                const rec = m.recs[m.recs.length - 1];
+                const n = c[p + 2];
+                const array = c[p] === 2;
+                if (rec.vals.length !== n) {
+                    k.copyAt = 0;
+                    break;
+                }
+                let fits = true;
+                for (let j = 0; j < n && fits; j++) {
+                    const at = array ? p + 3 + j : p + 4 + 2 * j;
+                    const v = rec.vals[j];
+                    if (!array && rec.keys[j] !== c[at - 1]) fits = false;
+                    else if (v !== c[at] && !(leaf(v) && leaf(c[at]))) fits = false;
+                    else c[at] = v;
+                }
+                if (!fits) {
+                    k.copyAt = 0;
+                    break;
+                }
+            }
+        }
+    }
+
     // Record the game as the point after the current one. Only the tip can
     // be extended: a move made after an undo calls truncate() first.
     capture() {
@@ -569,6 +652,7 @@ export class Snapshots {
         const id = this.lastId + 1;
         const changed = [];
         const parked = [];
+        const patches = [];
         const serial = ++this.serial;
         this.walk((h, parking) => {
             if (h.frozen) return h.frozen.kids;
@@ -588,7 +672,8 @@ export class Snapshots {
                 changed.push(h);
             }
             return rec.kids;
-        }, parked, serial - 1, serial);
+        }, parked, serial - 1, serial, patches);
+        this.patchCopies(patches);
         // Dropped: an object the current point reached and this capture did
         // not. A move can change an object and then let go of it, and an
         // undo that reattaches it must still write it back, so it joins this
