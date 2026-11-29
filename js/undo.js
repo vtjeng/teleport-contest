@@ -331,14 +331,18 @@ export class Snapshots {
     }
 
     // The holders of the objects a record refers to, resolved once per
-    // record: while an object matches its record, a walk follows these.
+    // record: while an object matches its record, a walk follows these. A
+    // frozen object with no object children can never change or lead to one
+    // that can, so no walk needs to visit it (js/display.js shares many).
     kidsOf(rec) {
         if (rec.kind === TYPED) return NO_KIDS;
         let kids = NO_KIDS;
         for (const v of rec.vals) {
             if (v !== null && typeof v === 'object') {
+                const k = this.holderOf(v);
+                if (k.frozen?.kids === NO_KIDS) continue;
                 if (kids === NO_KIDS) kids = [];
-                kids.push(this.holderOf(v));
+                kids.push(k);
             }
         }
         return kids;
