@@ -1211,6 +1211,10 @@ export function ice_descr(x, y, state = game) {
 // canonical function owns the other glyph families and this helper only keeps
 // the context-sensitive terrain descriptions in the pager source owner.
 function lookatOrdinaryTerrain(x, y, glyph, state) {
+    // phase2/extensions/API.md, `api.des.map_description`, "Farlook": a
+    // described square reads as its description, and nothing else is asked.
+    const described = state.level?.mapDescriptions?.[`${x},${y}`]?.text;
+    if (described != null) return described;
     if (glyph_is_trap(glyph)) {
         return trap_description(glyph_to_trap(glyph), x, y, state);
     }
@@ -1324,9 +1328,6 @@ export function lookat(x, y, state = game) {
             : 'unexplored area';
     } else if (glyph_is_cmap(glyph)) {
         buf = lookatOrdinaryTerrain(x, y, glyph, state);
-        // phase2/extensions/API.md, `api.des.map_description`, "Farlook":
-        // a described square reads as its description.
-        buf = state.level?.mapDescriptions?.[`${x},${y}`]?.text ?? buf;
     } else {
         buf = 'unexplored area';
     }
