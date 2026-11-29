@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1195173698,
+      "datetime": "20281129163823",
+      "nethackrc": "OPTIONS=name:Lorcan,role:Monk,race:human,gender:female,align:neutral\nOPTIONS=playmode:debug,!tutorial,symset:DECgraphics,!autopickup,suppress_alert:3.4.3,showexp\nAUTOPICKUP_EXCEPTION=\"[[:upper:]][a-z]+ gold\"\n",
+      "moves": " #levelchange\n16\n      \u001bi\u001bkghk_ \u001b@nllll.l#wizwhere\n   \u001b#overview\n\u001b\u001b\u0007coyote\n#wizcast\n>d2s h l \nki\u001b_o.k\u0007hobgoblin\n#wiztelekinesis\nm.u.\u001b2s_xx,jZa. k\u001620\n\u0006#wizfliplevel\n2\u0006lZalZa._@yykkkk.FllZa.ZalZalllllE-10sE-10sZayE-20s\n n #wizkill\nk.\u001b#wizkill\nl.\u001bj_@Yyyhhhhhh._@hhhh.k#wizcustom\ng \n\u001b\u001bj\u00073 panther\n\u0017wand of death\nzky#wizborn\n \u001b\u001b#wizwhere\n   \u001b#overview\n\u001b\u001b_@hhhh. _@hhhh.k\nk  Ek  kE-5s   n#wizkill\nk.\u001b_@hhhh.i\u001b_@hhhh._@hhhh.oh5s h  h\n5s\nE-10s E-20s E-10s\u001b n#wizkill\nh.\u001bjk_;h  h h E-5s\u001bE-20s   n #wizkill\nh.\u001bGueh  _D.lNlKL_dd._xx._@jjjj.10s_;kk_o._@yykkkk.gkbeh  Hi\u001bL_<.Jk_@uuk;u_@ukkk.lbjkuTblrclLhL_X.hh_@nnn.jj10sbb\u001bb Za.\nE- Vlad was here\n #pray\ny y    b b E-n  Elbereth\nb  n\n#wizkill\nb.\u001b15sLGjHl_;LHi\u001blLHGlh:ngy_x.Gn_d.9u _x,b_x,ll10sjjhh_o.\u0018>>\u001b_@ykkkkk._D.Jteuheeu_@nnnjj._@ulll._@ykk._@nnlll._@ulll._@ulll.Gy_X._>.>_@yyyyyyyk.20shhji\u001bhjhh_@bbbhh;_@kkkk._@jjjj:_@uukk._@bbjj._@ykk.h_@nnj._@uuu:k_@bbbj.15s_@ykkkk.h_@nnjjjjjj._@uuuukk.k_@bbbbjjj._@Kk._>.  nn  n  nE-\u001bElbereth\n   n#wizkill\nn.\u001b_@njj._@bbHhhhhhh.h_@bbbbbHh._@yyykkk._@yhh.Za.Zahh_@hhhh.l_@Lllll._@uuuuk.llli\u001bkll_@bbbbbbJ._@uuuuukk._@bbbbbjj._@uuuuu._>.>n_@jjj:j_@yyykk.hhyhjjj_@yyy,y_@bbbbbbb._@uuuuuuk.jj_@uuuuullll.kkk_@Bbbbhhhh._@Uuulll._@uuuuuuul._@uuuuukk.lZa.lZa._>.ZallZalE- Elbereth\n20s5si\u001bj10s30s10s20s20s30s30s20s30s 20s20s 10s20s  n 13sulu_oo.Gu4lUl_>.> \u00065s_@ukk.llllll",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/pilots-b13-v3-p3-00065/.nethackrc"
+    }
+  ],
+  "comment": "Generated game b13-v3-p3-00065 of tools/synthetic/batches.json entry pilots (family wizcmdx), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because drawn at random from its entry (tools/synthetic/README.md, \"Phase II corpus\")."
+}

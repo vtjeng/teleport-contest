@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 60626046,
+      "datetime": "20260925113000",
+      "nethackrc": "OPTIONS=name:Velawizard-gr,role:Wizard,race:human,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,showexp,time\n",
+      "moves": "\u0017can of grease\nap- -",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/challenges-v6-wizard-grease-hands/.nethackrc"
+    }
+  ],
+  "comment": "Generated game v6-wizard-grease-hands of tools/synthetic/batches.json entry challenges (family challenges), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it added 17 gameplay lines that the fixed sessions, the regression recordings and the games chosen before it do not run (tools/synthetic/README.md, \"Phase II corpus\")."
+}

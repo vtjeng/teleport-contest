@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1880738264,
+      "datetime": "20100531104851",
+      "nethackrc": "OPTIONS=name:Jory,role:Priest,race:elf,gender:female,align:chaotic\nOPTIONS=playmode:debug,!tutorial,symset:DECgraphics,!autopickup,disclose:yi ya yv yg yc yo\nOPTIONS=autounlock:apply-key+kick+untrap+force\nMSGTYPE=stop \"You kill .*\"\nOPTIONS=blind\nOPTIONS=safe_wait\nMSGTYPE=stop \"For what do you wish.*\"\nOPTIONS=hilite_status:hitpoints/<30%/red&blink\nSYMBOLS=S_vwall:\\x7c\nOPTIONS=whatis_menu\n",
+      "moves": " #levelchange\n9\n \n      \u0017blessed +3 studded leather armor\nWk\u00168\n  \n\u0006_ \u001b@NnnLlllll. i\u001b_@nnnnnnnLLlll.l\n  \u0017cursed scroll of punishment\nrl\u0014uu.  \u0017pick-axe\nwm\u001b>\u0007coyote\n2s 2s   n 2s 2s2s\n n 2s  n _@NnLllllll.k  n #polyself\nxorn\n n20s \u0017level teleporter\n\u0017ring of levitation\ndn  \u001b\u0017large box\n do    n_@NnLlllll,b\n\u0007peaceful leocrotta\n#chat\nlF2s2s \u001b. 2s\nhy\n  .\u0017drawbridge\n \u001b n \u0017wand of digging\nzqn zq>\n\u0006ajnGDFEA\nj\u0007marilith\n\u0017scroll of fire\nrr2s  n  2s    n 2s\u001b n  ;@.Hgn _o.i\u001b_o.l#wizfliplevel\n\u001b_o.lojjjjjh_da\u0017klhl\u0007\u0007\u0007\u0007_>.4s\u0017cursed scroll of punishment\nr1 \n\u0017cream pie\ntsn#pray\ny y   \u0017figurine of a kitten\natk20s #pray\ny n \nn  h#polyself\nettin\nh\u0017hole\n\u0017iron chain\n du \u0017egg\ntv>\u001b\u0017egg\ntw> l10s \n \u0017cursed wand of fire\n\u0007gecko\nzx>  ni>\u001b7b6b_@ULL._@ULllllll._@ULllll._@ull.Gl_@ULll._@ULll:_>.>llbU LLGl6lx ll10s  10s\n5s 30s 20s 10s 10s  n  _.10s\n30s   n 15sgllL_oa\nNGnL_>. >lll_@bbHhhh: i>\u001bl20s 20s  n 15s 30s20s  n\nLGlLl5sLLef 10s \n20s  n  10s6s _o\u001b_: 20s \nn 30s #chat\ny_o\na\u001b_>.10s\u001b n l_@lll,10s \n n l_@bbHhhh. \nl12s_o\u001b15sglBo\n15s20s_@yykkkk._@bbHhh.  20s\n n_@nnn. i>\u001b20s20s \u001bn _@uuu.k l10s_@ull.10s  n _@bbHhhh. 20s \n20s  nN20s8l_d\u001bGl2y4b_o\u001b_>. 20s\u001bn_@bbHhhh._@ull.\u001b20s \nn  \u001bn _@nll.    n _@nll.   n\n  \u001b\nn   20s\u001b n      n 8s \n  \nn  _D\u001bb# tip\n_d\u001bGn20sq_@yyyyyyHh. \n  n\n \u001b n  _@nnl,  n  \u001b n _@nnl.\u001b n _@uul.  \u001bn     n \u001b#pray\ny n  n\n   n  _@uul.   n _@nnj.   n\n    n    n _@nnj.\n   n\nj    n  :    n  \u001b n    n\n",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/rare-commands-g00754/.nethackrc"
+    }
+  ],
+  "comment": "Generated game g00754 of tools/synthetic/batches.json entry rare-commands (family rcopts), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it added 61 gameplay lines that the fixed sessions, the regression recordings and the games chosen before it do not run (tools/synthetic/README.md, \"Phase II corpus\")."
+}

@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 2088046159,
+      "datetime": "20230120005430",
+      "nethackrc": "OPTIONS=name:Ulric,role:Ranger,race:human,gender:female,align:chaotic\nOPTIONS=playmode:debug,!tutorial,symset:DECgraphics,showexp,pushweapon,mention_decor,!verbose,msg_window:reversed,autodescribe\n",
+      "moves": " \u0017blessed +3 elven mithril-coat\nWg\u00161\n\u0006i\u001b_ \u001b@nnl.jai\u001bWg7jlwalj_o.jaBi\u001b_x.l_@ull:hb#force\n5s_xxx,kl_d._xxx.30snNnj_@nnnlll.h_xxx,j\u0017throne\nDA\n#polyself\nelf\n#sit\n 4\n#sit\n 4\n#sit\n ny#sit\n#sit\n#sit\n#sit\n#sit\n#sit\n#polyself\nranger\nGlwcyJdfjGj8ygjj30sk k\u001bk 20s\u0017potion of water\nPi\u0017potion of blindness\ntj< 1si\u001bukj  k_.kpub#sit\nuDA\n#polyself\ngnome\n #pray\ny n20s10s20s20s20s20s 20s20s20s10s 10s20s10s10s20s20s20s 10s20s20s20s10s20s20s20s10s10s10s20s20s 20s10s 10s   \u0017potion of restore ability\ntk<  junk\nee1s#polyself\nranger\ni\u001bb  : #sit\n#sit\nk\u0017low boots\nWl\u0017trapped bear trap\nj  k1sT1sjjjjjjhjjjJ2lljlhlk4lljljl l\u0017low boots\nWm\u0017trapped bear trap\nh1sT1shi\u001b13s#name\nfQH\u001bGb  kJx N_D.lhj\u0017100 gold pieces\nQ5$\u001b\\ 5uuyyu\u0017sink\nb\u0017boomerang\ntnu1s,uUllkH_d.b ukkhwbj _@bbbbbbhhh.qyki\u001bqynnE- Elbereth\n10s5s20s  10s20s10s10s7si\u001b: _ddd.lFlll  n#wizkill\nl.\u001b\u001b:L_dd.k_dd.4b_x._oo.b_x.h30s_X._X.bl30sbbbWln_xx.10sl_X.LyHl5s_x.lqi_@ykk.Lj_@bbbbbbbjjj.",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/coverage-directed-commands-g17-01462/.nethackrc"
+    }
+  ],
+  "comment": "Generated game g17-01462 of tools/synthetic/batches.json entry coverage-directed-commands (family applyz), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it added 70 gameplay lines that the fixed sessions, the regression recordings and the games chosen before it do not run (tools/synthetic/README.md, \"Phase II corpus\")."
+}

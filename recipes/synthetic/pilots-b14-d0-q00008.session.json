@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1977686572,
+      "datetime": "20130215130936",
+      "nethackrc": "OPTIONS=name:Isolde,role:Caveman,race:human,gender:female,align:lawful\nOPTIONS=playmode:debug,!tutorial,suppress_alert:3.4.3,time,disclose:+i +a -v -g -c -o,lootabc,autodig,!sounds,menu_headings:inverse,menuinvertmode:2,menucolors\nMENUCOLOR=\"(weapon in hand)\"=magenta&inverse\nMENUCOLOR=\"spellbook\"=brown\nMENUCOLOR=\" cursed \"=red&bold\nMENUCOLOR=\"[[:alpha:][:punct:]]+$\"=cyan&underline\n",
+      "moves": " #levelchange\n16\n     \n\n  \u001b\u001617\n\u0006i\u001b20s_ \u001b@nnjjj._X._x,_oo.hub5s#force\n\u0016?\ng   \u001b\u0006\u0006\u0017wall\n\u0017broken door\nk\u0017wand of locking\nzfj hL_dd.\u0017magic trap\n#sit\n #sit\n#sit\n#sit\n#sit\n#sit\n#sit\n#sit\n #sit\n 20s  n  #sit\n #sit\nbqGu GlE-\nElbereth\n  \n n#wizkill\nh.\u001b#wizkill\nl.\u001b#wizkill\nu.\u001bh\u0017wall\n\u0017broken door\nh\u0017wand of locking\nzgl hFhh h h h h h20si\u001bol12s#force\n#wizintrinsic\n>>50k\n #wizintrinsic\n>100i\n \u0017sack\ndh\u0017scroll of fire\ndi\u0017potion of oil\ndj\u0017spellbook of light\ndk\u0017lava\n\n \u0017beartrap\nal\u0017skeleton key\nam.2solololol5s9holLl20sHHy  \u0006b\u0017magic portal\nn\n25sy 1sj\nLh b b Ef\nx\nE-y \u001b10s Ean  Elbereth\n 10s10s20s \u001b10s \u0006kFukukukkkkuqFkuuukukkkkunukkukukkuulkquukkkykuuuFu",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/pilots-b14-d0-q00008/.nethackrc"
+    }
+  ],
+  "comment": "Generated game b14-d0-q00008 of tools/synthetic/batches.json entry pilots (family trapx), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it added 94 gameplay lines that the fixed sessions, the regression recordings and the games chosen before it do not run (tools/synthetic/README.md, \"Phase II corpus\")."
+}

@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1331306188,
+      "datetime": "20280504031108",
+      "nethackrc": "OPTIONS=name:Delphine,role:Monk,race:human,gender:male,align:lawful\nOPTIONS=playmode:debug,!tutorial,!legacy,symset:DECgraphics,!autopickup,suppress_alert:3.4.3,time,color,lootabc,autodig,menucolors\nSYMBOLS=S_foo:x\nMENUCOLOR=\" uncursed \"=yellow\nMENUCOLOR=\"(being worn)\"=cyan&underline\nMENUCOLOR=\" blessed \"=green\n",
+      "moves": "\n#levelchange\n9\n \u001b\u0017blessed +2 plate mail\nWki\u001bol_ \u001bxx._@bbh._D.n_,Nqdrc _@bbbbbhhh.l#optionsfull\n>>>>>>l\n10\n\\\u001blhb_x,j\u0007cobra\n\u0017scroll of taming\nrl FjFj2sk\u0007werejackal\nFj 2s2s2s2s2s  jbqdjk#polyself\nhill giant\n\u0017hole\n\u0017crystal ball\ndm \u001b\u0017heavy iron ball\n dn\u001b\u0017crystal ball\ndo \u001b\u0017large box\ndp  DA\n\u0007titan\nFjFj \nFj  E-\nElbereth\nFjFjFj Fj  \u001bi\u001b#enhance\ny\u001bu\n  \n  E-\u0007tame kitten\n\u0007tame little dog\n\u0007jackal\n#wizlevelport\n\u001b4s  E-10s  E-k E-10s  n    #wizkill\nj.\u001b\u0017ice\nj \u0017frost horn\naq \u0007black pudding\n\u0007black pudding\nFjFkFk FkE- Elbereth\nFk FkE-n \nVlad was here\n  n#wizkill\nk.\u001b2s2s15s#polyself\nxorn\n\u0017wand of digging\nzru\u0017ring of protection\nPsrN\u0007tame kitten\nh\u00172 apples\n\u001b\u0017dagger\nDA\n\u0017ring mail\n Wu;o.b#polyself\nwolf\n:\u0007tame kitten\nhE#chat\nhjkjkkkjkkkkj7s5sk#force\nj30s _o.kjkghjkjkkkjkj_o.jkji\u001bgkkkhkkkjkkkjkkkkkkjkujjkjjkkkjjkkjjBGkkkkjKj15sji\u001b_<.kkkkkjak10skjkyjkKkjky:4jkjkk13sk4kjkGkjk",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/rare-commands-g00705/.nethackrc"
+    }
+  ],
+  "comment": "Generated game g00705 of tools/synthetic/batches.json entry rare-commands (family rcerrors), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it added 78 gameplay lines that the fixed sessions, the regression recordings and the games chosen before it do not run (tools/synthetic/README.md, \"Phase II corpus\")."
+}

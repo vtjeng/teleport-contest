@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 369270170,
+      "datetime": "20240813194725",
+      "nethackrc": "OPTIONS=name:Maren,role:Wizard,race:human,gender:female,align:chaotic\nOPTIONS=playmode:debug,!tutorial,symset:DECgraphics,!autopickup,suppress_alert:3.4.3,color,msg_window:single\n",
+      "moves": "\u001b#levelchange\n10\n\u001b\u00165\n\u0006\u00069yi\u001b4h8j3kjb_ \u001bx.Ec Elbereth\nj_@uuuLLL.jj Zak ljj_@nLLll._@uuuuuuull._@uuuuuuull.j\u0007tame kitten\n\u0017leash\naoukn_>.>j_@Kk._@yykkkkkk,j\u00073 gecko\nFy FbFj\u00072 acid blob\nFh Fb\nFj\u00071 giant rat\nFj\n Fu FuE- ad aerarium\nm#vanquished\nn \u001b#vanquished\n \u001b_@yykkkkkkk.i\u001b30s   Zahkjj5sb\u00177 daggers\n\u00175 darts\n#adjust\naA#adjust\n*j\n#adjust\na nA#adjust\n2a cqi>\u001b13s ykbuubjkhlbuljl20s 20s\u001bm\u0014\nj.\u001b.1sj_@bbbbHhhh.l8k_x.ri mqg ju_@yyyHHHh,\u0017unicorn horn\ni>r\nR\u001b\u001b\u001b_@yyyyyHHhhhhh.u\u00071 kobold\nFu2s2s\u00073 giant rat\nFb\nFk Fb\n\u00072 jackal\nFk FuFum#vanquished\nc \u001b#vanquished\n \u001buui>\u001b_@yyyyHHhhhhhhh.u\u0017hole\n1s>\u00062s8yZalghu\u0017leash\nio\nT\u001b\u001b_@nnll.j_ddd.hGyYlH5s:_@bbbbbbbHhhhhh. _@BHh,l_@Bhhh._@hhh.qy #dip\nsyqy nn_@uukk.Zakk_@U.j_@uuuull.qy y#sit\nYBli>\u001bKuK_xx,h_xxx.jPel _xxx._X,2jbj_xx._x.x jGjkzq.k9kj_xxx,kjj6jk#dip\nhf kj_xxx.k9krk ny_@jjjjjj:ZbZall\nlllhhi>\u001b20s#terrain\n\n._@lll.l  ",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/coverage-directed-early-g00173/.nethackrc"
+    }
+  ],
+  "comment": "Generated game g00173 of tools/synthetic/batches.json entry coverage-directed-early (family cmdx), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it added 165 gameplay lines that the fixed sessions, the regression recordings and the games chosen before it do not run (tools/synthetic/README.md, \"Phase II corpus\")."
+}

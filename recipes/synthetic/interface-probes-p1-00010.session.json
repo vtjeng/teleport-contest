@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1887515292,
+      "datetime": "20071001092929",
+      "nethackrc": "OPTIONS=name:Elric,role:Healer,race:human,gender:female,align:neutral\nOPTIONS=!tutorial,autopickup,pickup_types:$?=([,autoquiver,suppress_alert:3.4.3,silent,menustyle:traditional,msg_window:full,time,!color,pile_limit:0,menu_objsyms:both\nOPTIONS=roguesymset:RogueEpyx\nOPTIONS=versinfo:1\nOPTIONS=symset:plain\nOPTIONS=safe_wait\nOPTIONS=msg_window:x\nOPTIONS=fontxyz:1\nMENUCOLOR=\"foo\"=4\nOPTIONS=!disclose:+i\nOPTIONS=paranoid_confirmation:none\nOPTIONS=prayconfirm\nOPTIONS=playmode:bogus\nOPTIONS=catname:none\nBIND=,:search\nOPTIONS=autounlock:-untrap\nSYMBOLS=S_vwall:\\xb3\n",
+      "moves": "\n i\u001bn10sj_\n\u001b@yhhhhhh. nîmmoKjoy.jjojojl\\ l\u0012cllujk6bu7buu30s15s#terrain\nc .10sbO>\u001b1sb#an\u0015conduct\n\u001bUlhjjghhi\u001b_@uull;ol_@bbbbbhh._oo.15sl_x._xx.yKoh_x.\u0012+><\u001b#optionsfull\n>>>>>n\na 1s_@ukk.hO>\u001b1skO>\u001b1sO>>|<\u001bO>n\n^>> 1s_@bhhhh;\u000f\u001b_:_xxx.h#optionsfull\n>>>>>>o\nja>>> \u001b\u001b\u001b>\u001b1sbblkkyj\u0010 \u0010\u001b\u0010 \u0010 \u0010 \u001bi\u001bhlulbO\u0002?<<\u001b5s10snljhk_dd.l_x.Kllllglcjnyh\u0018>^\u001bl\u0012l20spnLlh_x,hh_x.#terrain\n\u001bi\u001blk\u0004\u001b\u0004\u001bjljlj5syîdbthe\nnll_@yyy.yO>>>>c\n\f\u001b1shukj#herecmdmenu\n>|>>\u001bu#achievements\nkkjj#terrain\n\u001b_o.b",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/interface-probes-p1-00010/.nethackrc"
+    }
+  ],
+  "comment": "Generated game p1-00010 of tools/synthetic/batches.json entry interface-probes (family rc24), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it added 55 gameplay lines that the fixed sessions, the regression recordings and the games chosen before it do not run (tools/synthetic/README.md, \"Phase II corpus\")."
+}

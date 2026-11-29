@@ -1,0 +1,22 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1728207183,
+      "datetime": "20210208043355",
+      "nethackrc": "OPTIONS=name:Hurin,role:Tourist,race:human,gender:female,align:neutral\nOPTIONS=playmode:debug,!tutorial,!legacy,!autopickup,suppress_alert:3.4.3,disclose:yi ya yv yg yc yo\n",
+      "moves": "#levelchange\n27\n    \n      \n\n \n  \n        \u0017fixed The Longbow of Diana\n \u0017blessed +4 Frost Brand\nwm#invoke\nm\u001b\u001b\u001b \u0017The Staff of Aesculapius\n\u001bwn #invoke\nn\n\u0017The Eyes of the Overworld\n Po  #invoke\no \n\u0017egg\n\n\u0017dragon scale mail\n\u0017loadstone\n \u0017blessed figurine\n\u0017lizard corpse\n\u0017clove of garlic\n\u0007water troll\nE-\nElbereth\nE-n  Elbereth\n b  y   hEa Elbereth\n y    qh  E- Elbereth\n10sFl  \n l    nFl    Fl   #invoke\nm  E- Elbereth\n  \u0007xorn\nFhFh  E-n  Elbereth\n20s   yqn",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/bot-late-game-g02776/.nethackrc"
+    },
+    {
+      "seed": 2008183322,
+      "datetime": "20210210214742",
+      "nethackrc": "OPTIONS=name:Hurin,role:Tourist,race:human,gender:female,align:neutral\nOPTIONS=playmode:debug,!tutorial,!legacy,!autopickup,suppress_alert:3.4.3,disclose:yi ya yv yg yc yo\n",
+      "moves": "#levelchange\n27\n             \u001b\u0017fixed The Longbow of Diana\n \u0017blessed +5 Frost Brand\nwm#invoke\nm \u001b\u001b\u0017The Staff of Aesculapius\n wn #invoke\nn \u0017The Eyes of the Overworld\n Po #invoke\no \u001b\u0017egg\n\u0017dragon scale mail\n\u0017loadstone\n \u0017blessed figurine\n\u0017lizard corpse\n\u0017clove of garlic\n\u0007water troll\nE-Fb  Fb   n Fb  Fb    nFb\nFb Fb  E-20s  n Fb Fb  b#invoke\nmwn\u0007xorn\nFy  Fy Fy  Fy     Fy  Fy\n E-#invoke\nn \u001b n  \u0007demon\nFh Fh  y\n      Fy   E-Fy bhy #invoke\no\n\n  \nn   y \u001bE-10s  n\u001by  y  \n E-20s \nn\ny  Fy  \u001b#pray\ny n\u001bn   y i>\u001b#invoke\nmh  h \nh \u001bh   h \u001bh  \u001bh  h  h    h \u001bh \nh  \n h\n h  h \n  \u001brh\n.\u001bU    L           E-5s 5s  10s       E-10s   qg\u001bFh  \n  20s    E-20s   E-20s\n  j u   20s       n j  u\u001bWiU  5sl,10s\u0018\u001bgueui>\u001b5s h  h   h Ea Elbereth\n20s\n 14s _@YHHHHHhhhhhh.k   \n  j_@yyyyyHHHHHhhh.h  h h h  E-10s E-20s\n n h  h _@yyyHHHHhhhhhh.h l_@yyyHHHHhhhhhh.#sit\nqy\u001bn",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/bot-late-game-g02776/.nethackrc"
+    }
+  ],
+  "comment": "Generated game g02776 of tools/synthetic/batches.json entry bot-late-game (family artifacts), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it added 70 gameplay lines that the fixed sessions, the regression recordings and the games chosen before it do not run (tools/synthetic/README.md, \"Phase II corpus\")."
+}

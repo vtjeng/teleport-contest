@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1033137857,
+      "datetime": "20020820121256",
+      "nethackrc": "OPTIONS=name:Thea,role:Wizard,race:elf,gender:male,align:chaotic\nOPTIONS=playmode:debug,!tutorial,statushilites:0,showexp,time,hilite_pile,standout,suppress_alert:3.4.3,autopickup,pickup_types:$/%(*),menustyle:traditional,!color,pettype:none,fruit:mango,disclose:+i +a +v +g +c +o,autodescribe,autodig,pile_limit:1,menu_headings:inverse,autounlock:apply-key+kick,menucolors,mention_decor\nMENUCOLOR=\"(weapon in hand)\"=magenta&inverse\nMENUCOLOR=\" blessed \"=green\nMENUCOLOR=\" cursed \"=red&bold\nMENUCOLOR=\" uncursed \"=yellow\n",
+      "moves": "\n#levelchange\n9\n  \n \n  \n\u001614\n\u0006\u0006Zahhh_ \u001b@bjjjjj._xxx.i\u001bgjjzcu:_@uuuuuukkk.qnh.#dip\nnnfqn\u001bqy_@bbbbhh.   Zb yZb E- Elbereth\n   n #wizkill\nu.\u001b#wizkill\ny.\u001bl\u0017mirror\n\u0007gnome lord\napyapyFyZbZbZayyyy H H_ddd. H10sh\u0017stethoscope\n#wizintrinsic\n32m\n #wizintrinsic\n25q\n\n#wizintrinsic\n32g\n #wizintrinsic\n>24s\n aq. 1saq<H Gn10si>\u001bQanLri  n_dd.l_X.u\u0007jackal\n\u0017saddle\nllrl y 6b 5lj30s#untrap\nky\u0017Book of the Dead\n\u0017Sting\n`u \u001bm`s\n\u001b#untrap\nlu_d.J_o.5sk#wizintrinsic\n>>1000i\n \u0007lichen\nssssssssss#jump\njl.i>\u001b_@hhhh.hhyh15sh_@bbhh.hh_x.k\u0017mirror\n\u0007amorous demon\nauj au n\u001bKjjZb\u001bZb  h5h20si>\u001b10shol_@hhh;hkku uZbk  nzcuux n nnnnnnnnnnnnynrs  Gn20s5sGukJ5k_o.W\u001b9j_,.j_@bbbbjjjj.>     ,i>\u001b_xxx,J7k:_X.kgklLgl_X.,h_xx._<.<\n\u0006u_x._@UuuuLLLLLLll.u 30s_@uuuuuuuLLLLLLlllll.k .qy20s#dip\nmyqyqy nyn,brj a\u001bX\u001bP\u001bX\u001bm\u001bm\u001ba  \n:_@bbbbh.5s20s10sbbE-n  Elbereth\n20s 5s20s  10s5s 20s 20s   \u001bi>\u001b30s#pray\ny\u001bn  n    \u001b#wizkill\nk.\u001b#wizkill\nh.\u001b10s  \n  yhZbE-n  x\n  n #wizkill\ny.\u001b#wizkill\nh.\u001b#wizkill\nb.\u001b15sH h_o.#untrap\ny: Bh_@hhhhh.hh    \n  \u0004nHGhy y30s_oo._@lll._X.n#force\n_:hJ      l8lghGn cl_dd.jji\u001bjO\njjjHZbhh#force\n8l_xx.Jj8l#force\nh_oo.JGy_X.#chat\nuJ_xxx.Ciq\u001b_oo._xxx,_o._o._X.#sit\n7yjj_x.5h10sujy_dd.kGkjj  j E- Elbereth\n j  n\n#wizkill\nj.\u001bi\u001bj j7k  _@yyyyyhh._.:lNGh_ddd.12sf $ yy10s10sGk10snJ  zcbNGhNYb10sgh_D.    \u001bE- Vlad was here\n\n  n  #wizkill\nj.\u001b10s 10s\n    nqfzch     \n n _@yyyyyhhh.jK",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/coverage-directed-early-g00774/.nethackrc"
+    }
+  ],
+  "comment": "Generated game g00774 of tools/synthetic/batches.json entry coverage-directed-early (family toolx), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it added 139 gameplay lines that the fixed sessions, the regression recordings and the games chosen before it do not run (tools/synthetic/README.md, \"Phase II corpus\")."
+}

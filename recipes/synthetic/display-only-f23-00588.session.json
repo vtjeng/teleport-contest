@@ -1,0 +1,22 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 158956153,
+      "datetime": "20030629113448",
+      "nethackrc": "OPTIONS=name:Petra,role:Barbarian,race:human,gender:female,align:neutral\nOPTIONS=!tutorial,!legacy,number_pad:1,autopickup,pickup_types:+),fruit:slime mold,menustyle:traditional,msg_window:full,msghistory:200,showexp,symset:DECgraphics,color,menu_headings:inverse,perm_invent,!menu_overlay,autodescribe,showrace,!verbose\nMSGTYPE=stop \"Things that are here:\"\nMSGTYPE=stop \"Welcome to .*\"\nMSGTYPE=hide \"You swap places .*\"\n",
+      "moves": "\u001b8i\u001b1n99s446$4991iö>b\u001b99_ \u001bo.9\"7i\u001b8I_819n5s3=7i\u001b8886(8n5s1IX2n5s_xxx.2776W*\u001b\u001b88974\nI+7 83IP98428?\u001b3i<|>>\f\n842+2_x.41O>p\nn1si\u001b6y322id\u001b2i>^ 8IU>^>>\u001b21_xx,i>|^\u001b\"4IXi\u001b44n10s66+44|n56s656=6i\u001b999_xx.3I$432838IU|<\u001b_ddd.2i<^\nO>l\nn1s288n5s2n10s8i|\u0001^\u001b7ny86i<b>>\u001b8194268167E*\u001b\u001bi\u001bSy",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/display-only-f23-00588/.nethackrc"
+    },
+    {
+      "seed": 1395601822,
+      "datetime": "20030630142550",
+      "nethackrc": "OPTIONS=name:Petra,role:Barbarian,race:human,gender:female,align:neutral\nOPTIONS=!tutorial,!legacy,number_pad:1,autopickup,pickup_types:+),fruit:slime mold,menustyle:combination,msg_window:reversed,statuslines:2,showexp,time,symset:DECgraphics,color,implicit_uncursed,standout,autodescribe,lit_corridor,statushilites:5\nOPTIONS=hilite_status:hitpoints/100%/gray&normal\nOPTIONS=hilite_status:hitpoints/<66%/yellow&normal\nOPTIONS=hilite_status:gold/>99/yellow&bold\n",
+      "moves": " \u0010 \u0010 i\u001b22i\u001bn10s_x,2R*\u001b\u001b882222I+2288#overview\n\u001b82#version\n \nICs:\u0004\u001bV c6n20s8$G228G28IB+222452+88||_xxx.n62s",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/display-only-f23-00588/.nethackrc"
+    }
+  ],
+  "comment": "Generated game f23-00588 of tools/synthetic/batches.json entry display-only (family inv23), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it added 59 gameplay lines that the fixed sessions, the regression recordings and the games chosen before it do not run (tools/synthetic/README.md, \"Phase II corpus\")."
+}

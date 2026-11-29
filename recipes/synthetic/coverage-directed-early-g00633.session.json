@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1274667883,
+      "datetime": "20080619045721",
+      "nethackrc": "OPTIONS=name:Jory,role:Ranger,race:human,gender:female,align:neutral\nOPTIONS=playmode:debug,!tutorial,symset:DECgraphics,!autopickup,suppress_alert:3.4.3,autodescribe,!safe_wait,showdamage,!bones,pile_limit:10,sortdiscoveries:s,menucolors\nMENUCOLOR=\" blessed \"=green\nMENUCOLOR=\"(weapon in hand)\"=magenta&inverse\nMENUCOLOR=\"spellbook\"=brown\n",
+      "moves": "  #levelchange\n15\n   \n  \n       \u001620\n\u0006i\u001b6u_\n\u001bxxx.Lh_@uLLLL:b#wizintrinsic\n50h\n \u0017statue of a newt\ndg\u0017wand of polymorph\nzh>ll _@nnLLlllllll._@nnnLll:_@nnnLll.h\u0007gremlin\n\u0017wand of lightning (0:1)\naiy\u001bh  h  l\u0017+3 ring of adornment\nPjrE- Elbereth\n\u001bE-n  Vlad was here\n   E-y \n\u0017+3 ring of gain strength\nPk   E-y \n\u0017+2 helm of brilliance\nWl \n\u0017troll corpse\n \u0017wand of cancellation\nzn.   n    #wizkill\nh.\u001b_@nnnLll._@nnnLll;_@nnnLll.\u0007newt\n\u0017wand of digging\naoy\u001bjFj jE- Elbereth\nE-y \u001b10s #pray\ny n  n   #wizkill\nj.\u001b\u001bl\u0017+3 ring of gain constitution\nPp\u0017+3 ring of increase damage\nPq\u0017+2 helm of brilliance\nWr\u0017troll corpse\n\u0017wand of cancellation\nzt.Hnnnnyl\u0007jackal\n\u0017wand of light\nauy   i\u001batnnnnnnnyy_@ykkkk._@yhhhhhhh.qy_;_@hhhh._;hH_@bbh.HjjnGhlWrbb_x.9hjbH_x._X.LHglh4h\u0010H_xx._@lll._o._D._@hhhh._xxx.l_xxx,_@hhh.y10sw-_xx.kem fj_x.i\u001b_xxx.Jklh,b:_X._d.okHk_xxx.Pq5kK_xx.Rkl_o.b  \n   \n   \n       k\u001bb   y \n   h      _<. \nn    #wizkill\nh.\u001b#wizkill\nb.\u001b#wizkill\nu.\u001bFy   b      Ep Elbereth\n  \n20s  E-y \n5s    E-n  Elbereth\n Et  Elbereth\n     n#wizkill\nj.\u001b#wizkill\nk.\u001b#wizkill\nh.\u001bFb \nb \nu \n  Fb    y\n\n  \nu       E-n\n Elbereth\n   20s   \n   20s \n    20s    \n10s\u001b5s 10s  5s10s  5shU3l E- Elbereth\n l  E-n\n Elbereth\n Et \nElbereth\n E-y \u001b10sE-y\u001b\u001b20s E-n  Elbereth\nE-n \nElbereth\n20s   n #wizkill\nl.\u001bh  h   Fl\n   \ny      n #wizkill\ny.\u001b#wizkill\nl.\u001b#wizkill\nb.\u001b",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/coverage-directed-early-g00633/.nethackrc"
+    }
+  ],
+  "comment": "Generated game g00633 of tools/synthetic/batches.json entry coverage-directed-early (family wandx), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it added 110 gameplay lines that the fixed sessions, the regression recordings and the games chosen before it do not run (tools/synthetic/README.md, \"Phase II corpus\")."
+}

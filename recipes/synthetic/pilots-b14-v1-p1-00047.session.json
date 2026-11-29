@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 421098639,
+      "datetime": "20070511163230",
+      "nethackrc": "OPTIONS=name:Jory,role:Rogue,race:human,gender:female,align:chaotic\nOPTIONS=playmode:debug,!tutorial,!legacy,showexp,hitpointbar,rest_on_space,lit_corridor,mention_decor,!sparkle,statuslines:3,!autopickup,menustyle:partial,dogname:Fido,boulder:`\n",
+      "moves": "#levelchange\n10\n   \n     \u0017blessed +3 studded leather armor\nWg\u001619\n\u0006\u0006_ \u001b@nnj.i\u001bl_@nnnLlll._@nnnnnjjj.h_@nnnnnnjj:_@nnnnnjjj.h#wizloadlua\nArc-strt\n\u000f\u001b\u001b3s_@nnnnnnjj,lhu E- Elbereth\n  k#wizloadlua\nminetn-5\n#terrain\nb\u001b#wizloadlua\nbigrm-11\n2sE- Elbereth\n2s10s E-n  Elbereth\n Eb  Elbereth\n   E-   n    #wizkill\nb.\u001b_@nnnnnJ._@nnnnnnjjjjjj.   n Fy n n\nE- Elbereth\n E-n \nElbereth\n\n#wizloadlua\nnhcore\n\u0006\n #wizloaddes\nCav-goal\n\n  20s30s20s llFllly20shhhhhhhi\u001by10s3b2b5sbbBhhz#chat\ny_oo.y       n #wizkill\ny.  \u001b_X.Ki\u001b_dd.x _@nJjjjjj._,_xxx.#name\nm\u001b_oo.u#wizloadlua\nastral\n  \n_>.#wizloadlua\nbaalz\n_> \n \n  .4n_@njjjjjjj.Fy    \u001by    \n    n #wizkill\nu.\u001b#wizkill\nk.\u001b#wizkill\ny.  \u001bb  y   \n  E- Elbereth\n  \n n   #wizkill\nu.\u001b#wizkill\ny.\u001b#wizkill\nj.\u001bl#wizloadlua\nhellfill\n<#wizloadlua\ndat/oracle\n  \u0006#terrain\nd\u001b10s    \n \u001b    Fk    \n  u     \u001bE5s n \u001b#wizkill\nb.\u001b#wizkill\nk.\u001b#wizkill\nu.\u001b13s     _o. \n      Fy   \u001bY\n\n        Fj   \u001b       n  #wizkill\nj.\u001b#wizkill\nk.\u001b#wizkill\nn.\u001bi\u001b_@uuuuLLllll, \u001bk       j         Fk      k  j  \nn   \u001b#wizkill\nj.\u001b#wizkill\nk.\u001bj  \u001bn   E- ad aerarium\n   E-n  Elbereth\n \nn  \n\u001b#wizkill\nj.\u001b#wizkill\nn.\u001b",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/pilots-b14-v1-p1-00047/.nethackrc"
+    }
+  ],
+  "comment": "Generated game b14-v1-p1-00047 of tools/synthetic/batches.json entry pilots (family luaprog), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it added 39 gameplay lines that the fixed sessions, the regression recordings and the games chosen before it do not run (tools/synthetic/README.md, \"Phase II corpus\")."
+}

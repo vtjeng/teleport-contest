@@ -1,0 +1,22 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1342337243,
+      "datetime": "20120716192445",
+      "nethackrc": "OPTIONS=name:Ilse,role:Monk,race:human,gender:male,align:chaotic\nOPTIONS=!tutorial,!legacy,!autopickup,pushweapon,silent,menustyle:combination,msg_window:reversed,msghistory:200,time,symset:DECgraphics,mention_walls,force_invmenu,whatis_coord:compass,statushilites:0\nOPTIONS=use_darkgray\nOPTIONS=autounlock:untrap+apply-key+kick\nOPTIONS=runmode:nosuch\nOPTIONS=scores:frog\nOPTIONS=use_inverse\nOPTIONS=menu_first_page:^\nOPTIONS=petattr:dim\nOPTIONS=perminv_mode:gold\nOPTIONS=menuinvertmode:0\nOPTIONS=symset:plain\nOPTIONS=IBMgraphics\nBIND=x:search,y:bogus\nOPTIONS=menu_objsyms:9\nMENUCOLOR=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx=red\nOPTIONS=menucolors\nOPTIONS=menu_objsyms:9\nOPTIONS=warnings:0123456\nOPTIONS=roguesymset:RogueEpyx\nOPTIONS=roguesymset:RogueEpyx\nOPTIONS=hilite_status:characteristics/up/green/down/red\nOPTIONS=hilite_status:hunger/Satiated/green\nOPTIONS=hilite_status:Strength/>=18/bright-cyan\nOPTIONS=hilite_status:condition/blind/white&inverse\nOPTIONS=hilite_status:experience/up/bright-green\nOPTIONS=hilite_status:title/always/bright-blue\nBIND=I:optionsfull\nBIND=K:herecmdmenu\n",
+      "moves": "\ni\u001bu,_ \u001bx.y6lyhohyhjjj_o.uKfy \n\u0012_@yyk.l& <kdd\u0018<\nyyhnd\u001b\u001b#call\nibthüße\nkkyjuyuO>n\n^|\n1sjyi\u001b?b          hh_xxx.I<^<\nbu_@bbhhhh.kjkkkrckkl_@UuL:_@Uuuuk.\u0012hO>\u001b1s_@Uuuuu:h#call\nnakFido\u001bFido\n_@Uuuuu;bI\u001b#optionsfull\n.||\\\u001b_@Uuuuuk.k_@Uuuu._@Uuuuk.\u0018\u000e>^>\u001b#herecmdmenu\n><>>\u001by#known\n  _@nll.yA\u001b_@nlll.\u0012i\u001b_@ull.y#optionsfull\n>>>>>>o\non<=5\nif\n |>|\u001bg\n\u001b1sy#optionsfull\n>>>>>n\na 1skk#optionsfull\n>>e\n\u001b1s_@bhh.O>\u001b1s_@yykkkkkk:_X.Sy",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/interface-probes-p3-00040/.nethackrc"
+    },
+    {
+      "seed": 1468912974,
+      "datetime": "20120719112336",
+      "nethackrc": "OPTIONS=name:Ilse,role:Monk,race:human,gender:male,align:chaotic\nOPTIONS=!tutorial,!legacy,!autopickup,pushweapon,silent,menustyle:combination,msg_window:reversed,msghistory:200,time,symset:DECgraphics,mention_walls,force_invmenu,whatis_coord:compass,statushilites:0\nOPTIONS=use_darkgray\nOPTIONS=autounlock:untrap+apply-key+kick\nOPTIONS=runmode:nosuch\nOPTIONS=scores:frog\nOPTIONS=use_inverse\nOPTIONS=menu_first_page:^\nOPTIONS=petattr:dim\nOPTIONS=perminv_mode:gold\nOPTIONS=menuinvertmode:0\nOPTIONS=symset:plain\nOPTIONS=IBMgraphics\nBIND=x:search,y:bogus\nOPTIONS=menu_objsyms:9\nMENUCOLOR=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx=red\nOPTIONS=menucolors\nOPTIONS=menu_objsyms:9\nOPTIONS=warnings:0123456\nOPTIONS=roguesymset:RogueEpyx\nOPTIONS=roguesymset:RogueEpyx\nOPTIONS=hilite_status:characteristics/up/green/down/red\nOPTIONS=hilite_status:hunger/Satiated/green\nOPTIONS=hilite_status:Strength/>=18/bright-cyan\nOPTIONS=hilite_status:condition/blind/white&inverse\nOPTIONS=hilite_status:experience/up/bright-green\nOPTIONS=hilite_status:title/always/bright-blue\nBIND=I:optionsfull\nBIND=K:herecmdmenu\n",
+      "moves": "\n \u0010   \u001b:i\u001bohohjO>n\n\u0015|\u001b1sj\u001bk nk_xx._@uLlllllll: b#optionsfull\n>>>a\n1sh\u0012_@Uuuuuu.yk_@Uuull.#terrain\n\u001b_@Uuuuk.yk?l jlby#attributes\n>\u001bk#optionsfull\n>>>>f\n\\b\n1s\u0012_@Uuulll.y#spells\nlnk#optionsfull\n>>>>>>\u001bhj_@Uuuuk.yq*\u001bb\u001buj_@Uuuuu.O>\u001b1skbni\u001by$ujk_@yyk.ji<|>\u001byhknll j#known\n\n \n\u0018×^^\u001bnö  j#optionsfull\n>>>>>>o\na\nc|\u001b\u001b1skGyjjh_D.\u0012",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/interface-probes-p3-00040/.nethackrc"
+    }
+  ],
+  "comment": "Generated game p3-00040 of tools/synthetic/batches.json entry interface-probes (family rc24), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it added 143 gameplay lines that the fixed sessions, the regression recordings and the games chosen before it do not run (tools/synthetic/README.md, \"Phase II corpus\")."
+}

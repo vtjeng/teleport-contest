@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1990803050,
+      "datetime": "20210804223339",
+      "nethackrc": "OPTIONS=name:Lorcan,role:Wizard,race:human,gender:male,align:chaotic\nOPTIONS=playmode:debug,!tutorial,statushilites:1,showexp,hitpointbar,symset:DECgraphics,lit_corridor,standout,sortloot:none,!autopickup,runmode:crawl,color,autodescribe,showscore,menu_objsyms,verbose,menu_headings:underline,sortdiscoveries:o,menuinvertmode:0,menucolors\nOPTIONS=hilite_status:gold/up/yellow/down/brown\nOPTIONS=hilite_status:experience-level/up/green\nOPTIONS=hilite_status:characteristics/up/green/down/red\nOPTIONS=hilite_status:wisdom/down/red/up/green\nOPTIONS=hilite_status:hitpoints/<50%/orange&normal\nMENUCOLOR=\" blessed \"=green\nMENUCOLOR=\"spellbook\"=brown\nAUTOPICKUP_EXCEPTION=\"<wand.*There is\"\n",
+      "moves": " #levelchange\n11\n     \n   \u0017blessed +3 crystal plate mail\n Wp\u001616\n\u0006#chat\nh_ \u001b@lll.l\u0017fountain\n\u0017long sword\n#dip\nqy#dip\nqy#dip\nqy#dip\nqy y#dip\nqh#dip\nqf#dip\nqgkU jjhJli>\u001b_xxx._@ull.6yn\u0007newt\n\u00173 potions of polymorph\ntrb\n trj  trb  j\u001bGhhEn\u001b\u001blE- Elbereth\n\u0007Pestilence\ny\u00173 potions of healing\ntsl\n\n\u001btsl  \u001btsh \u001b\u001b   n \u001b n\u001bE-y \u001b#wizkill\nl.\u001b20s 20sE-n  Elbereth\ny n#wizkill\nb.\n\u001b\u0017sink\n\u0017ring of sustain ability\ndt \u001b\u0017ring of protection from shape changers\ndu  \u001b\u0017ring of shock resistance\ndv\u001b\u001bk_dd.hh    n Ee HELP\n\u001b n     n #wizkill\nl.\u001b#wizkill\nh.\u001by\u0017potion of enlightenment\n\u0017potion of fruit juice\n#dip\nwx  \u001b20s\nni>\u001br\u001b_@nnj.: \u0007gnome lord\n\u00173 potions of speed\ntyh  tyh    tyh \u001bhh h h  \u001b n  \n n\n#wizkill\nl.\u001b_o.gk l_@nnn.  nln#dip\npy qy#dip\ngy  Zay    n#wizkill\ny.\u001bj_ddd._d.L _@Nj._@nnnnnnj: _@bjjj.k  \n  \nn ",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/coverage-directed-early-g00825/.nethackrc"
+    }
+  ],
+  "comment": "Generated game g00825 of tools/synthetic/batches.json entry coverage-directed-early (family alchemy), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it added 32 gameplay lines that the fixed sessions, the regression recordings and the games chosen before it do not run (tools/synthetic/README.md, \"Phase II corpus\")."
+}

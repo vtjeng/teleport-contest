@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 746439280,
+      "datetime": "20110922181011",
+      "nethackrc": "OPTIONS=name:Emrys,role:Monk,race:human,gender:female,align:lawful\nOPTIONS=playmode:debug,!tutorial,suppress_alert:3.4.3,showexp,time,lit_corridor,mention_decor,!verbose,menustyle:traditional\n",
+      "moves": "\n\u0017blessed +2 plate mail\nWj\u001620\n\u0006nn   n#wizkill\n \u001bj.\u001b#wizkill\nn. \u001b\u0007gremlin\n\u0017wand of magic missile (0:1)\naky k \u001b13s \u0007newt\nE- Elbereth\n\u0017wand of light\naly    \u001b5s20sU i\u001b20sH3beg_oo.hh\u0017web\nl\u001710 daggers\ntnhtnhtnhtnh_@BbbHHHhhhhhh._@BbbbHHHhhh.l\u0007jackal\n\u00172 newt corpses\ndo\u0017wand of lightning (0:1)\napy _@BbbbHHHhhhh._@BbbbHHHhhh.n\n\u0007newt\n\u0017wand of opening\naqy _@BbbHHHhhhhh.1s\u0017wand of magic missile\nzr.10s_@BbbHHHhhhhh.30s_@BbbHHHhhhhh;10s10s30s\n\u001bn UJ15sJK_@nnnnnnll.qndqy yh\u001bhZa#dip\nd\neqh kZakFkkl15suZauZai\u001b15shngy10sgh_o.j_d.JGy_x._xxx,Y_oo.Y_o.H_xx.hhgh\u0018>\nzrh_X,#chat\nhyhKhjj_x.jqi\u001bB_dd._x._xx.Gk_xxx._x._X.hBkku_xxx.K_X.BKu _oo.kgk_o.khll5jGkjJK20slGlGhj8uKljjuNhi\u001bh_xxx.5hrc\na \u001bm\u001bP\u001b\u001ba\u001bX\u001bX\u001bP\u001bX \u001bP\nyj_@jjj.Kjgul4ul_x.",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/pilots-b14-d2-d2-00049/.nethackrc"
+    }
+  ],
+  "comment": "Generated game b14-d2-d2-00049 of tools/synthetic/batches.json entry pilots (family wandx), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it added 44 gameplay lines that the fixed sessions, the regression recordings and the games chosen before it do not run (tools/synthetic/README.md, \"Phase II corpus\")."
+}

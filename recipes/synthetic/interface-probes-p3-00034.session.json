@@ -1,0 +1,30 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1391519225,
+      "datetime": "20210131115412",
+      "nethackrc": "OPTIONS=name:Petra,role:Monk,race:human,gender:female,align:lawful\nOPTIONS=!tutorial,autopickup,pickup_types:/(,suppress_alert:3.4.3,fruit:mango,menustyle:traditional,statuslines:2,hitpointbar,symset:DECgraphics,menu_headings:inverse,hilite_pet,!implicit_uncursed\n",
+      "moves": " 10s  i\u001bjjl/q|>\u001bhjbhh_ \u001bxx.b,lDa\n\n     u_xx.jd12a \u001b\u001b_oo.D?\n_@bhhhhhh.b*^<|\n\u001bb,k_x.,k,\u001bjB10slIaU>^|\u001b_x._xx.uDA\nnyi\u001bbhGluj,_@bhh.lDa\n_@ulll.:_x.kkk#optionsfull\n>>>h\n 1skk15s10sj;? ;gkukujbux<k10s\n u,_@yyhhhhhhh. hb#te\u0015conduct\n lj O>\u001b1syk?i  _@yyyhhhh;hD?\u001bm\u001bi\u001bi\u001bU\u001b\u001bi\u001bhbD)\nU_@Nnnnnnl.jhI`h,lUl_@bjjjj.h\u0010\u0010\u0010\u0010\u0010\u001bjGb_@Hhhhhhh.5shhyjLl ku_@yhhhhhhh.Kjjh\u0004hhlujki\u001bkk30slkk_:lbk20sj_dd.l_@bbhhh.U8bnn_@ykkk,p_@uuuu.#pr\u0015conduct\n ySy",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/interface-probes-p3-00034/.nethackrc"
+    },
+    {
+      "seed": 1597236565,
+      "datetime": "20210203173440",
+      "nethackrc": "OPTIONS=name:Petra,role:Monk,race:human,gender:female,align:lawful\nOPTIONS=!tutorial,autopickup,pickup_types:/(,suppress_alert:3.4.3,fruit:mango,menustyle:traditional,msg_window:single,statuslines:2,showexp,color,perm_invent,implicit_uncursed,statushilites:5\nOPTIONS=autounlock:untrap+apply-key+kick\nOPTIONS=versinfo:1\nOPTIONS=whatis_filter:area\nOPTIONS=hilite_status:condition/slime/green\nOPTIONS=hilite_status:hitpoints/<33%/red&bold\nOPTIONS=hilite_status:Strength/>=18/bright-cyan\nOPTIONS=hilite_status:hunger/Hungry/yellow\n",
+      "moves": "\u0010\u0010ji\u001b_;5snynljjk,\u001bj_d.ujl#optionsfull\n>>>>>>\u001b1sjyjju;m.O>\u001b1sk_<.1s_<.#herecmdmenu\nannbDA\nnah_@bbbbbbbhhhhhhh.qn::lunD!\u001bm\u001ba\u001ba\u001b\u001bi\u001byk:kKjkjjD\u001b_@kkk.kjkjGub#an\u0015conduct\n jkj,j;&t:   JGn#an\u0015conduct\n k_@uuu;,d26*\u001b\u001bu#call\nf<@ju\"b.jhJjh_@uukk,k#?\n^>^^\u001b\n\u001bi\u001bk_x.Sy",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/interface-probes-p3-00034/.nethackrc"
+    },
+    {
+      "seed": 1222569491,
+      "datetime": "20210207095204",
+      "nethackrc": "OPTIONS=name:Petra,role:Monk,race:human,gender:female,align:lawful\nOPTIONS=!tutorial,autopickup,pickup_types:/(,suppress_alert:3.4.3,fruit:mango,menustyle:traditional,msg_window:reversed,showexp,time,hitpointbar,autodescribe,showrace,sortloot:loot,implicit_uncursed,statushilites:10\nOPTIONS=use_inverse\nOPTIONS=vary_msgcount:3\nOPTIONS=hilite_status:hitpoints/criticalhp/red&inverse\nOPTIONS=hilite_status:power/<50%/cyan\nOPTIONS=hilite_status:alignment/lawful/white/neutral/gray/chaotic/red\nOPTIONS=hilite_status:experience/up/bright-green\nOPTIONS=hilite_status:gold/0/red\nOPTIONS=hilite_status:experience-level/up/green\n",
+      "moves": "\u0010 \u0010\ni\u001bi\u001bhjjjjCmm.;m.k,b15s#therecmdmenu\nyaj_@nnnnnnl:::qybh,ujljkkDA\ny qqy lhlhhl:_x.l#pr\u0015conduct\n kD\u001b\u001bi\u001bjNlhl,_@hhhh.k#optionsfull\n>>>>>>o\nccakc  XZ\u001b\n1sj\u001blh kkjku",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/interface-probes-p3-00034/.nethackrc"
+    }
+  ],
+  "comment": "Generated game p3-00034 of tools/synthetic/batches.json entry interface-probes (family count24), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because drawn at random from its entry (tools/synthetic/README.md, \"Phase II corpus\")."
+}

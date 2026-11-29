@@ -1,0 +1,30 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 475081943,
+      "datetime": "20140528142241",
+      "nethackrc": "OPTIONS=name:Joram,role:Caveman,race:human,gender:female,align:neutral\nOPTIONS=!tutorial,!legacy,number_pad:2,autopickup,pettype:dog,dogname:Rex,catname:Mog,menustyle:combination,msg_window:combination,statuslines:2,showexp,time,showscore,symset:DECgraphics,color,sortloot:none,standout,hilite_pile,showrace,statushilites:1\nOPTIONS=hilite_status:hitpoints/<100%/green&normal\n",
+      "moves": " 433666i\u001b:6D\u001b4qyD\u001b::9wb 4#conduct\n 1:9574\u000f^^\u001bn20s4_ \u001bxxx.1i||<|\u001b7_oo.#annotate\nkeep out\u001bstash\n\u000f>>\n7723D\u001b7n58s  3D\u001b:o48D\u001b8n20s22D\u001b4,i\u001b63D\u001b7_<.A\u001b_oo.58d*^|>^\u001b\u001b44456G4A\u001b4n5sG84G4_xx.62\u0018><>|\nG4o97i<>>^\u001b42:8/q>|^^ \n82n81s629,i\u001b14;? ,64G434D\u001b8#terrain\na# ZK\nM:48894#optionsfull\n>>>h\n n1s2W*>^\u001b\u001b9n5s6#overview\n\u001bW*><\u001b\u001bi>^\u001bA\u001b8i>¿>\u001bD\u001b1i>>^\u001b9_xx,4,r*>>>>\u001b\u001b73#optionsfull\n>>>>>>\u001bn1si\u001bn8s4D\u001b84wb3,_>.>19n9sSy",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/display-only-f23-00362/.nethackrc"
+    },
+    {
+      "seed": 2129185745,
+      "datetime": "20140529145154",
+      "nethackrc": "OPTIONS=name:Joram,role:Caveman,race:human,gender:female,align:neutral\nOPTIONS=!tutorial,!legacy,number_pad:2,autopickup,pettype:dog,dogname:Rex,catname:Mog,menustyle:combination,msg_window:combination,statuslines:2,showexp,time,showscore,symset:DECgraphics,color,sortloot:none,standout,hilite_pile,showrace,statushilites:1\nOPTIONS=hilite_status:hitpoints/<100%/green&normal\n",
+      "moves": "\n\u0010\u0010\u000f\u001b9,i\u001bG9D\u001b1636I!O|<<^>\u001b44_xxx.3D\u001b2q*>^|\u001b\u001b8673D\u001b4a*>^>\u001b\u001b6643?g      i\u001b737ö  6783332W*>|\u001b\u001b4  92686i>>\u0018<\u001b1829,61A\u001b4:::qy \u001b67t*>>>>\u001b\u001b2n30swb92D\u001bi\u001b778a*><\u001b\u001b9D\u001b1i\u001b4444Sy",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/display-only-f23-00362/.nethackrc"
+    },
+    {
+      "seed": 136575244,
+      "datetime": "20140603104057",
+      "nethackrc": "OPTIONS=name:Joram,role:Caveman,race:human,gender:female,align:neutral\nOPTIONS=!tutorial,!legacy,number_pad:2,autopickup,pettype:dog,dogname:Rex,catname:Mog,menustyle:combination,msg_window:combination,statuslines:2,showexp,time,showscore,symset:DECgraphics,color,sortloot:none,standout,hilite_pile,showrace,statushilites:1\nOPTIONS=hilite_status:hitpoints/<100%/green&normal\n",
+      "moves": " \u0010\u0018\u001b,36?b        \n\n2d*\u001b\u001bi\u001b79 9r*||<|\u001b\u001b194282i^>>\u001b83_xx.3#therecmdmenu\nh 2O\u001b449D\u001b8962ÁElbereth\b\bZZ top\n\u000f>^^> n15s7G86",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/display-only-f23-00362/.nethackrc"
+    }
+  ],
+  "comment": "Generated game f23-00362 of tools/synthetic/batches.json entry display-only (family menu23), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because drawn at random from its entry (tools/synthetic/README.md, \"Phase II corpus\")."
+}

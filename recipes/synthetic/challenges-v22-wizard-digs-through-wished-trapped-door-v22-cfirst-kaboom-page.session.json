@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 2201038000,
+      "datetime": "20261003225000",
+      "nethackrc": "OPTIONS=name:V22TrappedDoor,role:Wizard,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!safe_wait\n",
+      "moves": " #wizwish\nwall\n#wizwish\ntrapped door\nh#wizwish\npick-axe\nwpapl . ",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/challenges-v22-wizard-digs-through-wished-trapped-door-v22-cfirst-kaboom-page/.nethackrc"
+    }
+  ],
+  "comment": "Generated game v22-wizard-digs-through-wished-trapped-door-v22-cfirst-kaboom-page of tools/synthetic/batches.json entry challenges (family challenges), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it added 12 gameplay lines that the fixed sessions, the regression recordings and the games chosen before it do not run (tools/synthetic/README.md, \"Phase II corpus\")."
+}

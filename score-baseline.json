@@ -15061,6 +15061,1018 @@
       "screens": 21,
       "rng": 2968
     },
+    "synthetic/bot-active-play-g01233.session.json": {
+      "screens": 2954,
+      "rng": 84191
+    },
+    "synthetic/bot-active-play-g02782.session.json": {
+      "screens": 2520,
+      "rng": 76322
+    },
+    "synthetic/bot-depth-g00610.session.json": {
+      "screens": 2614,
+      "rng": 87210
+    },
+    "synthetic/bot-depth-g01999.session.json": {
+      "screens": 1805,
+      "rng": 53102
+    },
+    "synthetic/bot-depth-g02049.session.json": {
+      "screens": 2069,
+      "rng": 112214
+    },
+    "synthetic/bot-late-game-g00219.session.json": {
+      "screens": 2120,
+      "rng": 17660
+    },
+    "synthetic/bot-late-game-g00438.session.json": {
+      "screens": 1868,
+      "rng": 60810
+    },
+    "synthetic/bot-late-game-g00816.session.json": {
+      "screens": 2795,
+      "rng": 109870
+    },
+    "synthetic/bot-late-game-g02776.session.json": {
+      "screens": 1284,
+      "rng": 24129
+    },
+    "synthetic/bot-late-game-g02794.session.json": {
+      "screens": 1262,
+      "rng": 37127
+    },
+    "synthetic/bot-long-natural-short-s22-00005.session.json": {
+      "screens": 1960,
+      "rng": 75144
+    },
+    "synthetic/bot-long-natural-short-s22-00006.session.json": {
+      "screens": 2111,
+      "rng": 82201
+    },
+    "synthetic/bot-long-play-g01282.session.json": {
+      "screens": 1074,
+      "rng": 44528
+    },
+    "synthetic/bot-long-play-g02918.session.json": {
+      "screens": 2754,
+      "rng": 128402
+    },
+    "synthetic/bot-save-restore-g00281.session.json": {
+      "screens": 1938,
+      "rng": 93278
+    },
+    "synthetic/bot-save-restore-g01014.session.json": {
+      "screens": 2959,
+      "rng": 80678
+    },
+    "synthetic/bot-save-restore-g01060.session.json": {
+      "screens": 987,
+      "rng": 64436
+    },
+    "synthetic/bot-vault-castle-g00392.session.json": {
+      "screens": 1907,
+      "rng": 122717
+    },
+    "synthetic/bot-vault-castle-g02417.session.json": {
+      "screens": 1346,
+      "rng": 69465
+    },
+    "synthetic/challenges-v1-containers.session.json": {
+      "screens": 173,
+      "rng": 3106
+    },
+    "synthetic/challenges-v13-glib-refuses-dual-wield-and-drops-secondary.session.json": {
+      "screens": 91,
+      "rng": 2291
+    },
+    "synthetic/challenges-v14-knight-turns-undead.session.json": {
+      "screens": 34,
+      "rng": 2892
+    },
+    "synthetic/challenges-v14-wizard-applies-charged-bag-of-tricks.session.json": {
+      "screens": 39,
+      "rng": 2178
+    },
+    "synthetic/challenges-v15-wizard-enchants-high-elven-armor.session.json": {
+      "screens": 77,
+      "rng": 2813
+    },
+    "synthetic/challenges-v16-wizard-reads-uncursed-scroll-of-punishment.session.json": {
+      "screens": 44,
+      "rng": 2231
+    },
+    "synthetic/challenges-v17-cursed-invisibility-aggravates-sleeping-orc-mprefix-continuation.session.json": {
+      "screens": 60,
+      "rng": 2420
+    },
+    "synthetic/challenges-v20-royal-jelly-consumption-effect-v20-selector-p-corrected.session.json": {
+      "screens": 42,
+      "rng": 2270
+    },
+    "synthetic/challenges-v21-archon-gazes-at-fire-giant-conflict-v21-combat-more-ack-followup-cfirst.session.json": {
+      "screens": 138,
+      "rng": 2820
+    },
+    "synthetic/challenges-v22-wizard-digs-through-wished-trapped-door-v22-cfirst-kaboom-page.session.json": {
+      "screens": 65,
+      "rng": 2483
+    },
+    "synthetic/challenges-v23-v23-gold-material-detection.session.json": {
+      "screens": 54,
+      "rng": 2747
+    },
+    "synthetic/challenges-v30-v30-lava-sit.session.json": {
+      "screens": 61,
+      "rng": 2287
+    },
+    "synthetic/challenges-v31-v31-confused-fire.session.json": {
+      "screens": 67,
+      "rng": 2610
+    },
+    "synthetic/challenges-v39-v39-mounted-steed-knockoff.session.json": {
+      "screens": 90,
+      "rng": 2890
+    },
+    "synthetic/challenges-v40-v40-leashed-dragon-abuse-m-unleash.session.json": {
+      "screens": 55,
+      "rng": 6531
+    },
+    "synthetic/challenges-v42-v42-cursed-book-contact-poison-resistant.session.json": {
+      "screens": 49,
+      "rng": 2714
+    },
+    "synthetic/challenges-v42-v42-observe-quantum-cat-box-tip-floor.session.json": {
+      "screens": 74,
+      "rng": 4851
+    },
+    "synthetic/challenges-v42-v42-silver-sears-monk-polymorph-claw-ring.session.json": {
+      "screens": 72,
+      "rng": 2512
+    },
+    "synthetic/challenges-v43-v43-pray-sacrifice-human-chaotic-kni-shrine-priest-turn-cfirst.session.json": {
+      "screens": 110,
+      "rng": 8697
+    },
+    "synthetic/challenges-v45-v45-healmon-tame-ogre-full-heal-reached-cfirst.session.json": {
+      "screens": 70,
+      "rng": 2900
+    },
+    "synthetic/challenges-v45-v45-hmon-hit-lightobj-sunsword-gremlin-attempt7-cfirst.session.json": {
+      "screens": 86,
+      "rng": 3965
+    },
+    "synthetic/challenges-v46-v46-lit-candle-split-attempt8.session.json": {
+      "screens": 25,
+      "rng": 2891
+    },
+    "synthetic/challenges-v47-v47-earthquake-desecrates-generated-altar.session.json": {
+      "screens": 326,
+      "rng": 5897
+    },
+    "synthetic/challenges-v47-v47-mimic-hallucination-timeout-eatmupdate-attempt11-clean-cfirst.session.json": {
+      "screens": 54,
+      "rng": 2667
+    },
+    "synthetic/challenges-v47-v47-poly-energy-vortex-engulf-drain-attempt10.session.json": {
+      "screens": 92,
+      "rng": 2873
+    },
+    "synthetic/challenges-v48-v48-name-discovered-object-type-attempt2.session.json": {
+      "screens": 17,
+      "rng": 2815
+    },
+    "synthetic/challenges-v49-v49-there-command-menu-attempt1.session.json": {
+      "screens": 17,
+      "rng": 2585
+    },
+    "synthetic/challenges-v50-v50-blacklight-monster-combat-action-attempt3.session.json": {
+      "screens": 218,
+      "rng": 2782
+    },
+    "synthetic/challenges-v50-v50-umberhulk-floating-eye-gaze-action-attempt1.session.json": {
+      "screens": 123,
+      "rng": 3656
+    },
+    "synthetic/challenges-v50-v50-werewolf-corpse-eating-probe-attempt2.session.json": {
+      "screens": 127,
+      "rng": 2840
+    },
+    "synthetic/challenges-v52-v52-endgame-mplayer-chat-action-attempt6.session.json": {
+      "screens": 115,
+      "rng": 4726
+    },
+    "synthetic/challenges-v55-v55-named-chaotic-artifact-action2.session.json": {
+      "screens": 159,
+      "rng": 2311
+    },
+    "synthetic/challenges-v55-v55-traditional-floor-query-colon-action2.session.json": {
+      "screens": 67,
+      "rng": 2618
+    },
+    "synthetic/challenges-v56-v56-sack-container-help-traditional-action2.session.json": {
+      "screens": 44,
+      "rng": 2186
+    },
+    "synthetic/challenges-v58-v58-npc-magicbane-confusion-action2.session.json": {
+      "screens": 331,
+      "rng": 3538
+    },
+    "synthetic/challenges-v59-v59-stethoscope-mimic-action3.session.json": {
+      "screens": 257,
+      "rng": 3068
+    },
+    "synthetic/challenges-v6-wizard-grease-hands.session.json": {
+      "screens": 21,
+      "rng": 2652
+    },
+    "synthetic/challenges-v6-wizard-write-marker-scroll.session.json": {
+      "screens": 51,
+      "rng": 2462
+    },
+    "synthetic/challenges-v61-v61-wooden-flute-snake-charm-action2.session.json": {
+      "screens": 300,
+      "rng": 2302
+    },
+    "synthetic/challenges-v64-v64-stonegolem-corpse-touch-action3.session.json": {
+      "screens": 292,
+      "rng": 5747
+    },
+    "synthetic/challenges-v68-v68-whip-pit-anchor-action3.session.json": {
+      "screens": 456,
+      "rng": 3046
+    },
+    "synthetic/challenges-v77-v77-spider-energy-vortex-action1.session.json": {
+      "screens": 388,
+      "rng": 2314
+    },
+    "synthetic/challenges-v88-v88-p13-mhurtle-cockatrice-healer.session.json": {
+      "screens": 68,
+      "rng": 2558
+    },
+    "synthetic/challenges-v90-v90-p10-fountain-wash-worn-gloves.session.json": {
+      "screens": 99,
+      "rng": 3275
+    },
+    "synthetic/coverage-directed-commands-g17-00098.session.json": {
+      "screens": 851,
+      "rng": 74574
+    },
+    "synthetic/coverage-directed-commands-g17-00160.session.json": {
+      "screens": 824,
+      "rng": 11743
+    },
+    "synthetic/coverage-directed-commands-g17-00174.session.json": {
+      "screens": 1099,
+      "rng": 22124
+    },
+    "synthetic/coverage-directed-commands-g17-00240.session.json": {
+      "screens": 903,
+      "rng": 40859
+    },
+    "synthetic/coverage-directed-commands-g17-00264.session.json": {
+      "screens": 812,
+      "rng": 18402
+    },
+    "synthetic/coverage-directed-commands-g17-00285.session.json": {
+      "screens": 888,
+      "rng": 39488
+    },
+    "synthetic/coverage-directed-commands-g17-00319.session.json": {
+      "screens": 727,
+      "rng": 102558
+    },
+    "synthetic/coverage-directed-commands-g17-00428.session.json": {
+      "screens": 992,
+      "rng": 26373
+    },
+    "synthetic/coverage-directed-commands-g17-00524.session.json": {
+      "screens": 738,
+      "rng": 11036
+    },
+    "synthetic/coverage-directed-commands-g17-00628.session.json": {
+      "screens": 872,
+      "rng": 28735
+    },
+    "synthetic/coverage-directed-commands-g17-00668.session.json": {
+      "screens": 888,
+      "rng": 19531
+    },
+    "synthetic/coverage-directed-commands-g17-00719.session.json": {
+      "screens": 336,
+      "rng": 10569
+    },
+    "synthetic/coverage-directed-commands-g17-00809.session.json": {
+      "screens": 1025,
+      "rng": 30040
+    },
+    "synthetic/coverage-directed-commands-g17-00824.session.json": {
+      "screens": 1220,
+      "rng": 37286
+    },
+    "synthetic/coverage-directed-commands-g17-00941.session.json": {
+      "screens": 800,
+      "rng": 12172
+    },
+    "synthetic/coverage-directed-commands-g17-01001.session.json": {
+      "screens": 920,
+      "rng": 47281
+    },
+    "synthetic/coverage-directed-commands-g17-01170.session.json": {
+      "screens": 1066,
+      "rng": 23972
+    },
+    "synthetic/coverage-directed-commands-g17-01193.session.json": {
+      "screens": 777,
+      "rng": 10793
+    },
+    "synthetic/coverage-directed-commands-g17-01287.session.json": {
+      "screens": 1134,
+      "rng": 45640
+    },
+    "synthetic/coverage-directed-commands-g17-01328.session.json": {
+      "screens": 834,
+      "rng": 24587
+    },
+    "synthetic/coverage-directed-commands-g17-01406.session.json": {
+      "screens": 1000,
+      "rng": 17233
+    },
+    "synthetic/coverage-directed-commands-g17-01410.session.json": {
+      "screens": 16,
+      "rng": 2542
+    },
+    "synthetic/coverage-directed-commands-g17-01453.session.json": {
+      "screens": 727,
+      "rng": 27264
+    },
+    "synthetic/coverage-directed-commands-g17-01462.session.json": {
+      "screens": 917,
+      "rng": 70503
+    },
+    "synthetic/coverage-directed-depth-g00078.session.json": {
+      "screens": 1084,
+      "rng": 30348
+    },
+    "synthetic/coverage-directed-depth-g00306.session.json": {
+      "screens": 1193,
+      "rng": 75688
+    },
+    "synthetic/coverage-directed-depth-g00423.session.json": {
+      "screens": 4,
+      "rng": 2981
+    },
+    "synthetic/coverage-directed-depth-g00541.session.json": {
+      "screens": 1114,
+      "rng": 45942
+    },
+    "synthetic/coverage-directed-depth-g00661.session.json": {
+      "screens": 862,
+      "rng": 44836
+    },
+    "synthetic/coverage-directed-depth-g00744.session.json": {
+      "screens": 1017,
+      "rng": 18282
+    },
+    "synthetic/coverage-directed-depth-g00769.session.json": {
+      "screens": 1350,
+      "rng": 39457
+    },
+    "synthetic/coverage-directed-depth-g00908.session.json": {
+      "screens": 1075,
+      "rng": 21204
+    },
+    "synthetic/coverage-directed-depth-g01079.session.json": {
+      "screens": 783,
+      "rng": 39827
+    },
+    "synthetic/coverage-directed-depth-g01262.session.json": {
+      "screens": 1105,
+      "rng": 32564
+    },
+    "synthetic/coverage-directed-depth-g01380.session.json": {
+      "screens": 0,
+      "rng": 2631
+    },
+    "synthetic/coverage-directed-depth-g01400.session.json": {
+      "screens": 923,
+      "rng": 16665
+    },
+    "synthetic/coverage-directed-early-g00117.session.json": {
+      "screens": 1000,
+      "rng": 27635
+    },
+    "synthetic/coverage-directed-early-g00173.session.json": {
+      "screens": 851,
+      "rng": 31765
+    },
+    "synthetic/coverage-directed-early-g00230.session.json": {
+      "screens": 1136,
+      "rng": 76356
+    },
+    "synthetic/coverage-directed-early-g00329.session.json": {
+      "screens": 877,
+      "rng": 27748
+    },
+    "synthetic/coverage-directed-early-g00341.session.json": {
+      "screens": 798,
+      "rng": 5919
+    },
+    "synthetic/coverage-directed-early-g00395.session.json": {
+      "screens": 1187,
+      "rng": 24667
+    },
+    "synthetic/coverage-directed-early-g00439.session.json": {
+      "screens": 792,
+      "rng": 13355
+    },
+    "synthetic/coverage-directed-early-g00448.session.json": {
+      "screens": 1058,
+      "rng": 39508
+    },
+    "synthetic/coverage-directed-early-g00467.session.json": {
+      "screens": 971,
+      "rng": 22768
+    },
+    "synthetic/coverage-directed-early-g00508.session.json": {
+      "screens": 709,
+      "rng": 18476
+    },
+    "synthetic/coverage-directed-early-g00514.session.json": {
+      "screens": 752,
+      "rng": 31559
+    },
+    "synthetic/coverage-directed-early-g00550.session.json": {
+      "screens": 1274,
+      "rng": 32979
+    },
+    "synthetic/coverage-directed-early-g00563.session.json": {
+      "screens": 829,
+      "rng": 44866
+    },
+    "synthetic/coverage-directed-early-g00578.session.json": {
+      "screens": 953,
+      "rng": 18521
+    },
+    "synthetic/coverage-directed-early-g00633.session.json": {
+      "screens": 1319,
+      "rng": 49073
+    },
+    "synthetic/coverage-directed-early-g00644.session.json": {
+      "screens": 1277,
+      "rng": 31224
+    },
+    "synthetic/coverage-directed-early-g00709.session.json": {
+      "screens": 1130,
+      "rng": 21846
+    },
+    "synthetic/coverage-directed-early-g00720.session.json": {
+      "screens": 822,
+      "rng": 19063
+    },
+    "synthetic/coverage-directed-early-g00724.session.json": {
+      "screens": 846,
+      "rng": 64616
+    },
+    "synthetic/coverage-directed-early-g00774.session.json": {
+      "screens": 1339,
+      "rng": 35945
+    },
+    "synthetic/coverage-directed-early-g00810.session.json": {
+      "screens": 860,
+      "rng": 20521
+    },
+    "synthetic/coverage-directed-early-g00825.session.json": {
+      "screens": 783,
+      "rng": 11908
+    },
+    "synthetic/coverage-directed-early-g00837.session.json": {
+      "screens": 1121,
+      "rng": 58147
+    },
+    "synthetic/coverage-directed-early-g00951.session.json": {
+      "screens": 1047,
+      "rng": 28862
+    },
+    "synthetic/coverage-directed-early-g01038.session.json": {
+      "screens": 732,
+      "rng": 30166
+    },
+    "synthetic/coverage-directed-early-g01049.session.json": {
+      "screens": 895,
+      "rng": 18857
+    },
+    "synthetic/coverage-directed-early-g01059.session.json": {
+      "screens": 1299,
+      "rng": 37931
+    },
+    "synthetic/coverage-directed-early-g01062.session.json": {
+      "screens": 1291,
+      "rng": 34578
+    },
+    "synthetic/coverage-directed-early-g01076.session.json": {
+      "screens": 750,
+      "rng": 16050
+    },
+    "synthetic/coverage-directed-early-g01131.session.json": {
+      "screens": 809,
+      "rng": 44783
+    },
+    "synthetic/coverage-directed-early-g01134.session.json": {
+      "screens": 843,
+      "rng": 18065
+    },
+    "synthetic/coverage-directed-early-g01144.session.json": {
+      "screens": 815,
+      "rng": 17050
+    },
+    "synthetic/coverage-directed-early-g01179.session.json": {
+      "screens": 1142,
+      "rng": 56957
+    },
+    "synthetic/coverage-directed-early-g01180.session.json": {
+      "screens": 715,
+      "rng": 15883
+    },
+    "synthetic/coverage-directed-early-g01207.session.json": {
+      "screens": 1083,
+      "rng": 110092
+    },
+    "synthetic/coverage-directed-early-g01227.session.json": {
+      "screens": 809,
+      "rng": 38061
+    },
+    "synthetic/coverage-directed-early-g01402.session.json": {
+      "screens": 877,
+      "rng": 36478
+    },
+    "synthetic/coverage-directed-early-g01411.session.json": {
+      "screens": 764,
+      "rng": 15630
+    },
+    "synthetic/coverage-directed-early-g01483.session.json": {
+      "screens": 1145,
+      "rng": 48875
+    },
+    "synthetic/coverage-directed-early-g01488.session.json": {
+      "screens": 734,
+      "rng": 21628
+    },
+    "synthetic/coverage-directed-late-game-g20-00033.session.json": {
+      "screens": 845,
+      "rng": 18506
+    },
+    "synthetic/coverage-directed-late-game-g20-00085.session.json": {
+      "screens": 1129,
+      "rng": 71854
+    },
+    "synthetic/coverage-directed-late-game-g20-00215.session.json": {
+      "screens": 925,
+      "rng": 26733
+    },
+    "synthetic/coverage-directed-late-game-g20-00352.session.json": {
+      "screens": 1103,
+      "rng": 34569
+    },
+    "synthetic/coverage-directed-late-game-g20-00368.session.json": {
+      "screens": 817,
+      "rng": 22449
+    },
+    "synthetic/coverage-directed-late-game-g20-00524.session.json": {
+      "screens": 700,
+      "rng": 58636
+    },
+    "synthetic/coverage-directed-late-game-g20-00744.session.json": {
+      "screens": 867,
+      "rng": 17279
+    },
+    "synthetic/coverage-directed-late-game-g20-00819.session.json": {
+      "screens": 896,
+      "rng": 17925
+    },
+    "synthetic/coverage-directed-late-game-g20-01408.session.json": {
+      "screens": 1353,
+      "rng": 100793
+    },
+    "synthetic/coverage-directed-late-game-g20-01422.session.json": {
+      "screens": 728,
+      "rng": 14098
+    },
+    "synthetic/coverage-directed-late-game-g20-01448.session.json": {
+      "screens": 780,
+      "rng": 34197
+    },
+    "synthetic/coverage-directed-late-game-g20-01466.session.json": {
+      "screens": 1161,
+      "rng": 22053
+    },
+    "synthetic/coverage-directed-lua-g00955.session.json": {
+      "screens": 921,
+      "rng": 50060
+    },
+    "synthetic/coverage-directed-lua-g01044.session.json": {
+      "screens": 961,
+      "rng": 86402
+    },
+    "synthetic/coverage-directed-traps-shops-g18-00203.session.json": {
+      "screens": 910,
+      "rng": 10916
+    },
+    "synthetic/coverage-directed-traps-shops-g18-00280.session.json": {
+      "screens": 924,
+      "rng": 52681
+    },
+    "synthetic/coverage-directed-traps-shops-g18-00546.session.json": {
+      "screens": 1018,
+      "rng": 35314
+    },
+    "synthetic/coverage-directed-traps-shops-g18-00607.session.json": {
+      "screens": 521,
+      "rng": 21784
+    },
+    "synthetic/coverage-directed-traps-shops-g18-00621.session.json": {
+      "screens": 1022,
+      "rng": 22465
+    },
+    "synthetic/coverage-directed-traps-shops-g18-00640.session.json": {
+      "screens": 900,
+      "rng": 32068
+    },
+    "synthetic/coverage-directed-traps-shops-g18-00715.session.json": {
+      "screens": 1113,
+      "rng": 40500
+    },
+    "synthetic/coverage-directed-traps-shops-g18-00722.session.json": {
+      "screens": 1062,
+      "rng": 29340
+    },
+    "synthetic/coverage-directed-traps-shops-g18-00869.session.json": {
+      "screens": 811,
+      "rng": 33289
+    },
+    "synthetic/coverage-directed-traps-shops-g18-00885.session.json": {
+      "screens": 795,
+      "rng": 26993
+    },
+    "synthetic/coverage-directed-traps-shops-g18-00887.session.json": {
+      "screens": 993,
+      "rng": 53489
+    },
+    "synthetic/coverage-directed-traps-shops-g18-00987.session.json": {
+      "screens": 385,
+      "rng": 4473
+    },
+    "synthetic/coverage-directed-traps-shops-g18-00989.session.json": {
+      "screens": 671,
+      "rng": 18795
+    },
+    "synthetic/coverage-directed-traps-shops-g18-01390.session.json": {
+      "screens": 1315,
+      "rng": 53010
+    },
+    "synthetic/coverage-directed-traps-shops-g18-01424.session.json": {
+      "screens": 1162,
+      "rng": 89595
+    },
+    "synthetic/coverage-directed-traps-shops-g18-01427.session.json": {
+      "screens": 828,
+      "rng": 26930
+    },
+    "synthetic/coverage-directed-traps-shops-g18-01430.session.json": {
+      "screens": 823,
+      "rng": 11217
+    },
+    "synthetic/coverage-directed-traps-shops-g18-01443.session.json": {
+      "screens": 1104,
+      "rng": 10007
+    },
+    "synthetic/display-only-f23-00362.session.json": {
+      "screens": 681,
+      "rng": 14533
+    },
+    "synthetic/display-only-f23-00407.session.json": {
+      "screens": 1090,
+      "rng": 17265
+    },
+    "synthetic/display-only-f23-00588.session.json": {
+      "screens": 378,
+      "rng": 15450
+    },
+    "synthetic/interface-probes-p1-00010.session.json": {
+      "screens": 457,
+      "rng": 16335
+    },
+    "synthetic/interface-probes-p1-00020.session.json": {
+      "screens": 427,
+      "rng": 12061
+    },
+    "synthetic/interface-probes-p1-00030.session.json": {
+      "screens": 613,
+      "rng": 10979
+    },
+    "synthetic/interface-probes-p1-00040.session.json": {
+      "screens": 499,
+      "rng": 7975
+    },
+    "synthetic/interface-probes-p2-00015.session.json": {
+      "screens": 784,
+      "rng": 10855
+    },
+    "synthetic/interface-probes-p2-00020.session.json": {
+      "screens": 276,
+      "rng": 5326
+    },
+    "synthetic/interface-probes-p2-00030.session.json": {
+      "screens": 562,
+      "rng": 6494
+    },
+    "synthetic/interface-probes-p2-00040.session.json": {
+      "screens": 842,
+      "rng": 7984
+    },
+    "synthetic/interface-probes-p3-00010.session.json": {
+      "screens": 380,
+      "rng": 6820
+    },
+    "synthetic/interface-probes-p3-00013.session.json": {
+      "screens": 1047,
+      "rng": 16480
+    },
+    "synthetic/interface-probes-p3-00022.session.json": {
+      "screens": 429,
+      "rng": 8621
+    },
+    "synthetic/interface-probes-p3-00034.session.json": {
+      "screens": 837,
+      "rng": 15521
+    },
+    "synthetic/interface-probes-p3-00040.session.json": {
+      "screens": 729,
+      "rng": 8604
+    },
+    "synthetic/item-knowledge-h3-00013.session.json": {
+      "screens": 1245,
+      "rng": 25657
+    },
+    "synthetic/item-knowledge-h3-00047.session.json": {
+      "screens": 1192,
+      "rng": 12588
+    },
+    "synthetic/item-knowledge-h3-00050.session.json": {
+      "screens": 760,
+      "rng": 37186
+    },
+    "synthetic/level-loading-g00105.session.json": {
+      "screens": 798,
+      "rng": 28709
+    },
+    "synthetic/level-loading-g00372.session.json": {
+      "screens": 929,
+      "rng": 38363
+    },
+    "synthetic/level-loading-g00492.session.json": {
+      "screens": 1214,
+      "rng": 25098
+    },
+    "synthetic/level-loading-g00516.session.json": {
+      "screens": 873,
+      "rng": 43599
+    },
+    "synthetic/level-loading-g00568.session.json": {
+      "screens": 1358,
+      "rng": 65647
+    },
+    "synthetic/level-loading-g00642.session.json": {
+      "screens": 764,
+      "rng": 105235
+    },
+    "synthetic/level-loading-g00691.session.json": {
+      "screens": 840,
+      "rng": 53422
+    },
+    "synthetic/level-loading-g00731.session.json": {
+      "screens": 1251,
+      "rng": 68864
+    },
+    "synthetic/level-loading-g01046.session.json": {
+      "screens": 337,
+      "rng": 45908
+    },
+    "synthetic/multi-segment-h4-00064.session.json": {
+      "screens": 840,
+      "rng": 120209
+    },
+    "synthetic/multi-segment-h4-00076.session.json": {
+      "screens": 532,
+      "rng": 45792
+    },
+    "synthetic/pilots-b13-v3-p3-00065.session.json": {
+      "screens": 1341,
+      "rng": 28427
+    },
+    "synthetic/pilots-b13-v5-p5-00039.session.json": {
+      "screens": 803,
+      "rng": 28759
+    },
+    "synthetic/pilots-b14-d0-q00008.session.json": {
+      "screens": 639,
+      "rng": 19120
+    },
+    "synthetic/pilots-b14-d1-d1-00020.session.json": {
+      "screens": 919,
+      "rng": 28382
+    },
+    "synthetic/pilots-b14-d1-d1-00044.session.json": {
+      "screens": 915,
+      "rng": 35082
+    },
+    "synthetic/pilots-b14-d2-d2-00044.session.json": {
+      "screens": 838,
+      "rng": 85958
+    },
+    "synthetic/pilots-b14-d2-d2-00049.session.json": {
+      "screens": 709,
+      "rng": 19702
+    },
+    "synthetic/pilots-b14-d2-d2-00070.session.json": {
+      "screens": 717,
+      "rng": 22870
+    },
+    "synthetic/pilots-b14-d2-d2-00095.session.json": {
+      "screens": 1006,
+      "rng": 77865
+    },
+    "synthetic/pilots-b14-d3-d3-00047.session.json": {
+      "screens": 881,
+      "rng": 26589
+    },
+    "synthetic/pilots-b14-v1-p1-00047.session.json": {
+      "screens": 1097,
+      "rng": 94825
+    },
+    "synthetic/pilots-b14-v3-p3-00010.session.json": {
+      "screens": 489,
+      "rng": 36665
+    },
+    "synthetic/rare-commands-g00108.session.json": {
+      "screens": 1226,
+      "rng": 38530
+    },
+    "synthetic/rare-commands-g00353.session.json": {
+      "screens": 1161,
+      "rng": 27892
+    },
+    "synthetic/rare-commands-g00705.session.json": {
+      "screens": 861,
+      "rng": 22317
+    },
+    "synthetic/rare-commands-g00754.session.json": {
+      "screens": 1385,
+      "rng": 19950
+    },
+    "synthetic/rare-commands-g00768.session.json": {
+      "screens": 1488,
+      "rng": 30878
+    },
+    "synthetic/rare-commands-g01397.session.json": {
+      "screens": 1085,
+      "rng": 36048
+    },
+    "synthetic/rare-commands-g01441.session.json": {
+      "screens": 781,
+      "rng": 21106
+    },
+    "synthetic/rare-commands-g01459.session.json": {
+      "screens": 1186,
+      "rng": 38065
+    },
+    "synthetic/rc-options-g00176.session.json": {
+      "screens": 1498,
+      "rng": 46389
+    },
+    "synthetic/rc-options-g00234.session.json": {
+      "screens": 1593,
+      "rng": 49104
+    },
+    "synthetic/rc-options-g00386.session.json": {
+      "screens": 1495,
+      "rng": 39646
+    },
+    "synthetic/rc-options-g00496.session.json": {
+      "screens": 1323,
+      "rng": 143824
+    },
+    "synthetic/rc-options-g00540.session.json": {
+      "screens": 1615,
+      "rng": 80537
+    },
+    "synthetic/rc-options-g00807.session.json": {
+      "screens": 1158,
+      "rng": 32445
+    },
+    "synthetic/rc-options-g01299.session.json": {
+      "screens": 875,
+      "rng": 32680
+    },
+    "synthetic/session-keys-g00637.session.json": {
+      "screens": 194,
+      "rng": 5623
+    },
+    "synthetic/session-keys-g01363.session.json": {
+      "screens": 172,
+      "rng": 5992
+    },
+    "synthetic/session-keys-g01563.session.json": {
+      "screens": 109,
+      "rng": 3337
+    },
+    "synthetic/session-keys-g01980.session.json": {
+      "screens": 394,
+      "rng": 6584
+    },
+    "synthetic/session-keys-g01999.session.json": {
+      "screens": 1814,
+      "rng": 101133
+    },
+    "synthetic/session-keys-g02657.session.json": {
+      "screens": 291,
+      "rng": 32039
+    },
+    "synthetic/session-keys-reseed-a-g00504.session.json": {
+      "screens": 116,
+      "rng": 2070
+    },
+    "synthetic/session-keys-reseed-a-g02335.session.json": {
+      "screens": 366,
+      "rng": 38058
+    },
+    "synthetic/session-keys-reseed-a-g02661.session.json": {
+      "screens": 190,
+      "rng": 3490
+    },
+    "synthetic/session-keys-reseed-a-g02701.session.json": {
+      "screens": 40,
+      "rng": 2728
+    },
+    "synthetic/session-keys-reseed-a-g02906.session.json": {
+      "screens": 236,
+      "rng": 5073
+    },
+    "synthetic/session-keys-reseed-a-g03521.session.json": {
+      "screens": 134,
+      "rng": 2977
+    },
+    "synthetic/session-keys-reseed-a-g03702.session.json": {
+      "screens": 471,
+      "rng": 5312
+    },
+    "synthetic/session-keys-reseed-a-g04791.session.json": {
+      "screens": 74,
+      "rng": 3125
+    },
+    "synthetic/session-keys-reseed-b-g03523.session.json": {
+      "screens": 30,
+      "rng": 3048
+    },
+    "synthetic/session-keys-reseed-b-g03851.session.json": {
+      "screens": 292,
+      "rng": 4069
+    },
+    "synthetic/session-keys-reseed-b-g04607.session.json": {
+      "screens": 447,
+      "rng": 10636
+    },
+    "synthetic/strong-bot-short-s2-00002.session.json": {
+      "screens": 2267,
+      "rng": 90887
+    },
+    "synthetic/strong-bot-short-s2-00004.session.json": {
+      "screens": 2478,
+      "rng": 94099
+    },
+    "synthetic/wizard-deep-dive-g00418.session.json": {
+      "screens": 492,
+      "rng": 12559
+    },
+    "synthetic/wizard-deep-dive-g00692.session.json": {
+      "screens": 121,
+      "rng": 5262
+    },
+    "synthetic/wizard-deep-dive-g01035.session.json": {
+      "screens": 453,
+      "rng": 10615
+    },
+    "synthetic/wizard-deep-dive-g01204.session.json": {
+      "screens": 170,
+      "rng": 21056
+    },
+    "synthetic/wizard-deep-dive-g03725.session.json": {
+      "screens": 642,
+      "rng": 23084
+    },
+    "synthetic/wizard-deep-dive-g04888.session.json": {
+      "screens": 390,
+      "rng": 10564
+    },
     "teleport.c/a83-teleds-ice-current-square-cfirst-startup-corrected.session.json": {
       "screens": 47,
       "rng": 2725

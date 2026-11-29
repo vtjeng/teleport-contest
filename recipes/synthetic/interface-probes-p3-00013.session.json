@@ -1,0 +1,22 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 887462331,
+      "datetime": "20270426080621",
+      "nethackrc": "OPTIONS=name:Roswitha,role:Ranger,race:gnome,gender:male,align:neutral\nOPTIONS=!tutorial,autopickup,pickup_types:?!/%(),suppress_alert:3.4.3,menustyle:full,time,sortloot:full,menu_objsyms:entries,statushilites:10\nOPTIONS=menu_objsyms:3\nOPTIONS=hilite_status:hunger/Starving/red\nOPTIONS=hilite_status:power-max/changed/cyan\nOPTIONS=hilite_status:condition/tethered/cyan\nOPTIONS=hilite_status:hitpoints/<33%/red&bold\nOPTIONS=hilite_status:condition/major/orange&inverse\nOPTIONS=hilite_status:gold/>99/yellow&bold\n",
+      "moves": "\n i\u001b_\n\u001b@uul;khhYl_D._@yyyyKk.k#therecmdmenu\nk_@yyy.:_@nnl.nZ\u001b_@bjj.l#herecmdmenu\nfny10shhi|>\u001b_@bbbhh.yCmm.ab\\\n;m. #therecmdmenu\nk_@njj.h#therecmdmenu\nhhjk_@kkkkk.hhjhhi\u001bhhu_<.1s_<.#herecmdmenu\nb\u001bnnl_<.1s_<.#herecmdmenu\nannlk#herecmdmenu\ncj_@ull.y_<.1sj_<.#herecmdmenu\nann_@bbh,l#herecmdmenu\nik_<.1s_<.#herecmdmenu\nannn10s_@hhhhhh.& ZhLl#therecmdmenu\n_hhh,a\u001bhhi\u001blD\u001by_@uuuul:&©ny_<.1s_<.#herecmdmenu\nann5s k#herecmdmenu\ng\u001b_@ykkkk.h#optionsfull\n>>>>>l\n\n1shhhu?k<\u001bl#herecmdmenu\nh>\n#chat\nbO>\u001b1sl\u000f<|>\n_@bbh.u#herecmdmenu\nba\n\u001b_<.1s_<.#herecmdmenu\nann_@yhhhhh.jjO>\u001b1s#herecmdmenu\nb\u001b#therecmdmenu\nbai\u001b_@kkk:khuBhhlCmm.;m.Lklyk_@bbj.l_<.1s_<.#herecmdmenu\nann_@yyyk.uk_<.1s_<.#herecmdmenu\nbA\n_@yyhhh.#therecmdmenu\nkaFhhY\u0018\u001b_@bbbjj._@yyyhh.\nSy",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/interface-probes-p3-00013/.nethackrc"
+    },
+    {
+      "seed": 1870374271,
+      "datetime": "20270426105625",
+      "nethackrc": "OPTIONS=name:Roswitha,role:Ranger,race:gnome,gender:male,align:neutral\nOPTIONS=!tutorial,autopickup,pickup_types:?!/%(),suppress_alert:3.4.3,menustyle:full,time,sortloot:full,menu_objsyms:entries,statushilites:10\nOPTIONS=menu_objsyms:3\nOPTIONS=hilite_status:hunger/Starving/red\nOPTIONS=hilite_status:power-max/changed/cyan\nOPTIONS=hilite_status:condition/tethered/cyan\nOPTIONS=hilite_status:hitpoints/<33%/red&bold\nOPTIONS=hilite_status:condition/major/orange&inverse\nOPTIONS=hilite_status:gold/>99/yellow&bold\n",
+      "moves": "\nk\u0010\u0010i\u001b_X.hyHkkKkkO>i\n\u0017^>^\u001b1sl\u0012lk_@UuuLlllllll:uj_<.1s_<.#herecmdmenu\nann_@yyyyyykkkkkk.yh#herecmdmenu\nd_@yyyyykkk.uD\u001bb::y_<.1s_<.#herecmdmenu\nann_@yyyyyykkkkkk.#herecmdmenu\nen#therecmdmenu\n_ll.a_<.1s_<.#herecmdmenu\nanni\u001b_@yyyyyykkkkkk.jjnnhnnhnyn#therecmdmenu\nynnjj30s_<.1sj_<.#herecmdmenu\nann4uknyYj#therecmdmenu\nk",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/interface-probes-p3-00013/.nethackrc"
+    }
+  ],
+  "comment": "Generated game p3-00013 of tools/synthetic/batches.json entry interface-probes (family here24), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it added 83 gameplay lines that the fixed sessions, the regression recordings and the games chosen before it do not run (tools/synthetic/README.md, \"Phase II corpus\")."
+}

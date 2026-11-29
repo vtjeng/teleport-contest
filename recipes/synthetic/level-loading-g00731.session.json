@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1988457702,
+      "datetime": "20230426054621",
+      "nethackrc": "OPTIONS=name:Lorcan,role:Wizard,race:elf,gender:male,align:chaotic\nOPTIONS=playmode:debug,!tutorial,!legacy,statushilites:0,hilite_pet,hilite_pile,mention_walls,standout,suppress_alert:3.4.3,statuslines:2,autopickup,pickup_types:?!=\"*[),msg_window:combination,runmode:teleport,color\n",
+      "moves": "#levelchange\n14\n          \u001b\u0017blessed +3 studded leather armor\nWodo#wizfliplevel\n0<nn#wizmakemap\nFj 2s_ \u001b>.i\u001b5sY9n_@nll.\u0016?\n>u \u0006\u0006l\u0017bear trap\nl#wizmakemap\n\u0006#wizmakemap\n\u0004b#wizfliplevel\n0\u0004 y\u0006Glb20syK_xxx.h\u001b\u0017wand of digging\n#wizmakemap\n#terrain\nd\u001b#wizfliplevel\n1_>.#wizmakemap\n<\u000f\u001bGkk_<._>.>k \u001bkkh_@J;   h_@uukkkkk.yi\u001bhhhhh_@nlllll._@hhhh._@nnjjjj.\n\u001b_@uukkkk._@bhhh.j_@nnjjjj.jjj_@uuKk._@hhhhhh.yZayyyZb.yZayE- Elbereth\nE-n\u001bElbereth\n20s#pray\ny n  n  #wizkill\ny.\u001bK_<.hh h  n #wizkill\nh.\u001b6j5s_>.>jhhhhhi\u001bbbhh h\n h\u001bhhZahZah E- Elbereth\n10sE-n  Elbereth\n10s     \n n  #wizkill\nh.\u001b#wizkill\nl.\u001bu_o.yy  n  \u001b n#wizkill\ny.\u001bY,_>.>hbhkyuu Ea Elbereth\n10s20s  \nn  #wizkill\nn. \u001b#wizkill\nu.\u001bGkH30sFj_,j  Ui>\u001b10s 10s   n #wizkill\nl.\u001byJkBzqkri 20sU_>.>bhhhjj_@uuuull.jjjjk Zak k E- Elbereth\n  n  #wizkill\nk.\u001bllkku_@yyhhhh.ullllll_>.>_@lllllll.ui>\u001b_@nLllll._@nnn._@bbhhhhhhh._@nnnj.jj_@uuuuuuLllll._@bbh:lhb_@yyyyyhhh._@bhhhh.ZanZan y_@uLLLl.20s 30s y20s 20s  \nn  #wizkill\nu.\u001bGk#jump\nam\u001b_d.10s3jGk:_>.>hhhh_@nnnjjj.h_@kkkkk.b_@njjj.20s l_@yyyykk.  \u001blj_@yyyyykk.\n\u001b.i>\u001bhlhh_@nnl,_@hhh.jjhhk_@ullll.h_>.>hbn_@yyhh.hjjhh_@uulllllll.hhb_@nlll.hl#untrap\nlhhb_@hhhhhh.kh_@nnlllllll._@yyH.hhh_@nnnLllll._>.i>\u001bh_@yyHhhh._@NLllll._@yHhhhhh.jlljjhhj_@uuuuuLll._@bbh._@Hh._@bbbj._@nnLLll.",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/level-loading-g00731/.nethackrc"
+    }
+  ],
+  "comment": "Generated game g00731 of tools/synthetic/batches.json entry level-loading (family flipmake), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because drawn at random from its entry (tools/synthetic/README.md, \"Phase II corpus\")."
+}
