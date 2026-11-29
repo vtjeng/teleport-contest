@@ -3184,7 +3184,7 @@ export function notice_mon(mtmp, state = game, env = {}) {
         mtmp.mspotted = true;
         const given = has_mgivenname(mtmp);
         const name = x_monnam(mtmp,
-            mtmp.mtame ? ARTICLE_YOUR
+            mtmp.mtame && !Hallucination(state.u) ? ARTICLE_YOUR
                 : !given && !type_is_pname(mtmp.data) ? ARTICLE_A
                     : ARTICLE_NONE,
             mtmp.mpeaceful && !mtmp.mtame ? 'peaceful' : null,
@@ -4395,6 +4395,7 @@ async function domove_core(state = game) {
                 u.usteed.mx = u.ux;
                 u.usteed.my = u.uy;
             }
+            nomul(0, state);
         }
     }
 

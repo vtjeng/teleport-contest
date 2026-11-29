@@ -160,6 +160,7 @@ import {
     is_pit,
     FIRE_RES,
     SLEEP_RES,
+    In_sokoban,
 } from './const.js';
 import {
     is_pool,
@@ -1193,7 +1194,10 @@ export function m_harmless_trap(monster, trap, env = {}) {
     case ROCKTRAP:
     case SQKY_BOARD:
     case LANDMINE:
+        return false;
     case ROLLING_BOULDER_TRAP:
+        /* the Sokoban rolling boulder traps are not dangerous */
+        return In_sokoban(state.u.uz, state);
     case TELEP_TRAP:
     case LEVEL_TELEP:
     case MAGIC_PORTAL:
