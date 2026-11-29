@@ -1197,6 +1197,8 @@ export function dealloc_obj(obj, env = {}) {
         normalized.state.gt.thrownobj = null;
     if (normalized.state.gk?.kickedobj === obj)
         normalized.state.gk.kickedobj = null;
+    if (normalized.state.current_wand === obj)
+        normalized.state.current_wand = null;
     if (normalized.state.context?.tin?.tin === obj) {
         normalized.state.context.tin.tin = null;
         normalized.state.context.tin.o_id = 0;
