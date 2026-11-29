@@ -14,6 +14,7 @@ import { createSession, importLivesnap } from '../phase2-adapter.mjs';
 import { canonicalPresentation, canonicalRecord, diffRecords, strippedRecord } from './livesnap-schema.mjs';
 import { kitModule } from './phase2-replay.mjs';
 import { observationDifference } from './livesnap-roundtrip.mjs';
+import { TRANSFORMS, transformRecord } from './livesnap-transform.mjs';
 
 const kit = (name) => JSON.parse(readFileSync(new URL(`../phase2/example/${name}`, import.meta.url), 'utf8'));
 const example = kit('session.json');
@@ -87,6 +88,41 @@ test('the kit Quendor save resumes with the reference PRNG calls', async () => {
     const calls = after.flatMap((o) => o.rng);
     assert.deepEqual(calls, example.reference.rng.slice(-calls.length));
     await session.close();
+});
+
+// FIELDS.md lets a writer encode one game several ways (member order,
+// defaults written or left out, process-local values, legacy cells; see
+// scripts/livesnap-transform.mjs). Each encoding of each kit save, alone and
+// combined with the kit's own canonical form, must resume as the reference
+// does: the same import screen, then the example's screens and PRNG calls.
+// The base save's continuation starts at reference.screens[8] and PRNG
+// call 2845 (as above); the Quendor save's is the reference's last calls.
+test('every encoding FIELDS.md permits resumes the kit saves as the reference does', async () => {
+    const saves = [
+        { record: kit('base.livesnap.json'), keys: example.segments[1].keys, screen: 7,
+            rng: (n) => example.reference.rng.slice(2845, 2845 + n) },
+        { record: kit('quendor.livesnap.json'), keys: example.segments[3].keys, screen: 83,
+            rng: (n) => example.reference.rng.slice(-n) },
+    ];
+    const names = Object.keys(TRANSFORMS);
+    for (const { record, keys, screen, rng } of saves) {
+        for (const transform of [...names.map((n) => [n]), names]) {
+            const label = transform.join('+');
+            const copy = JSON.parse(JSON.stringify(transformRecord(record, transform)));
+            const { session, observation } = await importLivesnap(copy, withModules(record.config));
+            assert.deepEqual(observation.rng, [], label);
+            assert.deepEqual(rows(observation.screen), rows(example.reference.screens[screen]), label);
+            const after = await play(session, keys);
+            // reference.screens holds each observation's animation frames,
+            // then its screen.
+            after.flatMap((o) => [...o.animationFrames, o.screen]).forEach((s, i) => assert.deepEqual(
+                rows(s), rows(example.reference.screens[screen + 1 + i]), `${label}, screen ${i + 1}`));
+            const calls = after.flatMap((o) => o.rng);
+            assert.deepEqual(calls, rng(calls.length), label);
+            assert.equal(session.segmentError ?? null, null, label);
+            await session.close();
+        }
+    }
 });
 
 test('export, import and export again give the same record, and play goes on alike', async () => {

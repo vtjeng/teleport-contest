@@ -1454,8 +1454,10 @@ async function redraw(state, p, glyphs) {
     // not on top there; the exporting game ran no such redraw.
     state.u.bc_felt = felt;
     state.level.locations.forEach((col, x) => col.forEach((loc, y) => { loc.remembered_glyph = glyphs[x][y]; }));
+    // FIELDS 14, "Drawn glyphs": a null list (the default) is a writer that
+    // did not record the drawn map, so what docrt() drew stands.
     const drawn = new Map((p?.drawnGlyphs ?? []).map((d) => [`${d.x},${d.y}`, glyphNumber(d.glyph)]));
-    for (let y = 0; y < 21; y++) {
+    for (let y = 0; y < 21 && p?.drawnGlyphs; y++) {
         for (let x = 1; x < 80; x++) {
             const want = drawn.get(`${x},${y}`)
                 ?? state.level.locations[x][y].remembered_glyph?.glyph ?? G.GLYPH_UNEXPLORED_OFF;
@@ -1467,7 +1469,8 @@ async function redraw(state, p, glyphs) {
     state.disp.botlx = true;
     await bot();
     const display = state.nhDisplay;
-    const shown = p?.messageWindow?.currentMessages?.[0];
+    // FIELDS 14: "readers join the elements with \n".
+    const shown = p?.messageWindow?.currentMessages?.join('\n');
     if (shown) {
         const rows = shown.split('\n');
         rows.forEach((row, y) => {

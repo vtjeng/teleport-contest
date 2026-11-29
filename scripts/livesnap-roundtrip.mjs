@@ -20,8 +20,19 @@
 //      that point, stepped with the next --keys keys of the session, must
 //      give the same observations (phase, turn, screen, PRNG calls and
 //      animation frames) as the original game did.
-// With --strip the import reads a copy with every schema default left out,
-// as the kit's saves are written. With --deep, step 1 also compares the
+// With --strip the import reads a copy with every schema default left out.
+// With --transform=a,b+c each record is imported once per listed transform
+// of scripts/livesnap-transform.mjs (a `+` applies several in turn), as
+// another writer could encode it; `--transform=all` lists every transform
+// and the kit saves' encoding (canonical) combined with each. With
+// --judge-config the import gets the config the judge passes (FIELDS.md
+// section 0, "The config of an import"): the record's own, plus
+// historyLimit, plus the session's modules when the record enables none.
+// With --modules every game that configures no module is launched with
+// the kit's Quendor module installed (and, unless its options enable it,
+// disabled), as the judge's sessions may be.
+// Each import also reports an engine error contained during the
+// continuation and every note_unported() hit it adds. With --deep, step 1 also compares the
 // whole engine state reachable from `game` with the exporting game's
 // (scripts/livesnap-state-diff.mjs), which locates a field the import
 // misses before the continuation shows it.
@@ -48,17 +59,24 @@ import { recordedInputCodes } from '../js/jsmain.js';
 import { canonicalPresentation, canonicalRecord, diffRecords, strippedRecord } from './livesnap-schema.mjs';
 import { kitModule, launchConfig, memoryStorage } from './phase2-replay.mjs';
 import { dumpState, diffStates } from './livesnap-state-diff.mjs';
+import { TRANSFORMS, transformRecord } from './livesnap-transform.mjs';
 
 function parseArgs(argv) {
     const options = { keys: 20, every: 50, paths: 40, strip: false, deep: false, example: false, kit: false,
-        targets: [] };
+        transforms: [[]], judgeConfig: false, modules: false, targets: [] };
     for (const arg of argv) {
-        const m = /^--(\w+)(?:=(.*))?$/.exec(arg);
+        const m = /^--([\w-]+)(?:=(.*))?$/.exec(arg);
         if (!m) options.targets.push(arg);
         else if (m[1] === 'keys' || m[1] === 'every' || m[1] === 'paths') {
             options[m[1]] = Number(m[2]);
             if (m[1] === 'every') options.everyGiven = true;
-        }
+        } else if (m[1] === 'transform') {
+            const names = m[2] === 'all'
+                ? [...Object.keys(TRANSFORMS), ...Object.keys(TRANSFORMS).filter((n) => n !== 'canonical')
+                    .map((n) => `canonical+${n}`)]
+                : m[2].split(',');
+            options.transforms = names.map((n) => n.split('+'));
+        } else if (m[1] === 'judge-config') options.judgeConfig = true;
         else if (m[1] in options) options[m[1]] = true;
         else throw new Error(`unknown option ${arg}`);
     }
@@ -138,6 +156,7 @@ async function firstPass(input, options, out) {
     const storage = memoryStorage();
     const observations = [];
     const saves = [];
+    const unported = new Set();
     let index = 0;
     for (const [s, segment] of input.segments.entries()) {
         const { session, observation } = await createSession(segment.config, { storage });
@@ -160,6 +179,9 @@ async function firstPass(input, options, out) {
                 const files = Array.from({ length: storage.length }, (_, k) => storage.key(k))
                     .map((name) => [name, storage.getItem(name)]);
                 saves.push({ segment: s, step, index: index + step, files,
+                    // What the original game had noted unported by the end
+                    // of the continuation is filled in after the pass.
+                    unported: new Set(),
                     text: JSON.stringify(record), state: options.deep ? dumpState() : null });
             } catch (error) {
                 out.push(`  export at ${index + step} failed: ${error.message}`);
@@ -176,24 +198,43 @@ async function firstPass(input, options, out) {
         await session.close();
         observations.push(obs);
         index += obs.length;
+        for (const f of game.unported ?? []) unported.add(f);
     }
-    return { observations, saves };
+    return { observations, saves, unported };
 }
 
 // Wall time of every import, for the README's 10-second limit.
 const importTimes = [];
+// note_unported() hits a continuation adds that the original game did not.
+const unportedNotes = [];
 
-async function checkSave(input, save, observations, options) {
+// The config the judge passes with a record (FIELDS.md section 0): the
+// record's own, historyLimit in a session with undo, and the session's
+// modules, installed and disabled, when the record enables none.
+function judgeConfig(record, launch) {
+    const config = { ...record.config, historyLimit: launch.historyLimit ?? 100 };
+    if (!record.config.jsModules && launch.jsModules) config.jsModules = launch.jsModules;
+    return config;
+}
+
+async function checkSave(input, save, observations, options, transform = []) {
     const segment = input.segments[save.segment];
     const record = JSON.parse(save.text);
-    const label = `boundary ${save.index} (segment ${save.segment}, step ${save.step}, turn ${record.game.manifest.checkpoint.moves})`;
-    const imported = options.strip ? strippedRecord(record) : record;
+    const label = `boundary ${save.index} (segment ${save.segment}, step ${save.step}, turn ${record.game.manifest.checkpoint.moves})`
+        + (transform.length ? ` [${transform.join('+')}]` : '');
+    let imported = options.strip ? strippedRecord(record) : record;
+    try {
+        imported = transformRecord(imported, transform);
+    } catch (error) {
+        return [`${label}: transform threw ${error.stack}`];
+    }
     let opened;
     try {
         const storage = memoryStorage();
         for (const [name, value] of save.files) storage.setItem(name, value);
         const started = performance.now();
-        opened = await importLivesnap(imported, segment.config, { storage });
+        opened = await importLivesnap(imported, options.judgeConfig ? judgeConfig(record, segment.config)
+            : segment.config, { storage });
         importTimes.push(performance.now() - started);
     } catch (error) {
         return [`${label}: import threw ${error.stack}`];
@@ -220,6 +261,8 @@ async function checkSave(input, save, observations, options) {
                     .map((d) => `      ${d.path}: ${JSON.stringify(d.a)?.slice(0, 120)} != ${JSON.stringify(d.b)?.slice(0, 120)}`).join('\n')}`);
             }
         }
+        const unported = new Set(game.unported ?? []);
+        if (unported.size) problems.push(`import noted unported: ${[...unported].join(', ')}`);
         const keys = segment.keys.slice(save.step, save.step + options.keys);
         for (const [i, key] of keys.entries()) {
             const expected = observations[save.segment][save.step + i + 1];
@@ -231,7 +274,15 @@ async function checkSave(input, save, observations, options) {
                     + (session.segmentError ? `\n      engine error: ${session.segmentError.stack}` : ''));
                 break;
             }
-            if (got.phase === 'terminal') break;
+            const added = [...(game.unported ?? [])].filter((f) => !unported.has(f) && !save.unported.has(f));
+            if (added.length) {
+                unportedNotes.push(`${label}: key ${i + 1} noted unported ${added.join(', ')}`);
+                for (const f of added) unported.add(f);
+            }
+            if (got.phase === 'terminal') {
+                if (session.segmentError) problems.push(`key ${i + 1}: engine error ${session.segmentError.stack}`);
+                break;
+            }
         }
     } finally {
         await session.close();
@@ -259,17 +310,25 @@ function kitInputs(options) {
 
 async function checkSession(path, spec, options, given = null) {
     const input = given ?? sessionInput(path, spec);
+    if (options.modules) {
+        const quendor = kitModule({ id: 'quendor', entry: 'index.mjs', source: 'extensions/quendor/' });
+        for (const segment of input.segments) segment.config.jsModules ??= [quendor];
+    }
     const lines = [];
-    const { observations, saves } = await firstPass(input, options, lines);
+    const { observations, saves, unported: unportedSeen } = await firstPass(input, options, lines);
     let failed = 0;
     for (const save of saves) {
-        const problems = await checkSave(input, save, observations, options);
-        if (problems.length) failed++;
-        lines.push(...problems.map((p) => `  ${p}`));
+        save.unported = unportedSeen;
+        for (const transform of options.transforms) {
+            const problems = await checkSave(input, save, observations, options, transform);
+            if (problems.length) failed++;
+            lines.push(...problems.map((p) => `  ${p}`));
+        }
     }
-    console.log(`${failed ? 'FAIL' : 'ok  '} ${path}: ${saves.length - failed}/${saves.length} boundaries`);
+    const total = saves.length * options.transforms.length;
+    console.log(`${failed ? 'FAIL' : 'ok  '} ${path}: ${total - failed}/${total} imports`);
     for (const line of lines) console.log(line);
-    return { checked: saves.length, failed };
+    return { checked: total, failed };
 }
 
 // ── The worked example ──
@@ -346,7 +405,8 @@ async function main() {
         checked += result.checked;
         failed += result.failed;
     }
-    console.log(`${checked - failed}/${checked} boundaries passed; slowest import `
+    for (const note of unportedNotes) console.log(`note ${note}`);
+    console.log(`${checked - failed}/${checked} imports passed; slowest import `
         + `${Math.max(0, ...importTimes).toFixed(0)} ms`);
     if (failed) process.exitCode = 1;
 }
