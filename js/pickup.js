@@ -207,6 +207,7 @@ import {
     feel_cockatrice,
     useup,
     will_feel_cockatrice,
+    check_for_puzzling_nonmerge,
 } from './invent.js';
 import {
     bigmonst, hides_under, is_rider, nohands, nolimbs, notake,
@@ -246,7 +247,7 @@ import { PM_CLERIC, PM_HOUSECAT, PM_ICE_TROLL, PM_STONE_GOLEM } from './monsters
 import { hideunder } from './mon.js';
 import {
     an, ansimpleoname, corpse_xname, Doname2, killer_xname, Tobjnam, Yname2,
-    Ysimple_name2, donameFresh, doname_with_price,
+    Ysimple_name2, donameFresh, doname_with_price, doname_with_cgender,
     otense, safe_qbuf, the, The, thesimpleoname, vtense, xnameFresh, yname,
     ysimple_name,
 } from './objnam.js';
@@ -671,6 +672,7 @@ export async function query_objlist(
         return { n: 1, pick_list };
     }
 
+    const puzzling_count = check_for_puzzling_nonmerge(olist, state);
     const sorted = (qflags & INVORDER_SORT) !== 0;
     const sortflags = query_objlist_sortflags(qflags, state);
     // C's sortloot() calls allow() while it builds the temporary Loot array.
@@ -744,7 +746,9 @@ export async function query_objlist(
                 groupSelector,
                 // C always uses this naming mode, even without a shop quote.
                 // It also controls joining wizard weight into parentheses.
-                label: doname_with_price(curr, state, { currencyName: currency }),
+                label: puzzling_count
+                    ? doname_with_cgender(curr, state, true, { currencyName: currency })
+                    : doname_with_price(curr, state, { currencyName: currency }),
                 value: curr,
                 glyphInfo,
             });

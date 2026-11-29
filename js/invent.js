@@ -160,6 +160,8 @@ import {
     WIN_ERR,
     ALL_FINISHED,
     FIG_TRANSFORM,
+    CORPSTAT_FEMALE,
+    CORPSTAT_MALE,
 } from './const.js';
 import {
     ART_MJOLLNIR, confers_luck, discover_artifact, set_artifact_intrinsic,
@@ -175,6 +177,7 @@ import { makeplural } from './fruit.js';
 import { digit, textBytes, ing_suffix, letter, nh_deterministic_qsort, s_suffix, strstri, strsubst, visctrl, upstart, strcmpi, strncmpi } from './hacklib.js';
 import {
     LOW_PM,
+    NUMMONS,
     PM_ARCHEOLOGIST,
     PM_CLERIC,
 } from './monsters.js';
@@ -360,6 +363,7 @@ import {
     cxname_singular,
     donameFresh,
     doname_with_price,
+    doname_with_cgender,
     distant_name,
     is_plural,
     not_fully_identified,
@@ -2000,6 +2004,7 @@ export async function display_pickinv(
     const unidCount = wizid ? count_unidentified(inventoryHead(state), state) : 0;
     const menuHow = wizid ? PICK_ANY
         : want_reply ? PICK_ONE : PICK_NONE;
+    const puzzling_count = check_for_puzzling_nonmerge(inventoryHead(state), state);
     const items = [];
     let gotsomething = false;
     let skippedGold = false;
@@ -2067,7 +2072,8 @@ export async function display_pickinv(
                     // default class symbol its group accelerator.
                     ...(wizid ? { groupSelector: String.fromCharCode(
                         DEFAULT_PRIMARY_SYMBOLS[SYM_OFF_O + otmp.oclass]) } : {}),
-                    label: donameFresh(otmp, state),
+                    label: puzzling_count ? doname_with_cgender(otmp, state)
+                        : donameFresh(otmp, state),
                     value: wizid ? otmp : otmp.invlet,
                     glyphInfo,
                 });
@@ -2106,7 +2112,8 @@ export async function display_pickinv(
                     // default class symbol its group accelerator.
                     ...(wizid ? { groupSelector: String.fromCharCode(
                         DEFAULT_PRIMARY_SYMBOLS[SYM_OFF_O + otmp.oclass]) } : {}),
-                    label: donameFresh(otmp, state),
+                    label: puzzling_count ? doname_with_cgender(otmp, state)
+                        : donameFresh(otmp, state),
                     value: wizid ? otmp : otmp.invlet,
                     glyphInfo,
                 });
@@ -2562,6 +2569,8 @@ export async function look_here(
     // invent.c look_here() describes the feature before its blind-surface
     // wording. Both helpers can consume display RNG, and dfeature_at() also
     // updates ice_rating; admission must leave these effects to the live call.
+    // C walks otmp's nobj chain, the floor list from the pile's top object.
+    const puzzling_count = check_for_puzzling_nonmerge(otmp, state);
     let dfeature = dfeature_at(ux, uy, state);
     if (dfeature === 'pool of water' && state.u.uinwater) dfeature = null;
     let skip_dfeature = plan.skip_dfeature;
@@ -2663,8 +2672,11 @@ export async function look_here(
             // including on the shopkeeper's square, which costly_spot()
             // excludes.
             lines.push(canFeelCockatrice
-                ? `${donameFresh(object, state)}...`
-                : doname_with_price(object, state, { currencyName: currency }));
+                ? `${puzzling_count ? doname_with_cgender(object, state)
+                    : donameFresh(object, state)}...`
+                : puzzling_count
+                    ? doname_with_cgender(object, state, true, { currencyName: currency })
+                    : doname_with_price(object, state, { currencyName: currency }));
             if (canFeelCockatrice) {
                 feltCockatrice = object;
                 break;
@@ -2779,6 +2791,42 @@ export function count_unidentified(objchn, state = game) {
         if (not_fully_identified(obj, state)) ++unidCount;
     }
     return unidCount;
+}
+
+// C ref: invent.c check_for_puzzling_nonmerge(). Marks the letters of corpses
+// that share a species but not a gender (a neuter corpse counts as female),
+// so that doname_with_cgender() names their gender. Letters with no corpse
+// keep species 0 and gender 0, so a species-0 corpse matches them too.
+export function check_for_puzzling_nonmerge(objchn, state = game) {
+    const mnums = new Array(53).fill(0), gndr = new Array(53).fill(0);
+    let puzzling_cnt = 0, at_least_one = false;
+    state.gp ??= {};
+    state.gp.puzzling_criteria = 0;
+    state.gp.puzzling_ilets = new Array(53).fill(0);
+    for (let obj = objchn; obj; obj = obj.nobj) {
+        if (obj.otyp === CORPSE && obj.corpsenm >= 0 && obj.corpsenm < NUMMONS) {
+            const ilet = obj.invlet ?? '';
+            const idx = ilet >= 'A' && ilet <= 'Z' ? ilet.charCodeAt(0) - 65
+                : ilet >= 'a' && ilet <= 'z' ? ilet.charCodeAt(0) - 97 + 26 : 53;
+            if (idx < 53) {
+                mnums[idx] = obj.corpsenm;
+                gndr[idx] = (obj.spe & CORPSTAT_MALE) ? CORPSTAT_MALE : CORPSTAT_FEMALE;
+                at_least_one = true;
+            }
+        }
+    }
+    if (at_least_one) {
+        for (let i = 0; i < 52; ++i) {
+            for (let k = i + 1; k < 52; ++k) {
+                if (mnums[k] === mnums[i] && gndr[k] !== gndr[i]) {
+                    ++puzzling_cnt;
+                    state.gp.puzzling_ilets[i] = state.gp.puzzling_ilets[k] = 1;
+                }
+            }
+        }
+        if (puzzling_cnt) state.gp.puzzling_criteria = 411;
+    }
+    return puzzling_cnt;
 }
 
 // C ref: invent.c set_cknown_lknown() (2624-2635). Containers and statues

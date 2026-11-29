@@ -1601,6 +1601,7 @@ export const CXN_NO_PFX = 2;
 export const CXN_PFX_THE = 4;
 export const CXN_ARTICLE = 8;
 export const CXN_NOCORPSE = 16;
+export const CXN_ADDGNDR = 32;
 export const SELL_NORMAL = (0);
 export const SELL_DELIBERATE = (1);
 export const SELL_DONTSELL = (2);
