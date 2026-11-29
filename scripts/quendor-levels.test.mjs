@@ -497,6 +497,17 @@ test('grue: its corpse is named and eaten as a gremlin-like corpse', () => play(
     assert.doesNotMatch(lines, /Program in disorder/);
 }));
 
+// ── Wizard mode (API.md, "Never random, never genocided, no bones") ──
+
+test('wizard ^G makes a module monster by its name', () => play('quarry', async (g) => {
+    await g.keys('\x07grue\r');
+    await g.settle();
+    assert.match(g.messages(), /A grue appears next to you\./);
+    let grue = null;
+    for (let m = g.game.level.monlist; m; m = m.nmon) if (m.data.mod_id === 'quendor:grue') grue = m;
+    assert.ok(grue);
+}));
+
 // ── The host's map record (js/extension_api.js getmap) ──
 
 // nhlua.c nhl_getmap: each terrain's flag bits, read from levl[x][y].flags.

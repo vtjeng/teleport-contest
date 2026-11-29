@@ -3515,6 +3515,15 @@ export function create_particular_parse(str, state = game) {
     } else {
         d.fem = named.gender;
     }
+    // phase2/extensions/API.md, "Never random, never genocided, no bones":
+    // wizard mode's ^G makes a module monster by its name, which
+    // name_to_monplus(), stopping at NUMMONS like C's, never finds.
+    if (d.which === NON_PM) {
+        const wanted = bufp.toLowerCase();
+        const index = state.mons.findIndex((ptr) => ptr?.mod_id
+            && ptr.pmnames[NEUTRAL].toLowerCase() === wanted);
+        if (index > 0) d.which = index;
+    }
     if (ismnum(d.which)) return d;
 
     const mndxRef = { value: d.which };
