@@ -30,7 +30,6 @@ The source-pinned tests and the generators read the C and Lua source from
 | C message coverage | Part of `npm test` | `docs/c-message-coverage.md`, the C sources, `js/`, `scripts/c-message-exemptions.mjs` | `scripts/c-message-coverage.mjs` lists C message texts absent from the string literals of `js/`, apart from the exempt ones that `scripts/c-message-exemptions.mjs` and `scripts/not-ported-by-design.mjs` explain. The test fails when the committed report is stale, or when an exemption matches no C message, names a text `js/` now contains, or lacks a reason or approval. |
 | Regression recordings | Part of Checkpoint | `recordings/**/*.session.json`, made by the C recorder from `recipes/` | Every RNG call and every 24x80 screen with its cursor. Animation frames are counted but do not fail a recording. Attributes on blank cells are ignored, as the judge ignores them. |
 | Fixed sessions | `node scripts/score-development.mjs` | The 33 files in `sessions/` and the 11 in `sessions/holdout/` | The same comparison, scored by the judge's `frozen/ps_test_runner.mjs`. Checkpoint also fails if the score falls below `score-baseline.json`. |
-| Synthetic batches | Hosted Checkpoint, or `node scripts/score-challenges.mjs --batch v<N> --output <file>` | `challenges/manifest.json` (v1), `challenges/manifests/` (v2 to v98), `challenges/cases/` | The same comparison over the 98 admitted batches. |
 | Session scan | Part of Checkpoint | The fixed sessions | `scan-sessions.mjs --json`, plus `check-overread.mjs`, which fails if a replay reads past the end of its input. |
 | Judge entry point | Part of `npm test` | `scripts/run-segment-imports.test.mjs` | Fails if a file outside `frozen/` takes the judge's `runSegment` from `js/jsmain.js`, which ends a crashed segment instead of throwing, rather than `runSegmentStrict`. |
 | Known failures | Part of `npm test` | `scripts/known-failures.test.mjs` | Recordings that do not match yet, reported as `# TODO` without failing the suite. |
@@ -41,8 +40,7 @@ The source-pinned tests and the generators read the C and Lua source from
 The hosted **Checkpoint** workflow (`.github/workflows/checkpoint-trial.yml`)
 runs every check above in parallel. It took 10 minutes in run
 [41171076629](https://github.com/vtjeng/teleport-contest/actions/runs/41171076629).
-A push to any `integration-checkpoint/**` branch starts it, except
-`integration-checkpoint/admission/**`, which the Admission workflow handles.
+A push to any `integration-checkpoint/**` branch starts it.
 It can also be started by hand (`workflow_dispatch`).
 
 The same push starts the **macOS recordings** workflow
@@ -67,10 +65,10 @@ run's commit, and the tree must have no changes other than report files.
 result for a commit (HEAD by default): each check's verdict, recording and
 fixed-session totals, synthetic totals and every failing synthetic case.
 
-`npm run checkpoint` runs the same checks except the synthetic batches, in a
-new worktree of HEAD under `/tmp`. Nobody has run it since lint joined its
-checks on 2026-10-12, and it may fail there because the new worktree has no
-`node_modules`. Use the hosted run.
+`npm run checkpoint` runs the same checks in a new worktree of HEAD under
+`/tmp`. Nobody has run it since lint joined its checks on 2026-10-12, and it
+may fail there because the new worktree has no `node_modules`. Use the
+hosted run.
 
 ## Known failures
 
@@ -87,33 +85,12 @@ Update this table in the commit that fixes or adds a known failure.
 
 ### Invalid references
 
-`challenges/invalid-references.json` lists the admitted synthetic cases whose
-recording is wrong. Each entry gives the case, its batch, the cause, the
-evidence files and the exact screen, RNG and cursor counts the case is
-expected to produce. `scripts/checkpoint-report.mjs`, the summary that
-`scripts/fetch-hosted-checkpoint.mjs` prints and the Checkpoint workflow's
-**Checkpoint report** job read that file. They report a listed case on an
-`INVALID` line, apart from port failures, and compute the `Synthetic:`
-headline over the remaining cases. The `Synthetic, all admitted cases:` line
-and `--json` keep the raw totals. Neither the Checkpoint verdict nor any
-score uses the list.
-
-| Case | Cause |
-| --- | --- |
-| `v32-version-build-options`, `v35-version-feature-report`, `v48-short-version-command-attempt1` | Recorded on the Linux recorder, so the version text shows `Unix` and `/dev/urandom` where the judge's macOS recorder and the port show `MacOS` and `/dev/random`. See "Local recordings and the judge's host". |
-| `v35-gehennom-juiblex` | A screen-buffer overflow in recorder patch 006 overwrote nine recorded cursor positions. All RNG calls match. |
-
-A listed case is set apart only while its counts equal the entry's expected
-counts and its replay raises no error. The report prints a `CHECK` line under
-"Invalid-reference list needs attention" when a listed case matches, when its
-counts change (for example, a new RNG mismatch) or when no evaluation holds
-it. A case that changed stays an ordinary `FAIL`.
-
-Add an entry only with evidence that the reference, not the port, is wrong:
-an investigation under `investigations/synthetic/` or a measured host
-difference. Remove an entry when its case matches. When a case's counts
-change for a reason that leaves the reference invalid, update `expected` in
-the same commit as that reason.
+Phase I kept `challenges/invalid-references.json`, a list of the admitted
+synthetic cases whose recording, not the port, was wrong. It was deleted
+with the rest of `challenges/` when Phase II replaced the synthetic batches
+with recordings under `recordings/`; it remains in Git history.
+`scripts/checkpoint-report.mjs` still reports a list's entries apart from
+port failures when a caller passes one, but no longer reads a default list.
 
 ## Deliberate gaps
 
@@ -722,8 +699,6 @@ left in place.
 ## Other workflows and scripts
 
 - `lint.yml` runs ESLint on pushes to `main` and on pull requests.
-- `admission.yml` runs batch admission on `integration-checkpoint/admission/**`
-  pushes (`scripts/admission-ci.mjs`).
 - Four workflows run only by hand: `coverage.yml` reports the `js/` lines
   that neither the tests nor the fixed sessions execute, `regex-resources.yml`
   measures startup regular-expression resources, `score.yml` scores the

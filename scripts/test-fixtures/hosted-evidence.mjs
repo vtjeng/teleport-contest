@@ -2,7 +2,7 @@ import {encodeEvidence} from '../hosted-evidence.mjs';
 
 export function evidenceApi(run, files, kind = 'checkpoint', onRead = () => {}) {
     const repository = run.repository.full_name;
-    const job = kind === 'checkpoint' ? 'Combined checkpoint result' : 'Save complete admission evidence';
+    const job = 'Combined checkpoint result';
     return path => {
         onRead(path);
         if (path.includes('/actions/runs/') && !path.includes('/jobs')) return JSON.stringify(run);

@@ -7,7 +7,6 @@ import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import { copiedRecipe, verifyEvent } from './worker-delivery.mjs';
 import { corpusDigest, digest } from './challenge-results.mjs';
-import { preparedFromDelivery } from './admit-challenge-batch.mjs';
 import { executionTree } from './checkpoint-reuse.mjs';
 import { COLUMNS } from './score-log.mjs';
 import {recordEvent} from './worker-state.mjs';
@@ -408,7 +407,6 @@ test('Prep submissions enforce saved comparisons, preserve old packets and requi
     const packet = JSON.parse(readFileSync(submitted.deliveries[head].evidence, 'utf8'));
     assert.equal(packet.checks.find(check => check.kind === 'comparison').output, readFileSync(comparisonLog, 'utf8'));
     assert.deepEqual(packet.manifest, manifest);
-    assert.deepEqual(preparedFromDelivery(submitted.deliveries[head].evidence), manifest);
     assert.equal(f.git(worker, 'ls-tree', '-r', '--name-only', head, '--',
         'challenges/manifests'), '');
     // Reuse the tiny fixture recording to test batch scoping and dependency
@@ -439,7 +437,7 @@ test('Prep submissions enforce saved comparisons, preserve old packets and requi
     assert.deepEqual(next.deliveries[nextHead].commits, [nextHead]);
     assert.deepEqual(next.deliveries[nextHead].paths.sort(), [nextRecipe, nextRecording].sort());
     assert.deepEqual(next.deliveries[nextHead].dependencies, [head]);
-    assert.deepEqual(preparedFromDelivery(next.deliveries[head].evidence), manifest,
+    assert.deepEqual(JSON.parse(readFileSync(next.deliveries[head].evidence, 'utf8')).manifest, manifest,
         'the earlier immutable packet survives new worktree-local evidence');
     f.git(f.root, 'cherry-pick', head);
     const preflight = f.success(['preflight', '--task', 'prep-v2']);

@@ -12,7 +12,6 @@ import { BOOKKEEPING_FILES, executionTree } from './checkpoint-reuse.mjs';
 import { validInvestigation } from './investigation-cache.mjs';
 import { corpusDigest, validateEvaluation } from './challenge-results.mjs';
 import { normalizeSession } from '../frozen/session_loader.mjs';
-import { readAdmissionReceipt } from './admission-proof.mjs';
 import { readCheckpointResult } from './checkpoint-results.mjs';
 import { acceptedMain } from './worker-backlog.mjs';
 import { requireMainWorkAccess } from './main-work.mjs';
@@ -453,14 +452,7 @@ function verifyInvestigationReport(root, tested, reportCommit, path, session) {
     }
 }
 
-export function verifyPublicationChanges(root, tested, published, admission) {
-    if (admission) {
-        const receipt = readAdmissionReceipt(root, admission);
-        check(isAncestor(root, tested, receipt.base) && isAncestor(root, receipt.commit, published),
-            'admission must follow the gameplay checkpoint and precede publication');
-        verifyPublicationChanges(root, tested, receipt.base);
-        tested = receipt.commit;
-    }
+export function verifyPublicationChanges(root, tested, published) {
     // Keep checkpoint reuse conservative. Publication alone permits checked
     // reports written after closure; the original tested commit stays intact.
     if (executionTree(root, tested) === executionTree(root, published)) return;
@@ -600,7 +592,7 @@ export function verifyEvent(root, state, input) {
                 'supplemental checkpoint must be between accepted integration and publication');
             tested = summary.commit;
         }
-        verifyPublicationChanges(root, tested, event.commit, event.supplementalAdmission);
+        verifyPublicationChanges(root, tested, event.commit);
         verifyPublicMain(root, event.commit);
     }
     if (event.type === 'publication-confirmed') {
