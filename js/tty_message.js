@@ -560,8 +560,9 @@ async function ttyPlineCore(
     // update_topl() assigns `notdied` inside the last operand of its same-line
     // condition.  A long prior/death combination short-circuits before that
     // comparison, preserving WIN_STOP as an upstream quirk.
+    // f08b2abe tests *gt.toplines first, too.
     const deathComparisonReached = deathMessage
-        && (Boolean(current) || stoppedAtEntry)
+        && (Boolean(current) || stoppedAtEntry) && Boolean(state._ttyToplines)
         && fitsOnTtyTopline(priorTopline, next, columns);
     // C ref: pline.c vpline(). Once the hero is on the map, every message
     // flushes pending map and bottom-line changes before update_topl() can
