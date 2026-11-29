@@ -2,6 +2,9 @@
 const ATR_BOLD = 1, ATR_INVERSE = 7, ATR_UNDERLINE = 4;
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+import { prepareRecorderIncludes } from './recorder-headers.mjs';
 import test from 'node:test';
 
 import { config_error_done } from '../js/cfgfiles.js';
@@ -321,8 +324,9 @@ test('every startup boolean writes its generated C address only', () => {
             );
         }
     }
-    assert.equal(rows.length, 103);
-    assert.equal(noncanonical, 65);
+    // Recorder patch 007 adds undo, held in iflags.
+    assert.equal(rows.length, 104);
+    assert.equal(noncanonical, 66);
 });
 
 test('startup boolean post-write effects preserve their source order', () => {
@@ -3153,14 +3157,12 @@ test('every malformed status highlight reports its C message', () => {
             ["Field 'alignment' does not support numeric values."]],
         // initblstats[] spells this field "HD", and the message quotes it.
         ['hd/<50%/red', ["Cannot use percent with 'HD'."]],
-        // C quotes initblstats[fld].fldname with fld = BL_TERRAIN (25), and
-        // row 25 of botl.c initblstats[] is "armor" because "version" (BL_VERS,
-        // 26) sits at row 23.  terrain is the last of the four rotated rows.
+        // C quotes initblstats[fld].fldname; f08b2abe moves "version" to row
+        // 26, so each row now matches its BL_ index.
         ['terrain/50/red',
-            ["Field 'armor' does not support numeric values."]],
-        // version is BL_VERS (26), and row 26 is "terrain".
-        ['version/<50%/red',
             ["Field 'terrain' does not support numeric values."]],
+        ['version/<50%/red',
+            ["Field 'version' does not support numeric values."]],
         // LARGEST_INT is 32767, and the message prints the parsed value with
         // the relationship it was given rather than the text as typed.
         ['hitpoints/40000/red',
@@ -3948,10 +3950,15 @@ function splitTopLevelCommas(text) {
 test('the generated option table takes parser metadata from optlist.h', () => {
     // Comments carry placeholder calls such as "NHOPTC(gender) -- moved to
     // top", which the call scan below would otherwise read as rows.
-    const header = readFileSync(
-        new URL('../nethack-c/upstream/include/optlist.h', import.meta.url),
-        'utf8',
-    ).replace(/\/\*[\s\S]*?\*\//gu, ' ');
+    // The recorder's patched header: patch 007 adds the undo row.
+    const source = prepareRecorderIncludes();
+    let header;
+    try {
+        header = readFileSync(join(source.includeDir, 'optlist.h'), 'utf8')
+            .replace(/\/\*[\s\S]*?\*\//gu, ' ');
+    } finally {
+        source.cleanup();
+    }
 
     const structBody = /struct allopt_t \{([\s\S]*?)\n\};/u.exec(header)[1];
     const members = [];
