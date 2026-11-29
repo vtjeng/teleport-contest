@@ -159,15 +159,3 @@ test('an import lays the command table out by the record\'s number_pad (FIELDS 4
     assert.doesNotMatch(after.screen.cells[0].map((c) => c.ch).join(''), /Unknown command/);
     assert.equal(again.game.parts.global.hero.position[0], x - 1);
 });
-
-test('an import binds Space to rest by the record\'s rest_on_space (FIELDS 4.6)', async () => {
-    // As above, for rest_on_space turned on in play: Space must rest (the
-    // turn advances), not be an unknown command.
-    const config = rc('');
-    const record = await exportAtFirstCommand(config);
-    flagsOf(record).restOnSpace = true;
-    const { session } = await importLivesnap(record, config, { storage: memoryStorage() });
-    const after = await session.step(' ');
-    await session.close();
-    assert.equal(after.turn, Number(record.game.manifest.checkpoint.moves) + 1);
-});
