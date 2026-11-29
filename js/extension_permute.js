@@ -95,9 +95,12 @@ function split_reason(state, moves) {
 }
 
 // A trap's map endpoints: launch (C's launch, and teledest, which trap.h
-// aliases to it) when it is on the map, and a rolling boulder trap's launch2.
+// aliases to it; js/trap.js makes trap.teledest the same object, but a copy
+// made apart from it is moved too) when it is on the map, and a rolling
+// boulder trap's launch2.
 function trap_endpoints(trap) {
-    return [trap.launch, trap.ttyp === ROLLING_BOULDER_TRAP ? trap.launch2 : null]
+    return [trap.launch, trap.teledest !== trap.launch ? trap.teledest : null,
+        trap.ttyp === ROLLING_BOULDER_TRAP ? trap.launch2 : null]
         .filter((p) => p && p.x >= 1);
 }
 
