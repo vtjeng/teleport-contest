@@ -28,8 +28,8 @@
       "rng": 2371
     },
     "holdout/seed0106-priest-extcmd-sweep.session.json": {
-      "screens": 264,
-      "rng": 4146
+      "screens": 267,
+      "rng": 4199
     },
     "holdout/seed0116-wizard-wear-shop.session.json": {
       "screens": 127,
@@ -52,8 +52,8 @@
       "rng": 2458
     },
     "holdout/seed4500-knight-coverage.session.json": {
-      "screens": 1631,
-      "rng": 101737
+      "screens": 1814,
+      "rng": 113437
     },
     "seed0004-feeding-pony.session.json": {
       "screens": 409,
@@ -64,31 +64,31 @@
       "rng": 6736
     },
     "seed0007-rogue-snake-swamp.session.json": {
-      "screens": 25,
-      "rng": 6526
+      "screens": 302,
+      "rng": 7102
     },
     "seed0012-monk-vault-escort.session.json": {
-      "screens": 307,
-      "rng": 13878
+      "screens": 308,
+      "rng": 13902
     },
     "seed0013-friday13-save-then-fullmoon-restore.session.json": {
-      "screens": 3,
-      "rng": 551
+      "screens": 99,
+      "rng": 3964
     },
     "seed0013-rogue-friday13-combat.session.json": {
-      "screens": 1,
-      "rng": 553
+      "screens": 59,
+      "rng": 4001
     },
     "seed0014-dequa-fountain-explore.session.json": {
       "screens": 714,
       "rng": 59178
     },
     "seed0015-valk-level2-pit-dog-wait.session.json": {
-      "screens": 1,
-      "rng": 870
+      "screens": 44,
+      "rng": 3742
     },
     "seed0016-healer-newmoon-eat-zap.session.json": {
-      "screens": 35,
+      "screens": 36,
       "rng": 3656
     },
     "seed0017-samurai-altar-pray.session.json": {
@@ -96,8 +96,8 @@
       "rng": 3465
     },
     "seed0030-ten-diverse-deaths.session.json": {
-      "screens": 1710,
-      "rng": 7559
+      "screens": 1948,
+      "rng": 100509
     },
     "seed0077-rogue-chargen.session.json": {
       "screens": 33,
@@ -124,7 +124,7 @@
       "rng": 2902
     },
     "seed0108-wizard-extcmd-wishlist.session.json": {
-      "screens": 300,
+      "screens": 303,
       "rng": 16958
     },
     "seed0200-monk-north-search.session.json": {
@@ -132,20 +132,20 @@
       "rng": 3822
     },
     "seed0360-wizard-world-tour.session.json": {
-      "screens": 396,
-      "rng": 101353
+      "screens": 833,
+      "rng": 124603
     },
     "seed0361-archeologist-tour.session.json": {
-      "screens": 183,
-      "rng": 4372
+      "screens": 366,
+      "rng": 69270
     },
     "seed0367-priest-quest-tour.session.json": {
-      "screens": 221,
-      "rng": 3622
+      "screens": 324,
+      "rng": 60005
     },
     "seed0373-barbarian-quest-tour.session.json": {
-      "screens": 74,
-      "rng": 9807
+      "screens": 124,
+      "rng": 36415
     },
     "seed0383-wizard-hallucinate.session.json": {
       "screens": 219,
@@ -168,20 +168,20 @@
       "rng": 2768
     },
     "seed2200-wizard-quaff-zap-read.session.json": {
-      "screens": 210,
-      "rng": 2991
+      "screens": 230,
+      "rng": 3041
     },
     "seed2600-wizard-custom-binds.session.json": {
-      "screens": 3,
-      "rng": 1090
+      "screens": 38,
+      "rng": 10745
     },
     "seed5002-wizard-coverage-pair.session.json": {
-      "screens": 132,
-      "rng": 8804
+      "screens": 410,
+      "rng": 11353
     },
     "seed5006-tourist-stress-disaster.session.json": {
-      "screens": 216,
-      "rng": 13812
+      "screens": 249,
+      "rng": 13978
     },
     "seed8000-tourist-starter.session.json": {
       "screens": 23,
