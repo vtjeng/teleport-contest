@@ -109,6 +109,10 @@ import {
     MON_ENDGAME_FREE,
     MON_OBLITERATE,
     MON_FLOOR,
+    MON_OFF_MAP_BITS,
+    TERRAIN_FALLOUT_MASK,
+    candrown_vs_liquid,
+    nonflyer_vs_liquid,
     MON_LIMBO,
     MON_MIGRATING,
     MON_OFFMAP,
@@ -478,6 +482,7 @@ import {
     PM_APPRENTICE,
     PM_KNIGHT,
     PM_GIANT_MIMIC,
+    PM_PYROLISK,
     PM_LARGE_MIMIC,
     PM_LEATHER_GOLEM,
     PM_LIZARD,
@@ -980,7 +985,7 @@ function activeMonsterOperations(env, state) {
 // C ref: monst.h:255 mon_offmap(). A monster whose mstate has left MON_FLOOR
 // is detached, migrating, or in limbo, and is no longer on this level's map.
 export function mon_offmap(monster) {
-    return (monster.mstate ?? MON_FLOOR) !== MON_FLOOR;
+    return ((monster.mstate ?? MON_FLOOR) & MON_OFF_MAP_BITS) !== 0;
 }
 
 // C ref: monst.h:222 is_Vlad(). Vlad the Impaler, or a shapechanger whose
@@ -1431,9 +1436,13 @@ export async function movemon_singlemon(monster, env = {}) {
             await guardMove(monster, normalized);
             monster.mlstmv = state.moves;
         }
+        monster.movement = 0;
         return false;
     }
-    if (monster.mhp < 1 || !monsterOnMap(monster)) return false;
+    if (monster.mhp < 1 || !monsterOnMap(monster)) {
+        monster.movement = 0;
+        return false;
+    }
 
     const everyTurnEffect = env.everyTurnEffect ?? m_everyturn_effect;
     const willSpendMovement = monster.movement >= NORMAL_SPEED;
@@ -1610,6 +1619,8 @@ export async function m_consume_obj(mtmp, otmp, rawEnv = {}) {
             || corpsenm === PM_LARGE_MIMIC
             || corpsenm === PM_GIANT_MIMIC);
     const slimer = otmp.otyp === GLOB_OF_GREEN_SLIME;
+    // not 'corpsenm', which is only set for corpses
+    const pyroegg = otmp.otyp === EGG && otmp.corpsenm === PM_PYROLISK;
     // obj.h ofood(), polyfood(), mlevelgain() and mhealup(), and mon.c
     // mstoning(), read the object's own corpsenm: a TIN or EGG names its
     // contents' species there, or a non-index value such as NON_PM.
@@ -1676,8 +1687,11 @@ export async function m_consume_obj(mtmp, otmp, rawEnv = {}) {
     }
     if (ispet && deadmimic)
         await quickmimic(mtmp, { ...rawEnv, state });
-    // mon.c:1447-1448 tests `otmp->otyp == EGG && corpsenm == PM_PYROLISK`,
-    // but corpsenm is NON_PM for an EGG, so its explode() never runs.
+    if (pyroegg) {
+        const { explode } = await import('./explode.js');
+        await explode(mtmp.mx, mtmp.my, -11, (rawEnv.random ?? coreRandom).d(3, 6), 0, 5,
+            state, { ...rawEnv, state });
+    }
     if (corpsenm !== NON_PM)
         await mon_givit(mtmp, state.mons?.[corpsenm], { ...rawEnv, state });
 }
@@ -1771,7 +1785,7 @@ export async function meatobj(mtmp, rawEnv = {}) {
     let messageText = '';
     let obj = state.level?.objects?.[mtmp.mx]?.[mtmp.my] ?? null;
     while (obj) {
-        const nextObj = obj.nexthere;
+        let nextObj = obj.nexthere;
         if (is_mines_prize(obj, state) || is_soko_prize(obj, state)) {
             obj = nextObj;
             continue;
@@ -1843,8 +1857,11 @@ export async function meatobj(mtmp, rawEnv = {}) {
                         await plainMessage(heard, state, rawEnv);
                 }
             }
+            const pyroegg = obj.otyp === EGG && obj.corpsenm === PM_PYROLISK;
             await m_consume_obj(mtmp, obj, { ...rawEnv, state });
             if (mtmp.data !== original) return mtmp.data ? 1 : 2;
+            /* a pyrolisk egg's explosion can burn up nextObj, so stop */
+            if (pyroegg) nextObj = null;
         }
         if (mtmp.minvis) await printQueued(redraw(mtmp.mx, mtmp.my, state));
         obj = nextObj;
@@ -3136,6 +3153,12 @@ function* apply_newcham_steps(
             { ...normalized, state },
         ));
     }
+    // a wielded cockatrice corpse petrifies the new form outright
+    if (monster.mhp < 1) {
+        normalized.syncResult = true;
+        return true;
+    }
+    maybe_set_terrain_effects(monster, olddata, state);
     check_gear_next_turn(monster);
 
     if (monster.minvent && !throws_rocks(target)) {
@@ -3196,6 +3219,47 @@ function* apply_newcham_steps(
     }
     normalized.syncResult = true;
     return true;
+}
+
+// C ref: mon.c maybe_set_terrain_effects(). Flag a monster that polymorph or
+// revival left in liquid it cannot fly over or breathe in; terrain_effects()
+// resolves the flags in the next monster-moving phase.
+export function maybe_set_terrain_effects(mtmp, oldmdat, state = game) {
+    const mdat = mtmp.data;
+    const cantDrown = (p) => is_swimmer(p) || amphibious(p) || breathless(p);
+    const above = (p) => (is_flyer(p) || is_floater(p))
+        && !(mtmp === state.u.usteed && (Flying(state.u) || Levitation(state.u)));
+    let changed = false;
+    const { mx, my } = mtmp;
+    if (is_pool(mx, my, state) || Is_waterlevel(state.u.uz, state)
+        || is_lava(mx, my, state) || IS_FOUNTAIN(state.level.at(mx, my)?.typ)) {
+        if (!above(mdat)) {
+            changed = !oldmdat || above(oldmdat);
+            state.pending_terrain_effects |= nonflyer_vs_liquid;
+            mtmp.mstate |= nonflyer_vs_liquid;
+        }
+        if (!cantDrown(mdat)) {
+            if (!changed)
+                changed = !oldmdat || cantDrown(oldmdat) !== cantDrown(mdat);
+            state.pending_terrain_effects |= candrown_vs_liquid;
+            mtmp.mstate |= candrown_vs_liquid;
+        }
+    }
+    return changed;
+}
+
+// C ref: mon.c terrain_effects(). Run minliquid() for each monster that
+// maybe_set_terrain_effects() flagged, and clear every monster's flags.
+export async function terrain_effects(state = game, env = {}) {
+    for (let mtmp = state.level?.monlist, mtmp2; mtmp; mtmp = mtmp2) {
+        mtmp2 = mtmp.nmon;
+        if (mtmp.mstate & TERRAIN_FALLOUT_MASK) {
+            if (mtmp.mhp >= 1
+                && (mtmp.mstate & (nonflyer_vs_liquid | candrown_vs_liquid)))
+                await liveMinliquid(mtmp, { ...env, state });
+            mtmp.mstate &= ~TERRAIN_FALLOUT_MASK;
+        }
+    }
 }
 
 function newchamSourceGate(monster, state) {
@@ -4208,13 +4272,13 @@ export function normal_shape(mon, state = game, rawEnv = {}) {
             { ...rawEnv, state, ncflags: NC_SHOW_MSG, redrawSquare },
         );
         const afterShape = () => {
+            /* reverting might have killed it */
+            if (mon.mhp < 1) return undefined;
             mon.cham = NON_PM;
             // newcham() may uncancel a polymorphing monster; C overrides that.
             if (mcan) mon.mcan = 1;
             // mon.c:4443. Every caller waits, so display.c newsym()'s
-            // impossible() reports print here, where C prints them: dog.c
-            // mon_arrive() reverts an arriving shapeshifter that is still at
-            // <0,0>, and newsym() reports that column.
+            // impossible() reports print here, where C prints them.
             const drawn = redrawSquare === newsym
                 ? newsym_async(mon.mx, mon.my, { state })
                 : redrawSquare(mon.mx, mon.my);
@@ -4375,8 +4439,7 @@ export async function mcalcdistress(state = game, env = {}) {
     for (let monster = state.level?.monlist ?? null;
         monster;
         monster = monster.nmon) {
-        if (monster.mhp < 1
-            || (monster.mstate ?? MON_FLOOR) !== MON_FLOOR) {
+        if (monster.mhp < 1 || mon_offmap(monster)) {
             continue;
         }
         monsters.push(monster);
@@ -4808,6 +4871,7 @@ export function mnearto(
         if (other) {
             other.mx = 0;
             other.my = 0;
+            other.mstate &= ~TERRAIN_FALLOUT_MASK;
             other.mstate = (other.mstate ?? 0) | MON_OFFMAP;
         }
 
@@ -4897,6 +4961,7 @@ export function m_detach(
             thiefdead(state);
         if (mtmp.isshk) shkgone(mtmp, state);
         if (mtmp.wormno) wormgone(mtmp, { state });
+        mtmp.mstate &= ~TERRAIN_FALLOUT_MASK;
         if (In_endgame(state.u.uz, state))
             mtmp.mstate = (mtmp.mstate ?? 0) | MON_ENDGAME_FREE;
 
@@ -6584,6 +6649,7 @@ export async function elemental_clog(mon, state = game, env = {}) {
     if (target) {
         const mx = target.mx;
         const my = target.my;
+        target.mstate &= ~TERRAIN_FALLOUT_MASK;
         target.mstate = (target.mstate ?? 0) | MON_OBLITERATE;
         await mongone_async(target, { ...env, state });
         // C intentionally relocates `mon`, not the monster just obliterated.
@@ -6955,8 +7021,9 @@ export function adj_erinys(abuse, state = game) {
         pm.mattk[2].damd = 4;
     }
 
-    /* also adjust level and difficulty */
-    pm.mlevel = Math.min(7 + state.u.ualign.abuse, 50);
+    /* also adjust level and difficulty;
+       mlevel >= 50 has a special meaning, so don't exceed 49 */
+    pm.mlevel = Math.min(7 + state.u.ualign.abuse, 49);
     pm.difficulty = Math.min(10 + Math.trunc(state.u.ualign.abuse / 3), 25);
 }
 

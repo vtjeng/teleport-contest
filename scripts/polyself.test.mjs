@@ -184,8 +184,9 @@ test('polymon self-touches after losing glove protection', () => {
     // corpse contact, instapetrify, and any post-lifesaving unwield.
     assert.match(C_POLYMON_FUNCTION,
         /retouch_equipment\(2\);[\s\S]*?if \(!uarmg\)\s*selftouch\(no_longer_petrify_resistant\);/u);
+    // A nested form change stops polymon() between the two (uasmon_generation).
     assert.match(JS_POLYMON_FUNCTION,
-        /await retouch_equipment\(2, state, env\);[^\n]*\n\s*if \(!state\.uarmg\)\s*await selftouch\('No longer petrify-resistant, you', state, env\);/u);
+        /await retouch_equipment\(2, state, env\);[^\n]*\n\s*if \(state\.uasmon_generation !== my_generation\) return 1;\n\s*if \(!state\.uarmg\)\s*await selftouch\('No longer petrify-resistant, you', state, env\);/u);
     assert.doesNotMatch(JS_POLYMON_FUNCTION,
         /note_unported\('trap\.c selftouch'\)/u);
 });

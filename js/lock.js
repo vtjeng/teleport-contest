@@ -587,7 +587,7 @@ async function picklock(state = game) {
                 alreadyunlocked = !(doorMask(xlock.door) & D_LOCKED);
             } else {
                 xlock.box.otrapped = 0;
-                xlock.box.tknown = 0;
+                xlock.box.tknown = 1; /* known not trapped */
                 what = (xlock.box.otyp === CHEST) ? 'chest' : 'box';
                 alreadyunlocked = !xlock.box.olocked;
             }
@@ -797,7 +797,8 @@ export async function pick_lock(pick, rx, ry, container, state = game, env = {})
             } else if (autounlock && (state.flags.autounlock & AUTOUNLOCK_APPLY_KEY)) {
                 c = quit;
                 if (pick !== dummypick)
-                    c = await ask(`Unlock it with ${yname(pick, state)}?`);
+                    c = await ask(safe_qbuf('Unlock it with ', '?', pick,
+                        yname, ysimple_name, 'that', state));
                 if (c !== yes) return PICKLOCK_DID_NOTHING;
             } else {
                 const qbuf = safe_qbuf('There is ', ` here; ${verb} ${it ? 'it' : 'its lock'}?`,
@@ -892,8 +893,12 @@ export async function pick_lock(pick, rx, ry, container, state = game, env = {})
                 await message("You can't lock a door with a credit card.", state);
                 return PICKLOCK_LEARNED_SOMETHING;
             }
-            const qbuf = `${doorMask(door) & D_LOCKED ? 'Unlock' : 'Lock'} it`
-                + (autounlock ? ` with ${yname(pick, state)}` : '') + '?';
+            const lockverb = doorMask(door) & D_LOCKED ? 'Unlock' : 'Lock';
+            // a long key name gets shortened to fit
+            const qbuf = autounlock
+                ? safe_qbuf(`${lockverb} it with `, '?', pick, yname,
+                    ysimple_name, 'that', state)
+                : `${lockverb} it?`;
             c = await ask(qbuf);
             if (c !== yes) return PICKLOCK_DID_NOTHING;
             if (autounlock && !await touch_artifact(pick, state.youmonst, state))
@@ -1043,6 +1048,7 @@ export async function doforce(state = game) {
                 `You start bashing it with ${yname(uwep, state)}.`, state,
             );
         xlock.box = otmp;
+        xlock.door = null;
         xlock.chance = objectType(uwep, state).oc_wldam * 2;
         xlock.picktyp = picktyp;
         xlock.magic_key = false;

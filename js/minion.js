@@ -70,6 +70,7 @@ import {
 import { bless, mksobj } from './mkobj.js';
 import { mpickobj } from './steal.js';
 import { Blind, Conflict, Deaf } from './youprop.js';
+import { says } from './shk.js';
 import { impossible, impossible_printer } from './pline.js';
 import { finish_steps, sync_impossible } from './source_steps.js';
 
@@ -284,7 +285,7 @@ export async function demon_talk(mtmp, state = game, env = {}) {
                 state,
             );
         } else if (canseemon(mtmp, state)) {
-            await message(`${Amonnam(mtmp, { state })} says something.`, state);
+            await message(`${Amonnam(mtmp, { state })} ${says(state)} something.`, state);
         }
         if (!await tele_restrict(mtmp, state, env))
             await rloc_async(mtmp, RLOC_MSG, { ...env, state, random });

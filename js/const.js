@@ -1403,12 +1403,17 @@ export const MON_ENDGAME_MIGR = 0x40;
 export const MON_OBLITERATE = 0x80;
 export const MON_STILL_ARRIVING = 0x100;
 export const MON_PARKED = 0x200;
-// monst.h: bits that match hack.h enum mon_terrain_effects on mstate.
-export const TERRAIN_FALLOUT_MASK = 0x70000000;
-// hack.h enum mon_terrain_effects.
+// hack.h enum mon_terrain_effects, kept on mon->mstate
 export const no_terrain_effects = 0;
 export const nonflyer_vs_liquid = 0x10000000;
 export const candrown_vs_liquid = 0x20000000;
+// monst.h: bits that match hack.h enum mon_terrain_effects on mstate.
+export const TERRAIN_FALLOUT_MASK = 0x70000000;
+// monst.h: the bits that take a monster off the map; MON_OBLITERATE and
+// MON_STILL_ARRIVING are not among them.
+export const MON_OFF_MAP_BITS = MON_OFFMAP | MON_DETACH | MON_LIMBO
+    | MON_MIGRATING | MON_ENDGAME_FREE | MON_ENDGAME_MIGR | MON_BUBBLEMOVE
+    | MON_PARKED;
 // hack.h: sizeof YYYYMMDDHHMMSS.
 export const NHDATELEN = 14;
 export const M_AP_TYPMASK = 0x7;
@@ -2108,9 +2113,9 @@ export const XL_DOWN = 2;
 export const XL_LEFT = 4;
 export const XL_RIGHT = 8;
 
-// Corpse taint/revival age window (src/mkobj.c)
-// Runtime fields: rot/revive scheduling bound for corpse timers.
-export const TAINT_AGE = 50;
+// C ref: hack.h corpse ages.
+export const INEDIBLE_AGE = 50;
+export const TAINT_AGE = 100;
 
 // Artifact naming/origin flags (src/artifact.c)
 // Runtime fields: oname()/artifact_origin() provenance bits.
