@@ -362,15 +362,9 @@ export const REGISTRY = {
     'vision.js:right_ptrs': ['game', 'vision.c right_ptrs[][], derived with viz_clear.'],
     'vision.js:liveVisionBuffers': ['game', 'vision.c cs_rows0/cs_rows1 and their rmin/rmax: the could-see bitmaps; game.viz_array points at one of the two.'],
 
-    // shk.c statics that outlive a command. Module-private: nothing in
-    // scripts/ can reach them, so undo cannot restore them until they move
-    // onto `game` (shk_globals_init() resets both at session start).
-    'shk.js:pickmovetime': ['game', 'shk.c pick_pick() static: the turn of the last pick message, compared with svm.moves by later commands. NOT REACHABLE by the prototype.'],
-    'shk.js:emptyShops': ['game', 'shk.c u_entered_shop() static empty_shops[]: survives between commands. NOT REACHABLE by the prototype.'],
 
     // Transient C statics, dead at every command boundary.
     'artifact.js:touch_blasted': ['session', 'artifact.c static; transient: touch_artifact() sets it and retouch_object() reads it in the same call chain.'],
-    'cmd.js:savedMouseButtons': ['game', 'cmd.c lock_mouse_buttons() save area; never cleared once set, though only mouse input, which is not ported, reads it back. NOT REACHABLE by the prototype.'],
     'eat.js:getobj_else': ['session', 'eat.c static; transient: floorfood() clears it at every entry.'],
     'getline.js:suppress_history': ['session', 'getline.c static; transient: both entry points set it before every use.'],
     'invent.js:safeq_xprn_ctx': ['session', 'invent.c static context; transient: set around one askchain() call.'],
@@ -381,9 +375,7 @@ export const REGISTRY = {
     'room_coordinates.js:is_ok_location_func': ['session', 'sp_lev.c static; transient: set and cleared around one level-creation call.'],
     'shk.js:credit_snap': ['session', 'shk.c credit_report() statics; transient: written and compared within one action (js/explode.js).'],
     'sp_lev.js:floodfillchk_match_under_typ': ['session', 'sp_lev.c static; transient: set before each flood fill.'],
-    'spell.js:save_tport': ['game', 'spell.c tport_spell() static: its slot index starts at 0 and is MAXSPELL after a use, so it outlives the command. NOT REACHABLE by the prototype.'],
     'teleport.js:in_tele_trap': ['session', 'teleport.c recursion guard; false at every boundary; NethackGame.start() resets it.'],
-    'themerooms.js:selection_flood_check_func': ['game', 'selvar.c static: null until the first install, then it stays installed, and selection_floodfill() tests for null. NOT REACHABLE by the prototype.'],
     'hack.js:spoteffectsStatics': ['session', 'hack.c spoteffects() recursion statics, one record per state object (WeakMap); transient.'],
     'do_name.js:nextMbufIndex': ['session', 'do_name.c nextmbuf() ring index; the ring holds immutable strings, so the index is unobservable.'],
 

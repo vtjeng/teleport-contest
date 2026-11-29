@@ -61,6 +61,23 @@ function initialGameState() {
         rect_cnt: 0,
         nhrect: null,
         gb: initialGb(),
+        // Five C file statics that outlive a command, kept here so that undo
+        // (js/undo.js) restores them with the rest of the game. Each starts
+        // at C's static initializer once per process and is never saved:
+        // - shk.c u_entered_shop()'s empty_shops[5], of which only the
+        //   NUL-terminated prefix is read, and pick_pick()'s pickmovetime,
+        //   the turn of the last pick warning; shk_globals_init() also
+        //   resets both before a restore;
+        // - spell.c tport_spell()'s save_tport, a zeroed spell and slot 0
+        //   until dotelecmd() hides or adds Teleport Away;
+        // - selvar.c selection_flood_check_func, null until
+        //   set_selection_floodfillchk() installs one, which stays;
+        // - cmd.c lock_mouse_buttons()'s saved buttons, null until saved.
+        shk_empty_shops: new Array(5).fill(0),
+        shk_pickmovetime: 0,
+        save_tport: { savespell: { sp_id: 0, sp_lev: 0, sp_know: 0 }, tport_indx: 0 },
+        selection_flood_check_func: null,
+        saved_mouse_buttons: null,
         // C zero-initializes program_state (hack.h struct sinfo, decl.c) once
         // per process and never saves it, so every member reads as 0 until
         // the code that owns it writes it, and each segment, restored or

@@ -420,6 +420,9 @@ test('nested shop identity reaches keeper and deserted-shop handling', async () 
             ux: 12, uy: 6, ux0: 10, uy0: 6,
             ushops: [0, 0, 0, 0, 0],
         },
+        // u_entered_shop()'s static empty_shops[], zeroed as a new process
+        // starts it: no shop has been found empty yet.
+        shk_empty_shops: [0, 0, 0, 0, 0],
     };
     // C allocates subrooms after MAXNROFROOMS; offset three avoids colliding
     // with the ordinary room indices in this synthetic fixture.

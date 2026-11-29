@@ -4216,18 +4216,17 @@ export function all_options_autocomplete(sbuf, state = game) {
     }
 }
 
-let savedMouseButtons = null;
-
-// C ref: cmd.c lock_mouse_buttons() (3314-3333).
+// C ref: cmd.c lock_mouse_buttons() (3314-3333). Its static save area is
+// state.saved_mouse_buttons (js/gstate.js).
 export function lock_mouse_buttons(savebtns, state = game) {
     const buttons = commandBindings(state).mouseButtons;
     if (savebtns) {
-        savedMouseButtons = [...buttons];
+        state.saved_mouse_buttons = [...buttons];
         buttons[0] = null;
         buttons[1] = null;
-    } else if (savedMouseButtons) {
-        buttons[0] = savedMouseButtons[0];
-        buttons[1] = savedMouseButtons[1];
+    } else if (state.saved_mouse_buttons) {
+        buttons[0] = state.saved_mouse_buttons[0];
+        buttons[1] = state.saved_mouse_buttons[1];
     }
 }
 
