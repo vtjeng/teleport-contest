@@ -1514,6 +1514,10 @@ function build_monster_type(state, module, spec) {
     state.mons.push(record);
     // mvitals: born and died 0, mvflags geno & G_NOCORPSE (API.md, "Never
     // random, never genocided, no bones").
+    // The native terminator's slot, NUMMONS, gets an empty row, so the
+    // table has no hole for a save's JSON to turn into null.
+    while (state.mvitals.length < record.pmidx)
+        state.mvitals.push({ born: 0, died: 0, seen_close: 0, mvflags: 0 });
     state.mvitals[record.pmidx] = { born: 0, died: 0, seen_close: 0,
         mvflags: record.geno & G_NOCORPSE };
     return record.pmidx;

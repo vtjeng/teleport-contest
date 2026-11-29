@@ -391,6 +391,9 @@ test('mirror box: a saved and resumed game keeps Quendor', boxPlay(async (g) => 
     await g.saveAndResume();
     assert.equal(g.error, null, g.error?.stack);
     assert.equal(JSON.stringify(g.state), state);
+    // mvitals has a row at every index, the native terminator's included,
+    // so the save's JSON left no null for list_vanquished() to read.
+    assert.ok(Array.from(g.game.mvitals, Boolean).every(Boolean));
     const [guardian] = guardians(g);
     assert.ok(guardian, 'the Guardians are module monsters again');
     g.messages();
