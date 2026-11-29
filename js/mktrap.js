@@ -35,7 +35,7 @@ import {
     SPIKED_PIT,
     SQKY_BOARD,
     STATUE_TRAP,
-    TAINT_AGE,
+    INEDIBLE_AGE,
     TELEP_TRAP,
     TRAPDOOR,
     TRAPPED_CHEST,
@@ -386,7 +386,7 @@ export function mktrap_victim(trap, rawEnv = {}) {
         CORPSTAT_INIT,
         env,
     );
-    corpse.age -= TAINT_AGE + 1;
+    corpse.age -= INEDIBLE_AGE + 1;
     return corpse;
 }
 

@@ -2097,9 +2097,9 @@ export const XL_DOWN = 2;
 export const XL_LEFT = 4;
 export const XL_RIGHT = 8;
 
-// Corpse taint/revival age window (src/mkobj.c)
-// Runtime fields: rot/revive scheduling bound for corpse timers.
-export const TAINT_AGE = 50;
+// C ref: hack.h corpse ages.
+export const INEDIBLE_AGE = 50;
+export const TAINT_AGE = 100;
 
 // Artifact naming/origin flags (src/artifact.c)
 // Runtime fields: oname()/artifact_origin() provenance bits.
