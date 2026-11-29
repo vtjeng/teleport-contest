@@ -32,7 +32,7 @@ const PINNED_REVISION = 'f08b2abe387955a52602b0e2e9495f402bd9b703';
 const PREPROCESSOR_CONDITIONS = new Map([
     ['#ifdef OVERLAY', false],
     ['#ifdef WIN32', false],
-    ['#ifdef MACOS9', false],
+    ['#ifdef MAC68K', false],
     ['#ifdef AMIGA', false],
     ['#ifdef TOS', false],
     ['#ifdef OS2', false],

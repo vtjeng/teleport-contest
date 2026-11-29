@@ -112,7 +112,7 @@ export function parseReadTextTables(source) {
     }
     const expectedLengths = {
         // These counts are the C array sizes in the pinned read.c revision.
-        shirt_msgs: 70,
+        shirt_msgs: 71,
         hawaiian_motifs: 16,
         hawaiian_bgs: 11,
         apron_msgs: 10,
