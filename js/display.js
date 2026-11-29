@@ -22,6 +22,7 @@ export const SCORER_DEC_MAP = DEC_TO_UNICODE;
 
 import { game } from './gstate.js';
 import { extension_presentation } from './extension_api.js';
+import { extension_branch_definition } from './extensions.js';
 import { glyphmap_use_color } from './display_glyphmap.js';
 import { select_menu, getlin, ttyMenuColorAttribute } from './windows.js';
 import { query_color, query_attr, clr2colorname } from './coloratt.js';
@@ -5741,7 +5742,9 @@ export function describe_level(dflgs = 0, state = game) {
             : `level ${depth(level, state)}`;
     }
     if (addBranch) {
-        result += `, ${dungeon?.dname ?? ''}`;
+        // phase2/extensions/API.md, "Branch name in game text".
+        result += `, ${(level?.dnum === state.sokoban_dnum && extension_branch_definition(state)
+            ?.displayName) || (dungeon?.dname ?? '')}`;
         // hacklib.c strsubst() replaces only the first matching prefix.
         result = result.replace('The ', 'the ');
     }
