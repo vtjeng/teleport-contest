@@ -928,6 +928,10 @@ test('check_special_room completes the remaining C room-entry arms', async () =>
     state.u.urooms = [0, 0, 0, 0, 0];
     state.u.urooms0 = [0, 0, 0, 0, 0];
     mapseen.msrooms[0].seen = 0;
+    // u_entered_shop()'s static empty_shops[] already lists this keeperless
+    // shop, so it prints no "deserted" line either; only the discovery
+    // branch under test runs. ROOMOFFSET is the shop's room number above.
+    state.shk_empty_shops[0] = ROOMOFFSET;
     await check_special_room(false, state, {
         message: async () => assert.fail('shop discovery prints no room line'),
     });

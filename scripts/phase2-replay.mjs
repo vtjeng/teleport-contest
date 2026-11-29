@@ -588,7 +588,11 @@ async function main() {
         strict: [0, 0], strictFrames: [0, 0],
     };
     for (const path of sessionFiles(options.targets)) {
+        const started = performance.now();
         const result = await replaySession(path, options);
+        // Wall time of the whole session: the judge allows 60 s per scored
+        // session, launch included.
+        result.seconds = (performance.now() - started) / 1000;
         totals.sessions++;
         if (result.passed) totals.passed++;
         totals.rng[0] += result.rng.matched;
@@ -612,7 +616,7 @@ async function main() {
             + `(RNG ${result.rng.matched}/${result.rng.total}, `
             + `Screen ${result.screens.matched}/${result.screens.total}${detail}; `
             + `strict ${result.strict.matched}/${result.strict.screens}; `
-            + `digest ${result.digest})`
+            + `digest ${result.digest}; ${result.seconds.toFixed(1)} s)`
             + (result.errors.length ? ` error: ${result.errors[0]}` : ''));
         const x = result.exports;
         if (x) {

@@ -1,0 +1,695 @@
+// undo.js — undo and redo of whole moves, as phase2/UNDO.md specifies.
+//
+// A history point is the game parked at a top-level command boundary: rhack(0)'s
+// parse() waiting for the first key of a command (an observation with phase
+// 'command'). A move is everything typed from one point to the next. The host
+// (phase2-adapter.mjs) tells UndoHistory each time play reaches a point, passes
+// it every key before the game sees it, and asks it to travel when the player
+// undoes or redoes. This module holds three parts:
+//
+// 1. Snapshots: the state at every kept point, and putting it back in place.
+// 2. UndoHistory: the rules of UNDO.md, on top of Snapshots: which keys and
+//    lines ask for undo or redo, which moves are kept, the redo tail, the
+//    undo conduct and the cancelled extended-command prompt.
+// 3. requestHistory() and historyCommand(): the engine's side, called by the
+//    '#' prompt (js/getline.js tty_get_ext_cmd()) and the #undo and #redo rows
+//    (js/cmd.js).
+//
+// Why a restore restarts the command chain. When the player undoes, the game is
+// parked in an await deep in the engine (moveloop_core -> rhack -> parse ->
+// readchar -> nhgetch -> readKey), and that call stack's locals are not game
+// state: get_count() holds the count typed so far, parse() has already chosen
+// its number_pad branch, the '#' prompt is half-way through a line. So travel
+// never resumes that stack. It puts every object back as it was at the target
+// point, abandons the stack, and starts a new one at rhack(0)
+// (js/allmain.js moveloop_resume_command()), which reads the next key afresh.
+// Re-entering parse() on the restored state changes nothing: everything it does
+// before it waits (in_parse, the flush, the message window's WIN_STOP) was
+// already done when the point was captured.
+
+import { restore_extension_reflections } from './extensions.js';
+import { GameDisplay } from './game_display.js';
+import { game } from './gstate.js';
+import { neverSettles } from './rng.js';
+import { Terminal } from './terminal.js';
+import { liveVisionBufferViews, transparencyIndexViews } from './vision.js';
+
+// ── 1. Snapshots ──────────────────────────────────────────────────────────
+//
+// A snapshot covers every object reachable from snapshotRoots(), except the
+// host plumbing in HOST_FIELDS. Restoring writes each object's recorded slots
+// back into the same object, so every reference into the graph stays valid:
+// the module bindings of js/vision.js, identity-keyed tables such as
+// js/hack.js spoteffectsStatics, and the engine code itself. A function is kept
+// by reference; a Promise, generator or weak collection in the graph cannot be
+// read, so capturing one throws.
+//
+// What a record holds per object: a plain object's or class instance's
+// enumerable own string keys, in order, and their values; an array's elements
+// (holes kept); a typed array's contents; a Map's entries; a Set's values.
+// Non-enumerable properties are not recorded: the js/mkobj.js union aliases are
+// accessors over enumerable fields, the js/display.js glyph sidecars are
+// written once when their object is made, and game.extensionRuntime (the
+// installed modules' listeners and `api` objects, js/extensions.js) belongs to
+// the installation, not to a move. Extension modules' own state is in the
+// enumerable game.extensions.moduleState and each level's mapDescriptions, so
+// it is restored with the rest; the one runtime part a move changes, the
+// current level's reflection overlays, is rebuilt from that state after each
+// travel (UndoHistory.travel()). Frozen objects other than Maps and Sets cannot
+// change, so they get no record, though their children are walked;
+// js/display.js shares frozen presentations, remembered glyphs and status
+// cells so that redrawing an unchanged screen makes nothing new to record.
+//
+// Versions. Each object keeps the list of records it had at the points where it
+// changed, and each point keeps the list of objects that changed at it. Going
+// from point P to point T writes, into each object that changed between them,
+// its record at T, so the cost of a restore follows how much changed in between,
+// not the size of the game. A capture still compares every reachable object
+// with its latest record, except the levels parked in game._savedLevels: an
+// entry is walked when it first appears and then skipped while the same entry
+// object stays parked, since nothing writes a parked level until getlev() takes
+// it back. scripts/undo-exactness.mjs checks that by walking every parked level
+// at every capture.
+
+// Module state that undo must restore beyond `game`: the vision.c file buffers.
+// Every other module-level binding in js/ is registered as a session value or a
+// constant in scripts/game-state-inventory.mjs, which fails on a new one.
+export function snapshotRoots() {
+    return [game, ...liveVisionBufferViews(), ...transparencyIndexViews()];
+}
+
+// Host plumbing that no snapshot records or restores, per owner. A restore
+// keeps the host's hooks and storage handle, and the Terminal's pending key
+// read must stay with the new call stack, not the abandoned one.
+// scripts/game-state-inventory.mjs INSTANCE_REGISTRY gives each its reason and
+// checks this list against its own.
+export const HOST_FIELDS = Object.freeze({
+    game: ['_preNhgetchHook', '_animationFrameHook', '_undoHook', 'mockStorage'],
+    Terminal: ['_inputResolver', '_inputQueue', '_activeOptions', '_waitEpoch',
+        '_keyHandler', '_keyTarget', '_keyboardInstalled', 'spans', '_pre',
+        '_canvas', '_cursorSpan', 'container'],
+    GameDisplay: ['keyMapper', 'onInterrupt', 'onEmptyQueue'],
+});
+const HOST_KEYS = Object.fromEntries(Object.entries(HOST_FIELDS)
+    .map(([owner, fields]) => [owner, new Set(fields)]));
+
+// Which host fields `obj` carries: `game` itself, the GameDisplay and its
+// Terminal (one of each per game).
+function hostKeys(obj) {
+    if (obj === game) return HOST_KEYS.game;
+    if (obj instanceof GameDisplay) return HOST_KEYS.GameDisplay;
+    if (obj instanceof Terminal) return HOST_KEYS.Terminal;
+    return null;
+}
+
+const TYPED_ARRAY = Object.getPrototypeOf(Int8Array);
+const OBJECT = 0;
+const ARRAY = 1;
+const TYPED = 2;
+const MAP = 3;
+const SET = 4;
+
+// An object's kind, cached per prototype.
+const KIND = new Map([
+    [Object.prototype, OBJECT], [null, OBJECT], [Array.prototype, ARRAY],
+    [Map.prototype, MAP], [Set.prototype, SET],
+]);
+function kindOf(obj) {
+    const proto = Object.getPrototypeOf(obj);
+    let kind = KIND.get(proto);
+    if (kind === undefined) {
+        if (Array.isArray(obj)) kind = ARRAY;
+        else if (obj instanceof TYPED_ARRAY) kind = TYPED;
+        else if (obj instanceof Map) kind = MAP;
+        else if (obj instanceof Set) kind = SET;
+        else if (obj instanceof Promise || obj instanceof WeakMap
+            || obj instanceof WeakSet || obj instanceof WeakRef
+            || Object.prototype.toString.call(obj).includes('Generator'))
+            throw new TypeError(`undo cannot capture a ${obj.constructor?.name}`);
+        else kind = OBJECT;
+        KIND.set(proto, kind);
+    }
+    return kind;
+}
+
+// A record: { kind, keys, vals, kids }. keys is for kind OBJECT only, shared by
+// records with the same key list; a Map's vals alternate key and value. A host
+// field keeps its place in keys with the value HOST, so that a restore keeps
+// the key order without touching the field. kids lists the holders of the
+// objects the record refers to.
+const HOST = Symbol('host field');
+const KEY_LISTS = new Map();
+function makeRecord(obj, kind) {
+    switch (kind) {
+    case ARRAY:
+    case TYPED: return { kind, keys: null, vals: obj.slice(), kids: null };
+    case MAP: {
+        const vals = [];
+        for (const [k, v] of obj) vals.push(k, v);
+        return { kind, keys: null, vals, kids: null };
+    }
+    case SET: return { kind, keys: null, vals: [...obj], kids: null };
+    default: {
+        const skip = hostKeys(obj);
+        const keys = [];
+        const vals = [];
+        for (const k in obj) {
+            if (!Object.hasOwn(obj, k)) continue;
+            keys.push(k);
+            vals.push(skip?.has(k) ? HOST : obj[k]);
+        }
+        const id = keys.join('\0');
+        let shared = KEY_LISTS.get(id);
+        if (!shared) KEY_LISTS.set(id, shared = keys);
+        return { kind, keys: shared, vals, kids: null };
+    }
+    }
+}
+
+// Different values, counting NaN equal to itself.
+function differ(a, b) {
+    return a !== b && (a === a || b === b);
+}
+
+// True when `obj` still holds what `rec` recorded.
+function matches(obj, rec) {
+    const vals = rec.vals;
+    const n = vals.length;
+    switch (rec.kind) {
+    case ARRAY:
+    case TYPED:
+        if (obj.length !== n) return false;
+        for (let i = 0; i < n; i++) if (differ(obj[i], vals[i])) return false;
+        return true;
+    case MAP: {
+        if (obj.size * 2 !== n) return false;
+        let i = 0;
+        for (const [k, v] of obj) {
+            if (differ(vals[i], k) || differ(vals[i + 1], v)) return false;
+            i += 2;
+        }
+        return true;
+    }
+    case SET: {
+        if (obj.size !== n) return false;
+        let i = 0;
+        for (const v of obj) if (differ(vals[i++], v)) return false;
+        return true;
+    }
+    default: {
+        const keys = rec.keys;
+        let i = 0;
+        for (const k in obj) {
+            if (i >= n || k !== keys[i]) return false;
+            if (vals[i] !== HOST && differ(obj[k], vals[i])) return false;
+            i++;
+        }
+        return i === n;
+    }
+    }
+}
+
+function writeRecord(obj, rec) {
+    const vals = rec.vals;
+    switch (rec.kind) {
+    case ARRAY:
+        obj.length = vals.length;
+        for (let i = 0; i < vals.length; i++) {
+            if (i in vals) obj[i] = vals[i];
+            else delete obj[i];
+        }
+        return;
+    case TYPED:
+        obj.set(vals);
+        return;
+    case MAP:
+        obj.clear();
+        for (let i = 0; i < vals.length; i += 2) obj.set(vals[i], vals[i + 1]);
+        return;
+    case SET:
+        obj.clear();
+        for (const v of vals) obj.add(v);
+        return;
+    default: {
+        const keys = rec.keys;
+        let i = 0;
+        let sameKeys = true;
+        for (const k in obj) {
+            if (k !== keys[i++]) { sameKeys = false; break; }
+        }
+        if (sameKeys && i === keys.length) {
+            // Write only what differs, so that a read-only property that
+            // never changed is left alone.
+            for (let j = 0; j < keys.length; j++)
+                if (vals[j] !== HOST && differ(obj[keys[j]], vals[j])) obj[keys[j]] = vals[j];
+            return;
+        }
+        // The key set differs. Usually a key was added since the point:
+        // deleting the keys the record lacks and writing the rest restores
+        // the recorded order without touching the others, so the object
+        // keeps its shape and its non-enumerable properties keep their place.
+        const skip = hostKeys(obj);
+        const recorded = new Set(keys);
+        for (const k of Object.keys(obj)) if (!recorded.has(k) && !skip?.has(k)) delete obj[k];
+        for (let j = 0; j < keys.length; j++)
+            if (vals[j] !== HOST && differ(obj[keys[j]], vals[j])) obj[keys[j]] = vals[j];
+        if (matches(obj, rec)) return;
+        // Otherwise the order differs too: rebuild the keys in the recorded
+        // order, host fields keeping their current values.
+        const host = new Map();
+        for (const k of Object.keys(obj)) {
+            if (skip?.has(k)) host.set(k, obj[k]);
+            delete obj[k];
+        }
+        for (let j = 0; j < keys.length; j++) {
+            if (vals[j] !== HOST) obj[keys[j]] = vals[j];
+            else if (host.has(keys[j])) {
+                obj[keys[j]] = host.get(keys[j]);
+                host.delete(keys[j]);
+            }
+        }
+        for (const [k, v] of host) obj[k] = v;
+    }
+    }
+}
+
+// The kept versions of one object: ids[i] is the point at which it came to
+// hold recs[i], in increasing order. `seen` and `mark` are walk epochs. A
+// frozen object has `frozen`, its one record, kept for its children only.
+class Holder {
+    constructor(obj, frozen) {
+        this.obj = obj;
+        this.seen = 0;
+        this.mark = 0;
+        this.ids = [];
+        this.recs = [];
+        this.frozen = frozen;
+    }
+
+    // The record current at point `id`, or null when the object was made
+    // after it.
+    at(id) {
+        const ids = this.ids;
+        let hi = ids.length - 1;
+        if (hi < 0 || ids[0] > id) return null;
+        if (ids[hi] <= id) return this.recs[hi];
+        let lo = 0;
+        while (lo < hi) {
+            const mid = (lo + hi + 1) >> 1;
+            if (ids[mid] <= id) lo = mid;
+            else hi = mid - 1;
+        }
+        return this.recs[lo];
+    }
+}
+
+const NO_KIDS = Object.freeze([]);
+
+export class Snapshots {
+    constructor() {
+        // Weak, so that an object the game has dropped is collected once no
+        // kept point lists it.
+        this.holders = new WeakMap();
+        // Per kept point, oldest first (index id - firstId), the holders
+        // whose record changed at it or that it no longer reached (see
+        // "dropped" in capture()).
+        this.changed = [];
+        this.firstId = 0;
+        // The point the game now matches, or firstId - 1 before the first.
+        this.current = -1;
+        // Parked-level entries walked at an earlier capture, and per kept
+        // point the entries first walked there.
+        this.parkedSeen = new WeakSet();
+        this.parkedAt = [];
+        this.epoch = 0;
+    }
+
+    get lastId() { return this.firstId + this.changed.length - 1; }
+
+    holderOf(obj) {
+        let h = this.holders.get(obj);
+        if (!h) {
+            const kind = kindOf(obj);
+            let frozen = null;
+            if (kind < MAP && Object.isFrozen(obj)) {
+                frozen = makeRecord(obj, kind);
+                frozen.kids = this.kidsOf(frozen);
+            }
+            h = new Holder(obj, frozen);
+            this.holders.set(obj, h);
+        }
+        return h;
+    }
+
+    // The holders of the objects a record refers to, resolved once per
+    // record: while an object matches its record, a walk follows these. A
+    // frozen object with no object children can never change or lead to one
+    // that can, so no walk needs to visit it (js/display.js shares many).
+    kidsOf(rec) {
+        if (rec.kind === TYPED) return NO_KIDS;
+        let kids = NO_KIDS;
+        for (const v of rec.vals) {
+            if (v !== null && typeof v === 'object') {
+                const k = this.holderOf(v);
+                if (k.frozen?.kids === NO_KIDS) continue;
+                if (kids === NO_KIDS) kids = [];
+                kids.push(k);
+            }
+        }
+        return kids;
+    }
+
+    // Walk the graph from the roots, calling visit(h) once on each holder
+    // and following the children of the record it returns. Parked levels go
+    // last, so that an object a parked level shares with the live game is
+    // reached through the live game. A parked entry is marked as reached but
+    // walked only when `walkParked` (a list for the entries walked) is given
+    // and no earlier capture walked it.
+    walk(visit, walkParked) {
+        const epoch = ++this.epoch;
+        const stack = [];
+        const parked = [];
+        const savedLevels = game._savedLevels;
+        for (const r of snapshotRoots()) {
+            const h = this.holderOf(r);
+            if (h.seen !== epoch) { h.seen = epoch; stack.push(h); }
+        }
+        for (;;) {
+            while (stack.length) {
+                const h = stack.pop();
+                const kids = visit(h).kids;
+                if (h.obj === savedLevels) {
+                    for (let i = 0; i < kids.length; i++) parked.push(kids[i]);
+                    continue;
+                }
+                for (let i = 0; i < kids.length; i++) {
+                    const k = kids[i];
+                    if (k.seen !== epoch) { k.seen = epoch; stack.push(k); }
+                }
+            }
+            const entry = parked.pop();
+            if (!entry) return;
+            if (entry.seen === epoch) continue;
+            entry.seen = epoch;
+            if (walkParked && !this.parkedSeen.has(entry.obj)) {
+                this.parkedSeen.add(entry.obj);
+                walkParked.push(entry.obj);
+                stack.push(entry);
+            }
+        }
+    }
+
+    // Record the game as the point after the current one. Only the tip can
+    // be extended: a move made after an undo calls truncate() first.
+    capture() {
+        if (this.current !== this.lastId)
+            throw new Error('Snapshots.capture() with points ahead of the current one');
+        const id = this.lastId + 1;
+        const changed = [];
+        const parked = [];
+        this.walk((h) => {
+            if (h.frozen) return h.frozen;
+            const recs = h.recs;
+            const last = recs[recs.length - 1];
+            if (last && matches(h.obj, last)) return last;
+            const rec = makeRecord(h.obj, kindOf(h.obj));
+            rec.kids = this.kidsOf(rec);
+            h.ids.push(id);
+            recs.push(rec);
+            changed.push(h);
+            return rec;
+        }, parked);
+        // Dropped: an object the current point reached and this capture did
+        // not. A move can change an object and then let go of it, and an
+        // undo that reattaches it must still write it back, so it joins this
+        // point's changed list. Only a change can cut an object off, so the
+        // dropped ones are found from the old records of the changed ones,
+        // through the children each object had at the current point.
+        const epoch = this.epoch;
+        const stack = [];
+        const drop = (k) => {
+            if (k.seen !== epoch && k.mark !== -epoch) {
+                k.mark = -epoch;
+                // A frozen object cannot have changed; its children can.
+                if (!k.frozen) changed.push(k);
+                stack.push(k);
+            }
+        };
+        for (let i = 0, n = changed.length; i < n; i++) {
+            const old = changed[i].recs[changed[i].recs.length - 2];
+            if (old) for (const k of old.kids) drop(k);
+        }
+        while (stack.length) {
+            const h = stack.pop();
+            const rec = h.frozen ?? h.recs[h.recs.length - 1];
+            if (rec) for (const k of rec.kids) drop(k);
+        }
+        this.changed.push(changed);
+        this.parkedAt.push(parked);
+        this.current = id;
+    }
+
+    // Put back the current point's state over whatever the game has done
+    // since it was captured: the keys typed after the boundary (a count and
+    // its "Count:" echo, a '#' prompt's line, the conduct mark). This walks
+    // the graph as the point recorded it, following each record's children
+    // rather than the live ones, so that an object a key let go of is put
+    // back too. Parked levels are skipped: no key short of a whole move
+    // changes them.
+    revert() {
+        const id = this.current;
+        this.walk((h) => {
+            if (h.frozen) return h.frozen;
+            const rec = h.at(id);
+            if (!matches(h.obj, rec)) writeRecord(h.obj, rec);
+            return rec;
+        }, null);
+    }
+
+    // Make the game match point `target`, from the current point: write
+    // into each object that changed between the two its record at `target`.
+    restore(target) {
+        if (target < this.firstId || target > this.lastId)
+            throw new RangeError(`no point ${target}`);
+        const lo = Math.min(this.current, target);
+        const hi = Math.max(this.current, target);
+        const mark = ++this.epoch;
+        for (let id = lo + 1; id <= hi; id++) {
+            for (const h of this.changed[id - this.firstId]) {
+                if (h.mark === mark) continue;
+                h.mark = mark;
+                // An object made after `target` is unreachable once every
+                // object reachable there is restored, so it is left alone.
+                const rec = h.at(target);
+                if (rec) writeRecord(h.obj, rec);
+            }
+        }
+        this.current = target;
+    }
+
+    // Drop the points after the current one.
+    truncate() {
+        const keep = this.current;
+        while (this.lastId > keep) {
+            const id = this.lastId;
+            // A parked level first walked at a dropped point loses the
+            // records that walk made, so it is walked again when next seen.
+            for (const entry of this.parkedAt.pop()) this.parkedSeen.delete(entry);
+            for (const h of this.changed.pop()) {
+                while (h.ids.length && h.ids[h.ids.length - 1] === id) {
+                    h.ids.pop();
+                    h.recs.pop();
+                }
+            }
+        }
+    }
+
+    // Record the game again as the current point, in place of what that
+    // point held, which must be the last one.
+    recapture() {
+        this.current--;
+        this.truncate();
+        this.capture();
+    }
+
+    // Drop the oldest points until `first` is the oldest kept. An object
+    // then needs only its versions from the one current at `first` onwards;
+    // the objects that lose older versions are the ones listed at `first`
+    // (one that changed there, or was dropped there and keeps its older
+    // version as the one current at `first`).
+    prune(first) {
+        while (this.firstId < first) {
+            this.changed.shift();
+            this.parkedAt.shift();
+            this.firstId++;
+            for (const h of this.changed[0]) {
+                let i = 0;
+                while (i + 1 < h.ids.length && h.ids[i + 1] <= this.firstId) i++;
+                if (i) {
+                    h.ids.splice(0, i);
+                    h.recs.splice(0, i);
+                }
+            }
+        }
+    }
+}
+
+// ── 2. The rules of UNDO.md ───────────────────────────────────────────────
+
+// The undo key: ^Z, or ^Y with number_pad:-1, which swaps y and z
+// (num_pad off and num_pad_mode bit 1; js/command_bindings.js).
+export function undoKey(iflags) {
+    return !iflags.num_pad && (iflags.num_pad_mode & 1) ? 0x19 : 0x1a;
+}
+
+// The raw keys typed since a command boundary, while they can still be the
+// count of an undo: decimal digits, after a literal 'n' with number_pad on.
+// Returns the longer prefix, or null once `code` cannot extend it. Raw keys
+// only: a Backspace ends the count, so 5<BS>^Z reaches the game as ^Z.
+export function extendCount(prefix, code, numPad) {
+    if (prefix === null) return null;
+    const ch = String.fromCharCode(code);
+    if (numPad && prefix === '') return ch === 'n' ? 'n' : null;
+    return ch >= '0' && ch <= '9' ? prefix + ch : null;
+}
+
+// What an undo key typed after `prefix` asks for: { kind: 'undo', count },
+// or null when the key belongs to the game. No digits (a bare ^Z, or n^Z)
+// mean 1; an all-zero count (0^Z, n0^Z) is not an undo.
+export function undoRequest(prefix) {
+    if (prefix === null) return null;
+    const digits = prefix.replace(/^n/, '');
+    if (/^0+$/.test(digits)) return null;
+    return { kind: 'undo', count: digits ? Number(digits) : 1 };
+}
+
+export class UndoHistory {
+    #snapshots = new Snapshots();
+    #limit;
+    // The next boundary is the point a travel restored, not a new move.
+    #traveling = false;
+    // The next boundary replaces the current point: the extended-command
+    // prompt was cancelled with nothing to redo, so its keys join the
+    // previous move.
+    #amend = false;
+    // The raw keys typed since the last command boundary, while they can
+    // still be an undo count (extendCount()); '' at the boundary itself.
+    #prefix = null;
+    // The error that stopped history, if a capture failed. Play goes on
+    // without undo: the undo key and #undo then reach the game.
+    error = null;
+
+    // `limit` is config.historyLimit, the moves kept behind the current
+    // point (phase2/README.md: 1 to 250, default 100).
+    constructor(limit = 100) {
+        this.#limit = limit;
+    }
+
+    get #canRedo() {
+        return this.#snapshots.current < this.#snapshots.lastId;
+    }
+
+    // Play reached a command boundary; the game is parked there. A move
+    // ended here, unless a travel brought the game here, or a cancelled
+    // prompt makes its keys part of the previous move.
+    reached() {
+        this.#prefix = '';
+        if (this.#traveling) {
+            this.#traveling = false;
+            return;
+        }
+        if (this.error) return;
+        const s = this.#snapshots;
+        try {
+            if (this.#amend && s.current >= s.firstId) s.recapture();
+            else {
+                // A new move discards every move waiting to be redone.
+                s.truncate();
+                s.capture();
+            }
+            s.prune(s.current - this.#limit);
+        } catch (error) {
+            this.error = error;
+        }
+        this.#amend = false;
+    }
+
+    // Called with each key before the game reads it. Returns the undo the
+    // key asks for, or null when it is the game's. A key that starts a move
+    // while undone moves wait to be redone marks the undo conduct first, at
+    // no time or PRNG cost; if the "move" turns out to be a travel or a
+    // cancelled prompt instead, the travel puts the count back down.
+    beforeKey(code, state) {
+        const iflags = state.iflags;
+        if (code === undoKey(iflags) && iflags.undo && !this.error) {
+            const request = undoRequest(this.#prefix);
+            if (request) return request;
+        }
+        if (this.#prefix === '' && this.#canRedo) state.u.uconduct.reserved1++;
+        this.#prefix = extendCount(this.#prefix, code, iflags.num_pad);
+        return null;
+    }
+
+    // The point a request travels to, or null when it does not travel.
+    // { kind: 'undo' | 'redo', count } goes as far as it can. With the undo
+    // option off, bare #undo and #redo are no-ops that only put the screen
+    // back as it was before '#'. { kind: 'cancel' } is the
+    // extended-command prompt cancelled: with moves waiting to be redone it
+    // is such a no-op too; otherwise it does not travel, and the boundary
+    // it reaches replaces the current point.
+    target(request, state) {
+        const s = this.#snapshots;
+        if (this.error || s.current < s.firstId) return null;
+        if (request.kind === 'cancel') {
+            if (this.#canRedo) return s.current;
+            this.#amend = true;
+            return null;
+        }
+        if (!state.iflags.undo) return s.current;
+        return request.kind === 'undo'
+            ? Math.max(s.firstId, s.current - request.count)
+            : Math.min(s.lastId, s.current + request.count);
+    }
+
+    // Put the game back at point `id`: first take back whatever happened
+    // since the current point was reached, then write the differences. The
+    // host then restarts the command chain, and the boundary that chain
+    // reaches is this point again, not a new move.
+    travel(id) {
+        this.#traveling = true;
+        this.#snapshots.revert();
+        this.#snapshots.restore(id);
+        // A restore rebuilds the reflection overlays from the module state
+        // (js/extensions.js), with no module code run and no PRNG call.
+        restore_extension_reflections(game);
+    }
+
+    // For tests and the benchmark.
+    get snapshots() { return this.#snapshots; }
+}
+
+// ── 3. The engine's side ──────────────────────────────────────────────────
+
+// Hand a history request from the '#' prompt to the host, through the
+// game._undoHook the host installs (a HOST_FIELDS entry). When the host
+// takes it, it will put the game back at another point and restart the
+// command chain, so this call stack must never continue: it waits forever
+// and is dropped. Without a host (Phase I's runSegment()), or when the host
+// declines, it returns and the caller goes on as the recorder's C does.
+export async function requestHistory(request, state = game) {
+    if (state._undoHook?.(request)) await neverSettles();
+}
+
+// The counted forms `undo N` and `redo N` of an extended-command line, once
+// js/hacklib.js mungspaces() has collapsed its spaces: one space and decimal
+// digits worth at least 1. Returns the request, or null when the line is not
+// one; then it is an unknown command (`#undo 0`, `#undo x`). The name folds
+// case, as js/cmd_autocomplete.js extcmds_match() does for the bare rows.
+// Counts are recognized only while the undo option is on and a host keeps
+// history.
+export function historyCommand(line, state = game) {
+    const match = /^(undo|redo) (\d+)$/i.exec(line);
+    if (!match || !state.iflags.undo || !state._undoHook) return null;
+    const count = Number(match[2]);
+    return count >= 1 ? { kind: match[1].toLowerCase(), count } : null;
+}

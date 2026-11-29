@@ -543,6 +543,21 @@ function erase_tty_screen(state) {
 // has switched on around the call. Returns the terminal cursor's zero-based
 // column after the call, or null when x or y is outside the window and the
 // cursor does not move.
+// The status cells are values that nothing writes in place: one frozen cell
+// per content serves every column, so that redrawing an unchanged status
+// line stores the cells already there (see js/display.js sharedOwner()).
+const STATUS_CELLS = new Map();
+function statusCell(ch, color, attr, owner) {
+    // Only an owner that is itself shared keys the table.
+    if (owner !== null && !Object.isFrozen(owner)) return { ch, color, attr, owner };
+    let byOwner = STATUS_CELLS.get(owner);
+    if (!byOwner) STATUS_CELLS.set(owner, byOwner = new Map());
+    const key = `${ch}\u0000${color}\u0000${attr}`;
+    let cell = byOwner.get(key);
+    if (!cell) byOwner.set(key, cell = Object.freeze({ ch, color, attr, owner }));
+    return cell;
+}
+
 function tty_putstatusfield(state, text, x, y, style = null, owner = null) {
     const tty = tty_status_state(state);
     const ncols = COLNO; // cw->cols
@@ -555,12 +570,8 @@ function tty_putstatusfield(state, text, x, y, style = null, owner = null) {
         const n = i + x;
         if (n >= ncols) continue;
         tty.data[y][n - 1] = text[i];
-        tty.screen[y][n - 1] = {
-            ch: text[i],
-            color: style?.color ?? NO_COLOR,
-            attr: style?.attr ?? 0,
-            owner,
-        };
+        tty.screen[y][n - 1] = statusCell(text[i], style?.color ?? NO_COLOR,
+            style?.attr ?? 0, owner);
         if (screenRow !== null) dropStatusOverlay(state, screenRow, n - 1);
         ++cursor;
     }

@@ -2967,6 +2967,13 @@ export async function show_conduct(final = ENL_GAMEINPROGRESS,
             if (state.extensions.moduleState[branch.module.id]?.[conduct.state] !== true)
                 enl_msg(lines, final, You_, 'have been', 'were', ` ${conduct.text}`, '');
     }
+    // The undo conduct (phase2/UNDO.md): how many moves discarded undone
+    // moves waiting to be redone. The last conduct line, before the
+    // achievements; the end-of-game disclosure says it in the past tense.
+    if (count('reserved1')) {
+        enl_msg(lines, final, You_, 'have used', 'used',
+            ` undo ${N_times(count('reserved1'))}`, '');
+    }
 
     await show_achievements(final, state, { appendTo: lines });
     await displayMenuWindow(state, lines.map((text) => ({ text })));

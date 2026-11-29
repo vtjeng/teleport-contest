@@ -351,12 +351,12 @@ export function selection_iterate(selection, callback, origin = null) {
 
 // C ref: selvar.c selection_flood_check_func, the file-scope predicate that
 // set_selection_floodfillchk() installs and selection_floodfill() consults.
-// It is null until a caller installs one, and stays installed afterwards.
-let selection_flood_check_func = null;
+// It is null until a caller installs one, and stays installed afterwards;
+// it lives in game.selection_flood_check_func (js/gstate.js).
 
 // C ref: selvar.c set_selection_floodfillchk().
 export function set_selection_floodfillchk(f) {
-    selection_flood_check_func = f;
+    game.selection_flood_check_func = f;
 }
 
 // C ref: selvar.c sel_flood_havepoint(). Whether <x,y> is already on the
@@ -392,13 +392,13 @@ export function selection_floodfill(ov, x, y, diagonals) {
     };
     const SEL_FLOOD_CHKDIR = (mx, my, sel) => {
         if (isok(mx, my)
-            && selection_flood_check_func(mx, my)
+            && game.selection_flood_check_func(mx, my)
             && !sel.get(mx, my)
             && !sel_flood_havepoint(mx, my, dx, dy, dx.length))
             SEL_FLOOD(mx, my);
     };
 
-    if (selection_flood_check_func == null)
+    if (game.selection_flood_check_func == null)
         return;
     SEL_FLOOD(x, y);
     do {

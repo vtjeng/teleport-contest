@@ -305,12 +305,9 @@ export function force_learn_spell(otyp, state = game) {
 // C ref: spell.c tport_spell() (1704-1756). The function-local static
 // save_tport keeps one temporarily hidden/added spell and its original slot
 // while teleport.c dotelecmd() runs dotele(). C's static storage starts with
-// a zeroed spell and index 0; the index is reset to MAXSPELL when the saved
-// slot is no longer available for a matching inverse operation.
-const save_tport = {
-    savespell: { sp_id: NO_SPELL, sp_lev: 0, sp_know: 0 },
-    tport_indx: 0,
-};
+// a zeroed spell and index 0 (state.save_tport, js/gstate.js); the index is
+// reset to MAXSPELL when the saved slot is no longer available for a matching
+// inverse operation.
 
 // teleport.c and spell.c define these action macros independently with the
 // same values. Keep the source mapping beside this helper for its caller.
@@ -324,6 +321,7 @@ export const TPORT_SPELL_ACTION = Object.freeze({
 
 export function tport_spell(what, state = game) {
     const { NOOP, HIDE, ADD, UNHIDE, REMOVE } = TPORT_SPELL_ACTION;
+    const save_tport = state.save_tport;
     state.svs ??= {};
     const spells = state.svs.spl_book ??= [];
     let index;

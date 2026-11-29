@@ -213,6 +213,11 @@ function spellState({
                 () => ({ sp_id: NO_SPELL, sp_lev: 0, sp_know: 0 }),
             ),
         },
+        // tport_spell()'s static save_tport at C's zero initializer, as
+        // js/gstate.js starts it.
+        save_tport: {
+            savespell: { sp_id: NO_SPELL, sp_lev: 0, sp_know: 0 }, tport_indx: 0,
+        },
         iflags: {},
         flags: {},
     };

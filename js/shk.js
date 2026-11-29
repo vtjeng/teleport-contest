@@ -312,15 +312,11 @@ import {
     HDetect_monsters, HTelepat, Invis, Passes_walls,
 } from './youprop.js';
 
-// C ref: shk.c:u_entered_shop()'s static `empty_shops[5]`. It survives calls
-// in one C process but is not saved; each recorder segment starts a new
-// process. Only the NUL-terminated prefix is significant.
-const emptyShops = new Array(5).fill(0);
-
 // Reset the C process statics before startup or saved-game restoration.
 export function shk_globals_init(state = game) {
-    emptyShops.fill(0);
-    pickmovetime = 0;
+    // shk.c's statics empty_shops[] and pickmovetime (js/gstate.js).
+    state.shk_empty_shops = new Array(5).fill(0);
+    state.shk_pickmovetime = 0;
     // decl.c:720-721 initializes these shk.c globals before any sale. The
     // startup caller runs this once for each new game; sellobj_state() then
     // changes them together for deliberate sales and container operations.
@@ -951,7 +947,7 @@ function cad(altusage, state = game) {
 
 // C ref: shk.c pick_pick() (921-949). Removing a pick from a container is
 // one turn's shopkeeper feedback at most, even when a sack contains many.
-let pickmovetime = 0;
+// Its static pickmovetime is state.shk_pickmovetime.
 
 export async function pick_pick(
     obj,
@@ -964,7 +960,7 @@ export async function pick_pick(
     if (!shopkeeper || !inhishop(shopkeeper, state)) return;
 
     const moves = Math.trunc(state.moves ?? state.svm?.moves ?? 0);
-    if (moves !== pickmovetime) {
+    if (moves !== state.shk_pickmovetime) {
         if (!Deaf(state.u) && !muteshk(shopkeeper)) {
             set_voice(shopkeeper, 0, 80, 0, state);
             state.gp.pline_flags |= PLINE_VERBALIZE;
@@ -984,7 +980,7 @@ export async function pick_pick(
             );
         }
     }
-    pickmovetime = moves;
+    state.shk_pickmovetime = moves;
 }
 
 function shopkeeperList(state) {
@@ -3009,11 +3005,11 @@ export async function u_entered_shop(
         );
         // C compares the pointers returned by in_rooms(), whose offset in its
         // static buffer is determined by the number of matching rooms.
-        if (!emptyShops.includes(roomno)
+        if (!state.shk_empty_shops.includes(roomno)
             && currentRooms.length !== previousRooms.length) {
             await deserted_shop(enterstring, state, { message });
         }
-        copyRoomNumbers(emptyShops, state.u.ushops);
+        copyRoomNumbers(state.shk_empty_shops, state.u.ushops);
         state.u.ushops[0] = 0;
         return true;
     }
@@ -3024,9 +3020,9 @@ export async function u_entered_shop(
         // announcing a displaced keeper; no valid follow-up bill operation
         // consumes this sentinel in the supported path.
         extension.bill_p = -1000;
-        if (!emptyShops.includes(roomno))
+        if (!state.shk_empty_shops.includes(roomno))
             await deserted_shop(enterstring, state, { message });
-        copyRoomNumbers(emptyShops, state.u.ushops);
+        copyRoomNumbers(state.shk_empty_shops, state.u.ushops);
         state.u.ushops[0] = 0;
         return true;
     }

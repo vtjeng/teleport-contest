@@ -56,6 +56,7 @@ import {
     recallFromNewest,
     tty_doprev_message,
 } from './topl.js';
+import { historyCommand, requestHistory } from './undo.js';
 
 // sys/share/unixtty.c gettty() copies these from the terminal.  Recorder
 // patch 006 synthesizes the conventional pair when there is no controlling
@@ -396,7 +397,10 @@ export async function tty_get_ext_cmd(state = game) {
     // cycle, so resolve the already-initialized command module at this call.
     if (state.iflags?.extmenu) {
         const { extcmd_via_menu } = await import('./cmd.js');
-        return extcmd_via_menu(state);
+        const idx = await extcmd_via_menu(state);
+        // Cancelling the menu is not a move (phase2/UNDO.md, "Cancelling").
+        if (idx < 0) await requestHistory({ kind: 'cancel' }, state);
+        return idx;
     }
     const extcmdChar = extcmd_initiator(state);
 
@@ -411,7 +415,15 @@ export async function tty_get_ext_cmd(state = game) {
         state,
     ));
 
-    if (!buf || buf[0] === '\x1B') return -1;
+    // An empty or Escaped line is not a move; `undo N` and `redo N` travel
+    // through history (phase2/UNDO.md). Neither returns when the host
+    // handles it.
+    if (!buf || buf[0] === '\x1B') {
+        await requestHistory({ kind: 'cancel' }, state);
+        return -1;
+    }
+    const history = historyCommand(buf, state);
+    if (history) await requestHistory(history, state);
     // ECM_IGNOREAC | ECM_EXACTMATCH: the typed text has to name one command
     // exactly, whether or not that command autocompletes.
     const matches = extcmds_match(buf, ECM_IGNOREAC | ECM_EXACTMATCH, state);

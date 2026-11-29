@@ -1252,6 +1252,28 @@ async function moveloop_core_body() {
     } else if ((g.multi ?? 0) === 0) {
         await rhack(0, g);
     }
+    await moveloop_after_command(g);
+}
+
+// The entry point for a game whose whole state was put back at a top-level
+// command boundary: an undo or redo (js/undo.js) or a Livesnap import. Such
+// a boundary is the wait inside rhack(0)'s parse() for a command's first
+// key, and the restored state already holds everything moveloop_core() did
+// before that call. The call stack parked in the old wait is abandoned,
+// since its locals belong to another state (a count get_count() has read,
+// the number_pad branch parse() took), so the chain starts again here at
+// rhack(0), which reads the key afresh, and runs the rest of
+// moveloop_core(). Raced with termination as moveloop_core() is.
+export async function moveloop_resume_command() {
+    const g = game;
+    await raceTermination((async () => {
+        await rhack(0, g);
+        await moveloop_after_command(g);
+    })());
+}
+
+// C ref: allmain.c moveloop_core() after rhack() (538-563).
+async function moveloop_after_command(g) {
     // C ref: save.c dosave():65 calls nh_terminate(EXIT_SUCCESS) and never
     // returns to moveloop_core(). The JS port returns normally with
     // program_state.gameover set. Skip every post-command effect so the

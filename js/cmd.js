@@ -231,6 +231,7 @@ import {
 } from './getline.js';
 import { tty_putmsghistory, tty_yn_function } from './topl.js';
 import { game } from './gstate.js';
+import { requestHistory } from './undo.js';
 import { getnow } from './calendar.js';
 import { auto_describe, getpos, getpos_menu } from './getpos.js';
 import {
@@ -4219,18 +4220,31 @@ export function all_options_autocomplete(sbuf, state = game) {
     }
 }
 
-let savedMouseButtons = null;
+// C ref: recorder patch 007 cmd.c doundo() and doredo(), which keep no
+// history and return ECMD_OK. Here bare #undo and #redo ask the host to
+// travel one move (js/undo.js requestHistory()), and return only when no
+// host keeps history.
+async function doundo(state = game) {
+    await requestHistory({ kind: 'undo', count: 1 }, state);
+    return ECMD_OK;
+}
 
-// C ref: cmd.c lock_mouse_buttons() (3314-3333).
+async function doredo(state = game) {
+    await requestHistory({ kind: 'redo', count: 1 }, state);
+    return ECMD_OK;
+}
+
+// C ref: cmd.c lock_mouse_buttons() (3314-3333). Its static save area is
+// state.saved_mouse_buttons (js/gstate.js).
 export function lock_mouse_buttons(savebtns, state = game) {
     const buttons = commandBindings(state).mouseButtons;
     if (savebtns) {
-        savedMouseButtons = [...buttons];
+        state.saved_mouse_buttons = [...buttons];
         buttons[0] = null;
         buttons[1] = null;
-    } else if (savedMouseButtons) {
-        buttons[0] = savedMouseButtons[0];
-        buttons[1] = savedMouseButtons[1];
+    } else if (state.saved_mouse_buttons) {
+        buttons[0] = state.saved_mouse_buttons[0];
+        buttons[1] = state.saved_mouse_buttons[1];
     }
 }
 
@@ -5183,10 +5197,8 @@ const EXTCMD_FUNCTIONS = new Map(Object.entries({
     // C ref: shk.c ia_buy(), queued by iactions.c IA_BUY_OBJ. Until shk.c
     // ia_buy() and pay_for() are ported, #altbuy runs dopay() as #pay did.
     ia_buy: (key, state) => failClosedCommand(key, state, () => dopay(state)),
-    // C ref: recorder patch 007 cmd.c doundo() and doredo(), which keep no
-    // history and return ECMD_OK.
-    doundo: () => ECMD_OK,
-    doredo: () => ECMD_OK,
+    doundo: (key, state) => doundo(state),
+    doredo: (key, state) => doredo(state),
     doloot: (key, state) => runLootCommand(key, state),
     doopen: (key, state) => runOpenCommand(key, state),
     dotogglepickup: async (key, state) => {

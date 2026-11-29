@@ -1,6 +1,6 @@
-// A key-at-a-time driver for the JavaScript engine, for the undo prototype
-// (scripts/game-snapshot.mjs), its exactness check and its benchmark. It is
-// not the Phase II adapter: it drives NethackGame the way js/jsmain.js
+// A key-at-a-time driver for the JavaScript engine, written for the undo
+// prototype and still used by scripts/session-isolation.mjs. It is not the
+// Phase II adapter: it drives NethackGame the way js/jsmain.js
 // playSegment() does, but pushes one key, waits until the game reads the
 // next one, and reports where the game stands then.
 //
