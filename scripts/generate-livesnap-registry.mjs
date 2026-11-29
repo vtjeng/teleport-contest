@@ -61,7 +61,7 @@ for (const e of registry.enums.object) {
 // fits in WIDTH characters (scripts/js-line-length.test.mjs). Otherwise the
 // array elements or object entries fill lines of at most WIDTH characters,
 // indented one level below `head`, so a changed key changes one short line.
-const WIDTH = 100;
+const WIDTH = 200;
 function line(head, value, tail) {
     const whole = `${head}${JSON.stringify(value)}${tail}`;
     if (whole.length <= WIDTH) return whole;
