@@ -35,7 +35,10 @@ const ALLOWED = {
     'hack.js': [2, 'the --dumpweights table check and loop'],
     'insight.js': [1, 'loop over native species'],
     'makemon.js': [1, 'mongen_order over native species'],
-    'mondata.js': [5, 'table checks and name_to_mon() loops over native species'],
+    // name_to_monplus()'s own loop ends at a bound it chooses: NUMMONS, or
+    // the whole table for wizard ^G (API.md, "Never random, never
+    // genocided, no bones").
+    'mondata.js': [4, 'table checks and name_to_mon() loops over native species'],
     'monsters.js': [1, 'native table initialization'],
     'random_text.js': [1, 'loop over native species'],
     'read.js': [2, 'genocide loops over native species'],
