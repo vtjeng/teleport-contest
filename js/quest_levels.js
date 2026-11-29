@@ -414,6 +414,14 @@ async function touFila(des) {
         await des.monster({ id: 'soldier', peaceful: 0 });
     await des.monster({ class: 'H', peaceful: 0 });
     await des.monster({ class: 'C', peaceful: 0 });
+    // Ankh-Morpork citizens
+    await des.monster({ id: 'dwarf', peaceful: 1 });
+    for (const id of ['dwarf', 'rock troll']) {
+        if (rn2(100) < 50) {
+            await des.monster({ id, peaceful: 1 });
+            await des.monster({ id, peaceful: 1 });
+        }
+    }
 }
 
 // C ref: dat/Bar-goal.lua. Map-based barbarian quest goal level: irregular
@@ -2852,6 +2860,19 @@ async function touLoca(des, state) {
     for (let i = 0; i < 16; ++i) await des.monster('giant spider');
     await des.monster('s');
     await des.monster('s');
+    // Selection of Discworld NPCs, each percent(10).
+    for (const [id, name, female, keep] of [
+        ['wizard', 'Rincewind', 0], ['barbarian', 'Cohen', 0],
+        ['barbarian', 'Hrun', 0], ['wizard', 'Ridcully', 0],
+        ['wizard', 'the Bursar', 0], ['cleric', 'Mightily Oats', 0],
+        ['watch captain', 'Vimes', 0, true], ['dwarf', 'Cheery', 1],
+        ['clay golem', 'Dorfl', 0], ['clay golem', 'Gladys', 1],
+    ]) {
+        if (rn2(100) < 10) {
+            await des.monster({ id, name, female, peaceful: 1,
+                ...(keep ? {} : { keep_default_invent: false }) });
+        }
+    }
 }
 
 // C ref: dat/Tou-goal.lua, whole program. The natural quest-level caller
