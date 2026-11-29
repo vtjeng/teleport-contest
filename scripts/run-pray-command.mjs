@@ -13,14 +13,14 @@
 // The answer keys of the declining matrix, one per case:
 //
 // - 'n', the plain refusal, which the loop accepts because it is in `resp`.
-// - <esc>, which topl.c:463-470 turns into 'q' or 'n' or the default; "yn"
+// - <esc>, which topl.c:469-476 turns into 'q' or 'n' or the default; "yn"
 //   holds no 'q', so it becomes 'n'.
-// - ' ', one of decl.c quitchars[], which topl.c:471-473 turns into the
+// - ' ', one of decl.c quitchars[], which topl.c:477-479 turns into the
 //   default the prompt displayed.
-// - 'z' then 'n': 'z' is in neither `resp` nor quitchars[], so topl.c:475-477
+// - 'z' then 'n': 'z' is in neither `resp` nor quitchars[], so topl.c:481-483
 //   rings the bell, zeroes the answer and reads again. The bell writes no
 //   cell, so the two screens on either side of it have to be identical.
-// - 'N', which topl.c:433 folds to 'n' through lowc(); "yn" holds no
+// - 'N', which topl.c:439 folds to 'n' through lowc(); "yn" holds no
 //   uppercase letter, so preserve_case is FALSE.
 
 import { PARANOID_PRAY } from '../js/const.js';
@@ -70,15 +70,15 @@ const NO_PET = 'OPTIONS=pettype:none,!acoustics';
 // cannot hide it in the whole matrix.
 export const DECLINE_CASES = [
     { seed: 4410001, answer: 'n',
-      arm: 'topl.c:475 the answer is in resp, so the loop ends' },
+      arm: 'topl.c:481 the answer is in resp, so the loop ends' },
     { seed: 4410002, answer: ESC,
-      arm: 'topl.c:463-470 <esc> resolves to n' },
+      arm: 'topl.c:469-476 <esc> resolves to n' },
     { seed: 4410001, answer: ' ',
-      arm: 'topl.c:471-473 quitchars[] resolves to the default' },
+      arm: 'topl.c:477-479 quitchars[] resolves to the default' },
     { seed: 4410002, answer: 'zn',
-      arm: 'topl.c:475-477 an answer outside resp rings and rereads' },
+      arm: 'topl.c:481-483 an answer outside resp rings and rereads' },
     { seed: 4410001, answer: 'N',
-      arm: 'topl.c:433 lowc() folds the answer' },
+      arm: 'topl.c:439 lowc() folds the answer' },
 ];
 
 // Every segment waits, prays, declines, then waits twice more. dopray()

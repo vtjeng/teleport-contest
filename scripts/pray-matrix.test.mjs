@@ -50,12 +50,12 @@ test('the #pray matrix covers every way the yn read loop can end', () => {
         assert.ok(lineAt(Number(range)).trim().length > 0, arm);
     }
     // The doors, spelled as topl.c spells them.
-    assert.match(lineAt(433), /q = lowc\(q\);/u);
-    assert.match(lineAt(463), /if \(q == '\\033'\)/u);
-    assert.match(lineAt(471), /strchr\(quitchars, q\)/u);
-    assert.match(lineAt(475), /!strchr\(resp, q\) && !digit_ok/u);
+    assert.match(lineAt(439), /q = lowc\(q\);/u);
+    assert.match(lineAt(469), /if \(q == '\\033'\)/u);
+    assert.match(lineAt(477), /strchr\(quitchars, q\)/u);
+    assert.match(lineAt(481), /!strchr\(resp, q\) && !digit_ok/u);
     // The one door no case opens, because no ported response set holds '#'.
-    assert.match(lineAt(478), /q == '#' \|\| digit_ok/u);
+    assert.match(lineAt(484), /q == '#' \|\| digit_ok/u);
 });
 
 test('the accepting #pray matrix carries replay inputs only', () => {

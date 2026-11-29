@@ -29,7 +29,7 @@ test('the #twoweapon matrix covers both sides of the time-cost draw', () => {
     assert.ok(recipe.segments.every(
         (segment) => !Object.hasOwn(segment, 'steps'),
     ));
-    // wield.c:861 is `rnd(20) > ACURR(A_DEX)`, so the draw has to land above,
+    // wield.c:866 is `rnd(20) > ACURR(A_DEX)`, so the draw has to land above,
     // on, and below Dexterity for the recorded segments to separate `>` from
     // `>=` and from `<`. Asserting the property rather than the seeds means a
     // re-recorded case that lost the equal draw fails here.
@@ -54,7 +54,7 @@ test('the #twoweapon matrix covers both sides of the time-cost draw', () => {
 test('the switch-off matrix issues the command twice', () => {
     const recipe = loadTwoWeaponSwitchRecipe();
     assert.equal(recipe.version, 5);
-    // wield.c:848 only reaches the toggle-off arm once u.twoweap is TRUE, so
+    // wield.c:853 only reaches the toggle-off arm once u.twoweap is TRUE, so
     // every segment has to succeed first and switch back afterwards.
     assert.ok(recipe.segments.every(
         ({ moves }) => moves === '.#twoweapon\n#twoweapon\n..',
@@ -74,8 +74,8 @@ test('the refusal matrix reaches one can_twoweapon() arm per role', () => {
     assert.ok(recipe.segments.every(
         ({ moves }) => moves === '.#twoweapon\n..',
     ));
-    // wield.c:765 three times -- twice through the male role name at :771 and
-    // once through the female one at :770 -- then :772, :786 and :789.
+    // wield.c:770 three times -- twice through the male role name at :776 and
+    // once through the female one at :775 -- then :777, :791 and :794.
     assert.deepEqual(recipe.segments.map(roleOf), [
         'Wizard/human/male',
         'Caveman/human/male',
@@ -117,7 +117,7 @@ test('the inventory matrix names both hands on both sides of the flag', () => {
     assert.ok(recipe.segments.every(
         ({ moves }) => moves.endsWith('i\u001b'),
     ));
-    // objnam.c:1562 and :1614 both read u.twoweap, so an arm on each side of
+    // objnam.c:1572 and :1624 both read u.twoweap, so an arm on each side of
     // it has to be recorded or the change would look inert.
     const withCommand = recipe.segments.filter(
         ({ moves }) => moves.includes('#twoweapon\n'),
@@ -125,7 +125,7 @@ test('the inventory matrix names both hands on both sides of the flag', () => {
     assert.ok(withCommand.length >= 1, 'no case turns two-weapon combat on');
     assert.ok(withCommand.length < recipe.segments.length,
         'no case leaves two-weapon combat off');
-    // :1586 and :1616 read URIGHTY. u_init.c:395 fixes handedness at
+    // :1596 and :1626 read URIGHTY. u_init.c:395 fixes handedness at
     // character creation, so a second seed is the only way to see it false.
     assert.ok(
         INVENTORY_CASES.some(({ lefty }) => lefty),
@@ -137,7 +137,7 @@ test('the inventory matrix names both hands on both sides of the flag', () => {
             .size === 1,
         'the left-handed case shares a seed with the right-handed ones',
     );
-    // :1619's plur(obj->quan) needs a secondary slot holding more than one
+    // :1629's plur(obj->quan) needs a secondary slot holding more than one
     // object, which u_init.c gives the Rogue alone.
     assert.deepEqual(recipe.segments.map(roleOf), [
         'Samurai/human/male',
@@ -147,8 +147,8 @@ test('the inventory matrix names both hands on both sides of the flag', () => {
         'Rogue/human/male',
         'Rogue/human/male',
     ]);
-    // :1575's `&& !twoweap_primary` is the whole reason a dual-wielded stack
-    // reads ":1593 wielded in <hand>" rather than ":1576 (wielded)", and only
+    // :1585's `&& !twoweap_primary` is the whole reason a dual-wielded stack
+    // reads ":1603 wielded in <hand>" rather than ":1586 (wielded)", and only
     // a stack in the primary slot reaches it. u_init.c starts every stack in
     // the secondary slot, so a case has to move one across.
     assert.ok(
@@ -177,7 +177,7 @@ test('the skill matrix opens the attributes window on both hands', () => {
     assert.ok(recipe.segments.every(
         ({ moves }) => moves === '.#twoweapon\n\u0018 \u001b.',
     ));
-    // The three starts can_twoweapon() accepts. insight.c:1362 and :1395 are
+    // The three starts can_twoweapon() accepts. insight.c:1363 and :1396 are
     // the only comparisons any of them reaches, so what separates the cases
     // is the skill names, and with them the width of the stored menu line.
     assert.deepEqual(recipe.segments.map(roleOf), [
@@ -185,7 +185,7 @@ test('the skill matrix opens the attributes window on both hands', () => {
         'Archeologist/human/male',
         'Rogue/human/male',
     ]);
-    // wintty.c:2729 cuts only the Samurai's, which is what puts a cut and an
+    // wintty.c:2732 cuts only the Samurai's, which is what puts a cut and an
     // uncut window side by side in one recorded group.
     assert.deepEqual(SKILL_CASES.map(({ clipped }) => clipped),
         [true, false, false]);
