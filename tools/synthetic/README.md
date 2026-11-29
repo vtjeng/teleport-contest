@@ -103,13 +103,16 @@ Run more than a few hundred games on the cloud VMs (see "Cloud runs").
   the game process closes. The marker that `nh_terminate()` emits after
   the last key can still be in the queue, so the kit drops the last step
   of a game that exits by itself (a save, a death, a quit) whenever the
-  close wins the race. On 28 November, `rerecord-check.mjs --verbatim`
-  re-recorded two bot games with the unedited kit. Each segment that
-  ended in a save came back one step short (273 steps against 272, and 189
-  against 188), and the other segments matched. With the drain, both games
-  matched byte for byte. The judge's recordings may lack that step for the
-  same reason. The comparison counts only C's screens, so a missing final
-  C screen costs the port nothing.
+  close wins the race. On 29 November, `rerecord-check.mjs --verbatim`
+  re-recorded the 16 pilot games with such a segment, from their own keys,
+  with the unedited kit: 13 of the 17 exited segments came back one step
+  short, the other 4 kept the step, and every earlier step matched. In two
+  bot games recorded on 28 November, 2 of 4 saved segments were short. With
+  the drain, all of them re-record byte for byte. Without it, a scripted
+  game that ends early would also lose a key it read ("Early end"). The
+  judge's recordings may lack that step for the same reason; the comparison
+  counts only C's screens, so a missing final C screen costs the port
+  nothing.
 - **Install copies.** Recordings that share an install directory overwrite
   each other's level, lock and save files. `withPrivateInstall()` copies
   `nethack-c/recorder/install/games/lib/nethackdir` for each recording
@@ -117,13 +120,17 @@ Run more than a few hundred games on the cloud VMs (see "Cloud runs").
   The kit's recorder then runs with `NETHACK_INSTALL` and `NETHACK_BINARY`
   pointing at that copy, and removes it afterwards. A copy whose path is
   over 128 bytes is refused.
-- **Time zone.** A Phase II segment carries `tzOffset`, in minutes west of
-  UTC. A generated segment without one is recorded at 240 (UTC-4, New
-  York's daylight time), and the recording keeps the value. The current
-  port reads every fixed datetime in New York daylight time
-  (`js/calendar.js` `JUDGE_RECORDER_IS_DST`), so summer dates show the same
-  clock in C and in the port. Winter dates differ by an hour until the
-  Phase II adapter honors `tzOffset`. `SYNTH_TZ_OFFSET` sets another value.
+- **Time zone.** A Phase II segment carries `tzOffset`, the minutes to add
+  to the local time to obtain UTC. The recorder plays a segment that has
+  one in that fixed zone, so a recording does not depend on the season it
+  is made in. A generated segment without `tzOffset` is recorded at 240
+  (UTC-4, New York's daylight time), and the recording keeps the value. Any
+  fixed value would do for C. 240 was chosen because the current port reads
+  every fixed datetime as New York daylight time (`js/calendar.js`
+  `JUDGE_RECORDER_IS_DST`); by reading its code, not by a measured replay,
+  summer dates should show the same clock in C and in the port, and winter
+  dates an hour apart until the Phase II adapter honors `tzOffset`.
+  `SYNTH_TZ_OFFSET` sets another value.
 - **Early end.** The kit's recorder stops quietly when C's game ends before
   it has read every scripted key, and it keeps the planned moves.
   `worker.mjs` cuts each such segment's moves to the keys C read (the steps
@@ -353,7 +360,11 @@ match that screen. For seven recordings, the counts the replay reported
 equaled the judge's runner's (`score-metrics.mjs --check`).
 
 **Port results.** The port fully matched 19 games, all the scripted ones
-among them:
+among them. One of the 19, `pa-00002` (`hostOnly`), matches only after
+js-replay.mjs substitutes the port's "Delicious!  Must be a Macintosh!"
+for C's "Core dumped." (the pear message, which depends on the host C was
+built for); whether the Phase II judge recorded on Linux or macOS is not
+known here.
 
 | Generator | Families | Games | Fully matched | Screens matched | RNG calls matched |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -374,7 +385,13 @@ The 31 failing games' first mismatches, grouped by what the recordings show
 - The first screens: C shows no `--More--` where the port does, or the
   cursor sits elsewhere (10 games: `pr-00001`, `pr-00004`, `pr-00006`,
   `pr-00007`, `pr-00008`, `pr-00009`, `pq-00006`, `pq-00007`, `pq-00008`,
-  `pd-00007`).
+  `pd-00007`). Five of the `pr-` games open on C's rc-error summary, which
+  prints the config file's path under the recorder's `HOME`. To rule out
+  that path, `pr-00001`, `pr-00004` and `pr-00008` were recorded again
+  with `TMPDIR=/tmp/s`, a `HOME` 62 bytes shorter: C's cursor positions and
+  screens after the summary were unchanged, and the port still differed
+  from step 1 (the port keeps its cursor on the summary's last row and, in
+  two of them, shows a `--More--` C does not). These are port results.
 - The options menu lists `perm_invent`, a Phase II recording-build
   difference (4 games: `pr-00002`, `pd-00001`, `pd-00003`, `pd-00008`).
 - The extended-command list holds `#undo` and `#redo` (`pd-00006`) and

@@ -19,8 +19,8 @@ const p2 = (n) => String(n).padStart(2, '0');
 const weighted = (pairs) => { let t = 0; for (const [, w] of pairs) t += w; let r = rng.next() * t; for (const [v, w] of pairs) { r -= w; if (r < 0) return v; } return pairs.at(-1)[0]; };
 function sample(list, n) { const a = [...list]; const out = []; while (out.length < n && a.length) out.push(a.splice(rng.int(a.length), 1)[0]); return out; }
 import { RAW_KEY_FAMILIES, DIRECTED_FAMILIES } from '../bot/directed.mjs';
-const FAMILIES14_NEW = [...DIRECTED_FAMILIES];
-const KEEP_B13_FILTER = false; // R1 and R2 are fixed on main (a6eec31e0, c217e69a5, f500ecaa4, db5822d2a)
+const DIRECTED_FAMILY_NAMES = [...DIRECTED_FAMILIES];
+const KEEP_COUNT_MSGTYPE_FILTER = false; // R1 and R2 are fixed on main (a6eec31e0, c217e69a5, f500ecaa4, db5822d2a)
 // ---- characters: shuffled rounds over all 73 combinations.
 let charPool = [];
 function nextCharacter() {
@@ -177,7 +177,7 @@ function a11yOptions(t, numpadOk) {
 // that found defects before. A probe is a 'seq' of agenda operations
 // (command-probes.mjs, raw-keys.mjs). The comment on each scenario names the C
 // functions it drives.
-const ALL_FAMILIES = ['makemonx', 'dropterr', 'mergex', 'timersx', 'levelx', 'detectx', 'kickx', 'luadesx', 'cfgerr', 'terrainv', 'bonesshk', 'visionx', 'msgtypex', 'utf8x', 'symx', 'endx', 'musicx', 'regexx', 'hilitex', 'perminvx', 'rcsyntax', 'wizcmdx', 'symlive', 'symrc', 'makeuniq', 'flipmake', 'symlive2', 'symrc2', 'luasave', 'symutf', 'farlookx', ...FAMILIES14_NEW];
+const ALL_FAMILIES = ['makemonx', 'dropterr', 'mergex', 'timersx', 'levelx', 'detectx', 'kickx', 'luadesx', 'cfgerr', 'terrainv', 'bonesshk', 'visionx', 'msgtypex', 'utf8x', 'symx', 'endx', 'musicx', 'regexx', 'hilitex', 'perminvx', 'rcsyntax', 'wizcmdx', 'symlive', 'symrc', 'makeuniq', 'flipmake', 'symlive2', 'symrc2', 'luasave', 'symutf', 'farlookx', ...DIRECTED_FAMILY_NAMES];
 const SCENARIO_FAMILIES = ['makemonx', 'dropterr', 'mergex', 'timersx', 'levelx', 'detectx', 'kickx', 'luadesx', 'terrainv', 'visionx'];
 const FAMILIES = (arg('--families', '') || ALL_FAMILIES.join(',')).split(',');
 // raw-keys.mjs runs a game's probes only for families it lists (round 2 lost
@@ -1040,7 +1040,7 @@ const RX_COLORS = ['red', 'green', 'yellow', 'blue', 'magenta', 'cyan', 'white',
 // repeated group (posixregex.js refusal). knownDefectLine() drops such lines
 // (approximating POSIX classes with JavaScript ones).
 function knownDefectLine(l) {
-    if (!KEEP_B13_FILTER) return false;
+    if (!KEEP_COUNT_MSGTYPE_FILTER) return false;
     if (/\)[*+?}{][^"]*\\[1-9]/u.test(l)) return true;
     const m = l.match(/^MSGTYPE\s*=\s*\w+\s+"(.*)"\s*$/u);
     if (!m) return false;
@@ -13414,7 +13414,7 @@ function segOpts(family, segIdx, ctx) {
         return o;
     }
     if (segIdx > 0) { o.afterRestore = true; o.hist = rng.range(1, 2); }
-    if (FAMILIES14_NEW.includes(family)) {
+    if (DIRECTED_FAMILY_NAMES.includes(family)) {
         // Batch 14: the targeted thing happens on Dlvl 5-20, after a raised
         // experience level and armour, not at the start.
         if (segIdx === 0) {

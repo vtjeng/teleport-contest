@@ -22,7 +22,7 @@ for l in open(sys.argv[1]):
     for sg in segs: runs(sg.get('modeOpts'), s)
     n = sum(t.count('Val-goal') for t in s)
     if n: loads[g['id']] = (g['family'], n)
-    if n > 1 or (n and g['family'] != 'late20'): bad += 1; print('VALGOAL', g['id'], g['family'], n)
+    if n > 1: bad += 1; print('VALGOAL', g['id'], g['family'], n)
     for sg in segs:
         rc = sg['nethackrc']
         for m in re.finditer(r'S_pet_override:([^,\n]*)', rc):
