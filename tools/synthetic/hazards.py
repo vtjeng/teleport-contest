@@ -1,4 +1,4 @@
-# Recording hazards (README "Hazards for recording") in a games file:
+# Recording hazards (README.md, "Hazards") in a games file:
 # 1. #wizloaddes Val-goal at most once a game (the name is typed as single
 #    keys, so join every run of one-character strings before matching);
 # 2. S_pet_override only as look20's '7', and nothing else mapped to '7'.
@@ -18,11 +18,12 @@ def runs(x, out):
 bad = 0; loads = {}; po = {}
 for l in open(sys.argv[1]):
     g = json.loads(l); s = []
-    for sg in g['segments']: runs(sg.get('modeOpts'), s)
+    segs = g['segments'] if 'segments' in g else g['recipe']['segments']
+    for sg in segs: runs(sg.get('modeOpts'), s)
     n = sum(t.count('Val-goal') for t in s)
     if n: loads[g['id']] = (g['family'], n)
     if n > 1 or (n and g['family'] != 'late20'): bad += 1; print('VALGOAL', g['id'], g['family'], n)
-    for sg in g['segments']:
+    for sg in segs:
         rc = sg['nethackrc']
         for m in re.finditer(r'S_pet_override:([^,\n]*)', rc):
             po.setdefault(g['id'], (g['family'], m.group(1)))
