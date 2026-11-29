@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1877281877,
+      "datetime": "20180330090244",
+      "nethackrc": "OPTIONS=name:Petra,role:Wizard,race:human,gender:male,align:chaotic\nOPTIONS=playmode:debug,!tutorial,!legacy,symset:DECgraphics,!autopickup,suppress_alert:3.4.3\n",
+      "moves": "#levelchange\n12\n          \u00162\n\u0006\u000620shZahZbZbhhGyi\u001b10srj  \u001b\u001bLl Gl8s\n bl 3u l 10s\u001b20s #pray\ny y\n    \nj lh\u001bh h h h  E- Elbereth\nnA\n1sA w-\u0017T-shirt\nWo\u0007peaceful nurse\nEc Elbereth\n#chat\nk#chat\nj5s En  \u001b20s   n#wizkill\nk.\u001b#wizkill\nu. \u001b\u0017fedora\nWp \u0007tame saddled pony\n#ride\nkyk   3s  \u001bk  k 3s \nEn5s    5s  3s  \n10s\n  20s   \n3s   Fk  20s  3s\n \n10s\n 20s   3s  \u001b10s  Gh 3s  \u001bu\nZbpo\u001b 3s   u Zb  3s\u001bu   u \u0007tame pony\n#tip\n*p> \u001b#tip\n*p> \u001b#chat\n> j   i\u001b_@ukk.jk20shkkk\u0017blessed silver spear\nwq\u0007tame baby crocodile\nFkFkFnhlj ZalZbkn\u001bhuZbqpo\u001by\u0007tame sewer rat\n\u0017leash\narn#wizintrinsic\n60q\n \u0017trapped bear trap\nb\u0017trapped bear trap\nh\u0017squeaky board\nh1s1sl1sh1s_d.hUhi>\u001btabZah\u001b2hLl lll #levelchange\n15\n   \u0016?\n>y  \u0006\u0006\u0017wand of death (0:8)\n\u0007peaceful dwarf\nzsh\u0007peaceful gnome\nzsh\u0007peaceful dwarf\nzsl\u0007peaceful dwarf\nzsl\u0017neutral altar\n\u0017jackal corpse\n#offer\n*t \n\n1s\u0007Neferet the Green\ny#chat\nl    \u00061s#chat\nj_d.6njjNh_dd.oj9ylukkZ\nkkkkkZbos\u001bkFkZak 13si>\u001brm y h  Zbh  Zboqrsp\n Zbrpso\nhhhFhFhbFb  Ec  Elbereth\n20sb\n 20s 20s 20s 10s  n  #wizkill\nj. \u001b#wizkill\nh.\u001b13sZak  ",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/coverage-directed-commands-g17-00809/.nethackrc"
+    }
+  ],
+  "comment": "Generated game g17-00809 of tools/synthetic/batches.json entry coverage-directed-commands (family soundz), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it added 115 gameplay lines that the fixed sessions, the regression recordings and the games chosen before it do not run (tools/synthetic/README.md, \"Phase II corpus\")."
+}

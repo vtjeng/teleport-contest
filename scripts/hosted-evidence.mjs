@@ -15,7 +15,6 @@ const MAX_BYTES = 64 * 1024 * 1024;
 const MAX_CHUNKS = 2048;
 const CONFIG = {
     checkpoint: {workflow: '.github/workflows/checkpoint-trial.yml', job: 'Combined checkpoint result'},
-    admission: {workflow: '.github/workflows/admission.yml', job: 'Save complete admission evidence'},
 };
 const ensure = (value, message) => {if (!value) throw new Error(`hosted evidence: ${message}`);};
 export const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -165,23 +164,12 @@ export function materializeEvidence(output, files) {
 
 export function collectEvidence(root, output, kind) {
     const read = path => {ensure(lstatSync(path).isFile(), 'result must be a regular file'); return readFileSync(path);};
+    ensure(kind === 'checkpoint', 'unknown evidence kind');
     const files = {};
-    if (kind === 'checkpoint') {
-        // Phase II retired the synthetic batches from this workflow: their
-        // cases were recorded with the Phase I C.
-        for (const name of ['summary.json', ...CHECKPOINT_ARTIFACTS])
-            files[name] = read(join(output, name));
-    } else {
-        ensure(kind === 'admission', 'unknown evidence kind');
-        files['.cache/admission-ci/summary.json'] = read(join(output, 'summary.json'));
-        const summary = JSON.parse(files['.cache/admission-ci/summary.json']);
-        ensure(Array.isArray(summary.evaluations) && summary.evaluations.length > 0, 'missing admission evaluations');
-        for (const path of summary.evaluations) {
-            ensure(/^challenges\/evaluations\/admission-[a-f0-9]{40}-v[1-9]\d*\.json$/u.test(path),
-                'unexpected admission evaluation path');
-            files[path] = read(join(root, path));
-        }
-    }
+    // Phase II retired the synthetic batches from this workflow: their
+    // cases were recorded with the Phase I C.
+    for (const name of ['summary.json', ...CHECKPOINT_ARTIFACTS])
+        files[name] = read(join(output, name));
     return files;
 }
 
@@ -213,7 +201,7 @@ export function publishHostedEvidence(kind, output, {root = process.cwd(), env =
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
     try {
         const [kind, output, ...extra] = process.argv.slice(2);
-        ensure(CONFIG[kind] && output && !extra.length, 'Usage: hosted-evidence.mjs <checkpoint|admission> <output-directory>');
+        ensure(CONFIG[kind] && output && !extra.length, 'Usage: hosted-evidence.mjs checkpoint <output-directory>');
         publishHostedEvidence(kind, resolve(output));
     } catch (error) {console.error(error.message); process.exitCode = 1;}
 }

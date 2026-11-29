@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 509171243,
+      "datetime": "20510423113600",
+      "nethackrc": "OPTIONS=name:C65ArchonGaze,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!autopickup,!acoustics,!safe_wait\n",
+      "moves": "#levelchange\n30\n                             #wizintrinsic\na>>h\n #wizgenesis\nhostile fire giant\n#wizgenesis\nhostile Archon\n.... .... ....",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/challenges-v21-archon-gazes-at-fire-giant-conflict-v21-combat-more-ack-followup-cfirst/.nethackrc"
+    }
+  ],
+  "comment": "Generated game v21-archon-gazes-at-fire-giant-conflict-v21-combat-more-ack-followup-cfirst of tools/synthetic/batches.json entry challenges (family challenges), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it added 19 gameplay lines that the fixed sessions, the regression recordings and the games chosen before it do not run (tools/synthetic/README.md, \"Phase II corpus\")."
+}

@@ -1,7 +1,7 @@
 name: Checkpoint
 on:
   push:
-    branches: [codex/parallel-checkpoint, 'integration-checkpoint/**', '!integration-checkpoint/admission/**']
+    branches: [codex/parallel-checkpoint, 'integration-checkpoint/**']
   workflow_dispatch:
     inputs:
       benchmark:
@@ -124,8 +124,8 @@ jobs:
           path: .cache/checkpoint-stages
           include-hidden-files: true
 
-  # Reporting only. It must not fail: scripts/record-published-synthetic.mjs
-  # requires every job of the run to succeed.
+  # Reporting only. It must not fail: a failed job marks the whole run as
+  # failed, and publication requires a successful run.
   report:
     name: Checkpoint report
     needs: combine

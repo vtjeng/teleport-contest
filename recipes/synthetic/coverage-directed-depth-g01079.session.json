@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1786971271,
+      "datetime": "20271027172322",
+      "nethackrc": "OPTIONS=name:Lorcan,role:Wizard,race:orc,gender:male,align:chaotic\nOPTIONS=playmode:debug,!tutorial,!legacy,!autopickup,showexp,accessiblemsg,whatis_coord:compass,msg_window:combination\n",
+      "moves": "#levelchange\n12\n\u001b\u001614\n\u0006\u0006i\u001b_ \u001b@bbhh.Zan \n \n_;  \n y  y \u001bE- Vlad was here\n   \nE-n\n Elbereth\nb\u0017sink\n\u0017blessed potion of levitation\nqyE- Elbereth\n>3sR\u001bT25s    10s \n10s5s10s10s10s20s\n20s  h\u001bj   j\n   \u0017pool\nk     E- x\n  \u0017boulder\nk  j  n\n     #wizkill\nl.  \u001bjjNh_@HHHHHHHhhhh:_@HHHHHHH:_@HHHHHHH.hh\u0017level teleporter\nl\u0017boulder\nl#wizintrinsic\n15i\n hhnnhy_@HHHHHHH._@bbbbHHHHHhhhhhhh.n\u0017uncursed scroll of punishment\nrrhjykyl_<.._@HHHHHHhhhhhhh.i>\u001b_@bbbbHHHHHhhhhhhh:j#wizintrinsic\n>100s\n \u0007saddled tame pony\n#ride\nnyydg \n\n 3sKrj3s_d.l3sll   3s   Zb\u001bZal 3sZb. Zb.3sZb\u001bEc\n Elbereth\nZal 3sE- Elbereth\nE-n  ad aerarium\n  n#wizkill\nl.\u001boh\u0004h3soh\u0004h3s7sH3s Zah h 3s\u001bZb\u001b h 3s Zb.   E- Elbereth\n20s3si\u001b5s3s5s5s3s10sk3s10s20s\u0007tame pony\n30s  yn 5s5s20s   h   E-\nElbereth\nkE-\nHELP\n\u0017uncursed scroll of punishment\n",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/coverage-directed-depth-g01079/.nethackrc"
+    }
+  ],
+  "comment": "Generated game g01079 of tools/synthetic/batches.json entry coverage-directed-depth (family movex), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it added 31 gameplay lines that the fixed sessions, the regression recordings and the games chosen before it do not run (tools/synthetic/README.md, \"Phase II corpus\")."
+}

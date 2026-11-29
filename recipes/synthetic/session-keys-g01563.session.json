@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 72998185,
+      "datetime": "20121126183453",
+      "nethackrc": "OPTIONS=name:Ioreth,role:Monk,race:human,gender:male,align:lawful\nOPTIONS=symset:DECgraphics\n",
+      "moves": "  y   yH hhbJ\u001bj\u001bjjjjj\u001bNljj>  jj hhjbbjjjjbhhhhhhhhhhhhhhhyyh>  lllk\u0004k\u0004k\u0004k\u0004k\u0004k\u0004k\u0004k\u0004k\u0004k\u0004k\u0004kkkhykulluksssssssss",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/session-keys-g01563/.nethackrc"
+    }
+  ],
+  "comment": "Generated game g01563 of tools/synthetic/batches.json entry session-keys (family tsplice), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it added 15 gameplay lines that the fixed sessions, the regression recordings and the games chosen before it do not run (tools/synthetic/README.md, \"Phase II corpus\")."
+}

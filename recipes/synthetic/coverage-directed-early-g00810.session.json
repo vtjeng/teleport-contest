@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1430888772,
+      "datetime": "20240326132941",
+      "nethackrc": "OPTIONS=name:Ulric,role:Barbarian,race:human,gender:female,align:chaotic\nOPTIONS=playmode:debug,!tutorial,!legacy,statushilites:10,autoquiver,autopickup,pickup_types:/=(,runmode:walk,fruit:apricot,mention_decor,menustyle:full\nOPTIONS=hilite_status:hitpoints/<50%/orange&normal\nOPTIONS=hilite_status:characteristics/up/green/down/red\nOPTIONS=hilite_status:condition/major/orange&inverse\nOPTIONS=hilite_status:gold/up/yellow/down/brown\n",
+      "moves": "\u001b#levelchange\n13\n  \n   \n \u001b\u0017blessed +3 elven mithril-coat\nWf\u001616\n\u0006i\u001b_\n\u001b@ukk.q8k_X,i\u001b#force\nk_@kkk.3n ukFu uu\u001buu_@uukkk.K_xxx._xx.uUhh_@nnnnjj. ol_@kkkkk._@nnjjj.l#polyself\nnurse\n\u0017uncursed scroll of genocide\nrg  ?\n Wizard of Yendor\n \n#polyself\n 5yhhhFhhhhhhhhFhhhhhhhhh_@Hh.h#polyself\n\n#wizintrinsic\n \u0017#polyself\ni\u001blll10sl\u0017gray dragon scales\nWh\u0017uncursed scroll of enchant armor\nri tau_._xxx.ngl#name\nif\u001b#wizintrinsic\n20g\n \u0017helmet\nWj\u0017uncursed scroll of enchant armor\n#wizintrinsic\n20i\n rk  l20sh: H8lGh_oo.Gn_@ulllllll.h#wizintrinsic\n20i\n \u0017+0 candy bar\nrlr$ \u001bni\u001b_.Lu9j20s10sn#name\nid\u001b_,h\u0017magic lamp\n\u0017uncursed scroll of charging\nrn ml30sKJ_xx.Hb20s10sYBuGubGuUk_d.u\u0017magic marker (0:1)\n\u0017scroll of light\naopWf3u10sl_@uuul.ok 10s\u001bu uuui\u001bu h u\nk k k_@u,YKA\u001b#force\nuGu_@ykk,ylllkunn#offer\nunn#offer\nunnFuunn\u001bunnunynnnnn uny20s30sn uny20sn deFuunny\n unyi\u001bgn  unnWf_@nlll.",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/coverage-directed-early-g00810/.nethackrc"
+    }
+  ],
+  "comment": "Generated game g00810 of tools/synthetic/batches.json entry coverage-directed-early (family readx), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it added 32 gameplay lines that the fixed sessions, the regression recordings and the games chosen before it do not run (tools/synthetic/README.md, \"Phase II corpus\")."
+}

@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 969095058,
+      "datetime": "20041130183434",
+      "nethackrc": "OPTIONS=name:Faramir,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=autopickup,pickup_types:%,!tutorial,suppress_alert:3.4.3,symset:DECgraphics,runmode:walk\n",
+      "moves": " kllllllkkkkkkkkkkkkkkyy nmO /O /O /E ?b  hhhh.kh y v thost\n#herecmdmenu\n\u001b\u0016?\n xls\u001625\n #wizmap\n\u0014  ms i\u001b+\u001b\\\u001b\u0018 \u001bsss:30)\ndh\n A\u00162\nbs.y Fy  jllun:kkkkkYykkkkuluLlnllllll>   u  ahhhhhhhhjkllluLLln_<      y Fy y\u0016?\n Byhbhbjbjbjhkh.> bbHHbHHt? *",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/session-keys-reseed-a-g02906/.nethackrc"
+    }
+  ],
+  "comment": "Generated game g02906 of tools/synthetic/batches.json entry session-keys-reseed-a (family tmarkov), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it added 31 gameplay lines that the fixed sessions, the regression recordings and the games chosen before it do not run (tools/synthetic/README.md, \"Phase II corpus\")."
+}

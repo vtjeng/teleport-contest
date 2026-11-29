@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 466661927,
+      "datetime": "20031030104934",
+      "nethackrc": "OPTIONS=name:Isolde,role:Priest,race:human,gender:female,align:neutral\nOPTIONS=playmode:debug,!tutorial,!legacy,symset:DECgraphics,!autopickup,disclose:+i +a -v -g -c -o,autodescribe,!dark_room,goldX,showdamage,pile_limit:1,menu_headings:inverse,sortdiscoveries:c,menucolors\nMENUCOLOR=\"(weapon in hand)\"=magenta&inverse\nMENUCOLOR=\" uncursed \"=yellow\nMENUCOLOR=\"(being worn)\"=cyan&underline\n",
+      "moves": "#levelchange\n19\n        \u001b\u001613\n\u0006\u0006_ \u001bxx.i\u001bk:10sl_dd.oh_o.3h_._oo.Gkjef_xxx,_<._>.NUhl_X.lJlY10s_@yyyyyhh.u\u0017tin of spinach\n\u0017\u001b\u0017\u001b\u0017\u001b\u0017\u001b\u0017\u001b\u0017\u001bb#dip\noy#sit\nB_@bhhh.oh_xxx.j\u0017\u001bwp\t\n\u0017cursed scroll of enchant weapon\nrq \u001bFluffy\ni\u001bK_@bjj.bbGbbqll4hGj5shhhyn\u0017dwarvish mattock\n\u0017squeaky board\nubar3sk15s y   n#wizintrinsic\n30h\n \u0017leather drum\nas #wizintrinsic\n5g\n\u001basulj Uh b  hh  l\u0017cursed -3 long sword\nwt   \tj\u001b#wizintrinsic\n15i\n \u0017blessed scroll of enchant weapon\nruLlrgi>\u001b_<._>.8kKj8u_o. hl\u0017axe\nwvl  \u0017undiggable tree\nh \n  Eavav4s E\u0016?\n>>N  \u001b blessed scroll of enchant armor\n\u0006E- Elbereth\n  \u001b\nn #wizkill\nh.\u001b#wizkill\nn.\u001b#wizkill\nb.\u001b\u0006\u0017blessed pick-axe\n ayk_oo.     n#wizkill\nh.\u001b#wizkill\nj.\u001b#wizkill\nn.\u001bl #wizintrinsic\n30g\n \u0017bugle\naz   \n  E- Vlad was here\n  n\u001b\nn    #wizkill\nk.\u001b#wizkill\nh.\u001b#wizkill\ny.\u001b#wizintrinsic\n5g\n az  \u001b20s  k  Zby   y   5s  \u001bi>\u001b#loot\nH#dip\nvd_D.y,_x,L_xx.H jZaZaj \n n#wizkill\nj.\u001b_;yYGbr\u001bW\u001bulf\u001bv hZaj  \n n  #wizkill\nj.\u001bbJyZbl   n   #wizkill\nl.\u001b10s     hj\n\u001bh    j#pray\ny y \n   \n\n E10s \n      n #wizkill\nj.\u001b#wizkill\ny.\u001b10s \n      u    n    #wizkill\nu.\u001bi>\u001b10s\n10s\u001b   \u001b20s     4y_o.\u001b  n B   \u001b",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/coverage-directed-early-g01207/.nethackrc"
+    }
+  ],
+  "comment": "Generated game g01207 of tools/synthetic/batches.json entry coverage-directed-early (family digx), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it added 41 gameplay lines that the fixed sessions, the regression recordings and the games chosen before it do not run (tools/synthetic/README.md, \"Phase II corpus\")."
+}

@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 73184629,
+      "datetime": "20850410112700",
+      "nethackrc": "OPTIONS=name:C56CurseInvisF,role:Barbarian,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
+      "moves": " \u0017cursed potion of invisibility\n\u0007sleeping orc\nqe m.m.m.m.m.",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/challenges-v17-cursed-invisibility-aggravates-sleeping-orc-mprefix-continuation/.nethackrc"
+    }
+  ],
+  "comment": "Generated game v17-cursed-invisibility-aggravates-sleeping-orc-mprefix-continuation of tools/synthetic/batches.json entry challenges (family challenges), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because drawn at random from its entry (tools/synthetic/README.md, \"Phase II corpus\")."
+}

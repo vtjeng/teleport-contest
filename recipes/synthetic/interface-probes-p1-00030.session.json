@@ -1,0 +1,22 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1110021253,
+      "datetime": "20030106082531",
+      "nethackrc": "OPTIONS=name:Linnea,role:Wizard,race:human,gender:female,align:neutral\nOPTIONS=!tutorial,!legacy,autopickup,pushweapon,!confirm,menustyle:partial,msg_window:single,statuslines:3,!color,perm_invent,!menu_overlay,mention_walls,hilite_pile,whatis_coord:none\nOPTIONS=petattr:dim\nOPTIONS=hilite_status:nosuch/up/red\nOPTIONS=!use_darkgray\nOPTIONS=!use_inverse\nOPTIONS=roguesymset:RogueEpyx\nOPTIONS=symset:plain\nOPTIONS=tips\nOPTIONS=scroll_amount:2\nOPTIONS=tile_width:16\nOPTIONS=boulder:\\x60\nOPTIONS=scores:frog\nOPTIONS=!scroll_margin\nOPTIONS=!paranoid_confirmation\nSYMBOLS=S_boulder:':'\nOPTIONS=!runmode\nOPTIONS=menu_headings:bold&red\nOPTIONS=autounlock:-untrap\nOPTIONS=menu_headings\nSYMBOLS=S_vwall:\\xb3\nSYMBOLS=S_nosuchsym:x\nSYMBOLS=S_upstair:<,S_dnstair:>\nSYMBOLS=S_rock:\\u2591\n",
+      "moves": "\ni\u001b_ \u001boo.bH2bnhGnGyhjyu6lhhhlO>n\n<>\u001b1sllhh\u0004\u001b<hO>i\n>\f>\u001b1s\u0012lh#herecmdmenu\nehh20shk#loot\nkkki\u001b_x.?d\u001b10sly+^^\u001byh_xxx.\u000f^<<\u001b_@nnl.n\u0012Hjjjojojl#terrain\nc \u001bhjjl#history\n      \u001bhx <V s:jj_@kkk.b\\  nlcbl/O #optionsfull\n>>>>>>o\ncace\n |>>^ knxy\n -3\n -3\n -3\n -3\n -3\n \u001b1slCmm.x\\G1\n;m.h;MLAH./Tji\u001boj_@hhhhhhh.jO<><>>\u001b_@yyhhhhhh.#optionsfull\n>>>>>>e\ng1s\u0012l;? ;Gn_@nnlll.#optionsfull\n>>>>e\n< 1skk kjjj#terrain\nc aolzxL\u001bjjkjÃ hLkbj_@uuuuuLlll.l\u0010\u0010\u0010\u001bhhLl_o.i\u001bSy",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/interface-probes-p1-00030/.nethackrc"
+    },
+    {
+      "seed": 784823054,
+      "datetime": "20030108140139",
+      "nethackrc": "OPTIONS=name:Linnea,role:Wizard,race:human,gender:female,align:neutral\nOPTIONS=!tutorial,!legacy,autopickup,pushweapon,!confirm,menustyle:combination,msg_window:single,statuslines:3,showexp,time,showscore,!color,autodescribe,whatis_coord:compass,pile_limit:1,statushilites:0,menucolors\nOPTIONS=tips\nOPTIONS=safe_wait\nOPTIONS=roguesymset:RogueEpyx\nOPTIONS=hilite_status:nosuch/up/red\nOPTIONS=vary_msgcount:3\nOPTIONS=menu_select_page:,\nOPTIONS=sortdiscoveries:a\nOPTIONS=sortloot:q\nOPTIONS=mention_map\nOPTIONS=versinfo:3\nOPTIONS=sortdiscoveries:2\nOPTIONS=sortvanquished\nOPTIONS=glyph:G_boulder/crimson\nOPTIONS=windowcolors:menu\nOPTIONS=hilite_status:power/<50%/cyan\nOPTIONS=hilite_status:condition/blind+deaf/white\nOPTIONS=hilite_status:dungeon-level/changed/cyan&underline\nMENUCOLOR=\"(Weapons|Armor)\"=bright-blue\nMENUCOLOR=\" named \"=magenta&underline\n",
+      "moves": "\n\u0010\u0010nnhk#optionsfull\n>>>>c\n1sbli\u001b_x lh\\? \u001bhllj#optionsfull\n>>>r\n1skhnkkjj n#optionsfull\n>>>>>>o\nnaecdf\n \n\u001b1shnkjkjki>>>>\u001b_@bbh.u?l b#optionsfull\n>>>q\n1s_@bhhhh,i^<^ _@Lll:hn",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/interface-probes-p1-00030/.nethackrc"
+    }
+  ],
+  "comment": "Generated game p1-00030 of tools/synthetic/batches.json entry interface-probes (family rc24), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it added 55 gameplay lines that the fixed sessions, the regression recordings and the games chosen before it do not run (tools/synthetic/README.md, \"Phase II corpus\")."
+}

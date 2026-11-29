@@ -1,0 +1,22 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1658687540,
+      "datetime": "20040618201125",
+      "nethackrc": "OPTIONS=name:Bryony,role:Priest,race:human,gender:female,align:chaotic\nOPTIONS=!tutorial,number_pad:1,!autopickup,runmode:walk,pettype:horse,menustyle:combination,msg_window:single,showexp,time,color,autodescribe,force_invmenu\nOPTIONS=!use_inverse\nOPTIONS=wraptext\nOPTIONS=vary_msgcount:3\nOPTIONS=perminv_mode:all\nOPTIONS=autopickup:yes\nOPTIONS=showdamage\nOPTIONS=font_menu:fixed\nOPTIONS=!status_updates\nOPTIONS=boulder:\\x60\nOPTIONS=pettype:dog\nOPTIONS=pet:cat\nOPTIONS=windowcolors:bogus\nOPTIONS=menu_first_page:)\nOPTIONS=!prayconfirm\nOPTIONS=!windowborders:1\nOPTIONS=mouse_support:7\nOPTIONS=windowborders:9\nBIND=\\,:search,x:search\nBIND=,:search\nOPTIONS=!pettype\nBIND=a:menu_first_page\nOPTIONS=glyph:G_boulder/ red\nMSGTYPE=hide \"Unknown command.*\"\nMSGTYPE=stop \"Things that are here:\"\nMSGTYPE=hide \"You swap places .*\"\n",
+      "moves": "\n  i\u001b_ \u001b>.>98882744884443266922986249626_>.>8814494i\u001b\u0018\u0012<\n/ib w\n78843;? .2874446O>p\nn1s6sV s4_>.>4i>^^^\u001b6447\u000f\u001b3464?l 2_X.184#call\n\u001bi\u001b6866#optionsfull\n:ro\n@@.\u001b46466_>.>46662_xxx,4F4662\u0012929;@;2267944\u0018||||\u001b\u0012666i\u001b_>.#terrain\nc .646 4#seespells\n4#terrain\nd<>^\n:6641#therecmdmenu\nh 4444473#optionsfull\n>>>>>c\ntin of newt\nn1sO>n\n\u001bn1s744644_>.>9666669i\u001b366694832223424646626_>.>86273rg y6737rh\nnnn114444i\u001b66631444466_>.>6666941666223_xxx._xxx.1;T_yD. /t56n10s4O<|^^>^\u001b#optionsfull\n>>>>>>e\nen1s\u0012132Oa\n>\u001bn1s1332Sy",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/interface-probes-p2-00040/.nethackrc"
+    },
+    {
+      "seed": 1717661307,
+      "datetime": "20040619174846",
+      "nethackrc": "OPTIONS=name:Bryony,role:Priest,race:human,gender:female,align:chaotic\nOPTIONS=!tutorial,number_pad:1,!autopickup,runmode:walk,pettype:horse,menustyle:combination,msg_window:single,showexp,time,color,autodescribe,force_invmenu\nOPTIONS=!use_inverse\nOPTIONS=wraptext\nOPTIONS=vary_msgcount:3\nOPTIONS=perminv_mode:all\nOPTIONS=autopickup:yes\nOPTIONS=showdamage\nOPTIONS=font_menu:fixed\nOPTIONS=!status_updates\nOPTIONS=boulder:\\x60\nOPTIONS=pettype:dog\nOPTIONS=pet:cat\nOPTIONS=windowcolors:bogus\nOPTIONS=menu_first_page:)\nOPTIONS=!prayconfirm\nOPTIONS=!windowborders:1\nOPTIONS=mouse_support:7\nOPTIONS=windowborders:9\nBIND=\\,:search,x:search\nBIND=,:search\nOPTIONS=!pettype\nBIND=a:menu_first_page\nOPTIONS=glyph:G_boulder/ red\nMSGTYPE=hide \"Unknown command.*\"\nMSGTYPE=stop \"Things that are here:\"\nMSGTYPE=hide \"You swap places .*\"\n",
+      "moves": "\n \u0010ihr nyi\u001b_xxx._xxx.7#call\nmmam&ZbG8G344_xxx.o2444_>.> 14wa9336622222282822491222i\u001b666_>.666666466rg ny8866466888\u0010696619619_>.936666i\u001b6819884888`\u001b2#optionsfull\n>>>>e\nk\u001bn1s4337/t784îf@._>.>48#achievements\n4#genocided\n4846;Dk:\n 3#zé\u001b\nn26s98#overview\n\n86i\u001b3#optionsfull\n>>b\nn1s6667ÁSting\n\u000f<\u001b;k./y ut|<>>\u001b_>.2#optionsfull\n>>>>>>e\nen1s\u00124IX1223",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/interface-probes-p2-00040/.nethackrc"
+    }
+  ],
+  "comment": "Generated game p2-00040 of tools/synthetic/batches.json entry interface-probes (family rc24), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it added 32 gameplay lines that the fixed sessions, the regression recordings and the games chosen before it do not run (tools/synthetic/README.md, \"Phase II corpus\")."
+}

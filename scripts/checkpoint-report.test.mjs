@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { pathToFileURL } from 'node:url';
 import {
     formatCheckpointReport, parseRecordingSummary, readInvalidReferences, summarizeCheckpoint, summarizeSynthetic,
 } from './checkpoint-report.mjs';
@@ -132,21 +132,6 @@ test('a listed case that no evaluation contains is flagged', () => {
     // The entry names batch v9, but only a v8 evaluation is present.
     const s = summarizeSynthetic([{ batch: 'v8', cases: [{ ...passingCase, id: 'v8-pass' }] }], [listed()]);
     assert.deepEqual(s.listProblems, [{ batch: 'v9', id: 'v9-host', problem: 'missing' }]);
-});
-
-test('the committed invalid-reference list names admitted, failing cases and existing evidence', () => {
-    const root = fileURLToPath(new URL('../', import.meta.url));
-    const entries = readInvalidReferences();
-    assert.ok(entries.length > 0);
-    for (const entry of entries) {
-        // Batches after v1 live in challenges/manifests/<batch>.json.
-        const manifest = JSON.parse(readFileSync(join(root, 'challenges/manifests', `${entry.batch}.json`), 'utf8'));
-        assert.equal(manifest.batch, entry.batch);
-        assert.ok(manifest.cases.some((c) => c.id === entry.id), `${entry.batch}/${entry.id} is not an admitted case`);
-        for (const path of entry.evidence) assert.ok(existsSync(join(root, path)), `${entry.id}: missing evidence ${path}`);
-        // An entry describes a failure, so at least one count falls short.
-        assert.ok(Object.values(entry.expected).some((c) => c.matched < c.total), `${entry.id} expects a match`);
-    }
 });
 
 test('a malformed or duplicate invalid-reference entry is rejected', () => {

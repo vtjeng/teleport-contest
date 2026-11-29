@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 74102031,
+      "datetime": "20470312145607",
+      "nethackrc": "OPTIONS=name:C63Jelly,role:Wizard,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,showexp,time,pettype:none,playmode:debug,!autopickup,!acoustics,!safe_wait\n",
+      "moves": "\n \u0017lump of royal jelly\nep................",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/challenges-v20-royal-jelly-consumption-effect-v20-selector-p-corrected/.nethackrc"
+    }
+  ],
+  "comment": "Generated game v20-royal-jelly-consumption-effect-v20-selector-p-corrected of tools/synthetic/batches.json entry challenges (family challenges), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it added 15 gameplay lines that the fixed sessions, the regression recordings and the games chosen before it do not run (tools/synthetic/README.md, \"Phase II corpus\")."
+}

@@ -18,7 +18,7 @@ const USAGE = `Usage: node scripts/implementation-handoff.mjs <plan|integrate|bo
   bootstrap: --checkpoint <saved-summary> --published <SHA> --tooling <comma-separated-commits>
   split: --tasks <comma-separated-task-ids>
   integrate, split: [--retain <comma-separated-coordinator-commit-ids>]
-  publish: [--queue <saved-work-queue>] [--admission <hosted-receipt>]
+  publish: [--queue <saved-work-queue>]
 
 integrate freezes all dependency-ready, scope-compatible received implementations
 on an integration-checkpoint candidate branch. There is no task-count cap.
@@ -46,7 +46,7 @@ New arrivals wait for the next group. No worker messages or game replay occur.`;
 export function parseImplementationArgs(args) {
     const [phase, ...rest] = args, options = {phase};
     const extra = {plan: [], integrate: ['retain'], bootstrap: ['checkpoint', 'published', 'tooling'],
-        accept: [], publish: ['queue', 'admission'], split: ['tasks', 'retain']};
+        accept: [], publish: ['queue'], split: ['tasks', 'retain']};
     if (!Object.hasOwn(extra, phase)) throw new Error(USAGE);
     for (let i = 0; i < rest.length; i += 2) {
         const key = rest[i]?.slice(2);
@@ -349,7 +349,7 @@ function publishImplementationGroupOwned(options, root = process.cwd(), dependen
     const tasks = plan.tasks.map(member => member.task);
     if (tasks.some(id => ctx.state.tasks[id].status !== 'accepted')) throw new Error('accept the entire group before publishing');
     const commit = latest(ctx.state, ctx.state.tasks[tasks[0]]).integration;
-    verifyPublicationChanges(ctx.root, commit, git(ctx.root, 'rev-parse', 'HEAD'), options.admission);
+    verifyPublicationChanges(ctx.root, commit, git(ctx.root, 'rev-parse', 'HEAD'));
     const head = git(ctx.root, 'rev-parse', 'HEAD');
     // A retry may already be on main with valid, uncommitted closure reports.
     // Synchronization is unnecessary then and would reject those reports.

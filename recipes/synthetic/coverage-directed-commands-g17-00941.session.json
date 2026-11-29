@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1685869162,
+      "datetime": "20220511161356",
+      "nethackrc": "OPTIONS=name:Ansel,role:Barbarian,race:orc,gender:female,align:chaotic\nOPTIONS=playmode:debug,!tutorial,statushilites:5,showexp,time,hilite_pet,autoquiver,!autopickup,runmode:teleport,!color,autodescribe,!dark_room,!menu_overlay,menuinvertmode:0,menucolors\nOPTIONS=hilite_status:hitpoints/<=30%/bright-magenta/normal\nOPTIONS=hilite_status:hitpoints/<66%/yellow&normal\nMENUCOLOR=\" blessed \"=green\nMENUCOLOR=\"(being worn)\"=cyan&underline\n",
+      "moves": " #levelchange\n19\n\n  \u001b\u0017blessed +3 studded leather armor\nWe\u00163\n\u0006gkki\u001b_\n\u001b@nnlllll.#dip\ney qy:qy_o.hDA\n#polyself\nrust monster\n \u0017poisoned dart\nenf 1s\u0017poisoned orcish dagger\neng1s\u0017ring of gain constitution\nenh1s\u0017poisoned orcish dagger\neni1s\u0017amulet of unchanging\nenj1s#polyself\nbarbarian\nn5yhGhgy_o.kkk10sB7bbk_@hhhhhhh:lDA\n#polyself\ngelatinous cube\n\u0017spellbook of blank paper\nek2s\u0017unlabeled scroll\nel2s\u0017leather cloak\nem2s#polyself\nbarbarian\nhh7hki\u001bkh_ddd.ll_xxx.K_oo.DA\n#polyself\nrust monster\n\u0017amulet of unchanging\nen1s\u0017poisoned dart\neo 1s\u0017+1 ring of increase damage\nep1s\u0017amulet of restful sleep\neq  1s\u0017+3 ring of increase accuracy\ner1s\u0017-3 ring of increase accuracy\nes1s#polyself\nbarbarian\nyhNkk_o. k_oo.hDA\n#polyself\nxorn\n\u0017amulet of unchanging\net1s\u0017ring of gain constitution\neu  1s\u0017amulet of restful sleep\n",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/coverage-directed-commands-g17-00941/.nethackrc"
+    }
+  ],
+  "comment": "Generated game g17-00941 of tools/synthetic/batches.json entry coverage-directed-commands (family eatz), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it added 31 gameplay lines that the fixed sessions, the regression recordings and the games chosen before it do not run (tools/synthetic/README.md, \"Phase II corpus\")."
+}

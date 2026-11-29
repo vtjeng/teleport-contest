@@ -2503,41 +2503,6 @@ test('zombie_can_dig admits room, corridor, and grave but rejects traps', () => 
     assert.equal(zombie_can_dig(0, 4, state), false);
 });
 
-test('zap.c bhitm matches each selected v12 monster-wand case', async () => {
-    // These admitted histories independently exercise the production bhit()
-    // callback: cancellation, invisibility, probing, speed, teleportation,
-    // and undead turning. Compare the complete recorded result, not a direct
-    // call to the helper.
-    const cases = [
-        'cancellation-wand-neutralizes-monster',
-        'make-invisible-wand-hides-hostile-grid-bug',
-        'probing-wand-reveals-hostile-grid-bug',
-        'speed-wand-hastens-hostile-grid-bug',
-        'teleport-wand-moves-hostile-grid-bug',
-        'undead-turning-wand-stuns-zombie',
-    ];
-    for (const caseId of cases) {
-        const recording = JSON.parse(readFileSync(new URL(
-            `../challenges/cases/v12/${caseId}.session.json`,
-            import.meta.url,
-        ), 'utf8'));
-        const js = await runJsSession(recording, process.cwd());
-        const result = compareSessionOutputs(recording, js);
-        assert.equal(result.passed, true,
-            `${caseId}: ${JSON.stringify(result)}`);
-    }
-});
-
-test('zap.c bhitm handles an opening ray hitting an unsaddled pony', async () => {
-    const recording = JSON.parse(readFileSync(new URL(
-        '../challenges/cases/v72/v72-opening-pet-action2.session.json',
-        import.meta.url,
-    ), 'utf8'));
-    const js = await runJsSession(recording, process.cwd());
-    const result = compareSessionOutputs(recording, js);
-    assert.equal(result.passed, true, JSON.stringify(result));
-});
-
 test('zap.c zap_steed preserves direct and delegated mounted wand paths', async () => {
     // Probing and teleportation have their own zap_steed arms; cancellation
     // delegates to bhitm. These recordings exercise weffects -> zap_steed.

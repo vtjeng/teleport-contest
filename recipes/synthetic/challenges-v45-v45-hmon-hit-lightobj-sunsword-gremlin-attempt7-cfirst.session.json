@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 45024715,
+      "datetime": "20591017141616",
+      "nethackrc": "OPTIONS=name:V45LightGremlin5,role:Valkyrie,race:dwarf,gender=female,align=lawful,playmode=debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,!acoustics\n",
+      "moves": "#levelchange\n10\n         #wizwish\nSunsword\nwe #wizgenesis\nhostile gremlin\n#wizmap\nFl ",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/challenges-v45-v45-hmon-hit-lightobj-sunsword-gremlin-attempt7-cfirst/.nethackrc"
+    }
+  ],
+  "comment": "Generated game v45-v45-hmon-hit-lightobj-sunsword-gremlin-attempt7-cfirst of tools/synthetic/batches.json entry challenges (family challenges), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it added 27 gameplay lines that the fixed sessions, the regression recordings and the games chosen before it do not run (tools/synthetic/README.md, \"Phase II corpus\")."
+}

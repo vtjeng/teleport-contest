@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 515649335,
+      "datetime": "20100828120644",
+      "nethackrc": "OPTIONS=name:Halvard,role:Rogue,race:orc,gender:female,align:chaotic\nOPTIONS=playmode:debug,!tutorial,!legacy,symset:DECgraphics,!autopickup,suppress_alert:3.4.3,showexp,color,showscore,menu_objsyms,showdamage,whatis_menu,autounlock:apply-key+kick,mention_walls,msg_window:reversed\n",
+      "moves": "#levelchange\n20\n \n  \n      \n \u001b\u0017blessed +3 studded leather armor\nWi\u0016?\ne\u0006\u0006hh\n \u001bh\u001bk   l \u001bl \n   \u001bE-\nElbereth\n 20s        \n   5s        n #wizkill\n \nh.\u001b#wizkill\nn.\u001b#wizkill\nl.\u001bu #polyself\nstone giant\n\u0017boulder\n\u0007jackal\ntjn           #polyself\nrogue\ni\u001bl  b7y    y    E-n\u001bElbereth\n\njE- Elbereth\n\u0017bullwhip\nwk\u0017pony corpse\n#wizintrinsic\n20q\n ak>ak. 5s   l\nnn          n    #wizkill\nh.\u001b#wizkill\ny.\u001b#wizkill\nn.\u001b\u0017pyrolisk egg\n\u0007jackal\ntmj   tm al    \n\nj       \n n#wizkill\nn.\u001b#wizkill\nb.\u001b#wizkill\nj.\u001by \u0017uncursed -7 bullwhip\nwn \u0017pony corpse\n#wizintrinsic\n20q\n\nan>  an.    \n n \n          n #wizkill\nn.\u001b#wizkill\nh.   \u001b#wizkill\nl.\u001bl \u0017pit\nl #wizintrinsic\n10q\n\n\u00175 daggers\ntpl j  \u001bE-l  E-\u0017glaive\n wq    n  #wizkill\nj.\u001b#wizkill\nb.\u001b#wizkill\nh.\u001b\u0017statue trap\nbbaquu.aquu.aquu.h\u001bk_xxx.k_<.yy \n  y   E- Elbereth\n     \u001b#pray\ny n  n         \u001b n    \n #wizkill\nn.\u001bE-n  Elbereth\n         n \u001b#wizkill\nu.\u001b#wizkill\nl.\u001b",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/pilots-b14-d3-d3-00047/.nethackrc"
+    }
+  ],
+  "comment": "Generated game b14-d3-d3-00047 of tools/synthetic/batches.json entry pilots (family weapx), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it added 38 gameplay lines that the fixed sessions, the regression recordings and the games chosen before it do not run (tools/synthetic/README.md, \"Phase II corpus\")."
+}

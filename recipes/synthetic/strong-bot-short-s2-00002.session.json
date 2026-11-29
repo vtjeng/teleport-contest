@@ -1,0 +1,30 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1465830666,
+      "datetime": "20050110195902",
+      "nethackrc": "OPTIONS=name:Borin,role:Archeologist,race:gnome,gender:male,align:neutral\nOPTIONS=!tutorial,!autopickup,menustyle:partial,runmode:teleport,autoquiver,!implicit_uncursed,suppress_alert:3.4.3,sortloot:none,fruit:apricot,time,showexp,msg_window:full,showscore,statushilites:10\nOPTIONS=hilite_status:characteristics/up/green/down/red\nOPTIONS=hilite_status:experience-level/up/green\n",
+      "moves": "\n\n\u000f\u001bi\u001bhyyhyyy,nnbbjhhhhhFjFjje\u001b,W\u001bjjjhhhjhhy,jnjlllllllllllllnllllllllllh_\n\u001bHh.;k._yyyyyHhhhhhh.hhhyhhhyhhhkkhhhhhhbhhjjjjblbhj\u0004jjnj,lu\n,\nlhnnlullhbhhbnlllhhhhyyyhh_uuuuuulllllll.ljj_.\u001bnlll_uuuuLLlllllll.Fjje\u001b_.llllFnneyjjjjjjnlluk,nlllkkkhkkkkkklnnbnllnlllllnlllllllnFbbe\u001b,\nhhbbhhy,\n_uulllllll.\nllk_yyHHHHHHHHhhhhhhh.Fhhey_.\u001b;j.Fu_.\u001bFhhe\u001b_._._._.\nFkke\u001byhhykkkkkkyhFbFbFbhje\u001b10s10sy10s10s_.\nhjFjFjj\ne\u001b,b\nW\u001bkk,jjjjbbjh_nnnnnnn.10s10sh_jjj.FhFhFhFhFhheybnlll10s10sh\nh10s10shyulull10s10s_uuLLLLL._.\u001bFkke\u001b_.\u001b;h.10s10shh10s10sll10s10shh10s10sl10s10s10s10sl\u0004l\u0004l_uuuuuLLlllll.;k.FblynFbbe\u001bu_bbbbbbbHHHHHHHhhhhh.;j.Fhhe\u001b_.\u001b;l.FhFhhe\u001b_.\u001bFnne\u001b_.\u001b10shhh_yykkkkk.;j.j_nnnnnjj.hh_yyykkkk.Fuue\u001bkuk_nnnnnjj.10shh10s10sht\u001byFyy\ne\u001b,b\nt\u001bnulhlhbynullul10s10s_bjj.bnlll10s10shh10s10sl10s10sFhhe\u001b,\nl10s10sFhhe\u001b_uuuuuukkk.;h.10s_yHhhh.h_nLll.10sh10s10sh10s10sln10s10sllllh_bbbbbHhhhh.ed_.\u001blbh_uuuuuLllll.hhhynlll10sFnFnny10shh10s10sl10s10s_nnnnnnLLl.FnFnFnney5s_.Fk\n;h._.\u001b;k.10s10slll;l.l;h.;l.sssst\u001bssssssssh_UuuLlllll.hlh_.\u001bh_.\u001bh_.\u001bhl_.\u001bhlh_.\u001bhl_.\u001bh_.\u001bh_.\u001bhhllh_.\u001bhlh_.\u001bh_.\u001bh_.\u001bhl_.\u001bsssssssssssshlhh_.\u001bhhllhllhlhlhlluuluuk_.ssss\u000f\u001b>\n\u000f\u001bFjje\u001bhb,kyhbhnbhyy,hh,nnllukkkhhhhhhhhhhhhhhhhhhhbhhhhhhyullllulnllllllllllllllnukllluhhkllnunnkyyhhkkhkhkkhh_yHhhh.bhhhhhy,hhhhbhhhhbhnubjnhnnhnnlnbjulnllllnjjlkk_Nnllllll.;y.uuklkklu_bbbbhhhh.hhhhhykhhlnj_yyyHhhhhhhh.bjbhjbuulhbbjj_bbbbhhh.hyhhhyhllhhhhFhFhFhFhFhFhFhh\ney\n\nynyy,hhhhyh\u0004h\u0004h\u0004hhFyye\u001bkhhhhkkkhhb,hb,n,\n_nnllllll._yyyyhh.\u000f\u001b>\n\u000f\u001b_H.hjnhnnhnjjn#conduct\n\nSy",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/strong-bot-short-s2-00002/.nethackrc"
+    },
+    {
+      "seed": 1482902610,
+      "datetime": "20050113112503",
+      "nethackrc": "OPTIONS=name:Borin,role:Archeologist,race:gnome,gender:male,align:neutral\nOPTIONS=!tutorial,!autopickup,menustyle:partial,runmode:teleport,autoquiver,!implicit_uncursed,suppress_alert:3.4.3,sortloot:none,fruit:apricot,time,showexp,msg_window:full,showscore,statushilites:10\nOPTIONS=hilite_status:characteristics/up/green/down/red\nOPTIONS=hilite_status:experience-level/up/green\n",
+      "moves": "\n\u000f\u001bhnjjjhhhhhhhhh\n;h.\nlllnlllllllllukkkkhukkklykllllunbbuuuullllllFlFlFlFlle\u001bllllllulnlulnljjlbhhhbhhhhhhhhhhhhh_Lllllll.Flle\u001bllllllulnnhlnbbb,uuukhyuulll_nnnnlllllll.lkklkkkkkklllujuunnlljjjjj_bbbbbbbH.FjFjjey_.\u001bjjj_YyyHhhh._.\u001bhh;h.sssssssssssslhlhlhlhlhlhlhlhlhlhllhlhlhlhlhlhlhlhlhssssssssssssllhl#conduct\n\nSy",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/strong-bot-short-s2-00002/.nethackrc"
+    },
+    {
+      "seed": 1221169713,
+      "datetime": "20050117111440",
+      "nethackrc": "OPTIONS=name:Borin,role:Archeologist,race:gnome,gender:male,align:neutral\nOPTIONS=!tutorial,!autopickup,menustyle:partial,runmode:teleport,autoquiver,!implicit_uncursed,suppress_alert:3.4.3,sortloot:none,fruit:apricot,time,showexp,msg_window:full,showscore,statushilites:10\nOPTIONS=hilite_status:characteristics/up/green/down/red\nOPTIONS=hilite_status:experience-level/up/green\n",
+      "moves": "\u000f\u001bhsssssssssssslhlhlhlhlhlhlhlhlhlhlhlhlhlhlhlhlhlhlhlhsssssssssssslhlhlhlhlhlhlhlhlhlhlhlhlhllhlhlhlhlhlhsssssssssssslllhlhlhlhlhlhllhlhllhlhllllll_bbbbbbHHhhh.lhlhlledlll_uuuuuLLLLLllll.10s10sFjk10s10s_Bbbhhhhh.10s10sk_uuKk.Fkk,_.\u001bsssssssssssshlhlhlhlhlhlhlhlhlhlhlhlhlhlhlhlhlhlhlhsssssssssssslhlhlnn_uuuulllllll.\u000f\u001b>\n\u000f\u001bnllukkllhbjjhhhhhhukhhhhhhbhhykuyhy,nnnbjhhhhnhhnblbnnnu,hhhhhyykhhuhhhhhbhhhbhhhh_yyyhhhhh.ny,nllllnulukklllukjjkklllllnlnulllnlllFnFnFnnen\u001b#conduct\n\n",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/strong-bot-short-s2-00002/.nethackrc"
+    }
+  ],
+  "comment": "Generated game s2-00002 of tools/synthetic/batches.json entry strong-bot-short (family bot2-few), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because drawn at random from its entry (tools/synthetic/README.md, \"Phase II corpus\")."
+}

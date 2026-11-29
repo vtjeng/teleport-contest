@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1664302635,
+      "datetime": "20070921101557",
+      "nethackrc": "OPTIONS=name:Quill,role:Barbarian,race:human,gender:male,align:neutral\nOPTIONS=playmode:debug,!tutorial,symset:DECgraphics,!autopickup,suppress_alert:3.4.3,time,disclose:+i +a -v -g -c -o\nMENUCOLOR=\"\\.$\"=blue&blink\nMSGTYPE=hide \"x{0}corpse\"\n",
+      "moves": " #levelchange\n8\n  \u001b\u0017blessed +3 crystal plate mail\nWf\u0016?\ne\u0006\u0006i\u001bT \n_ \u001boo.30s   n \u00105u_d._dd.\u0018>\u001bH 20s   n h P\u001b10s\n\u001b n 3j20s     n #levelchange\n20\n         \u001b\u0017blessed luckstone\n\u00172 diamonds\n\t\t\n \u0007peaceful gray unicorn\nthu  2s\n\n n \u0007peaceful gray unicorn\nthb\u001b\u0016?\n>y \n\u0006\u0007Pelias\nyy#chat\nj#chat\nk#chat\ny\u0016?\n>w \u0006\u0006\u0017neutral altar\nw-#pray\ny y     E-\u001b#pray\ny y     #pray\ny y\n \n #pray\ny y    #pray\ny y  \u001b#pray\ny y    #pray\ny y \u001b#pray\ny y\u001b#pray\ny\ny    #pray\ny y     b E-  20s   n#wizkill\nb.\u001b#wizkill\nl.\u001b#levelchange\n17\n\u0017blessed luckstone\n \u00172 diamonds\n\t\t\n\u0007peaceful gray unicorn\ntil \n2s\u0007peaceful gray unicorn\ntij  \n\u0016?\n>y  \u0006\u0006\u0007Pelias\ny#chat\nu  y #chat\nu  #chat\nl  E- Elbereth\n E-n  Elbereth\n\u0016?\ne\u0006E- Elbereth\n\u0006\u0017neutral altar\n\u0017scimitar\nwj #pray\ny y \n   #pray\ny y   #pray\ny y    #pray\ny y   \n  #pray\ny y\n  \n\u001b#pray\ny y      #pray\ny y  \u001b#pray\ny y    \u001b#pray\ny y    \n              \n  #pray\ny y   \u001bj      \n\u001bn  \n \n E-  #wizintrinsic\n6b\n \u0017neutral altar\n#pray\ny y \n \n\n  \u001b4s   n     \n  #wizkill\nn.\u001b#wizkill\nj.\u001b#wizkill\nu.\u001b#pray\ny n           n\n #wizkill\nb.\u001b#wizkill\nk.\u001b#wizkill\nu.\u001b4s   h  \n   E-  5s     n\n #wizkill\nj.\u001b#wizkill\ny.\u001b#wizkill\nh.\u001b#levelchange\n6\n   \u001b\u0017neutral altar\n\u00178 master mind flayer corpses\n#offer\ny      n #wizkill\nu. \u001b#wizkill\nj.\u001b#wizkill\nn.\u001b#offer\ny  #offer\ny    E-  10s\n n \n   #wizkill\nk.\u001b#wizkill\nb.\u001b#wizkill\nj.\u001b#offer\ny  \nE-  #offer\nn#offer\ny #offer\ny\u001b n  #wizkill\ny.\u001b",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/coverage-directed-depth-g00769/.nethackrc"
+    }
+  ],
+  "comment": "Generated game g00769 of tools/synthetic/batches.json entry coverage-directed-depth (family prayx), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it added 82 gameplay lines that the fixed sessions, the regression recordings and the games chosen before it do not run (tools/synthetic/README.md, \"Phase II corpus\")."
+}

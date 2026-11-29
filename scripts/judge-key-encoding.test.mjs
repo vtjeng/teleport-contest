@@ -117,9 +117,9 @@ function committedMoves(roots) {
 test('every committed recipe and recording has keys the recorder can send', () => {
     // A key above U+00FF has no byte the judge's recorder is known to have
     // sent, and keyByte() refuses it. These roots hold every recipe and
-    // recording: the fixed workload (sessions/, sessions/holdout/), the
-    // regression corpus and the synthetic cases.
-    const roots = ['recipes', 'recordings', 'sessions', 'challenges'];
+    // recording: the fixed workload (sessions/, sessions/holdout/) and the
+    // regression corpus (recipes/, recordings/).
+    const roots = ['recipes', 'recordings', 'sessions'];
     const found = committedMoves(roots);
     for (const root of roots) {
         assert.ok(found.some(({ file }) => file.startsWith(`${root}/`)),

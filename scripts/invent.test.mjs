@@ -154,31 +154,6 @@ test('fully_identify_obj learns a known egg species after object flags', () => {
     assert.match(jsFunction, /obj\.known = true;[\s\S]*obj\.rknown = true;[\s\S]*if \(obj\.otyp === EGG && obj\.corpsenm !== NON_PM\)[\s\S]*learn_egg_type\(obj\.corpsenm, state\);/u);
 });
 
-test('fully_identify_obj matches the admitted egg-species identification route', async () => {
-    // The recorded #wizidentify path selects all-identify and reaches this
-    // helper with a blessed giant-ant egg; step 69 names the next fresh egg.
-    const recording = JSON.parse(readFileSync(
-        'challenges/cases/v18/wizard-learns-egg-type-from-identification-c59.session.json',
-        'utf8',
-    ));
-    const segment = recording.segments[0];
-    const result = await runSegment(segment);
-    const comparison = compareSessionOutputs(recording, {
-        rng: result.getRngLog(),
-        screens: result.getScreens(),
-        cursors: result.getCursors(),
-        animFrames: result.getAnimationFramesByStep(),
-        segments: [{
-            rng: result.getRngLog(),
-            screens: result.getScreens(),
-            cursors: result.getCursors(),
-            animFrames: result.getAnimationFramesByStep(),
-        }],
-    });
-    assert.equal(comparison.passed, true, JSON.stringify(comparison, null, 2));
-    assert.match(segment.steps[69].screen, /a giant ant egg/u);
-});
-
 test('only_here reads C go.only and matches only its target square', () => {
     // The target (5,9) is the C go.only value; the second object differs in x
     // to pin the rejecting arm without relying on a runtime-selected square.

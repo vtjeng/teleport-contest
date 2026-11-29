@@ -109,6 +109,34 @@ lines (39.3%), and the Lua map 5,587 of 10,340 executable lines (54.0%).
 These figures cover 33 games and are not comparable with Phase I's corpus
 figure. The 11 sessions in `sessions/holdout/` were left out.
 
+## What a game adds
+
+`game-gains.mjs` and `select-games.mjs` choose games for the regression
+corpus by what they add to a map (`tools/synthetic/README.md`, "Phase II
+corpus"):
+
+```sh
+node tools/coverage-map/game-gains.mjs targets <map> > targets.json
+node tools/coverage-map/game-gains.mjs measure --targets targets.json \
+    --binary <recorder>/install/games/lib/nethackdir/nethack --batch <dir> --out gains.jsonl
+node tools/coverage-map/select-games.mjs --games <games.jsonl>... --gains gains.jsonl \
+    --targets targets.json [--per-step] > selection.json
+```
+
+`targets` lists the unexecuted lines of the map's `gameplay` functions.
+`measure` reads a `tools/synthetic` batch recorded with the coverage
+recorder and `SYNTH_PROFILE_DIR`, which gives each game its own profile,
+and writes the target lines each game runs. `select-games.mjs` takes games
+by greedy set cover over those lines, then draws a few from every generator
+entry; each script's header gives its options.
+
+On 29 November 2026 the 44 fixed sessions and the 4,823 regression
+recordings, run through `covrun.mjs` with the coverage recorder (5,270 s at
+3 jobs on the development machine; 4,654 of the 4,867 re-recordings equal
+their inputs), covered 121,895 of 158,161 `gameplay` lines (77.1%, by
+`rank.py`'s categories, last audited against the Phase I source), leaving
+36,266 targets.
+
 ## Kept out of this directory
 
 The Phase I map, its 775 MB profile store and the incremental updater

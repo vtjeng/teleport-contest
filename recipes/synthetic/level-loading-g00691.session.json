@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1612326630,
+      "datetime": "20070929010729",
+      "nethackrc": "OPTIONS=name:Odo,role:Monk,race:human,gender:female,align:lawful\nOPTIONS=playmode:debug,!tutorial,suppress_alert:3.4.3,autodescribe\nMENUCOLOR=\"dagger\\b\"=cyan&underline\n",
+      "moves": " #levelchange\n17\n    \n       \n      \u0016?\nc\u0006\u0006hZa.hZa.Za.hhZa.\u0016?\n>B\u0006\u0006\u0017land mine\n#wizmakemap\njN_ \u001bx.3li\u001b_oo.Glnf \u001bh30s_<,_:y6yak_d.\u000f\u001b_x.b\u0016?\n>A  \u0006#wizfliplevel\n0\u000f 2s2s_xxx._X.j  \u001b \u00169\n\u0006\u0017loadstone\n#wizmakemap\n\u000f\n#wizmakemap\n2s2s \u001b n    n   _<._xx.k y_o._o._x.  #pray\ny n  n     _xxx.  n   nyWTa  i\u001b10s\n  \u001bnyGkYGy\u0018\u001bY_oo.2yH  20s\u001b nkKkk#rub\nle  10s\n\n  n 13s  10s   n Kqe  h E-\u001bx\n  \nn  #wizkill\nh. \u001b#wizkill\nl.\u001b#wizkill\ny.\u001bGkoyGuY  b E- Elbereth\n \n10s   \nn     5s 10s  n      _o.h 20s  n   30s   n\u001b13s    nK_D.YY_oo.YJ\n\n20s \nn    i\u001bK\u001b   n Wa  \u001b10s  n\n  30s  n  20s\u001b n 10s   n  10s   n yGuykYk_o.5s 20s   n #wizkill\nb.\u001b#wizkill\nn.\u001b#wizkill\nh.\u001bnlZa.  kFl \u001bE-\u001bElbereth\n 20s 10s E-n  Elbereth\n20s \nE-n\n Elbereth\n E-y \n5sEln  Elbereth\n    n#wizkill\ny.\u001b#wizkill\nh.\u001b#wizkill\nl.\u001bGkK7kGu30s   Za.       E-n  x\n\n n  #wizkill\nl.\u001b#wizkill\nu.\u001b#wizkill\ny.\u001bh5s Za.  ",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/level-loading-g00691/.nethackrc"
+    }
+  ],
+  "comment": "Generated game g00691 of tools/synthetic/batches.json entry level-loading (family flipmake), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it added 37 gameplay lines that the fixed sessions, the regression recordings and the games chosen before it do not run (tools/synthetic/README.md, \"Phase II corpus\")."
+}

@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 794171640,
+      "datetime": "20260401203830",
+      "nethackrc": "OPTIONS=name:Delphine,role:Monk,race:human,gender:female,align:chaotic\nOPTIONS=playmode:debug,!tutorial,statushilites:10,time,!sparkle,!autopickup,menustyle:full,pettype:cat,disclose:+i +a +v +g +c +o\nOPTIONS=hilite_status:hunger/Hungry/yellow\nOPTIONS=hilite_status:condition/lev+fly/red&inverse\nOPTIONS=hilite_status:hitpoints/<66%/yellow&normal\nOPTIONS=hilite_status:gold/up/yellow/down/brown\nOPTIONS=hilite_status:condition/major/orange&inverse\nOPTIONS=hilite_status:hunger/Weak/red&bold\nOPTIONS=hilite_status:gold/up/yellow/down/brown\n",
+      "moves": "\n\u0017blessed +2 plate mail\nWl\u0016?\n>B\u0006i\u001b_ \u001b<.10sgk_x.tih10sBf \u001b_oo.K8kl_<.oh\u0004h  B30s h  Za j   \nn \u001bE- Elbereth\n   #wizkill\nj.\u001b\t\n\u0017towel\nim\n\u001b\u0017lenses\nin\n\u001b\u0017bag of tricks\ni \u001b\u0017magic marker\nik\n\u001b10s 10s\n \n hE-y \u001b10s10s10s \u001bn#wizkill\nh. \u001bh \n \u001b\nn#wizkill\nb.\n\u001b#wizkill\ny. \u001b#wizkill\nh.\u001b\u0017Book of the Dead\n\u001b\u0017Sting\n`\u001b\u001bm`c\u001b\u001b8s \u001bh \nE- Elbereth\n5s   \n \nE-n  ad aerarium\n\u0017uncursed scroll of punishment\nrs ,ab\u001b#wizintrinsic\n10i\n \u0017pit\nlt*>\u001b2si>\u001b10s30s\u001b20sEp \n\u001b\u0017stethoscope\n\u0017statue of a newt\ndu \u0017newt corpse\ndvatnh 5s5s  \u0017trapped bear trap\nl#wizintrinsic\n20q\n #wizintrinsic\n100s\n \u0017cornuthaum\nWw\u0017wet towel\nPx\n\u0017+2 ring of protection\nPyr\u0018  \u001b\u001b10s 20s 20s8s  \n   n \u0017stethoscope\n#wizintrinsic\n20i\n \u0017statue of a newt\ndA \u001b n\u0017lichen corpse\ndBaz>13s 5kb30s\n  n B  nU5s \n n#wizkill\nl.\u001b#wizkill\nl.\u001b#wizkill\nl.\u001b\u0017uncursed scroll of punishment\nrC,acdeb\u001b\u0017trapped bear trap\nl #wizintrinsic\n10i\nt*> rn2saA q i>\u001b#wizintrinsic\n>>1000i\n \u0017trapped bear trap\nl#jump\nl _oo._d.Lak\u001b:  10s 20s10sGb10s20s20s20s\n n h#rub\njqe20s5s3u:  20sGu4h20s  n Cd>\u001bH_d.",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/coverage-directed-early-g00117/.nethackrc"
+    }
+  ],
+  "comment": "Generated game g00117 of tools/synthetic/batches.json entry coverage-directed-early (family toolx), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it added 45 gameplay lines that the fixed sessions, the regression recordings and the games chosen before it do not run (tools/synthetic/README.md, \"Phase II corpus\")."
+}

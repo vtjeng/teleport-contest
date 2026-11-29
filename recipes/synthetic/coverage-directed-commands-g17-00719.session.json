@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 1397248593,
+      "datetime": "20221011033410",
+      "nethackrc": "OPTIONS=name:Brigid,role:Archeologist,race:gnome,gender:male,align:neutral\nOPTIONS=playmode:debug,!tutorial,!legacy,!autopickup,time,!menu_overlay\nMSGTYPE=norep \"(.)\\1\"\nMENUCOLOR=\"[[:upper:]][a-z]+ kill\"=magenta\n",
+      "moves": " #levelchange\n19\n                  \u0017blessed +3 studded leather armor\nWi\u00162\n\u0006hh h h  Eg Elbereth\n qE-y \u001b20s\u001b\nn\u001b#wizkill\n \u001bh.\u001boki\u001bhjJK_d.Gjh_ddd.jTbKJae  y\u001bkkkGkj_xxx.\u0017Bell of Opening\nwj\u0007hostile vampire\n\u0007hostile homunculus\nFn \nFn  Fj \u001bFn Fj   Fj jn \nl_ddd.yy\n#polyself\nnalfeshnee\n\n\nw-\u0007hostile hill orc\n\u0007hostile hill orc\nFl \n\n \nFy\nFy  Fk FlFk #polyself\narcheologist\nE- Elbereth\n20s20s7s5s    li\u001bGy h yT \u001b\u0017uncursed elven dagger named Bb\nwkx  \n\u0017uncursed dagger named Aa\nwl \u001bX\u00075 kobolds\nFjFk kFkFu2s2s2s2s2s2s\u00077 kobolds\nFkFu FjFjFuFu2sk lFl  u#enhance\nyb \n\u001b#enhance\nyc\n\n\u001b#enhance\ny>\u001b\u001b#enhance\ny>\u001b\u001bXX\u00075 jackals\nFlFb FnFuE-\nElbereth\n Fb Fb Fh\n Fn2s5s5s5s10s20s5s10s20s20s5s5s7s20suDA\n#polyself\nochre jelly\n \u0007hostile black naga\nFjFy\u001b  Fb   Fl#polyself\narcheologist\nhbl15slE-y  \u001b\u001b20sblE-y \n10sE-n  Elbereth\nE-n  Elbereth\nEay \u001b10s",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/coverage-directed-commands-g17-00719/.nethackrc"
+    }
+  ],
+  "comment": "Generated game g17-00719 of tools/synthetic/batches.json entry coverage-directed-commands (family hitz), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because it added 34 gameplay lines that the fixed sessions, the regression recordings and the games chosen before it do not run (tools/synthetic/README.md, \"Phase II corpus\")."
+}

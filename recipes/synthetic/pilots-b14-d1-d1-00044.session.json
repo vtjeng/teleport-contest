@@ -1,0 +1,22 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 62261211,
+      "datetime": "20200310000724",
+      "nethackrc": "OPTIONS=name:Runa,role:Priest,race:elf,gender:female,align:chaotic\nOPTIONS=playmode:debug,!tutorial,!legacy,msg_window:reversed,menustyle:partial\nAUTOPICKUP_EXCEPTION=\">(corpse){2}\"\n",
+      "moves": " #levelchange\n16\n         \n    \n\u0017blessed +3 elven mithril-coat\nWj\u0016?\n>w\u0006\u0006Jki\u001b_ \u001b@bbbbHHHhh,Za.l _@bbHHHh.   _@yyyyyHhhhhhh._@yyyyyHhhhhhh._@yyyyyHhhhhhh.k\u0017blessed potion of object detection\nqk\u001b\u0014hhhhhhhkkkk.  1s, \u00175000 gold pieces\nI\u001b\u001bpa\n \n#chat\nhI\u001b\u001bh_@Hhhhh.bbbb_@bHhhh,huku\u0017blessed potion of object detection\nqm\u001b\u0014HHhhhhhhhjjjjjj. \u001b1s, ,\u0014LLJ.      3s\u00172000 gold pieces\np#chat\np gu10skFkZa.kkkZa\u001bZa.kk  \u001bi\u001bkl20sB U  Tc  #offer\n_@uuuuu.   l  n \n#pray\ny y\u001b_@uuuuk.\n_@uuuuk.30s 20s  y y\u001by   y\ny y\u001by  ",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/pilots-b14-d1-d1-00044/.nethackrc"
+    },
+    {
+      "seed": 1652752130,
+      "datetime": "20200324210704",
+      "nethackrc": "OPTIONS=name:Runa,role:Priest,race:elf,gender:female,align:chaotic\nOPTIONS=playmode:debug,!tutorial,!legacy,msg_window:reversed,menustyle:partial\nAUTOPICKUP_EXCEPTION=\">(corpse){2}\"\n",
+      "moves": " \u0010 \u0010 i\ni\u001bTc_ \u001b@yhh.8yjaiy_o.k\u0017blessed potion of object detection\nqj\u001b1s,\u00172 rubies\n\tk\u001bdk#chat\nu\u0017sack\nDaeglihbdfc\u001b#chat\ny6s_dd.5y_d.O \u001bgy,k#chat\nju\u0017blessed potion of object detection\nqm.1s,\u00175000 gold pieces\nI\u001b\u001bp#chat\njI\u001b\u001b8su20s   kjki\u001b_d._ddd._@yyyyyhhhh._X.KkJjj_xxx. 10s20s  konJj_x.yy_d.Y_@yyyh.kk_x.Tk_oo. j_x.yFyZa.y_o._xxx.b6nk,jjj_@uuukk;\u001bkhBi\u001b_@ykk._xx, \u001bjjJ_xxx._@ukk.JWb_@yyyyyhhhhh;_@uuuuuulllll.jGkk5l10s _xx.ol",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/pilots-b14-d1-d1-00044/.nethackrc"
+    }
+  ],
+  "comment": "Generated game b14-d1-d1-00044 of tools/synthetic/batches.json entry pilots (family shopx), recorded with the Phase II recorder. tools/coverage-map/select-games.mjs chose it because drawn at random from its entry (tools/synthetic/README.md, \"Phase II corpus\")."
+}
