@@ -413,9 +413,15 @@ class Phase2Session {
             this.#settle();
             return next;
         }
-        // ^Z, or its count's last key, never reaches the game.
-        const request = this.#history.beforeKey(codes[0], game);
-        const id = request && this.#history.target(request, game);
+        // ^Z, or its count's last key, never reaches the game. A failure in
+        // the history's bookkeeping stops undo, never the game.
+        let id = null;
+        try {
+            const request = this.#history.beforeKey(codes[0], game);
+            id = request && this.#history.target(request, game);
+        } catch (error) {
+            this.#history.error ??= error;
+        }
         if (Number.isInteger(id)) {
             this.#travel(id);
             return next;
