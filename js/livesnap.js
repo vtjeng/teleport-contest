@@ -849,9 +849,9 @@ function scriptState(w) {
                 endTurn: cb?.end_turn ? ['tutorial turn'] : [],
             },
             tutorialTransitionAvailable: true,
-            // questpgr.c: the welcome's quest pager has run by the first
-            // command boundary.
-            questTextLoaded: true,
+            // The quest pager's cached script state (js/questpgr.js
+            // initializeQuestPagerLua() keeps it in state.questlua).
+            questTextLoaded: Boolean(w.state.questlua),
         },
     };
 }
@@ -2046,8 +2046,10 @@ const arrival = (d = {}) => ({ area: rect(d.lx, d.ly, d.hx, d.hy),
 // array of its own, so its subrooms are gathered from the rooms' sbrooms.
 function roomList(state, lev) {
     const main = lev.level.rooms.slice(0, lev.level.nroom);
+    // A subroom can hold subrooms of its own, so gather them all.
+    const nested = (r) => (r.sbrooms ?? []).slice(0, r.nsubrooms).flatMap((sub) => [sub, ...nested(sub)]);
     const subs = lev.current ? (state.subrooms ?? []).slice(0, state.nsubroom ?? 0)
-        : main.flatMap((r) => r.sbrooms ?? []).sort((a, b) => ROOM_INDEX(a) - ROOM_INDEX(b));
+        : main.flatMap(nested).sort((a, b) => ROOM_INDEX(a) - ROOM_INDEX(b));
     return [...main.map((r, i) => [`room:${i}`, r]),
         ...subs.map((r) => [`room:${ROOM_INDEX(r)}`, r])];
 }
@@ -2446,8 +2448,9 @@ export function exportLivesnap(state, launch, counters) {
     return {
         format: 'mazes-phase2-session-3',
         config,
-        // The `undo` option (phase2/README.md): on unless the game set it off.
-        settings: { historyEnabled: state.flags.undo !== false },
+        // The `undo` option (phase2/README.md), iflags.undo on branch
+        // p2-undo; on by default, so on while the option does not exist.
+        settings: { historyEnabled: state.iflags.undo !== false },
         game: {
             format: 'nethack-livesnap-bundle-1', schemaVersion: 1,
             manifest: {
@@ -2481,8 +2484,13 @@ export function exportLivesnap(state, launch, counters) {
 //    (each entity once in its ordering, inventories agreeing with placement).
 //
 // 2. Rebuild a fresh `state` (js/gstate.js resetGame()), then the options
-//    a game cannot change from config.nethackrc (legacy, pettype), and then
-//    every field from its record, inverting each mapping above:
+//    a game cannot change from config.nethackrc (legacy, pettype). Load the
+//    record's modules with js/extensions.js, in this order:
+//    check_saved_modules(record.config.jsModules, listing),
+//    load_enabled_extensions(state, savedIds), build_extension_types(state),
+//    restore_extension_state(state, moduleState) and, once the game below
+//    is rebuilt, restore_extension_reflections(state). Then rebuild every
+//    field from its record, inverting each mapping above:
 //      - global: u (heroRecord), flags/iflags/a11y (FLAG_BOOLEANS and the
 //        enum tables, read backwards), context (commandContext), the tty
 //        message window ring, gt.toplines and the statics FIELDS 12 names,
@@ -2498,7 +2506,7 @@ export function exportLivesnap(state, launch, counters) {
 //        objects and monsters;
 //      - levels: the current level part becomes state.level (rm cells from
 //        the map columns, rooms, doors, traps, engravings, stairs, regions,
-//        worms, bubbles); every other level part becomes a
+//        worms, bubbles, map descriptions); every other level part becomes a
 //        state._savedLevels[ledger] snapshot in the form js/save.js
 //        savelev() writes, with its turn stamps made relative to
 //        lastActiveMove again, so js/restore.js getlev() can load it later.

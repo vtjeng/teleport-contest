@@ -11,9 +11,9 @@
 //   node scripts/livesnap-check.mjs --quendor [--json=PATH]
 //       The same for the example's Quendor game (its third segment), with
 //       the module files read as phase2/run-example.mjs reads them, against
-//       phase2/example/quendor.livesnap.json. The export is taken after the
-//       game's last key; the kit's save point follows an undo and a redo,
-//       which this branch does not implement, so the history differs.
+//       phase2/example/quendor.livesnap.json. The kit's save point follows
+//       an undo and a redo, which return the game to its state before the
+//       undo key, so the export is taken just before that key.
 //
 // The consistency checks are a subset of phase2/state/authority.json that a
 // schema cannot express: every $ref resolves, each entity occurs once in
@@ -155,7 +155,10 @@ async function example(options) {
     const config = { ...game.config };
     if (config.jsModules) config.jsModules = config.jsModules.map(loadModule);
     const { session } = await createSession(config, { storage: memoryStorage() });
-    for (const key of game.keys) await session.step(key);
+    // The kit saves the Quendor game after an undo and a redo, which come
+    // back to the state before the undo key (^Z), so export there.
+    const keys = options.quendor ? game.keys.slice(0, game.keys.indexOf('\x1a')) : game.keys;
+    for (const key of keys) await session.step(key);
     const started = performance.now();
     const record = await session.exportLivesnap();
     const ms = performance.now() - started;
