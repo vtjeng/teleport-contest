@@ -1,0 +1,2128 @@
+{
+ "objects": [
+  {
+   "name": "arrow",
+   "cls": "weapon"
+  },
+  {
+   "name": "elven arrow",
+   "cls": "weapon"
+  },
+  {
+   "name": "orcish arrow",
+   "cls": "weapon"
+  },
+  {
+   "name": "silver arrow",
+   "cls": "weapon"
+  },
+  {
+   "name": "ya",
+   "cls": "weapon"
+  },
+  {
+   "name": "crossbow bolt",
+   "cls": "weapon"
+  },
+  {
+   "name": "dart",
+   "cls": "weapon"
+  },
+  {
+   "name": "shuriken",
+   "cls": "weapon"
+  },
+  {
+   "name": "boomerang",
+   "cls": "weapon"
+  },
+  {
+   "name": "spear",
+   "cls": "weapon"
+  },
+  {
+   "name": "elven spear",
+   "cls": "weapon"
+  },
+  {
+   "name": "orcish spear",
+   "cls": "weapon"
+  },
+  {
+   "name": "dwarvish spear",
+   "cls": "weapon"
+  },
+  {
+   "name": "silver spear",
+   "cls": "weapon"
+  },
+  {
+   "name": "javelin",
+   "cls": "weapon"
+  },
+  {
+   "name": "trident",
+   "cls": "weapon"
+  },
+  {
+   "name": "dagger",
+   "cls": "weapon"
+  },
+  {
+   "name": "elven dagger",
+   "cls": "weapon"
+  },
+  {
+   "name": "orcish dagger",
+   "cls": "weapon"
+  },
+  {
+   "name": "silver dagger",
+   "cls": "weapon"
+  },
+  {
+   "name": "athame",
+   "cls": "weapon"
+  },
+  {
+   "name": "scalpel",
+   "cls": "weapon"
+  },
+  {
+   "name": "knife",
+   "cls": "weapon"
+  },
+  {
+   "name": "stiletto",
+   "cls": "weapon"
+  },
+  {
+   "name": "worm tooth",
+   "cls": "weapon"
+  },
+  {
+   "name": "crysknife",
+   "cls": "weapon"
+  },
+  {
+   "name": "axe",
+   "cls": "weapon"
+  },
+  {
+   "name": "battle-axe",
+   "cls": "weapon"
+  },
+  {
+   "name": "short sword",
+   "cls": "weapon"
+  },
+  {
+   "name": "elven short sword",
+   "cls": "weapon"
+  },
+  {
+   "name": "orcish short sword",
+   "cls": "weapon"
+  },
+  {
+   "name": "dwarvish short sword",
+   "cls": "weapon"
+  },
+  {
+   "name": "scimitar",
+   "cls": "weapon"
+  },
+  {
+   "name": "silver saber",
+   "cls": "weapon"
+  },
+  {
+   "name": "broadsword",
+   "cls": "weapon"
+  },
+  {
+   "name": "elven broadsword",
+   "cls": "weapon"
+  },
+  {
+   "name": "long sword",
+   "cls": "weapon"
+  },
+  {
+   "name": "two-handed sword",
+   "cls": "weapon"
+  },
+  {
+   "name": "katana",
+   "cls": "weapon"
+  },
+  {
+   "name": "tsurugi",
+   "cls": "weapon"
+  },
+  {
+   "name": "runesword",
+   "cls": "weapon"
+  },
+  {
+   "name": "partisan",
+   "cls": "weapon"
+  },
+  {
+   "name": "ranseur",
+   "cls": "weapon"
+  },
+  {
+   "name": "spetum",
+   "cls": "weapon"
+  },
+  {
+   "name": "glaive",
+   "cls": "weapon"
+  },
+  {
+   "name": "halberd",
+   "cls": "weapon"
+  },
+  {
+   "name": "bardiche",
+   "cls": "weapon"
+  },
+  {
+   "name": "voulge",
+   "cls": "weapon"
+  },
+  {
+   "name": "fauchard",
+   "cls": "weapon"
+  },
+  {
+   "name": "guisarme",
+   "cls": "weapon"
+  },
+  {
+   "name": "bill-guisarme",
+   "cls": "weapon"
+  },
+  {
+   "name": "lucern hammer",
+   "cls": "weapon"
+  },
+  {
+   "name": "bec de corbin",
+   "cls": "weapon"
+  },
+  {
+   "name": "dwarvish mattock",
+   "cls": "weapon"
+  },
+  {
+   "name": "lance",
+   "cls": "weapon"
+  },
+  {
+   "name": "mace",
+   "cls": "weapon"
+  },
+  {
+   "name": "silver mace",
+   "cls": "weapon"
+  },
+  {
+   "name": "morning star",
+   "cls": "weapon"
+  },
+  {
+   "name": "war hammer",
+   "cls": "weapon"
+  },
+  {
+   "name": "club",
+   "cls": "weapon"
+  },
+  {
+   "name": "rubber hose",
+   "cls": "weapon"
+  },
+  {
+   "name": "quarterstaff",
+   "cls": "weapon"
+  },
+  {
+   "name": "aklys",
+   "cls": "weapon"
+  },
+  {
+   "name": "flail",
+   "cls": "weapon"
+  },
+  {
+   "name": "bullwhip",
+   "cls": "weapon"
+  },
+  {
+   "name": "bow",
+   "cls": "weapon"
+  },
+  {
+   "name": "elven bow",
+   "cls": "weapon"
+  },
+  {
+   "name": "orcish bow",
+   "cls": "weapon"
+  },
+  {
+   "name": "yumi",
+   "cls": "weapon"
+  },
+  {
+   "name": "sling",
+   "cls": "weapon"
+  },
+  {
+   "name": "crossbow",
+   "cls": "weapon"
+  },
+  {
+   "name": "elven leather helm",
+   "cls": "armor"
+  },
+  {
+   "name": "orcish helm",
+   "cls": "armor"
+  },
+  {
+   "name": "dwarvish iron helm",
+   "cls": "armor"
+  },
+  {
+   "name": "fedora",
+   "cls": "armor"
+  },
+  {
+   "name": "cornuthaum",
+   "cls": "armor"
+  },
+  {
+   "name": "dunce cap",
+   "cls": "armor"
+  },
+  {
+   "name": "dented pot",
+   "cls": "armor"
+  },
+  {
+   "name": "helm of brilliance",
+   "cls": "armor"
+  },
+  {
+   "name": "helmet",
+   "cls": "armor"
+  },
+  {
+   "name": "helm of caution",
+   "cls": "armor"
+  },
+  {
+   "name": "helm of opposite alignment",
+   "cls": "armor"
+  },
+  {
+   "name": "helm of telepathy",
+   "cls": "armor"
+  },
+  {
+   "name": "gray dragon scale mail",
+   "cls": "armor"
+  },
+  {
+   "name": "gold dragon scale mail",
+   "cls": "armor"
+  },
+  {
+   "name": "silver dragon scale mail",
+   "cls": "armor"
+  },
+  {
+   "name": "red dragon scale mail",
+   "cls": "armor"
+  },
+  {
+   "name": "white dragon scale mail",
+   "cls": "armor"
+  },
+  {
+   "name": "orange dragon scale mail",
+   "cls": "armor"
+  },
+  {
+   "name": "black dragon scale mail",
+   "cls": "armor"
+  },
+  {
+   "name": "blue dragon scale mail",
+   "cls": "armor"
+  },
+  {
+   "name": "green dragon scale mail",
+   "cls": "armor"
+  },
+  {
+   "name": "yellow dragon scale mail",
+   "cls": "armor"
+  },
+  {
+   "name": "gray dragon scales",
+   "cls": "armor"
+  },
+  {
+   "name": "gold dragon scales",
+   "cls": "armor"
+  },
+  {
+   "name": "silver dragon scales",
+   "cls": "armor"
+  },
+  {
+   "name": "red dragon scales",
+   "cls": "armor"
+  },
+  {
+   "name": "white dragon scales",
+   "cls": "armor"
+  },
+  {
+   "name": "orange dragon scales",
+   "cls": "armor"
+  },
+  {
+   "name": "black dragon scales",
+   "cls": "armor"
+  },
+  {
+   "name": "blue dragon scales",
+   "cls": "armor"
+  },
+  {
+   "name": "green dragon scales",
+   "cls": "armor"
+  },
+  {
+   "name": "yellow dragon scales",
+   "cls": "armor"
+  },
+  {
+   "name": "plate mail",
+   "cls": "armor"
+  },
+  {
+   "name": "crystal plate mail",
+   "cls": "armor"
+  },
+  {
+   "name": "bronze plate mail",
+   "cls": "armor"
+  },
+  {
+   "name": "splint mail",
+   "cls": "armor"
+  },
+  {
+   "name": "banded mail",
+   "cls": "armor"
+  },
+  {
+   "name": "dwarvish mithril-coat",
+   "cls": "armor"
+  },
+  {
+   "name": "elven mithril-coat",
+   "cls": "armor"
+  },
+  {
+   "name": "chain mail",
+   "cls": "armor"
+  },
+  {
+   "name": "orcish chain mail",
+   "cls": "armor"
+  },
+  {
+   "name": "scale mail",
+   "cls": "armor"
+  },
+  {
+   "name": "studded leather armor",
+   "cls": "armor"
+  },
+  {
+   "name": "ring mail",
+   "cls": "armor"
+  },
+  {
+   "name": "orcish ring mail",
+   "cls": "armor"
+  },
+  {
+   "name": "leather armor",
+   "cls": "armor"
+  },
+  {
+   "name": "leather jacket",
+   "cls": "armor"
+  },
+  {
+   "name": "Hawaiian shirt",
+   "cls": "armor"
+  },
+  {
+   "name": "T-shirt",
+   "cls": "armor"
+  },
+  {
+   "name": "mummy wrapping",
+   "cls": "armor"
+  },
+  {
+   "name": "elven cloak",
+   "cls": "armor"
+  },
+  {
+   "name": "orcish cloak",
+   "cls": "armor"
+  },
+  {
+   "name": "dwarvish cloak",
+   "cls": "armor"
+  },
+  {
+   "name": "oilskin cloak",
+   "cls": "armor"
+  },
+  {
+   "name": "robe",
+   "cls": "armor"
+  },
+  {
+   "name": "alchemy smock",
+   "cls": "armor"
+  },
+  {
+   "name": "leather cloak",
+   "cls": "armor"
+  },
+  {
+   "name": "cloak of protection",
+   "cls": "armor"
+  },
+  {
+   "name": "cloak of invisibility",
+   "cls": "armor"
+  },
+  {
+   "name": "cloak of magic resistance",
+   "cls": "armor"
+  },
+  {
+   "name": "cloak of displacement",
+   "cls": "armor"
+  },
+  {
+   "name": "small shield",
+   "cls": "armor"
+  },
+  {
+   "name": "shield of drain resistance",
+   "cls": "armor"
+  },
+  {
+   "name": "shield of shock resistance",
+   "cls": "armor"
+  },
+  {
+   "name": "elven shield",
+   "cls": "armor"
+  },
+  {
+   "name": "Uruk-hai shield",
+   "cls": "armor"
+  },
+  {
+   "name": "orcish shield",
+   "cls": "armor"
+  },
+  {
+   "name": "large shield",
+   "cls": "armor"
+  },
+  {
+   "name": "dwarvish roundshield",
+   "cls": "armor"
+  },
+  {
+   "name": "shield of reflection",
+   "cls": "armor"
+  },
+  {
+   "name": "leather gloves",
+   "cls": "armor"
+  },
+  {
+   "name": "gauntlets of fumbling",
+   "cls": "armor"
+  },
+  {
+   "name": "gauntlets of power",
+   "cls": "armor"
+  },
+  {
+   "name": "gauntlets of dexterity",
+   "cls": "armor"
+  },
+  {
+   "name": "low boots",
+   "cls": "armor"
+  },
+  {
+   "name": "iron shoes",
+   "cls": "armor"
+  },
+  {
+   "name": "high boots",
+   "cls": "armor"
+  },
+  {
+   "name": "speed boots",
+   "cls": "armor"
+  },
+  {
+   "name": "water walking boots",
+   "cls": "armor"
+  },
+  {
+   "name": "jumping boots",
+   "cls": "armor"
+  },
+  {
+   "name": "elven boots",
+   "cls": "armor"
+  },
+  {
+   "name": "kicking boots",
+   "cls": "armor"
+  },
+  {
+   "name": "fumble boots",
+   "cls": "armor"
+  },
+  {
+   "name": "levitation boots",
+   "cls": "armor"
+  },
+  {
+   "name": "ring of adornment",
+   "cls": "ring"
+  },
+  {
+   "name": "ring of gain strength",
+   "cls": "ring"
+  },
+  {
+   "name": "ring of gain constitution",
+   "cls": "ring"
+  },
+  {
+   "name": "ring of increase accuracy",
+   "cls": "ring"
+  },
+  {
+   "name": "ring of increase damage",
+   "cls": "ring"
+  },
+  {
+   "name": "ring of protection",
+   "cls": "ring"
+  },
+  {
+   "name": "ring of regeneration",
+   "cls": "ring"
+  },
+  {
+   "name": "ring of searching",
+   "cls": "ring"
+  },
+  {
+   "name": "ring of stealth",
+   "cls": "ring"
+  },
+  {
+   "name": "ring of sustain ability",
+   "cls": "ring"
+  },
+  {
+   "name": "ring of levitation",
+   "cls": "ring"
+  },
+  {
+   "name": "ring of hunger",
+   "cls": "ring"
+  },
+  {
+   "name": "ring of aggravate monster",
+   "cls": "ring"
+  },
+  {
+   "name": "ring of conflict",
+   "cls": "ring"
+  },
+  {
+   "name": "ring of warning",
+   "cls": "ring"
+  },
+  {
+   "name": "ring of poison resistance",
+   "cls": "ring"
+  },
+  {
+   "name": "ring of fire resistance",
+   "cls": "ring"
+  },
+  {
+   "name": "ring of cold resistance",
+   "cls": "ring"
+  },
+  {
+   "name": "ring of shock resistance",
+   "cls": "ring"
+  },
+  {
+   "name": "ring of free action",
+   "cls": "ring"
+  },
+  {
+   "name": "ring of slow digestion",
+   "cls": "ring"
+  },
+  {
+   "name": "ring of teleportation",
+   "cls": "ring"
+  },
+  {
+   "name": "ring of teleport control",
+   "cls": "ring"
+  },
+  {
+   "name": "ring of polymorph",
+   "cls": "ring"
+  },
+  {
+   "name": "ring of polymorph control",
+   "cls": "ring"
+  },
+  {
+   "name": "ring of invisibility",
+   "cls": "ring"
+  },
+  {
+   "name": "ring of see invisible",
+   "cls": "ring"
+  },
+  {
+   "name": "ring of protection from shape changers",
+   "cls": "ring"
+  },
+  {
+   "name": "amulet of ESP",
+   "cls": "amulet"
+  },
+  {
+   "name": "amulet of life saving",
+   "cls": "amulet"
+  },
+  {
+   "name": "amulet of strangulation",
+   "cls": "amulet"
+  },
+  {
+   "name": "amulet of restful sleep",
+   "cls": "amulet"
+  },
+  {
+   "name": "amulet versus poison",
+   "cls": "amulet"
+  },
+  {
+   "name": "amulet of change",
+   "cls": "amulet"
+  },
+  {
+   "name": "amulet of unchanging",
+   "cls": "amulet"
+  },
+  {
+   "name": "amulet of reflection",
+   "cls": "amulet"
+  },
+  {
+   "name": "amulet of magical breathing",
+   "cls": "amulet"
+  },
+  {
+   "name": "amulet of guarding",
+   "cls": "amulet"
+  },
+  {
+   "name": "amulet of flying",
+   "cls": "amulet"
+  },
+  {
+   "name": "cheap plastic imitation of the Amulet of Yendor",
+   "cls": "amulet"
+  },
+  {
+   "name": "Amulet of Yendor",
+   "cls": "amulet"
+  },
+  {
+   "name": "large box",
+   "cls": "tool"
+  },
+  {
+   "name": "chest",
+   "cls": "tool"
+  },
+  {
+   "name": "ice box",
+   "cls": "tool"
+  },
+  {
+   "name": "sack",
+   "cls": "tool"
+  },
+  {
+   "name": "oilskin sack",
+   "cls": "tool"
+  },
+  {
+   "name": "bag of holding",
+   "cls": "tool"
+  },
+  {
+   "name": "bag of tricks",
+   "cls": "tool"
+  },
+  {
+   "name": "skeleton key",
+   "cls": "tool"
+  },
+  {
+   "name": "lock pick",
+   "cls": "tool"
+  },
+  {
+   "name": "credit card",
+   "cls": "tool"
+  },
+  {
+   "name": "tallow candle",
+   "cls": "tool"
+  },
+  {
+   "name": "wax candle",
+   "cls": "tool"
+  },
+  {
+   "name": "brass lantern",
+   "cls": "tool"
+  },
+  {
+   "name": "oil lamp",
+   "cls": "tool"
+  },
+  {
+   "name": "magic lamp",
+   "cls": "tool"
+  },
+  {
+   "name": "expensive camera",
+   "cls": "tool"
+  },
+  {
+   "name": "mirror",
+   "cls": "tool"
+  },
+  {
+   "name": "crystal ball",
+   "cls": "tool"
+  },
+  {
+   "name": "lenses",
+   "cls": "tool"
+  },
+  {
+   "name": "blindfold",
+   "cls": "tool"
+  },
+  {
+   "name": "towel",
+   "cls": "tool"
+  },
+  {
+   "name": "saddle",
+   "cls": "tool"
+  },
+  {
+   "name": "leash",
+   "cls": "tool"
+  },
+  {
+   "name": "stethoscope",
+   "cls": "tool"
+  },
+  {
+   "name": "tinning kit",
+   "cls": "tool"
+  },
+  {
+   "name": "tin opener",
+   "cls": "tool"
+  },
+  {
+   "name": "can of grease",
+   "cls": "tool"
+  },
+  {
+   "name": "figurine",
+   "cls": "tool"
+  },
+  {
+   "name": "magic marker",
+   "cls": "tool"
+  },
+  {
+   "name": "land mine",
+   "cls": "tool"
+  },
+  {
+   "name": "beartrap",
+   "cls": "tool"
+  },
+  {
+   "name": "tin whistle",
+   "cls": "tool"
+  },
+  {
+   "name": "magic whistle",
+   "cls": "tool"
+  },
+  {
+   "name": "wooden flute",
+   "cls": "tool"
+  },
+  {
+   "name": "magic flute",
+   "cls": "tool"
+  },
+  {
+   "name": "tooled horn",
+   "cls": "tool"
+  },
+  {
+   "name": "frost horn",
+   "cls": "tool"
+  },
+  {
+   "name": "fire horn",
+   "cls": "tool"
+  },
+  {
+   "name": "horn of plenty",
+   "cls": "tool"
+  },
+  {
+   "name": "wooden harp",
+   "cls": "tool"
+  },
+  {
+   "name": "magic harp",
+   "cls": "tool"
+  },
+  {
+   "name": "bell",
+   "cls": "tool"
+  },
+  {
+   "name": "bugle",
+   "cls": "tool"
+  },
+  {
+   "name": "leather drum",
+   "cls": "tool"
+  },
+  {
+   "name": "drum of earthquake",
+   "cls": "tool"
+  },
+  {
+   "name": "pick-axe",
+   "cls": "tool"
+  },
+  {
+   "name": "grappling hook",
+   "cls": "tool"
+  },
+  {
+   "name": "unicorn horn",
+   "cls": "tool"
+  },
+  {
+   "name": "Candelabrum of Invocation",
+   "cls": "tool"
+  },
+  {
+   "name": "Bell of Opening",
+   "cls": "tool"
+  },
+  {
+   "name": "tripe ration",
+   "cls": "food"
+  },
+  {
+   "name": "corpse",
+   "cls": "food"
+  },
+  {
+   "name": "egg",
+   "cls": "food"
+  },
+  {
+   "name": "meatball",
+   "cls": "food"
+  },
+  {
+   "name": "meat stick",
+   "cls": "food"
+  },
+  {
+   "name": "enormous meatball",
+   "cls": "food"
+  },
+  {
+   "name": "meat ring",
+   "cls": "food"
+  },
+  {
+   "name": "glob of gray ooze",
+   "cls": "food"
+  },
+  {
+   "name": "glob of brown pudding",
+   "cls": "food"
+  },
+  {
+   "name": "glob of green slime",
+   "cls": "food"
+  },
+  {
+   "name": "glob of black pudding",
+   "cls": "food"
+  },
+  {
+   "name": "kelp frond",
+   "cls": "food"
+  },
+  {
+   "name": "eucalyptus leaf",
+   "cls": "food"
+  },
+  {
+   "name": "apple",
+   "cls": "food"
+  },
+  {
+   "name": "orange",
+   "cls": "food"
+  },
+  {
+   "name": "pear",
+   "cls": "food"
+  },
+  {
+   "name": "melon",
+   "cls": "food"
+  },
+  {
+   "name": "banana",
+   "cls": "food"
+  },
+  {
+   "name": "carrot",
+   "cls": "food"
+  },
+  {
+   "name": "sprig of wolfsbane",
+   "cls": "food"
+  },
+  {
+   "name": "clove of garlic",
+   "cls": "food"
+  },
+  {
+   "name": "slime mold",
+   "cls": "food"
+  },
+  {
+   "name": "lump of royal jelly",
+   "cls": "food"
+  },
+  {
+   "name": "cream pie",
+   "cls": "food"
+  },
+  {
+   "name": "candy bar",
+   "cls": "food"
+  },
+  {
+   "name": "fortune cookie",
+   "cls": "food"
+  },
+  {
+   "name": "pancake",
+   "cls": "food"
+  },
+  {
+   "name": "lembas wafer",
+   "cls": "food"
+  },
+  {
+   "name": "cram ration",
+   "cls": "food"
+  },
+  {
+   "name": "food ration",
+   "cls": "food"
+  },
+  {
+   "name": "K-ration",
+   "cls": "food"
+  },
+  {
+   "name": "C-ration",
+   "cls": "food"
+  },
+  {
+   "name": "tin",
+   "cls": "food"
+  },
+  {
+   "name": "potion of gain ability",
+   "cls": "potion"
+  },
+  {
+   "name": "potion of restore ability",
+   "cls": "potion"
+  },
+  {
+   "name": "potion of confusion",
+   "cls": "potion"
+  },
+  {
+   "name": "potion of blindness",
+   "cls": "potion"
+  },
+  {
+   "name": "potion of paralysis",
+   "cls": "potion"
+  },
+  {
+   "name": "potion of speed",
+   "cls": "potion"
+  },
+  {
+   "name": "potion of levitation",
+   "cls": "potion"
+  },
+  {
+   "name": "potion of hallucination",
+   "cls": "potion"
+  },
+  {
+   "name": "potion of invisibility",
+   "cls": "potion"
+  },
+  {
+   "name": "potion of see invisible",
+   "cls": "potion"
+  },
+  {
+   "name": "potion of healing",
+   "cls": "potion"
+  },
+  {
+   "name": "potion of extra healing",
+   "cls": "potion"
+  },
+  {
+   "name": "potion of gain level",
+   "cls": "potion"
+  },
+  {
+   "name": "potion of enlightenment",
+   "cls": "potion"
+  },
+  {
+   "name": "potion of monster detection",
+   "cls": "potion"
+  },
+  {
+   "name": "potion of object detection",
+   "cls": "potion"
+  },
+  {
+   "name": "potion of gain energy",
+   "cls": "potion"
+  },
+  {
+   "name": "potion of sleeping",
+   "cls": "potion"
+  },
+  {
+   "name": "potion of full healing",
+   "cls": "potion"
+  },
+  {
+   "name": "potion of polymorph",
+   "cls": "potion"
+  },
+  {
+   "name": "potion of booze",
+   "cls": "potion"
+  },
+  {
+   "name": "potion of sickness",
+   "cls": "potion"
+  },
+  {
+   "name": "potion of fruit juice",
+   "cls": "potion"
+  },
+  {
+   "name": "potion of acid",
+   "cls": "potion"
+  },
+  {
+   "name": "potion of oil",
+   "cls": "potion"
+  },
+  {
+   "name": "potion of water",
+   "cls": "potion"
+  },
+  {
+   "name": "scroll of enchant armor",
+   "cls": "scroll"
+  },
+  {
+   "name": "scroll of destroy armor",
+   "cls": "scroll"
+  },
+  {
+   "name": "scroll of confuse monster",
+   "cls": "scroll"
+  },
+  {
+   "name": "scroll of scare monster",
+   "cls": "scroll"
+  },
+  {
+   "name": "scroll of remove curse",
+   "cls": "scroll"
+  },
+  {
+   "name": "scroll of enchant weapon",
+   "cls": "scroll"
+  },
+  {
+   "name": "scroll of create monster",
+   "cls": "scroll"
+  },
+  {
+   "name": "scroll of taming",
+   "cls": "scroll"
+  },
+  {
+   "name": "scroll of genocide",
+   "cls": "scroll"
+  },
+  {
+   "name": "scroll of light",
+   "cls": "scroll"
+  },
+  {
+   "name": "scroll of teleportation",
+   "cls": "scroll"
+  },
+  {
+   "name": "scroll of gold detection",
+   "cls": "scroll"
+  },
+  {
+   "name": "scroll of food detection",
+   "cls": "scroll"
+  },
+  {
+   "name": "scroll of identify",
+   "cls": "scroll"
+  },
+  {
+   "name": "scroll of magic mapping",
+   "cls": "scroll"
+  },
+  {
+   "name": "scroll of amnesia",
+   "cls": "scroll"
+  },
+  {
+   "name": "scroll of fire",
+   "cls": "scroll"
+  },
+  {
+   "name": "scroll of earth",
+   "cls": "scroll"
+  },
+  {
+   "name": "scroll of punishment",
+   "cls": "scroll"
+  },
+  {
+   "name": "scroll of charging",
+   "cls": "scroll"
+  },
+  {
+   "name": "scroll of stinking cloud",
+   "cls": "scroll"
+  },
+  {
+   "name": "scroll of mail",
+   "cls": "scroll"
+  },
+  {
+   "name": "scroll of blank paper",
+   "cls": "scroll"
+  },
+  {
+   "name": "spellbook of dig",
+   "cls": "spellbook"
+  },
+  {
+   "name": "spellbook of magic missile",
+   "cls": "spellbook"
+  },
+  {
+   "name": "spellbook of fireball",
+   "cls": "spellbook"
+  },
+  {
+   "name": "spellbook of cone of cold",
+   "cls": "spellbook"
+  },
+  {
+   "name": "spellbook of sleep",
+   "cls": "spellbook"
+  },
+  {
+   "name": "spellbook of finger of death",
+   "cls": "spellbook"
+  },
+  {
+   "name": "spellbook of light",
+   "cls": "spellbook"
+  },
+  {
+   "name": "spellbook of detect monsters",
+   "cls": "spellbook"
+  },
+  {
+   "name": "spellbook of healing",
+   "cls": "spellbook"
+  },
+  {
+   "name": "spellbook of knock",
+   "cls": "spellbook"
+  },
+  {
+   "name": "spellbook of force bolt",
+   "cls": "spellbook"
+  },
+  {
+   "name": "spellbook of confuse monster",
+   "cls": "spellbook"
+  },
+  {
+   "name": "spellbook of cure blindness",
+   "cls": "spellbook"
+  },
+  {
+   "name": "spellbook of drain life",
+   "cls": "spellbook"
+  },
+  {
+   "name": "spellbook of slow monster",
+   "cls": "spellbook"
+  },
+  {
+   "name": "spellbook of wizard lock",
+   "cls": "spellbook"
+  },
+  {
+   "name": "spellbook of create monster",
+   "cls": "spellbook"
+  },
+  {
+   "name": "spellbook of detect food",
+   "cls": "spellbook"
+  },
+  {
+   "name": "spellbook of cause fear",
+   "cls": "spellbook"
+  },
+  {
+   "name": "spellbook of clairvoyance",
+   "cls": "spellbook"
+  },
+  {
+   "name": "spellbook of cure sickness",
+   "cls": "spellbook"
+  },
+  {
+   "name": "spellbook of charm monster",
+   "cls": "spellbook"
+  },
+  {
+   "name": "spellbook of haste self",
+   "cls": "spellbook"
+  },
+  {
+   "name": "spellbook of detect unseen",
+   "cls": "spellbook"
+  },
+  {
+   "name": "spellbook of levitation",
+   "cls": "spellbook"
+  },
+  {
+   "name": "spellbook of extra healing",
+   "cls": "spellbook"
+  },
+  {
+   "name": "spellbook of restore ability",
+   "cls": "spellbook"
+  },
+  {
+   "name": "spellbook of invisibility",
+   "cls": "spellbook"
+  },
+  {
+   "name": "spellbook of detect treasure",
+   "cls": "spellbook"
+  },
+  {
+   "name": "spellbook of remove curse",
+   "cls": "spellbook"
+  },
+  {
+   "name": "spellbook of magic mapping",
+   "cls": "spellbook"
+  },
+  {
+   "name": "spellbook of identify",
+   "cls": "spellbook"
+  },
+  {
+   "name": "spellbook of turn undead",
+   "cls": "spellbook"
+  },
+  {
+   "name": "spellbook of polymorph",
+   "cls": "spellbook"
+  },
+  {
+   "name": "spellbook of teleport away",
+   "cls": "spellbook"
+  },
+  {
+   "name": "spellbook of create familiar",
+   "cls": "spellbook"
+  },
+  {
+   "name": "spellbook of cancellation",
+   "cls": "spellbook"
+  },
+  {
+   "name": "spellbook of protection",
+   "cls": "spellbook"
+  },
+  {
+   "name": "spellbook of jumping",
+   "cls": "spellbook"
+  },
+  {
+   "name": "spellbook of stone to flesh",
+   "cls": "spellbook"
+  },
+  {
+   "name": "spellbook of chain lightning",
+   "cls": "spellbook"
+  },
+  {
+   "name": "spellbook of blank paper",
+   "cls": "spellbook"
+  },
+  {
+   "name": "novel",
+   "cls": "spellbook"
+  },
+  {
+   "name": "Book of the Dead",
+   "cls": "spellbook"
+  },
+  {
+   "name": "wand of light",
+   "cls": "wand"
+  },
+  {
+   "name": "wand of secret door detection",
+   "cls": "wand"
+  },
+  {
+   "name": "wand of enlightenment",
+   "cls": "wand"
+  },
+  {
+   "name": "wand of create monster",
+   "cls": "wand"
+  },
+  {
+   "name": "wand of wishing",
+   "cls": "wand"
+  },
+  {
+   "name": "wand of stasis",
+   "cls": "wand"
+  },
+  {
+   "name": "wand of nothing",
+   "cls": "wand"
+  },
+  {
+   "name": "wand of striking",
+   "cls": "wand"
+  },
+  {
+   "name": "wand of make invisible",
+   "cls": "wand"
+  },
+  {
+   "name": "wand of slow monster",
+   "cls": "wand"
+  },
+  {
+   "name": "wand of speed monster",
+   "cls": "wand"
+  },
+  {
+   "name": "wand of undead turning",
+   "cls": "wand"
+  },
+  {
+   "name": "wand of polymorph",
+   "cls": "wand"
+  },
+  {
+   "name": "wand of cancellation",
+   "cls": "wand"
+  },
+  {
+   "name": "wand of teleportation",
+   "cls": "wand"
+  },
+  {
+   "name": "wand of opening",
+   "cls": "wand"
+  },
+  {
+   "name": "wand of locking",
+   "cls": "wand"
+  },
+  {
+   "name": "wand of probing",
+   "cls": "wand"
+  },
+  {
+   "name": "wand of digging",
+   "cls": "wand"
+  },
+  {
+   "name": "wand of magic missile",
+   "cls": "wand"
+  },
+  {
+   "name": "wand of fire",
+   "cls": "wand"
+  },
+  {
+   "name": "wand of cold",
+   "cls": "wand"
+  },
+  {
+   "name": "wand of sleep",
+   "cls": "wand"
+  },
+  {
+   "name": "wand of death",
+   "cls": "wand"
+  },
+  {
+   "name": "wand of lightning",
+   "cls": "wand"
+  },
+  {
+   "name": "dilithium crystal",
+   "cls": "gem"
+  },
+  {
+   "name": "diamond",
+   "cls": "gem"
+  },
+  {
+   "name": "ruby",
+   "cls": "gem"
+  },
+  {
+   "name": "jacinth",
+   "cls": "gem"
+  },
+  {
+   "name": "sapphire",
+   "cls": "gem"
+  },
+  {
+   "name": "black opal",
+   "cls": "gem"
+  },
+  {
+   "name": "emerald",
+   "cls": "gem"
+  },
+  {
+   "name": "turquoise",
+   "cls": "gem"
+  },
+  {
+   "name": "citrine",
+   "cls": "gem"
+  },
+  {
+   "name": "aquamarine",
+   "cls": "gem"
+  },
+  {
+   "name": "amber",
+   "cls": "gem"
+  },
+  {
+   "name": "topaz",
+   "cls": "gem"
+  },
+  {
+   "name": "jet",
+   "cls": "gem"
+  },
+  {
+   "name": "opal",
+   "cls": "gem"
+  },
+  {
+   "name": "chrysoberyl",
+   "cls": "gem"
+  },
+  {
+   "name": "garnet",
+   "cls": "gem"
+  },
+  {
+   "name": "amethyst",
+   "cls": "gem"
+  },
+  {
+   "name": "jasper",
+   "cls": "gem"
+  },
+  {
+   "name": "fluorite",
+   "cls": "gem"
+  },
+  {
+   "name": "obsidian",
+   "cls": "gem"
+  },
+  {
+   "name": "agate",
+   "cls": "gem"
+  },
+  {
+   "name": "jade",
+   "cls": "gem"
+  },
+  {
+   "name": "worthless piece of white glass",
+   "cls": "gem"
+  },
+  {
+   "name": "worthless piece of blue glass",
+   "cls": "gem"
+  },
+  {
+   "name": "worthless piece of red glass",
+   "cls": "gem"
+  },
+  {
+   "name": "worthless piece of yellowish brown glass",
+   "cls": "gem"
+  },
+  {
+   "name": "worthless piece of orange glass",
+   "cls": "gem"
+  },
+  {
+   "name": "worthless piece of yellow glass",
+   "cls": "gem"
+  },
+  {
+   "name": "worthless piece of black glass",
+   "cls": "gem"
+  },
+  {
+   "name": "worthless piece of green glass",
+   "cls": "gem"
+  },
+  {
+   "name": "worthless piece of violet glass",
+   "cls": "gem"
+  },
+  {
+   "name": "luckstone",
+   "cls": "gem"
+  },
+  {
+   "name": "loadstone",
+   "cls": "gem"
+  },
+  {
+   "name": "touchstone",
+   "cls": "gem"
+  },
+  {
+   "name": "flint",
+   "cls": "gem"
+  },
+  {
+   "name": "rock",
+   "cls": "gem"
+  },
+  {
+   "name": "boulder",
+   "cls": "rock"
+  },
+  {
+   "name": "statue",
+   "cls": "rock"
+  }
+ ],
+ "monsters": [
+  "giant ant",
+  "killer bee",
+  "soldier ant",
+  "fire ant",
+  "giant beetle",
+  "queen bee",
+  "acid blob",
+  "quivering blob",
+  "gelatinous cube",
+  "chickatrice",
+  "cockatrice",
+  "pyrolisk",
+  "jackal",
+  "fox",
+  "coyote",
+  "werejackal",
+  "little dog",
+  "dingo",
+  "dog",
+  "large dog",
+  "wolf",
+  "werewolf",
+  "winter wolf cub",
+  "warg",
+  "winter wolf",
+  "hell hound pup",
+  "hell hound",
+  "gas spore",
+  "floating eye",
+  "freezing sphere",
+  "flaming sphere",
+  "shocking sphere",
+  "kitten",
+  "housecat",
+  "jaguar",
+  "lynx",
+  "panther",
+  "large cat",
+  "tiger",
+  "displacer beast",
+  "gremlin",
+  "gargoyle",
+  "winged gargoyle",
+  "hobbit",
+  "dwarf",
+  "bugbear",
+  "dwarf leader",
+  "dwarf ruler",
+  "mind flayer",
+  "master mind flayer",
+  "manes",
+  "homunculus",
+  "imp",
+  "lemure",
+  "quasit",
+  "tengu",
+  "blue jelly",
+  "spotted jelly",
+  "ochre jelly",
+  "kobold",
+  "large kobold",
+  "kobold leader",
+  "kobold shaman",
+  "leprechaun",
+  "small mimic",
+  "large mimic",
+  "giant mimic",
+  "wood nymph",
+  "water nymph",
+  "mountain nymph",
+  "goblin",
+  "hobgoblin",
+  "orc",
+  "hill orc",
+  "Mordor orc",
+  "Uruk-hai",
+  "orc shaman",
+  "orc-captain",
+  "rock piercer",
+  "iron piercer",
+  "glass piercer",
+  "rothe",
+  "mumak",
+  "leocrotta",
+  "wumpus",
+  "titanothere",
+  "baluchitherium",
+  "mastodon",
+  "sewer rat",
+  "giant rat",
+  "rabid rat",
+  "wererat",
+  "rock mole",
+  "woodchuck",
+  "cave spider",
+  "centipede",
+  "giant spider",
+  "scorpion",
+  "lurker above",
+  "trapper",
+  "pony",
+  "white unicorn",
+  "gray unicorn",
+  "black unicorn",
+  "horse",
+  "warhorse",
+  "fog cloud",
+  "dust vortex",
+  "ice vortex",
+  "energy vortex",
+  "steam vortex",
+  "fire vortex",
+  "baby long worm",
+  "baby purple worm",
+  "long worm",
+  "purple worm",
+  "grid bug",
+  "xan",
+  "yellow light",
+  "black light",
+  "zruty",
+  "couatl",
+  "Aleax",
+  "Angel",
+  "ki-rin",
+  "Archon",
+  "bat",
+  "giant bat",
+  "raven",
+  "vampire bat",
+  "plains centaur",
+  "forest centaur",
+  "mountain centaur",
+  "baby gray dragon",
+  "baby gold dragon",
+  "baby silver dragon",
+  "baby red dragon",
+  "baby white dragon",
+  "baby orange dragon",
+  "baby black dragon",
+  "baby blue dragon",
+  "baby green dragon",
+  "baby yellow dragon",
+  "gray dragon",
+  "gold dragon",
+  "silver dragon",
+  "red dragon",
+  "white dragon",
+  "orange dragon",
+  "black dragon",
+  "blue dragon",
+  "green dragon",
+  "yellow dragon",
+  "stalker",
+  "air elemental",
+  "fire elemental",
+  "earth elemental",
+  "water elemental",
+  "lichen",
+  "brown mold",
+  "yellow mold",
+  "green mold",
+  "red mold",
+  "shrieker",
+  "violet fungus",
+  "gnome",
+  "gnome leader",
+  "gnomish wizard",
+  "gnome ruler",
+  "giant",
+  "stone giant",
+  "hill giant",
+  "fire giant",
+  "frost giant",
+  "ettin",
+  "storm giant",
+  "titan",
+  "minotaur",
+  "jabberwock",
+  "Keystone Kop",
+  "Kop Sergeant",
+  "Kop Lieutenant",
+  "Kop Kaptain",
+  "lich",
+  "demilich",
+  "master lich",
+  "arch-lich",
+  "kobold mummy",
+  "gnome mummy",
+  "orc mummy",
+  "dwarf mummy",
+  "elf mummy",
+  "human mummy",
+  "ettin mummy",
+  "giant mummy",
+  "red naga hatchling",
+  "black naga hatchling",
+  "golden naga hatchling",
+  "guardian naga hatchling",
+  "red naga",
+  "black naga",
+  "golden naga",
+  "guardian naga",
+  "ogre",
+  "ogre leader",
+  "ogre tyrant",
+  "gray ooze",
+  "brown pudding",
+  "green slime",
+  "black pudding",
+  "quantum mechanic",
+  "genetic engineer",
+  "rust monster",
+  "disenchanter",
+  "garter snake",
+  "snake",
+  "water moccasin",
+  "python",
+  "pit viper",
+  "cobra",
+  "troll",
+  "ice troll",
+  "rock troll",
+  "water troll",
+  "Olog-hai",
+  "umber hulk",
+  "vampire",
+  "vampire leader",
+  "Vlad the Impaler",
+  "barrow wight",
+  "wraith",
+  "Nazgul",
+  "xorn",
+  "monkey",
+  "ape",
+  "owlbear",
+  "yeti",
+  "carnivorous ape",
+  "sasquatch",
+  "kobold zombie",
+  "gnome zombie",
+  "orc zombie",
+  "dwarf zombie",
+  "elf zombie",
+  "human zombie",
+  "ettin zombie",
+  "ghoul",
+  "giant zombie",
+  "skeleton",
+  "straw golem",
+  "paper golem",
+  "rope golem",
+  "gold golem",
+  "leather golem",
+  "wood golem",
+  "flesh golem",
+  "clay golem",
+  "stone golem",
+  "glass golem",
+  "iron golem",
+  "human",
+  "wererat",
+  "werejackal",
+  "werewolf",
+  "elf",
+  "Woodland-elf",
+  "Green-elf",
+  "Grey-elf",
+  "elf-noble",
+  "elven monarch",
+  "doppelganger",
+  "shopkeeper",
+  "guard",
+  "prisoner",
+  "Oracle",
+  "aligned cleric",
+  "high cleric",
+  "soldier",
+  "sergeant",
+  "nurse",
+  "lieutenant",
+  "captain",
+  "watchman",
+  "watch captain",
+  "Medusa",
+  "Wizard of Yendor",
+  "Croesus",
+  "ghost",
+  "shade",
+  "water demon",
+  "amorous demon",
+  "horned devil",
+  "erinys",
+  "barbed devil",
+  "marilith",
+  "vrock",
+  "hezrou",
+  "bone devil",
+  "ice devil",
+  "nalfeshnee",
+  "pit fiend",
+  "sandestin",
+  "balrog",
+  "Juiblex",
+  "Yeenoghu",
+  "Orcus",
+  "Geryon",
+  "Dispater",
+  "Baalzebub",
+  "Asmodeus",
+  "Demogorgon",
+  "Death",
+  "Pestilence",
+  "Famine",
+  "mail daemon",
+  "djinni",
+  "jellyfish",
+  "piranha",
+  "shark",
+  "giant eel",
+  "electric eel",
+  "kraken",
+  "newt",
+  "gecko",
+  "iguana",
+  "baby crocodile",
+  "lizard",
+  "chameleon",
+  "crocodile",
+  "salamander",
+  "archeologist",
+  "barbarian",
+  "cave dweller",
+  "healer",
+  "knight",
+  "monk",
+  "cleric",
+  "ranger",
+  "rogue",
+  "samurai",
+  "tourist",
+  "valkyrie",
+  "wizard",
+  "Lord Carnarvon",
+  "Pelias",
+  "Shaman Karnov",
+  "Hippocrates",
+  "King Arthur",
+  "Grand Master",
+  "Arch Priest",
+  "Orion",
+  "Master of Thieves",
+  "Lord Sato",
+  "Twoflower",
+  "Norn",
+  "Neferet the Green",
+  "Minion of Huhetotl",
+  "Thoth Amon",
+  "Chromatic Dragon",
+  "Cyclops",
+  "Ixoth",
+  "Master Kaen",
+  "Nalzok",
+  "Scorpius",
+  "Master Assassin",
+  "Ashikaga Takauji",
+  "Lord Surtur",
+  "Dark One",
+  "student",
+  "chieftain",
+  "neanderthal",
+  "attendant",
+  "page",
+  "abbot",
+  "acolyte",
+  "hunter",
+  "thug",
+  "ninja",
+  "roshi",
+  "guide",
+  "warrior",
+  "apprentice"
+ ]
+}
