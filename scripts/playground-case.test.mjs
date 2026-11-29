@@ -20,6 +20,7 @@ import {
     savefile_creatable, set_savefile_name,
 } from '../js/files.js';
 import { game } from '../js/gstate.js';
+import { recorderHost } from '../js/recorder_host.js';
 import { InMemoryStorage, setStorageForTesting, vfsListFiles } from '../js/storage.js';
 
 const JS_DIR = resolve(dirname(fileURLToPath(import.meta.url)), '..', 'js');
@@ -136,6 +137,28 @@ test('stored playground files open and keep their name under any case', () => {
         assert.equal(playgroundReadFile('save/1000Agent'), null);
         assert.equal(playgroundDeleteFile('save/1000agent'), false);
     } finally {
+        setStorageForTesting(saved);
+    }
+});
+
+test('with filenames set to linux, names compare and are created as exact bytes', () => {
+    // ext4 stores a name as the bytes C passed and compares them exactly
+    // (js/recorder_host.js).
+    const saved = game.mockStorage;
+    const host = recorderHost.filenames;
+    setStorageForTesting(new InMemoryStorage());
+    recorderHost.filenames = 'linux';
+    try {
+        assert.equal(fileNameFold('save/1000AGENT'), 'save/1000AGENT');
+        // A byte that is not UTF-8, which APFS refuses (EILSEQ).
+        assert.equal(playgroundCanCreate('save/0\x80'), true);
+        playgroundWriteFile('save/1000Agent', 'first');
+        assert.equal(playgroundReadFile('save/1000AGENT'), null);
+        playgroundWriteFile('save/1000agent', 'second');
+        assert.deepEqual(vfsListFiles('save/').sort(), ['save/1000Agent', 'save/1000agent']);
+        assert.equal(playgroundReadFile('save/1000Agent'), 'first');
+    } finally {
+        recorderHost.filenames = host;
         setStorageForTesting(saved);
     }
 });

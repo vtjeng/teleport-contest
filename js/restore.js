@@ -22,6 +22,7 @@ import { cansee, does_block, unblock_point } from './vision.js';
 import { mon_catchup_elapsed_time } from './dog.js';
 import { restore_timers } from './timeout.js';
 import { NH_abort, restore_killers } from './end.js';
+import { recorderHost } from './recorder_host.js';
 import {
     COLNO,
     COULD_SEE,
@@ -202,8 +203,15 @@ export async function restore_menu(bannerwin = WIN_ERR, state = game) {
                 // recordings/restore.c/restore_menu-long-name-pick-aborts, a
                 // macOS recording (scripts/macos-abort-recordings.test.mjs),
                 // ends a segment there. A Linux build overflows into the
-                // fields after plname[] and carries on.
-                if (chosen.length >= PL_NSIZ) await NH_abort(state);
+                // fields after plname[] and carries on: the recorder build
+                // links glibc's unchecked strcpy() (no _FORTIFY_SOURCE), and
+                // the bytes past plname[] land in svp.pl_character
+                // (decl.h:1203), so plname reads on through them in full, as
+                // this string does, until restgamestate() reads
+                // pl_character back from the save file (restore.c:725).
+                // js/recorder_host.js picks the host.
+                if (chosen.length >= PL_NSIZ && recorderHost.abort === 'macos')
+                    await NH_abort(state);
                 state.plname = chosen;
             } else if (ch < 0)
                 ++ch; // -1 -> 0 (new game), -2 -> -1 (quit)
