@@ -1108,6 +1108,19 @@ async function identifyChainForDisclosure(chain, state) {
     }
 }
 
+// phase2/extensions/API.md, `level.stashState`: on ESCAPED and ASCENDED the
+// stashes' real gems, non-artifact amulets and artifacts count as the pack's
+// (get_valuables, artifact_score), after it. Each stash is walked alone, cut
+// from the objects beside it on its floor.
+function each_stash(state, visit) {
+    for (const box of extension_stashes(state)) {
+        const next = box.nobj;
+        box.nobj = null;
+        visit(box);
+        box.nobj = next;
+    }
+}
+
 // phase2/extensions/API.md, `level.stashState`: the gold in the end-of-game
 // stashes counts as the hero's (contained_gold(box, TRUE)).
 function stash_gold(state) {
@@ -1608,6 +1621,7 @@ async function really_done(how, state) {
             entry.typ = 0;
         }
         get_valuables(state.invent, state);
+        each_stash(state, (box) => get_valuables(box, state));
         for (const entry of [...values.gems, ...values.amulets]) {
             if (entry.count) {
                 const type = state.objects?.[entry.typ];
@@ -1618,6 +1632,7 @@ async function really_done(how, state) {
             }
         }
         artifact_score(state.invent, true, state);
+        each_stash(state, (box) => artifact_score(box, true, state));
 
         // C marks the origin cell visible before mon_nam() names pets.
         if (state.viz_array?.[0])
@@ -1648,6 +1663,7 @@ async function really_done(how, state) {
                 + ` with ${state.u.urexp} point${plur(state.u.urexp)},`,
         });
         artifact_score(state.invent, false, state, textLines);
+        each_stash(state, (box) => artifact_score(box, false, state, textLines));
         for (const list of [values.gems, values.amulets]) {
             sort_valuables(list);
             for (const entry of list) {
