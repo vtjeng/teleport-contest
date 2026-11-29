@@ -167,8 +167,10 @@ function parser(pattern) {
             // RE_DOT_NOT_NULL; RE_DOT_NEWLINE lets '.' match a newline.
             tree = ['set', byteSet((b) => b !== 0)];
         } else if (type === CLASS_OP) {
-            // build_charclass_op(): \w is [[:alnum:]_], \s is [[:space:]].
-            const word = c.toLowerCase() === 'w';
+            // build_charclass_op(): \w is [[:alnum:]_], \s is [[:space:]];
+            // peek_token() gives \w and \W (OP_WORD, OP_NOTWORD) their own
+            // cases, so no letter case is folded here.
+            const word = 'wW'.includes(c);
             const cls = charClass(word ? 'alnum' : 'space');
             tree = ['set', byteSet((b) => cls(b) || (word && b === 95), 'WS'.includes(c))];
         } else if (type === BACK_SLASH) {
