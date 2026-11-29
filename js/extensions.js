@@ -378,6 +378,8 @@ export function module_tree_urls(listing) {
             last = end;
         }
         rewritten += source.slice(last);
+        // Names the file in stack traces in place of its data: URL.
+        rewritten += `\n//# sourceURL=${listing.id}/${path}\n`;
         visiting.delete(path);
         const url = DATA_URL_PREFIX + encodeURIComponent(rewritten);
         urls.set(path, url);
@@ -692,8 +694,15 @@ export async function load_enabled_extensions(state = game, ids = null) {
             throw new ExtensionModuleError(module.id, 'install(api) must run synchronously');
         for (const notice of namespace.notices ?? []) runtime.notices.push(notice);
     }
-    // API.md, "Where types go": the types are built once every enabled
-    // module's install(api) has run.
+}
+
+// API.md, "Where types go": the types are built once every enabled
+// module's install(api) has run. js/allmain.js newgame_pre_mklev() calls
+// this once NetHack's own tables are initialized and before the first
+// level is made (a restored game, after it loads the modules).
+export async function build_extension_types(state = game) {
+    const runtime = extension_runtime(state);
+    if (!runtime?.installed.length) return;
     const { register_extension_content } = await import('./extension_api.js');
     register_extension_content(state, runtime.installed);
 }
@@ -830,4 +839,29 @@ export function extensions_version_line(state = game) {
         .filter((m) => state.extensions.enabled.includes(m.id));
     if (!enabled.length) return null;
     return `Extensions: ${enabled.map((m) => `${m.name} ${m.version}`).join(', ')}`;
+}
+
+// ── Level builders (API.md, "The first visit to a level", step 4) ──
+
+// The module builder that runs in place of the level program `file`
+// (`<name>.lua`, as makemaz() names it), or null: a definition level is
+// found by its id, as NetHack finds <name>.lua, and a `levels` export
+// entry by the native special level's name.
+export function extension_level_builder(file, state = game) {
+    const name = String(file).replace(/\.lua$/, '');
+    return extension_runtime(state)?.builders.get(name) ?? null;
+}
+
+// Run a module builder where load_special() would run the level's .lua
+// program: after the coder exists and nhlib.lua's shuffle, before the
+// post-processing. `des` is the coder's des.* (js/sp_lev.js
+// createSpecialLevelApi()); api.des.* reaches it while build(api) runs.
+export async function run_extension_builder(builder, des, state = game) {
+    const runtime = extension_runtime(state);
+    runtime.building = des;
+    try {
+        await builder.build(builder.installed.api);
+    } finally {
+        runtime.building = null;
+    }
 }

@@ -1032,7 +1032,7 @@ function asciiIndexOf(value, needle) {
 }
 
 function initializedMonsterNameCatalog(state, operation) {
-    if (!Array.isArray(state?.mons) || state.mons.length !== M.NUMMONS + 1)
+    if (!Array.isArray(state?.mons) || state.mons.length < M.NUMMONS + 1)
         throw new Error(`${operation} requires monst_globals_init()`);
     for (let index = M.LOW_PM; index < M.NUMMONS; ++index) {
         const names = state.mons[index]?.pmnames;
@@ -1457,7 +1457,7 @@ export function undead_to_corpse(mndx) {
 }
 
 function initializedMonster(state, mnum, operation) {
-    if (!Array.isArray(state?.mons) || state.mons.length !== M.NUMMONS + 1)
+    if (!Array.isArray(state?.mons) || state.mons.length < M.NUMMONS + 1)
         throw new Error(`${operation} requires monst_globals_init()`);
     const monster = state.mons[mnum];
     if (!monster || !Number.isInteger(monster.mflags1))

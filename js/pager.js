@@ -1321,7 +1321,10 @@ export function lookat(x, y, state = game) {
                 ? 'land' : 'unknown')
             : 'unexplored area';
     } else if (glyph_is_cmap(glyph)) {
-        buf = lookatOrdinaryTerrain(x, y, glyph, state);
+        // phase2/extensions/API.md, `api.des.map_description`, "Farlook":
+        // a described square reads as its description.
+        buf = state.level?.mapDescriptions?.[`${x},${y}`]?.text
+            ?? lookatOrdinaryTerrain(x, y, glyph, state);
     } else {
         buf = 'unexplored area';
     }
