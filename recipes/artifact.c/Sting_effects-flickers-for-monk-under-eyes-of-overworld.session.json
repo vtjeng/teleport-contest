@@ -5,6 +5,8 @@
     {
       "seed": 3381907,
       "datetime": "20410119203000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/artifact.c/Sting_effects-flickers-for-monk-under-eyes-of-overworld/.nethackrc",
       "nethackrc": "OPTIONS=name:Ayumi,role:Monk,race:human,gender:female,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time",
       "moves": " \u0017Eyes of the Overworld\n\u001b\u0017potion of blindness\n\u001b\u0017Sting\n\u001bPk\u001bql\u001bwm\u001b\u0007hill orc\n\u001bs\u001bs\u001b"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 940007,
       "datetime": "20350101120000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/wizard.c/wizard-tactics-genesis-variation/.nethackrc",
       "nethackrc": "OPTIONS=name:TacticsDeaf,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!acoustics\n",
       "moves": " #wizintrinsic\ni\n #wizgenesis\npeaceful master lich\nm.m.m.m."
     }

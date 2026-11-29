@@ -4,6 +4,8 @@
     {
       "seed": 83026028,
       "datetime": "20320927114501",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/quest.c/artitouch-floor-first-touch-blocked-A27/.nethackrc",
       "nethackrc": "OPTIONS=name:QuestTouchFloorA27,role:Wizard,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,showexp,time,pettype:none\n",
       "moves": "\n#wizwish\nThe Eye of the Aethiopica\n"
     }

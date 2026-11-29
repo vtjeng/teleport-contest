@@ -5,6 +5,8 @@
     {
       "seed": 8111401,
       "datetime": "20271002090000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mhitu.c/summonmu-human-wererat-protected-variation-b81/.nethackrc",
       "nethackrc": "OPTIONS=name:B81HumanWererat,role:Wizard,race:human,gender=female,align=neutral,playmode:debug,pettype:none\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!acoustics\n",
       "moves": " #wizwish\nring of protection from shape changers\nPnr #wizgenesis\nhostile human wererat\nm.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m."
     }

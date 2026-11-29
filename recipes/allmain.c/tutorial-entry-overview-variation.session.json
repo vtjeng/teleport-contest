@@ -4,6 +4,8 @@
     {
       "seed": 9922,
       "datetime": "20360415123344",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/allmain.c/tutorial-entry-overview-variation/.nethackrc",
       "nethackrc": "OPTIONS=name:TutorialHealer,role:Healer,race:elf,gender:male,align:lawful\nOPTIONS=!legacy,!splash_screen,playmode:debug,pettype:none\n",
       "moves": " y "
     }

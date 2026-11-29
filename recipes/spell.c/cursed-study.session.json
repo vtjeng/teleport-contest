@@ -4,6 +4,8 @@
     {
       "seed": 821008,
       "datetime": "20300714123000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/spell.c/cursed-study/.nethackrc",
       "nethackrc": "OPTIONS=name:CursedStudy,role:Knight,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug\n",
       "moves": " \u0017cursed spellbook of sleep\nri"
     }

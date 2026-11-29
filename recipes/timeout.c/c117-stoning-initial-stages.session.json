@@ -5,6 +5,8 @@
     {
       "seed": 117261301,
       "datetime": "21040607111000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/timeout.c/c117-stoning-initial-stages/.nethackrc",
       "nethackrc": "OPTIONS=name:StoneStages,role:Rogue,race:human,gender:male,align:chaotic,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen,!safe_wait\n",
       "moves": " #wizintrinsic\n5b\n .."
     }

@@ -5,6 +5,8 @@
     {
       "seed": 1452911,
       "datetime": "20590417113521",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/apply.c/storm-callback-jump-cancel/.nethackrc",
       "nethackrc": "OPTIONS=name:CallbackC145,role:Knight,race:human,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!tips\n",
       "moves": " #jump\n   $$\u001b     "
     }

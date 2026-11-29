@@ -5,6 +5,8 @@
     {
       "seed": 5590406,
       "datetime": "20420122193000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/apply.c/fatal-wand-of-striking-break/.nethackrc",
       "nethackrc": "OPTIONS=name:Odile,role:Valkyrie,race:dwarf,gender:female,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!tips,time,pettype:none\n",
       "moves": " \u0017wand of striking\naey    y qy"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 83517025,
       "datetime": "20410605091900",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/mhitm-ad-corr-hero-to-monster-armored-soldier-hmonas-hit-threshold-blocked-c83/.nethackrc",
       "nethackrc": "OPTIONS=name:C83CorrHero,role:Wizard,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!autopickup,!acoustics,!safe_wait\n",
       "moves": " #wizintrinsic\na>>h\n #polyself\nblack pudding\n   #wizgenesis\nsleeping hostile soldier\nFy"
     }

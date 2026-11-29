@@ -4,6 +4,8 @@
     {
       "seed": 9300137,
       "datetime": "20370102030405",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/dungeon.c/level-annotation-arrival-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:ArrivalProbe,role:Wizard,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": " \u00165\n#name\naUpper landing\n\u00161\n\u00165\n "
     }

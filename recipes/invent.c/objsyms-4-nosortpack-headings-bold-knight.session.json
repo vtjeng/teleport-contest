@@ -4,6 +4,8 @@
     {
       "seed": 20202,
       "datetime": "20300101030300",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/invent.c/objsyms-4-nosortpack-headings-bold-knight/.nethackrc",
       "nethackrc": "OPTIONS=name:Kay,role:Knight,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,menu_objsyms:4,!sortpack,menu_headings:bold\n",
       "moves": "i Da\n\u001b"
     }

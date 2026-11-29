@@ -5,6 +5,8 @@
     {
       "seed": 12853101,
       "datetime": "20560703121900",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/b113-ad-poly-hero-to-monster-tele-cancel/.nethackrc",
       "nethackrc": "OPTIONS=name:B113Poly,role:Wizard,race:human,gender:female,align:neutral,pauper,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!safe_wait\n",
       "moves": "\n#wizgenesis\nhostile ogre\n#polyself\ngenetic engineer\nFl  \u001b"
     }

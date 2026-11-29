@@ -5,6 +5,8 @@
     {
       "seed": 83082028,
       "datetime": "20261002110000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mon.c/medusa-reflection-amulet-a82-live/.nethackrc",
       "nethackrc": "OPTIONS=name:A82MedusaAmulet,role:Wizard,race:human,gender:female,align:neutral\nOPTIONS=playmode:debug,pettype:none,!acoustics,!legacy,!tutorial,!splash_screen\n",
       "moves": "  #wizwish\namulet of reflection\nPo#wizgenesis\nhostile Medusa\nym.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m."
     }

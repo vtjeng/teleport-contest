@@ -5,6 +5,8 @@
     {
       "seed": 260926193,
       "datetime": "20390126092311",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/do_wear.c/healer-remove-gloves-r-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:C19Remove,role:Healer,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup\nOPTIONS=pettype:none,!acoustics,time,showexp\n",
       "moves": ".Rb"
     }

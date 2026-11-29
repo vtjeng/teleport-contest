@@ -5,6 +5,8 @@
     {
       "seed": 79106423,
       "datetime": "21161006133000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/allmain.c/a105-delayed-change-success-unverified/.nethackrc",
       "nethackrc": "OPTIONS=name:A105DelayedBranch,role:Wizard,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": " \u0017blessed homemade tin of human wererat meat\nen  y................................................................................"
     }

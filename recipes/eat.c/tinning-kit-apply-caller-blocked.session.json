@@ -4,6 +4,8 @@
   "segments": [{
     "seed": 5846117,
     "datetime": "20271108120945",
+    "tzOffset": 300,
+    "configfile_path": "/tmp/nhrc/recipes/eat.c/tinning-kit-apply-caller-blocked/.nethackrc",
     "nethackrc": "OPTIONS=name:TinKitTrial,role:Barbarian,race:human,gender:female,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!acoustics,!autopickup\n",
     "moves": "\u0017tinning kit\n\u0017corpse of newt\ndpao"
   }]

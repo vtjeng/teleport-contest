@@ -5,6 +5,8 @@
     {
       "seed": 19035023,
       "datetime": "20641119162636",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/spell.c/preflight-forgotten-wizard-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:Preflight,role:Wizard,race:human,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "  .\u00173 uncursed scrolls of amnesia\n      ro      ro      ro      Za      ."
     }

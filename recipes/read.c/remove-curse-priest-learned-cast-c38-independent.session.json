@@ -4,6 +4,8 @@
     {
       "seed": 38190281,
       "datetime": "20450928104600",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/read.c/remove-curse-priest-learned-cast-c38-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:CurseCastC38,role:Priest,race:human,gender:female,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none\n",
       "moves": " \u0017blessed spellbook of remove curse\n#levelchange\n10\n        ri ..........Zc"
     }

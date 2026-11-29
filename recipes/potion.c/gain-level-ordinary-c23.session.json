@@ -5,6 +5,8 @@
     {
       "seed": 260927239,
       "datetime": "20260927060001",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/potion.c/gain-level-ordinary-c23/.nethackrc",
       "nethackrc": "OPTIONS=name:GainOrdinary,role:Healer,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none\n",
       "moves": " \u0017potion of gain level\nqk"
     }

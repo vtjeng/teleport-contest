@@ -5,6 +5,8 @@
     {
       "seed": 1940627,
       "datetime": "20341215090000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/zap.c/bhitm-opening-saddle-blind-telepathy/.nethackrc",
       "nethackrc": "OPTIONS=name:Gareth,role:Knight,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,time\n",
       "moves": "\u001b\u0017floating eye corpse\n\u001b\u0017blindfold\n\u001b\u0017wand of opening\n\u001bei\u001b\u001b\u001bPj\u001bzkl"
     }

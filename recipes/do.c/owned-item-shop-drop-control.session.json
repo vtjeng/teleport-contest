@@ -4,6 +4,8 @@
     {
       "seed": 8510310,
       "datetime": "20350108141619",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/do.c/owned-item-shop-drop-control/.nethackrc",
       "nethackrc": "OPTIONS=name:ReturnStock,role:Healer,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug,!autopickup,!debug_mongen\n",
       "moves": "  \u00165\n   , de  "
     }

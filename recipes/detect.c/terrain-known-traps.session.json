@@ -5,6 +5,8 @@
     {
       "seed": 1482903,
       "datetime": "20520809111213",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/detect.c/terrain-known-traps/.nethackrc",
       "nethackrc": "OPTIONS=name:TerrainWitness,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!acoustics,!autopickup\n",
       "moves": "   h\u0017pit\n\u0006b    \u001b."
     }

@@ -5,12 +5,16 @@
     {
       "seed": 6630218,
       "datetime": "20261114093000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/engrave.c/rest-engravings-skips-leading-space/.nethackrc",
       "nethackrc": "OPTIONS=name:Pellucid,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": "lE- .,abc\nFyFyFy\u00162\n\u00161\nSy"
     },
     {
       "seed": 6630219,
       "datetime": "20261114100000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/engrave.c/rest-engravings-skips-leading-space/.nethackrc",
       "nethackrc": "OPTIONS=name:Pellucid,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": " n\u0014 \n<l. "
     }

@@ -5,6 +5,8 @@
     {
       "seed": 19336137,
       "datetime": "20571108123045",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/Ran-strt.lua/start-elf-des/.nethackrc",
       "nethackrc": "OPTIONS=name:ForestSiege,role:Ranger,race:elf,gender:male,align:chaotic,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "   #wizloaddes\nRan-strt.lua\n                #wizmap\n                "
     }

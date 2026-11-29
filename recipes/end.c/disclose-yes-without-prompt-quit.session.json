@@ -5,12 +5,16 @@
     {
       "seed": 4471902,
       "datetime": "20280322093000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/end.c/disclose-yes-without-prompt-quit/.nethackrc",
       "nethackrc": "OPTIONS=name:Teller,role:Valkyrie,race:dwarf,gender:female,align:lawful\nOPTIONS=!tutorial,!splash_screen,pettype:none,disclose:+i +a +v +g +c +o\n",
       "moves": " #quit\ny      "
     },
     {
       "seed": 4471903,
       "datetime": "20280323221500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/end.c/disclose-yes-without-prompt-quit/.nethackrc",
       "nethackrc": "OPTIONS=name:Shower,role:Wizard,race:elf,gender:male,align:chaotic\nOPTIONS=!tutorial,!splash_screen,pettype:none,disclose:+i -a -v +g -c +o\n",
       "moves": " #quit\ny   "
     }

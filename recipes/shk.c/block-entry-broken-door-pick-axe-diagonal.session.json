@@ -4,6 +4,8 @@
     {
       "seed": 51127,
       "datetime": "20361114093000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/shk.c/block-entry-broken-door-pick-axe-diagonal/.nethackrc",
       "nethackrc": "OPTIONS=name:Doorward,role:Samurai,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug,!autopickup\n",
       "moves": "\u00164\n\u0014  HHHHhhhhhh.#wizwish\npick-axe\nh #wizwish\nbroken door\nbs"
     }

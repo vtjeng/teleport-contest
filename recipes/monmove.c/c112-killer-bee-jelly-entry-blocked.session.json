@@ -5,6 +5,8 @@
     {
       "seed": 202610061124,
       "datetime": "20261006130200",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/monmove.c/c112-killer-bee-jelly-entry-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:C112BeeJelly,role:Wizard,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none\n",
       "moves": " #wizwish\nlump of royal jelly\ndol\u0007killer bee\n....."
     }

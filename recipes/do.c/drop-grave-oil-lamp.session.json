@@ -5,6 +5,8 @@
     {
       "seed": 60917343,
       "datetime": "20611207141600",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/do.c/drop-grave-oil-lamp/.nethackrc",
       "nethackrc": "OPTIONS=name:GraveLamp,role:Valkyrie,race:dwarf,gender:female,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!tips,!debug_mongen\n",
       "moves": " l\u0017grave\n   \u0017oil lamp\n   de  :    "
     }

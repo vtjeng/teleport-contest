@@ -4,6 +4,8 @@
     {
       "seed": 7700360,
       "datetime": "20260301120000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/monmove.c/dochug-footfalls-wake-buried-zombies-kitten/.nethackrc",
       "nethackrc": "OPTIONS=name:Digger,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!safe_wait\n",
       "moves": "lllluukkkkykkussssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss"
     }

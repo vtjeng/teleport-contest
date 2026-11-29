@@ -4,6 +4,8 @@
     {
       "seed": 60259,
       "datetime": "20231104201500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/role.c/plnamesuffix-generic-typed-name-suffix-after-role-menus/.nethackrc",
       "nethackrc": "OPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "play\rnsmygames-Pri-Fem\r\u0018\u001bi\u001b"
     }

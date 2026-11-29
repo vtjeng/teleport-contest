@@ -5,6 +5,8 @@
     {
       "seed": 19536117,
       "datetime": "20591014164231",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/Sam-loca.lua/locate-male-arrival/.nethackrc",
       "nethackrc": "OPTIONS=name:CastleCourtyard,role:Samurai,race:human,gender:male,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "   #wizlevelport\n?\n>z                #wizmap\n                "
     }

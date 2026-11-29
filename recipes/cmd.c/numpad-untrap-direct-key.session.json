@@ -5,6 +5,8 @@
     {
       "seed": 272727,
       "datetime": "20310808101010",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/numpad-untrap-direct-key/.nethackrc",
       "nethackrc": "OPTIONS=name:Nia,role:Rogue,race:human,gender:female,align:chaotic,number_pad:1,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "u4"
     }

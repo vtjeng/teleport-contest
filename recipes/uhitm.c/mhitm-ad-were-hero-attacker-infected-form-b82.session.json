@@ -4,6 +4,8 @@
   "segments": [{
     "seed": 8806440,
     "datetime": "20340605070809",
+    "tzOffset": 240,
+    "configfile_path": "/tmp/nhrc/recipes/uhitm.c/mhitm-ad-were-hero-attacker-infected-form-b82/.nethackrc",
     "nethackrc": "OPTIONS=name:B82LycanHero,role:Wizard,race:orc,gender:male,align:chaotic,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,pettype:none,!acoustics\n",
     "moves": " \u0017blessed homemade tin of human wererat meat\nen  y #polyself\nwererat\n #wizgenesis\nhostile newt\nh"
   }]

@@ -5,6 +5,8 @@
     {
       "seed": 7720479,
       "datetime": "20261111083000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/read.c/confused-read-hallucinating-grayswandir/.nethackrc",
       "nethackrc": "OPTIONS=name:Grayread,role:Samurai,race:human,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!acoustics,!tips,!debug_mongen,pettype:none\n",
       "moves": " \u0017cursed potion of hallucination\nqf \u0017Grayswandir\nwg \u0017uncursed potion of confusion\nqh \u0017uncursed scroll of identify\nri     "
     }

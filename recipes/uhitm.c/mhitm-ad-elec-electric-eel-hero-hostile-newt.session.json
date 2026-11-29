@@ -5,6 +5,8 @@
     {
       "seed": 12473853,
       "datetime": "20440214120500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/mhitm-ad-elec-electric-eel-hero-hostile-newt/.nethackrc",
       "nethackrc": "OPTIONS=name:ShockHero,role:Wizard,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!safe_wait\n",
       "moves": " #polyself\nelectric eel\n               #wizgenesis\nhostile newt\nkk"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 840230,
       "datetime": "20541022082500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/steed.c/saddle-effective-dexterity/.nethackrc",
       "nethackrc": "OPTIONS=name:SaddleAttrs,role:Knight,race:human,gender:male,align:lawful,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!acoustics,!debug_mongen\n",
       "moves": ".Tf\u0017blessed +20 gauntlets of dexterity\nWi.\u0017cursed saddle\n \u0007tame pony\najk "
     }

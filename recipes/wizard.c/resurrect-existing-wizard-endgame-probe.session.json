@@ -4,6 +4,8 @@
     {
       "seed": 58304273,
       "datetime": "20450717123456",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wizard.c/resurrect-existing-wizard-endgame-probe/.nethackrc",
       "nethackrc": "OPTIONS=name:ResurrectionProbe,role:Healer,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!acoustics,pettype:none,playmode:debug\n",
       "moves": " #wizgenesis\nWizard of Yendor\ny\u0017Amulet of Yendor\n  wand of teleportation\n#migratemons\n -1\n.#levelchange\n20\n                     \u0016?\n>>L  "
     }

@@ -4,6 +4,8 @@
   "segments": [{
     "seed": 4846117,
     "datetime": "20271107183750",
+    "tzOffset": 300,
+    "configfile_path": "/tmp/nhrc/recipes/eat.c/tin-opener-apply-caller-blocked/.nethackrc",
     "nethackrc": "OPTIONS=name:TinOpenerTrial,role:Barbarian,race:human,gender:female,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!acoustics,!autopickup\n",
     "moves": "\u0017tin opener\n"
   }]

@@ -5,6 +5,8 @@
     {
       "seed": 8411112,
       "datetime": "20261022160000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/potion.c/polydip-chronicle-female/.nethackrc",
       "nethackrc": "OPTIONS=name:PolyDipLog,role:Wizard,race:human,gender:female,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!acoustics,!debug_mongen\n",
       "moves": " #wizwish\n2 uncursed potions of polymorph\n#dip\nam    #dip\nam    #chronicle\n    "
     }

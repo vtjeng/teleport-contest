@@ -5,6 +5,8 @@
     {
       "seed": 87120534,
       "datetime": "20450312064500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/files.c/roguesymset-before-sections-forgets-choose/.nethackrc",
       "nethackrc": "OPTIONS=name:Tamsin,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\nCHOOSE=heron\nOPTIONS=roguesymset:RogueEpyx\n[egret]\nOPTIONS=showexp\n[heron]\nOPTIONS=time\n",
       "moves": "\n s i "
     }

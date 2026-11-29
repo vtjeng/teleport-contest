@@ -5,6 +5,8 @@
     {
       "seed": 8420127,
       "datetime": "20261023170000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dog.c/worm-redraw-baby-control/.nethackrc",
       "nethackrc": "OPTIONS=name:WormCharm,role:Wizard,race:human,gender:male,align:neutral,playmode:debug,pettype:none,hilite_pet,!legacy,!tutorial,!splash_screen,!acoustics,!debug_mongen,!autopickup\n",
       "moves": " #wizgenesis\npeaceful baby long worm\n#wizcast\n>a#wizcast\neu   #wizcast\nju   #wizcast\nju   #wizcast\nju   #wizcast\nju   #wizcast\nju   "
     }

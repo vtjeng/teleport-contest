@@ -5,6 +5,8 @@
     {
       "seed": 52619,
       "datetime": "20240911203000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/repeat-after-ecmd-ok-window/.nethackrc",
       "nethackrc": "OPTIONS=name:Tomoe,role:Healer,race:human,gender:female,align:neutral\nOPTIONS=!autopickup,!legacy,!tutorial\nOPTIONS=suppress_alert:3.4.3\nOPTIONS=symset:DECgraphics\n",
       "moves": "\\\u001b\u0001\u001b\u0018\u001b\u0001\u001b+\u001b\u0001\u001bi\u001b\u0001\u001b\u0001\u001b\u001b\u0001"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 70192345,
       "datetime": "20480701093000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dokick.c/container-impact-drop-independent-a49/.nethackrc",
       "nethackrc": "OPTIONS=name:A49DropCheck,role:Wizard,race:human,gender:female,align:chaotic\nOPTIONS=playmode:debug,menustyle:traditional,!legacy,!tutorial,!splash_screen,pettype:none,!acoustics,time,!autopickup\n",
       "moves": "  #wizwish\nempty unlocked sack\n#wizwish\npotion of levitation\ndp#loot\ni!\ny nnn,lqqdp "
     }

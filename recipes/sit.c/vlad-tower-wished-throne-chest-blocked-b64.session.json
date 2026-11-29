@@ -5,6 +5,8 @@
     {
       "seed": 77921023,
       "datetime": "20260915101100",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/sit.c/vlad-tower-wished-throne-chest-blocked-b64/.nethackrc",
       "nethackrc": "OPTIONS=name:B64VladWitness,role:Rogue,race:human,gender:female,align:chaotic,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!autopickup,!acoustics\n",
       "moves": " \u0016?\n>G\u0017throne\n#sit\n 7\n "
     }

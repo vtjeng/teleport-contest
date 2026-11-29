@@ -4,6 +4,8 @@
     {
       "seed": 9233,
       "datetime": "20310314150926",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/repeat-command/.nethackrc",
       "nethackrc": "OPTIONS=name:FreshDiff,role:Healer,race:human,gender:male,align:neutral\n",
       "moves": " j\u0001",
       "comment": "Reaches cmd.c do_repeat() after a southward movement has populated CQ_REPEAT."

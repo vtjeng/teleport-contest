@@ -5,6 +5,8 @@
     {
       "seed": 2026103107,
       "datetime": "20331214101500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/read/first-taming-control/.nethackrc",
       "nethackrc": "OPTIONS=name:BacklogVerify,role:Barbarian,race:human,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": "#wizwish\nblessed scroll of taming\n#wizgenesis\npeaceful gnome\nre     "
     }

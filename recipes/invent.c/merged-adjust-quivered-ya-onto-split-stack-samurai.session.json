@@ -5,6 +5,8 @@
     {
       "seed": 8854370,
       "datetime": "20380317203000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/invent.c/merged-adjust-quivered-ya-onto-split-stack-samurai/.nethackrc",
       "nethackrc": "OPTIONS=name:Kenji,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none",
       "moves": " i\u001b#adjust\n5dq#adjust\ndq"
     }

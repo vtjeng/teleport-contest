@@ -5,6 +5,8 @@
     {
       "seed": 6629015,
       "datetime": "20390214174520",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/botl.c/gold-rndencode-update-all-clears-ac-rise/.nethackrc",
       "nethackrc": "OPTIONS=name:Brynja,role:Valkyrie,race:dwarf,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,time,statushilites:4,showexp\nOPTIONS=hilite_status:armor-class/down/green/up/red\nOPTIONS=hilite_status:time/changed/yellow\nOPTIONS=hilite_status:strength/up/cyan\n",
       "moves": "s5s.."
     }

@@ -5,6 +5,8 @@
     {
       "seed": 94270532,
       "datetime": "20420808101113",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/potion.c/gain-ability-cursed-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:B32Cursed,role:Wizard,race:human,gender:female,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none\n",
       "moves": " \u0017cursed potion of gain ability\nqn"
     }

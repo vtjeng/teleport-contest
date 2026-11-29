@@ -5,6 +5,8 @@
     {
       "seed": 14629033,
       "datetime": "20650716132800",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wizcmds.c/wizard-kill-bound/.nethackrc",
       "nethackrc": "OPTIONS=name:Killbound,role:Samurai,race:human,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!acoustics,!tips,!verbose,!debug_mongen,pettype:none\nBINDINGS=V:wizkill\n",
       "moves": " 3V .n\n #wizkill\nl. "
     }

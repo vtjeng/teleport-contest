@@ -5,6 +5,8 @@
     {
       "seed": 123061103,
       "datetime": "21120305123400",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/mkroom.c/mkundead-book-floor-revive.recipe/.nethackrc",
       "nethackrc": "OPTIONS=name:FloorRevive,role:Samurai,race:human,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": " mO>q\n\u0017newt corpse\ndfl\u0017cursed Book of the Dead\nrg          "
     }

@@ -4,6 +4,8 @@
     {
       "seed": 73518641,
       "datetime": "20591107064328",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/apply.c/flip-coin-hallucination-blind-glib-drop-c55/.nethackrc",
       "nethackrc": "OPTIONS=name:CoinDropC55,role:Wizard,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen\n",
       "moves": " \u001737 gold pieces\n#wizintrinsic\n20h20i20l\n  a*$ "
     }

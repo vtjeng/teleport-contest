@@ -5,6 +5,8 @@
     {
       "seed": 17532013,
       "datetime": "20531120122534",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/do.c/drop-pool-heavy-ball-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:PoolProbe,role:Wizard,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": ".#polyself\nair elemental\n          \u0017uncursed heavy iron ball\nl\u0017pool\ndo."
     }

@@ -4,6 +4,8 @@
     {
       "seed": 9175223,
       "datetime": "20350406124530",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dig.c/archeologist-pickaxe-down-pit-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:DigPit,role:Archeologist,race:human,gender:male,align:neutral,!legacy,!tutorial,!splash_screen\n",
       "moves": "ae  >......"
     }

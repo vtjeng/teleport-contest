@@ -4,6 +4,8 @@
     {
       "seed": 920051,
       "datetime": "20260910101500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mklev.c/shop-repair-bones-entry-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:VaultSearchA,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug\n",
       "moves": " "
     }

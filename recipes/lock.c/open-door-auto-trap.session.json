@@ -5,6 +5,8 @@
     {
       "seed": 15229011,
       "datetime": "20700111111213",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/lock.c/open-door-auto-trap/.nethackrc",
       "nethackrc": "OPTIONS=name:Door152,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen,time\nOPTIONS=autounlock:none\n",
       "moves": "j\u0017wall\n\u0017trapped closed door\nkj.."
     }

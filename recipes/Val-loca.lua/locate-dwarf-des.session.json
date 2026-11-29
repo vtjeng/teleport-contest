@@ -5,6 +5,8 @@
     {
       "seed": 19636129,
       "datetime": "20531009141523",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/Val-loca.lua/locate-dwarf-des/.nethackrc",
       "nethackrc": "OPTIONS=name:IceLocate,role:Valkyrie,race:dwarf,gender:female,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "   #wizintrinsic\n100i\n   #wizloaddes\nVal-loca.lua\n                #wizmap\n                "
     }

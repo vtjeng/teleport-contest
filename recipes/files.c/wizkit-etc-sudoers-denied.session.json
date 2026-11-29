@@ -5,6 +5,8 @@
     {
       "seed": 61120421,
       "datetime": "20330215091500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/files.c/wizkit-etc-sudoers-denied/.nethackrc",
       "nethackrc": "OPTIONS=name:Sudokit,role:Knight,race:human,gender:male,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\nWIZKIT=/etc/sudoers\n",
       "moves": "    i  "
     }

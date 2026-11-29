@@ -4,6 +4,8 @@
   {
    "seed": 52906174,
    "datetime": "20531207183000",
+   "tzOffset": 300,
+   "configfile_path": "/tmp/nhrc/recipes/pray.c/gcrownu-valkyrie-vorpal-blade/.nethackrc",
    "nethackrc": "OPTIONS=name:Envoy,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!acoustics,!tips,!debug_mongen,pettype:none,!autopickup\n",
    "moves": " #levelchange\n14\n\u001b\u0017neutral altar\n\u00175 mastodon corpses\n #offer\ny #offer\ny #offer\ny n #offer\ny n #offer\ny n\u0016?\n>y \u001bk#chat\ny  y \u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001b#pray\ny n    :"
   }

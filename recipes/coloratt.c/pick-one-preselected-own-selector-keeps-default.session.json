@@ -5,12 +5,16 @@
     {
       "seed": 55120931,
       "datetime": "20470611204500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/coloratt.c/pick-one-preselected-own-selector-keeps-default/.nethackrc",
       "nethackrc": "OPTIONS=name:Tintless,role:Archeologist,race:dwarf,gender:female,align:lawful,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": " O:menu colors\nasabre\npax\u001b"
     },
     {
       "seed": 55120932,
       "datetime": "20470612071000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/coloratt.c/pick-one-preselected-own-selector-keeps-default/.nethackrc",
       "nethackrc": "OPTIONS=name:Tintless,role:Archeologist,race:dwarf,gender:female,align:lawful,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": " O:menu colors\nasabre\n:no col\n3a-x\u001b"
     }

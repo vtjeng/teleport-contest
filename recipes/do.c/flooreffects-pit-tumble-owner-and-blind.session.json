@@ -5,6 +5,8 @@
     {
       "seed": 7714093,
       "datetime": "20480311174500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/do.c/flooreffects-pit-tumble-owner-and-blind/.nethackrc",
       "nethackrc": "OPTIONS=name:Ottoline,role:Archeologist,race:dwarf,gender:female,align:lawful,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
       "moves": " hae  >   kk  dg  \u0017blindfold\n  Pi  df  "
     }

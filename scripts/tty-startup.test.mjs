@@ -28,15 +28,18 @@ function plainScreen(state) {
     return rows.join('\n');
 }
 
-// The banner as the judge's macOS recorder prints it: patchlevel.h's
-// COPYRIGHT_BANNER_A, B and D, and mdlib.c bannerc_string() with PORT_ID
-// "MacOS" and the build date recorder patch 001 pins. The judge's scorer
-// normalizes "Version" lines (frozen/ps_test_runner.mjs), so no recording
-// can catch a wrong third line; this test does.
+// The banner as the Phase II recorder prints it: patchlevel.h's
+// COPYRIGHT_BANNER_A, B and D, and mdlib.c bannerc_string() with version
+// 5.0.1-0 (patchlevel.h VERSION_MAJOR 5, PATCHLEVEL 1, EDITLEVEL 0,
+// NH_DEVEL_STATUS NH_STATUS_WIP), PORT_ID "Teleport" (recorder patch 009) and
+// the build date recorder patch 001 pins. phase2/README.md, "Reference
+// NetHack C Checkpoint", item 5, quotes the third line. The judge's scorer
+// ignores a row's text from "Version" onward, so no recording can catch a
+// wrong third line; this test does.
 const RECORDER_BANNER = [
     'NetHack, Copyright 1985-2026',
     '         By Stichting Mathematisch Centrum and M. Stephenson.',
-    '         Version 5.0.0 MacOS, built May  2 2026 12:00:00.',
+    '         Version 5.0.1-0 Teleport Work-in-progress, built May  2 2026 12:00:00.',
     '         See license for details.',
 ];
 
@@ -46,18 +49,19 @@ test('copyright_banner_line gives the recorder banner', () => {
     assert.equal(copyright_banner_line(0), '');
     assert.equal(copyright_banner_line(5), '');
     // version_id_string() shares the port name and build date.
+    // phase2/README.md, item 5, quotes this as the `V` line.
     assert.equal(getversionstring(),
-        'MacOS NetHack Version 5.0.0 - last build May  2 2026 12:00:00.');
+        'Teleport NetHack Version 5.0.1-0 Work-in-progress - last build May  2 2026 12:00:00.');
 });
 
 test('the banner reads the recorder build\'s sources', () => {
-    // patch 001 pins date.c populate_nomakedefs()'s build date, and the Linux
-    // host profile gives a Linux recorder macOS's PORT_ID.
+    // patch 001 pins date.c populate_nomakedefs()'s build date, and patch 009
+    // pins PORT_ID on every build host.
     assert.ok(readFileSync('nethack-c/patches/001-deterministic-runtime.patch', 'utf8')
         .includes(`: "${RECORDER_BUILD_DATE}");`));
-    assert.match(readFileSync('nethack-c/host-profiles/linux-macos-output.patch', 'utf8'),
-        /^\+#if defined\(__APPLE__\) \|\| defined\(__linux__\).*\n #define PORT_ID "MacOS"$/mu);
-    assert.ok(RECORDER_BANNER[2].includes(` MacOS, built ${RECORDER_BUILD_DATE}.`));
+    assert.match(readFileSync('nethack-c/patches/009-port-name.patch', 'utf8'),
+        /^\+#define PORT_ID "Teleport"$/mu);
+    assert.ok(RECORDER_BANNER[2].includes(` Teleport Work-in-progress, built ${RECORDER_BUILD_DATE}.`));
     const patchlevel = readFileSync('nethack-c/upstream/include/patchlevel.h', 'utf8');
     // COPYRIGHT_BANNER_A, B and D are string literals there.
     for (const index of [0, 1, 3])

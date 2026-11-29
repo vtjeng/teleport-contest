@@ -5,6 +5,8 @@
     {
       "seed": 61209,
       "datetime": "20310708101500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/do.c/boulder-pit-trapped-monster-killed/.nethackrc",
       "nethackrc": "OPTIONS=name:Brannoc,role:Valkyrie,race:dwarf,gender:male,align:lawful\nOPTIONS=playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": " lll\u0017rolling boulder trap\n\u0014  hh.\u0017pit\n\u0007ogre\n\u0014yy.ms ms ms ms \u0014lllllljj.\u0007jackal\n\u0014hhh. ms ms ms ms ms       "
     }

@@ -5,6 +5,8 @@
     {
       "seed": 15533013,
       "datetime": "20541107213243",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/pager.c/command-description-extended/.nethackrc",
       "nethackrc": "OPTIONS=name:Lex,role:Ranger,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": ".#whatdoes\n i      ."
     }

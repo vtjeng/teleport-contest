@@ -5,6 +5,8 @@
     {
       "seed": 8432013,
       "datetime": "20261111154500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/worn.c/armor-light-redraw-light/.nethackrc",
       "nethackrc": "OPTIONS=name:ThirteenthHalluc,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,acoustics,!autopickup,!tips\n",
       "moves": "  \u0017uncursed +0 helm of opposite alignment\n    #wizlevelport\n?\n>J     nothin"
     }

@@ -4,6 +4,8 @@
   "segments": [{
     "seed": 66402913,
     "datetime": "20250301101500",
+    "tzOffset": 300,
+    "configfile_path": "/tmp/nhrc/recipes/shk.c/hallucinated-deaf-candelabrum-refusal/.nethackrc",
     "nethackrc": "OPTIONS=name:Earless,role:Priest,race:elf,gender:male,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time",
     "moves": "\u001b#wizloaddes\nminetn-7\n #wizintrinsic\n200h200j\n  \u0017300 gold pieces\n\u0017Candelabrum of Invocation\n\u0014  HHhhhhhjjj.   d250$  $  dk  $  "
   }]

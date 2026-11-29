@@ -4,6 +4,8 @@
     {
       "seed": 33111,
       "datetime": "20330727101500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/polyself.c/potion-polymorph-fatal-system-shock/.nethackrc",
       "nethackrc": "OPTIONS=name:Quill,role:Tourist,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": " \u0017potion of polymorph\nqm  y qn"
     }

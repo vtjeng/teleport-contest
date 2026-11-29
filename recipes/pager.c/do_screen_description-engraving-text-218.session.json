@@ -5,6 +5,8 @@
     {
       "seed": 6160,
       "datetime": "20261122093000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/pager.c/do_screen_description-engraving-text-218/.nethackrc",
       "nethackrc": "OPTIONS=name:Scribe,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=playmode:debug,!autopickup,!tutorial,!legacy,suppress_alert:3.4.3,!tips,pettype:none\n",
       "moves": "kE-\nthe quick brown fox jumps over the lazy dog the quick brown fox jumps over the l\n\u001b\u001bE-y\nthe quick brown fox jumps over the lazy dog the quick brown fox jumps over the l\n\u001b\u001bE-y\nthe quick brown fox jumps over the lazy dog the quick brow\n\u001b\u001bj;k.\u001b\u001b_k.\u001b\u001b"
     }

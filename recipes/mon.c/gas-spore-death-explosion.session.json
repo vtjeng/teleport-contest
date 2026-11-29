@@ -5,6 +5,8 @@
     {
       "seed": 7770042,
       "datetime": "20261028100000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mon.c/gas-spore-death-explosion/.nethackrc",
       "nethackrc": "OPTIONS=name:Exploder,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=playmode:debug,pettype:none,!acoustics,!legacy,!tutorial,!splash_screen\n",
       "moves": "  \u0007gas spore\nkkk"
     }

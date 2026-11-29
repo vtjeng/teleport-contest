@@ -4,6 +4,8 @@
   "segments": [{
     "seed": 52816437,
     "datetime": "20250923161544",
+    "tzOffset": 240,
+    "configfile_path": "/tmp/nhrc/recipes/mon.c/angry-guards-heard-blind-fountain/.nethackrc",
     "nethackrc": "OPTIONS=name:Whistler,role:Valkyrie,race:human,gender:female,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,pettype:none\n",
     "moves": " \u0016?\n>w\u0017fountain\n\u0017blindfold\nPeqyqyqyqy y "
   }]

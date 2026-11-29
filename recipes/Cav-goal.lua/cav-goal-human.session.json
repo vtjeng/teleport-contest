@@ -5,6 +5,8 @@
     {
       "seed": 16891011,
       "datetime": "20640918142631",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/Cav-goal.lua/cav-goal-human/.nethackrc",
       "nethackrc": "OPTIONS=name:CavGoalProbe,role:Cavewoman,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": ".#wizloaddes\nCav-goal.lua\n            #wizmap\n        "
     }

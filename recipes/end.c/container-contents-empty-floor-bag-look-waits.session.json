@@ -5,6 +5,8 @@
     {
       "seed": 7305118,
       "datetime": "20390603101500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/end.c/container-contents-empty-floor-bag-look-waits/.nethackrc",
       "nethackrc": "OPTIONS=name:Sackful,role:Healer,race:gnome,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,!autopickup\n",
       "moves": "\u0017empty sack\nTDaA\n\u001b#loot\n: i"
     }

@@ -4,6 +4,8 @@
     {
       "seed": 260927236,
       "datetime": "20260927053000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/eat.c/cpostfx-wraith-pluslvl-c23/.nethackrc",
       "nethackrc": "OPTIONS=name:WraithEaterC23,role:Wizard,race:gnome,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none\n",
       "moves": " \u0017wraith corpse\nep "
     }

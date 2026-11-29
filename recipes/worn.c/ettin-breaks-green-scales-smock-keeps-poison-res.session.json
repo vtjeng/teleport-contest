@@ -5,6 +5,8 @@
     {
       "seed": 6630026,
       "datetime": "20380311090000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/worn.c/ettin-breaks-green-scales-smock-keeps-poison-res/.nethackrc",
       "nethackrc": "OPTIONS=name:Smocker,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time,!tips,monpolycontrol\n",
       "moves": "\u0017uncursed green dragon scales\n\u0017wand of polymorph\n\u0017uncursed alchemy smock\n\u0007tame djinni\nhhh\u001bdell msdgllmsmsmsmszfhettin\n "
     }

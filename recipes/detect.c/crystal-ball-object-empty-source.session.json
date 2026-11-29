@@ -5,6 +5,8 @@
     {
       "seed": 81140282,
       "datetime": "20350317121314",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/detect.c/crystal-ball-object-empty-source/.nethackrc",
       "nethackrc": "OPTIONS=name:SourceGazer,role:Wizard,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen\n",
       "moves": " \u0017blessed crystal ball\nao =  "
     }

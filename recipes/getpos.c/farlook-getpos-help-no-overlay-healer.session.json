@@ -4,6 +4,8 @@
     {
       "seed": 57913,
       "datetime": "20330119100000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/getpos.c/farlook-getpos-help-no-overlay-healer/.nethackrc",
       "nethackrc": "OPTIONS=name:Mirela,role:Healer,race:gnome,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,!menu_overlay,pettype:none\n",
       "moves": ";  ?  . "
     }

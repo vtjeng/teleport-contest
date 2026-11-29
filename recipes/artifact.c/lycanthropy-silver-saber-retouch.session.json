@@ -5,6 +5,8 @@
     {
       "seed": 50311827,
       "datetime": "20590314131500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/artifact.c/lycanthropy-silver-saber-retouch/.nethackrc",
       "nethackrc": "OPTIONS=name:Ylva,role:Valkyrie,race:human,gender:female,align:lawful,playmode:debug\nOPTIONS=!autopickup,!legacy,!tutorial,!splash_screen,!tips,pettype:none\n",
       "moves": " \u0017silver saber\n\u001bwe\u001b\u0007werewolf\nmsms  ms"
     }

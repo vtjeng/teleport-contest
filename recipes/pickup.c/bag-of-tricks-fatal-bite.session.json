@@ -5,6 +5,8 @@
     {
       "seed": 2290415,
       "datetime": "20360723201000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/pickup.c/bag-of-tricks-fatal-bite/.nethackrc",
       "nethackrc": "OPTIONS=name:Rummager,role:Tourist,race:human,gender:male,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
       "moves": "  #wizwish\nbag of tricks\ndks#loot\n   yq "
     }

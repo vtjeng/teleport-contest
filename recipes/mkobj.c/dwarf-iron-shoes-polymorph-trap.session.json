@@ -4,6 +4,8 @@
     {
       "seed": 6630031,
       "datetime": "20280928163000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mkobj.c/dwarf-iron-shoes-polymorph-trap/.nethackrc",
       "nethackrc": "OPTIONS=name:Warper,role:Priest,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!autopickup\n",
       "moves": "l\u0017polymorph trap\n\u0007hostile dwarf\nhhhms\u001bms\u001bms\u001bms\u001b"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 81726523,
       "datetime": "20350312123139",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/apply.c/tinning-iron-golem-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:TinningGolem,role:Wizard,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!acoustics,!debug_mongen,pettype:none,showexp,time\n",
       "moves": " #polyself\niron golem\n      \u0017uncursed tinning kit\n\u0017cockatrice corpse\naoy            "
     }

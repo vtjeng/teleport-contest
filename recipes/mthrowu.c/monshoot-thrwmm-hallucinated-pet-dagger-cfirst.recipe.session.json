@@ -5,6 +5,8 @@
     {
       "seed": 47000754,
       "datetime": "20571123111214",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/mthrowu.c/monshoot-thrwmm-hallucinated-pet-dagger-cfirst.recipe/.nethackrc",
       "nethackrc": "OPTIONS=name:C47ThrwmmHalluc,role:Wizard,race:human,gender=female,align=neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!debug_mongen,!acoustics,!autopickup,!safe_wait\n",
       "moves": "#wizintrinsic\nh\n #wizgenesis\ntame hobgoblin\n #wizgenesis\nsleeping hostile newt\nj....."
     }

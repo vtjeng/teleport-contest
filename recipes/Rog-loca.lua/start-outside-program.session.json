@@ -5,6 +5,8 @@
     {
       "seed": 19436161,
       "datetime": "20590810174031",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/Rog-loca.lua/start-outside-program/.nethackrc",
       "nethackrc": "OPTIONS=name:CavernNagas,role:Rogue,race:human,gender:male,align:chaotic,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "   #wizloaddes\nRog-strt.lua\n                #wizmap\n                "
     }

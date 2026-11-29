@@ -5,12 +5,16 @@
     {
       "seed": 6612004,
       "datetime": "20460708140000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/bones-gas-cloud-lists-dead-mold/.nethackrc",
       "nethackrc": "OPTIONS=name:Fumer,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
       "moves": " \u00164\n \u0017wand of death\n\u0017uncursed scroll of stinking cloud\n#wizgenesis\nbrown mold\nllkkkrf  m.#wizkill\nhhhjj.\u001bze.  y     y"
     },
     {
       "seed": 6612002,
       "datetime": "20460709090000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/bones-gas-cloud-lists-dead-mold/.nethackrc",
       "nethackrc": "OPTIONS=name:Heir,role:Samurai,race:human,gender:male,align:lawful,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
       "moves": " \u00164\ny  \u001b"
     }

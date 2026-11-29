@@ -3,6 +3,8 @@
   "segments": [{
     "seed": 7710065,
     "datetime": "20370102030409",
+    "tzOffset": 300,
+    "configfile_path": "/tmp/nhrc/recipes/uhitm.c/mhitm-ad-ston-stone-resistance-independent/.nethackrc",
     "nethackrc": "OPTIONS=name:StoneResProbe,role:Wizard,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!acoustics,!safe_wait\n",
     "moves": " #wizintrinsic\n>d\n #wizgenesis\ncockatrice\n................"
   }]

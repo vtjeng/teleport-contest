@@ -4,12 +4,16 @@
     {
       "seed": 840031,
       "datetime": "20331107082300",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/display.c/feel-location-blind-variation/.nethackrc",
       "nethackrc": "OPTIONS=name:BlindFeel,role:Healer,race:human,gender:female,align:neutral,blind,!safe_wait,pettype:none,!legacy,!tutorial,!splash_screen,!acoustics\n",
       "moves": "s"
     },
     {
       "seed": 840032,
       "datetime": "20331107082400",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/display.c/feel-location-blind-variation/.nethackrc",
       "nethackrc": "OPTIONS=name:BlindFeelValkyrie,role:Valkyrie,race:human,gender:female,align:lawful,blind,!safe_wait,pettype:none,!legacy,!tutorial,!splash_screen,!acoustics\n",
       "moves": "s"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 6620417,
       "datetime": "20270923170500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wizcmds.c/wizintrinsic-glib-int-cast-elf-ranger/.nethackrc",
       "nethackrc": "OPTIONS=name:Lirael,role:Ranger,race:elf,gender:female,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\nOPTIONS=playmode:debug\n",
       "moves": "\n#wizintrinsic\nl\n\u001b#wizintrinsic\n2147483647l\n\u001b#timeout\n\u001b"
     }

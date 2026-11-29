@@ -5,6 +5,8 @@
     {
       "seed": 92688015,
       "datetime": "20770909114000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dig.c/hole-broken-wand-three-charges/.nethackrc",
       "nethackrc": "OPTIONS=name:C130Probe,role:Caveman,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": "h\u0017uncursed wand of digging (0:3)\nafy     "
     }

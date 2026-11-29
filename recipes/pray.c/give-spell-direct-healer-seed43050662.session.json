@@ -4,6 +4,8 @@
     {
       "seed": 43050662,
       "datetime": "20540715102031",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/pray.c/give-spell-direct-healer-seed43050662/.nethackrc",
       "nethackrc": "OPTIONS=name:V43GiftDirect,role:Healer,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": " .l \u0017blessed luckstone\n\u0017neutral altar\n\u0017white unicorn corpse\n \u0017red dragon corpse\n \u0017red dragon corpse\n \u0017red dragon corpse\n \u0017red dragon corpse\n \u0017red dragon corpse\n \u0017red dragon corpse\n \u0017red dragon corpse\n #offer\ny  #offer\ny  #offer\ny  #offer\ny  #offer\ny  #offer\ny  #offer\ny  #offer\ny  #pray\ny y          "
     }

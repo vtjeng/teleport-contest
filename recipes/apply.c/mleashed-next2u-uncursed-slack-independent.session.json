@@ -4,6 +4,8 @@
     {
       "seed": 68321461,
       "datetime": "20471027140200",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/apply.c/mleashed-next2u-uncursed-slack-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:LeashSlackA2,role:Healer,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!acoustics,!safe_wait,pettype:dog,montelecontrol\n",
       "moves": "\u0017uncursed leash\namh\u0014  lll.  hhhk."
     }

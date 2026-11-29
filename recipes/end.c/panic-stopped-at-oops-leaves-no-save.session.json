@@ -5,12 +5,16 @@
     {
       "seed": 52230017,
       "datetime": "20480808220000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/end.c/panic-stopped-at-oops-leaves-no-save/.nethackrc",
       "nethackrc": "OPTIONS=name:Hildegard,role:Healer,race:gnome,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!autopickup,pettype:none\n",
       "moves": " hk#panic\nyes\n"
     },
     {
       "seed": 52230019,
       "datetime": "20480809220000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/end.c/panic-stopped-at-oops-leaves-no-save/.nethackrc",
       "nethackrc": "OPTIONS=name:Hildegard,role:Healer,race:gnome,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!autopickup,pettype:none\n",
       "moves": " jls"
     }

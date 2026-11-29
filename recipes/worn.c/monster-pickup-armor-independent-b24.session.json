@@ -4,12 +4,16 @@
     {
       "seed": 8900275,
       "datetime": "20310203040506",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/worn.c/monster-pickup-armor-independent-b24/.nethackrc",
       "nethackrc": "OPTIONS=name:Hoarder,role:Barbarian,race:human,gender:male,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics\n",
       "moves": "sssssssssssssssss"
     },
     {
       "seed": 8900275,
       "datetime": "20310203040506",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/worn.c/monster-pickup-armor-independent-b24/.nethackrc",
       "nethackrc": "OPTIONS=name:Hoarder,role:Barbarian,race:human,gender:male,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,!verbose\n",
       "moves": "ssssssssssssssssss"
     }

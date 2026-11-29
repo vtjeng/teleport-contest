@@ -5,6 +5,8 @@
     {
       "seed": 8812,
       "datetime": "20261104120000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/mhitu.c/yellow-light-blast-eyes-of-the-overworld/.nethackrc",
       "nethackrc": "OPTIONS=name:Wizard,role:Monk,race:human,gender:male,align:neutral\nOPTIONS=playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,time\n",
       "moves": " \u0017the Eyes of the Overworld\n Pk\u0007yellow light\nms ms ms ms ms "
     }

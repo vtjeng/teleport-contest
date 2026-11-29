@@ -5,6 +5,8 @@
     {
       "seed": 5517203,
       "datetime": "20520614093000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/do.c/boulder-pool-heavy-wish/.nethackrc",
       "nethackrc": "OPTIONS=name:Plunk,role:Samurai,race:human,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": "\u0017uncursed ring of levitation\nPfr \u0017pool\n\u0017boulder\n h\u0017pool\n\u0017boulder\n h\u0017moat\n\u0017boulder\n ."
     }

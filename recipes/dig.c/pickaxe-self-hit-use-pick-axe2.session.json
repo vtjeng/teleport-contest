@@ -4,6 +4,8 @@
     {
       "seed": 9362127,
       "datetime": "20380918113045",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dig.c/pickaxe-self-hit-use-pick-axe2/.nethackrc",
       "nethackrc": "OPTIONS=name:DigSelf,role:Archeologist,race:human,gender:male,align:neutral,!legacy,!tutorial,!splash_screen\n",
       "moves": "ae  ."
     }

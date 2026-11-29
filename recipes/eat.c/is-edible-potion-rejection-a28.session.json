@@ -5,6 +5,8 @@
     {
       "seed": 8422801,
       "datetime": "20381117091623",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/eat.c/is-edible-potion-rejection-a28/.nethackrc",
       "nethackrc": "OPTIONS=name:LiquidMeal,role:Wizard,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!acoustics,!autopickup,time\n",
       "moves": ".\u0017potion of fruit juice\n#polyself\ngelatinous cube\n    meo."
     }

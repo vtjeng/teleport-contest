@@ -5,12 +5,16 @@
     {
       "seed": 7744221,
       "datetime": "20380412080910",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/pickup.c/describe-decor-door-fresh/.nethackrc",
       "nethackrc": "OPTIONS=name:A15DoorA,role:Rogue,race:human,gender:female,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!acoustics,mention_decor,!autopickup\n",
       "moves": " lkl"
     },
     {
       "seed": 7744222,
       "datetime": "20390523060711",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/pickup.c/describe-decor-door-fresh/.nethackrc",
       "nethackrc": "OPTIONS=name:A15DoorB,role:Valkyrie,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!acoustics,mention_decor\n",
       "moves": "  jj"
     }

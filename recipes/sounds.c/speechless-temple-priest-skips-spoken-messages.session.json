@@ -5,6 +5,8 @@
     {
       "seed": 7731402,
       "datetime": "20381203081500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/sounds.c/speechless-temple-priest-skips-spoken-messages/.nethackrc",
       "nethackrc": "OPTIONS=name:Hild,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time,!tips,monpolycontrol\n",
       "moves": "\u0017wand of polymorph\n\u001b\u0016?\n>w\u001b\u0006\u0014_j.\u001b\u001b\u001bzel\u001b\u001bn\u001b\u001b\u001bn\u001bzelnewt\n\u001b\u001b\u0014<.\u001b\u001b#optionsfull\n>r\n50.\u001b50.\u001b"
     }

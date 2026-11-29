@@ -4,6 +4,8 @@
     {
       "seed": 350742,
       "datetime": "20360219153000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/muse.c/scroll-earth-reader-invisible-sensed/.nethackrc",
       "nethackrc": "OPTIONS=name:Tremor,role:Valkyrie,race:dwarf,gender:female,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!acoustics,!tips,pettype:none,!autopickup\n",
       "moves": " #levelchange\n14\n\u001b\u0017helm of telepathy\nWe\u0017wand of make invisible\n\u0017scroll of earth\ndg\u0007soldier\nzfkhhmsmsmsms  : \u001b"
     }

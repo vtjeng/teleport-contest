@@ -5,6 +5,8 @@
     {
       "seed": 9184221,
       "datetime": "20360714132900",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/mhitm-ad-stck-hero-to-monster-large-mimic-forcefight-b99/.nethackrc",
       "nethackrc": "OPTIONS=name:B99LargeMimic,role:Wizard,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!acoustics,!safe_wait\n",
       "moves": "#wizgenesis\nhostile newt\n#polyself\nlarge mimic\n  Fk"
     }

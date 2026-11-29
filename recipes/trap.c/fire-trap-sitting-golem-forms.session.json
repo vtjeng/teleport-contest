@@ -5,6 +5,8 @@
     {
       "seed": 3381054,
       "datetime": "20360119120700",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/fire-trap-sitting-golem-forms/.nethackrc",
       "nethackrc": "OPTIONS=name:Kindling,role:Priest,race:human,gender:female,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "\u001b\u001b#polyself\npaper golem\n\u001b\u001bj#wizwish\nfire trap\n\u001b#sit\n\u001b\u001b\u001b#polyself\nstraw golem\n\u001b\u001b#sit\n\u001b\u001b\u001b#sit\n\u001b\u001b\u001b#polyself\nwood golem\n\u001b\u001b#sit\n\u001b\u001b\u001b#polyself\nleather golem\n\u001b\u001b#sit\n\u001b\u001b\u001b"
     }

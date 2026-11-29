@@ -5,6 +5,8 @@
     {
       "seed": 9632081,
       "datetime": "20350111223344",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/makemon.c/minotaur-genesis-variation/.nethackrc",
       "nethackrc": "OPTIONS=name:MinotaurVariant,role:Valkyrie,race:dwarf,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug\nOPTIONS=pettype:none,!acoustics,rest_on_space,!safe_wait,!autopickup\n",
       "moves": " \u0007minotaur\n"
     }

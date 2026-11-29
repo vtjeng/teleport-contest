@@ -5,6 +5,8 @@
     {
       "seed": 6630022,
       "datetime": "20380311090000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/dig.c/rot-corpse-wielded-by-djinni/.nethackrc",
       "nethackrc": "OPTIONS=name:Rotter,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time,!tips\n",
       "moves": "\u0017leather gloves\nWe\u0017cockatrice corpse\n\u0007tame djinni\ndfhhh\u001b20s       20s20s 20s  20s 20s  20s20s20s20s20s20s20s20s 20s 20s  20s 20s  20s20s 20s20s20s  20s 20s 20s20s 20s 20s20s20s20s20s    "
     }

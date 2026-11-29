@@ -5,36 +5,48 @@
     {
       "seed": 61170023,
       "datetime": "20410317083000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/topten.c/persmax-per-uid-role-across-segments/.nethackrc",
       "nethackrc": "OPTIONS=name:Ottoline,role:Archeologist,race:dwarf,gender:female,align:lawful,!legacy,!tutorial,!autopickup,pettype:none\nOPTIONS=disclose:-i -a -v -g -c -o\n",
       "moves": " jae  >ae>    ae>ae>    ae>ae>    ae>ae>    #quit\ny "
     },
     {
       "seed": 61170043,
       "datetime": "20410318093000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/topten.c/persmax-per-uid-role-across-segments/.nethackrc",
       "nethackrc": "OPTIONS=name:Barnaby,role:Archeologist,race:dwarf,gender:male,align:lawful,!legacy,!tutorial,!autopickup,pettype:none\nOPTIONS=disclose:-i -a -v -g -c -o\n",
       "moves": " jae  >ae>    ae>ae>    ae>ae>    ae>ae>    #quit\ny "
     },
     {
       "seed": 61170031,
       "datetime": "20410319103000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/topten.c/persmax-per-uid-role-across-segments/.nethackrc",
       "nethackrc": "OPTIONS=name:Cordelia,role:Archeologist,race:dwarf,gender:female,align:lawful,!legacy,!tutorial,!autopickup,pettype:none\nOPTIONS=disclose:-i -a -v -g -c -o\n",
       "moves": " jae  >ae>    ae>ae>    #quit\ny "
     },
     {
       "seed": 61170047,
       "datetime": "20410320113000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/topten.c/persmax-per-uid-role-across-segments/.nethackrc",
       "nethackrc": "OPTIONS=name:Dorian,role:Archeologist,race:dwarf,gender:male,align:lawful,!legacy,!tutorial,!autopickup,pettype:none\nOPTIONS=disclose:-i -a -v -g -c -o\n",
       "moves": " jae  >ae>    #quit\ny "
     },
     {
       "seed": 61170097,
       "datetime": "20410321123000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/topten.c/persmax-per-uid-role-across-segments/.nethackrc",
       "nethackrc": "OPTIONS=name:Eulalia,role:Archeologist,race:dwarf,gender:female,align:lawful,!legacy,!tutorial,!autopickup,pettype:none\nOPTIONS=disclose:-i -a -v -g -c -o\n",
       "moves": " jae  >ae>    ae>ae>    ae>ae>    ae>ae>    ae>ae>    #quit\ny "
     },
     {
       "seed": 61170101,
       "datetime": "20410322133000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/topten.c/persmax-per-uid-role-across-segments/.nethackrc",
       "nethackrc": "OPTIONS=name:Fennimore,role:Valkyrie,race:human,gender:male,align:neutral,!legacy,!tutorial,!autopickup,pettype:none\nOPTIONS=disclose:-i -a -v -g -c -o\nOPTIONS=scores:2 top/1 around/own\n",
       "moves": " #quit\ny "
     }

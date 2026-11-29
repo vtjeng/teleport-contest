@@ -5,6 +5,8 @@
     {
       "seed": 840261,
       "datetime": "20541022093500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/zap.c/cold-underwater-redraw/.nethackrc",
       "nethackrc": "OPTIONS=name:ColdSurface,role:Wizard,race:human,gender:male,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,!acoustics,!tips\n",
       "moves": ".\u0017amulet of magical breathing\n    Po    \u0017wand of cold\n    \u0017ring of cold resistance\n    Pql    \u0017pool\n    lmh          zp>    "
     }

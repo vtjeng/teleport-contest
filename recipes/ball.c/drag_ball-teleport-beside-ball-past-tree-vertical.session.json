@@ -5,6 +5,8 @@
     {
       "seed": 7400105,
       "datetime": "20410702093000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/ball.c/drag_ball-teleport-beside-ball-past-tree-vertical/.nethackrc",
       "nethackrc": "OPTIONS=name:Ugo,role:Caveman,race:dwarf,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time,!tips",
       "moves": "\u0017uncursed scroll of punishment\n\u0017tree\njrf jj\u0014 kkkk.  "
     }

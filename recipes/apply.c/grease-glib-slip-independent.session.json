@@ -5,6 +5,8 @@
     {
       "seed": 12427033,
       "datetime": "20940820131000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/apply.c/grease-glib-slip-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:GreaseSlip,role:Wizard,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": "\u0017uncursed can of grease (9)\nam- am.."
     }

@@ -5,6 +5,8 @@
     {
       "seed": 8420148,
       "datetime": "20261023220000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/sp_lev.c/authored-wall-control/.nethackrc",
       "nethackrc": "OPTIONS=name:PhaseTower,role:Healer,race:human,gender:male,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!acoustics,!debug_mongen,!autopickup,!tips\n",
       "moves": " #polyself\nxorn\n    #wizloaddes\ntower1.lua\n    k   "
     }

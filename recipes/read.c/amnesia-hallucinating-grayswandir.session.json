@@ -5,6 +5,8 @@
     {
       "seed": 7720463,
       "datetime": "20261110201500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/read.c/amnesia-hallucinating-grayswandir/.nethackrc",
       "nethackrc": "OPTIONS=name:Graymind,role:Valkyrie,race:dwarf,gender:female,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!acoustics,!tips,!debug_mongen,pettype:none\n",
       "moves": " \u0017potion of hallucination\nqe \u0017Grayswandir\nwf \u0017uncursed scroll of amnesia\nrg    "
     }

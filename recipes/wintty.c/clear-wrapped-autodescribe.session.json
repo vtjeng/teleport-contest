@@ -5,6 +5,8 @@
     {
       "seed": 61193027,
       "datetime": "20500820142208",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wintty.c/clear-wrapped-autodescribe/.nethackrc",
       "nethackrc": "OPTIONS=name:Wrapper,role:Knight,race:human,gender:female,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,!autopickup,autodescribe\nOPTIONS=horsename:Bartholomew Longshanks of the Northern Downs\nMSGTYPE=hide \"already here\"\n",
       "moves": " #ride\nyy_  @.\u0007\u001bs"
     }

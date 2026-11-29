@@ -5,6 +5,8 @@
     {
       "seed": 52390417,
       "datetime": "20940922211500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/do.c/revive-corpse-backpack-asleep/.nethackrc",
       "nethackrc": "OPTIONS=name:Napper,role:Samurai,race:human,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": "#wizwish\nuncursed troll corpse\n#wizwish\n2 uncursed potions of sleeping\nqg   "
     }

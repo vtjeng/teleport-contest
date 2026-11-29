@@ -5,12 +5,16 @@
     {
       "seed": 6200285,
       "datetime": "20310203040506",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/monster-magic-trap/.nethackrc",
       "nethackrc": "OPTIONS=name:TrapMage,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,time\n",
       "moves": "sss"
     },
     {
       "seed": 6207530,
       "datetime": "20310203040506",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/monster-magic-trap/.nethackrc",
       "nethackrc": "OPTIONS=name:TrapMage,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,time\n",
       "moves": "ssss"
     }

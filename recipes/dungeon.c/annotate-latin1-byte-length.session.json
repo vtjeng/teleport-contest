@@ -5,6 +5,8 @@
     {
       "seed": 27183149,
       "datetime": "20570710084512",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dungeon.c/annotate-latin1-byte-length/.nethackrc",
       "nethackrc": "OPTIONS=name:Ada,role:Tourist,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics,!tips\n",
       "moves": "#annotate\nÃ©Ã©Ã©Ã©Ã©Ã©Ã©Ã©Ã©Ã©Ã©Ã©Ã©Ã©Ã©Ã©Ã©Ã©Ã©Ã©\n#annotate\n\u001b#stats\n    "
     }

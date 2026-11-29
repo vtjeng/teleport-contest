@@ -4,6 +4,8 @@
     {
       "seed": 18534002,
       "datetime": "20381010124532",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wizcmds.c/wizard-panic-typed-default-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:PanicProbe,role:Samurai,race:human,gender:female,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!acoustics,!tips,!verbose,!debug_mongen,pettype:none\n",
       "moves": ".#panic\n\n",
       "comment": "Independent C-first wizard panic confirmation. Fixed role/options/answer and seed declared before recording or JS comparison. Negative answers preserve the game and source ECMD_OK/no-time result."

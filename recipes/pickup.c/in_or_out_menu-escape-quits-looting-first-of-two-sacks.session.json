@@ -5,6 +5,8 @@
     {
       "seed": 4417096,
       "datetime": "20350118163045",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/pickup.c/in_or_out_menu-escape-quits-looting-first-of-two-sacks/.nethackrc",
       "nethackrc": "OPTIONS=name:Bryn,role:Archeologist,race:dwarf,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,playmode:debug,!autopickup\n",
       "moves": "\r\u0017sack\ndi\u0017sack\ndj#loot\nab\n\u001b"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 8822514,
       "datetime": "20321013161718",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/read.c/destroy-armor-confused-valkyrie-c40/.nethackrc",
       "nethackrc": "OPTIONS=name:Shield,role:Valkyrie,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,playmode:debug\n",
       "moves": " \u0017potion of confusion\n\u0017uncursed scroll of destroy armor\nqe rf  "
     }

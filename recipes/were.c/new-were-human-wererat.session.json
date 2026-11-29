@@ -4,6 +4,8 @@
     {
       "seed": 7710052,
       "datetime": "20270318143000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/were.c/new-were-human-wererat/.nethackrc",
       "nethackrc": "OPTIONS=name:WereProbe,role:Wizard,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,pettype:none,!acoustics\n",
       "moves": ".\u0007human wererat\nm."
     }

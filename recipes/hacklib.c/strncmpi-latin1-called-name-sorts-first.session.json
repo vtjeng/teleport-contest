@@ -5,6 +5,8 @@
     {
       "seed": 7710342,
       "datetime": "20590521081530",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/hacklib.c/strncmpi-latin1-called-name-sorts-first/.nethackrc",
       "nethackrc": "OPTIONS=sortdiscoveries:a\nOPTIONS=role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "\u0017scroll of light\n\u0017scroll of gold detection\n#name\noféa\n#name\nogb\n\\  "
     }

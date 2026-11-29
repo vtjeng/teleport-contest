@@ -4,6 +4,8 @@
     {
       "seed": 53092832,
       "datetime": "20310928111932",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/spell.c/confuse-monster-wizcast-c35-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:C35Spell,role:Priest,race:human,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none\n",
       "moves": " #wizcast\nl"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 8822515,
       "datetime": "20321014171819",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/read.c/destroy-armor-blessed-cursed-slot-valkyrie-c40/.nethackrc",
       "nethackrc": "OPTIONS=name:ShieldProbe,role:Valkyrie,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,playmode:debug\n",
       "moves": " \u0017cursed scroll of enchant armor\nrf \u0017blessed scroll of destroy armor\nrg  "
     }

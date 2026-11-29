@@ -5,6 +5,8 @@
     {
       "seed": 18935012,
       "datetime": "20561015122334",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/pager.c/showtrap-web-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:Trapweb,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": " h\u0017web\n\u0006^. ^> l#therecmdmenu\nha."
     }

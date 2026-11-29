@@ -5,6 +5,8 @@
     {
       "seed": 60210331,
       "datetime": "20411011121823",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/engrave.c/disturb-grave-engrave-wand-variation-c60-same-room/.nethackrc",
       "nethackrc": "OPTIONS=name:GraveWriterC60,role:Wizard,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen\n",
       "moves": " l\u0017grave\n\u0017uncursed wand of fire\nEp x\n"
     }

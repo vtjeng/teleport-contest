@@ -4,6 +4,8 @@
     {
       "seed": 640219,
       "datetime": "20310522184500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/getline.c/menu-search-wrapped-answer-no-match/.nethackrc",
       "nethackrc": "OPTIONS=name:Brynja,role:Valkyrie,race:human,gender:female,align:neutral,pettype:none\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips,!autopickup\n",
       "moves": "  D:qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq\n\u001bi\u001b"
     }

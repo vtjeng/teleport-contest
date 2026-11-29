@@ -4,6 +4,8 @@
     {
       "seed": 55210042,
       "datetime": "20260926221600",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/potion.c/fix-petrification-acid-blessed-c21/.nethackrc",
       "nethackrc": "OPTIONS=name:AcidCure,role:Wizard,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none\n",
       "moves": " #wizintrinsic\nb\n \u0017blessed potion of acid\nqn "
     }

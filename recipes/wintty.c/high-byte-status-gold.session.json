@@ -4,6 +4,8 @@
     {
       "seed": 318877,
       "datetime": "20290702151420",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wintty.c/high-byte-status-gold/.nethackrc",
       "nethackrc": "OPTIONS=name:Tamsin,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,playmode:debug,suppress_alert:3.4.3,!autopickup,time\nSYMBOLS=S_coin:\\xa4\n",
       "moves": "  ss\u00163\nss"
     }

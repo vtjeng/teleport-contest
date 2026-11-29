@@ -5,6 +5,8 @@
     {
       "seed": 90315524,
       "datetime": "20330607081530",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/glyph-live-invalid/.nethackrc",
       "nethackrc": "OPTIONS=name:Ewan,role:Healer,race:gnome,gender:male,align:neutral,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": " #optionsfull\n:glyph\n\nhbhj/255-0-0\nll"
     }

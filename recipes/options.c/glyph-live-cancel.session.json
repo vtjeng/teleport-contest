@@ -5,6 +5,8 @@
     {
       "seed": 17446081,
       "datetime": "20550130225904",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/glyph-live-cancel/.nethackrc",
       "nethackrc": "OPTIONS=name:Ragna,role:Barbarian,race:orc,gender:female,align:chaotic,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": " #optionsfull\n:glyph\n\n\u001bll"
     }

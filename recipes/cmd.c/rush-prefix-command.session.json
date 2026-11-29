@@ -4,6 +4,8 @@
     {
       "seed": 9173,
       "datetime": "20310314150926",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/rush-prefix-command/.nethackrc",
       "nethackrc": "OPTIONS=name:FreshDiff,role:Healer,race:human,gender:male,align:neutral\n",
       "moves": " gj",
       "comment": "Dismisses startup output, then reaches cmd.c do_rush() through the g prefix and a southward movement."

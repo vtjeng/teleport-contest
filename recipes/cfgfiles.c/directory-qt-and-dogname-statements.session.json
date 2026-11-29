@@ -5,6 +5,8 @@
     {
       "seed": 6203871,
       "datetime": "20270722154010",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/cfgfiles.c/directory-qt-and-dogname-statements/.nethackrc",
       "nethackrc": "OPTIONS=name:Ferro,role:Ranger,race:elf,gender:male,align:chaotic,pettype:dog,!legacy,!tutorial,!splash_screen,!autopickup,!tips\nHACK=/srv/games\nLEVE=/srv/games/lv\nSAVE=/srv/s\nBONES=/srv/b\nDATA=/srv/d\nSCOR=/srv/sc\nLOCK=/srv/l\nCONF=/srv/c\nTROU=/srv/t\nQT_TILEWIDTH=24\nQT_TILEHEIGHT=24\nQT_FONTSIZE=10\nQT_COMPACT=0\nDOGNAME=Pip of Lantern Hill\n",
       "moves": "\n;m.s"
     }

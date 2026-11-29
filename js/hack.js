@@ -2,6 +2,7 @@
 // C refs: hack.c pooleffects() and spoteffects(), plus the selected return
 // helpers named at their definitions below.
 
+import { extension_hook, extension_level_id, has_extension_listeners } from './extensions.js';
 import { zero_dig_info } from './context.js';
 import { rm_doormask } from './game.js';
 import {
@@ -4259,9 +4260,14 @@ async function domove_core(state = game) {
     // C ref: domove_core():2843-2849. The closed-door arm inside test_move()
     // sets context.door_opened when the pull succeeded, and that suppresses
     // the no-time refusal here even though the hero has not moved.
+        // phase2/extensions/API.md, `hero_bump` and `hero_step`.
+        const extensionMove = { from: { x: u.ux, y: u.uy }, to: { x: newx, y: newy },
+            level: extension_level_id(u.uz, state) };
         if (!await test_move(u.ux, u.uy, u.dx, u.dy, DO_MOVE, state, {
         message: ttyPline,
         })) {
+            if (has_extension_listeners('hero_bump', state))
+                await extension_hook('hero_bump', extensionMove, state);
             if (!state.context.door_opened) {
                 state.context.move = 0;
                 nomul(0, state);
@@ -4276,6 +4282,22 @@ async function domove_core(state = game) {
             && !IS_OBSTRUCTED(movedDestination?.typ)
             && movedDestination?.typ !== IRONBARS)
             requireSimpleHeroDestination(newx, newy, state, true);
+
+        // A listener's false refuses the step with no time spent; one that
+        // moved the hero ends the step, whose turn counts.
+        if (has_extension_listeners('hero_step', state)) {
+            const allowed = await extension_hook('hero_step', extensionMove, state);
+            if (allowed === false) {
+                state.context.move = 0;
+                nomul(0, state);
+                state.domoveAttempting = 0;
+                return;
+            }
+            if (u.ux !== extensionMove.from.x || u.uy !== extensionMove.from.y) {
+                state.domoveAttempting = 0;
+                return;
+            }
+        }
 
         if (await swim_move_danger(newx, newy, state)) {
             state.context.move = 0;

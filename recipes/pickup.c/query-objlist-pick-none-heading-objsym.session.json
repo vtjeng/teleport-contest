@@ -5,6 +5,8 @@
     {
       "seed": 7730126,
       "datetime": "20261114101500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/pickup.c/query-objlist-pick-none-heading-objsym/.nethackrc",
       "nethackrc": "OPTIONS=name:Probe,role:Samurai,race:human,gender:female,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,menu_objsyms\n",
       "moves": "\u0017wand of probing\n\u0017ice box\nzf>\u001b Da\n\u001b"
     }

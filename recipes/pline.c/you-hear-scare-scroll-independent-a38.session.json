@@ -5,6 +5,8 @@
     {
       "seed": 33072112,
       "datetime": "20510618124531",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/pline.c/you-hear-scare-scroll-independent-a38/.nethackrc",
       "nethackrc": "OPTIONS=name:A38Hear,role:Wizard,race:human,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,acoustics\n",
       "moves": " \u0017cursed scroll of scare monster\n ro "
     }

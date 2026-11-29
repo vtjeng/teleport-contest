@@ -5,6 +5,8 @@
     {
       "seed": 6620913,
       "datetime": "20261114104500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/allmain.c/regen-hp-guard-eel-out-of-water/.nethackrc",
       "nethackrc": "OPTIONS=name:Eel,role:Healer,race:gnome,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "#polyself\ngiant eel\n\u001b20s"
     }

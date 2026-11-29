@@ -4,6 +4,8 @@
     {
       "seed": 40913,
       "datetime": "20310418142300",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dungeon.c/levtele-name-unplaced-fort-ludios/.nethackrc",
       "nethackrc": "OPTIONS=name:Branch,role:Wizard,race:gnome,gender:female,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
       "moves": "\u0016fort ludios\n\u001b:\u001b\u000f\u001b\u001b"
     }

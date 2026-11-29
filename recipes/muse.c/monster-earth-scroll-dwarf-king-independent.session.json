@@ -4,6 +4,8 @@
     {
       "seed": 83724109,
       "datetime": "20320309074500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/muse.c/monster-earth-scroll-dwarf-king-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:Rockfall,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": " #wizgenesis\ndwarf king\n \u0017scroll of earth\ndo hlljjkkhhjjllkkhhjj"
     }

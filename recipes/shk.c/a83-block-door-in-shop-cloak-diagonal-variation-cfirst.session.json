@@ -4,6 +4,8 @@
     {
       "seed": 8510304,
       "datetime": "20350108141618",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/shk.c/a83-block-door-in-shop-cloak-diagonal-variation-cfirst/.nethackrc",
       "nethackrc": "OPTIONS=name:A83DoorGateCloak,role:Healer,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug,!autopickup,!debug_mongen\n",
       "moves": "  \u00165\n \u0014  lllllllllllllllllllllllllllllllllllllllllllllllllllllllkk. l, #wizwish\nwall\n#wizwish\nbroken door\nu, b"
     }

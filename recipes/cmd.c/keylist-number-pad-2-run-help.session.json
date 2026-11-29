@@ -5,6 +5,8 @@
     {
       "seed": 5520417,
       "datetime": "20670803064522",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/keylist-number-pad-2-run-help/.nethackrc",
       "nethackrc": "OPTIONS=name:Fizzwick,role:Wizard,race:gnome,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,number_pad:2\n",
       "moves": "   ?j                    \u001b"
     }

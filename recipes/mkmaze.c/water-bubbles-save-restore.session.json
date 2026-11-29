@@ -5,12 +5,16 @@
     {
       "seed": 55671,
       "datetime": "20300810123000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mkmaze.c/water-bubbles-save-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:Planar,role:Samurai,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,playmode:debug\nOPTIONS=!autopickup\n",
       "moves": "\u0016?\r>>K      \u001b ssSy"
     },
     {
       "seed": 55672,
       "datetime": "20300810133000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mkmaze.c/water-bubbles-save-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:Planar,role:Samurai,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,playmode:debug\nOPTIONS=!autopickup\n",
       "moves": "  nssss"
     }

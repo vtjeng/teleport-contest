@@ -4,6 +4,8 @@
     {
       "seed": 660132,
       "datetime": "20231111222324",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/display.c/rogue-level-no-colour-roguesymset-unknown-showrace/.nethackrc",
       "nethackrc": "OPTIONS=name:Thiel,role:Ranger,race:elf,gender:female,align:chaotic\nOPTIONS=playmode:debug,!legacy,!tutorial,!autopickup,color,showrace\nOPTIONS=roguesymset:nosuchset\n",
       "moves": "\r\u001617\n\u0006sjl:s"
     }

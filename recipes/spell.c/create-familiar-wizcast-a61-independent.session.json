@@ -4,6 +4,8 @@
     {
       "seed": 61193001,
       "datetime": "20420930121400",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/spell.c/create-familiar-wizcast-a61-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:A61FamSpell,role:Wizard,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none\n",
       "moves": " #wizcast\n>o"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 8817403,
       "datetime": "20380922184500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/end.c/really-done-body-rises-no-bones/.nethackrc",
       "nethackrc": "OPTIONS=name:Graveling,role:Archeologist,race:dwarf,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,!bones\n",
       "moves": "\u0007ettin mummy\nms ms ms  ynnnn   "
     }

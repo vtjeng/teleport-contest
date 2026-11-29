@@ -5,6 +5,8 @@
     {
       "seed": 8729303,
       "datetime": "20420707091200",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/spell.c/detect-food-wizcast-c29-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:C29Spell,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,playmode:debug\n",
       "moves": " \u0017food ration\ndph#wizcast\nr."
     }

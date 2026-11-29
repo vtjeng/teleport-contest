@@ -5,6 +5,8 @@
     {
       "seed": 49007216,
       "datetime": "20420315091500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mon.c/keystone-kop-wizard-kill-runtime/.nethackrc",
       "nethackrc": "OPTIONS=name:KopCfirst,role:Wizard,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!acoustics,!tips,!verbose,!debug_mongen,pettype:none\nBINDINGS=V:wizkill\n",
       "moves": " \u0007hostile Keystone Kop\n m#wizkill\nm.\u001b "
     }

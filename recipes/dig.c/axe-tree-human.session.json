@@ -5,6 +5,8 @@
     {
       "seed": 14128011,
       "datetime": "20520708131415",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dig.c/axe-tree-human/.nethackrc",
       "nethackrc": "OPTIONS=name:Axehuman,role:Barbarian,race:human,gender:female,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug\nOPTIONS=pettype:none,!acoustics,!autopickup\n",
       "moves": " \u0017uncursed +90 axe\nwe \u0017tree\nlaeh h\u0017tree\nlaeh h\u0017tree\nlaeh "
     }

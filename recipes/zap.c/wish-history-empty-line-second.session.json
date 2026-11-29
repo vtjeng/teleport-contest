@@ -4,6 +4,8 @@
   "segments": [{
     "seed": 90317265,
     "datetime": "20231105064208",
+    "tzOffset": 300,
+    "configfile_path": "/tmp/nhrc/recipes/zap.c/wish-history-empty-line-second/.nethackrc",
     "nethackrc": "OPTIONS=name:Blankwish,role:Healer,race:gnome,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,pettype:none\n",
     "moves": " \u0017dagger\n\u0017\nm\u0017\u001b\u0017   \n\u0017elven dagger\nm\u0017bi"
   }]

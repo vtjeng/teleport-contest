@@ -5,6 +5,8 @@
     {
       "seed": 7301027,
       "datetime": "20290619141500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/fountain.c/dip-uncurses-carried-luckstone/.nethackrc",
       "nethackrc": "OPTIONS=name:Dipper,role:Valkyrie,race:dwarf,gender:female,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "\u0017cursed luckstone\n\u0017fountain\n#dip\ney\u0018      "
     }

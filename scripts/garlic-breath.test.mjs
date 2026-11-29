@@ -78,8 +78,8 @@ const RECIPE = {
 // same way diff-fresh.mjs itself runs its JS replay.
 function compareAgainstFixture(fixtureName) {
     const fixturePath = join(SCRIPT_DIR, fixtureName);
-    // createScoringWorkspace copies js/ and frozen/ into a temp directory,
-    // overlaying the three frozen scorer files. The session files argument is
+    // createScoringWorkspace copies js/ and frozen/ into a temp directory.
+    // The session files argument is
     // empty because the worker reads the recording from fixturePath directly.
     const scoringRoot = createScoringWorkspace(SCRIPT_DIR, []);
     try {

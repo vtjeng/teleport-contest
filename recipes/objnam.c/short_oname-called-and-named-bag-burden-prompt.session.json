@@ -5,6 +5,8 @@
     {
       "seed": 6610453,
       "datetime": "20370318081200",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/objnam.c/short_oname-called-and-named-bag-burden-prompt/.nethackrc",
       "nethackrc": "OPTIONS=name:Porter,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time,pickup_burden:unencumbered\n",
       "moves": " \u0017bag of holding\nCoethe satchel my grandmother sewed from old sailcloth and kept by the hearth\nCieBottomless Wonder of the Northern Fjords and Glaciers Beyond\n\u0017heavy iron ball\nde \u001735 rocks\n,n"
     }

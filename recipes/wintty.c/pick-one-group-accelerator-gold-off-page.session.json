@@ -5,6 +5,8 @@
     {
       "seed": 7730519,
       "datetime": "20290308194500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/wintty.c/pick-one-group-accelerator-gold-off-page/.nethackrc",
       "nethackrc": "OPTIONS=name:Odalys,role:Priest,race:elf,gender:female,align:chaotic,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup\n",
       "moves": " \u0017250 gold pieces\n\u0017uncursed scroll of light\n\u0017uncursed ring of adornment\n\u0017uncursed wand of light\n\u0017uncursed tin opener\n\u0017uncursed ruby\n\u0017uncursed amulet of ESP\n\u0017uncursed iron chain\nIU>$\u001b IU$\u001b IU[*\u001b  "
     }

@@ -5,6 +5,8 @@
     {
       "seed": 91552086,
       "datetime": "20260214192241",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/number-pad-menu-digit-group-accelerator/.nethackrc",
       "nethackrc": "OPTIONS=name:Halvard,role:Barbarian,race:orc,gender:male,align:chaotic,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": " Ob3\u001bOb0\u001bOb9\u001b\u001bi\u001b"
     }

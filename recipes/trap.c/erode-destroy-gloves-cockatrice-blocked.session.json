@@ -5,6 +5,8 @@
     {
       "seed": 137273,
       "datetime": "20460203101112",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/erode-destroy-gloves-cockatrice-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:ErodeGloves,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!autopickup,!acoustics\n",
       "moves": ".T\u0017uncursed thoroughly burnt leather gloves\nWe..\u0017uncursed cockatrice corpse\nwf \u0017uncursed scroll of destroy armor\nrg    "
     }

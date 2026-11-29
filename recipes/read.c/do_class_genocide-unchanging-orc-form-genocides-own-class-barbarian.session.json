@@ -5,6 +5,8 @@
     {
       "seed": 6014428,
       "datetime": "20380712190000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/read.c/do_class_genocide-unchanging-orc-form-genocides-own-class-barbarian/.nethackrc",
       "nethackrc": "OPTIONS=name:Grom,role:Barbarian,race:human,gender:male,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none",
       "moves": " \u0017amulet of unchanging\n\u0017blessed scroll of genocide\n#polyself\nhill orc\nPerf  o\n    n "
     }

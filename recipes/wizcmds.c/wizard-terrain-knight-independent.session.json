@@ -5,6 +5,8 @@
     {
       "seed": 81726611,
       "datetime": "20400416101139",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wizcmds.c/wizard-terrain-knight-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:TerrainProbe,role:Knight,race:human,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics,showexp,time\n",
       "moves": ".#terrain\ne    #terrain\nf    "
     }

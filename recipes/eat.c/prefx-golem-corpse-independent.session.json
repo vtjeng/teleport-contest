@@ -5,6 +5,8 @@
     {
       "seed": 130070201,
       "datetime": "20950920141013",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/eat.c/prefx-golem-corpse-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:CorpsePrefx,role:Wizard,race:orc,gender:male,align:chaotic,playmode:debug,!legacy,!tutorial,!splash_screen,!autopickup,!acoustics,!debug_mongen,pettype:none\n",
       "moves": " #levelchange\n8\n           #polyself\nflesh golem\n            \u0017chickatrice corpse\n    ey        ...."
     }

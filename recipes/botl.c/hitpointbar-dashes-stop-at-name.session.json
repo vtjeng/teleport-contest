@@ -5,6 +5,8 @@
     {
       "seed": 90210015,
       "datetime": "20471002080000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/botl.c/hitpointbar-dashes-stop-at-name/.nethackrc",
       "nethackrc": "OPTIONS=name:Al  Bo,role:Wizard,race:human,gender:female,align:neutral,playmode:explore,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,hitpointbar,color\n",
       "moves": " TZa."
     }

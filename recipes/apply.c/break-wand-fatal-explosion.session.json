@@ -5,6 +5,8 @@
     {
       "seed": 4410623,
       "datetime": "20261114093000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/apply.c/break-wand-fatal-explosion/.nethackrc",
       "nethackrc": "OPTIONS=name:Pellucid,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": "\u0017blessed wand of fire\naey    y q "
     }

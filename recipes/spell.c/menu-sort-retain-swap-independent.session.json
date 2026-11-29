@@ -5,6 +5,8 @@
     {
       "seed": 18233001,
       "datetime": "20581009172536",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/spell.c/menu-sort-retain-swap-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:SpellWitness,role:Wizard,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": ".++b+c+d+e+f+g+h+z\u001b+ab\u001b"
     }

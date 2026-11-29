@@ -5,6 +5,8 @@
     {
       "seed": 6021187,
       "datetime": "20380807120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/teleport.c/crawl-out-jerked-back-by-chain-in-pool/.nethackrc",
       "nethackrc": "OPTIONS=name:Hild,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time,!tips\n",
       "moves": "#wizkill\nm.\u001b\u001b\u0017water walking boots\n\u001bWe\u001b\u0017scroll of punishment\n\u001b\u0017pool\n\u001brf\u001bl\u0017pool\n\u001bl\u0017pool\n\u001bsssssTe\u001b\u001b\u001b\u001b"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 61770213,
       "datetime": "20470312094500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/quest.c/finish-quest-deaf-fake-amulet-toss/.nethackrc",
       "nethackrc": "OPTIONS=name:Tosser,role:Priest,race:human,gender:male,align:lawful,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,!tips\n",
       "moves": " #wizgenesis\npeaceful Arch Priest\ny\u0017cheap plastic imitation of the Amulet of Yendor\n#wizintrinsic\n500j\n tih \u001b"
     }

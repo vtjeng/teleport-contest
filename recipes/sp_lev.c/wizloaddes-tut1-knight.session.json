@@ -5,6 +5,8 @@
     {
       "seed": 50917733,
       "datetime": "20490624175508",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/sp_lev.c/wizloaddes-tut1-knight/.nethackrc",
       "nethackrc": "OPTIONS=name:Squire,role:Knight,race:human,gender:male,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "#wizintrinsic\nt\n #wizloaddes\ntut-1\nss"
     }

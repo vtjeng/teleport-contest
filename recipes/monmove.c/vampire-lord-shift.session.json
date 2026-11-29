@@ -5,6 +5,8 @@
     {
       "seed": 7770002,
       "datetime": "20261015100000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/monmove.c/vampire-lord-shift/.nethackrc",
       "nethackrc": "OPTIONS=name:Vamp,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug\n",
       "moves": "  \u0007vampire lord\n..................................................   "
     }

@@ -4,6 +4,8 @@
     {
       "seed": 9800563,
       "datetime": "20310203040506",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/hack.c/pet-swap-open-door-9800563/.nethackrc",
       "nethackrc": "OPTIONS=name:OpenDoorProbe,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:dog,!acoustics,mention_walls,time\n",
       "moves": "hh...l"
     }

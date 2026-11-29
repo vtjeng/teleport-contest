@@ -5,6 +5,8 @@
     {
       "seed": 8410357,
       "datetime": "20320418111707",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dokick.c/kick-door-levitating-wished-closed-wall-recoil-b64/.nethackrc",
       "nethackrc": "OPTIONS=name:KickDoorWishedClosedB64,role:Healer,race:human,gender=male,align=neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!tips\n",
       "moves": "#wizwish\nblessed potion of levitation\nqmohohohohohh#wizwish\nclosed door\nh\u0004l"
     }

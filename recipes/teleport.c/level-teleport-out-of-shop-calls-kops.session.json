@@ -5,6 +5,8 @@
     {
       "seed": 62001,
       "datetime": "20400711090000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/teleport.c/level-teleport-out-of-shop-calls-kops/.nethackrc",
       "nethackrc": "OPTIONS=name:Sigrun,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!tips\nOPTIONS=playmode:debug,pettype:none\n",
       "moves": "\u001b\u00162\n  h, \u0016-3\n     "
     }

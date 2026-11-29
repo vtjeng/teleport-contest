@@ -4,6 +4,8 @@
     {
       "seed": 89561470,
       "datetime": "20340722145809",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/read.c/stinking-cloud-cancel-independent-b35/.nethackrc",
       "nethackrc": "OPTIONS=name:CloudB35,role:Wizard,race:human,gender:female,align:chaotic,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none\n",
       "moves": " \u0017scroll of stinking cloud\nrm    \u001b"
     }

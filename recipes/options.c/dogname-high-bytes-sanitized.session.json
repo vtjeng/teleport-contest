@@ -5,6 +5,8 @@
     {
       "seed": 9902317,
       "datetime": "20390214081500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/dogname-high-bytes-sanitized/.nethackrc",
       "nethackrc": "OPTIONS=name:Ulla,role:Ranger,race:human,gender:female,align:neutral,!legacy,!tutorial,!splash_screen,!autopickup,pettype:dog\nOPTIONS=dogname:Āxelé\n",
       "moves": " ;  m.  s"
     }

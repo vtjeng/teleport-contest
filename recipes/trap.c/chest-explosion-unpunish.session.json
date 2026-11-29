@@ -5,6 +5,8 @@
     {
       "seed": 60550,
       "datetime": "20261120090000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/chest-explosion-unpunish/.nethackrc",
       "nethackrc": "OPTIONS=name:Boxer,role:Priest,race:human,gender:female,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup\n",
       "moves": " #wizwish\nunlocked trapped large box\n di#wizwish\nscroll of punishment\nrj ,b\n #loot\n   nllll"
     }

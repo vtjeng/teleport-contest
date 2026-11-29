@@ -21,6 +21,7 @@ export function check_gold_symbol(state = game) {
 export const SCORER_DEC_MAP = DEC_TO_UNICODE;
 
 import { game } from './gstate.js';
+import { extension_presentation } from './extension_api.js';
 import { glyphmap_use_color } from './display_glyphmap.js';
 import { select_menu, getlin, ttyMenuColorAttribute } from './windows.js';
 import { query_color, query_attr, clr2colorname } from './coloratt.js';
@@ -1020,7 +1021,12 @@ function withGlyphflags(presentation, glyphflags) {
     return presentation;
 }
 
+// An extension module's species has no glyphs of its own: it is drawn
+// with the glyph of the native type it is `like` (phase2/extensions/API.md,
+// `color`), whose index js/extension_api.js keeps as data.mod.like. Every
+// monster glyph is made here, so no module index reaches a glyph number.
 function genderedMonsterGlyph(mnum, female, maleOffset, femaleOffset) {
+    if (mnum >= NUMMONS) mnum = game.mons[mnum]?.mod?.like ?? mnum;
     return Number.isInteger(mnum)
         ? mnum + (female ? femaleOffset : maleOffset)
         : undefined;
@@ -3102,6 +3108,11 @@ export function show_glyph_cell(x, y, glyph) {
             'show_glyph_cell requires a glyph-presentation record',
         );
     }
+    // phase2/extensions/API.md, `api.map.reflect` and
+    // `api.des.map_description`, "Drawing": a reflection target shows its
+    // source, and a described square shown as its own background draws its
+    // described glyph and color.
+    if (game.extensionRuntime?.installed.length) glyph = extension_presentation(x, y, glyph, game);
     const {
         ch,
         color = NO_COLOR,

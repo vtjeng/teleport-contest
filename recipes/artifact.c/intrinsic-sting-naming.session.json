@@ -5,6 +5,8 @@
     {
       "seed": 81361017,
       "datetime": "21200112104500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/artifact.c/intrinsic-sting-naming/.nethackrc",
       "nethackrc": "OPTIONS=name:Intrinsic,role:Knight,race:human,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen,!safe_wait\n",
       "moves": " \u0017uncursed elven dagger\n wi  #name\nyiSting\n  w-  "
     }

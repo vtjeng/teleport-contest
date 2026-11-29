@@ -13,65 +13,6 @@ permissions:
   contents: read
 
 jobs:
-  synthetic-plan:
-    name: Plan admitted synthetic batches
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    outputs:
-      matrix: ${{ steps.plan.outputs.matrix }}
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v6
-        with:
-          node-version: '22'
-      - id: plan
-        run: echo "matrix=$(node scripts/synthetic-ci.mjs plan)" >> "$GITHUB_OUTPUT"
-
-  synthetic:
-    name: Synthetic evaluations — group ${{ matrix.group }}
-    needs: synthetic-plan
-    strategy:
-      fail-fast: false
-      matrix: ${{ fromJSON(needs.synthetic-plan.outputs.matrix) }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v6
-        with:
-          node-version: '22'
-      - run: node scripts/synthetic-ci.mjs run '${{ matrix.group }}'
-      - uses: actions/upload-artifact@v7
-        if: always()
-        with:
-          name: synthetic-${{ matrix.group }}
-          overwrite: true
-          path: .cache/synthetic-ci
-          include-hidden-files: true
-
-  synthetic-results:
-    name: Complete synthetic evaluation evidence
-    needs: synthetic
-    if: always()
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v6
-        with:
-          node-version: '22'
-      - uses: actions/download-artifact@v8
-        with:
-          pattern: synthetic-*
-          path: .cache/synthetic-ci
-          merge-multiple: true
-      - run: node scripts/synthetic-ci.mjs combine
-      - uses: actions/upload-artifact@v7
-        with:
-          name: synthetic-evaluations
-          overwrite: true
-          path: challenges/evaluations/ci-v*.json
-
   # Two identical baselines measure timing noise on the hosted runners.
   serial:
     if: github.event_name == 'workflow_dispatch' && inputs.benchmark
@@ -98,8 +39,8 @@ jobs:
           name: serial-${{ matrix.repeat }}
           path: |
             .cache/checkpoint-summary.json
-            .cache/development-standing.json
-            .cache/session-results.json
+            .cache/phase2-sessions.json
+            .cache/example-result.json
           include-hidden-files: true
 
   stage:
@@ -119,17 +60,15 @@ jobs:
           - group: sources
             name: Generated data and source checks
           - group: score
-            name: Fixed development score — 44 sessions
+            name: Fixed sessions and worked example
           - group: recordings-1
-            name: Regression recordings — batch 1 of 4
+            name: Recordings — batch 1 of 4
           - group: recordings-2
-            name: Regression recordings — batch 2 of 4
+            name: Recordings — batch 2 of 4
           - group: recordings-3
-            name: Regression recordings — batch 3 of 4
+            name: Recordings — batch 3 of 4
           - group: recordings-4
-            name: Regression recordings — batch 4 of 4
-          - group: scan
-            name: Mismatch scan and input-boundary checks
+            name: Recordings — batch 4 of 4
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -152,7 +91,7 @@ jobs:
 
   combine:
     name: Combined checkpoint result
-    needs: [stage, synthetic-results]
+    needs: [stage]
     if: always()
     permissions:
       contents: read
@@ -171,10 +110,6 @@ jobs:
           path: .cache/checkpoint-stages
           merge-multiple: true
       - run: node scripts/checkpoint-stage.mjs combine .cache/checkpoint-stages
-      - uses: actions/download-artifact@v8
-        with:
-          name: synthetic-evaluations
-          path: .cache/checkpoint-stages/synthetic
       - run: node scripts/hosted-evidence.mjs checkpoint .cache/checkpoint-stages
         env:
           GH_TOKEN: ${{ github.token }}

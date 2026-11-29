@@ -4,6 +4,8 @@
   "segments": [{
     "seed": 71032859,
     "datetime": "20510203040529",
+    "tzOffset": 300,
+    "configfile_path": "/tmp/nhrc/recipes/invent.c/a83-sortloot-loot-xname-food-pair-variation-menu-corrected-cfirst/.nethackrc",
     "nethackrc": "OPTIONS=name:A83LootSortFoodVar,role:Wizard,race:human,gender:male,align:neutral,playmode:debug,sortloot:full\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!acoustics,pettype:none\n",
     "moves": " .\u0017tripe ration\n\u0017lembas wafer\ne?"
   }]

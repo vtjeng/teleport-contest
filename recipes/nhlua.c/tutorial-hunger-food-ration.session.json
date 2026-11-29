@@ -4,6 +4,8 @@
     {
       "seed": 48211,
       "datetime": "20310917093000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/nhlua.c/tutorial-hunger-food-ration/.nethackrc",
       "nethackrc": "OPTIONS=name:Tomoe,role:Samurai,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!splash_screen,pettype:none,time\n",
       "moves": "  y   800s200s20s    :  "
     }

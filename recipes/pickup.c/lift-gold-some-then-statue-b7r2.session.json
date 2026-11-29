@@ -5,6 +5,8 @@
     {
       "seed": 3306781,
       "datetime": "20460415171500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/pickup.c/lift-gold-some-then-statue-b7r2/.nethackrc",
       "nethackrc": "OPTIONS=name:GoldLift,role:Priest,race:human,gender:female,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,autopickup,!acoustics\n",
       "moves": "#wizwish\n250000 gold pieces\n#wizwish\nstatue of a giant\n,.\n y  "
     }

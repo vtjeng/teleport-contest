@@ -5,6 +5,8 @@
     {
       "seed": 97143123,
       "datetime": "20260928153000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/sit.c/throne-take-gold-independent-b41/.nethackrc",
       "nethackrc": "OPTIONS=name:B41GoldProbe,role:Wizard,race:human,gender:female,align:chaotic,playmode:debug,!legacy,!tutorial,!splash_screen,showexp,time,!autopickup,pettype:none\n",
       "moves": " \u0017throne\n \u0017gold pieces\n#sit\n 5\n"
     }

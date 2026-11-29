@@ -5,6 +5,8 @@
     {
       "seed": 9061482,
       "datetime": "20370305161200",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/teleport.c/ctrl-t-onto-seen-teleport-trap/.nethackrc",
       "nethackrc": "OPTIONS=name:Trapjump,role:Archeologist,race:gnome,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "\u001b\u001bh#wizwish\nteleportation trap\n\u001b#wizwish\nwand of secret door detection\n\u001bzj\u001b\u0014\u001b\u001bll.\u001b\u001b"
     }

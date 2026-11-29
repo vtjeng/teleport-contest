@@ -5,6 +5,8 @@
     {
       "seed": 92661002,
       "datetime": "20771112114000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/potion.c/acid-dip-greased-daggers/.nethackrc",
       "nethackrc": "OPTIONS=name:AcidProof,role:Barbarian,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": " \u00172 greased uncursed daggers\n\u0017uncursed potion of acid\n#dip\nef  \n."
     }

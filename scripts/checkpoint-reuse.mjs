@@ -47,6 +47,11 @@ export function reuseKey(root, commit) {
         tree: executionTree(root, commit), environment: executionEnvironment() }));
 }
 
+// The result files a checkpoint keeps beside its summary: the fixed
+// sessions' Phase II figures and the worked example's result
+// (scripts/score-phase2.mjs, scripts/check-example.mjs).
+export const CHECKPOINT_ARTIFACTS = Object.freeze(['phase2-sessions.json', 'example-result.json']);
+
 export function readReusableResult(directory, key) {
     try {
         const pointer = JSON.parse(readFileSync(join(directory, 'reusable', `${key}.json`), 'utf8'));
@@ -56,7 +61,7 @@ export function readReusableResult(directory, key) {
             || !Array.isArray(summary.results) || summary.tests?.passed !== true
             || summary.recordings?.passed !== true || !summary.score) return null;
         // Reuse requires the artifacts, not just the totals in the pointer.
-        for (const name of ['development-standing.json', 'session-results.json']) {
+        for (const name of CHECKPOINT_ARTIFACTS) {
             const contents = readFileSync(join(summary.artifacts, name));
             if (summary.artifactHashes?.[name] !== digest(contents)) return null;
             JSON.parse(contents);

@@ -5,6 +5,8 @@
     {
       "seed": 922711,
       "datetime": "20390622081705",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/potion-sleeping-melee-wielded-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:SleepMelee,role:Rogue,race:human,gender:male,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug\n",
       "moves": " .#wizwish\npotion of sleeping\ni wg\u0007newt\nk\r"
     }

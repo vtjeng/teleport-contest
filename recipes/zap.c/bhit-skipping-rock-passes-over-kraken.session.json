@@ -5,6 +5,8 @@
     {
       "seed": 9917301,
       "datetime": "20420907173000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/zap.c/bhit-skipping-rock-passes-over-kraken/.nethackrc",
       "nethackrc": "OPTIONS=name:Skipper,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time\n",
       "moves": " hhhhhh\u0017pool\nl\u0017pool\nl\u0017pool\nl\u0017pool\nl\u0017pool\nl\u0017pool\nl\u0017pool\n\u0007tame kraken\nll\u001730 rocks\ntehtehtehtehtehtehtehtehtehtehtehtehtehtehtehtehtehtehtehtehtehtehtehtehtehtehtehtehtehteh"
     }

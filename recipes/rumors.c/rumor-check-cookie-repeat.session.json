@@ -4,6 +4,8 @@
     {
       "seed": 9187402,
       "datetime": "20361108113500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/rumors.c/rumor-check-cookie-repeat/.nethackrc",
       "moves": ".ei  #wizrumorcheck\n  #wizrumorcheck\n  ",
       "nethackrc": "OPTIONS=name:CookieReader,role:Monk,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!acoustics,pettype:none,playmode:debug\n"
     }

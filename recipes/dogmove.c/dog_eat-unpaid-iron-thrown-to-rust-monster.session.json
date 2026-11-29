@@ -5,6 +5,8 @@
     {
       "seed": 7302205,
       "datetime": "20380604151500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dogmove.c/dog_eat-unpaid-iron-thrown-to-rust-monster/.nethackrc",
       "nethackrc": "OPTIONS=name:Tinker,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time\n",
       "moves": " \u00163\n  uu,  \u0007tame rust monster\ntfl   "
     }

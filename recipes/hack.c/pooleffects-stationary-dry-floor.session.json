@@ -4,6 +4,8 @@
     {
       "seed": 4242,
       "datetime": "20000110090000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/hack.c/pooleffects-stationary-dry-floor/.nethackrc",
       "nethackrc": "OPTIONS=name:FreshDiff,role:Valkyrie,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen\n",
       "comment": "A one-turn search leaves u.umoved false on an ordinary dry floor, so allmain.c moveloop_core() reaches pooleffects(FALSE) and takes its no-liquid return without extra randomness or output.",
       "moves": "s"

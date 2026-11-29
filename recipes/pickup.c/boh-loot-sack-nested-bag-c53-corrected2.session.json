@@ -5,6 +5,8 @@
     {
       "seed": 62784931,
       "datetime": "20411217152000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/pickup.c/boh-loot-sack-nested-bag-c53-corrected2/.nethackrc",
       "nethackrc": "OPTIONS=name:C53SackFloor2,role:Wizard,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": "  #wizwish\nuncursed bag of holding\n#wizwish\nuncursed sack\n#wizwish\nuncursed bag of holding\ndo#loot\nsp#loot\nsq   "
     }

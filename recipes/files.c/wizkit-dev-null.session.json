@@ -5,6 +5,8 @@
     {
       "seed": 61120417,
       "datetime": "20330211091500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/files.c/wizkit-dev-null/.nethackrc",
       "nethackrc": "OPTIONS=name:Nullkit,role:Archeologist,race:dwarf,gender:female,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\nWIZKIT=/dev/null\n",
       "moves": "    i  "
     }

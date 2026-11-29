@@ -5,6 +5,8 @@
     {
       "seed": 92681001,
       "datetime": "20800304121000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/dokick.c/kick-fragile-confusion/.nethackrc",
       "nethackrc": "OPTIONS=name:KickProof,role:Archeologist,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": ".\u0017uncursed potion of confusion\ndjh\u0004l  \n"
     }

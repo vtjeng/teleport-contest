@@ -5,6 +5,8 @@
     {
       "seed": 70356612,
       "datetime": "20930214091500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/display.c/utf8-shadow-walk-variation/.nethackrc",
       "nethackrc": "OPTIONS=name:Trail,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,symset:Enhanced1,runmode:walk\n",
       "moves": "LHLHKJKJ?\u001b"
     }

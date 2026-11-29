@@ -5,6 +5,8 @@
     {
       "seed": 8420201,
       "datetime": "20261024040000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/botl.c/slippery-status-variant/.nethackrc",
       "nethackrc": "OPTIONS=name:SlipStatus,role:Healer,race:human,gender:female,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!acoustics,!debug_mongen,!autopickup,!tips,cond_slip\n",
       "moves": "  w- #wizintrinsic\n3l\n .\u0012m.                    "
     }

@@ -5,6 +5,8 @@
     {
       "seed": 14528043,
       "datetime": "20640610142300",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mhitu.c/elemental-explosion-electric/.nethackrc",
       "nethackrc": "OPTIONS=name:SphereFire,role:Barbarian,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!tips,!debug_mongen\n",
       "moves": " #levelchange\n20\n                                                                                \u0007shocking sphere\nm.m.    "
     }

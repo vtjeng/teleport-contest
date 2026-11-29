@@ -5,12 +5,16 @@
     {
       "seed": 73015521,
       "datetime": "20410317101500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/role.c/pick-one-cleared-preselection-is-not-escape/.nethackrc",
       "nethackrc": "OPTIONS=name:Wendeline,race:human,gender:female,align:neutral,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "n-\ry"
     },
     {
       "seed": 73015522,
       "datetime": "20410318144500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/role.c/pick-one-cleared-preselection-is-not-escape/.nethackrc",
       "nethackrc": "OPTIONS=name:Wendeline,race:human,gender:female,align:neutral,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "n\r-\r"
     }

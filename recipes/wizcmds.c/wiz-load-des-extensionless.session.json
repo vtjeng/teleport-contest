@@ -5,6 +5,8 @@
     {
       "seed": 16691013,
       "datetime": "20610517133142",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wizcmds.c/wiz-load-des-extensionless/.nethackrc",
       "nethackrc": "OPTIONS=name:DesLoadextensionless,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "  #wizloaddes\nbigrm-2\n "
     }

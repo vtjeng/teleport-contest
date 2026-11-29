@@ -5,6 +5,8 @@
     {
       "seed": 61107244,
       "datetime": "20850312101500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/zap.c/lightning-bounce-hits-steed/.nethackrc",
       "nethackrc": "OPTIONS=name:Zapper,role:Knight,race:human,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!autoopen,!debug_mongen\n",
       "moves": " #ride\njy#levelchange\n14\n             \u0017wand of lightning\nzil zil"
     }

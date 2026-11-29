@@ -5,6 +5,8 @@
     {
       "seed": 7302701,
       "datetime": "20390505120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/hack.c/trapmove-mounted-buried-ball/.nethackrc",
       "nethackrc": "OPTIONS=name:Lancelyn,role:Knight,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,time,!tips\n",
       "moves": "\u001b#ride\nuy\u0017cursed scroll of punishment\nri #wizbury\nhh"
     }

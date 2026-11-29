@@ -4,6 +4,8 @@
     {
       "seed": 884213,
       "datetime": "20470305071244",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/eat.c/tin-opener-satiated-status-884213/.nethackrc",
       "nethackrc": "OPTIONS=name:Popeye,role:Tourist,race:human,gender:male,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,!acoustics\n",
       "moves": " \u0017blessed tin opener\n\u0017tin of spinach\nao p\u001by\u001b"
     }

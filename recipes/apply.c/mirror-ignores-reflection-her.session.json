@@ -5,6 +5,8 @@
     {
       "seed": 730114,
       "datetime": "20390214183000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/apply.c/mirror-ignores-reflection-her/.nethackrc",
       "nethackrc": "OPTIONS=name:Mirrorgnome,role:Healer,race:gnome,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!acoustics,!tips,!debug_mongen,pettype:none\n",
       "moves": " \u0017uncursed mirror\n\u0007peaceful female gnome lord\namj"
     }

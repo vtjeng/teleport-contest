@@ -5,6 +5,8 @@
     {
       "seed": 7740126,
       "datetime": "20460212093000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/pickup.c/lift-statue-cannot-lift-any-more-b7r2/.nethackrc",
       "nethackrc": "OPTIONS=name:Lifter,role:Wizard,race:elf,gender:male,align:chaotic,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,autopickup,!dropped_nopick,!acoustics\n",
       "moves": "#wizwish\nnewt corpse\ndp#wizwish\nstatue of a giant\nlh  "
     }

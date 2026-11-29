@@ -5,6 +5,8 @@
     {
       "seed": 260927253,
       "datetime": "20260927141944",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/potion.c/invisibility-cursed-aggravate-blocked-c25/.nethackrc",
       "nethackrc": "OPTIONS=name:KnownPresence,role:Wizard,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none\n",
       "moves": " \u0017cursed potion of invisibility\nqk"
     }

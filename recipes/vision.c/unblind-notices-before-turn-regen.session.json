@@ -4,6 +4,8 @@
     {
       "seed": 287731,
       "datetime": "20431109120000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/vision.c/unblind-notices-before-turn-regen/.nethackrc",
       "nethackrc": "OPTIONS=name:Sunniva,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips,!autopickup,pettype:none,playmode:debug,spot_monsters\n",
       "moves": "\u0017cursed potion of acid\n\u0017ring of regeneration\n\u0017cream pie\n\u0007brown mold\n\u0007brown mold\n\u0007brown mold\nag sssssssssssssssqe \u001bPfrssss  s"
     }

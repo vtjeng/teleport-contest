@@ -5,6 +5,8 @@
     {
       "seed": 7134102,
       "datetime": "20381102132000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/lock.c/pick-lock-container-cursed-b134/.nethackrc",
       "nethackrc": "OPTIONS=name:LockChoice,role:Rogue,race:human,gender:female,align:chaotic,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen,time\n",
       "moves": " \u0017cursed locked large box\n dg   #loot\n y "
     }

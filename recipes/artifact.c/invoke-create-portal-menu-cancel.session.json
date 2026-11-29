@@ -5,6 +5,8 @@
     {
       "seed": 63150289,
       "datetime": "20630904170255",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/artifact.c/invoke-create-portal-menu-cancel/.nethackrc",
       "nethackrc": "OPTIONS=name:Portal,role:Wizard,race:gnome,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!tips,time\n",
       "moves": " \u0017Eye of the Aethiopica\n \u0016?\n>w#invoke\no\u001b "
     }

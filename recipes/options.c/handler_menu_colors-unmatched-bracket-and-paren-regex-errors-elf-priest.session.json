@@ -6,6 +6,8 @@
     {
       "seed": 40618273,
       "datetime": "20351102214507",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/handler_menu_colors-unmatched-bracket-and-paren-regex-errors-elf-priest/.nethackrc",
       "nethackrc": "OPTIONS=name:Ilsabet,role:Priest,race:elf,gender:female,align:chaotic,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "\n#optionsfull\n:menu colors\n\na[gem\n a(lamp\n \nk"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 14328011,
       "datetime": "20610709141723",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/sit.c/special-throne-armed-drop-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:ThroneGrease,role:Knight,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!acoustics,!autopickup,!tips,!verbose\n",
       "moves": " #levelchange\n25\n                                                                                          m\u0016>I\n                                   \u0017throne\n               #sit\n 6\n                         i "
     }

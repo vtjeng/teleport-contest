@@ -5,6 +5,8 @@
     {
       "seed": 7720449,
       "datetime": "20261109161500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/pray.c/consume-offering-towel-sunsword/.nethackrc",
       "nethackrc": "OPTIONS=name:Towelsun,role:Samurai,race:human,gender:female,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!acoustics,!tips,!debug_mongen,pettype:none\n",
       "moves": " \u0017Sunsword\nwf \u0017towel\nPg\u0017lawful altar\n\u0017lichen corpse\n#offer\nh  "
     }

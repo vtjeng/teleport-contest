@@ -4,6 +4,8 @@
     {
       "seed": 64092802,
       "datetime": "20300928121630",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/spell.c/create-monster-spell-independent-b40/.nethackrc",
       "nethackrc": "OPTIONS=name:B40Spell,role:Wizard,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": " #wizcast\nq\u001b"
     }

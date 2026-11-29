@@ -5,6 +5,8 @@
     {
       "seed": 5518310,
       "datetime": "20500621141500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/do.c/hot-ground-potion-luck/.nethackrc",
       "nethackrc": "OPTIONS=name:Sigrun,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "  \u0017blessed luckstone\n\u001715 uncursed potions of water\n#wizlevelport\n?\nl    #wizloaddes\ntut-2\n    d1f d1f   \u001b"
     }

@@ -3,6 +3,8 @@
   "segments": [
     {
       "datetime": "20300914112234",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mkroom.c/zoo-entry-seed8800054/.nethackrc",
       "nethackrc": "OPTIONS=name:ZooProbe,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none\n",
       "moves": "\u001610\n.",
       "seed": 8800054,

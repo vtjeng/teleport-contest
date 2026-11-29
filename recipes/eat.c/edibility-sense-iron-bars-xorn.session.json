@@ -5,6 +5,8 @@
     {
       "seed": 7320011,
       "datetime": "20300922063000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/eat.c/edibility-sense-iron-bars-xorn/.nethackrc",
       "nethackrc": "OPTIONS=name:BarSniffer,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!autopickup,time\n",
       "moves": "\u0017blessed scroll of food detection\nrf   \u001b\u0017iron bars\n#polyself\nxorn\ney   en"
     }

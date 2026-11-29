@@ -5,6 +5,8 @@
     {
       "seed": 4823117,
       "datetime": "20380604211500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/apply.c/use_royal_jelly-cursed-then-blessed-on-killer-bee-egg-archeologist/.nethackrc",
       "nethackrc": "OPTIONS=name:Odo,role:Archeologist,race:dwarf,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none",
       "moves": " \u0017killer bee egg\n\u00172 cursed lumps of royal jelly\n\u0017blessed lump of royal jelly\najiaji aki "
     }

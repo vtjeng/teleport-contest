@@ -5,6 +5,8 @@
     {
       "seed": 8230151,
       "datetime": "20430817111213",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/read.c/mail-wish-knight-spe1-getobj-target-miss-b65/.nethackrc",
       "nethackrc": "OPTIONS=name:MailKnightB65,role:Knight,race:human,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen\n",
       "moves": "\u0017uncursed scroll of mail\nro "
     }

@@ -5,6 +5,8 @@
     {
       "seed": 9371125,
       "datetime": "20400918170000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/explode.c/break-wand-death-inside-dust-vortex/.nethackrc",
       "nethackrc": "OPTIONS=name:Misty,role:Priest,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "\u001b\u001b#levelchange\n20\n\u001b\u001b#wizwish\nwand of death\n\u001b\u0007dust vortex\n\u001b\u001bms\u001bms\u001bajy\u001b\u001b\u001b"
     }

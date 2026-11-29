@@ -5,6 +5,8 @@
     {
       "seed": 48732019,
       "datetime": "20261001121500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/eat.c/deep-fried-tin-greasy-variation-b79-slot-miss/.nethackrc",
       "nethackrc": "OPTIONS=name:B79DeepTin,role:Wizard,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": " \u0017tin of deep fried kobold meat\nep  y "
     }

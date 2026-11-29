@@ -5,6 +5,8 @@
     {
       "seed": 5530817,
       "datetime": "20320914190500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/muse.c/use_misc-bullwhip-disarms-offhand/.nethackrc",
       "nethackrc": "OPTIONS=name:Hideo,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time,!safe_wait\n",
       "moves": "\u001b#levelchange\n14\n\u001b\u0017bullwhip\ndf\u0007gnome\njjsss\u0017cursed long sword\nwg Xsssssssssssssssssss  "
     }

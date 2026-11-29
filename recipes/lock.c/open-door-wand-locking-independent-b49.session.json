@@ -4,6 +4,8 @@
     {
       "seed": 681053,
       "datetime": "20340817091500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/lock.c/open-door-wand-locking-independent-b49/.nethackrc",
       "nethackrc": "OPTIONS=name:B49,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!acoustics\n",
       "moves": "  #wizwish\nwand of locking\nolzel"
     }

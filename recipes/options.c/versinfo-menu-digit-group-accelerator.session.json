@@ -5,6 +5,8 @@
     {
       "seed": 20466713,
       "datetime": "20211201060955",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/versinfo-menu-digit-group-accelerator/.nethackrc",
       "nethackrc": "OPTIONS=name:Ysolde,role:Monk,race:human,gender:female,align:lawful,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": " mO:versinfo\n\n243\u001b1\n\u001b\u001bi\u001b"
     }

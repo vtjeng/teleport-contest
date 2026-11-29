@@ -5,6 +5,8 @@
     {
       "seed": 5350000,
       "datetime": "20410317143000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/weapon.c/abon-polymorphed-hero-dungeon-minus-one/.nethackrc",
       "nethackrc": "OPTIONS=name:Gerda,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug,pettype:none\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup\n",
       "moves": "\u001b\u001b#wizwish\nwooden flute\naeyh\u0017magic portal\nlh         ssssssssss          #polyself\ndwarf\n       \u0007newt\n   Fk         "
     }

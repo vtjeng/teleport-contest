@@ -5,6 +5,8 @@
     {
       "seed": 61001,
       "datetime": "20380509141500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/broken-digging-wand-holes-shop-door-wall/.nethackrc",
       "nethackrc": "OPTIONS=name:Dora,role:Archeologist,race:dwarf,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!tips\nOPTIONS=playmode:debug,pettype:none\n",
       "moves": "\u001b\u00163\n\u0006\u0014HHHJj. #levelchange\n6\n     \u00172000 gold pieces\n\u0017blessed ring of levitation\nPil \u0017wand of digging (0:7)\najy      y    y "
     }

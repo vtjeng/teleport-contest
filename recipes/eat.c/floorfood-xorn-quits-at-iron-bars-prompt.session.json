@@ -5,6 +5,8 @@
     {
       "seed": 3092219,
       "datetime": "20380126190000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/eat.c/floorfood-xorn-quits-at-iron-bars-prompt/.nethackrc",
       "nethackrc": "OPTIONS=name:Chomper,role:Barbarian,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time\n",
       "moves": " l#polyself\nxorn\n\u0017iron bars\neq"
     }

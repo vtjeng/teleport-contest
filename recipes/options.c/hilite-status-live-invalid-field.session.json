@@ -5,6 +5,8 @@
     {
       "seed": 58219306,
       "datetime": "20440105191208",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/hilite-status-live-invalid-field/.nethackrc",
       "nethackrc": "OPTIONS=name:Ugg,role:Caveman,race:dwarf,gender:male,align:lawful,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": " #optionsfull\n:hilite_status\n\nbogus/up/red\nll"
     }

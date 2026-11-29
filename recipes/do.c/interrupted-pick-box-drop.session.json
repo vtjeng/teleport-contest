@@ -5,6 +5,8 @@
     {
       "seed": 6620913,
       "datetime": "20410825103000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/do.c/interrupted-pick-box-drop/.nethackrc",
       "nethackrc": "OPTIONS=name:Picker,role:Healer,race:gnome,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!safe_wait\n",
       "moves": "\u0017locked large box\n dl\u0017credit card\n\u0007newt\nam.y,  dls"
     }

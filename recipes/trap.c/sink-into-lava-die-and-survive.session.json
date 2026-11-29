@@ -5,6 +5,8 @@
     {
       "seed": 6630511,
       "datetime": "20670911203318",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/sink-into-lava-die-and-survive/.nethackrc",
       "nethackrc": "OPTIONS=name:Ingrid,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen\n",
       "moves": " \u0017uncursed ring of fire resistance\n Pel \u0017lava\n    ssssssssssssssssssss  n     "
     }

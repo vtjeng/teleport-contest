@@ -5,6 +5,8 @@
     {
       "seed": 6631840,
       "datetime": "20480311152207",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/insight.c/monk-suit-penalty-overcome/.nethackrc",
       "nethackrc": "OPTIONS=name:Shenlong,role:Monk,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,playmode:debug,suppress_alert:3.7.0\nOPTIONS=!autopickup\n",
       "moves": "\u0017leather armor\n\u0017+20 ring of increase accuracy\nTbWjPkr\u0018>\u001b"
     }

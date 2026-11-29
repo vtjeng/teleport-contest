@@ -5,6 +5,8 @@
     {
       "seed": 8614212,
       "datetime": "20330913144632",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/potion.c/extra-healing-uncursed-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:ExtraUncursed,role:Barbarian,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen\n",
       "moves": ".\u0017uncursed potion of extra healing\nqe"
     }

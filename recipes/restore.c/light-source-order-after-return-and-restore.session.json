@@ -4,12 +4,16 @@
     {
       "seed": 7740125,
       "datetime": "20330304121507",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/light-source-order-after-return-and-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:Lamplighter,role:Priest,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips,!autopickup,pettype:none,!acoustics,playmode:debug\n",
       "moves": "\u0017lit oil lamp\n\u0017lit wax candle\n\u0017lit oil lamp\ndjhdkh#lightsources\n \u00162\n\u001b\u00161\n\u001b#lightsources\n Sy"
     },
     {
       "seed": 7740126,
       "datetime": "20330304131507",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/light-source-order-after-return-and-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:Lamplighter,role:Priest,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips,!autopickup,pettype:none,!acoustics,playmode:debug\n",
       "moves": " n#lightsources\n "
     }

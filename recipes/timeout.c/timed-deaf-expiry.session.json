@@ -4,6 +4,8 @@
     {
       "seed": 97532,
       "datetime": "20350314112233",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/timeout.c/timed-deaf-expiry/.nethackrc",
       "nethackrc": "OPTIONS=name:DeafExpiry,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!acoustics\n",
       "moves": ".#wizintrinsic\n1j\n .",
       "comment": "Independent wizard-mode recipe: #wizintrinsic selects one turn of timed deafness, then the final wait reaches timeout.c nh_timeout()'s DEAF expiry arm."

@@ -5,6 +5,8 @@
     {
       "seed": 1442913,
       "datetime": "20580409103011",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/lock.c/untrap-box-autounlock/.nethackrc",
       "nethackrc": "OPTIONS=name:Untrap1442913,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen,time\nOPTIONS=autounlock:untrap\n",
       "moves": " l\u0017locked trapped large box\n de #loot\n yy y      ."
     }

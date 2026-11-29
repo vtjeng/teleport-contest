@@ -4,6 +4,8 @@
     {
       "seed": 1799,
       "datetime": "20291107082300",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/moverock-monster-behind-boulder/.nethackrc",
       "nethackrc": "OPTIONS=name:Jelli,role:Healer,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!autopickup,!legacy,!tutorial,!splash_screen,pettype:none\n",
       "moves": "\nhhhhyhyyyyhhhhhhhhhhhhhhykkkkyhhhbjbbbjjjjbl\n"
     }

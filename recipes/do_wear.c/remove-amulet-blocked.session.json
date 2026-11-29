@@ -4,6 +4,8 @@
   "segments": [{
     "seed": 7310103,
     "datetime": "20370103151922",
+    "tzOffset": 300,
+    "configfile_path": "/tmp/nhrc/recipes/do_wear.c/remove-amulet-blocked/.nethackrc",
     "nethackrc": "OPTIONS=name:AmuletRemove,role:Wizard,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup\nOPTIONS=pettype:none,!acoustics,time\n",
     "moves": ". \u0017amulet of reflection\nPoR"
   }]

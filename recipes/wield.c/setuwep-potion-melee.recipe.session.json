@@ -5,6 +5,8 @@
     {
       "seed": 134352,
       "datetime": "20811115130500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/wield.c/setuwep-potion-melee.recipe/.nethackrc",
       "nethackrc": "OPTIONS=name:SetterPotion,role:Rogue,race:human,gender:male,align:chaotic,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": " .\u0017potion of sleeping\nwg\u0007newt\nl\r  "
     }

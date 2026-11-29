@@ -5,6 +5,8 @@
     {
       "seed": 34918304,
       "datetime": "20261003165000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/eat.c/a83-black-pudding-vomit-form-cfirst/.nethackrc",
       "nethackrc": "OPTIONS=name:A83VomitBlackPudding,role:Wizard,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": "#polyself\nblack pudding\n"
     }

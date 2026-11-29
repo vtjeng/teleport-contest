@@ -5,6 +5,8 @@
   {
    "seed": 3390155,
    "datetime": "20070126140000",
+   "tzOffset": 300,
+   "configfile_path": "/tmp/nhrc/recipes/topl.c/prevmsg-restarts-after-ynq-recall-single/.nethackrc",
    "nethackrc": "OPTIONS=name:Ragnhild,role:Valkyrie,race:dwarf,gender:female,align:lawful\nOPTIONS=!autopickup,!tutorial\nOPTIONS=suppress_alert:3.4.3\n",
    "moves": "  dde\u0010\u0010qq\u0010\u0010\u0010  "
   }

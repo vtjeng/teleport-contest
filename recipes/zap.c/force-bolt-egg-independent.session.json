@@ -4,6 +4,8 @@
     {
       "seed": 8198302,
       "datetime": "20390927123456",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/zap.c/force-bolt-egg-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:EggTrial,role:Wizard,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!acoustics,!autopickup,time\n",
       "moves": " \u0017wand of striking\n\u0017egg\ndplzoh"
     }

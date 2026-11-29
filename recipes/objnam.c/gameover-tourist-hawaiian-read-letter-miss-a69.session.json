@@ -5,6 +5,8 @@
     {
       "seed": 74011931,
       "datetime": "20430711124500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/objnam.c/gameover-tourist-hawaiian-read-letter-miss-a69/.nethackrc",
       "nethackrc": "OPTIONS=name:MotifA69,role:Tourist,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!acoustics,!autopickup\n",
       "moves": " .\u0017scroll of stinking cloud\nro    .   yy"
     }

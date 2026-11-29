@@ -5,6 +5,8 @@
     {
       "seed": 2716604,
       "datetime": "20380502100000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/monmove.c/mind_blast-unhides-telepathic-iron-piercer-healer/.nethackrc",
       "nethackrc": "OPTIONS=name:Clem,role:Healer,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none",
       "moves": " \u0017floating eye corpse\nem  E- Elbereth\n#polyself\niron piercer\n  #monster\n\u0007hostile mind flayer\nmsms   "
     }

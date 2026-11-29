@@ -4,6 +4,8 @@
     {
       "seed": 30577,
       "datetime": "20460911062031",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/teleport.c/level-teleport-fall-accept-death/.nethackrc",
       "nethackrc": "OPTIONS=name:Skydiver,role:Samurai,race:human,gender:male,align:lawful,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
       "moves": "\u0016-3\n   y nnnn \u001b"
     }

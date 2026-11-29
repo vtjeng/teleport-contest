@@ -4,6 +4,8 @@
     {
       "seed": 4,
       "datetime": "20260414173108",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/empty-handed-goblin-weap-retaliation/.nethackrc",
       "nethackrc": "OPTIONS=symset:DECgraphics\n",
       "moves": "Tetra\ryy  nkkklLuujjllnnJj  bbbbbbbbbbbbbbbb kkkkkykkkkkyhhhhjjJhhhbhhhhHhhhyhhykKhhhh,hhHjjjbBHjjJbBhbbb,hhhhHKyh,bjjlllljjjjjjjjjjjlluulluulukukhhhyhhhhhyykkkkkkyhyullL9s9s9shhhhyHjbnNluuulluulllukuuulllllllllnJyyuuluululkkkklukjkky #l\ro,cd\r,ab\rnn"
     }

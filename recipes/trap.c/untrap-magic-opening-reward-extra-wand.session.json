@@ -5,6 +5,8 @@
     {
       "seed": 1442912,
       "datetime": "20580409103011",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/untrap-magic-opening-reward-extra-wand/.nethackrc",
       "nethackrc": "OPTIONS=name:Untrap1442912,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen,time\n",
       "moves": " lj#wizgenesis\nhostile newt\n\u0017web\n \u0006j. \u0017wand of locking\n  \u0017wand of opening\n  zfk    zek    zfk       ."
     }

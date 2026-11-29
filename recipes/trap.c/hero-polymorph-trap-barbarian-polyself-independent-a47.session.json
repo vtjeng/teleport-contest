@@ -5,6 +5,8 @@
     {
       "seed": 4700148,
       "datetime": "20421103141526",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/hero-polymorph-trap-barbarian-polyself-independent-a47/.nethackrc",
       "nethackrc": "OPTIONS=name:A47PolyBarbarian,role=Barbarian,race=human,gender=female,align=neutral,playmode=debug,!legacy,!tutorial,!splash_screen,showexp,time,pettype:none,!autopickup,!acoustics\n",
       "moves": " j\u0017polymorph trap\nkj "
     }

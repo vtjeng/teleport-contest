@@ -5,6 +5,8 @@
     {
       "seed": 93821657,
       "datetime": "20260817125100",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/pray.c/angrygods-prayer-too-soon-attrcurse-candidate-5-b64/.nethackrc",
       "nethackrc": "OPTIONS=name:AngerProbeE,role:Rogue,race:human,gender:female,align:chaotic,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!acoustics,!autopickup\n",
       "moves": "#pray\ny n  #pray\ny n  "
     }

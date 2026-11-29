@@ -4,6 +4,8 @@
     {
       "seed": 8510308,
       "datetime": "20350108141618",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/shk.c/a83-block-door-west-small-room-probe-cfirst/.nethackrc",
       "nethackrc": "OPTIONS=name:A83BlockDoor,role:Healer,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug,!autopickup\n",
       "moves": " \u00165\n \u0014  hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhk. "
     }

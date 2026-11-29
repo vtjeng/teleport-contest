@@ -5,6 +5,8 @@
     {
       "seed": 6620419,
       "datetime": "20560314083021",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/bones.c/savebones-sends-vlad-away/.nethackrc",
       "nethackrc": "OPTIONS=name:Mirela,role:Tourist,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!autopickup\n",
       "moves": "#wizgenesis\nVlad the Impaler\nym. m. m. yqy"
     }

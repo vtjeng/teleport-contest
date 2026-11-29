@@ -5,6 +5,8 @@
     {
       "seed": 73015842,
       "datetime": "20610314083045",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/runmode-handler-crawl/.nethackrc",
       "nethackrc": "OPTIONS=name:Hanzo,role:Samurai,race:human,gender:male,align:lawful,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": " #optionsfull\n:runmode\n\ncll#optionsfull\n:runmode\n\u001b"
     }

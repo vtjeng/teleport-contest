@@ -5,6 +5,8 @@
     {
       "seed": 63072119,
       "datetime": "20261001132900",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/do_wear.c/a63-esp-amulet-stolen-by-nymph/.nethackrc",
       "nethackrc": "OPTIONS=name:A63AmuletTheft,role:Wizard,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!acoustics,!safe_wait,!autopickup\n",
       "moves": " #wizwish\nuncursed amulet of ESP\nPo#wizgenesis\nwater nymph\n......"
     }

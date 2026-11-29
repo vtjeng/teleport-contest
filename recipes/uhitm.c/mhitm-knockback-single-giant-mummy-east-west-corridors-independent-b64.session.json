@@ -5,6 +5,8 @@
     {
       "seed": 73918425,
       "datetime": "20370618111200",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/mhitm-knockback-single-giant-mummy-east-west-corridors-independent-b64/.nethackrc",
       "nethackrc": "OPTIONS=name:RecoilSoloB64,role:Wizard,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!acoustics,!safe_wait\n",
       "moves": "#wizintrinsic\na\n \u0017wand of digging\nzol\u0017wand of digging\nzph#wizgenesis\nhostile giant mummy\n . . . . . . . . . . . . . . . . . . . . . . . ."
     }

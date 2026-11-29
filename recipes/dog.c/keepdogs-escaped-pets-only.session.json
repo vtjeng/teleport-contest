@@ -5,6 +5,8 @@
     {
       "seed": 5849039,
       "datetime": "20490211071326",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/dog.c/keepdogs-escaped-pets-only/.nethackrc",
       "nethackrc": "OPTIONS=name:EscapedPet5849039,role:Healer,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:dog,!autopickup,!acoustics\n",
       "moves": "<"
     }

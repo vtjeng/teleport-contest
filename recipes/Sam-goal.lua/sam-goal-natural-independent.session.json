@@ -5,6 +5,8 @@
     {
       "seed": 69935051,
       "datetime": "20540812102913",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/Sam-goal.lua/sam-goal-natural-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:SamNatural,role:Samurai,race:human,gender:female,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": ".#wizlevelport\n?\n>A    #wizmap\n    "
     }

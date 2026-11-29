@@ -4,6 +4,8 @@
     {
       "seed": 58304271,
       "datetime": "20450715123456",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dog.c/mon-arrive-elapsed-migrant-probe/.nethackrc",
       "nethackrc": "OPTIONS=name:DogArrivalProbe,role:Healer,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!acoustics,pettype:none,playmode:debug\n",
       "moves": " #wizgenesis\npeaceful newt\n#migratemons\n -1\n..\u00162\n"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 88140002,
       "datetime": "20470920120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/zap.c/sensed-mimic-ray-miss/.nethackrc",
       "nethackrc": "OPTIONS=name:Elwing,role:Priest,race:elf,gender:female,align:chaotic,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup\n",
       "moves": " \u0017amulet of ESP\n\u0017blessed wand of sleep\n\u0007giant mimic\nPjzkl     "
     }

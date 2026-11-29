@@ -5,6 +5,8 @@
     {
       "seed": 7720031,
       "datetime": "20380311090000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/eel-hero-touch-brushes-against-tail/.nethackrc",
       "nethackrc": "OPTIONS=name:Eel,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time,!tips,!confirm\n",
       "moves": "#polyself\ngiant eel\n\u001b\u001b8\u0007shrieker\nFl\u001bFl\u001bFl\u001bFl\u001bFl\u001bFn\u001bFn\u001bFn\u001bFn\u001b"
     }

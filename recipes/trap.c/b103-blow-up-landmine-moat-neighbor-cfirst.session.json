@@ -5,6 +5,8 @@
     {
       "seed": 18409357,
       "datetime": "20510416092718",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/b103-blow-up-landmine-moat-neighbor-cfirst/.nethackrc",
       "nethackrc": "OPTIONS=name:B103MineFlow,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": ".#levelchange\n7\n\u0017water walking boots\nWn\u0017moat\nl#wizwish\ntrapped land mine\nhl"
     }

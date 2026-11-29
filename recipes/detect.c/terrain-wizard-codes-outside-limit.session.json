@@ -5,6 +5,8 @@
     {
       "seed": 1482906,
       "datetime": "20520809111213",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/detect.c/terrain-wizard-codes-outside-limit/.nethackrc",
       "nethackrc": "OPTIONS=name:TerrainWitness,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!acoustics,!autopickup\n",
       "moves": "   e    \u001b."
     }

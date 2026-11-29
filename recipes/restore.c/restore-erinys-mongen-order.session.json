@@ -5,12 +5,16 @@
     {
       "seed": 40917726,
       "datetime": "20470203110517",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/restore-erinys-mongen-order/.nethackrc",
       "nethackrc": "OPTIONS=name:Ingrid,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug,pettype:cat,!legacy,!tutorial,!splash_screen,!autopickup\n",
       "moves": "\n\u0017wand of death\nsFl\n\nSy"
     },
     {
       "seed": 40917726,
       "datetime": "20470203110517",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/restore-erinys-mongen-order/.nethackrc",
       "nethackrc": "OPTIONS=name:Ingrid,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug,pettype:cat,!legacy,!tutorial,!splash_screen,!autopickup\n",
       "moves": "\n\n\u0007&\n\u0007&\n\u0007&\n\u0007&\n"
     }

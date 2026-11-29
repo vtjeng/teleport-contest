@@ -5,6 +5,8 @@
     {
       "seed": 5522019,
       "datetime": "20390408111500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/hack.c/classify_terrain-xorn-in-wished-locked-door/.nethackrc",
       "nethackrc": "OPTIONS=name:Ugg,role:Caveman,race:dwarf,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time,terrainstatus",
       "moves": " #polyself\nxorn\n h\u0017locked door\nlh"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 91827364,
       "datetime": "20650716152000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/invent.c/engulfer-merges-wished-corpses-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:Stomach,role:Valkyrie,race:dwarf,gender:female,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips,pettype:none\n",
       "moves": " \u0007fog cloud\nmsmsms \u0017uncursed storm giant corpse\n\u0017uncursed storm giant corpse\n\u0017uncursed storm giant corpse\nmsms"
     }

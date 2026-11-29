@@ -5,6 +5,8 @@
     {
       "seed": 47120958,
       "datetime": "20530405120321",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/monmove.c/chromatic-dragon-balks-breath/.nethackrc",
       "nethackrc": "OPTIONS=name:Bram,role:Knight,race:human,gender:male,align:lawful,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,time\n",
       "moves": "\n\u0007Chromatic Dragon\nyllll"
     }

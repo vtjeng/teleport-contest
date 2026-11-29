@@ -5,6 +5,8 @@
     {
       "seed": 1442914,
       "datetime": "20580409103011",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/untrap-squeaky-grease-ranger/.nethackrc",
       "nethackrc": "OPTIONS=name:Untrap1442914,role:Ranger,race:human,gender:male,align:chaotic,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen,time\n",
       "moves": " l\u0017uncursed can of grease (5)\n   \u0017squeaky board\n  \u0006#untrap\n>g    #untrap\n>g ."
     }

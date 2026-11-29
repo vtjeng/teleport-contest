@@ -5,6 +5,8 @@
     {
       "seed": 8428122,
       "datetime": "20320415090000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/fountain.c/dipfountain-water-snakes-independent-a2/.nethackrc",
       "nethackrc": "OPTIONS=name:DipSnakeA2,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": "\u0017fountain\n#dip\ndy"
     }

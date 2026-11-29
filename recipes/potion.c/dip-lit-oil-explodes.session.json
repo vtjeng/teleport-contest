@@ -5,6 +5,8 @@
     {
       "seed": 8840217,
       "datetime": "20360823193000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/potion.c/dip-lit-oil-explodes/.nethackrc",
       "nethackrc": "OPTIONS=name:OilBoom,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": " \u0017uncursed potion of oil\n\u0017uncursed potion of fruit juice\nae#dip\nef \u001b"
     }

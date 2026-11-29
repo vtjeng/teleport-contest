@@ -5,6 +5,8 @@
     {
       "seed": 93371008,
       "datetime": "20410913130911",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/insight.c/enlightenment-quit-wizard/.nethackrc",
       "nethackrc": "OPTIONS=name:Background,role:Wizard,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": " #quit\nynny     "
     }

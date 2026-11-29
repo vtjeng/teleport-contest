@@ -285,6 +285,7 @@ import { add_menu_heading, choose_classes_menu, getlin, select_menu } from './wi
 import { displayTtyTextWindow } from './tty_menu.js';
 import { choose_disco_sort } from './o_init.js';
 import { game } from './gstate.js';
+import { extension_listing, parse_mods_option } from './extensions.js';
 import { reset_glyphmap } from './display_glyphmap.js';
 import { initial_instance_globals } from './decl.js';
 import { signed_char } from './global.js';
@@ -6129,9 +6130,19 @@ function applyOption(result, optionState, element, lineNumber, aliasState) {
         optionError(lineNumber, `unported prefix option '${statement}'`);
     }
     // phase2/extensions/API.md, "The `mods` option", is a host option that C
-    // NetHack lacks: it names the extension modules a game enables. This port
-    // installs no module yet, so every value leaves the game ordinary NetHack.
-    if (!name && parsedName === 'mods') return;
+    // NetHack lacks: it names the extension modules a game enables. It is
+    // read against the launch's listing (js/extensions.js), which exists
+    // before the .nethackrc is; a later `mods` replaces an earlier one, and
+    // js/jsmain.js applies the last. With no module configured the option
+    // has nothing to choose from and is ignored.
+    if (!name && parsedName === 'mods') {
+        const listing = extension_listing(game);
+        if (!listing.length) return;
+        const parsed = parse_mods_option(value, negated, listing);
+        for (const error of parsed.errors) configErrorAdd(result, error);
+        result.modsEnabled = parsed.enabled;
+        return;
+    }
     if (!name) {
         // options.c:687-689, the last arm of parseoptions().
         configErrorAdd(

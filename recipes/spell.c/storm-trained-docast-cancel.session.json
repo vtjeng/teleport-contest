@@ -5,6 +5,8 @@
     {
       "seed": 1452915,
       "datetime": "20590417113521",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/spell.c/storm-trained-docast-cancel/.nethackrc",
       "nethackrc": "OPTIONS=name:StormC145,role:Wizard,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!tips\n",
       "moves": " \u0017blessed spellbook of fireball\n\u00173 blessed potions of gain level\n   qf  qf  qf  ro ............................................................ #enhance\nyp \u001bZc   $$\u001b     "
     }

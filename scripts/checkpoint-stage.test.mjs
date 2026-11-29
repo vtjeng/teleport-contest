@@ -16,14 +16,14 @@ function stages() {
     }));
 }
 
-test('CI includes every local checkpoint check and scans before checking input boundaries', () => {
+test('CI includes every local checkpoint check', () => {
     const groups = checkpointGroups();
-    assert.deepEqual(Object.keys(groups), ['tests', 'sources', 'score', 'recordings', 'scan']);
+    assert.deepEqual(Object.keys(groups), ['tests', 'sources', 'score', 'recordings']);
     // Summarizer closures are recreated on each call; compare command identity.
     const identities = commands => commands.map(({ summarize, ...command }) =>
         ({ ...command, summarize: Boolean(summarize) }));
     assert.deepEqual(identities(Object.values(groups).flat()), identities(checkpointCommands()));
-    assert.deepEqual(groups.scan.map(({ label }) => label), ['session scan', 'end-of-input over-read', 'browser playability']);
+    assert.deepEqual(groups.score.map(({ label }) => label), ['fixed sessions', 'worked example']);
 });
 
 test('CI jobs may finish in any order without changing the combined checkpoint', () => {
@@ -71,7 +71,8 @@ test('the CI test jobs request each Node test shard exactly once', () => {
         Array.from({ length: TEST_SHARDS }, (_, index) => `tests-${index + 1}`));
     for (let index = 1; index <= TEST_SHARDS; index++) {
         assert.deepEqual(groups[`tests-${index}`][0].args,
-            ['scripts/run-test-suite.mjs', 'default', '--shard', `${index}/${TEST_SHARDS}`]);
+            ['scripts/run-test-suite.mjs', 'default', '--shard', `${index}/${TEST_SHARDS}`,
+                '--failures', '.cache/test-failures.json']);
     }
 });
 

@@ -5,6 +5,8 @@
     {
       "seed": 8432008,
       "datetime": "20261103154500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/pray.c/hallucinated-deity-monochrome/.nethackrc",
       "nethackrc": "OPTIONS=name:HallucAstral,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,acoustics,!autopickup,!tips,!color\n",
       "moves": "  \u0017uncursed +0 helm of opposite alignment\n    #wizlevelport\n?\n>J     nothing\n    We       #wizintrinsic\n8h\n    m.   "
     }

@@ -4,6 +4,8 @@
   "segments": [{
     "seed": 3846117,
     "datetime": "20271106152640",
+    "tzOffset": 240,
+    "configfile_path": "/tmp/nhrc/recipes/eat.c/tin-details-known-object-blocked/.nethackrc",
     "nethackrc": "OPTIONS=name:TinNameTrial,role:Barbarian,race:human,gender:female,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!acoustics,!autopickup\n",
     "moves": "\u0017cursed tin of kobold meat\nN eNameAttempt\n"
   }]

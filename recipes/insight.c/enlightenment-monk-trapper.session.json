@@ -5,6 +5,8 @@
     {
       "seed": 93371004,
       "datetime": "20790317130911",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/insight.c/enlightenment-monk-trapper/.nethackrc",
       "nethackrc": "OPTIONS=name:Background,role:Monk,race:human,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": " #polyself\ntrapper\n      #monster\n \u0018          "
     }

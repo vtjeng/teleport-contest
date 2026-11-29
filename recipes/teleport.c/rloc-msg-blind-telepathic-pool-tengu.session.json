@@ -5,6 +5,8 @@
     {
       "seed": 4106637,
       "datetime": "20570105203000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/teleport.c/rloc-msg-blind-telepathic-pool-tengu/.nethackrc",
       "nethackrc": "OPTIONS=name:Hildr,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips\nOPTIONS=monpolycontrol\n",
       "moves": " \u0017amulet of ESP\nPe\u0017ring of levitation\nPfr \u0017pool\nl\u0017blindfold\nPg\u0007giant eel\n\u0017wand of polymorph\nzhhtengu\nmsmsmsmsms "
     }

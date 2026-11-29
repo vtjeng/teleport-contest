@@ -5,12 +5,16 @@
     {
       "seed": 582016,
       "datetime": "20270314093000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/new-item-letter-after-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:Lettered,role:Samurai,race:human,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": "\u0017orange\ndcSy"
     },
     {
       "seed": 582017,
       "datetime": "20270314101500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/new-item-letter-after-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:Lettered,role:Samurai,race:human,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": " n\u0017apple\ni\u001b"
     }

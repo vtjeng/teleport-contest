@@ -5,6 +5,8 @@
   {
    "seed": 8822032,
    "datetime": "20450722093000",
+   "tzOffset": 240,
+   "configfile_path": "/tmp/nhrc/recipes/sit.c/throne_sit_effect-debug-choice-past-2-to-the-32-picks-effect-one/.nethackrc",
    "nethackrc": "OPTIONS=name:Brynja,role:Valkyrie,race:dwarf,gender:female,align:lawful\nOPTIONS=playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup\n",
    "moves": "l\u0017throne\n#sit\n 4294967297\n "
   }

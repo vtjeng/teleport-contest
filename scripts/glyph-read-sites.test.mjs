@@ -169,6 +169,15 @@ const SITES = [
     ['hack.js', 'domove_core', 'drawn', 1, ['hack.c domove_core']],
     ['lock.js', 'pick_lock', 'remembered', 2, ['lock.c pick_lock']],
     ['lock.js', 'doopen_indir', 'remembered', 2, ['lock.c doopen_indir']],
+    // Livesnap export (phase2/state/FIELDS.md 8.2 and 14), which C has no
+    // function for: the map memory saves rm.glyph, and the presentation
+    // part lists each square whose drawn glyph differs from it.
+    ['livesnap.js', 'mapRecord', 'remembered', 1, [],
+        'Livesnap CellMemoryColumns.rememberedGlyph, from rm.glyph'],
+    ['livesnap.js', 'presentationDocument', 'drawn', 1, [],
+        'Livesnap PresentationDocument.drawnGlyphs, from gg.gbuf'],
+    ['livesnap.js', 'presentationDocument', 'remembered', 1, [],
+        'Livesnap drawnGlyphs compares each drawn glyph with rm.glyph'],
     ['lock.js', 'doclose', 'remembered', 2, ['lock.c doclose']],
     ['mkmaze.js', 'resetAirLocation', 'remembered', 1, [],
         'mkmaze.c assigns a whole struct rm (water_pos, air_pos at '
@@ -299,9 +308,10 @@ test('the exception counts are the ones last reviewed', () => {
     // 4: POSITIONBAR, nhl_getmap(), display.c's macros, and the background
     // glyph. A new row needs its reason.
     assert.equal(UNPORTED.size, 4);
-    // 6: cls(), makeLocation(), resetAirLocation() and three glyph-buffer
-    // snapshot helpers in js/startup_a11y.js.
-    assert.equal(SITES.filter((row) => row[4].length === 0).length, 6);
+    // 9: cls(), makeLocation(), resetAirLocation(), three glyph-buffer
+    // snapshot helpers in js/startup_a11y.js, and the Livesnap export's
+    // three reads in js/livesnap.js, which no C function does.
+    assert.equal(SITES.filter((row) => row[4].length === 0).length, 9);
 });
 
 test('the scan finds the access however it is spelled', () => {

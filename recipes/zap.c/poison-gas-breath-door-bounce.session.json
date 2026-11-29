@@ -5,6 +5,8 @@
     {
       "seed": 61730294,
       "datetime": "20510927162205",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/zap.c/poison-gas-breath-door-bounce/.nethackrc",
       "nethackrc": "OPTIONS=name:Verdigris,role:Healer,race:gnome,gender:male,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,!tips\n",
       "moves": " nl#wizwish\nblessed potion of gain energy\nql#polyself\ngreen dragon\n\u001b#monster\nl\u001bss"
     }

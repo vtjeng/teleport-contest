@@ -5,6 +5,8 @@
     {
       "seed": 137272,
       "datetime": "20460203101112",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/erode-destroy-worn-suit.recipe/.nethackrc",
       "nethackrc": "OPTIONS=name:Erodesuit,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!autopickup,!acoustics\n",
       "moves": ".T\u0017uncursed thoroughly burnt leather armor\nWe.....\u0017uncursed scroll of destroy armor\nrf ."
     }

@@ -5,12 +5,16 @@
     {
       "seed": 4418027,
       "datetime": "20390214081500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/unixmain.c/askname-save-restore/.nethackrc",
       "nethackrc": "OPTIONS=role:Ranger,race:gnome,gender:male,align:neutral,!legacy,!tutorial,!splash_screen,!autopickup,pettype:none,!selectsaved\n",
       "moves": "Corvin\n s Sy"
     },
     {
       "seed": 4418028,
       "datetime": "20390214083000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/unixmain.c/askname-save-restore/.nethackrc",
       "nethackrc": "OPTIONS=role:Ranger,race:gnome,gender:male,align:neutral,!legacy,!tutorial,!splash_screen,!autopickup,pettype:none,!selectsaved\n",
       "moves": "Corvin\n s:"
     }

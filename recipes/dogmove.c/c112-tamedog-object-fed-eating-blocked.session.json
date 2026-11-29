@@ -5,6 +5,8 @@
     {
       "seed": 202610061133,
       "datetime": "20261006131300",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dogmove.c/c112-tamedog-object-fed-eating-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:C112DogEat,role:Wizard,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none\n",
       "moves": "#wizwish\nfood ration\ndrop food ration\n....."
     }

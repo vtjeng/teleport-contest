@@ -5,6 +5,8 @@
     {
       "seed": 9187603,
       "datetime": "20361116134500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/insight.c/wizard-birth-ordinary/.nethackrc",
       "nethackrc": "OPTIONS=name:Born9187603,role:Healer,race:human,gender:male,align:neutral,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": ".#wizborn\n"
     }

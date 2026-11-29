@@ -4,6 +4,8 @@
     {
       "seed": 8411121,
       "datetime": "20261023120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dog.c/disguised-migration-ordinary/.nethackrc",
       "nethackrc": "OPTIONS=name:MimicFall,role:Caveman,race:human,gender:male,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!acoustics,!debug_mongen,!autopickup\n",
       "moves": " #wizgenesis\npeaceful kitten\n#migratemons\n -1\n#migratemons\n   \n"
     }

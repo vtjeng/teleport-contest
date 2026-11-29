@@ -5,6 +5,8 @@
     {
       "seed": 7310524,
       "datetime": "20310214093000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/muse.c/pestilence-defensive-sickness-merge/.nethackrc",
       "nethackrc": "OPTIONS=name:PlagueCount,role:Valkyrie,race:dwarf,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!autopickup\n",
       "moves": "24\u0007Pestilence\ny#wizmakemap\n"
     }

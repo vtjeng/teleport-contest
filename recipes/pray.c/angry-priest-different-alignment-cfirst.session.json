@@ -4,6 +4,8 @@
     {
       "seed": 43061737,
       "datetime": "20551010101610",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/pray.c/angry-priest-different-alignment-cfirst/.nethackrc",
       "nethackrc": "OPTIONS=name:TurnWitness,role:Wizard,race:human,gender:male,align:chaotic,playmode:debug,pettype:none\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!acoustics,!debug_mongen\n",
       "moves": "#wizwish\nblessed scroll of teleportation\n#levelchange\n10\n        #wizloaddes\nKni-loca.lua\n ro   _. #wizwish\nnewt corpse\n #offer\np\ny "
     }

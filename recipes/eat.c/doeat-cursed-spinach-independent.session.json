@@ -4,6 +4,8 @@
   "segments": [{
     "seed": 2579018,
     "datetime": "20271104121530",
+    "tzOffset": 240,
+    "configfile_path": "/tmp/nhrc/recipes/eat.c/doeat-cursed-spinach-independent/.nethackrc",
     "nethackrc": "OPTIONS=name:TinTrial,role:Barbarian,race:human,gender:female,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!acoustics,!autopickup\n",
     "moves": "\u0017cursed tin of spinach\nee  y"
   }]

@@ -5,6 +5,8 @@
     {
       "seed": 1483064,
       "datetime": "20930819151617",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mhitu.c/mattacku-pet-ranged-dog/.nethackrc",
       "nethackrc": "OPTIONS=name:HiddenEncounter,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips,!verbose,!acoustics,!autopickup,!debug_mongen,pettype:none\n",
       "moves": "\u0017potion of confusion\n\u0007tame dog\nten  \n   m. m. m. m. m. m. m. m. m. m. m. m. m. m. m. m. "
     }

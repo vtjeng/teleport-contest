@@ -5,6 +5,8 @@
     {
       "seed": 117261307,
       "datetime": "21070910141400",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/do.c/c117-potion-heals-leg-wounds/.nethackrc",
       "nethackrc": "OPTIONS=name:StoneStages,role:Rogue,race:human,gender:male,align:chaotic,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": " #wizintrinsic\n17m\n \u0017blessed potion of extra healing\nqg  ."
     }

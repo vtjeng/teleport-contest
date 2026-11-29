@@ -5,12 +5,16 @@
     {
       "seed": 7311,
       "datetime": "20270315104500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dungeon.c/quest-locate-arrival-after-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:Pilgrim,role:Priest,race:human,gender:male,align:lawful\nOPTIONS=playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": "Sy"
     },
     {
       "seed": 7312,
       "datetime": "20270316120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dungeon.c/quest-locate-arrival-after-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:Pilgrim,role:Priest,race:human,gender:male,align:lawful\nOPTIONS=playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": "\nn\u0016?\n>z  "
     }

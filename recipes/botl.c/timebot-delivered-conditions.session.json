@@ -5,6 +5,8 @@
     {
       "seed": 815330,
       "datetime": "20261117081500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/botl.c/timebot-delivered-conditions/.nethackrc",
       "nethackrc": "OPTIONS=name:Sicko,role:Priest,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,showexp,time\nOPTIONS=cond_slip,cond_woundedlegs\nOPTIONS=pettype:none,!acoustics,playmode:debug\n",
       "moves": "\u001760000 gold pieces\n #levelchange\n30\n\u001b\u0007jackal\n#wizintrinsic\n5e100f100g100h100i100j100l100m100q\n       ms ms ms ms ms ms ms ms ms ms"
     }

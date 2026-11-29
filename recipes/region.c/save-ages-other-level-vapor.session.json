@@ -5,12 +5,16 @@
     {
       "seed": 66820374,
       "datetime": "20460728154407",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/region.c/save-ages-other-level-vapor/.nethackrc",
       "nethackrc": "OPTIONS=name:Rowan,role:Monk,race:human,gender:male,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,time\n",
       "moves": "\n\u0007fog cloud\nms\u00162\nmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsSy"
     },
     {
       "seed": 66820374,
       "datetime": "20460728154407",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/region.c/save-ages-other-level-vapor/.nethackrc",
       "nethackrc": "OPTIONS=name:Rowan,role:Monk,race:human,gender:male,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,time\n",
       "moves": "\n\n\u00161\nmsmsms"
     }

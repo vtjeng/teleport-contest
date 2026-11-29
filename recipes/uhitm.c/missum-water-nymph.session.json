@@ -5,6 +5,8 @@
     {
       "seed": 16271019,
       "datetime": "20560512131417",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/missum-water-nymph/.nethackrc",
       "nethackrc": "OPTIONS=name:Ada,role:Healer,race:human,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!debug_mongen,!acoustics,!autopickup\n",
       "moves": "     w-     #polyself\nwater nymph\n     #wizgenesis\npeaceful stone golem\n     Fb     Fb     Fb     Fb     Fb     Fb     "
     }

@@ -5,6 +5,8 @@
     {
       "seed": 1185317,
       "datetime": "20270909101500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wintty.c/render-status-version-three-lines/.nethackrc",
       "nethackrc": "OPTIONS=name:Ek,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips,showvers,time,statuslines:3\n",
       "moves": "\n\u0017potion of blindness\nqe\u0017potion of hallucination\nqf\u0017potion of confusion\nqgss"
     }

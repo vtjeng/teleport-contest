@@ -5,12 +5,16 @@
     {
       "seed": 8840213,
       "datetime": "20370309161000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/bones.c/bones-engraving-wiped-by-minotaur/.nethackrc",
       "nethackrc": "OPTIONS=name:Ingrid,role:Valkyrie,race:dwarf,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!autopickup\n",
       "moves": " \u00163\nE- Ingrid fell here\nh\u0007minotaur\nmsmsmsmsmsmsmsmsmsmsmsmsmsmsms  yqy"
     },
     {
       "seed": 8840237,
       "datetime": "20370311074500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/bones.c/bones-engraving-wiped-by-minotaur/.nethackrc",
       "nethackrc": "OPTIONS=name:Ingrid,role:Valkyrie,race:dwarf,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!autopickup\n",
       "moves": " \u00163\nyy \u0017blessed potion of object detection\nqe  \u001b\u0014 kLLLllll. "
     }

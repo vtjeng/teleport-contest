@@ -5,6 +5,8 @@
     {
       "seed": 92838101,
       "datetime": "20260928120631",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/potion.c/hallucination-uncursed-independent-b38/.nethackrc",
       "nethackrc": "OPTIONS=name:HallucinationB38,role:Wizard,race:human,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none\n",
       "moves": " \u0017uncursed potion of hallucination\nqo"
     }

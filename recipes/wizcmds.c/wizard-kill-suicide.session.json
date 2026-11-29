@@ -5,6 +5,8 @@
     {
       "seed": 14629034,
       "datetime": "20650716132800",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wizcmds.c/wizard-kill-suicide/.nethackrc",
       "nethackrc": "OPTIONS=name:Killsuicide,role:Valkyrie,race:human,gender:female,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!acoustics,!tips,!verbose,!debug_mongen,pettype:none\nBINDINGS=V:wizkill\n",
       "moves": " #wizkill\n.yes\nn "
     }

@@ -5,6 +5,8 @@
     {
       "seed": 88002,
       "datetime": "20260920171500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/botl.c/getpos-menu-status-reset-cursor/.nethackrc",
       "nethackrc": "OPTIONS=name:Odile,role:Archeologist,race:dwarf,gender:female,align:lawful,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips,time\n",
       "moves": " #wizlevelport\n?\n>B\n \u0014# !ac\u001b"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 73021945,
       "datetime": "20480914093512",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wintty.c/menu-item-too-long-ape-remove/.nethackrc",
       "nethackrc": "OPTIONS=name:Ivo,role:Priest,race:human,gender:male,align:lawful,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\nAUTOPICKUP_EXCEPTION=\"<longexceptionpatternlongexceptionpatternlongexceptionpatternlongexceptionpatternlongexceptionpatternlongexceptionpatternlongexceptionpatternlongexceptionpatternlongexceptionpatternlongexceptionpatternlongexceptionpatternlongexceptionpatternlongexception\"\n",
       "moves": "\u001b#optionsfull\n:autopickup exceptions\n\nra\n\u001b\u001b"
     }

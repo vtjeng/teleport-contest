@@ -5,6 +5,8 @@
     {
       "seed": 79041005,
       "datetime": "20410317092745",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/detect.c/clairvoyance-spell-samurai-basic-c79-variation/.nethackrc",
       "nethackrc": "OPTIONS=name:C79Basic,role:Samurai,race:human,gender=female,align:lawful,playmode=debug,!legacy,!tutorial,!splash_screen,showexp,time,pettype:none,!autopickup\n",
       "moves": " #wizcast\nt\u001b"
     }

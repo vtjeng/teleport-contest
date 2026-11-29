@@ -5,6 +5,8 @@
     {
       "seed": 260927235,
       "datetime": "20260927043000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/potion.c/gain-level-cursed-amulet-earth-c23/.nethackrc",
       "nethackrc": "OPTIONS=name:GainEarth,role:Wizard,race:human,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none\n",
       "moves": " \u0017Amulet of Yendor\n  cursed potion of gain level\nqp"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 19035026,
       "datetime": "20671122192939",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/spell.c/preflight-teleport-mode-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:Preflight,role:Wizard,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "  .\u00173 blessed potions of gain energy\n  qn  qn  qn  m\u0014s      ."
     }

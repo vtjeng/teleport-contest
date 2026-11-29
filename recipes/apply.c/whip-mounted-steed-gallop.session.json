@@ -5,6 +5,8 @@
     {
       "seed": 1462921,
       "datetime": "20910617121314",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/apply.c/whip-mounted-steed-gallop/.nethackrc",
       "nethackrc": "OPTIONS=name:WhipKick,role:Knight,race:human,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips,!verbose,!autopickup,!acoustics,!debug_mongen\n",
       "moves": " \u0017bullwhip\n     #ride\nny     wi     #levelchange\n20\n     ai>      ai>      ai>      ai>      ."
     }

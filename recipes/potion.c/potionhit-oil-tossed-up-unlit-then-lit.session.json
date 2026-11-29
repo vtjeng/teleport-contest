@@ -5,6 +5,8 @@
     {
       "seed": 7400119,
       "datetime": "20420212100000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/potion.c/potionhit-oil-tossed-up-unlit-then-lit/.nethackrc",
       "nethackrc": "OPTIONS=name:Inga,role:Archeologist,race:dwarf,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time,!tips",
       "moves": " \u00174 uncursed potions of oil\nti<  \u001bai \u001btj<      n"
     }

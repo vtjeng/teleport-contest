@@ -5,6 +5,8 @@
     {
       "seed": 27183059,
       "datetime": "20570704092210",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/fruit-option-eight-bit-bytes-truncated/.nethackrc",
       "nethackrc": "OPTIONS=name:Odile,role:Monk,race:human,gender:male,align:neutral,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,eight_bit_tty\n",
       "moves": " #optionsfull\n:fruit\n\nÃ©clair au chocolat très très fin\n\u001b"
     }

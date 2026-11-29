@@ -5,6 +5,8 @@
     {
       "seed": 905163,
       "datetime": "20541203161500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/invent.c/wizidentify-class-group-accelerator/.nethackrc",
       "nethackrc": "OPTIONS=name:Brenna,role:Valkyrie,race:dwarf,gender:female,align:lawful,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
       "moves": " \u0017potion of see invisible\n\u0017potion of confusion\n\u0017scroll of teleportation\n#wizidentify\n!\n #wizidentify\n\u001b"
     }

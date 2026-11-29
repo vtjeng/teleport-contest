@@ -4,12 +4,16 @@
     {
       "seed": 6620914,
       "datetime": "20350308154210",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/herecmd-menu-without-overlay/.nethackrc",
       "nethackrc": "OPTIONS=name:Underlay,role:Priest,race:elf,gender:male,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips,!menu_overlay\nOPTIONS=pettype:none,!acoustics,!autopickup\n",
       "moves": " #herecmdmenu\n\u001b"
     },
     {
       "seed": 6620915,
       "datetime": "20350309102233",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/herecmd-menu-without-overlay/.nethackrc",
       "nethackrc": "OPTIONS=name:Underlay,role:Barbarian,race:orc,gender:female,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips,!menu_overlay\nOPTIONS=pettype:none,!acoustics,!autopickup\n",
       "moves": " #herecmdmenu\n\u001b"
     }

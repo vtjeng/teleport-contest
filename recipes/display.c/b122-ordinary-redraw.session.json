@@ -5,6 +5,8 @@
     {
       "seed": 78122004,
       "datetime": "20961006113300",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/display.c/b122-ordinary-redraw/.nethackrc",
       "nethackrc": "OPTIONS=name:DryRedraw,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": " \u0012#redraw\n"
     }

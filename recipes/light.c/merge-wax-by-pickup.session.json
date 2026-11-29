@@ -5,6 +5,8 @@
     {
       "seed": 13827013,
       "datetime": "20841126130500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/light.c/merge-wax-by-pickup/.nethackrc",
       "nethackrc": "OPTIONS=name:CandleField,role:Samurai,race:human,gender:female,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": " \u00173 uncursed wax candles\nagdg\u0017uncursed wax candle\nah,   "
     }

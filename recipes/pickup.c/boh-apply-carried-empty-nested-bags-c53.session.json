@@ -5,6 +5,8 @@
     {
       "seed": 104729,
       "datetime": "20361102103400",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/pickup.c/boh-apply-carried-empty-nested-bags-c53/.nethackrc",
       "nethackrc": "OPTIONS=name:C53ApplyHeldEmpty,role:Wizard,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": "  #wizwish\nempty uncursed bag of holding\n#wizwish\nempty uncursed bag of holding\naosp   "
     }

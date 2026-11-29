@@ -5,6 +5,8 @@
     {
       "seed": 7949,
       "datetime": "20330405060708",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/landmine-hero-fresh/.nethackrc",
       "nethackrc": "OPTIONS=name:MineProbe,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!acoustics,time\nOPTIONS=playmode:debug\n",
       "moves": "  \u0016?\n xl"
     }

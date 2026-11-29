@@ -4,6 +4,8 @@
     {
       "seed": 2690417,
       "datetime": "20370724170305",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mon.c/meatmetal-hallucinated-redraw/.nethackrc",
       "nethackrc": "OPTIONS=name:Brynja,role:Valkyrie,race:dwarf,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips,!autopickup,pettype:none,playmode:debug\n",
       "moves": "\u0017potion of hallucination\n\u001710 daggers\n\u001bqe\u001bdb\u0007rock mole\n\u001bbbssssssssssssssssssssssssssssssssssssssss"
     }

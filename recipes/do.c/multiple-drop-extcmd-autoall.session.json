@@ -4,6 +4,8 @@
     {
       "seed": 13226014,
       "datetime": "20800406121500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/do.c/multiple-drop-extcmd-autoall/.nethackrc",
       "nethackrc": "OPTIONS=name:MultiBranch14,role:Valkyrie,race:human,gender:female,align:lawful,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,menustyle:full\n",
       "moves": " #droptype\nAa\n      ."
     }

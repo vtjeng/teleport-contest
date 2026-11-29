@@ -5,6 +5,8 @@
     {
       "seed": 71002,
       "datetime": "20220309111500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/explode.c/fireball-potion-death-stops-explosion/.nethackrc",
       "nethackrc": "OPTIONS=name:Ember,role:Healer,race:gnome,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!autopickup,pettype:none\n",
       "moves": "#wizintrinsic\n>i\n \u0017wand of fire\n\u00173 potions of water\n\u00173 potions of fruit juice\naly   \u001b  \u001b y qn"
     }

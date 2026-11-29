@@ -5,6 +5,8 @@
     {
       "seed": 3371940,
       "datetime": "20340819140000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/immune_to_trap-hero-iron-golem-known-fire-scroll/.nethackrc",
       "nethackrc": "OPTIONS=name:Runa,role:Valkyrie,race:dwarf,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips,playmode:debug,!autopickup,pettype:none,paranoid_confirmation:trap\n",
       "moves": "\u001bT\u00172 scrolls of fire\n\u0017ring of fire resistance\nPfrre\r\r.j\u0017fire trap\nkjkjyhh\u0017rust trap\nhl\u001bh#polyself\niron golem\n\u001bln"
     }

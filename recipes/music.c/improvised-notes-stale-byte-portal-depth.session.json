@@ -5,6 +5,8 @@
     {
       "seed": 4242022,
       "datetime": "20590417093000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/music.c/improvised-notes-stale-byte-portal-depth/.nethackrc",
       "nethackrc": "OPTIONS=name:Sigrun,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "#wizwish\nwooden flute\naeyaeyaeyaeyaeyaeyaeyl\u0017magic portal\nhly  "
     }

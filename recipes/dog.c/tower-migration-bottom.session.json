@@ -5,6 +5,8 @@
     {
       "seed": 8411126,
       "datetime": "20261023150000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dog.c/tower-migration-bottom/.nethackrc",
       "nethackrc": "OPTIONS=name:TowerMigrant,role:Healer,race:human,gender:male,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!acoustics,!debug_mongen,!autopickup\n",
       "moves": "  #wizlevelport\nvalley\n   #wizlevelport\nwizard3\n   #wizmap\n   #wizgenesis\npeaceful kitten\n#migratemons\n -1\n   "
     }

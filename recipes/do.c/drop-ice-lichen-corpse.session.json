@@ -5,6 +5,8 @@
     {
       "seed": 60917344,
       "datetime": "20611207141630",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/do.c/drop-ice-lichen-corpse/.nethackrc",
       "nethackrc": "OPTIONS=name:IceCorpse,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!tips,!debug_mongen\n",
       "moves": " h\u0017ice\n   \u0017lichen corpse\n   de  :    "
     }

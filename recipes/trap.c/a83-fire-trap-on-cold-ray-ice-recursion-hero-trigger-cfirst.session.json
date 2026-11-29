@@ -5,6 +5,8 @@
     {
       "seed": 64100321,
       "datetime": "20321214103000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/a83-fire-trap-on-cold-ray-ice-recursion-hero-trigger-cfirst/.nethackrc",
       "nethackrc": "OPTIONS=name:A83FireTrapIce,role:Wizard,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!acoustics\nOPTIONS=pettype:none,time\n",
       "moves": "#wizintrinsic\n>>k\n \u0017pool\nh\u0017wand of cold\nzol\nl#wizintrinsic\n>2500i\n \u0017fire trap\nlhhy"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 17132012,
       "datetime": "20520918122434",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/history-abbreviated-escape-variation/.nethackrc",
       "nethackrc": "OPTIONS=name:Clio,role:Valkyrie,race:human,gender:female,align:neutral,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": ".#hist\n\u001b."
     }

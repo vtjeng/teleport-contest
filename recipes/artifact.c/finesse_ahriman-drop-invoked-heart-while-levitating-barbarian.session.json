@@ -5,6 +5,8 @@
     {
       "seed": 5560921,
       "datetime": "20400128154500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/artifact.c/finesse_ahriman-drop-invoked-heart-while-levitating-barbarian/.nethackrc",
       "nethackrc": "OPTIONS=name:Brun,role:Barbarian,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none",
       "moves": " \u0017Heart of Ahriman\n\n#invoke\nfdf    "
     }

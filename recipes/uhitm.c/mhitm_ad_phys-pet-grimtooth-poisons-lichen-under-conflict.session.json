@@ -5,6 +5,8 @@
     {
       "seed": 830411,
       "datetime": "20360522101000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/mhitm_ad_phys-pet-grimtooth-poisons-lichen-under-conflict/.nethackrc",
       "nethackrc": "OPTIONS=name:Ylva,role:Barbarian,race:human,gender:female,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips,playmode:debug,pettype:none,!autopickup,time,verbose\n",
       "moves": "\u001712 blessed potions of gain level\nqeqeqeqeqeqe qeqeqeqeqeqe\u0007tame large kobold\n\u0017uncursed -5 Grimtooth\n\u0017uncursed ring of conflict\n\u0017uncursed ring of free action\nPhldfhssssPg \u0007lichen\nms    msms    msms    msms   ms   \u0007shade\nms  msms msms ms     "
     }

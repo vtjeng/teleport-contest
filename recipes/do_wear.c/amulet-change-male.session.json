@@ -5,6 +5,8 @@
     {
       "seed": 1492902,
       "datetime": "20660819141722",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/do_wear.c/amulet-change-male/.nethackrc",
       "nethackrc": "OPTIONS=name:AmuletWitness,role:Barbarian,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips\nOPTIONS=playmode:debug,pettype:none,!acoustics,!autopickup\n",
       "moves": "   \u0017uncursed amulet of change\n#puton\ne      ."
     }

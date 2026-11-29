@@ -5,6 +5,8 @@
     {
       "seed": 1452922,
       "datetime": "20590618124533",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/getpos.c/target-jump-then-teleport-female/.nethackrc",
       "nethackrc": "OPTIONS=name:CallbackC145,role:Knight,race:human,gender:female,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!tips\nOPTIONS=!verbose\n",
       "moves": " #jump\n   \u001b \u0014   \u001b    "
     }

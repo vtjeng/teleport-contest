@@ -5,6 +5,8 @@
     {
       "seed": 38190521,
       "datetime": "20450928130100",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/read.c/remove-curse-vlad-throne-case10-c38-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:ThroneProbe,role:Healer,race:human,gender:female,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen\n",
       "moves": " \u0016Vlad's Tower\nh#wizwish\nthrone\n#sit\n10\n."
     }

@@ -4,6 +4,8 @@
     {
       "seed": 77215,
       "datetime": "20050308154500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/posixregex.c/msgtype-fixed-repeat-backref/.nethackrc",
       "nethackrc": "OPTIONS=name:Brook,role:Valkyrie,race:dwarf,gender:female,align:lawful,pettype:none,!legacy,!tutorial,!splash_screen\nMSGTYPE=hide \"(o)+\\1k\"\nMSGTYPE=stop \"((u)p )+o\\2\"\n",
       "moves": ":s:"
     }

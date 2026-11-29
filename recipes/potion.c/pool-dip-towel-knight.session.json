@@ -5,6 +5,8 @@
     {
       "seed": 18133002,
       "datetime": "20430716141022",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/potion.c/pool-dip-towel-knight/.nethackrc",
       "nethackrc": "OPTIONS=name:PoolDipProbe,role:Knight,race:human,gender:female,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "        \u0017uncursed towel\n        #polyself\ngiant eel\n        \u0017pool\n        #dip\niy                 i        "
     }

@@ -4,6 +4,8 @@
     {
       "seed": 73901286,
       "datetime": "20360929113900",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/apply.c/magic-whistled-trapped-pet-mintrap-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:TrapRecall,role=Wizard,race=human,gender=male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:dog,!autopickup,!acoustics\n",
       "moves": "\u0017magic whistle\nao"
     }

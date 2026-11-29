@@ -5,6 +5,8 @@
     {
       "seed": 5512094,
       "datetime": "20270930064500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/othropt-bare-names-silent/.nethackrc",
       "nethackrc": "OPTIONS=name:Odo,role:Barbarian,race:orc,gender:male,align:chaotic,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips\nOPTIONS=bind keys\nOPTIONS=menu colors\nOPTIONS=status highlight rules\n",
       "moves": "\n:"
     }

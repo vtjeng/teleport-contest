@@ -5,6 +5,8 @@
     {
       "seed": 8410931,
       "datetime": "20261022120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/hack.c/polymorph-overexert-hp-human-control/.nethackrc",
       "nethackrc": "OPTIONS=name:Exert,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!acoustics,!debug_mongen\n",
       "moves": " #wizwish\n210 rocks\n,y   lhlhlhlhlhlhlhlhlhlhlhlh"
     }

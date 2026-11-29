@@ -5,6 +5,8 @@
     {
       "seed": 5310074,
       "datetime": "20590823143307",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/makemap-checkpoint-forgets-temple-entry/.nethackrc",
       "nethackrc": "OPTIONS=name:Shrine,role:Valkyrie,race:dwarf,gender:female,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!tips,time\n",
       "moves": " #wizloaddes\nminetn-7\n \u0006\u0014<.\u0014_l. "
     }

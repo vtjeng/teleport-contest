@@ -4,6 +4,8 @@
     {
       "seed": 53010113,
       "datetime": "20591210141820",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/dig.c/earth-cursed-plus-one-pick-cave-collapse-v53/.nethackrc",
       "nethackrc": "OPTIONS=name:V53Prep,role:Wizard,race:human,gender:male,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "#wizlevelport\n?\n>>N                    \u0017cursed +1 pick-axe\n                    i                    #wizmap\n#wizkill\n  h. \u001b                    #wizmap\n#levelchange\n20\n                                                  #teleport\n hhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhkkkkkkkkkkkkkkk.                    ao y ",
       "recorderIsDst": true

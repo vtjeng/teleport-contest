@@ -5,12 +5,16 @@
     {
       "seed": 4151,
       "datetime": "20260608081500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/nemesis-moves-after-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:Restorer,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": "\u0007Lord Surtur\nySy"
     },
     {
       "seed": 4152,
       "datetime": "20260608093000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/nemesis-moves-after-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:Restorer,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": "\nnmsms"
     }

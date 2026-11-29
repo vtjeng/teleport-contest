@@ -5,6 +5,8 @@
     {
       "seed": 27183163,
       "datetime": "20570711121314",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/rc-key-text-utf8-bytes/.nethackrc",
       "nethackrc": "OPTIONS=name:Eir,role:Healer,race:human,gender:female,align:neutral,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!tips\nOPTIONS=menu_first_page:é\nBIND=ñ:search\n",
       "moves": "\n\n\n"
     }

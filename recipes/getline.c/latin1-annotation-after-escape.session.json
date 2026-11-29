@@ -4,6 +4,8 @@
     {
       "seed": 90127,
       "datetime": "20180424110000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/getline.c/latin1-annotation-after-escape/.nethackrc",
       "nethackrc": "OPTIONS=name:Hakon,role:Valkyrie,race:dwarf,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup\n",
       "moves": "Áx\u001bÆøß\n\u000f"
     }

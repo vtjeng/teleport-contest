@@ -5,18 +5,24 @@
     {
       "seed": 9035512,
       "datetime": "20310122193000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/files.c/selectsaved-menu-new-character/.nethackrc",
       "nethackrc": "OPTIONS=name:Mirela,role:Healer,race:gnome,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "Sy"
     },
     {
       "seed": 9035513,
       "datetime": "20310122194500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/files.c/selectsaved-menu-new-character/.nethackrc",
       "nethackrc": "OPTIONS=name:Brannoc,role:Barbarian,race:orc,gender:male,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "Sy"
     },
     {
       "seed": 9035514,
       "datetime": "20310122200000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/files.c/selectsaved-menu-new-character/.nethackrc",
       "nethackrc": "OPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "nFen\nyy"
     }

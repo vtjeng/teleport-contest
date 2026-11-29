@@ -5,6 +5,8 @@
     {
       "seed": 64018341,
       "datetime": "20510429151733",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/Mon-goal.lua/mon-goal-direct-lawful-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:MonGoalLawful,role:Monk,race:human,gender:male,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "  #wizloaddes\nMon-goal.lua\n "
     }

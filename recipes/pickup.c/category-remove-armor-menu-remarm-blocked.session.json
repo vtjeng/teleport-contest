@@ -5,6 +5,8 @@
     {
       "seed": 13226012,
       "datetime": "20800406121500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/pickup.c/category-remove-armor-menu-remarm-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:CategoryGap,role:Valkyrie,race:human,gender:female,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen,menustyle:full\n",
       "moves": " Aa\nac\n     ."
     }

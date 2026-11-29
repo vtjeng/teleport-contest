@@ -5,6 +5,8 @@
     {
       "seed": 84062011,
       "datetime": "20341017111800",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/mhitm-ad-acid-hero-defender-blocked-wizard/.nethackrc",
       "nethackrc": "OPTIONS=name:AcidWizard,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!acoustics,!safe_wait\n",
       "moves": "#wizgenesis\nhostile ochre jelly\n...................."
     }

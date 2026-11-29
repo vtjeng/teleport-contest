@@ -5,6 +5,8 @@
     {
       "seed": 104205037,
       "datetime": "20420403151627",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/read.c/wizard-genocide-removes-pet-independent-a52/.nethackrc",
       "nethackrc": "OPTIONS=name:A52WizardGenocideCat,role:Wizard,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:cat,!autopickup,!debug_mongen\n",
       "moves": " \u0017blessed scroll of genocide\nrp  *\n"
     }

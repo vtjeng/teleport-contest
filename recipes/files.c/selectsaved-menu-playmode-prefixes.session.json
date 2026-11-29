@@ -5,24 +5,32 @@
     {
       "seed": 4401927,
       "datetime": "20290611140500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/files.c/selectsaved-menu-playmode-prefixes/.nethackrc",
       "nethackrc": "OPTIONS=name:Quilla,role:Ranger,race:gnome,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": " Sy"
     },
     {
       "seed": 4401928,
       "datetime": "20290611141000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/files.c/selectsaved-menu-playmode-prefixes/.nethackrc",
       "nethackrc": "OPTIONS=name:Torvald,role:Valkyrie,race:dwarf,gender:male,align:lawful,playmode:explore\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "  Sy"
     },
     {
       "seed": 4401929,
       "datetime": "20290611141500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/files.c/selectsaved-menu-playmode-prefixes/.nethackrc",
       "nethackrc": "OPTIONS=name:Ignored,role:Priest,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": " Sy"
     },
     {
       "seed": 4401930,
       "datetime": "20290611142000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/files.c/selectsaved-menu-playmode-prefixes/.nethackrc",
       "nethackrc": "OPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "b  ns"
     }

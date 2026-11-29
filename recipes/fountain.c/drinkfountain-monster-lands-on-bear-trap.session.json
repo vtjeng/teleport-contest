@@ -5,6 +5,8 @@
     {
       "seed": 6100088,
       "datetime": "20340312103000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/fountain.c/drinkfountain-monster-lands-on-bear-trap/.nethackrc",
       "nethackrc": "OPTIONS=name:TrapFountain,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": "l\u0017beartrap\nafl\u0017fountain\nqy"
     }

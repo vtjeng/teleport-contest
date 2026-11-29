@@ -5,6 +5,8 @@
     {
       "seed": 73905113,
       "datetime": "20461021151412",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/mounted-teleport-trap-73905113/.nethackrc",
       "nethackrc": "OPTIONS=name:TeleRider,role:Knight,race:human,gender:male,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,!autopickup,!acoustics,!debug_mongen\n",
       "moves": "#ride\nuy\u0017teleportation trap\njk \u001b\u001b"
     }

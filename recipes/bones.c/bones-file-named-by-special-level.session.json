@@ -5,12 +5,16 @@
     {
       "seed": 5150101,
       "datetime": "20370401120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/bones.c/bones-file-named-by-special-level/.nethackrc",
       "nethackrc": "OPTIONS=name:Ada,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!autopickup\n",
       "moves": " \u00168\n\u0017wand of death\nze.  y qy"
     },
     {
       "seed": 5150102,
       "datetime": "20370403091500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/bones.c/bones-file-named-by-special-level/.nethackrc",
       "nethackrc": "OPTIONS=name:Taro,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!autopickup\n",
       "moves": "\u00168\n:\u00165\nyy:s"
     }

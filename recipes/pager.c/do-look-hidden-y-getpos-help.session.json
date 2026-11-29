@@ -5,6 +5,8 @@
     {
       "seed": 71629026,
       "datetime": "20310926170000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/pager.c/do-look-hidden-y-getpos-help/.nethackrc",
       "nethackrc": "OPTIONS=name:PagerC16,role:Healer,race:human,gender:female,align:neutral,!legacy,!tutorial,!splash_screen\n",
       "moves": " /y? ."
     }

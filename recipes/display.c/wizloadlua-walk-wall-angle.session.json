@@ -5,6 +5,8 @@
     {
       "seed": 61803398,
       "datetime": "20581103194210",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/display.c/wizloadlua-walk-wall-angle/.nethackrc",
       "nethackrc": "OPTIONS=name:Walker,role:Archeologist,race:dwarf,gender:male,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": "  #wizloadlua\nknox\nllllkkkkh  h  j  l"
     }

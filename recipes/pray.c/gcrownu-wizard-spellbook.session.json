@@ -4,6 +4,8 @@
   {
    "seed": 71830512,
    "datetime": "20470822101500",
+   "tzOffset": 240,
+   "configfile_path": "/tmp/nhrc/recipes/pray.c/gcrownu-wizard-spellbook/.nethackrc",
    "nethackrc": "OPTIONS=name:Crowned,role:Wizard,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!acoustics,!tips,!debug_mongen,pettype:none,!autopickup\n",
    "moves": " #levelchange\n14\n\u001b\u0017neutral altar\n\u00175 mastodon corpses\n #offer\ny #offer\ny #offer\ny n #offer\ny n #offer\ny n\u0016?\n>y \u001b\u0014 kkkkkkkkklllllllllllllll.#chat\nh  y \u001b#pray\ny n    :"
   }

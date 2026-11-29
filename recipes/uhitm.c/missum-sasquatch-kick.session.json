@@ -5,6 +5,8 @@
     {
       "seed": 16271027,
       "datetime": "20560512131417",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/missum-sasquatch-kick/.nethackrc",
       "nethackrc": "OPTIONS=name:Ada,role:Healer,race:human,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!debug_mongen,!acoustics,!autopickup\n",
       "moves": "     w-     #polyself\nsasquatch\n     #wizgenesis\npeaceful stone golem\n     \u0004by     \u0004b     \u0004b     "
     }

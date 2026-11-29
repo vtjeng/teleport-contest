@@ -5,6 +5,8 @@
     {
       "seed": 52719,
       "datetime": "20431107101500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/apply.c/mirror-ignores-reflection-his/.nethackrc",
       "nethackrc": "OPTIONS=name:Mirrorpronoun,role:Samurai,race:human,gender:female,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!acoustics,!tips,!debug_mongen,pettype:none\n",
       "moves": " \u0017uncursed mirror\n\u0007peaceful dwarf\nafj"
     }

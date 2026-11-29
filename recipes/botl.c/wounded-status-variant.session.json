@@ -5,6 +5,8 @@
     {
       "seed": 8420211,
       "datetime": "20261024043000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/botl.c/wounded-status-variant/.nethackrc",
       "nethackrc": "OPTIONS=name:LegStatus,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!acoustics,!debug_mongen,!autopickup,!tips,cond_woundedlegs\n",
       "moves": "  h\u0017trapped bear trap\nlmh       \u001220.                 \u0012"
     }

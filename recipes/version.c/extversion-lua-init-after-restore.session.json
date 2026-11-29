@@ -5,12 +5,16 @@
     {
       "seed": 40918263,
       "datetime": "20590415073318",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/version.c/extversion-lua-init-after-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:Thessaly,role:Ranger,race:orc,gender:female,align:chaotic,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": " #version\n\u001bs#version\n\u001bsSy"
     },
     {
       "seed": 40918263,
       "datetime": "20590415073318",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/version.c/extversion-lua-init-after-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:Thessaly,role:Ranger,race:orc,gender:female,align:chaotic,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "\n#version\n\u001bsss"
     }

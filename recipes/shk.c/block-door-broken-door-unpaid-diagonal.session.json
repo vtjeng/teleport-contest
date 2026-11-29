@@ -4,6 +4,8 @@
     {
       "seed": 72358,
       "datetime": "20370305211500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/shk.c/block-door-broken-door-unpaid-diagonal/.nethackrc",
       "nethackrc": "OPTIONS=name:Ledgerkeep,role:Valkyrie,race:dwarf,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug,!autopickup\n",
       "moves": "\u00163\n\u0014  HHHHhhk.h #wizwish\nbroken door\nbh, lus"
     }

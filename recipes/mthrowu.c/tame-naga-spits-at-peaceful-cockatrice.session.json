@@ -5,6 +5,8 @@
     {
       "seed": 4471203,
       "datetime": "20380311090000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/mthrowu.c/tame-naga-spits-at-peaceful-cockatrice/.nethackrc",
       "nethackrc": "OPTIONS=name:Spitter,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time,!tips\n",
       "moves": "\u0007peaceful cockatrice\n\u0007tame guardian naga\nhhhhssssssssssssssss\u001b"
     }

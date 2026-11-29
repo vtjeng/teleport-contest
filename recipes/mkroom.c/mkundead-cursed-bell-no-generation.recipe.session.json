@@ -5,6 +5,8 @@
     {
       "seed": 123061001,
       "datetime": "21120305123400",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/mkroom.c/mkundead-cursed-bell-no-generation.recipe/.nethackrc",
       "nethackrc": "OPTIONS=name:UndeadBell,role:Samurai,race:human,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": " mO>qr\n\u0017cursed +3 Bell of Opening\naf   "
     }

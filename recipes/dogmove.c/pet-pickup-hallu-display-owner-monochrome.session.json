@@ -5,6 +5,8 @@
     {
       "seed": 2026091047,
       "datetime": "20270913100000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dogmove.c/pet-pickup-hallu-display-owner-monochrome/.nethackrc",
       "nethackrc": "OPTIONS=name:PetPickupProbe,role:Healer,race:human,gender:female,align:neutral,pettype:dog,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips,!autopickup,!acoustics\nOPTIONS=!color\n",
       "moves": "  #wizintrinsic\n800h\nm.    m.    m.    m.    m.    m.    m.    m.    m.    m.    m.    m.    m.    m.    m.    m.    m.    m.    m.    m.    "
     }

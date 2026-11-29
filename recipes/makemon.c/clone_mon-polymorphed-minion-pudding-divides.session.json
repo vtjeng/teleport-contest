@@ -5,6 +5,8 @@
     {
       "seed": 6100401,
       "datetime": "20410322101500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/makemon.c/clone_mon-polymorphed-minion-pudding-divides/.nethackrc",
       "nethackrc": "OPTIONS=name:Mira,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,monpolycontrol\n",
       "moves": "\u0017wand of polymorph\n\u0007aligned cleric\nyzeyzeybrown pudding\n  Fy FyFy  "
     }

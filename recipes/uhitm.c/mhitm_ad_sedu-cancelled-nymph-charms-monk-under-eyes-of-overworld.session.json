@@ -5,6 +5,8 @@
     {
       "seed": 4418201,
       "datetime": "20410613101500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/mhitm_ad_sedu-cancelled-nymph-charms-monk-under-eyes-of-overworld/.nethackrc",
       "nethackrc": "OPTIONS=name:Ikuko,role:Monk,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time",
       "moves": " \u0017Eyes of the Overworld\n\u001b\u0017potion of blindness\n\u001b\u0017wand of cancellation\n\u001bPk\u001bql\u001b\u0007water nymph\n\u001bzmh\u001bms\u001bms\u001b"
     }

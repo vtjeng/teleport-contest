@@ -5,6 +5,8 @@
     {
       "seed": 4417001,
       "datetime": "20380622141500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/hack.c/underwater-remembered-unseen-marker/.nethackrc",
       "nethackrc": "OPTIONS=name:Ogma,role:Caveman,race:human,gender:male,align:lawful,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
       "moves": "\u0017amulet of magical breathing\nPf\u0017blindfold\n\u0017wand of teleportation\n\u0007gnome lord\nPgFbzhj\u0017pool\nlmh  j  s"
     }

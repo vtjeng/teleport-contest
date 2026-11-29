@@ -4,12 +4,16 @@
     {
       "seed": 730461,
       "datetime": "20290817063000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/getline.c/menu-search-after-config-error-raw-print/.nethackrc",
       "nethackrc": "OPTIONS=role:Priest,race:elf,gender:male,align:chaotic\nOPTIONS=!autopickup,!legacy,!tutorial,pettype:none\n",
       "moves": "Faelar\r  kSy"
     },
     {
       "seed": 730462,
       "datetime": "20290817064500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/getline.c/menu-search-after-config-error-raw-print/.nethackrc",
       "nethackrc": "OPTIONS=role:Priest,race:elf,gender:male,align:chaotic\nOPTIONS=!autopickup,!legacy,!tutorial,pettype:none\nOPTIONS=menu_headlines\n",
       "moves": "\r:el\r",
       "terminalSignal": "SIGABRT",
@@ -18,6 +22,8 @@
     {
       "seed": 730463,
       "datetime": "20290817070000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/getline.c/menu-search-after-config-error-raw-print/.nethackrc",
       "nethackrc": "OPTIONS=role:Priest,race:elf,gender:male,align:chaotic\nOPTIONS=!autopickup,!legacy,!tutorial,pettype:none\n",
       "moves": "a i"
     }

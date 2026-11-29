@@ -5,6 +5,8 @@
     {
       "seed": 9493315,
       "datetime": "20360304090000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/wizwish-pool-container-water-damage-chain-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:ChainPilot,role:Wizard,race:human,gender:female,align:neutral\nOPTIONS=playmode:debug,menustyle:traditional,!legacy,!tutorial,!splash_screen,pettype:none,!acoustics\n",
       "moves": "  s#wizwish\nempty unlocked chest\ndo#loot\ni!\ny nn\n\u0017pool\n#loot\no!\n"
     }

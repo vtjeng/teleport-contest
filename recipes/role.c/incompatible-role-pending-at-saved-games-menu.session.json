@@ -5,12 +5,16 @@
     {
       "seed": 61222,
       "datetime": "20270516183000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/role.c/incompatible-role-pending-at-saved-games-menu/.nethackrc",
       "nethackrc": "OPTIONS=name:Tova,role:Ranger,race:gnome,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "s\u001bSy"
     },
     {
       "seed": 61223,
       "datetime": "20270517183000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/role.c/incompatible-role-pending-at-saved-games-menu/.nethackrc",
       "nethackrc": "OPTIONS=race:orc,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "ngame\ranRolf\r\u0010\u0010\u0010\u0010\u001b"
     }

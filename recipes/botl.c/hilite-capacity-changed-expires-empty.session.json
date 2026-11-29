@@ -5,6 +5,8 @@
     {
       "seed": 81201,
       "datetime": "20320419151208",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/botl.c/hilite-capacity-changed-expires-empty/.nethackrc",
       "nethackrc": "OPTIONS=name:Ivo,role:Wizard,race:human,gender:male,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips,color,time\nOPTIONS=statushilites:2\nOPTIONS=hilite_status:carrying-capacity/changed/red&inverse\n",
       "moves": "\u001750000 gold pieces\n ssssd$ssssssssssss"
     }

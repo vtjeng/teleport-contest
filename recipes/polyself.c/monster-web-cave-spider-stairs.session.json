@@ -5,6 +5,8 @@
     {
       "seed": 771007,
       "datetime": "20261001143000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/polyself.c/monster-web-cave-spider-stairs/.nethackrc",
       "nethackrc": "OPTIONS=name:Polly,role:Wizard,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug\n",
       "moves": "#polyself\ncave spider\n    #monster\ns"
     }

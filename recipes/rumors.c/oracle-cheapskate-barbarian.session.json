@@ -5,6 +5,8 @@
     {
       "seed": 8144102,
       "datetime": "20430512091100",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/rumors.c/oracle-cheapskate-barbarian/.nethackrc",
       "nethackrc": "OPTIONS=name:Seer8144102,role:Barbarian,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": " \u001799 gold pieces\n\u0007peaceful Oracle\ny   #chat\nlny ."
     }

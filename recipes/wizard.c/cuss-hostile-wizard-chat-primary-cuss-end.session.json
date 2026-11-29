@@ -5,6 +5,8 @@
     {
       "seed": 960101,
       "datetime": "20360101120000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/wizard.c/cuss-hostile-wizard-chat-primary-cuss-end/.nethackrc",
       "nethackrc": "OPTIONS=name:CussWizardOne,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!acoustics\n",
       "moves": " #wizgenesis\nhostile Wizard of Yendor\ny#chat\nh"
     }

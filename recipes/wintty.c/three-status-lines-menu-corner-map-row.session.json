@@ -5,6 +5,8 @@
     {
       "seed": 7029,
       "datetime": "20261104120000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/wintty.c/three-status-lines-menu-corner-map-row/.nethackrc",
       "nethackrc": "OPTIONS=name:Wizard,role:Wizard,race:elf,gender:male,align:chaotic\nOPTIONS=playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,statuslines:3,time\n",
       "moves": "\u0006#name\ni?c\u001b"
     }

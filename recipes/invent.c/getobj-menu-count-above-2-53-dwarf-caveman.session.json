@@ -5,6 +5,8 @@
     {
       "seed": 3141001,
       "datetime": "20260214081500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/invent.c/getobj-menu-count-above-2-53-dwarf-caveman/.nethackrc",
       "nethackrc": "OPTIONS=name:Ugg,role:Caveman,race:dwarf,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "\nd?9007199254741022d\u001b\u001bi"
     }

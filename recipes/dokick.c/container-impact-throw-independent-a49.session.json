@@ -5,6 +5,8 @@
     {
       "seed": 81427563,
       "datetime": "20481205090700",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/dokick.c/container-impact-throw-independent-a49/.nethackrc",
       "nethackrc": "OPTIONS=name:A49ThrowCheck,role:Wizard,race:human,gender:female,align:chaotic\nOPTIONS=playmode:debug,menustyle:traditional,!legacy,!tutorial,!splash_screen,pettype:none,!acoustics,time,!autopickup\n",
       "moves": "  #wizwish\nempty unlocked sack\ndo #loot\ni!\ny nnn,tol"
     }

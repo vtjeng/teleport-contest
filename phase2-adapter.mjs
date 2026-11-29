@@ -7,8 +7,11 @@
 //   for (const key of keys) observation = await session.step(key);
 //   await session.close();
 //
-// This version plays ordinary NetHack only. Livesnap saves, undo and redo, and
-// extension modules are later work; each refuses with an error that says so.
+// Extension modules in config.jsModules are listed and checked here
+// (js/extensions.js list_extension_modules()) and loaded by the game once
+// its selection is final. session.exportLivesnap() writes a Livesnap save
+// (js/livesnap.js). Livesnap import and undo and redo are later work; each
+// refuses with an error that says so.
 //
 // How a game is stepped one key at a time
 // ---------------------------------------
@@ -52,6 +55,8 @@ import { GameDisplay } from './js/game_display.js';
 import { getRngLog, isTerminated } from './js/rng.js';
 import { moveloop_core } from './js/allmain.js';
 import { nomux_get_cursor } from './js/tty_rawprint.js';
+import { list_extension_modules } from './js/extensions.js';
+import { exportLivesnap } from './js/livesnap.js';
 
 const ROWS = 24;
 const COLS = 80;
@@ -166,10 +171,10 @@ function checkConfig(config) {
         throw new TypeError('config.tzOffset must be an integer number of minutes');
     if (typeof nethackrc !== 'string')
         throw new TypeError('config.nethackrc must be a string');
-    if (Array.isArray(config.jsModules) && config.jsModules.length) {
-        throw new Error('Extension modules (config.jsModules) are not '
-            + 'implemented in this adapter yet');
-    }
+    // phase2/extensions/API.md, "Module identity and loading": a module
+    // whose record or module.json breaks a rule is refused before
+    // character creation, so no game starts with it.
+    return list_extension_modules(config.jsModules);
 }
 
 // ── Session ──
@@ -189,13 +194,20 @@ class Phase2Session {
     #passes = 0;
     #ended = false;
     #closed = false;
+    // The launch config, which a Livesnap record repeats (FIELDS.md 0).
+    #config;
+    // Keys stepped and records exported: the process-local
+    // manifest.checkpoint.inputSequence and manifest.generation.
+    #keys = 0;
+    #exports = 0;
     // The engine error that ended the game, as { name, message, stack }, or
     // null. js/jsmain.js runSegment() keeps the same record as
     // game.segmentError; nothing in an observation reports it, so it is
     // here for local diagnosis.
     segmentError = null;
 
-    constructor(config, storage) {
+    constructor(config, storage, extensionListing) {
+        this.#config = config;
         this.#display = new GameDisplay(null);
         // A pending read is the boundary the caller is waiting for. Returning
         // nothing lets readKey() wait for the key that step() pushes.
@@ -232,6 +244,7 @@ class Phase2Session {
             unixUsername: config.unix_username ?? '',
             configfilePath: config.configfile_path ?? DEFAULT_CONFIGFILE_PATH,
             storage: storage ?? null,
+            extensionListing,
         });
         this.#nh._pendingDisplay = this.#display;
     }
@@ -341,13 +354,23 @@ class Phase2Session {
             return next;
         }
         this.#passes = 0;
+        this.#keys++;
         this.#display.pushKey(codes[0]);
         return next;
     }
 
+    // A Livesnap record of the game (js/livesnap.js), only at a command
+    // boundary. An export error throws from here; it never reaches step().
     async exportLivesnap() {
         this.#checkOpen();
-        throw new Error('Livesnap export is not implemented in this adapter yet');
+        if (this.#ended || this.#boundary?.phase !== 'command')
+            throw new Error('exportLivesnap() needs a command boundary');
+        return exportLivesnap(game, this.#config, {
+            gameId: 'game:phase2-session',
+            generation: ++this.#exports,
+            inputSequence: this.#keys,
+            turns: game.moves,
+        });
     }
 
     // Release the game. It stays suspended in readKey(), which nothing can
@@ -361,8 +384,8 @@ class Phase2Session {
     }
 
     static async create(config, storage) {
-        checkConfig(config);
-        const session = new Phase2Session(config, storage);
+        const extensionListing = checkConfig(config);
+        const session = new Phase2Session(config, storage, extensionListing);
         liveSession = session;
         const observation = await session.start();
         return { session, observation };

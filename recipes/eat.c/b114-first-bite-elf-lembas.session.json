@@ -5,6 +5,8 @@
     {
       "seed": 13420303,
       "datetime": "20580517145300",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/eat.c/b114-first-bite-elf-lembas/.nethackrc",
       "nethackrc": "OPTIONS=name:B114Smell,role:Wizard,race:elf,gender:female,align:chaotic,pauper,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!safe_wait\n",
       "moves": "\n#wizwish\nblessed lembas wafer\nea  "
     }

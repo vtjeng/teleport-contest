@@ -5,6 +5,8 @@
     {
       "seed": 94271378,
       "datetime": "20420927111214",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/potion.c/fuzzer-water-remedy-blocked-b38/.nethackrc",
       "nethackrc": "OPTIONS=name:FuzzerWaterB38,role:Healer,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!acoustics,!autopickup,!tips\n",
       "moves": "#wizkill\n kkkkllll. \u0017human werewolf corpse\ney                              #debugfuzzer\n  yes\nn........................................................................................................................"
     }

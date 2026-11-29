@@ -4,6 +4,8 @@
     {
       "seed": 5730241,
       "datetime": "20400822183000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/rhack-unbound-fight-prefix-named-by-command/.nethackrc",
       "nethackrc": "OPTIONS=name:Unfought,role:Priest,race:elf,gender:female,align:chaotic\nOPTIONS=pettype:none,!legacy,!tutorial,!splash_screen\nBIND=F:pray\n",
       "moves": " #fight\nx"
     }

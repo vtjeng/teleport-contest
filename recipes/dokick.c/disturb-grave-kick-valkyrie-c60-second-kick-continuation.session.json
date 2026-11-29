@@ -5,6 +5,8 @@
     {
       "seed": 60210613,
       "datetime": "20411011125438",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dokick.c/disturb-grave-kick-valkyrie-c60-second-kick-continuation/.nethackrc",
       "nethackrc": "OPTIONS=name:GraveKickerC60South,role:Valkyrie,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen\n",
       "moves": " l\u0017grave\nh\u0004l\u0004l"
     }

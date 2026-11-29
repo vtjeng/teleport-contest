@@ -5,6 +5,8 @@
     {
       "seed": 1190614,
       "datetime": "20871117153000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/dog.c/b119-kitten-statue-revival/.nethackrc",
       "nethackrc": "OPTIONS=name:WaryGloves,role:Wizard,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": "#wizwish\nleather gloves\nWp#wizwish\ncockatrice corpse\nwq#wizgenesis\ntame kitten\nFh Fh #wizcast\n>sh"
     }

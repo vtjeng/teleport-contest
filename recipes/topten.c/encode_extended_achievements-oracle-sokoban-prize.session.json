@@ -5,6 +5,8 @@
     {
       "seed": 9046612,
       "datetime": "20350518111500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/topten.c/encode_extended_achievements-oracle-sokoban-prize/.nethackrc",
       "nethackrc": "OPTIONS=name:Oda,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips,playmode:debug,!autopickup,pettype:none\n",
       "moves": "\u001b\u0017500 gold pieces\nm\u0016c\u0006\u0014{.\r#chat\njy\rm\u0016>B\u0014Hhhjj.\u0014Hk.\u0014jj.\u0014jj.\r\r,a\n#quit\nynnnnn\r"
     }

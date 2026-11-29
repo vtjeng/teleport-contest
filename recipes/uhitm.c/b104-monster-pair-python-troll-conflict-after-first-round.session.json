@@ -5,6 +5,8 @@
     {
       "seed": 6104110,
       "datetime": "21110406172000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/b104-monster-pair-python-troll-conflict-after-first-round/.nethackrc",
       "nethackrc": "OPTIONS=name:B104Pair,role:Wizard,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!acoustics,!safe_wait\n",
       "moves": " #levelchange\n12\n          #wizgenesis\nhostile python\n#wizgenesis\nhostile troll\n.          #wizintrinsic\n>>h\n \n \n. . . . . . . . . . . . . . . . . ."
     }

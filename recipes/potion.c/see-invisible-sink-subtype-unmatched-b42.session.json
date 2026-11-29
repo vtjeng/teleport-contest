@@ -5,6 +5,8 @@
     {
       "seed": 94300006,
       "datetime": "20310928094500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/potion.c/see-invisible-sink-subtype-unmatched-b42/.nethackrc",
       "nethackrc": "OPTIONS=name:B42SinkSweep,role:Wizard,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none\nOPTIONS=!acoustics,!autopickup\n",
       "moves": "\u0017sink\nqy"
     }

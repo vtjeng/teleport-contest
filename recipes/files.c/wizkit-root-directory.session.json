@@ -5,6 +5,8 @@
     {
       "seed": 55093120,
       "datetime": "20370821213000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/files.c/wizkit-root-directory/.nethackrc",
       "nethackrc": "OPTIONS=name:Quill,role:Priest,race:human,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\nWIZKIT=/\n",
       "moves": "    i  "
     }

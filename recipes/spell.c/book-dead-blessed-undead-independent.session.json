@@ -4,6 +4,8 @@
     {
       "seed": 920104,
       "datetime": "20310814131700",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/spell.c/book-dead-blessed-undead-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:DeadbookUndead,role:Valkyrie,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup\nOPTIONS=playmode:debug,pettype:none\n",
       "moves": " \u0017blessed Book of the Dead\n\u0007ghoul\nre "
     }

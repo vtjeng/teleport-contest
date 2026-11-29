@@ -5,6 +5,8 @@
     {
       "seed": 5172093,
       "datetime": "20270903141500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mkmaze.c/movebubbles-mention-map-arrival/.nethackrc",
       "nethackrc": "OPTIONS=name:BubbleNotice,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,!autopickup,!tips,mention_map\n",
       "moves": "    #wizlevelport\n?\n>>K                        nothing\n    s    s    s    "
     }

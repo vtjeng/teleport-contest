@@ -4,6 +4,8 @@
     {
       "seed": 9102573,
       "datetime": "20360912122500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/zap.c/poly-obj-trap-iron-shoes-a2/.nethackrc",
       "nethackrc": "OPTIONS=name:TrapShoesA2,role:Wizard,race:human,gender=female,align=neutral,playmode=debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": " \u0017iron shoes\nWplj\u0017polymorph trap\nkj "
     }

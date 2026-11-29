@@ -4,6 +4,8 @@
     {
       "seed": 73903221,
       "datetime": "20451022143219",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/teleport.c/hero-magic-portal-73903221/.nethackrc",
       "nethackrc": "OPTIONS=name:PortalHero,role:Wizard,race:human,gender:male,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!acoustics,!safe_wait\n",
       "moves": " \u001612\n    h  "
     }

@@ -5,6 +5,8 @@
     {
       "seed": 884206,
       "datetime": "20330407094512",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/mhitm-ad-slim-monster-to-hero-green-slime-form-b106/.nethackrc",
       "nethackrc": "OPTIONS=name:SlimeHeroWitness,role:Wizard,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!acoustics,!safe_wait\n",
       "moves": "#polyself\ngreen slime\n #wizgenesis\nhostile green slime\n........"
     }

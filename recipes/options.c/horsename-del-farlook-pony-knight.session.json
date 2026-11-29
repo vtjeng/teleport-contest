@@ -4,6 +4,8 @@
     {
       "seed": 49903,
       "datetime": "20311212121200",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/horsename-del-farlook-pony-knight/.nethackrc",
       "nethackrc": "OPTIONS=name:Gawain,role:Knight,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,horsename:Roan\n",
       "moves": ";  m. "
     }

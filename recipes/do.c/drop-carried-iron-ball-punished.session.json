@@ -5,6 +5,8 @@
     {
       "seed": 4410283,
       "datetime": "20461112093000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/do.c/drop-carried-iron-ball-punished/.nethackrc",
       "nethackrc": "OPTIONS=name:BallDrop,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug\n",
       "moves": "\u0017cursed scroll of punishment\nrf\n,\ndg\ns"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 260917,
       "datetime": "20541112201500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/teleport.c/xorn-teleports-into-rock/.nethackrc",
       "nethackrc": "OPTIONS=name:Phaser,role:Archeologist,race:dwarf,gender:male,align:lawful,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,!tips\n",
       "moves": " #polyself\nxorn\n  \u0014kkk.  \u0014jj.  j"
     }

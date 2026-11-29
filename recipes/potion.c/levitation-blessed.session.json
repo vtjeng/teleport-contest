@@ -5,6 +5,8 @@
     {
       "seed": 84815113,
       "datetime": "20320516102347",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/potion.c/levitation-blessed/.nethackrc",
       "nethackrc": "OPTIONS=name:LevitationWitness,role:Barbarian,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen\n",
       "moves": ".\u0017blessed potion of levitation\nqe    ."
     }

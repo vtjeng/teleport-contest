@@ -5,6 +5,8 @@
     {
       "seed": 8432260,
       "datetime": "20270621100000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/display.c/newsym-water-detection-before-control/.nethackrc",
       "nethackrc": "OPTIONS=name:WaterDetectProbe,role:Healer,race:human,gender:female,align:neutral,pettype:cat,playmode:debug,!legacy,!tutorial,!splash_screen,acoustics,!autopickup,!tips\n",
       "moves": "  \u0017uncursed +0 helm of opposite alignment\n    #wizlevelport\n?\n>>K                        nothing\n    #wizintrinsic\n800h800i800t>800g\n                #teleport\n yhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhkkkkkkkkkkkkkkkkkkkkkj"
     }

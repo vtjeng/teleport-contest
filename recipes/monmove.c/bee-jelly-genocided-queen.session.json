@@ -4,6 +4,8 @@
     {
       "seed": 640218,
       "datetime": "20361127151903",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/monmove.c/bee-jelly-genocided-queen/.nethackrc",
       "nethackrc": "OPTIONS=name:Beekeep,role:Valkyrie,race:dwarf,gender:female,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,suppress_alert:3.7.0\n",
       "moves": "\u001b\u0017uncursed scroll of genocide\nrf  queen bee\n\u001b\u00175 lumps of royal jelly\n\u0007killer bee\ntgh\u001btgh\u001btgh\u001btgh\u001btgh\u001b"
     }

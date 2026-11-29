@@ -5,6 +5,8 @@
     {
       "seed": 7770012,
       "datetime": "20271016101500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mon.c/vampire-bat-stone-wait/.nethackrc",
       "nethackrc": "OPTIONS=name:VampStone,role:Wizard,race:human,gender=male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": " \u0017pair of leather gloves\nWo\u0017cockatrice corpse\nwp\u0007vampire lord\nn n n "
     }

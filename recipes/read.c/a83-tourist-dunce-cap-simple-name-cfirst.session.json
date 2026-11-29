@@ -5,6 +5,8 @@
     {
       "seed": 60841377,
       "datetime": "20260513091500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/read.c/a83-tourist-dunce-cap-simple-name-cfirst/.nethackrc",
       "nethackrc": "OPTIONS=name:CapTextProbe,role:Tourist,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen\n",
       "moves": "\u0017dunce cap\nrn"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 6120447,
       "datetime": "20310917094200",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wintty.c/rgb-customcolor-map-glyph-default-foreground/.nethackrc",
       "nethackrc": "OPTIONS=name:Ulla,role:Valkyrie,race:dwarf,gender:female,align:lawful,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,showrace\nOPTIONS=symset:plain\nOPTIONS=glyph:S_fountain:U+007B/255-0-0\nOPTIONS=glyph:G_female_dwarf:U+0068/0-255-0\n",
       "moves": " l"
     }

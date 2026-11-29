@@ -4,6 +4,8 @@
     {
       "seed": 1022,
       "datetime": "20090106200000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/shknam.c/wizloaddes-shop-mimic-appear-order/.nethackrc",
       "nethackrc": "OPTIONS=name:Tamsin,role:Valkyrie,race:dwarf,gender:female,align:lawful,pettype:none,!legacy,!tutorial,!splash_screen,playmode:debug\n",
       "moves": "\u001625\n #wizloaddes\nminetn-7\n        s"
     }

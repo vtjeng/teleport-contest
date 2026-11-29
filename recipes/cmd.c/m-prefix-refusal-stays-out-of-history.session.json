@@ -4,6 +4,8 @@
     {
       "seed": 8164093,
       "datetime": "20390314071500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/m-prefix-refusal-stays-out-of-history/.nethackrc",
       "nethackrc": "OPTIONS=name:Unprefixed,role:Archeologist,race:dwarf,gender:male,align:lawful\nOPTIONS=pettype:none,!legacy,!tutorial,!splash_screen\n",
       "moves": " m:\u0010\u0010"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 8111173,
       "datetime": "20270809160400",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mhitu.c/summonmu-werewolf-variation-b81/.nethackrc",
       "nethackrc": "OPTIONS=name:B81Wolf,role:Wizard,race:human,gender=female,align=lawful,playmode:debug,pettype:none\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!acoustics\n",
       "moves": " #levelchange\n20\n                     #wizgenesis\nhostile werewolf\nm.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m."
     }

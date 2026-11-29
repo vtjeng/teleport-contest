@@ -5,6 +5,8 @@
     {
       "seed": 61427,
       "datetime": "20340921153044",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/tut-1.lua/tut-1-mapped-engravings/.nethackrc",
       "nethackrc": "OPTIONS=name:TutDrop,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!splash_screen,playmode:debug,pettype:none\n",
       "moves": " y \u001b\u001b\u0006"
     }

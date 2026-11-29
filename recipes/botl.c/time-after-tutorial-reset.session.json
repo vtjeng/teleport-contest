@@ -5,6 +5,8 @@
     {
       "seed": 70321,
       "datetime": "20331114093000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/botl.c/time-after-tutorial-reset/.nethackrc",
       "nethackrc": "OPTIONS=name:Vardis,role:Valkyrie,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!splash_screen,pettype:none,time,!autopickup\n",
       "moves": " y     ss#quit\ny  ssss"
     }

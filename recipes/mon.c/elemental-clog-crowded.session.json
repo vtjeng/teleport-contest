@@ -5,6 +5,8 @@
     {
       "seed": 8420155,
       "datetime": "20261023230000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mon.c/elemental-clog-crowded/.nethackrc",
       "nethackrc": "OPTIONS=name:FullPlane,role:Healer,race:human,gender:male,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!acoustics,!debug_mongen,!autopickup,!tips\n",
       "moves": " #wizlevelport\n?\n>>N               magic whistle\n     #wizgenesis\nsleeping tame kitten\n     #wizgenesis\n100 sleeping peaceful grid bug\n     #wizgenesis\n40 sleeping peaceful giant ant\n     am          "
     }

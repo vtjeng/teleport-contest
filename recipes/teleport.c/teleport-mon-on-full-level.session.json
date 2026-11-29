@@ -5,6 +5,8 @@
     {
       "seed": 3301457,
       "datetime": "20381201120000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/teleport.c/teleport-mon-on-full-level/.nethackrc",
       "nethackrc": "OPTIONS=name:Filler,role:Priest,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time,!tips\n",
       "moves": "\u0017wand of teleportation\n\u0016?\n>G\u0007hostile dust vortex\nmsms \u00070 peaceful dust vortex\nzjl zjl "
     }

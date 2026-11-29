@@ -5,6 +5,8 @@
     {
       "seed": 76106118,
       "datetime": "20940823091700",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/detect.c/automatic-statue-search-wizard-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:AutoStatueWizard,role:Wizard,race:human,gender:male,align:neutral,pauper,playmode:debug,pettype:none,time,!legacy,!tutorial,!splash_screen,!autopickup\n",
       "moves": "#levelchange\n24\n                        h#optionsfull\n:debug_mongen\n\n\u0017statue trap\nj\u0017ring of searching\nPar m.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m.m."
     }

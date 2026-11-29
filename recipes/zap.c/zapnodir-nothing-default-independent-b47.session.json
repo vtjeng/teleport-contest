@@ -5,6 +5,8 @@
     {
       "seed": 61049377,
       "datetime": "20330119131724",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/zap.c/zapnodir-nothing-default-independent-b47/.nethackrc",
       "nethackrc": "OPTIONS=name:B47Nothing,role:Wizard,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": " \u0017wand of nothing\nzo "
     }

@@ -4,6 +4,8 @@
     {
       "seed": 7711052,
       "datetime": "20310415091000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/mhitm-ad-samu-monster-to-hero-valkyrie-attack-more-ack-b105/.nethackrc",
       "nethackrc": "OPTIONS=name:SamuRoute,role:Valkyrie,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,!autopickup,playmode:debug\n",
       "moves": "\u0007hostile Wizard of Yendor\nym.m. m. "
     }

@@ -5,6 +5,8 @@
     {
       "seed": 6635120,
       "datetime": "20531102194500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/windows.c/menu-headings-color-prompt-and-discoveries/.nethackrc",
       "nethackrc": "OPTIONS=name:Merla,role:Wizard,race:elf,gender:female,align:chaotic,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips\nOPTIONS=menu_headings:green&inverse\n",
       "moves": " \u0016?\n\u001b  \\  "
     }

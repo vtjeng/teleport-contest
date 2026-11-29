@@ -5,6 +5,8 @@
     {
       "seed": 73311847,
       "datetime": "20750217093000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/pudding-split-onto-trap/.nethackrc",
       "nethackrc": "OPTIONS=name:Thora,role:Valkyrie,race:dwarf,gender:female,align:lawful,playmode:debug,pettype:none\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
       "moves": "\u001bk\u0017squeaky board\nl\u0017squeaky board\nj\u0017squeaky board\nj\u0017squeaky board\nh\u0017squeaky board\nh\u0017squeaky board\nk\u0017squeaky board\nk\u0017squeaky board\nnwb\u001b\u0007brown pudding\nFj\u001bFj\u001bFj\u001bFj\u001b"
     }

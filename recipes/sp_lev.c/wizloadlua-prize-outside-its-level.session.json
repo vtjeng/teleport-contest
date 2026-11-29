@@ -5,6 +5,8 @@
     {
       "seed": 50817342,
       "datetime": "20590214093107",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/sp_lev.c/wizloadlua-prize-outside-its-level/.nethackrc",
       "nethackrc": "OPTIONS=name:Prize,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": "  #wizloadlua\nminend-1\n   :"
     }

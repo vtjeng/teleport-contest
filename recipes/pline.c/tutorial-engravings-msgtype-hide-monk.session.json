@@ -4,6 +4,8 @@
     {
       "seed": 81802,
       "datetime": "20271231235900",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/pline.c/tutorial-engravings-msgtype-hide-monk/.nethackrc",
       "nethackrc": "OPTIONS=name:Lin,role:Monk,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!splash_screen,pettype:none\nMSGTYPE=hide \"Something is engraved here on the floor.\"\n",
       "moves": " y   hhhy  l"
     }

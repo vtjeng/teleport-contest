@@ -5,12 +5,16 @@
     {
       "seed": 8510304,
       "datetime": "20350108141618",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/save.c/billobjs-kept-across-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:PayCase,role:Healer,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug,!autopickup,!debug_mongen\n",
       "moves": "  \u00165\n \u0014  lllllllllllllllllllllllllllllllllllllllllllllllllllllllkkkkk. l, l, el   Sy"
     },
     {
       "seed": 8510305,
       "datetime": "20350108152000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/save.c/billobjs-kept-across-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:PayCase,role:Healer,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug,!autopickup,!debug_mongen\n",
       "moves": " np\u001b"
     }

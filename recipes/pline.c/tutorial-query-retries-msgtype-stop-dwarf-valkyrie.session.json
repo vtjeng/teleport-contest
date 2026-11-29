@@ -4,6 +4,8 @@
     {
       "seed": 73654,
       "datetime": "20250113210000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/pline.c/tutorial-query-retries-msgtype-stop-dwarf-valkyrie/.nethackrc",
       "nethackrc": "OPTIONS=name:Solveig,role:Valkyrie,race:dwarf,gender:female,align:lawful\nOPTIONS=!legacy,!splash_screen,pettype:none\nMSGTYPE=stop \"You are lucky!.*\"\nMSGTYPE=stop \"Entering the tutorial.\"\n",
       "moves": "   y    hhhy    "
     }

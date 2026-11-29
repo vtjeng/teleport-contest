@@ -5,6 +5,8 @@
     {
       "seed": 900314,
       "datetime": "20260725120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/monmove.c/fleeing-water-nymph-teleport/.nethackrc",
       "nethackrc": "OPTIONS=name:FleeProbe,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug\n",
       "moves": " #wizgenesis\nwater nymph\nh.............................."
     }

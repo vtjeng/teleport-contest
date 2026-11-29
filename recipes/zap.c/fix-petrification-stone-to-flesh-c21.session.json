@@ -4,6 +4,8 @@
     {
       "seed": 55210044,
       "datetime": "20260926221700",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/zap.c/fix-petrification-stone-to-flesh-c21/.nethackrc",
       "nethackrc": "OPTIONS=name:StoneCure,role:Wizard,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none\n",
       "moves": " #wizintrinsic\nb\n \u0017spellbook of stone to flesh\n#levelchange\n10\n        ro Zc."
     }

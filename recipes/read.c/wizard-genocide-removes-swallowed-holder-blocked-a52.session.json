@@ -5,6 +5,8 @@
     {
       "seed": 104205047,
       "datetime": "20420403151631",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/read.c/wizard-genocide-removes-swallowed-holder-blocked-a52/.nethackrc",
       "nethackrc": "OPTIONS=name:A52SwallowedGenocide,role:Barbarian,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen\n",
       "moves": " \u0017blessed scroll of genocide\n\u0007hostile fog cloud\nm.m.m.m.m.m. re  *\n"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 5320024,
       "datetime": "20410317143000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mklev.c/fill_ordinary_room-statue-trap-donor-monpolycontrol/.nethackrc",
       "nethackrc": "OPTIONS=name:Gerda,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug,pettype:none\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,monpolycontrol\n",
       "moves": "\u001b\u001b\u00169\n\u001b\u001b\u001b#wizmakemap\n\u001b\u001b\u001b#wizmakemap\n\u001b\u001b\u001b#wizmakemap\n\u001b\u001b\u001b#wizmakemap\n\u001b\u001b\u001bs"
     }

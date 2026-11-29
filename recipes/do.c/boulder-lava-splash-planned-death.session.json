@@ -5,6 +5,8 @@
     {
       "seed": 8830417,
       "datetime": "20390322201544",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/do.c/boulder-lava-splash-planned-death/.nethackrc",
       "nethackrc": "OPTIONS=name:Splash,role:Priest,race:human,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,time\n",
       "moves": "\u0017uncursed ring of levitation\nPir \u0017uncursed +9 ring of protection\nPjkkk\u0017lava\nl\u0017lava\nl\u0017lava\nj\u0017lava\nj\u0017lava\nh\u0017lava\nh\u0017lava\nk\u0017lava\nl\u0017lava\nms\u0007hill giant\n\u0007hill giant\n\u0007hill giant\n\u0007hill giant\n\u0007hill giant\n\u0007hill giant\n\u0007hill giant\n\u0007hill giant\n\u0007hill giant\n\u0007hill giant\nms   ms   ms   ms   \u001b"
     }

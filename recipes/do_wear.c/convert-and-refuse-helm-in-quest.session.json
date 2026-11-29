@@ -4,6 +4,8 @@
     {
       "seed": 50311,
       "datetime": "20480117073344",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/do_wear.c/convert-and-refuse-helm-in-quest/.nethackrc",
       "nethackrc": "OPTIONS=name:Turncoat,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,playmode:debug,suppress_alert:3.7.0,!autopickup,!tips\n",
       "moves": "\nh\u0017chaotic altar\n\u0017white unicorn corpse\n\n#offer\ny\n\n\n\u0016?\n>y\n\n\u0017helm of opposite alignment\nWgs"
     }

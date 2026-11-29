@@ -5,6 +5,8 @@
     {
       "seed": 16691023,
       "datetime": "20610517133142",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wizcmds.c/wiz-load-des-unknown-file-frontier/.nethackrc",
       "nethackrc": "OPTIONS=name:DesLoadunknownfilefrontier,role:Wizard,race:human,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "  #wizloaddes\nno-such-special-C166.lua\n "
     }

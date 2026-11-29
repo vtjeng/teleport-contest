@@ -5,6 +5,8 @@
     {
       "seed": 16540033,
       "datetime": "20540711133000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wizcmds.c/wizard-wmodes-nonwizard/.nethackrc",
       "nethackrc": "OPTIONS=name:Wmode16540033,role:Barbarian,race:human,gender:male,align:neutral,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "  .#wmode\n "
     }

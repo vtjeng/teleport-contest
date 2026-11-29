@@ -4,6 +4,8 @@
     {
       "seed": 42063,
       "datetime": "20000214101112",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/pager.c/typed-symbol-furniture-variation/.nethackrc",
       "nethackrc": "OPTIONS=name:TypedSymbolC,role:Healer,race:elf,gender:female,align:neutral\nOPTIONS=!autopickup,!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,symset:DECgraphics\n",
       "moves": " /?{\n .",
       "comment": "Cheap typed-symbol variation using the shared default sink/fountain byte from defsym.h; found=2 takes the common mixed-description output arm without an encyclopedia lookup."

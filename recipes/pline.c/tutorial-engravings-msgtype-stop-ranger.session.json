@@ -4,6 +4,8 @@
     {
       "seed": 63019,
       "datetime": "20320515170000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/pline.c/tutorial-engravings-msgtype-stop-ranger/.nethackrc",
       "nethackrc": "OPTIONS=name:Sylas,role:Ranger,race:elf,gender:male,align:chaotic\nOPTIONS=!legacy,!splash_screen,pettype:none\nMSGTYPE=stop \"Something is engraved.*\"\nMSGTYPE=stop \"You read: .*\"\n",
       "moves": " y      hhhy      ll"
     }

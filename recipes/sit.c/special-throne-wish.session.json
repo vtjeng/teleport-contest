@@ -5,6 +5,8 @@
     {
       "seed": 14328029,
       "datetime": "20610709141723",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/sit.c/special-throne-wish/.nethackrc",
       "nethackrc": "OPTIONS=name:ThroneWish,role:Knight,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!acoustics,!autopickup,!tips,!verbose\n",
       "moves": " w-   #levelchange\n25\n                                                                                          m\u0016>I\n                                   \u0017blessed scroll of genocide\n               ri  *\n                              \u0017throne\n               #sit\n   #sit\n   #sit\n 1\napple\n                         #sit\n   "
     }

@@ -5,6 +5,8 @@
     {
       "seed": 66017325,
       "datetime": "20471023224108",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/topten.c/toptenwin-score-list-window/.nethackrc",
       "nethackrc": "OPTIONS=name:Ylva,role:Valkyrie,race:human,gender:female,align:neutral,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,toptenwin\n",
       "moves": "#quit\nynnnnn  "
     }

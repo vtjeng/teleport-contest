@@ -5,6 +5,8 @@
     {
       "seed": 3371902,
       "datetime": "20300919201000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/bones.c/second-bell-impossible-during-bones-drop/.nethackrc",
       "nethackrc": "OPTIONS=name:Ringer,role:Healer,race:gnome,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!autopickup\n",
       "moves": "\u0017Bell of Opening\n\u0017Bell of Opening\n   \u0017wand of death\nzn.  y     y    "
     }

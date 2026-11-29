@@ -5,6 +5,8 @@
     {
       "seed": 4417203,
       "datetime": "20260322104500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/steal.c/charmed-levitation-boots-float-down/.nethackrc",
       "nethackrc": "OPTIONS=name:Sigrun,role:Valkyrie,race:human,gender:female,align:lawful,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
       "moves": "TDAa\n\u001b\u0017uncursed levitation boots\nWf\u0007wood nymph\nFk Fk  ms ms ms ms ms ms ms ms ms ms "
     }

@@ -5,6 +5,8 @@
     {
       "seed": 8822513,
       "datetime": "20321012151617",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/read.c/destroy-armor-blessed-choice-knight-c40/.nethackrc",
       "nethackrc": "OPTIONS=name:Knight,role:Knight,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,playmode:debug\n",
       "moves": " \u0017blessed scroll of destroy armor\nri  c"
     }

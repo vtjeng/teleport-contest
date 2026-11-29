@@ -5,6 +5,8 @@
     {
       "seed": 76100341,
       "datetime": "20370418095827",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/potion.c/enlightenment-blessed-branch-b76/.nethackrc",
       "nethackrc": "OPTIONS=name:B76BlessedEnl,role:Rogue,race:human,gender:female,align:chaotic,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen\n",
       "moves": " \u0017blessed potion of enlightenment\nqg  "
     }

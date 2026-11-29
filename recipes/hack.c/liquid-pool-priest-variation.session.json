@@ -4,6 +4,8 @@
   "segments": [{
     "seed": 9240335,
     "datetime": "20370102101112",
+    "tzOffset": 300,
+    "configfile_path": "/tmp/nhrc/recipes/hack.c/liquid-pool-priest-variation/.nethackrc",
     "nethackrc": "OPTIONS=name:PoolWalkPriest,role:Priest,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!acoustics\n",
     "moves": "  #wizintrinsic\n>h\n mn"
   }]

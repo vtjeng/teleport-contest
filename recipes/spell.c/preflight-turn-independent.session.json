@@ -5,6 +5,8 @@
     {
       "seed": 19035025,
       "datetime": "20661121182838",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/spell.c/preflight-turn-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:Preflight,role:Wizard,race:human,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "  .\u0017blessed scroll of genocide\n  ro  *\n  \u0017blessed spellbook of turn undead\n  rp #turn\n     ."
     }

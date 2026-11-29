@@ -5,6 +5,8 @@
   {
    "seed": 2260481,
    "datetime": "20150723161500",
+   "tzOffset": 240,
+   "configfile_path": "/tmp/nhrc/recipes/wintty.c/menu-escape-arms-ctrl-a-count-reset/.nethackrc",
    "nethackrc": "OPTIONS=name:Avicenna,role:Healer,race:gnome,gender:male,align:neutral\nOPTIONS=!autopickup,!legacy,!tutorial\nOPTIONS=suppress_alert:3.4.3\nOPTIONS=symset:DECgraphics\n",
    "moves": " i\u001bDa\n2\u0001d\n\u0010Da\n2\u0001f\n  "
   }

@@ -5,6 +5,8 @@
     {
       "seed": 14629035,
       "datetime": "20650716132800",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wizcmds.c/wizard-kill-mount/.nethackrc",
       "nethackrc": "OPTIONS=name:Killmount,role:Knight,race:human,gender:female,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!acoustics,!tips,!verbose,!debug_mongen\nBINDINGS=V:wizkill\n",
       "moves": " #ride\nly       #wizkill\n.q #wizkill\n.nn\n "
     }

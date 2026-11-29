@@ -5,6 +5,8 @@
     {
       "seed": 71230413,
       "datetime": "20641103101530",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/nhlua.c/wizloadlua-level-program/.nethackrc",
       "nethackrc": "OPTIONS=name:LuaLevel,role:Samurai,race:human,gender:male,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": "  #wizloadlua\nminefill\n      "
     }

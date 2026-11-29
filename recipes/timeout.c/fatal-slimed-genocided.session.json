@@ -5,6 +5,8 @@
     {
       "seed": 1542122,
       "datetime": "20421108122100",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/timeout.c/fatal-slimed-genocided/.nethackrc",
       "nethackrc": "OPTIONS=name:FatalBranch,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!acoustics,!safe_wait\nOPTIONS=playmode:debug\n",
       "moves": " .\u0017uncursed scroll of genocide\nrn  green slime\n   #wizintrinsic\n1c\n .            n   n ."
     }

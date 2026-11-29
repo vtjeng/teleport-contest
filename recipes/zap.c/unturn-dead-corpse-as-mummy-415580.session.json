@@ -4,6 +4,8 @@
     {
       "seed": 415580,
       "datetime": "20470128201540",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/zap.c/unturn-dead-corpse-as-mummy-415580/.nethackrc",
       "nethackrc": "OPTIONS=name:Turner,role:Priest,race:human,gender:male,align:lawful,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,!acoustics\n",
       "moves": " \u0007kobold mummy\n#wizkill\n \u001bl.\u001bl ,b\n\u001b\u0017wand of undead turning\nzj.  "
     }

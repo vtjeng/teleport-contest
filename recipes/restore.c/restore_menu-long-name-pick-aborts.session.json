@@ -6,12 +6,16 @@
     {
       "seed": 52860311,
       "datetime": "20380709083000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/restore_menu-long-name-pick-aborts/.nethackrc",
       "nethackrc": "OPTIONS=role:Valkyrie,race:dwarf,gender:female,align:lawful\nOPTIONS=!tutorial,!legacy,!autopickup,pettype:none\n",
       "moves": "Sigrunvaldisdottir\r lSy"
     },
     {
       "seed": 52860319,
       "datetime": "20380710083000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/restore_menu-long-name-pick-aborts/.nethackrc",
       "nethackrc": "OPTIONS=role:Valkyrie,race:dwarf,gender:female,align:lawful\nOPTIONS=!tutorial,!legacy,!autopickup,pettype:none\n",
       "moves": "a",
       "terminalInputKey": "a",
@@ -20,6 +24,8 @@
     {
       "seed": 52860323,
       "datetime": "20380711083000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/restore_menu-long-name-pick-aborts/.nethackrc",
       "nethackrc": "OPTIONS=role:Valkyrie,race:dwarf,gender:female,align:lawful\nOPTIONS=!tutorial,!legacy,!autopickup,pettype:none\n",
       "moves": "q"
     }

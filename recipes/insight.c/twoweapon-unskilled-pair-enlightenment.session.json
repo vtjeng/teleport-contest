@@ -5,6 +5,8 @@
     {
       "seed": 4417730,
       "datetime": "20390922211500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/insight.c/twoweapon-unskilled-pair-enlightenment/.nethackrc",
       "nethackrc": "OPTIONS=name:Pairhand,role:Valkyrie,race:dwarf,gender:female,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "\u001b\u001b#wizwish\nuncursed axe\n\u001b#wizwish\nuncursed short sword\n\u001bwf\u001bx\u001bwe\u001bT\u001bX\u001b\u0018    \u001b\u001b"
     }

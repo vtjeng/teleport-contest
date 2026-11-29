@@ -5,6 +5,8 @@
     {
       "seed": 6120447,
       "datetime": "20310917094200",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/display.c/unexplored-symbol-corner-menu-repair/.nethackrc",
       "nethackrc": "OPTIONS=name:Ulla,role:Valkyrie,race:dwarf,gender:female,align:lawful,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\nSYMBOLS=S_unexplored:x\n",
       "moves": " i\u001bj"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 8822512,
       "datetime": "20321011141516",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/read.c/destroy-armor-ordinary-valkyrie-c40/.nethackrc",
       "nethackrc": "OPTIONS=name:Shield,role:Valkyrie,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,playmode:debug\n",
       "moves": " \u0017uncursed scroll of destroy armor\n re"
     }

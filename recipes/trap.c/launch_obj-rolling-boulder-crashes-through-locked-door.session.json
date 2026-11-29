@@ -5,6 +5,8 @@
     {
       "seed": 8240018,
       "datetime": "20340522143000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/launch_obj-rolling-boulder-crashes-through-locked-door/.nethackrc",
       "nethackrc": "OPTIONS=name:Ogg,role:Caveman,race:dwarf,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time\n",
       "moves": "\u001blllss\u0017rolling boulder trap\n  h\u0017wand of locking\n  zfl  l    "
     }

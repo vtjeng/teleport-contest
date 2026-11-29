@@ -5,24 +5,32 @@
     {
       "seed": 64400817,
       "datetime": "20330504101500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/restore-menu-quit-row-own-selector-and-group/.nethackrc",
       "nethackrc": "OPTIONS=name:Ysolde,role:Tourist,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "Sy"
     },
     {
       "seed": 64400818,
       "datetime": "20330504103000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/restore-menu-quit-row-own-selector-and-group/.nethackrc",
       "nethackrc": "OPTIONS=name:Garrun,role:Caveman,race:dwarf,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "Sy"
     },
     {
       "seed": 64400819,
       "datetime": "20330504104500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/restore-menu-quit-row-own-selector-and-group/.nethackrc",
       "nethackrc": "OPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "q"
     },
     {
       "seed": 64400820,
       "datetime": "20330504110000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/restore-menu-quit-row-own-selector-and-group/.nethackrc",
       "nethackrc": "OPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "Q"
     }

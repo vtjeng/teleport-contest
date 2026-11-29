@@ -4,6 +4,8 @@
     {
       "seed": 44590,
       "datetime": "20220315121500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/getline.c/latin1-eof-byte-cancels-engraving/.nethackrc",
       "nethackrc": "OPTIONS=name:Isidro,role:Caveman,race:dwarf,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips,!autopickup\nOPTIONS=pettype:none\n",
       "moves": "E- naïÿE- ñu\n: "
     }

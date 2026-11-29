@@ -5,6 +5,8 @@
     {
       "seed": 8812297,
       "datetime": "20370118193000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/detect.c/object-detect-crystal-ball-buried-treasure-scrolls/.nethackrc",
       "nethackrc": "OPTIONS=name:Orrin,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,suppress_alert:3.7.0,!tips\n",
       "moves": " \u0017blessed crystal ball\nao ?    "
     }

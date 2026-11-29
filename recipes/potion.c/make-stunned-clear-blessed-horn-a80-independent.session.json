@@ -5,6 +5,8 @@
     {
       "seed": 81270061,
       "datetime": "20341103142600",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/potion.c/make-stunned-clear-blessed-horn-a80-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:A80CureBlessed,role:Rogue,race:human,gender:female,align:chaotic,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": "#wizintrinsic\nf\n \u0017blessed unicorn horn\nag"
     }

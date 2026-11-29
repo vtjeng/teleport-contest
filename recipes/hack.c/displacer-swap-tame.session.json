@@ -5,6 +5,8 @@
     {
       "seed": 840102,
       "datetime": "20541022061500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/hack.c/displacer-swap-tame/.nethackrc",
       "nethackrc": "OPTIONS=name:BeastStep,role:Wizard,race:human,gender:male,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen\n",
       "moves": " #wizgenesis\ntame displacer beast\n    l   "
     }

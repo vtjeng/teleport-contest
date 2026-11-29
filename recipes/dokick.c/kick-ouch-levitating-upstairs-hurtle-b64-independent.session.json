@@ -5,6 +5,8 @@
     {
       "seed": 60381248,
       "datetime": "20380917104500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dokick.c/kick-ouch-levitating-upstairs-hurtle-b64-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:LevitateOuchB64,role:Wizard,race:human,gender=female,align=neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!tips\n",
       "moves": "#wizwish\npotion of levitation\nqol\u0004h"
     }

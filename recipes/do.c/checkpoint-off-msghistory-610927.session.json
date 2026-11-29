@@ -4,6 +4,8 @@
     {
       "seed": 610927,
       "datetime": "20470503121212",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/do.c/checkpoint-off-msghistory-610927/.nethackrc",
       "nethackrc": "OPTIONS=name:Scribe,role:Monk,race:human,gender:female,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,!acoustics,msg_window:full,!checkpoint\n",
       "moves": " \u00163\n\u0010"
     }

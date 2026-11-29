@@ -5,6 +5,8 @@
     {
       "seed": 71945,
       "datetime": "20250217101112",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/doset-hilite-pet-on-two-submenus-full/.nethackrc",
       "nethackrc": "OPTIONS=name:Ilse,role:Healer,race:gnome,gender:female,align:neutral,!legacy,!tutorial,!splash_screen,!autopickup\n",
       "moves": "#optionsfull\n>>c>>>gq\r \u001b \u001bi\u001b"
     }

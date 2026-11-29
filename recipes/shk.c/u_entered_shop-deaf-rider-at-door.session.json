@@ -5,6 +5,8 @@
     {
       "seed": 6083315,
       "datetime": "20360902111500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/shk.c/u_entered_shop-deaf-rider-at-door/.nethackrc",
       "nethackrc": "OPTIONS=name:Percival,role:Knight,race:human,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!tips,time\n",
       "moves": "\u001b#wizloaddes\nminetn-7\n \u0006#ride\nhy  \u0017leather drum\n  ai  \u0014 hhhhhhhkkkkkk.  j  j  "
     }

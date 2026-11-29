@@ -5,6 +5,8 @@
     {
       "seed": 16691011,
       "datetime": "20610517133142",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wizcmds.c/wiz-load-des-explicit/.nethackrc",
       "nethackrc": "OPTIONS=name:DesLoadexplicit,role:Knight,race:human,gender:male,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "  #wizloaddes\nbigrm-1.lua\n "
     }

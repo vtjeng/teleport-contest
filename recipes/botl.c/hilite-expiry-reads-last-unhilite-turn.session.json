@@ -5,6 +5,8 @@
     {
       "seed": 4402117,
       "datetime": "20250318101500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/botl.c/hilite-expiry-reads-last-unhilite-turn/.nethackrc",
       "nethackrc": "OPTIONS=name:Ilse,role:Valkyrie,race:human,gender:female,align:lawful,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips,color,time\nOPTIONS=statushilites:3,hilite_status:gold/down/brown\n",
       "moves": "\u001750 gold pieces\n\u0017plate mail\n\u0007jackal\n\u0007jackal\n\u0007jackal\nd$We      "
     }

@@ -4,6 +4,8 @@
   "segments": [{
     "seed": 55988113,
     "datetime": "20580622170000",
+    "tzOffset": 240,
+    "configfile_path": "/tmp/nhrc/recipes/trap.c/sokoban-guilt-cannot-push-a2/.nethackrc",
     "nethackrc": "OPTIONS=name:GuiltCannotPush,role:Wizard,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!safe_wait,pettype:none\n",
     "moves": "  #wizlevelport\n?\n>B\n   \u0017boulder\n#polyself\nstone giant\nyn#conduct\n"
   }]

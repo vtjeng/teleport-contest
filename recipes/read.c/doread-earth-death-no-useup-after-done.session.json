@@ -5,6 +5,8 @@
     {
       "seed": 8200002,
       "datetime": "20350711141500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/read.c/doread-earth-death-no-useup-after-done/.nethackrc",
       "nethackrc": "OPTIONS=name:EarthRogue,role:Rogue,race:human,gender:female,align:chaotic,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": "\u0017uncursed scroll of earth\nsrg   yqn"
     }

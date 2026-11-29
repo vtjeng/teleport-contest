@@ -4,12 +4,16 @@
     {
       "seed": 983001,
       "datetime": "20321208134500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/confirmation-inventory-handlers/.nethackrc",
       "nethackrc": "OPTIONS=name:ConfirmSpan,role:Valkyrie,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,!autopickup\n",
       "moves": " mO     k\rq\r"
     },
     {
       "seed": 983002,
       "datetime": "20321208134500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/confirmation-inventory-handlers/.nethackrc",
       "nethackrc": "OPTIONS=name:BurdenSpan,role:Valkyrie,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,!autopickup\n",
       "moves": " mO     m\rl\r"
     }

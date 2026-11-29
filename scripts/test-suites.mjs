@@ -103,6 +103,17 @@ export function testFilesForSuite(name) {
     return files;
 }
 
+// The files of one shard, as node:test's own `shard` option selects them
+// (every total-th file, starting at index - 1), so a caller knows which files
+// the shard covered.
+export function shardFiles(files, shard) {
+    if (!shard) return files;
+    const { index, total } = shard;
+    if (!Number.isInteger(total) || total < 1 || !Number.isInteger(index) || index < 1 || index > total)
+        throw new Error('test shard must be index/count with 1 <= index <= count');
+    return files.filter((_, position) => position % total === index - 1);
+}
+
 // node:test emits 'test:fail' for a failing todo test too, with `todo` set to
 // true or to its reason string. A todo failure is expected (see
 // scripts/known-failures.test.mjs) and must not fail the suite.

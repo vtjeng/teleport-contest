@@ -5,6 +5,8 @@
     {
       "seed": 19461023,
       "datetime": "20461021123456",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/Hea-goal.lua/hea-loca-loader-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:HeaGoalhuman,role:Healer,race:human,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": ".#wizlevelport\n?\n>z    "
     }

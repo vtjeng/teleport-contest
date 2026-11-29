@@ -5,6 +5,8 @@
     {
       "seed": 9187602,
       "datetime": "20361115133000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/insight.c/wizard-birth-genocide/.nethackrc",
       "nethackrc": "OPTIONS=name:Born9187602,role:Wizard,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": "\u0007peaceful lichen\n\u0017uncursed scroll of genocide\nro  lichen\n  #wizborn\n .#wizborn\n "
     }

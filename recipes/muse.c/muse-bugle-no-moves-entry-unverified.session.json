@@ -5,6 +5,8 @@
     {
       "seed": 24983018,
       "datetime": "20310407143000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/muse.c/muse-bugle-no-moves-entry-unverified/.nethackrc",
       "nethackrc": "OPTIONS=name:Alert,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug\n",
       "moves": " \u0007sergeant\n\u0007soldier\n#wizwish\namulet of life saving\nPo#wizwish\nwand of sleep\n#wizwish\nwand of striking\nzpuzqy  zqy  zqy"
     }

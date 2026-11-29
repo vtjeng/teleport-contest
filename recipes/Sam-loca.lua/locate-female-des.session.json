@@ -5,6 +5,8 @@
     {
       "seed": 19536137,
       "datetime": "20591014164231",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/Sam-loca.lua/locate-female-des/.nethackrc",
       "nethackrc": "OPTIONS=name:CastleCourtyard,role:Samurai,race:human,gender:female,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "   #wizloaddes\nSam-loca.lua\n                #wizmap\n                "
     }

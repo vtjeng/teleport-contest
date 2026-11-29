@@ -4,6 +4,8 @@
     {
       "seed": 40917,
       "datetime": "20110622093000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/posixregex.c/msgtype-finite-repeat-backref/.nethackrc",
       "nethackrc": "OPTIONS=name:Rebel,role:Wizard,race:human,gender:male,align:neutral,pettype:none,!legacy,!tutorial,!splash_screen\nMSGTYPE=stop \"l(.*){0,2}\\1{1,}\"\n",
       "moves": ":s:"
     }

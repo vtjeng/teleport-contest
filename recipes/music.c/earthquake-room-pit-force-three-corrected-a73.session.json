@@ -5,6 +5,8 @@
     {
       "seed": 37486119,
       "datetime": "20520210163400",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/music.c/earthquake-room-pit-force-three-corrected-a73/.nethackrc",
       "nethackrc": "OPTIONS=name:EarthquakePitForceThree,role:Barbarian,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,playmode:debug\n",
       "moves": ".#levelchange\n7\n      \u0017uncursed drum of earthquake (0:1)\nhhhae                                        "
     }

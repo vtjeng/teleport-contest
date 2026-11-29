@@ -4,6 +4,8 @@
     {
       "seed": 8801301,
       "datetime": "20410922143000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wintty.c/menu-dismissal-keeps-map-over-three-line-status/.nethackrc",
       "nethackrc": "OPTIONS=name:Bryn,role:Wizard,race:gnome,gender:male,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips,statuslines:3\n",
       "moves": "\u0006Og\u001b\u001b"
     }

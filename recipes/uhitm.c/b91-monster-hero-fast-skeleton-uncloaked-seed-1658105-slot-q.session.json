@@ -5,6 +5,8 @@
     {
       "seed": 1658105,
       "datetime": "20380511091500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/b91-monster-hero-fast-skeleton-uncloaked-seed-1658105-slot-q/.nethackrc",
       "nethackrc": "OPTIONS=name:FastProbe,role:Wizard,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!acoustics,!safe_wait\n",
       "moves": " #wizwish\n+7 gray dragon scale mail\n#wizwish\npotion of speed\nTbqq #wizgenesis\nhostile skeleton\n. ........."
     }

@@ -4,6 +4,8 @@
     {
       "seed": 8820021,
       "datetime": "20261207183000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/attrib.c/poison-corpse-resisted/.nethackrc",
       "nethackrc": "OPTIONS=name:Ptox,role:Barbarian,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug\n",
       "moves": ".\u0007kobold\nFjFjj,ee    "
     }

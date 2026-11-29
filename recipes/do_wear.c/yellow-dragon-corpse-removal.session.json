@@ -5,6 +5,8 @@
     {
       "seed": 91400121,
       "datetime": "21320317101500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/do_wear.c/yellow-dragon-corpse-removal/.nethackrc",
       "nethackrc": "OPTIONS=name:ProtectionLossProbe,role:Wizard,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": " Tb \u0017uncursed yellow dragon scales\nWo .....\u0017uncursed chickatrice corpse\nwp T      n...."
     }

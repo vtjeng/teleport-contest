@@ -5,6 +5,8 @@
     {
       "seed": 1473002,
       "datetime": "20920718141516",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/do_wear.c/armor-on-gold-scales-blessed/.nethackrc",
       "nethackrc": "OPTIONS=name:GoldArmor,role:Caveman,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!verbose,!tips,!acoustics,!autopickup,!debug_mongen,pettype:none\n",
       "moves": " Te      \u0017blessed gold dragon scales\n#wear\nf       .i "
     }

@@ -4,6 +4,8 @@
     {
       "seed": 53092831,
       "datetime": "20310928104420",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/read.c/confuse-monster-cursed-scroll-c35-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:C35Curse,role:Valkyrie,race:human,gender:female,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none\n",
       "moves": " \u0017cursed scroll of confuse monster\n re "
     }

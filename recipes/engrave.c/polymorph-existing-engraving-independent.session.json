@@ -5,6 +5,8 @@
     {
       "seed": 34277109,
       "datetime": "20361114124931",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/engrave.c/polymorph-existing-engraving-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:PolyWriter,role:Wizard,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen\n",
       "moves": "E- x\n\u0017wand of polymorph\nEo "
     }

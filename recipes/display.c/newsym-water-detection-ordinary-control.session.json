@@ -5,6 +5,8 @@
     {
       "seed": 8432262,
       "datetime": "20270623100000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/display.c/newsym-water-detection-ordinary-control/.nethackrc",
       "nethackrc": "OPTIONS=name:OrdinaryDetectProbe,role:Healer,race:human,gender:female,align:neutral,pettype:cat,playmode:debug,!legacy,!tutorial,!splash_screen,acoustics,!autopickup,!tips\n",
       "moves": "  #wizintrinsic\n800h800i800t>800g\n                \u0012                "
     }

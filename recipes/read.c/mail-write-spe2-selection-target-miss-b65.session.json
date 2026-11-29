@@ -5,6 +5,8 @@
     {
       "seed": 71232025,
       "datetime": "20590101103000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/read.c/mail-write-spe2-selection-target-miss-b65/.nethackrc",
       "nethackrc": "OPTIONS=name:B65StampMail,role:Wizard,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": " #wizwish\nuncursed scroll of mail\nro #wizwish\nscroll of blank paper\n#wizwish\nmagic marker\na?p?o mail\nro "
     }

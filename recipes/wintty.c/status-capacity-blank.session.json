@@ -5,6 +5,8 @@
     {
       "seed": 5150731,
       "datetime": "20261103143000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/wintty.c/status-capacity-blank/.nethackrc",
       "nethackrc": "OPTIONS=name:Capblank,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,time,showexp\n",
       "moves": "#levelchange\n30\n\u001b\u001710000 gold pieces\n\u001b#wizintrinsic\n40f40g40h40i15j40q\n\u001bssssssssssssssssssss\u0017150 rocks\n\u001bssde\u001bssss"
     }

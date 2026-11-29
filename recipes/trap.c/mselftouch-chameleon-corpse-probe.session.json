@@ -5,6 +5,8 @@
     {
       "seed": 81005137,
       "datetime": "20301012103000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/mselftouch-chameleon-corpse-probe/.nethackrc",
       "nethackrc": "OPTIONS=name:StoneProbe,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!acoustics\n",
       "moves": " .#wizgenesis\nhostile chameleon\n#wizwish\ncockatrice corpse\njm.m.m.m."
     }

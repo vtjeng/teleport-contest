@@ -5,6 +5,8 @@
     {
       "seed": 43050614,
       "datetime": "20541022040500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/vault.c/guard-settlement-silentInside/.nethackrc",
       "nethackrc": "OPTIONS=name:VaultCfirst,role:Wizard,race:human,gender=female,align=neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,!acoustics\n",
       "moves": " #wizlevelport\n8\n#wizwish\nwand of teleportation\nzn.  llllllllllllllllllllllllllllllllllllllll. ........................................ VaultCfirst\n   #wizwish\n100 gold pieces\n   #quit\nyq"
     }

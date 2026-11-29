@@ -5,6 +5,8 @@
     {
       "seed": 1483011,
       "datetime": "20930819151617",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/worm.c/mattacku-long-worm-tail/.nethackrc",
       "nethackrc": "OPTIONS=name:HiddenRoutes,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips,!verbose,!acoustics,!autopickup,!debug_mongen,pettype:none\n",
       "moves": ".\u0007hostile long worm\nm. m. m. m. m. m. m."
     }

@@ -5,6 +5,8 @@
     {
       "seed": 90271345,
       "datetime": "20500417080912",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/decgraphics-after-symset-fails/.nethackrc",
       "nethackrc": "OPTIONS=name:Oswin,role:Ranger,race:elf,gender:male,align:chaotic,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\nOPTIONS=symset:plain\nOPTIONS=DECgraphics\n",
       "moves": "\nss   "
     }

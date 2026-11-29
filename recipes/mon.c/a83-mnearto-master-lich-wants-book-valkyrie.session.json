@@ -5,6 +5,8 @@
     {
       "seed": 948212,
       "datetime": "20341112160500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/mon.c/a83-mnearto-master-lich-wants-book-valkyrie/.nethackrc",
       "nethackrc": "OPTIONS=name:BookTarget,role:Valkyrie,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!acoustics\n",
       "moves": " #wizwish\nBook of the Dead\n#wizgenesis\npeaceful master lich\n."
     }

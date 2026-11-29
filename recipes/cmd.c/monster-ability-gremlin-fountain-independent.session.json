@@ -5,6 +5,8 @@
     {
       "seed": 129070101,
       "datetime": "20401204115701",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/monster-ability-gremlin-fountain-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:MonAbility,role:Wizard,race:orc,gender:male,align:chaotic,playmode:debug,!legacy,!tutorial,!splash_screen,!autopickup,!acoustics,!debug_mongen,pettype:none\n",
       "moves": " #polyself\ngremlin\n      \u0017fountain\n#monster\n y."
     }

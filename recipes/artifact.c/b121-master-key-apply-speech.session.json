@@ -5,6 +5,8 @@
     {
       "seed": 78121003,
       "datetime": "20791007090200",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/artifact.c/b121-master-key-apply-speech/.nethackrc",
       "nethackrc": "OPTIONS=name:ReadyProbe,role:Rogue,race:human,gender:male,align:chaotic,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": " \u0017blessed Master Key of Thievery\n ag\u001b  "
     }

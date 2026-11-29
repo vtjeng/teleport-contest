@@ -5,6 +5,8 @@
     {
       "seed": 73190581,
       "datetime": "20381011142536",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/zap.c/charging-ring-self-lightning-c31-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:ZapChargeC31,role:Wizard,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen\n",
       "moves": " .\u0017amulet of life saving\nWn\u0017uncursed ring of adornment\n\u0017uncursed wand of lightning\nzp."
     }

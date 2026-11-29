@@ -4,6 +4,8 @@
     {
       "seed": 20260916,
       "datetime": "20320415101723",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mthrowu.c/red-dragon-breath-unknown-space/.nethackrc",
       "nethackrc": "OPTIONS=name:Probe,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug\n",
       "moves": " \u0007red dragon\nh h h h h ."
     }

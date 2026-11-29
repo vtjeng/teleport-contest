@@ -5,6 +5,8 @@
   {
    "seed": 2207715,
    "datetime": "20410817063000",
+   "tzOffset": 240,
+   "configfile_path": "/tmp/nhrc/recipes/dungeon.c/level-info-ledger-17987-wished-portal-arrival/.nethackrc",
    "nethackrc": "OPTIONS=name:Brynja,role:Valkyrie,race:dwarf,gender:female,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
    "moves": "#wizwish\nwooden flute\naeyl\u0017magic portal\nhl                                                                                                                                                                                                                                                          \u001b:\u001bs\u000f\u001b\u001bjkjk\u0012i\u001b"
   }

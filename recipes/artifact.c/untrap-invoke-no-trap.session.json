@@ -5,6 +5,8 @@
     {
       "seed": 1442901,
       "datetime": "20580409103011",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/artifact.c/untrap-invoke-no-trap/.nethackrc",
       "nethackrc": "OPTIONS=name:Untrap1442901,role:Rogue,race:human,gender:male,align:chaotic,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen,time\n",
       "moves": " l\u0017blessed Master Key of Thievery\n   #invoke\ngh     ."
     }

@@ -5,6 +5,8 @@
     {
       "seed": 3051786,
       "datetime": "20261114113000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/mon.c/vamp-stone-sandestin-reverts-with-message/.nethackrc",
       "nethackrc": "OPTIONS=name:Stoner,role:Healer,race:gnome,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "\u0017cockatrice corpse\nwm\u0007sandestin\nFk Fk  "
     }

@@ -5,6 +5,8 @@
     {
       "seed": 73306151,
       "datetime": "20570305124418",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/mkmaze.c/hero-bubble-after-makemap/.nethackrc",
       "nethackrc": "OPTIONS=name:Bubbler,role:Samurai,race:human,gender:female,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "  #wizlevelport\n?\n>>K      \u001b #wizmakemap\n     hjkl"
     }

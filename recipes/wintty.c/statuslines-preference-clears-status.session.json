@@ -4,6 +4,8 @@
     {
       "seed": 662801,
       "datetime": "20270801103000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wintty.c/statuslines-preference-clears-status/.nethackrc",
       "nethackrc": "OPTIONS=name:Optioneer,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!tips,time\n",
       "moves": " mO>>e>>>w\r #f\r  mO>>>>>w\r3\r s"
     }

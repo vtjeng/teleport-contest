@@ -5,6 +5,8 @@
     {
       "seed": 820117,
       "datetime": "20310417091500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/polyself.c/polyself-raven-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:Skyform,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug\n",
       "moves": "#polyself\nraven\n "
     }

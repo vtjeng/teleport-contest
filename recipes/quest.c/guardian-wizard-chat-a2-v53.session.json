@@ -4,6 +4,8 @@
     {
       "seed": 64291429,
       "datetime": "20460417152343",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/quest.c/guardian-wizard-chat-a2-v53/.nethackrc",
       "nethackrc": "OPTIONS=name:QuestGuardianWizardA2,role:Wizard,race:human,gender:female,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "#wizgenesis\npeaceful Apprentice\n#chat\nj"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 9187501,
       "datetime": "20361110121500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/steed.c/saddle-startup-visibility/.nethackrc",
       "nethackrc": "OPTIONS=name:SaddleVisibility,role:Knight,race:human,gender:male,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,!acoustics\n",
       "moves": ".#loot\njy   ."
     }

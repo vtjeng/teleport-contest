@@ -5,12 +5,16 @@
     {
       "seed": 9184402,
       "datetime": "20300802111500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/bones.c/old-pet-mlstmv-return-attack/.nethackrc",
       "nethackrc": "OPTIONS=name:Keeper,role:Healer,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,!autopickup,pettype:cat,!safe_wait,disclose:-i -a -v -g -c -o\n",
       "moves": "ss\u0017wand of death\nzk.  yy"
     },
     {
       "seed": 9184403,
       "datetime": "20300802124500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/bones.c/old-pet-mlstmv-return-attack/.nethackrc",
       "nethackrc": "OPTIONS=name:Keeper,role:Healer,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,!autopickup,pettype:cat,!safe_wait,disclose:-i -a -v -g -c -o\n",
       "moves": "y   ssss"
     }

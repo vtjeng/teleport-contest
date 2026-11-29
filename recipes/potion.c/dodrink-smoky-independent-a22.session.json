@@ -5,6 +5,8 @@
     {
       "seed": 69700064,
       "datetime": "20260927130000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/potion.c/dodrink-smoky-independent-a22/.nethackrc",
       "nethackrc": "OPTIONS=name:DrinkSurvey,role:Healer,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen\n",
       "moves": " qd"
     }

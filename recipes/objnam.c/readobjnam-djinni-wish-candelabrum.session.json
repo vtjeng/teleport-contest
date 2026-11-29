@@ -5,6 +5,8 @@
     {
       "seed": 7313088,
       "datetime": "20320813101500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/objnam.c/readobjnam-djinni-wish-candelabrum/.nethackrc",
       "nethackrc": "OPTIONS=name:Sela,role:Healer,race:gnome,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup\n",
       "moves": " qeqe\r\r\rCandelabrum of Invocation\n\r"
     }

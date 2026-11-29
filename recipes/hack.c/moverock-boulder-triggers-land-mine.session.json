@@ -5,6 +5,8 @@
     {
       "seed": 2604417,
       "datetime": "20460819133000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/hack.c/moverock-boulder-triggers-land-mine/.nethackrc",
       "nethackrc": "OPTIONS=name:Kenji,role:Samurai,race:human,gender:male,align:lawful,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
       "moves": " j\u0017land mine\n  ag     l\u0017boulder\n  lh    "
     }

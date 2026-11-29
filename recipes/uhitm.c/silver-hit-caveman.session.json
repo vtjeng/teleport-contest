@@ -5,6 +5,8 @@
     {
       "seed": 18433001,
       "datetime": "20451012131415",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/silver-hit-caveman/.nethackrc",
       "nethackrc": "OPTIONS=name:SilverProbe,role:Caveman,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "        \u0017uncursed silver dagger\n        wf        \u0007manes\n        Fh     Fl     Fk     Fj     Fy     Fu     Fb     Fn     Fh     Fl     Fk     Fj     Fy     Fu     Fb     Fn     Fh     Fl     Fk     Fj     Fy     Fu     Fb     Fn     "
     }

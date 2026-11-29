@@ -5,6 +5,8 @@
     {
       "seed": 4417313,
       "datetime": "20711114093015",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/shk.c/repair-wall-muttering-more/.nethackrc",
       "nethackrc": "OPTIONS=name:Mender,role:Valkyrie,race:human,gender:female,align:lawful,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,!tips\n",
       "moves": " \u00164\n  \u00172000 gold pieces\n\u0017uncursed wand of digging\n\u0017blessed helm of telepathy\nWf #wizmap\n\u0014Hhjjjj.  zel y  m.  m.  m.  m.  m.  m.  m.  m.  m.  m.  m.  m.  "
     }

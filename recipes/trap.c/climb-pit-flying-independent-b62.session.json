@@ -5,6 +5,8 @@
     {
       "seed": 76149302,
       "datetime": "20260507114200",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/climb-pit-flying-independent-b62/.nethackrc",
       "nethackrc": "OPTIONS=name:B62Flyer,role:Wizard,race:elf,gender:female,align:neutral,playmode:debug,pettype:none\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen\n",
       "moves": "l\u0017pit\nhl#polyself\nvampire\n<"
     }

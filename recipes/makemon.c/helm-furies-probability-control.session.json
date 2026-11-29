@@ -5,6 +5,8 @@
     {
       "seed": 8431001,
       "datetime": "20261025101500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/makemon.c/helm-furies-probability-control/.nethackrc",
       "nethackrc": "OPTIONS=name:HelmFury,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!acoustics,!autopickup,!tips\n",
       "moves": "  \u0017uncursed +0 helm of opposite alignment\n    We      m.    n    m.    n    m.    n    m.    n    m.    n    m.    n    m.    n    m.    n    m.    n    m.    n    \u0012"
     }

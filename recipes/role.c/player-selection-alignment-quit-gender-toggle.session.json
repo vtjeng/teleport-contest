@@ -5,6 +5,8 @@
     {
       "seed": 6602417,
       "datetime": "20270111074500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/role.c/player-selection-alignment-quit-gender-toggle/.nethackrc",
       "nethackrc": "OPTIONS=name:Ovid,role:monk,race:human,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
       "moves": "n*q"
     }

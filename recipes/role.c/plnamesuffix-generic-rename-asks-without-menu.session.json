@@ -4,12 +4,16 @@
     {
       "seed": 7717,
       "datetime": "20220630113000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/role.c/plnamesuffix-generic-rename-asks-without-menu/.nethackrc",
       "nethackrc": "OPTIONS=name:Odo,role:Tourist,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "s\u001bSy"
     },
     {
       "seed": 7718,
       "datetime": "20220701113000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/role.c/plnamesuffix-generic-rename-asks-without-menu/.nethackrc",
       "nethackrc": "OPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "nKim\ryanethack\ryLee\ri\u001b"
     }

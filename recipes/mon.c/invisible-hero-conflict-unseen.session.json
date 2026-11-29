@@ -5,6 +5,8 @@
     {
       "seed": 384402,
       "datetime": "20541115110000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/mon.c/invisible-hero-conflict-unseen/.nethackrc",
       "nethackrc": "OPTIONS=name:Unseen,role:Samurai,race:human,gender:female,align:lawful,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,!tips\n",
       "moves": " #wizwish\nring of conflict\n #wizwish\nblessed potion of invisibility\n Pfr qg \u0007jackal\n \u0007jackal\n msmsmsmsmsms"
     }

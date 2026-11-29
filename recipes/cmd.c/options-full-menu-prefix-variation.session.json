@@ -5,6 +5,8 @@
     {
       "seed": 17332012,
       "datetime": "20541217102133",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/options-full-menu-prefix-variation/.nethackrc",
       "nethackrc": "OPTIONS=name:Iris,role:Valkyrie,race:human,gender:female,align:neutral,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": ".m#optionsfull\n\u001b."
     }

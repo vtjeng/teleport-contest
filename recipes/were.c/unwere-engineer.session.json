@@ -5,6 +5,8 @@
     {
       "seed": 81773005,
       "datetime": "20890317113000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/were.c/unwere-engineer/.nethackrc",
       "nethackrc": "OPTIONS=name:unwere-engineer,role:Wizard,race:human,gender:female,align:neutral,pauper,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!debug_mongen,!autopickup,!acoustics,!safe_wait\n",
       "moves": " \u0017blessed tin opener\n\u0017blessed homemade tin of human wererat meat\nwa eb y .........................  #polyself\nwererat\n   \u0007hostile genetic engineer\n..       .       .       "
     }

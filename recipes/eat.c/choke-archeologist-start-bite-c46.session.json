@@ -4,6 +4,8 @@
   "segments": [{
     "seed": 46092820,
     "datetime": "20410930113000",
+    "tzOffset": 240,
+    "configfile_path": "/tmp/nhrc/recipes/eat.c/choke-archeologist-start-bite-c46/.nethackrc",
     "nethackrc": "OPTIONS=name:FullArchaeologist,role:Archeologist,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!acoustics,!autopickup\n",
     "moves": ".ed ed y  "
   }]

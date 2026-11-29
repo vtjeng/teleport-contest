@@ -4,6 +4,8 @@
     {
       "seed": 9102658,
       "datetime": "20360913124600",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/explode.c/trap-blast-magic-resistant-control/.nethackrc",
       "nethackrc": "OPTIONS=name:BlastTrapProbe,role:Wizard,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": " l\u0017polymorph trap\n\u0017wand of cancellation\nzp>"
     }

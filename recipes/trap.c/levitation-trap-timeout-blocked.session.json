@@ -4,6 +4,8 @@
     {
       "seed": 9200103,
       "datetime": "20410409112233",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/levitation-trap-timeout-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:TrapTimeout,role:Wizard,race:human,gender:female,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!acoustics,!autopickup,time\n",
       "moves": ". #wizmap\nhhhhhhhhhhhhhhhhkhhhhhhhhhhhh#wizintrinsic\n1q\n jy"
     }

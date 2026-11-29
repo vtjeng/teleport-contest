@@ -5,6 +5,8 @@
     {
       "seed": 58201937,
       "datetime": "20710314083000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/files.c/wizkit-home-not-directory/.nethackrc",
       "nethackrc": "OPTIONS=name:Homekit,role:Samurai,race:human,gender:female,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\nWIZKIT=.nethackrc/kit\n",
       "moves": "     i  "
     }

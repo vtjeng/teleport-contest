@@ -5,6 +5,8 @@
     {
       "seed": 6083315,
       "datetime": "20360902111500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/priest.c/priest_talk-selfless-generosity-repeat-donation/.nethackrc",
       "nethackrc": "OPTIONS=name:Aelis,role:Healer,race:gnome,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!tips,time\n",
       "moves": "\u001b#wizloaddes\nminetn-7\n \u0006\u0014_l.\u001b\u001b\u0017uncursed 6000 gold pieces\n\u001b#chat\nb\r5016\n\u001b\u001bb#chat\nh\r1632\n\u001b\u001b"
     }

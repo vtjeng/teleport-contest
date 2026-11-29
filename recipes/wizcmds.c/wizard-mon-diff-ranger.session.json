@@ -5,6 +5,8 @@
     {
       "seed": 16840062,
       "datetime": "20571114124500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/wizcmds.c/wizard-mon-diff-ranger/.nethackrc",
       "nethackrc": "OPTIONS=name:Difficulty16840062,role:Ranger,race:orc,gender:male,align:chaotic,playmode:debug,!debug_mongen,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": "  .#wizmondiff\n .#wizmondiff\n "
     }

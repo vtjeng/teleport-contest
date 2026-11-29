@@ -5,6 +5,8 @@
     {
       "seed": 8410357,
       "datetime": "20320415101723",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dokick.c/kick-door-levitating-braced-hurtle-b64-corrected/.nethackrc",
       "nethackrc": "OPTIONS=name:KickDoorHurtleB64,role:Healer,race:human,gender=male,align=neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!tips\n",
       "moves": "#wizwish\npotion of levitation\nqkj\u0004h"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 17571037,
       "datetime": "20671109101327",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/pray.c/prayer-limber/.nethackrc",
       "nethackrc": "OPTIONS=name:Limber17571037,role:Valkyrie,race:human,gender:female,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": " #wizintrinsic\n:petrif\n\n #pray\ny y .."
     }

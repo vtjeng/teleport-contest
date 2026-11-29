@@ -5,6 +5,8 @@
     {
       "seed": 7721189,
       "datetime": "20260519092000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/fall-through-leashed-pet-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:VelaTest,role:Barbarian,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:dog,playmode:debug\n",
       "moves": " #wizwish\ncursed leash\na j j n#wizwish\ntrap door\nlh "
     }

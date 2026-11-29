@@ -5,6 +5,8 @@
     {
       "seed": 84630219,
       "datetime": "20400103183142",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/explode.c/lit-oil-potionhit-monster-target-b67-samurai-preflight/.nethackrc",
       "nethackrc": "OPTIONS=name:SamuraiOil,role:Samurai,race:human,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!acoustics,!debug_mongen\n",
       "moves": " #wizwish\nlit potion of oil\n\u0007grid bug\nt"
     }

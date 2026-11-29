@@ -5,6 +5,8 @@
     {
       "seed": 40592217,
       "datetime": "20380705183326",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/cfgfiles.c/choose-empty-skips-open-section/.nethackrc",
       "nethackrc": "OPTIONS=name:Bertil,role:Valkyrie,race:dwarf,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\nCHOOSE=lantern\n[lantern]\nCHOOSE=\nOPTIONS=time\n",
       "moves": "\ns"
     }

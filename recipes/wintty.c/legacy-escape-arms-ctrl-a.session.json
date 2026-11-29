@@ -5,6 +5,8 @@
   {
    "seed": 930077,
    "datetime": "20170304083000",
+   "tzOffset": 300,
+   "configfile_path": "/tmp/nhrc/recipes/wintty.c/legacy-escape-arms-ctrl-a/.nethackrc",
    "nethackrc": "OPTIONS=name:Zosimos,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!autopickup\nOPTIONS=suppress_alert:3.4.3\nOPTIONS=symset:DECgraphics\n",
    "moves": "\u001b nE-\u0010\u0001Z\n  "
   }

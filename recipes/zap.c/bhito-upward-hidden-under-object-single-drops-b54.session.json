@@ -4,6 +4,8 @@
     {
       "seed": 73329115,
       "datetime": "20491218131522",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/zap.c/bhito-upward-hidden-under-object-single-drops-b54/.nethackrc",
       "nethackrc": "OPTIONS=name:B54SnakeDrops,role=Wizard,race=human,gender=female,align=neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!acoustics\n",
       "moves": "da dc dd de df dg dh di dj dk dl dm dn #polyself\ngarter snake\n  #monster\nZa<"
     }

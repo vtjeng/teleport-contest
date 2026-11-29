@@ -5,6 +5,8 @@
     {
       "seed": 7400103,
       "datetime": "20410520141000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/zap.c/bhitpile-hidden-snake-force-bolt-down/.nethackrc",
       "nethackrc": "OPTIONS=name:Ilse,role:Wizard,race:elf,gender:female,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time",
       "moves": "DAa\n\u001b#polyself\nsnake\n #monster\nZa>  "
     }

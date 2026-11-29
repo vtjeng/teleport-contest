@@ -5,6 +5,8 @@
     {
       "seed": 30517266,
       "datetime": "20330214083000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/wintty.c/menu-remapped-first-page-skips-group-accelerator/.nethackrc",
       "nethackrc": "OPTIONS=name:Ilse,role:Caveman,race:dwarf,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\nOPTIONS=menu_first_page:&\n",
       "moves": " /&&^ i"
     }

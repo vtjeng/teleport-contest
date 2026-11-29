@@ -5,6 +5,8 @@
     {
       "seed": 77482061,
       "datetime": "20261002174500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/hack.c/a83-xkilled-wasinside-trapper-death-wand-pager/.nethackrc",
       "nethackrc": "OPTIONS=name:A83SwallowedKill,role:Wizard,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!acoustics,!safe_wait\nOPTIONS=pettype:none,time\n",
       "moves": ". \u0017wand of death\n#wizgenesis\n1 hostile trapper\n.. z?ph "
     }

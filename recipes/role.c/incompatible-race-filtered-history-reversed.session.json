@@ -5,6 +5,8 @@
     {
       "seed": 61209,
       "datetime": "20270511183000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/role.c/incompatible-race-filtered-history-reversed/.nethackrc",
       "nethackrc": "OPTIONS=name:Enzo,role:Tourist,race:!human,msg_window:reversed\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "a\u0010\u001b"
     }

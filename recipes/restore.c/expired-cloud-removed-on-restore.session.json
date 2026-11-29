@@ -4,12 +4,16 @@
     {
       "seed": 5520817,
       "datetime": "20280611141500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/expired-cloud-removed-on-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:Clouded,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!autopickup\n",
       "moves": "\u0017uncursed scroll of stinking cloud\nre    hhhhh.sssssSy"
     },
     {
       "seed": 5520818,
       "datetime": "20280611150000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/expired-cloud-removed-on-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:Clouded,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!autopickup\n",
       "moves": " ss"
     }

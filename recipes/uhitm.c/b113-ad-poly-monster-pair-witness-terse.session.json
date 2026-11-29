@@ -5,6 +5,8 @@
     {
       "seed": 12853102,
       "datetime": "20560703121900",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/b113-ad-poly-monster-pair-witness-terse/.nethackrc",
       "nethackrc": "OPTIONS=name:B113Poly,role:Wizard,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!verbose,!acoustics,!safe_wait\n",
       "moves": " #levelchange\n30\n                             #wizintrinsic\n>>h\n #wizgenesis\nhostile ogre\n#wizgenesis\nhostile genetic engineer\nh . . . . "
     }

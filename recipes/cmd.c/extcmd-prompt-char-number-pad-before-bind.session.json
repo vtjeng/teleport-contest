@@ -5,6 +5,8 @@
     {
       "seed": 61804419,
       "datetime": "20410924101500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/extcmd-prompt-char-number-pad-before-bind/.nethackrc",
       "nethackrc": "OPTIONS=name:Odalys,role:Priest,race:elf,gender:female,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\nOPTIONS=number_pad:1\nBIND=!:#\n",
       "moves": " !tu\u001b\u001b#tu\u001b\u001bi"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 47011353,
       "datetime": "20470203101500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/unixunix.c/panic-save-question-across-segments/.nethackrc",
       "nethackrc": "OPTIONS=name:Hildegard,role:Caveman,race:dwarf,gender:female,align:lawful,playmode:debug,!legacy,!tutorial,!autopickup,pettype:none\n",
       "moves": " llj#panic\nyes\n\n",
       "terminalInputKey": "\n",
@@ -13,24 +15,32 @@
     {
       "seed": 47011361,
       "datetime": "20470204101500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/unixunix.c/panic-save-question-across-segments/.nethackrc",
       "nethackrc": "OPTIONS=name:Hildegard,role:Caveman,race:dwarf,gender:female,align:lawful,playmode:debug,!legacy,!tutorial,!autopickup,pettype:none\n",
       "moves": "  n"
     },
     {
       "seed": 47011367,
       "datetime": "20470205101500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/unixunix.c/panic-save-question-across-segments/.nethackrc",
       "nethackrc": "OPTIONS=name:Hildegard,role:Priest,race:human,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!autopickup,pettype:none\n",
       "moves": "\u001by kkh4sSy"
     },
     {
       "seed": 47011371,
       "datetime": "20470206101500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/unixunix.c/panic-save-question-across-segments/.nethackrc",
       "nethackrc": "OPTIONS=name:Hildegard,role:Priest,race:human,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!autopickup,pettype:none\nOPTIONS=time\n",
       "moves": " n jjl"
     },
     {
       "seed": 47011373,
       "datetime": "20470207101500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/unixunix.c/panic-save-question-across-segments/.nethackrc",
       "nethackrc": "OPTIONS=name:Hildegard,role:Monk,race:human,gender:female,align:lawful,playmode:debug,!legacy,!tutorial,!autopickup,pettype:none\n",
       "moves": "  \u001b"
     }

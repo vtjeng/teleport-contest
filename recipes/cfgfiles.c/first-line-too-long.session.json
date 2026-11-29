@@ -5,6 +5,8 @@
     {
       "seed": 29384107,
       "datetime": "20440909061733",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/cfgfiles.c/first-line-too-long/.nethackrc",
       "nethackrc": "# amber basalt cobalt dolomite emery feldspar gypsum hematite ilmenite jasper kyanite limonite magnetite amber basalt cobalt dolomite emery feldspar gypsum hematite ilmenite jasper kyanite limonite magnetite amber basalt cobalt dolomite emery feldspar gypsum hematite ilmenite jasper kyanite limonite magnetite amber basalt cobalt dolomite emery feldspar gypsum hematite ilmenite jasper kyanite limonite magnetite amber basalt cobalt dolomite emery feldspar gypsum hematite ilmenite jasper kyanite limonite magnetite amber basalt cobalt dolomite emery feldspar gypsum hematite ilmenite jasper kyanite limonite magnetite amber basalt cobalt dolomite emery feldspar gypsum hematite ilmenite jasper kyanite limonite magnetite amber basalt cobalt dolomite emery feldspar gypsum hematite ilmenite jasper kyanite limonite magnetite amber basalt cobalt dolomite emery feldspar gypsum hematite ilmenite jasper kyanite limonite magnetite amber basalt cobalt dolomite emery feldspar gypsum hematite ilmenite jasper kyanite limonite magnetite amber basalt cobalt dolomite emery feldspar gypsum hematite ilmenite jasper kyanite limonite magnetite amber basalt co\nOPTIONS=name:Orrin,role:Archeologist,race:gnome,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "\n\ns"
     }

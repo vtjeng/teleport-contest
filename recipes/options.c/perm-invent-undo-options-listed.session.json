@@ -5,12 +5,16 @@
     {
       "seed": 61213,
       "datetime": "20260911193000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/perm-invent-undo-options-listed/.nethackrc",
       "nethackrc": "OPTIONS=name:Permia,role:Healer,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,pettype:none\nOPTIONS=perm_invent,perminv_mode:full,!undo\n",
       "moves": " #optionsfull\n        #perminv\n"
     },
     {
       "seed": 61217,
       "datetime": "20260912074500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/perm-invent-undo-options-listed/.nethackrc",
       "nethackrc": "OPTIONS=name:Permio,role:Monk,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,pettype:none\n",
       "moves": " #optionsfull\n        #perminv\n"
     }

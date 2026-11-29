@@ -5,6 +5,8 @@
     {
       "seed": 1176334,
       "datetime": "20460623084500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/pickup.c/lift-rock-stack-some-declined-b7r2/.nethackrc",
       "nethackrc": "OPTIONS=name:RockLift,role:Valkyrie,race:dwarf,gender:female,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,autopickup,!dropped_nopick,!acoustics\n",
       "moves": "#wizwish\nnewt corpse\nde#wizwish\n300 rocks\nlh n "
     }

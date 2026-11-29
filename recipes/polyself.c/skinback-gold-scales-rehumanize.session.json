@@ -5,6 +5,8 @@
     {
       "seed": 530123,
       "datetime": "20261107211000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/polyself.c/skinback-gold-scales-rehumanize/.nethackrc",
       "nethackrc": "OPTIONS=name:Scaly,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug\n",
       "moves": "\u0017blessed gold dragon scales\nWf #polyself\ngold dragon\n     #polyself\nvalkyrie\n  "
     }

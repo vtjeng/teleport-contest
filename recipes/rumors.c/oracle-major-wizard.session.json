@@ -5,6 +5,8 @@
     {
       "seed": 8144101,
       "datetime": "20430511091000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/rumors.c/oracle-major-wizard/.nethackrc",
       "nethackrc": "OPTIONS=name:Seer8144101,role:Wizard,race:human,gender:male,align:chaotic,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": " \u00171500 gold pieces\n\u0007peaceful Oracle\ny   #chat\nlny ."
     }

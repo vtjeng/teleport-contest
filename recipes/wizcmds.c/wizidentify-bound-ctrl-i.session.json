@@ -5,6 +5,8 @@
     {
       "seed": 4472925,
       "datetime": "20270114160000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/wizcmds.c/wizidentify-bound-ctrl-i/.nethackrc",
       "nethackrc": "OPTIONS=name:Nell,role:Healer,race:human,gender:female,align:neutral,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips\nOPTIONS=playmode:debug\nBIND=^I:pray\n",
       "moves": "\n#wizidentify\n"
     }

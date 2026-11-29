@@ -5,6 +5,8 @@
     {
       "seed": 6602417,
       "datetime": "20530917104522",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/explode.c/monster-striking-debris-hits-hero/.nethackrc",
       "nethackrc": "OPTIONS=name:Moatside,role:Wizard,race:gnome,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!autopickup\n",
       "moves": "\u0016?\nj#wizmap\n\u0014  {Hhh.\u0017blessed scroll of genocide\nrn\n\n;\n\u001b\u0017wand of striking\nl\u001bl\u001bl\u001bs\u001b\u0007hostile hill orc\n\u001bdo\u001bl\u001bms\u001bms\u001b\u001b"
     }

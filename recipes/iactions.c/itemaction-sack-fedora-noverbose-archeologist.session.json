@@ -4,6 +4,8 @@
     {
       "seed": 77435,
       "datetime": "20320706140000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/iactions.c/itemaction-sack-fedora-noverbose-archeologist/.nethackrc",
       "nethackrc": "OPTIONS=name:Indira,role:Archeologist,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!verbose\n",
       "moves": "iha\u001bicTibT"
     }

@@ -4,6 +4,8 @@
     {
       "seed": 47110312,
       "datetime": "20581120121314",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/pray.c/desecrate-high-temple-unicorn-insult-47110312/.nethackrc",
       "nethackrc": "OPTIONS=name:A2HighAltarRogue,role:Rogue,race:human,gender:male,align:chaotic,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,!acoustics\n",
       "moves": ".#wizlevelport\n?\n>J       gold piece\n#teleport\n   kkyyyyyyyy. #wizwish\ngray unicorn corpse\n #offer\ny     n   n n"
     }

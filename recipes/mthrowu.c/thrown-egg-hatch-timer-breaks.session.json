@@ -4,6 +4,8 @@
     {
       "seed": 4417203,
       "datetime": "20270922093011",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mthrowu.c/thrown-egg-hatch-timer-breaks/.nethackrc",
       "nethackrc": "OPTIONS=name:Eggcatcher,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,playmode:debug,!autopickup,!tips\n",
       "moves": "\u0017cockatrice egg\n\u001bdf\u0007hill orc\n\u001b\u0014 llll.sss m."
     }

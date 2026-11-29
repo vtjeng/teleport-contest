@@ -5,6 +5,8 @@
     {
       "seed": 9187601,
       "datetime": "20361114131500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/insight.c/wizard-birth-startup/.nethackrc",
       "nethackrc": "OPTIONS=name:Born9187601,role:Knight,race:human,gender:male,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,!autopickup,!acoustics,!debug_mongen\n",
       "moves": ".#wizborn\n .#wizborn\n "
     }

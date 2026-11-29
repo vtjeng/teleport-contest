@@ -4,6 +4,8 @@
     {
       "seed": 730271,
       "datetime": "20320417141500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/apply.c/use-pole-knight-cancel-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:PoleProbe,role:Knight,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,!autopickup,time,number_pad:1\n",
       "comment": "Independent C recording for apply.c:doapply() selecting the Knight's lance, which is wielded and re-applied; after the wield and inventory messages, getpos moves two cells east and selects an in-range square.",
       "moves": "ab    66."

@@ -5,6 +5,8 @@
     {
       "seed": 361,
       "datetime": "20310203040506",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/do_wear.c/seed0361-healer-startup-wear-gloves/.nethackrc",
       "nethackrc": "OPTIONS=name:Startup,role:Healer,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,!autopickup,time,showexp\n",
       "moves": "."
     }

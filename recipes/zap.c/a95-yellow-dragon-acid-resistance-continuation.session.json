@@ -5,6 +5,8 @@
     {
       "seed": 3701425,
       "datetime": "20450206151200",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/zap.c/a95-yellow-dragon-acid-resistance-continuation/.nethackrc",
       "nethackrc": "OPTIONS=name:A95AcidRoute,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug,rest_on_space\n",
       "moves": " #levelchange\n30\n                             \u0017blessed +3 yellow dragon scale mail\nWe\u0007hostile yellow dragon\nhhhhh . . . . . ."
     }

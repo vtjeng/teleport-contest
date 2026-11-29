@@ -5,6 +5,8 @@
     {
       "seed": 8813057,
       "datetime": "20390715171500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/drown-teleport-spell-fails-in-sokoban-pool/.nethackrc",
       "nethackrc": "OPTIONS=name:Sinker,role:Knight,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time",
       "moves": " \u0016?\n>B\u0017ring of teleportation\nPir\u0017ring of teleport control\nPjl\u0017pool\nhml   "
     }

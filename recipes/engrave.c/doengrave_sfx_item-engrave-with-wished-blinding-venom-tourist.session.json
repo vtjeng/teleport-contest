@@ -5,6 +5,8 @@
     {
       "seed": 6630178,
       "datetime": "20400419172500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/engrave.c/doengrave_sfx_item-engrave-with-wished-blinding-venom-tourist/.nethackrc",
       "nethackrc": "OPTIONS=name:Lotte,role:Tourist,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none",
       "moves": " \u0017splash of blinding venom\nEk  Ink\n"
     }

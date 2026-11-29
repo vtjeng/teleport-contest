@@ -5,12 +5,16 @@
     {
       "seed": 92046611,
       "datetime": "20650214090000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/polymorphed-flyer-status-after-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:Winged,role:Samurai,race:human,gender:male,align:lawful,playmode:debug\nOPTIONS=!autopickup,!legacy,!tutorial,!splash_screen,!acoustics,pettype:none\n",
       "moves": "\u001b#polyself\nraven\n   Sy"
     },
     {
       "seed": 92046612,
       "datetime": "20650214093000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/polymorphed-flyer-status-after-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:Winged,role:Samurai,race:human,gender:male,align:lawful,playmode:debug\nOPTIONS=!autopickup,!legacy,!tutorial,!splash_screen,!acoustics,pettype:none\n",
       "moves": " ns"
     }

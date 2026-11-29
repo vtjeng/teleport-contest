@@ -5,6 +5,8 @@
     {
       "seed": 129070104,
       "datetime": "20401204115701",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/monster-ability-steed-no-target-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:SteedAbility,role:Knight,race:human,gender:male,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,!autopickup,!acoustics,!debug_mongen,pettype:none\n",
       "moves": " #levelchange\n12\n                \u0007tame saddled red dragon\n   #ride\nu  #monster\n ."
     }

@@ -5,6 +5,8 @@
     {
       "seed": 8120067,
       "datetime": "20440704203000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/sp_lev.c/wizloadlua-door-on-escaped-irregular-room/.nethackrc",
       "nethackrc": "OPTIONS=name:Ringer,role:Samurai,race:human,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": "\u001b#wizloadlua\nWiz-loca\n   \u001b\u001b"
     }

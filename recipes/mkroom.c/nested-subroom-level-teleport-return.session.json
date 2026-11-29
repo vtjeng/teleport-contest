@@ -5,6 +5,8 @@
     {
       "seed": 4170006,
       "datetime": "20270305141500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/mkroom.c/nested-subroom-level-teleport-return/.nethackrc",
       "nethackrc": "OPTIONS=name:Nester,role:Archeologist,race:dwarf,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug\n",
       "moves": "\u001b\u00162\n\u00161\nss"
     }

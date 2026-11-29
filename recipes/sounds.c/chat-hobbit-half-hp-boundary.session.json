@@ -5,6 +5,8 @@
     {
       "seed": 7360023,
       "datetime": "20310911104500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/sounds.c/chat-hobbit-half-hp-boundary/.nethackrc",
       "nethackrc": "OPTIONS=name:Chatter,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:dog,!autopickup,time\n",
       "moves": "\u0007peaceful hobbit\nss#chat\ny"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 730092703,
       "datetime": "20300927131417",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/spell.c/cause-fear-wizcast-a30-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:FearCastA30,role:Wizard,race:human,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen\n",
       "moves": " \u0007hostile newt\n#wizcast\ns"
     }

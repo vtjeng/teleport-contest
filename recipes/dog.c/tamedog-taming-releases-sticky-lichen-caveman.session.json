@@ -5,6 +5,8 @@
     {
       "seed": 7318840,
       "datetime": "20400911131500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dog.c/tamedog-taming-releases-sticky-lichen-caveman/.nethackrc",
       "nethackrc": "OPTIONS=name:Ugg,role:Caveman,race:dwarf,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none",
       "moves": " \u0017scroll of taming\n\u0007hostile lichen\njmsmsmsmsmsmsrf "
     }

@@ -5,12 +5,16 @@
     {
       "seed": 46602917,
       "datetime": "20680528114500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/restore-lit-polyform-repoly/.nethackrc",
       "nethackrc": "OPTIONS=name:Lumen,role:Healer,race:human,gender:male,align:neutral,playmode:debug,pettype:none\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
       "moves": "#polyself\nfire vortex\n\u001bs.Sy"
     },
     {
       "seed": 46602918,
       "datetime": "20680528121500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/restore-lit-polyform-repoly/.nethackrc",
       "nethackrc": "OPTIONS=name:Lumen,role:Healer,race:human,gender:male,align:neutral,playmode:debug,pettype:none\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
       "moves": " n#polyself\nnewt\n\u001bs."
     }

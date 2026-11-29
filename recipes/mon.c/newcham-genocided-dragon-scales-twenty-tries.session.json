@@ -5,6 +5,8 @@
     {
       "seed": 6630023,
       "datetime": "20380311090000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/mon.c/newcham-genocided-dragon-scales-twenty-tries/.nethackrc",
       "nethackrc": "OPTIONS=name:Egger,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time,!tips\n",
       "moves": "\u0017red dragon scales\n\u0017uncursed scroll of genocide\n\u0017wand of polymorph\n\u0007tame djinni\ndehhh\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001brf  red dragon\nzgn\u001bzgn\u001b"
     }

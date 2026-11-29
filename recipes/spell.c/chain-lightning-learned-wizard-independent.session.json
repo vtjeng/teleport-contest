@@ -5,6 +5,8 @@
     {
       "seed": 19234014,
       "datetime": "20411013114221",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/spell.c/chain-lightning-learned-wizard-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:ChainWitness,role:Wizard,race:human,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics,!tips\n",
       "moves": " #levelchange\n30\n                                                                 \u0017blessed spellbook of chain lightning\nro .#cast\nc            "
     }

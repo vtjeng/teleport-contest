@@ -5,6 +5,8 @@
     {
       "seed": 5208871,
       "datetime": "20360714150500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/shk.c/boh-explosion-scatters-gold-in-shop/.nethackrc",
       "nethackrc": "OPTIONS=name:Shopper,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "\u001b\u001b\u0016?\n>w\u001b\u001b\u001b\u0006\u001b\u0014\u001b\u001bHHhhkkkkkk.\u001b\u001b#levelchange\n14\n\u001b\u001b\u001b,\u001b\u001bh,\u001b\u001bk,\u001b\u001bh,\u001b\u001b#wizwish\nbag of holding\n\u001b\u001b#wizwish\n300 gold pieces\n\u001b\u001bajsf\u001b\u001bajsh\u001b\u001bajs$\u001b\u001bajsi\u001b\u001b\u001b\u001b\u001b\u001b"
     }

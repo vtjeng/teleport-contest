@@ -4,6 +4,8 @@
     {
       "seed": 731903,
       "datetime": "20360407080910",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/getpos.c/location-cycle-filter-area-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:AreaProbe,role:Wizard,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips,!autopickup,pettype:none,playmode:debug,whatis_filter:area\n",
       "moves": " \u0014  D."
     }

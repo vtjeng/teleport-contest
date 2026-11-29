@@ -5,6 +5,8 @@
     {
       "seed": 7740219,
       "datetime": "20670126154402",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/teleport.c/level-tele-confused-quest-random/.nethackrc",
       "nethackrc": "OPTIONS=name:Aldous,role:Priest,race:human,gender:male,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen\n",
       "moves": " \u0016?\n>z      \u0017potion of confusion\n  qi   s\u00163\n          "
     }

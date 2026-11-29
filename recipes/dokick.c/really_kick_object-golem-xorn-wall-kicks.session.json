@@ -5,6 +5,8 @@
     {
       "seed": 5530001,
       "datetime": "20330522140000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dokick.c/really_kick_object-golem-xorn-wall-kicks/.nethackrc",
       "nethackrc": "OPTIONS=name:Kim,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time\n",
       "moves": "\u0017cockatrice corpse\nh#polyself\nclay golem\n \u0004l  \u0017blindfold\n#polyself\nxorn\n kdblPg\u0004h"
     }

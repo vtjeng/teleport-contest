@@ -5,6 +5,8 @@
     {
       "seed": 8432046,
       "datetime": "20261228100000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/explode.c/hallucinatory-description-monochrome/.nethackrc",
       "nethackrc": "OPTIONS=name:ExplosionOwnerProbe,role:Wizard,race:human,gender:female,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!tips,!color,!autopickup,!debug_mongen\n",
       "moves": "  #wizintrinsic\n800h\n    #wizgenesis\nhostile flaming sphere\n    m.    n    \n    m.    n    \n    m.    n    \n    m.    n    \n    m.    n    \n    m.    n    \n    m.    n    \n    m.    n    \n    m.    n    \n    m.    n    \n    m.    n    \n    m.    n    \n"
     }

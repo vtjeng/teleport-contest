@@ -4,6 +4,8 @@
     {
       "seed": 39139031,
       "datetime": "20420316123100",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/read.c/create-monster-scroll-mimic-v39-c/.nethackrc",
       "nethackrc": "OPTIONS=name:ScrollMimic,role=Ranger,race=human,gender=male,align=neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": " \u0017scroll of create monster\nromimic\n"
     }

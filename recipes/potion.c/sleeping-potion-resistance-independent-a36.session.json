@@ -5,6 +5,8 @@
     {
       "seed": 936271002,
       "datetime": "20340512142231",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/potion.c/sleeping-potion-resistance-independent-a36/.nethackrc",
       "nethackrc": "OPTIONS=name:SleepResistA36,role:Wizard,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none\n",
       "moves": " #wizintrinsic\n1E\n\n\u0017uncursed potion of sleeping\nqn"
     }

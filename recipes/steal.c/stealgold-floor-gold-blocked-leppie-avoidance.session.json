@@ -5,6 +5,8 @@
     {
       "seed": 43052022,
       "datetime": "20550406070809",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/steal.c/stealgold-floor-gold-blocked-leppie-avoidance/.nethackrc",
       "nethackrc": "OPTIONS=name:FloorGold,role:Wizard,race:human,gender=male,align=neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,!acoustics\n",
       "moves": " #wizwish\n1000 gold pieces\nd$\n#wizgenesis\nhostile leprechaun\n...................."
     }

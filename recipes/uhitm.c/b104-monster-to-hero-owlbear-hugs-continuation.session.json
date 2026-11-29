@@ -5,6 +5,8 @@
     {
       "seed": 6104106,
       "datetime": "21110406171800",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/b104-monster-to-hero-owlbear-hugs-continuation/.nethackrc",
       "nethackrc": "OPTIONS=name:B104Owlbear,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!autopickup,!acoustics,!safe_wait\n",
       "moves": "\n#wizgenesis\nhostile owlbear\n. . ."
     }

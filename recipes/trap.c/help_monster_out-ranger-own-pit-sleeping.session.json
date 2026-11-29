@@ -5,6 +5,8 @@
     {
       "seed": 5590341,
       "datetime": "20360227073000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/help_monster_out-ranger-own-pit-sleeping/.nethackrc",
       "nethackrc": "OPTIONS=name:Ilsa,role:Ranger,race:gnome,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time\n",
       "moves": "\u001b#levelchange\n12\n\u001b\u0017pick-axe\n\u001b\u0017magic flute\n\u001bklag\r>\u001bkkkk#wizgenesis\nhostile dingo\nn.\u001bahy\u001b#untrap\ny\u001b"
     }

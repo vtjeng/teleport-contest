@@ -4,6 +4,8 @@
     {
       "seed": 721032,
       "datetime": "20410913131415",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/insight.c/genocided-command-variation/.nethackrc",
       "nethackrc": "OPTIONS=name:GenoVariation,role:Wizard,race:elf,gender:male,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup\n",
       "moves": " #genocided\n ",
       "comment": "Cheap role/race/seed variation reaches the same genocided-species command and no-entry report."

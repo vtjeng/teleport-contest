@@ -5,6 +5,8 @@
     {
       "seed": 46104628,
       "datetime": "20570101090713",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/hero-succubus-steals-monster-item-v46-cfirst/.nethackrc",
       "nethackrc": "OPTIONS=name:CTheftV46b,role:Wizard,race:human,gender=female,align=neutral,playmode=debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,!acoustics\n",
       "moves": " #polyself\nsuccubus\n#wizgenesis\nhostile orc-captain\nFy"
     }

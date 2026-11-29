@@ -5,6 +5,8 @@
     {
       "seed": 4417093,
       "datetime": "20490611081200",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/invent.c/getobj-count-exceeds-quantity/.nethackrc",
       "nethackrc": "OPTIONS=name:Aldous,role:Priest,race:human,gender:male,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
       "moves": " d9a 9d \u001bi\u001b"
     }

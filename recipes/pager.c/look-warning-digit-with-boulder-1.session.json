@@ -4,6 +4,8 @@
     {
       "seed": 2290415,
       "datetime": "20400726031950",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/pager.c/look-warning-digit-with-boulder-1/.nethackrc",
       "nethackrc": "OPTIONS=name:Asvor,role:Valkyrie,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!tips\nSYMBOLS=S_boulder:1\n",
       "moves": "\u0017ring of warning\nPer\u0017blindfold\nPf\u0007troll\n;n.\n\n\n"
     }

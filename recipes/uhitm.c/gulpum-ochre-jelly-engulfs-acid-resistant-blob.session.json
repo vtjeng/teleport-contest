@@ -5,6 +5,8 @@
     {
       "seed": 455027,
       "datetime": "20360306150000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/gulpum-ochre-jelly-engulfs-acid-resistant-blob/.nethackrc",
       "nethackrc": "OPTIONS=name:Vorm,role:Priest,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips,playmode:debug,pettype:none,!autopickup,time,verbose\n",
       "moves": "DAa\n    #polyself\nochre jelly\n   \u0007acid blob\nFhFhFh "
     }

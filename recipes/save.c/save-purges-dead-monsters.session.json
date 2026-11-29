@@ -5,12 +5,16 @@
     {
       "seed": 38820516,
       "datetime": "20510304101917",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/save.c/save-purges-dead-monsters/.nethackrc",
       "nethackrc": "OPTIONS=name:Purger,role:Priest,race:elf,gender:male,align:chaotic,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "#wizloadlua\nWiz-loca\n\u001bSy"
     },
     {
       "seed": 38820517,
       "datetime": "20510304103002",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/save.c/save-purges-dead-monsters/.nethackrc",
       "nethackrc": "OPTIONS=name:Purger,role:Priest,race:elf,gender:male,align:chaotic,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": " n msms"
     }

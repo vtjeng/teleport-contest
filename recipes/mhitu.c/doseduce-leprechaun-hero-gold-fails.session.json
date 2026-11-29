@@ -4,6 +4,8 @@
     {
       "seed": 51177,
       "datetime": "20300403211500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mhitu.c/doseduce-leprechaun-hero-gold-fails/.nethackrc",
       "nethackrc": "OPTIONS=name:Leppy,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips,pettype:none,!autopickup,playmode:debug\n",
       "moves": " #polyself\nleprechaun\n   \u0007hostile incubus\nmsms      "
     }

@@ -5,12 +5,16 @@
     {
       "seed": 66150238,
       "datetime": "20400930221500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/restored-status-redraw-then-hp-loss-three-lines/.nethackrc",
       "nethackrc": "OPTIONS=name:Grishnak,role:Barbarian,race:orc,gender:male,align:chaotic,!legacy,!tutorial,!autopickup,pettype:none\nOPTIONS=time,showexp,color,statuslines:3,statushilites:4\nOPTIONS=hilite_status:hitpoints/down/yellow&bold/up/cyan\n",
       "moves": "LJSy"
     },
     {
       "seed": 66150244,
       "datetime": "20401001101500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/restored-status-redraw-then-hp-loss-three-lines/.nethackrc",
       "nethackrc": "OPTIONS=name:Grishnak,role:Barbarian,race:orc,gender:male,align:chaotic,!legacy,!tutorial,!autopickup,pettype:none\nOPTIONS=time,showexp,color,statuslines:3,statushilites:4\nOPTIONS=hilite_status:hitpoints/down/yellow&bold/up/cyan\n",
       "moves": " \u0012\u0004j:i\u001b2s"
     }

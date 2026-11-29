@@ -5,6 +5,8 @@
     {
       "seed": 13627031,
       "datetime": "20920915150000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/pray.c/prayer-gehennom-a136/.nethackrc",
       "nethackrc": "OPTIONS=name:DarkOrison,role:Archeologist,race:human,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": " \u0016gehennom\n   #pray\ny n      "
     }

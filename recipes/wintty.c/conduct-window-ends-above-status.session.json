@@ -5,6 +5,8 @@
     {
       "seed": 8812067,
       "datetime": "20410227163000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/wintty.c/conduct-window-ends-above-status/.nethackrc",
       "nethackrc": "OPTIONS=name:Bertil,role:Monk,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,playmode:debug,!autopickup\n",
       "moves": " #levelchange\n26\n\u001b#quit\nynnny n"
     }

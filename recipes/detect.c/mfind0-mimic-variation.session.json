@@ -5,6 +5,8 @@
     {
       "seed": 9841013,
       "datetime": "20340623150719",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/detect.c/mfind0-mimic-variation/.nethackrc",
       "nethackrc": "OPTIONS=name:MimicProbe,role:Valkyrie,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!acoustics\n",
       "moves": " \u0007small mimic\ns."
     }

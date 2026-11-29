@@ -4,6 +4,8 @@
     {
       "seed": 615403,
       "datetime": "20370216094105",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/getpos.c/autodescribe-replaces-empty-menu-refusal/.nethackrc",
       "nethackrc": "OPTIONS=name:Sightless,role:Archeologist,race:dwarf,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips,!autopickup,pettype:none,playmode:debug\n",
       "moves": " ;!lmhM\u001b"
     }

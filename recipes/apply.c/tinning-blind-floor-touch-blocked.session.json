@@ -5,6 +5,8 @@
     {
       "seed": 81726517,
       "datetime": "20350312101739",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/apply.c/tinning-blind-floor-touch-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:TinningStone,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,!autopickup,!acoustics,!debug_mongen,pettype:none,showexp,time\n",
       "moves": "\u0017uncursed tinning kit\n\u0017uncursed blindfold\nPg   \u0017chickatrice corpse\nafyn                "
     }

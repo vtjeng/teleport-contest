@@ -5,6 +5,8 @@
     {
       "seed": 52240917,
       "datetime": "20470520101500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/pray.c/crowning-monk-known-gift-spell-wielding/.nethackrc",
       "nethackrc": "OPTIONS=name:Crowned,role:Monk,race:human,gender:female,align:lawful,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,!tips,time\n",
       "moves": " \u00172 blessed rubies\n\u0017blessed luckstone\n\u0017blessed spellbook of restore ability\n\u0017uncursed quarterstaff\n\u001714 blessed potions of gain level\n\t\t\n      #wizgenesis\n2 peaceful white unicorn\ntju  tjb  rl dlwmqn   qn   qn   qn   qn   qn   qn   qn   qn   qn   qn   qn   qn   qn   #wizlevelport\n?\n>y  #wizgenesis\npeaceful Grand Master\ny#chat\nn  y #wizlevelport\n?\nass#pray\ny y  \u001b"
     }

@@ -4,6 +4,8 @@
   "segments": [{
     "seed": 71530219,
     "datetime": "20250614093012",
+    "tzOffset": 240,
+    "configfile_path": "/tmp/nhrc/recipes/zap.c/wish-history-menu/.nethackrc",
     "nethackrc": "OPTIONS=name:Wishlist,role:Priest,race:human,gender:female,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,pettype:none\n",
     "moves": " \u0017food ration\n\u0017fountain\n\u0017FOOD RATION\n\u0017blindfold\nm\u0017cm\u0017\u001bi"
   }]

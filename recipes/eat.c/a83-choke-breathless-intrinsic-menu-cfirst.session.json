@@ -5,6 +5,8 @@
     {
       "seed": 46092820,
       "datetime": "20410930113000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/eat.c/a83-choke-breathless-intrinsic-menu-cfirst/.nethackrc",
       "nethackrc": "OPTIONS=name:FullArchaeologist,role:Archeologist,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!acoustics,!autopickup\n",
       "moves": "#wizintrinsic\n"
     }

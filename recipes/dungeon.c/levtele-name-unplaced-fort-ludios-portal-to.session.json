@@ -4,6 +4,8 @@
     {
       "seed": 8126,
       "datetime": "20290907061145",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dungeon.c/levtele-name-unplaced-fort-ludios-portal-to/.nethackrc",
       "nethackrc": "OPTIONS=name:Floater,role:Samurai,race:human,gender:male,align:lawful,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
       "moves": "\u0016the Portal to Fort Ludios\n\u001b:\u001b\u000f\u001b\u001b"
     }

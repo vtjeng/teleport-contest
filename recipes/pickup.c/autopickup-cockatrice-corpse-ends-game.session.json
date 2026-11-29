@@ -4,6 +4,8 @@
     {
       "seed": 268841,
       "datetime": "20360902210417",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/pickup.c/autopickup-cockatrice-corpse-ends-game/.nethackrc",
       "nethackrc": "OPTIONS=name:Stony,role:Tourist,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips,autopickup,pickup_types:%,pettype:none,playmode:debug\n",
       "moves": " \u0017cockatrice corpse\nlh yq "
     }

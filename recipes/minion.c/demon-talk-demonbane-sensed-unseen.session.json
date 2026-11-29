@@ -4,6 +4,8 @@
     {
       "seed": 61507,
       "datetime": "20270314103000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/minion.c/demon-talk-demonbane-sensed-unseen/.nethackrc",
       "nethackrc": "OPTIONS=name:Bane,role:Valkyrie,race:dwarf,gender:female,align:lawful,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
       "moves": "\u0017Demonbane\nwe\u0017helm of telepathy\nWf\u0007peaceful Baalzebub\nyss  \u0010\u001b"
     }

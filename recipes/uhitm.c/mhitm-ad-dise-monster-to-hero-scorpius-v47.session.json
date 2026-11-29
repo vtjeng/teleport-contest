@@ -4,6 +4,8 @@
     {
       "seed": 47001075,
       "datetime": "20580914172112",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/mhitm-ad-dise-monster-to-hero-scorpius-v47/.nethackrc",
       "nethackrc": "OPTIONS=name:B47ScorpiusHero,role:Healer,race:human,gender=male,align=neutral,playmode:debug,pettype:none\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,!acoustics,!safe_wait\n",
       "moves": " #levelchange\n30\n                             #wizgenesis\nhostile Scorpius\ny.\n."
     }

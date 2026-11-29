@@ -5,6 +5,8 @@
     {
       "seed": 81726519,
       "datetime": "20350312112139",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/apply.c/tinning-petrifier-gloves-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:TinningGloves,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!acoustics,!debug_mongen,pettype:none,showexp,time\n",
       "moves": "\u0017uncursed tinning kit\n\u0017uncursed leather gloves\nWf     \u0017chickatrice corpse\naeg        "
     }

@@ -5,6 +5,8 @@
     {
       "seed": 9400041,
       "datetime": "20380918110000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/makemon.c/hell-bat-genesis-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:HellBatProbe,role:Wizard,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!acoustics,rest_on_space,!safe_wait\n",
       "moves": " \u001630\n \u0007vampire bat\n"
     }

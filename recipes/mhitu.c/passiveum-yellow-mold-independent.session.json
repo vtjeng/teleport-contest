@@ -4,6 +4,8 @@
   "segments": [{
     "seed": 9753137,
     "datetime": "20330918091500",
+    "tzOffset": 240,
+    "configfile_path": "/tmp/nhrc/recipes/mhitu.c/passiveum-yellow-mold-independent/.nethackrc",
     "nethackrc": "OPTIONS=name:PassiveMold,role:Valkyrie,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!acoustics,!autopickup\n",
     "moves": " #polyself\nyellow mold\n #wizgenesis\nnewt\n.."
   }]

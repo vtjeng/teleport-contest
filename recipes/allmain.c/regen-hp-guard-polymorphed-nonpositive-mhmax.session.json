@@ -5,6 +5,8 @@
     {
       "seed": 9314472,
       "datetime": "20261114103000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/allmain.c/regen-hp-guard-polymorphed-nonpositive-mhmax/.nethackrc",
       "nethackrc": "OPTIONS=name:Drain,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "#levelchange\n9\n\u001b#polyself\ndwarf\n\u001b\u0017amulet of unchanging\nPe#levelchange\n1\n  n n nss"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 57310041,
       "datetime": "20410917091327",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dig.c/b103-dighole-waterwalk-inventory-probe/.nethackrc",
       "nethackrc": "OPTIONS=name:B103DigholeProbe,role:Wizard,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": "\u0017water walking boots\nW"
     }

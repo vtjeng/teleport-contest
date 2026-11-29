@@ -5,6 +5,8 @@
     {
       "seed": 4128803,
       "datetime": "20450610142233",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/hack.c/forcefight-hidden-piercer/.nethackrc",
       "nethackrc": "OPTIONS=name:Ceiling,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen\n",
       "moves": "\u0007hidden piercer\nFuFuFuFuFus"
     }

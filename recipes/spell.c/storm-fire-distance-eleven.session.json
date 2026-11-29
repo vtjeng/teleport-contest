@@ -5,6 +5,8 @@
     {
       "seed": 1452906,
       "datetime": "20590417113521",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/spell.c/storm-fire-distance-eleven/.nethackrc",
       "nethackrc": "OPTIONS=name:StormC145,role:Valkyrie,race:human,gender:female,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!tips\n",
       "moves": " \u0017Fire Brand\n#invoke\ne   lllllllllll.                                        "
     }

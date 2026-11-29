@@ -5,6 +5,8 @@
     {
       "seed": 13827029,
       "datetime": "20841203170500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/light.c/attach-seventh-candelabrum-candle/.nethackrc",
       "nethackrc": "OPTIONS=name:CandleField,role:Samurai,race:human,gender:female,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": " \u0017uncursed candelabrum of invocation\n\u00176 uncursed tallow candles\nagyaf   \u0017uncursed tallow candle\nahy     "
     }

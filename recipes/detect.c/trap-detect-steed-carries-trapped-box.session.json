@@ -5,6 +5,8 @@
     {
       "seed": 9133002,
       "datetime": "20370118193000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/detect.c/trap-detect-steed-carries-trapped-box/.nethackrc",
       "nethackrc": "OPTIONS=name:Gawain,role:Knight,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,suppress_alert:3.7.0,!tips\n",
       "moves": " #levelchange\n30\n\u001b\u0017trapped large box\n dilssssssss#ride\nky\u0017potion of confusion\nqj\u0017scroll of gold detection\nrk  \u001b"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 92104631,
       "datetime": "20390917140721",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mon.c/mid-theft-nymph-death-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:DetachProbe,role:Wizard,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!acoustics,!safe_wait\n",
       "moves": "n w-\u0017amulet of life saving\nWo\u0017ring of conflict\nPpl\u0007hostile water nymph\n\u0007peaceful minotaur\nbhm.m.m.m.m.m.m.m.m.i"
     }

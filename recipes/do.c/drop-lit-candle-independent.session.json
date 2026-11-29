@@ -4,6 +4,8 @@
     {
       "seed": 128070101,
       "datetime": "20360707123400",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/do.c/drop-lit-candle-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:DropLight,role:Valkyrie,race:human,gender:female,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,!autopickup,!acoustics,!debug_mongen,pettype:none\n",
       "moves": " \u0017uncursed tallow candle\naedehjl."
     }

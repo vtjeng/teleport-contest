@@ -5,6 +5,8 @@
     {
       "seed": 1922750313,
       "datetime": "20450601120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mcastu.c/castmu-aggravation-tower-no-boundary/.nethackrc",
       "nethackrc": "OPTIONS=name:Lichwatch,role:Barbarian,race:orc,gender:female,align:chaotic,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "  #levelchange\n30\n\u001b#wizlevelport\n?\nr #wizloaddes\noracle\n   \u0007master lich\nms            ms            ms            ms            ms            ms            ms            ms            "
     }

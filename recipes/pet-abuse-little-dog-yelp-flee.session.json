@@ -4,6 +4,8 @@
     {
       "seed": 7331,
       "datetime": "20240315103000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/pet-abuse-little-dog-yelp-flee/.nethackrc",
       "nethackrc": "OPTIONS=name:Petty,role:Caveman,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\n",
       "moves": "Fn"
     }

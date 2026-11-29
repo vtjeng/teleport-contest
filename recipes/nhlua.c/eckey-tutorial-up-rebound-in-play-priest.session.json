@@ -5,6 +5,8 @@
     {
       "seed": 30566192,
       "datetime": "20270304091200",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/nhlua.c/eckey-tutorial-up-rebound-in-play-priest/.nethackrc",
       "nethackrc": "OPTIONS=name:Keymap,role:Priest,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!splash_screen,!tips,time\nOPTIONS=pettype:none,!acoustics,playmode:debug\n",
       "moves": " y\u001b\u001b#optionsfull\n      r\na<:toggle:\ntime\n\u001b\u001b\u00162\n\u001b_<.y\n"
     }

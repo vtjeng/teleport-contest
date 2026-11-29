@@ -5,6 +5,8 @@
     {
       "seed": 61107221,
       "datetime": "20600519201500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/teleport.c/control-mon-tele-force-declined/.nethackrc",
       "nethackrc": "OPTIONS=name:Teledecliner,role:Wizard,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!acoustics,!debug_mongen,pettype:none,!tips,montelecontrol\n",
       "moves": " \u0017wand of teleportation\n\u0007newt\nzplk.n "
     }

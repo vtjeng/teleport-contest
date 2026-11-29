@@ -4,6 +4,8 @@
     {
       "seed": 24681001,
       "datetime": "20260214031500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/mhitm-knockback-ape-fresh/.nethackrc",
       "nethackrc": "OPTIONS=name:Knock,role:Valkyrie,race:human,gender:female,align:lawful,playmode:debug\nOPTIONS=!autopickup,!legacy,!tutorial,!splash_screen,pettype:none\n",
       "moves": "\u0007ape\nFlm."
     }

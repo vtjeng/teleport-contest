@@ -5,6 +5,8 @@
     {
       "seed": 4417730,
       "datetime": "20301215084500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/pager.c/engraving-list-altar-decgraphics/.nethackrc",
       "nethackrc": "OPTIONS=name:Kenji,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,playmode:debug\nOPTIONS=!autopickup,symset:DECgraphics\n",
       "moves": "E- Elbereth Elbereth\n#wizwish\nlawful altar\nj/E \u001b"
     }

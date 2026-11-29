@@ -5,6 +5,8 @@
     {
       "seed": 9031777,
       "datetime": "20510412194500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/invent.c/adjust-merge-alternate-onto-quivered/.nethackrc",
       "nethackrc": "OPTIONS=name:Hamon,role:Samurai,race:human,gender:male,align:lawful,playmode:debug,pauper,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,!acoustics,!safe_wait\n",
       "moves": " \u00173 uncursed +1 knives\n#adjust\n1abwaxQb#adjust\nabi"
     }

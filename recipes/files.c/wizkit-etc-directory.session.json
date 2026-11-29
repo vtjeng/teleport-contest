@@ -5,6 +5,8 @@
     {
       "seed": 61120422,
       "datetime": "20330216091500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/files.c/wizkit-etc-directory/.nethackrc",
       "nethackrc": "OPTIONS=name:Etcdir,role:Monk,race:human,gender:female,align:chaotic,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\nWIZKIT=/etc\n",
       "moves": "    i  "
     }

@@ -5,6 +5,8 @@
     {
       "seed": 1186427,
       "datetime": "20380911201500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/sounds.c/cry_sound-jellied-gargoyle-egg-hatches-in-pack-samurai/.nethackrc",
       "nethackrc": "OPTIONS=name:Akemi,role:Samurai,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none",
       "moves": " \u0017gargoyle egg\n\u0017blessed lump of royal jelly\nagf20s20s20s20s20s20s20s20s20sFb20s20s20s20s20s20s20s 20s20s20s20s20s "
     }

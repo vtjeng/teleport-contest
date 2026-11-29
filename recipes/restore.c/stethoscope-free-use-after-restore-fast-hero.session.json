@@ -5,12 +5,16 @@
     {
       "seed": 31880246,
       "datetime": "20510306183000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/stethoscope-free-use-after-restore-fast-hero/.nethackrc",
       "nethackrc": "OPTIONS=name:Kenji,role:Samurai,race:human,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!tips,time\n",
       "moves": "\u0017stethoscope\nsssssssaf.Sy"
     },
     {
       "seed": 31880247,
       "datetime": "20510306200000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/stethoscope-free-use-after-restore-fast-hero/.nethackrc",
       "nethackrc": "OPTIONS=name:Kenji,role:Samurai,race:human,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!tips,time\n",
       "moves": " naf.af.sss"
     }

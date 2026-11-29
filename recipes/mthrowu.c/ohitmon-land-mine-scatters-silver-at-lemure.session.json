@@ -5,6 +5,8 @@
     {
       "seed": 7741206,
       "datetime": "20410703120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mthrowu.c/ohitmon-land-mine-scatters-silver-at-lemure/.nethackrc",
       "nethackrc": "OPTIONS=name:Sapper,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time\n",
       "moves": "hh\u001720 silver daggers\ndg\u0017land mine\nahsssssssssss\u0007lemure\nlhy    "
     }

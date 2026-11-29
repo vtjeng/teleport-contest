@@ -5,6 +5,8 @@
     {
       "seed": 87120533,
       "datetime": "20450311064500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/files.c/symset-in-chosen-section-forgets-choose/.nethackrc",
       "nethackrc": "OPTIONS=name:Tamsin,role:Barbarian,race:orc,gender:female,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\nCHOOSE=marsh\n[fen]\nOPTIONS=showscore\n[marsh]\nOPTIONS=symset:curses\nOPTIONS=showexp\n[bog]\nOPTIONS=time\n[]\nOPTIONS=!color\n",
       "moves": "\n s i "
     }

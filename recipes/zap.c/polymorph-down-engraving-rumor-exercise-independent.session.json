@@ -5,6 +5,8 @@
     {
       "seed": 73310452,
       "datetime": "20631009194500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/zap.c/polymorph-down-engraving-rumor-exercise-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:Smudge,role:Samurai,race:human,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips,pettype:none\n",
       "moves": " \u0017wand of polymorph\nE- xyzzy\nzf>5s"
     }

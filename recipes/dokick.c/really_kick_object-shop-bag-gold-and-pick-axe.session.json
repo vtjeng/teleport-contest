@@ -5,6 +5,8 @@
     {
       "seed": 5520002,
       "datetime": "20330522140000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dokick.c/really_kick_object-shop-bag-gold-and-pick-axe/.nethackrc",
       "nethackrc": "OPTIONS=name:Kim,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time\n",
       "moves": "\u00163\n  \u0017sack\n\u001720 gold pieces\nafs$hdf  nl\u0004h \u00171 gold piece\nbhhhhhhd$ ls\u0004hhhhhh\u0017pick-axe\nl  dgh\u0004l"
     }

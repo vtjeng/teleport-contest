@@ -4,6 +4,8 @@
     {
       "seed": 74028020,
       "datetime": "20261002141300",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/potion.c/lit-oil-burns-away-slime-wizard-variation-a79/.nethackrc",
       "nethackrc": "OPTIONS=name:A79BurnCureVar,role:Wizard,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none\n",
       "moves": " #wizintrinsic\nc\n #wizwish\nblessed lit potion of oil\nqp"
     }

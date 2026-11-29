@@ -5,6 +5,8 @@
     {
       "seed": 5530817,
       "datetime": "20410522083000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/do.c/aklys-fails-to-return-hallucinating/.nethackrc",
       "nethackrc": "OPTIONS=name:Tether,role:Archeologist,race:dwarf,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!safe_wait\n",
       "moves": "\u0017aklys\n\u0017potion of hallucination\nwjqktjh"
     }

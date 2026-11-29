@@ -5,6 +5,8 @@
     {
       "seed": 71830452,
       "datetime": "20261031120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/interrupted-floor-meal-level-return/.nethackrc",
       "nethackrc": "OPTIONS=name:FloorMealReturn,role:Valkyrie,race:human,gender:female,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": "\u0006\u0014  >.\u0017lichen corpse\nde\u0007hostile grid bug\ney > <  ey "
     }

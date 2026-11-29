@@ -5,6 +5,8 @@
     {
       "seed": 5640001,
       "datetime": "20330522140000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/trapeffect_pit-named-steed-led-into-pit-and-web/.nethackrc",
       "nethackrc": "OPTIONS=name:Kim,role:Knight,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,time\n",
       "moves": "#ride\nly#name\nm  .Bucky\nl\u0017pit\nlhlllll\u0017web\nlh  "
     }

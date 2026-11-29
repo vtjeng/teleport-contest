@@ -5,6 +5,8 @@
     {
       "seed": 4417093,
       "datetime": "20410709194500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/do.c/bullwhip-slips-fumbling/.nethackrc",
       "nethackrc": "OPTIONS=name:Lasher,role:Priest,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!safe_wait\n",
       "moves": "\u0017uncursed gauntlets of fumbling\n\u0017bullwhip\nWjak hakhs"
     }

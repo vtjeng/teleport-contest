@@ -2613,8 +2613,14 @@ function add_room(lowx, lowy, hix, hiy, lit, rtype, special) {
     const g = game;
     if (g.level.nroom >= MAXNROFROOMS)
         throw new Error('level has too many rooms');
+    // The port's roomnoidx is the room's current slot (js/dungeon.js
+    // ROOM_INDEX()), which sort_rooms() rewrites. C's own roomnoidx keeps
+    // the slot add_room() gave it, stale after the sort, and Livesnap saves
+    // that value (phase2/state/FIELDS.md 8.3 Room.roomNumberIndex), so the
+    // port keeps it here; nothing else reads it.
     const croom = {
         roomnoidx: g.level.nroom,
+        created_roomnoidx: g.level.nroom,
         needfill: 0,
     };
     do_room_or_subroom(croom, lowx, lowy, hix, hiy, lit, rtype, special, true);

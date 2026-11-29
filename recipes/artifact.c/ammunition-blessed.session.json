@@ -5,6 +5,8 @@
     {
       "seed": 16161011,
       "datetime": "20560410154529",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/artifact.c/ammunition-blessed/.nethackrc",
       "nethackrc": "OPTIONS=name:Fay,role:Ranger,race:human,gender:male,align:chaotic,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "      .\u0017blessed Longbow of Diana\n  #invoke\ng    ."
     }

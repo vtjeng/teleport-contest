@@ -5,6 +5,8 @@
     {
       "seed": 15029015,
       "datetime": "20671021154900",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/pray.c/anger-sacrifice-curses/.nethackrc",
       "nethackrc": "OPTIONS=name:Wrathlawful-minion,role:Samurai,race:human,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!acoustics,!tips,!debug_mongen,pettype:none\n",
       "moves": " l\u0017lawful altar\n\u0017human corpse\n #offer\ny        :"
     }

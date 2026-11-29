@@ -5,6 +5,8 @@
     {
       "seed": 8841207,
       "datetime": "20360830174000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/apply.c/stethoscope-hallucinating-corpses/.nethackrc",
       "nethackrc": "OPTIONS=name:Listener,role:Healer,race:gnome,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "\u001b\u001b#wizwish\npotion of hallucination\n\u001bqk\u001b\u001b#wizwish\njackal corpse\n\u001bdl\u001bac>\u001b\u001b#wizwish\n2 lichen corpses\n\u001bdm\u001bac>\u001b\u001bl#wizwish\nstatue of a newt\n\u001bdn\u001bac>\u001b\u001b"
     }

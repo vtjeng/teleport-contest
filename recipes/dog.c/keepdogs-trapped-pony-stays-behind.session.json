@@ -5,6 +5,8 @@
     {
       "seed": 7720154,
       "datetime": "20350922161000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dog.c/keepdogs-trapped-pony-stays-behind/.nethackrc",
       "nethackrc": "OPTIONS=name:TrapPony,role:Knight,race:human,gender:female,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!acoustics\n",
       "moves": "j \u0017trapped bear trap\n k . . . \u00162\n "
     }

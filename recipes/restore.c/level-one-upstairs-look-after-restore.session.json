@@ -5,12 +5,16 @@
     {
       "seed": 86027,
       "datetime": "20261103171000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/level-one-upstairs-look-after-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:Landing,role:Valkyrie,race:dwarf,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": "Sy"
     },
     {
       "seed": 86028,
       "datetime": "20261103174500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/level-one-upstairs-look-after-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:Landing,role:Valkyrie,race:dwarf,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": ":"
     }

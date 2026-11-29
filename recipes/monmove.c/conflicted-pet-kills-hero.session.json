@@ -5,6 +5,8 @@
     {
       "seed": 861204,
       "datetime": "20411109081500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/monmove.c/conflicted-pet-kills-hero/.nethackrc",
       "nethackrc": "OPTIONS=name:Ostrom,role:Healer,race:gnome,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!tips,time,pettype:dog\n",
       "moves": " \u0017ring of conflict\nPmr\u001b5s\u001b5s\u001b yqy"
     }

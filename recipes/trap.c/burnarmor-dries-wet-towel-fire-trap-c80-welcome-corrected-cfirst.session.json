@@ -4,6 +4,8 @@
     {
       "seed": 19830471,
       "datetime": "20310917091422",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/burnarmor-dries-wet-towel-fire-trap-c80-welcome-corrected-cfirst/.nethackrc",
       "nethackrc": "OPTIONS=name:C80TowelFire,role:Wizard,race:human,gender=female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!acoustics,!autopickup,!debug_mongen\n",
       "moves": " l\u0017wet towel\n\u0017fire trap\nhl"
     }

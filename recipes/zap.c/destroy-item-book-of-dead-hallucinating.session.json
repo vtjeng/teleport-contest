@@ -5,6 +5,8 @@
     {
       "seed": 5180447,
       "datetime": "20510922141500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/zap.c/destroy-item-book-of-dead-hallucinating/.nethackrc",
       "nethackrc": "OPTIONS=name:Sigrun,role:Valkyrie,race:dwarf,gender:female,align:lawful,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
       "moves": " \u0017potion of hallucination\nqf\u0017Book of the Dead\n\u0017wand of fire\nzh.     ss"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 3317042,
       "datetime": "20610808120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dothrow.c/breakobj-wished-generic-egg-thrown-at-ceiling-healer/.nethackrc",
       "nethackrc": "OPTIONS=name:Odo,role:Healer,race:gnome,gender:male,align:neutral,playmode:debug\nOPTIONS=!autopickup,!legacy,!tutorial,!splash_screen,!acoustics,pettype:none\n",
       "moves": "\u001b\u001b\u0017+1 egg\n\u001btl<\u001b\u001b\u001b\u0018 "
     }

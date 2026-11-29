@@ -5,6 +5,8 @@
     {
       "seed": 29475113,
       "datetime": "20460708132748",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/zap.c/shocking-sphere-charges-carried-ring/.nethackrc",
       "nethackrc": "OPTIONS=name:Odo,role:Priest,race:human,gender:male,align:lawful,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,time\n",
       "moves": "\n\u0017ring of protection\n\u0007shocking sphere\nmsms\n\n\n\n\n"
     }

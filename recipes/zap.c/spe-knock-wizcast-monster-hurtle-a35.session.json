@@ -5,6 +5,8 @@
     {
       "seed": 351092705,
       "datetime": "20260927230400",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/zap.c/spe-knock-wizcast-monster-hurtle-a35/.nethackrc",
       "nethackrc": "OPTIONS=name:KnockHurtleA35,role:Wizard,race:human,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen\n",
       "moves": " \u0007hostile grid bug\n#wizcast\njl"
     }

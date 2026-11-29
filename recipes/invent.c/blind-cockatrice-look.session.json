@@ -4,6 +4,8 @@
   "segments": [{
     "seed": 450181,
     "datetime": "20310405060716",
+    "tzOffset": 240,
+    "configfile_path": "/tmp/nhrc/recipes/invent.c/blind-cockatrice-look/.nethackrc",
     "nethackrc": "OPTIONS=name:FeelTester,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!acoustics,playmode:debug,blind\n",
     "moves": "  #wizwish\ncockatrice corpse\n#drop\na#look\n"
   }]

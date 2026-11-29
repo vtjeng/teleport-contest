@@ -5,12 +5,16 @@
     {
       "seed": 909341,
       "datetime": "20290122174500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/travel-prompt-cursor-after-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:Wayfarer,role:Archeologist,race:gnome,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!tips\n",
       "moves": " _YYYY.Sy"
     },
     {
       "seed": 909342,
       "datetime": "20290122183000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/travel-prompt-cursor-after-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:Wayfarer,role:Archeologist,race:gnome,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!tips\n",
       "moves": " _\u001b"
     }

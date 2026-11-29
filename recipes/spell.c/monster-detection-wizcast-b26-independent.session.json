@@ -5,6 +5,8 @@
     {
       "seed": 260927261,
       "datetime": "20260927153000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/spell.c/monster-detection-wizcast-b26-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:DetectSpellB26,role:Wizard,race:human,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none\n",
       "moves": " \u0007hostile grid bug\n#wizcast\nh ."
     }

@@ -5,6 +5,8 @@
     {
       "seed": 58213,
       "datetime": "20290305141500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/botl.c/hd-after-tutorial-polyself/.nethackrc",
       "nethackrc": "OPTIONS=name:Odrel,role:Priest,race:human,gender:male,align:lawful\nOPTIONS=playmode:debug,!legacy,!splash_screen,pettype:none,!autopickup\n",
       "moves": " y     #polyself\ndingo\n\u001b\u001bss#quit\ny  sss"
     }

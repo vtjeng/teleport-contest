@@ -5,6 +5,8 @@
     {
       "seed": 6643117,
       "datetime": "20380603071500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dogmove.c/mnum_leashable-leashed-little-dog-mimics-kitten-samurai/.nethackrc",
       "nethackrc": "OPTIONS=name:Takeshi,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:dog,time",
       "moves": " \u0017leash\nagj\u0017small mimic corpse\ndh ls  s"
     }

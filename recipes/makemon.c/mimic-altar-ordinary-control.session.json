@@ -5,6 +5,8 @@
     {
       "seed": 8420704,
       "datetime": "20261024153000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/makemon.c/mimic-altar-ordinary-control/.nethackrc",
       "nethackrc": "OPTIONS=name:AltarDisguise,role:Wizard,race:human,gender:female,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!acoustics,!autopickup,!tips\n",
       "moves": "  \u0007200 small mimic\n            \u0012"
     }

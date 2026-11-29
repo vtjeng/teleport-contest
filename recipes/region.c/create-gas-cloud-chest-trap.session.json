@@ -5,6 +5,8 @@
     {
       "seed": 5302,
       "datetime": "20380905161616",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/region.c/create-gas-cloud-chest-trap/.nethackrc",
       "nethackrc": "OPTIONS=name:Hesper,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
       "moves": "l\u0017mirror\n\u0017mirror\n\u0017mirror\n\u0017mirror\n\u0017mirror\ntfktgkthktiktjk\u0017trapped unlocked chest\ndk#loot\n   . . . . . ."
     }

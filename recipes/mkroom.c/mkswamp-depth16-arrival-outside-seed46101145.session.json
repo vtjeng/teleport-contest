@@ -4,6 +4,8 @@
     {
       "seed": 46101145,
       "datetime": "20561208091234",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/mkroom.c/mkswamp-depth16-arrival-outside-seed46101145/.nethackrc",
       "nethackrc": "OPTIONS=name:V46SwampProbe46101145,role:Wizard,race:human,gender=female,align=neutral,playmode=debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,!acoustics\n",
       "moves": " #wizlevelport\n16\n #wizmap\n"
     }

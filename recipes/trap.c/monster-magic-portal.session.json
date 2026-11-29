@@ -5,6 +5,8 @@
     {
       "seed": 2,
       "datetime": "20000110090000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/monster-magic-portal/.nethackrc",
       "nethackrc": "OPTIONS=name:PortalScan,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,playmode:debug\n",
       "moves": " \u001612\n    #wizgenesis\ngiant rat\nnlu"
     }

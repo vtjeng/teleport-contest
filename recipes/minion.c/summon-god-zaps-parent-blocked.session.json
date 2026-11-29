@@ -5,6 +5,8 @@
     {
       "seed": 15029019,
       "datetime": "20671021154900",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/minion.c/summon-god-zaps-parent-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:Wrathprayer,role:Ranger,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!acoustics,!tips,!debug_mongen,pettype:none\n",
       "moves": " #pray\nyn          #pray\nyn          #pray\nyn          #pray\nyn          #pray\nyn          #pray"
     }

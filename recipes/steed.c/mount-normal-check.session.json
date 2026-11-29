@@ -5,6 +5,8 @@
     {
       "seed": 13426001,
       "datetime": "20800408121500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/steed.c/mount-normal-check/.nethackrc",
       "nethackrc": "OPTIONS=name:MountCheck,role:Knight,race:human,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!acoustics,!debug_mongen\n",
       "moves": " #ride\nln          ."
     }

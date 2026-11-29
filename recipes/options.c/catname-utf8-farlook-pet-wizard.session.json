@@ -4,6 +4,8 @@
     {
       "seed": 38879,
       "datetime": "20300808080800",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/catname-utf8-farlook-pet-wizard/.nethackrc",
       "nethackrc": "OPTIONS=name:Tamsa,role:Wizard,race:elf,gender:female,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:cat,catname:Mìmì\n",
       "moves": ";  m. "
     }

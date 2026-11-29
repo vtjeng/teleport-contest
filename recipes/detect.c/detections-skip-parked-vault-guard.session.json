@@ -5,6 +5,8 @@
     {
       "seed": 8812297,
       "datetime": "20370118193000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/detect.c/detections-skip-parked-vault-guard/.nethackrc",
       "nethackrc": "OPTIONS=name:Orrin,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,suppress_alert:3.7.0,!tips\n",
       "moves": " \u0006\u0014HHhhhj. 40s Orrin\nssysysysysy   \u0017scroll of gold detection\nro \u001b  \u0017potion of object detection\nqp\u001b  \u0017cursed scroll of gold detection\nrq \u0017squeaky board\nn\u0017cursed scroll of gold detection\nrr \u001b  "
     }

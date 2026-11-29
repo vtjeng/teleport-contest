@@ -5,6 +5,8 @@
     {
       "seed": 19710031,
       "datetime": "20440617173022",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/medusa-4.lua/medusa4-valkyrie-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:MedusaProbe,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": ".#wizloaddes\nmedusa-4.lua\n            #wizmap\n        "
     }

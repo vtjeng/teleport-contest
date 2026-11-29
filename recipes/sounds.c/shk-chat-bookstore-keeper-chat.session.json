@@ -4,6 +4,8 @@
     {
       "seed": 9700006,
       "datetime": "20390927141723",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/sounds.c/shk-chat-bookstore-keeper-chat/.nethackrc",
       "nethackrc": "OPTIONS=name:ShopTalkProbe,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug\n",
       "moves": ".\u00165\n  kh, h, #chat\nh",
       "_comment": "Independent generated D:5 bookstore probe. It clears two stock squares by buying their items on credit, then chats west to the keeper and exercises shk_chat's outstanding-bill response."

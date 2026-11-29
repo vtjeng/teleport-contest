@@ -5,6 +5,8 @@
     {
       "seed": 79020993,
       "datetime": "21000103124500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/wizard.c/amulet-sleeping-wizard-no-wake-check/.nethackrc",
       "nethackrc": "OPTIONS=name:AmuletWakeProbe,role:Barbarian,race:human,gender:female,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup\n",
       "moves": "#wizwish\nAmulet of Yendor\n  nothing\n#wizgenesis\nsleeping hostile Wizard of Yendor\ny...................................................................................................."
     }

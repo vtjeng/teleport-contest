@@ -5,6 +5,8 @@
     {
       "seed": 61107211,
       "datetime": "20590212081500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/polyself.c/polyself-vampire-controlled-bat/.nethackrc",
       "nethackrc": "OPTIONS=name:Batwisher,role:Wizard,race:human,gender:female,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,!acoustics\n",
       "moves": " \u0017ring of polymorph control\nPol#polyself\nvampire\n#polyself\nvampire bat\ny   "
     }

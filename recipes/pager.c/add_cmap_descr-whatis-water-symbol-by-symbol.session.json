@@ -5,6 +5,8 @@
     {
       "seed": 7730117,
       "datetime": "20410217101500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/pager.c/add_cmap_descr-whatis-water-symbol-by-symbol/.nethackrc",
       "nethackrc": "OPTIONS=name:Asker,role:Tourist,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,pettype:none,time",
       "moves": " /?}\n "
     }

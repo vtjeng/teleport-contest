@@ -5,6 +5,8 @@
     {
       "seed": 91370717,
       "datetime": "21210215101700",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/do_wear.c/helmet-brilliance-positive/.nethackrc",
       "nethackrc": "OPTIONS=name:Helmet,role:Knight,race:human,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen,!safe_wait\n",
       "moves": " \u0017uncursed +2 helm of brilliance\n  Td  Wi..  Ti..  "
     }

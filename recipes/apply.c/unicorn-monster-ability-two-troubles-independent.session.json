@@ -5,6 +5,8 @@
     {
       "seed": 72418031,
       "datetime": "20440719080911",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/apply.c/unicorn-monster-ability-two-troubles-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:HornCaller,role:Wizard,race:human,gender:female,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!acoustics\n",
       "moves": "#polyself\nwhite unicorn\n  #wizintrinsic\nij\n #monster\n."
     }

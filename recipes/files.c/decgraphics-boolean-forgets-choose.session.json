@@ -5,6 +5,8 @@
     {
       "seed": 87120536,
       "datetime": "20450314064500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/files.c/decgraphics-boolean-forgets-choose/.nethackrc",
       "nethackrc": "OPTIONS=name:Tamsin,role:Rogue,race:human,gender:male,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\nCHOOSE=teal\n[teal]\nOPTIONS=DECgraphics\n[wigeon]\nOPTIONS=showexp\n",
       "moves": "\n s i "
     }

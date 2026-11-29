@@ -5,6 +5,8 @@
     {
       "seed": 60113759,
       "datetime": "20470723091540",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/do.c/dropx-ordinary-floor-drop-c55/.nethackrc",
       "nethackrc": "OPTIONS=name:DropControlC55,role:Archeologist,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen\n",
       "moves": " dd"
     }

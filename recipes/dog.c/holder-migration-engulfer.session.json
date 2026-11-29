@@ -4,6 +4,8 @@
     {
       "seed": 8411125,
       "datetime": "20261023140000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dog.c/holder-migration-engulfer/.nethackrc",
       "nethackrc": "OPTIONS=name:HolderLeave,role:Barbarian,race:human,gender:male,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!acoustics,!debug_mongen,!autopickup\n",
       "moves": " #wizgenesis\nhostile fog cloud\nm. m. m. m. m. m. m. #migratemons\n -2\n   "
     }

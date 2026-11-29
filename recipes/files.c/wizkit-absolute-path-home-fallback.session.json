@@ -5,6 +5,8 @@
     {
       "seed": 55093119,
       "datetime": "20370820213000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/files.c/wizkit-absolute-path-home-fallback/.nethackrc",
       "nethackrc": "OPTIONS=name:Quill,role:Samurai,race:human,gender:female,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\nWIZKIT=/.nethackrc\n# kit items\n3 cursed scrolls of teleportation\nblessed +1 elven dagger\n",
       "moves": "\n     i    "
     }

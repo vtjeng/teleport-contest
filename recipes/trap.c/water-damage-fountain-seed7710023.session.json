@@ -5,6 +5,8 @@
     {
       "seed": 7710023,
       "datetime": "20310203040507",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/water-damage-fountain-seed7710023/.nethackrc",
       "nethackrc": "OPTIONS=name:WaterPilot,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,!autopickup\n",
       "moves": " y#dip\nay"
     }

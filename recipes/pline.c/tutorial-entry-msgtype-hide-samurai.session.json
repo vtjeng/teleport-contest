@@ -4,6 +4,8 @@
     {
       "seed": 38077,
       "datetime": "20270304120000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/pline.c/tutorial-entry-msgtype-hide-samurai/.nethackrc",
       "nethackrc": "OPTIONS=name:Kenji,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!splash_screen,pettype:none\nMSGTYPE=hide \"Entering the tutorial.\"\n",
       "moves": " y   hhhy   "
     }

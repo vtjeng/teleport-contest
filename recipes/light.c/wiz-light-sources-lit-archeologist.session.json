@@ -5,6 +5,8 @@
     {
       "seed": 9317042,
       "datetime": "20471123091542",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/light.c/wiz-light-sources-lit-archeologist/.nethackrc",
       "nethackrc": "OPTIONS=name:LanternTrace,role:Archeologist,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": ".\u0017uncursed oil lamp\nai#lightsources\n "
     }

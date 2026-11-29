@@ -5,6 +5,8 @@
     {
       "seed": 15129016,
       "datetime": "20681223171100",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/eat.c/polymorph-food-digestion-purple-worm-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:Foodtin,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!acoustics,!tips,!debug_mongen,pettype:none\n",
       "moves": " #polyself\npurple worm\n            \u0007hostile genetic engineer\n Fh          m.m.m.m.m.m.m.m.m.m.m.m. i "
     }

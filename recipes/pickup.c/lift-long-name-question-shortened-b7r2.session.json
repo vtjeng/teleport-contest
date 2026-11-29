@@ -5,6 +5,8 @@
     {
       "seed": 5170942,
       "datetime": "20461201153000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/pickup.c/lift-long-name-question-shortened-b7r2/.nethackrc",
       "nethackrc": "OPTIONS=name:LongName,role:Priest,race:elf,gender:male,align:chaotic,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": "#wizwish\n300 blessed rocks named the very long and carefully chosen name of this rock pile here\n , y"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 7341229,
       "datetime": "20461105110700",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/pickup.c/a100-icebox-relative-age-oil-lamp/.nethackrc",
       "nethackrc": "OPTIONS=name:A100Icebox,role:Wizard,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": "  #wizwish\nuncursed ice box\n#wizwish\nuncursed oil lamp\n #loot\nsp"
     }

@@ -4,6 +4,8 @@
     {
       "seed": 40418,
       "datetime": "20350304101600",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/suspend-unavailable-without-shellers/.nethackrc",
       "nethackrc": "OPTIONS=name:Sleeper,role:Rogue,race:human,gender:male,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips,!autopickup,pettype:none\n",
       "moves": "\u001a\u001a#suspend\ns"
     }

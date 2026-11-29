@@ -5,6 +5,8 @@
     {
       "seed": 6100569,
       "datetime": "20420501120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/zap.c/montraits-shopkeeper-killed-and-revived-in-shop-valkyrie/.nethackrc",
       "nethackrc": "OPTIONS=name:Ari,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none\n",
       "moves": "\u00163\n \u0017wand of death\n\u0017wand of undead turning\nzel lzf>"
     }

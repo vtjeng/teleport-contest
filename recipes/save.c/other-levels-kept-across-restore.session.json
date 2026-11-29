@@ -4,12 +4,16 @@
     {
       "seed": 730214,
       "datetime": "20350419163402",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/save.c/other-levels-kept-across-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:Keeper,role:Valkyrie,race:dwarf,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,playmode:debug,!autopickup\n",
       "moves": "\u00163\n\u001640\n\u001bSy"
     },
     {
       "seed": 730215,
       "datetime": "20350419171945",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/save.c/other-levels-kept-across-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:Keeper,role:Valkyrie,race:dwarf,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,playmode:debug,!autopickup\n",
       "moves": " n\u00163\n\u001640\n\u001bss"
     }

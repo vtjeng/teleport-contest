@@ -5,12 +5,16 @@
     {
       "seed": 5120377,
       "datetime": "20290312094500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/rest-on-space-bound-by-rc-saved-flag-off/.nethackrc",
       "nethackrc": "OPTIONS=name:Hisako,role:Samurai,race:human,gender:female,align:lawful,!legacy,!tutorial,!autopickup,pettype:none\nOPTIONS=time,!rest_on_space\n",
       "moves": " 5sSy"
     },
     {
       "seed": 5120391,
       "datetime": "20290313201000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/rest-on-space-bound-by-rc-saved-flag-off/.nethackrc",
       "nethackrc": "OPTIONS=name:Hisako,role:Samurai,race:human,gender:female,align:lawful,!legacy,!tutorial,!autopickup,pettype:none\nOPTIONS=time,rest_on_space\n",
       "moves": " m &  s?j    \u001b"
     }

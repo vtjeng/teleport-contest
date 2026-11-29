@@ -5,6 +5,8 @@
     {
       "seed": 14629031,
       "datetime": "20650716132800",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wizcmds.c/wizard-kill-hero/.nethackrc",
       "nethackrc": "OPTIONS=name:Killhero,role:Barbarian,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!acoustics,!tips,!verbose,!debug_mongen,pettype:none\nBINDINGS=V:wizkill\n",
       "moves": " \u0007peaceful quantum mechanic\n #wizkill\nm. \u001b "
     }

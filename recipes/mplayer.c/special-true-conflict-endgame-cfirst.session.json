@@ -5,6 +5,8 @@
     {
       "seed": 24100920,
       "datetime": "20461010130917",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mplayer.c/special-true-conflict-endgame-cfirst/.nethackrc",
       "nethackrc": "OPTIONS=name:ConflictWizard,role:Wizard,race:human,gender:female,align:chaotic,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "#wizintrinsic\n>>h\n #wizlevelport\n?\n>J    "
     }

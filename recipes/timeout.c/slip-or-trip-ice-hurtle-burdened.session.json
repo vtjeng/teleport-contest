@@ -5,6 +5,8 @@
     {
       "seed": 7310049,
       "datetime": "20461112093000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/timeout.c/slip-or-trip-ice-hurtle-burdened/.nethackrc",
       "nethackrc": "OPTIONS=name:IceSlip,role:Tourist,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug\n",
       "moves": "\u0017heavy iron ball\n\u001b\u001710 rocks\n\u001b\u0017ice\nl\u0017ice\nl\u0017ice\nl\u0017ice\nl\u0017ice\nl\u0017ice\nhhhhhlllllhhhhhlllllhhh"
     }

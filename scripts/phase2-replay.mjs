@@ -13,10 +13,22 @@
 //               (default: the adapter's, /home/rodney/.nethackrc). A local
 //               recording shows its temporary HOME there instead.
 //   --json      Print one JSON line per session instead of the table.
-//   --example   Instead, play the first, ordinary-NetHack game of
-//               phase2/example/session.json and compare its observations
-//               with the start of the example's reference screens and PRNG
-//               calls. phase2/run-example.mjs stops at that game's Livesnap
+//   --export[=K]
+//               Also call session.exportLivesnap() at every command
+//               boundary. Every K-th export (default 25), each export on a
+//               new level and the last one are validated with
+//               scripts/livesnap-check.mjs checkRecord() and exported a
+//               second time, which must give the same record apart from
+//               manifest.generation, the export count. The session
+//               digest covers every observation, so a run with --export and
+//               one without must print the same digests: exporting must not
+//               change play.
+//   --example   Instead, play the two new games of
+//               phase2/example/session.json, the ordinary one and the
+//               Quendor one up to its first undo key, and compare their
+//               observations with the example's reference screens,
+//               animation frames and PRNG calls (checkExample()).
+//               phase2/run-example.mjs stops at the first game's Livesnap
 //               export, before it compares anything.
 //
 // Each directory is listed directly, not recursively, for *.session.json
@@ -62,6 +74,7 @@ import { isDeepStrictEqual } from 'node:util';
 import { normalizeSession } from '../frozen/session_loader.mjs';
 import { decodeScreen, diffCell } from '../frozen/screen-decode.mjs';
 import { createSession } from '../phase2-adapter.mjs';
+import { checkRecord } from './livesnap-check.mjs';
 import { time_from_yyyymmddhhmmss, yyyymmddhhmmss } from '../js/calendar.js';
 
 const ROWS = 24;
@@ -70,11 +83,14 @@ const COLS = 80;
 function parseArgs(argv) {
     const options = {
         dst: false, json: false, example: false, configfile: null, targets: [],
+        exportEvery: 0,
     };
     for (const arg of argv) {
         if (arg === '--json') options.json = true;
         else if (arg === '--example') options.example = true;
         else if (arg.startsWith('--configfile=')) options.configfile = arg.slice(13);
+        else if (arg === '--export') options.exportEvery = 25;
+        else if (arg.startsWith('--export=')) options.exportEvery = Number(arg.slice(9));
         else if (arg === '--dst=0') options.dst = false;
         else if (arg === '--dst=1') options.dst = true;
         else if (arg.startsWith('--')) throw new Error(`unknown option ${arg}`);
@@ -295,7 +311,40 @@ function recordedCursor(step) {
 
 // ── Replay ──
 
-async function replaySegment(segment, storage, options) {
+// Export at a command boundary; validate and re-export the sampled ones.
+async function exportAt(session, observation, stats, options, last) {
+    const started = performance.now();
+    let record;
+    try {
+        record = await session.exportLivesnap();
+    } catch (error) {
+        stats.failed++;
+        stats.problems.push(`export at turn ${observation.turn}: ${error.message}`);
+        return;
+    }
+    const ms = performance.now() - started;
+    const text = JSON.stringify(record);
+    stats.exports++;
+    stats.maxMs = Math.max(stats.maxMs, ms);
+    stats.maxBytes = Math.max(stats.maxBytes, text.length);
+    const levelId = record.game.manifest.currentLevel;
+    const sampled = stats.exports % options.exportEvery === 1 || last
+        || !stats.levels.has(levelId);
+    stats.levels.add(levelId);
+    if (!sampled) return;
+    stats.checked++;
+    const problems = checkRecord(record);
+    // manifest.generation counts exports, so it alone may differ.
+    const again = await session.exportLivesnap();
+    again.game.manifest.generation = record.game.manifest.generation;
+    if (JSON.stringify(again) !== text) problems.push('a second export differs');
+    if (problems.length) {
+        stats.invalid++;
+        stats.problems.push(`turn ${observation.turn}: ${problems.slice(0, 3).join('; ')}`);
+    }
+}
+
+async function replaySegment(segment, storage, options, stats) {
     const observations = [];
     let error = null;
     let session = null;
@@ -305,9 +354,14 @@ async function replaySegment(segment, storage, options) {
             launchConfig(segment, options), { storage });
         session = opened.session;
         observations.push(opened.observation);
-        for (const key of segment.moves || '') {
+        const keys = [...(segment.moves || '')];
+        for (const [i, key] of keys.entries()) {
             if (observations.at(-1).phase === 'terminal') break;
             observations.push(await session.step(key));
+            if (options.exportEvery && observations.at(-1).phase === 'command') {
+                await exportAt(session, observations.at(-1), stats, options,
+                    i === keys.length - 1);
+            }
         }
         if (session.segmentError) {
             crashed = true;
@@ -330,13 +384,17 @@ async function replaySession(path, options) {
     const strict = { screens: 0, matched: 0, frames: 0, framesMatched: 0 };
     const phases = { command: 0, prompt: 0, terminal: 0 };
     const errors = [];
+    const exports = { exports: 0, failed: 0, checked: 0, invalid: 0, maxMs: 0,
+        maxBytes: 0, levels: new Set(), problems: [] };
     for (const segment of segments) {
         const { observations, error, crashed } = await replaySegment(
-            segment, storage, options);
+            segment, storage, options, exports);
         if (error) errors.push(String(error?.message ?? error));
         for (const step of segment.steps) {
-            c.rng.push(...(step.rng || []).filter(
-                (entry) => /^(?:rn2|rnd|rn1|rnl|rne|rnz|d)\(/.test(entry)));
+            // A loop, not push(...): one step can hold more calls than
+            // the call stack takes arguments.
+            for (const entry of step.rng || [])
+                if (/^(?:rn2|rnd|rn1|rnl|rne|rnz|d)\(/.test(entry)) c.rng.push(entry);
             if (step.screen) {
                 c.screens.push(step.screen);
                 c.cursors.push(recordedCursor(step));
@@ -346,7 +404,7 @@ async function replaySession(path, options) {
         observations.forEach((observation, i) => {
             digest.update(JSON.stringify(observation));
             phases[observation.phase]++;
-            js.rng.push(...observation.rng);
+            for (const entry of observation.rng) js.rng.push(entry);
             // runSegment() captures nothing at an engine error, so for the
             // Phase I score the observation that reports one adds only its
             // PRNG calls.
@@ -424,31 +482,99 @@ async function replaySession(path, options) {
         strict,
         phases,
         errors,
+        ...(options.exportEvery ? { exports: { ...exports, levels: exports.levels.size } } : {}),
         digest: digest.digest('hex').slice(0, 16),
     };
 }
 
-// The worked example's first game against the start of its reference.
+// A kit module named by its directory (`source`), as phase2/run-example.mjs
+// and the judge pass it: module.json and every .mjs file, read verbatim.
+function kitModule({ id, entry, source }) {
+    const root = new URL(`../phase2/${source}`, import.meta.url);
+    const files = {};
+    const walk = (url, prefix) => {
+        for (const item of readdirSync(url, { withFileTypes: true })
+            .sort((a, b) => a.name.localeCompare(b.name))) {
+            const rel = `${prefix}${item.name}`;
+            if (item.isDirectory()) walk(new URL(`${item.name}/`, url), `${rel}/`);
+            else if (item.name.endsWith('.mjs') || rel === 'module.json')
+                files[rel] = readFileSync(new URL(item.name, url), 'utf8');
+        }
+    };
+    walk(root, '');
+    return { id, entry, files };
+}
+
+// Play one game of the worked example through the adapter and compare its
+// observations with the reference from screen `screenAt` and PRNG call
+// `rngAt` on. The reference is flat across the example's four segments, so
+// those offsets locate the game in it.
+async function checkExampleGame(label, segment, keys, screenAt, rngAt, reference) {
+    const config = segment.config.jsModules
+        ? { ...segment.config, jsModules: segment.config.jsModules.map(kitModule) }
+        : segment.config;
+    const { session, observation } = await createSession(
+        config, { storage: memoryStorage() });
+    const observations = [observation];
+    for (const key of keys) {
+        if (observations.at(-1).phase === 'terminal') break;
+        observations.push(await session.step(key));
+    }
+    const error = session.segmentError;
+    await session.close();
+    let screens = 0;
+    let matched = 0;
+    let firstMiss = null;
+    let frames = 0;
+    let framesMatched = 0;
+    let at = screenAt;
+    observations.forEach((o, step) => {
+        for (const frame of o.animationFrames) {
+            frames++;
+            if (strictScreensEqual(frame, reference.screens[at])) framesMatched++;
+            at++;
+        }
+        screens++;
+        if (strictScreensEqual(o.screen, reference.screens[at])) matched++;
+        else if (firstMiss === null) firstMiss = { step, screen: at };
+        at++;
+    });
+    const rng = observations.flatMap((o) => o.rng);
+    let same = 0;
+    while (same < rng.length && rng[same] === reference.rng[rngAt + same]) same++;
+    console.log(`  example ${label}: screens ${matched}/${screens} and animation `
+        + `frames ${framesMatched}/${frames} equal to reference.screens[${screenAt}..${at - 1}]; `
+        + `PRNG ${same}/${rng.length} equal to reference.rng from ${rngAt}`
+        + (firstMiss ? `; first different screen: after key ${firstMiss.step} `
+            + `(reference.screens[${firstMiss.screen}])` : '')
+        + (error ? `; engine error: ${error.message}` : ''));
+    if (same < rng.length) {
+        console.log(`    PRNG call ${same}: got ${rng[same]}, `
+            + `reference ${reference.rng[rngAt + same]}`);
+    }
+}
+
+// The worked example's two new games against the reference: the first,
+// ordinary game up to its Livesnap export, and the second, Quendor game up
+// to its first undo key (^Z), since undo and Livesnap are not this port's
+// yet. The first game's 7 observations are reference.screens[0..6] and its
+// calls the first 2845 of reference.rng; the import segment after it
+// (screens 7..10) cannot be replayed yet, so the Quendor game's offsets,
+// screen 11 and call 2907, are where its startup appears in the reference
+// (the seed-2026 startup calls begin again there).
 async function checkExample() {
     const example = JSON.parse(readFileSync(
         new URL('../phase2/example/session.json', import.meta.url), 'utf8'));
-    const [game] = example.segments;
-    const { session, observation } = await createSession(
-        game.config, { storage: memoryStorage() });
-    const observations = [observation];
-    for (const key of game.keys) observations.push(await session.step(key));
-    await session.close();
-    const screens = observations.flatMap(
-        (o) => [...o.animationFrames, o.screen]);
-    const matched = screens.filter((screen, i) => strictScreensEqual(
-        screen, example.reference.screens[i])).length;
-    const rng = observations.flatMap((o) => o.rng);
-    let same = 0;
-    while (same < rng.length && rng[same] === example.reference.rng[same]) same++;
-    console.log(`  example game 1: screens ${matched}/${screens.length} `
-        + `equal to reference.screens[0..${screens.length - 1}]; `
-        + `PRNG ${same}/${rng.length} equal to the start of reference.rng; `
-        + `phases ${observations.map((o) => o.phase).join(' ')}`);
+    const [first, , second] = example.segments;
+    await checkExampleGame('game 1', first, first.keys, 0, 0, example.reference);
+    const undo = second.keys.indexOf('\x1a');
+    await checkExampleGame('game 2 (Quendor)', second, second.keys.slice(0, undo),
+        11, 2907, example.reference);
+    // The judge runs games one after another in one process, which keeps
+    // the imported module instances (js/extensions.js), so the Quendor game
+    // must play the same the second time.
+    await checkExampleGame('game 2 again', second, second.keys.slice(0, undo),
+        11, 2907, example.reference);
 }
 
 async function main() {
@@ -488,6 +614,13 @@ async function main() {
             + `strict ${result.strict.matched}/${result.strict.screens}; `
             + `digest ${result.digest})`
             + (result.errors.length ? ` error: ${result.errors[0]}` : ''));
+        const x = result.exports;
+        if (x) {
+            console.log(`    exports ${x.exports} (${x.failed} failed), checked ${x.checked}, `
+                + `invalid ${x.invalid}, levels ${x.levels}, max ${x.maxMs.toFixed(0)} ms, `
+                + `max ${x.maxBytes} bytes`);
+            for (const p of x.problems.slice(0, 5)) console.log(`      ${p}`);
+        }
     }
     const summary = `${totals.passed}/${totals.sessions} passing; `
         + `RNG ${totals.rng[0]}/${totals.rng[1]}; `

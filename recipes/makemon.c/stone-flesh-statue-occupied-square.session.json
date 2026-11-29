@@ -5,6 +5,8 @@
     {
       "seed": 6620418,
       "datetime": "20451104075530",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/makemon.c/stone-flesh-statue-occupied-square/.nethackrc",
       "nethackrc": "OPTIONS=name:Crowd,role:Healer,race:human,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen\n",
       "moves": "\u0017statue of a dwarf\n\u00178 uncursed potions of gain level\nqnqnqnqnqnqnqnqnj\u00078 brown molds\nZckss"
     }

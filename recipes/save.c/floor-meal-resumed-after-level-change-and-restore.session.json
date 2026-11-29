@@ -5,12 +5,16 @@
     {
       "seed": 2264917,
       "datetime": "20490710083015",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/save.c/floor-meal-resumed-after-level-change-and-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:Bryn,role:Valkyrie,race:dwarf,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time,!tips\n",
       "moves": "\u0006_>.d1d\u0007newt\ney> Sy"
     },
     {
       "seed": 2264918,
       "datetime": "20490710093015",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/save.c/floor-meal-resumed-after-level-change-and-restore/.nethackrc",
       "nethackrc": "OPTIONS=name:Bryn,role:Valkyrie,race:dwarf,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time,!tips\n",
       "moves": " n<  ey"
     }

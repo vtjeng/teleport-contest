@@ -4,6 +4,8 @@
     {
       "seed": 920031,
       "datetime": "20260924101500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mklev.c/water-surrounded-vault-natural-samurai-920031/.nethackrc",
       "nethackrc": "OPTIONS=name:VaultSearchB,role:Samurai,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics\n",
       "moves": " "
     }

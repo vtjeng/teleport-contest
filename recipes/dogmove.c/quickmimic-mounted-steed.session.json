@@ -5,6 +5,8 @@
     {
       "seed": 58140127,
       "datetime": "20940518141327",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dogmove.c/quickmimic-mounted-steed/.nethackrc",
       "nethackrc": "OPTIONS=name:CQuickMimic,role:Knight,race:human,gender:female,align:lawful,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!verbose,acoustics\n",
       "moves": "\u0017small mimic corpse\n \u0007tame saddled leocrotta\n#wizmap\ni #ride\nhy                    di                    #wizmap\n....                    "
     }

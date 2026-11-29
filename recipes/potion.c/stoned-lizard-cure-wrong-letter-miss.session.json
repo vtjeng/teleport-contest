@@ -5,6 +5,8 @@
     {
       "seed": 55091731,
       "datetime": "20260926110000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/potion.c/stoned-lizard-cure-wrong-letter-miss/.nethackrc",
       "nethackrc": "OPTIONS=name:DelayedKiller,role=Valkyrie,race=human,gender=female,align=lawful,playmode=debug,!legacy,!tutorial,!splash_screen,showexp,time,pettype:none\n",
       "moves": " #wizintrinsic\nb\n \u0017lizard corpse\neo "
     }

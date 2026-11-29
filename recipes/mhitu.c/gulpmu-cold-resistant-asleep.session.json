@@ -5,6 +5,8 @@
     {
       "seed": 41870233,
       "datetime": "20930614093000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mhitu.c/gulpmu-cold-resistant-asleep/.nethackrc",
       "nethackrc": "OPTIONS=name:Drowsy,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": "#wizwish\nuncursed potion of sleeping\n#wizgenesis\nhostile ice vortex\nqe       "
     }

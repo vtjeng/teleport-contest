@@ -5,6 +5,8 @@
   {
    "seed": 7719403,
    "datetime": "20290908174500",
+   "tzOffset": 240,
+   "configfile_path": "/tmp/nhrc/recipes/objnam.c/readobjnam-glass-named-reads-canonical-name/.nethackrc",
    "nethackrc": "OPTIONS=name:Smalt,role:Priest,race:elf,gender:male,align:chaotic\nOPTIONS=playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup\n",
    "moves": " \u0017green glass named Kermit\n\u0017worthless piece of violet glass named Grape\ni\u001b"
   }

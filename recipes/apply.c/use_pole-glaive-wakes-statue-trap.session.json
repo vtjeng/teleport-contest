@@ -5,6 +5,8 @@
     {
       "seed": 7400121,
       "datetime": "20420325100000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/apply.c/use_pole-glaive-wakes-statue-trap/.nethackrc",
       "nethackrc": "OPTIONS=name:Tove,role:Valkyrie,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time,!tips",
       "moves": "h\u0017statue trap\nhh\u0017glaive\nTae ll."
     }

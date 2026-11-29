@@ -5,6 +5,8 @@
     {
       "seed": 4417023,
       "datetime": "20470315103000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/monmove.c/door-open-vision-notices-before-message/.nethackrc",
       "nethackrc": "OPTIONS=name:Brynja,role:Valkyrie,race:dwarf,gender:female,align:lawful\nOPTIONS=playmode:debug,!legacy,!tutorial,!autopickup,!splash_screen,pettype:none,spot_monsters,time\n",
       "moves": " \u0014  LLlllK.\u0007brown mold\n\u0007yellow mold\n\u0007green mold\n\u0014 hhhhhh. \u0007hill orc\n\u0014 hh.ss ss"
     }

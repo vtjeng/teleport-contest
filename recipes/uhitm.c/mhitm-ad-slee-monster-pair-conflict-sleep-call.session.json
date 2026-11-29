@@ -5,6 +5,8 @@
     {
       "seed": 711203,
       "datetime": "20320421101010",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/mhitm-ad-slee-monster-pair-conflict-sleep-call/.nethackrc",
       "nethackrc": "OPTIONS=name:SleepPairConflict,role:Wizard,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!acoustics,!safe_wait\n",
       "moves": "#wizintrinsic\na>>h\n \n#wizgenesis\nhostile newt\n #wizgenesis\nhostile homunculus\n. . . . . . . . . . . . . . . . . . . . . ."
     }

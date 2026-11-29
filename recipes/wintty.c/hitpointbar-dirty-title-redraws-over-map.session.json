@@ -5,6 +5,8 @@
     {
       "seed": 5529011,
       "datetime": "20250709091500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wintty.c/hitpointbar-dirty-title-redraws-over-map/.nethackrc",
       "nethackrc": "OPTIONS=name:Ode,role:Priest,race:human,gender:female,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips,color,hitpointbar,statuslines:3\n",
       "moves": "\u0017blessed potion of healing\n\u0006qi"
     }

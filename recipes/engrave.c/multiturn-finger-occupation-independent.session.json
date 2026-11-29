@@ -5,6 +5,8 @@
     {
       "seed": 7812039,
       "datetime": "20380322121749",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/engrave.c/multiturn-finger-occupation-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:LongWriter,role:Wizard,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen\n",
       "moves": "E- ABCDEFGHIJKL\n.."
     }

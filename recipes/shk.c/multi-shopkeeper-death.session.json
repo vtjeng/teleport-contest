@@ -4,6 +4,8 @@
     {
       "seed": 8420150,
       "datetime": "20351125165000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/shk.c/multi-shopkeeper-death/.nethackrc",
       "nethackrc": "OPTIONS=name:TwoShops,role:Healer,race:human,gender:male,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!acoustics,!debug_mongen,!autopickup,!tips\n",
       "moves": " #wizlevelport\n?\n w  \u0017uncursed wand of death\nzm.  y     "
     }

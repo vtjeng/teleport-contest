@@ -5,6 +5,8 @@
     {
       "seed": 78121011,
       "datetime": "20791007091000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wield.c/b121-applied-bullwhip/.nethackrc",
       "nethackrc": "OPTIONS=name:ReadyProbe,role:Knight,race:human,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": " \u0017cursed bullwhip\nai\u001b"
     }

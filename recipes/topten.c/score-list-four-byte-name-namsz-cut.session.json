@@ -5,6 +5,8 @@
     {
       "seed": 2210987,
       "datetime": "20330411183000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/topten.c/score-list-four-byte-name-namsz-cut/.nethackrc",
       "nethackrc": "OPTIONS=name:Rua🌊🌊🌊,role:Archeologist,race:dwarf,gender:male,align:lawful,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\nOPTIONS=disclose:-i -a -v -g -c -o\n",
       "moves": " #quit\ny "
     }

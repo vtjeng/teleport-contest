@@ -5,6 +5,8 @@
     {
       "seed": 8806611,
       "datetime": "20311012101010",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/mhitm-ad-plys-cube-discover-a78-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:PlysCube,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!acoustics,!safe_wait\n",
       "moves": "#polyself\ngelatinous cube\n #wizgenesis\nhostile ghoul\n "
     }

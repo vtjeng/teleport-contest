@@ -4,6 +4,8 @@
     {
       "seed": 55210046,
       "datetime": "20260926232000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/eat.c/fix-petrification-acid-blob-wizard-c21/.nethackrc",
       "nethackrc": "OPTIONS=name:AcidCorpseCure,role:Wizard,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none\n",
       "moves": " #wizintrinsic\nb\n \u0017acid blob corpse\neo"
     }

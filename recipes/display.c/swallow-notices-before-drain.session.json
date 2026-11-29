@@ -4,6 +4,8 @@
     {
       "seed": 81337,
       "datetime": "20020611083000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/display.c/swallow-notices-before-drain/.nethackrc",
       "nethackrc": "OPTIONS=name:Vort,role:Priest,race:human,gender:male,align:lawful,!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,!tips,mention_map\n",
       "moves": " \u001b\u0007energy vortex\nms ms            "
     }

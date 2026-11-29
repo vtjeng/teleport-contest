@@ -4,6 +4,8 @@
     {
       "seed": 83310572,
       "datetime": "20460914204408",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/report.c/bugreport-unable-to-send/.nethackrc",
       "nethackrc": "OPTIONS=name:BugReporter,role:Ranger,race:elf,gender:female,align:chaotic,!legacy,!tutorial,!splash_screen,!autopickup\n",
       "moves": "#bugreport\ns#bugreport\n"
     }

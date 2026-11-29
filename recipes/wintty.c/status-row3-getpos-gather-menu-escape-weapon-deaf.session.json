@@ -5,6 +5,8 @@
     {
       "seed": 8830127,
       "datetime": "20240229044500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/wintty.c/status-row3-getpos-gather-menu-escape-weapon-deaf/.nethackrc",
       "nethackrc": "OPTIONS=name:Tomas,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!tips\nOPTIONS=whatis_menu,!autodescribe,weaponstatus,statuslines:3,deaf,!menu_overlay\n",
       "moves": ";a\u001b\u001bs;z\u001b\u001b;aa.;za."
     }

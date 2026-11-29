@@ -5,6 +5,8 @@
     {
       "seed": 5530962,
       "datetime": "20290918163000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/objnam.c/an-empty-killer-name-lifesaved-expelled-onto-level-teleporter/.nethackrc",
       "nethackrc": "OPTIONS=name:Anselm,role:Archeologist,race:gnome,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!autopickup\n",
       "moves": "#levelchange\n8\n\u001b\u001b\u0017blessed amulet of life saving\n\u001bPj\u001bhh\u0007hostile purple worm\n\u001bm. m. \u0017level teleporter\n\u001bm. m. m.     c     i\u001b"
     }

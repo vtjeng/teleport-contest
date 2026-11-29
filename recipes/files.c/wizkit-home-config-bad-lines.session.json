@@ -5,6 +5,8 @@
     {
       "seed": 5517203,
       "datetime": "20391204093000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/files.c/wizkit-home-config-bad-lines/.nethackrc",
       "nethackrc": "OPTIONS=name:Kitbag,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\nWIZKIT=.nethackrc\n",
       "moves": "      i    "
     }

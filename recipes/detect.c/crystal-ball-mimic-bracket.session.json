@@ -4,6 +4,8 @@
   {
    "seed": 29573461,
    "datetime": "20520128071500",
+   "tzOffset": 300,
+   "configfile_path": "/tmp/nhrc/recipes/detect.c/crystal-ball-mimic-bracket/.nethackrc",
    "nethackrc": "OPTIONS=name:MimicGazer,role:Wizard,race:elf,gender:female,align:chaotic,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!acoustics,!tips,pettype:none,!autopickup\n",
    "moves": " \u0017blessed crystal ball\n#wizgenesis\nlarge mimic\nap ]    "
   }

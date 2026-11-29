@@ -4,6 +4,8 @@
   "segments": [{
     "seed": 61504873,
     "datetime": "20471105212223",
+    "tzOffset": 300,
+    "configfile_path": "/tmp/nhrc/recipes/invent.c/greased-tin-slips-into-floor-pile/.nethackrc",
     "nethackrc": "OPTIONS=name:GreasyTins,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!acoustics,pettype:none\n",
     "moves": " \u0017uncursed can of grease\n\u00172 uncursed tins of spinach\nw-ae-dfey:"
   }]

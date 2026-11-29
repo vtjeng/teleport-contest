@@ -5,6 +5,8 @@
     {
       "seed": 6100581,
       "datetime": "20420622213000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mon.c/validvamp-vampire-forced-vortex-class-becomes-fog-cloud/.nethackrc",
       "nethackrc": "OPTIONS=name:Sif,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,monpolycontrol\n",
       "moves": "#levelchange\n30\n                             \u0017wand of polymorph\n\u0007vampire\nv\nmsmsmsmsmsmsmsmsmsmsFlmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsmsms FhFhFh  "
     }

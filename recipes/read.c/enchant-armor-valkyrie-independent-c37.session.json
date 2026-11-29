@@ -5,6 +5,8 @@
     {
       "seed": 9385107,
       "datetime": "20430915093000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/read.c/enchant-armor-valkyrie-independent-c37/.nethackrc",
       "nethackrc": "OPTIONS=name:Vola,role:Valkyrie,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,playmode:debug\n",
       "moves": " \u0017uncursed scroll of enchant armor\nrf"
     }

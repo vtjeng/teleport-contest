@@ -4,6 +4,8 @@
     {
       "seed": 9200104,
       "datetime": "20410410112233",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/levitation-drown-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:WaterTimeout,role:Wizard,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!acoustics,!autopickup,time\n",
       "moves": ". #wizintrinsic\n1q\n\n#wizwish\npool\n."
     }

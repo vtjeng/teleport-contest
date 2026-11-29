@@ -5,6 +5,8 @@
     {
       "seed": 40718263,
       "datetime": "20480623094517",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/sp_lev.c/wizloadlua-fakewiz1-stocked-maze/.nethackrc",
       "nethackrc": "OPTIONS=name:Mazefill,role:Priest,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": "  #wizloadlua\nfakewiz1\n     ssss"
     }

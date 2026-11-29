@@ -4,6 +4,8 @@
     {
       "seed": 29514,
       "datetime": "20250129213000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/pline.c/msgtype-stop-after-escape/.nethackrc",
       "nethackrc": "OPTIONS=name:Tamsin,role:Ranger,race:gnome,gender:male,align:neutral\nOPTIONS=!legacy,!splash_screen,pettype:none\nMSGTYPE=stop \"Be careful!  New moon tonight.\"\n",
       "moves": "\u001b ns"
     }

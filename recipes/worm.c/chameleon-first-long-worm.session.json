@@ -5,6 +5,8 @@
     {
       "seed": 610080,
       "datetime": "20410322091500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/worm.c/chameleon-first-long-worm/.nethackrc",
       "nethackrc": "OPTIONS=name:Wormscan,role:Valkyrie,race:human,gender:female,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!acoustics,!tips,!debug_mongen,pettype:none\n",
       "moves": " 9\u0007peaceful chameleon\n\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001bs\u001b"
     }

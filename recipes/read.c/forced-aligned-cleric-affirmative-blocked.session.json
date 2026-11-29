@@ -4,6 +4,8 @@
   "segments": [{
     "seed": 7810043,
     "datetime": "20270318143000",
+    "tzOffset": 240,
+    "configfile_path": "/tmp/nhrc/recipes/read.c/forced-aligned-cleric-affirmative-blocked/.nethackrc",
     "nethackrc": "OPTIONS=name:ForceCleric,role:Valkyrie,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug\n",
     "moves": " #polyself\nxorn\n #wizgenesis\naligned cleric\ny"
   }]

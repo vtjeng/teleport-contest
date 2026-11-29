@@ -5,6 +5,8 @@
     {
       "seed": 43051087,
       "datetime": "20540203040508",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/steal.c/somegold-fountain-dip/.nethackrc",
       "nethackrc": "OPTIONS=name:GoldBath,role:Wizard,race:human,gender=female,align=neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,!acoustics\n",
       "moves": " #wizwish\n1000 gold pieces\n#wizwish\nuncursed food ration\n\u0017fountain\n#dip\noy"
     }

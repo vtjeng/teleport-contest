@@ -5,6 +5,8 @@
     {
       "seed": 61840275,
       "datetime": "20510917203344",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/priest.c/wizloadlua-minetn6-shrine-priest/.nethackrc",
       "nethackrc": "OPTIONS=name:Luacheck,role:Valkyrie,race:dwarf,gender:female,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": " #wizloadlua\nminetn-6\n   ss"
     }

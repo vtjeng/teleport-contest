@@ -4,6 +4,8 @@
     {
       "seed": 593804217,
       "datetime": "20470819091500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/apply.c/fire-damage-lava-wall-pick-c58-open-west-route/.nethackrc",
       "nethackrc": "OPTIONS=name:CatchLitWall,role:Wizard,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!acoustics,!autopickup\n",
       "moves": "#wizintrinsic\n>hi\n  #wizwish\nuncursed pick-axe\n#wizwish\nwall of lava\n hao l"
     }

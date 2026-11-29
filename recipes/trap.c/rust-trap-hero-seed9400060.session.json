@@ -5,6 +5,8 @@
     {
       "seed": 9400060,
       "datetime": "20260915130000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/rust-trap-hero-seed9400060/.nethackrc",
       "nethackrc": "OPTIONS=name:RustFinder,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none\n",
       "moves": "lllll"
     }

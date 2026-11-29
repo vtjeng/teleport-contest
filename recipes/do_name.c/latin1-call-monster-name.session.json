@@ -4,6 +4,8 @@
     {
       "seed": 73105,
       "datetime": "20230824203000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/do_name.c/latin1-call-monster-name/.nethackrc",
       "nethackrc": "OPTIONS=name:Ottavio,role:Knight,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips,!autopickup\n",
       "moves": "Cémm,naïve\n;m."
     }

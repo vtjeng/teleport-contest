@@ -5,6 +5,8 @@
     {
       "seed": 7461,
       "datetime": "20360117103000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/dig.c/axe-generated-closed-door/.nethackrc",
       "nethackrc": "OPTIONS=name:Hewer,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!tips\n",
       "moves": "#wizwish\naxe\nae l "
     }

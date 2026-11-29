@@ -4,6 +4,8 @@
     {
       "seed": 9230105,
       "datetime": "20410511122334",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/eataccessory-metal-ring-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:MetalRingEater,role:Wizard,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!acoustics,!autopickup,time\n",
       "moves": ".\u0017ring of sustain ability\nPor #polyself\nxorn\neo"
     }

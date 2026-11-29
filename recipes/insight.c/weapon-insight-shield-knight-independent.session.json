@@ -5,6 +5,8 @@
     {
       "seed": 81726711,
       "datetime": "20400417102739",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/insight.c/weapon-insight-shield-knight-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:InsightProbe,role:Knight,race:human,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": ".\u0017uncursed shield of reflection\nwi#attributes\n  "
     }

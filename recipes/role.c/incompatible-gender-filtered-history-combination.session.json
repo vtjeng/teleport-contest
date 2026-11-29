@@ -5,6 +5,8 @@
     {
       "seed": 61210,
       "datetime": "20270512183000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/role.c/incompatible-gender-filtered-history-combination/.nethackrc",
       "nethackrc": "OPTIONS=name:Faye,role:Valkyrie,gender:!female,msg_window:combination\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "y y\u0010\u0010\u0010\u001b"
     }

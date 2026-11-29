@@ -5,6 +5,8 @@
     {
       "seed": 1104,
       "datetime": "20410315120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/apply.c/cursed-bell-freeze-silent/.nethackrc",
       "nethackrc": "OPTIONS=name:Ringer,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!safe_wait\n",
       "moves": "\u0017cursed bell\nae ae ae  "
     }

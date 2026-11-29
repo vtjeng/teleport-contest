@@ -4,6 +4,8 @@
     {
       "seed": 50167,
       "datetime": "20280505050500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/fruit-control-options-menu-monk/.nethackrc",
       "nethackrc": "OPTIONS=name:Shen,role:Monk,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,fruit:ki\u0001wi\n",
       "moves": "O>>>\u001b"
     }

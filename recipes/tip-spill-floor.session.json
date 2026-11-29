@@ -4,6 +4,8 @@
     {
       "seed": 44,
       "datetime": "20000110090000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/tip-spill-floor/.nethackrc",
       "nethackrc": "OPTIONS=name:wizard,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=menustyle:traditional,!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!acoustics\n",
       "moves": "  #wizwish\nchest\ndo#loot\nsa\n#tip\ny      "
     }

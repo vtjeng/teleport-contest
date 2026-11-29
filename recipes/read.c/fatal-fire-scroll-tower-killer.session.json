@@ -4,6 +4,8 @@
     {
       "seed": 9102672,
       "datetime": "20360913130100",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/read.c/fatal-fire-scroll-tower-killer/.nethackrc",
       "nethackrc": "OPTIONS=name:FireScrollProbe,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": " \u0017blessed scroll of fire\nre    .  yn      "
     }

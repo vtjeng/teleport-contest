@@ -5,6 +5,8 @@
     {
       "seed": 7133103,
       "datetime": "20381026123000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/rumors.c/oracle-major-text-blocked-b133/.nethackrc",
       "nethackrc": "OPTIONS=name:Consultant,role:Wizard,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": " \u00171000 gold pieces\n\u0007peaceful Oracle\ny        #chat\nbny                 "
     }

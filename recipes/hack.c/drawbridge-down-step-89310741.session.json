@@ -4,6 +4,8 @@
     {
       "seed": 89310741,
       "datetime": "20481119101723",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/hack.c/drawbridge-down-step-89310741/.nethackrc",
       "nethackrc": "OPTIONS=name:ValBridgeWalk,role:Valkyrie,race:human,gender:female,align:lawful,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,!acoustics\n",
       "moves": " \u0016?\n>A  \u0014  llllllllllllljj.k"
     }

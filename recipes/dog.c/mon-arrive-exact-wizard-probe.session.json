@@ -4,6 +4,8 @@
     {
       "seed": 58304272,
       "datetime": "20450716123456",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dog.c/mon-arrive-exact-wizard-probe/.nethackrc",
       "nethackrc": "OPTIONS=name:ExactArrivalProbe,role:Healer,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!acoustics,pettype:none,playmode:debug\n",
       "moves": " #wizgenesis\nWizard of Yendor\ny\u00162\n\u00161\n"
     }

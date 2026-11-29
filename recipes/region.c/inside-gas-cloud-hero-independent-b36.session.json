@@ -5,6 +5,8 @@
     {
       "seed": 91826041,
       "datetime": "20430722112630",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/region.c/inside-gas-cloud-hero-independent-b36/.nethackrc",
       "nethackrc": "OPTIONS=name:CloudHeroB36,role:Wizard,race:human,gender:male,align:chaotic,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none\n",
       "moves": " \u0017scroll of stinking cloud\nro    ."
     }

@@ -5,6 +5,8 @@
     {
       "seed": 18634042,
       "datetime": "20441119103333",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/wizcmds.c/wizard-game-uuid-bound-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:Uuidbound,role:Ranger,race:elf,gender:female,align:chaotic,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!acoustics,!tips,!verbose,!debug_mongen,pettype:none\nBINDINGS=V:wizshownhuuid\n",
       "moves": " .7V."
     }

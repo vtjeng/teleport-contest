@@ -5,6 +5,8 @@
     {
       "seed": 83047104,
       "datetime": "20321117113640",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/zap.c/zapnodir-light-wand-independent-b47/.nethackrc",
       "nethackrc": "OPTIONS=name:B47LightWand,role:Wizard,race:human,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": " \u0017wand of light\nzo"
     }

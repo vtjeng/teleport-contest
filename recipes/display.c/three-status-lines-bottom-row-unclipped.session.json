@@ -5,6 +5,8 @@
     {
       "seed": 9160,
       "datetime": "20370604181500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/display.c/three-status-lines-bottom-row-unclipped/.nethackrc",
       "nethackrc": "OPTIONS=name:Lowly,role:Tourist,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!tips,statuslines:3,time\n",
       "moves": "hjk"
     }

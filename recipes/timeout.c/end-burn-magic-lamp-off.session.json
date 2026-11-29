@@ -5,6 +5,8 @@
     {
       "seed": 5520117,
       "datetime": "20261114093000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/timeout.c/end-burn-magic-lamp-off/.nethackrc",
       "nethackrc": "OPTIONS=name:Pellucid,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": "\u0017magic lamp\naeaess"
     }

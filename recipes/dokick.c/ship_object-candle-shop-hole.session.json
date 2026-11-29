@@ -5,6 +5,8 @@
     {
       "seed": 6083315,
       "datetime": "20360902111500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dokick.c/ship_object-candle-shop-hole/.nethackrc",
       "nethackrc": "OPTIONS=name:Aelis,role:Healer,race:gnome,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!tips,time\n",
       "moves": "\u001b#wizloaddes\nminetn-7\n \u0006\u0014lllllkkkkkkk.\u001b\u001bl l ,  h dk h \u0017hole\n l l \u0004h  \u0004h    "
     }

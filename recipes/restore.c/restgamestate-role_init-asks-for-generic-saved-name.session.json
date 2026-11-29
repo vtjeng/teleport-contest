@@ -4,12 +4,16 @@
     {
       "seed": 90411,
       "datetime": "20190726054500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/restgamestate-role_init-asks-for-generic-saved-name/.nethackrc",
       "nethackrc": "OPTIONS=role:Archeologist,race:gnome,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "player\rplay\r\u001b\u001bSy"
     },
     {
       "seed": 90412,
       "datetime": "20190727054500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/restgamestate-role_init-asks-for-generic-saved-name/.nethackrc",
       "nethackrc": "OPTIONS=!selectsaved\nOPTIONS=role:Archeologist,race:gnome,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "player\rQuin\r\u001b\u001bi\u001b\u0018\u001b"
     }

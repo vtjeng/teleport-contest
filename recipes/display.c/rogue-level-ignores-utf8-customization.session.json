@@ -4,6 +4,8 @@
     {
       "seed": 730019,
       "datetime": "20221102094500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/display.c/rogue-level-ignores-utf8-customization/.nethackrc",
       "nethackrc": "OPTIONS=name:Rhun,role:Knight,race:human,gender:male,align:lawful,pettype:none,!legacy,!tutorial,!splash_screen,!tips,!autopickup,playmode:debug,symset:Enhanced1\nSYMBOLS=S_corr:U+2592,S_litcorr:U+2593,S_vwall:U+2016\n",
       "moves": "\u0016?\ng  \u0006  "
     }

@@ -5,6 +5,8 @@
     {
       "seed": 4417093,
       "datetime": "20410305162744",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/coloratt.c/menu-headings-color-default-before-pick/.nethackrc",
       "nethackrc": "OPTIONS=name:Tamsin,role:Healer,race:gnome,gender:female,align:neutral,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,menu_headings:red&underline\n",
       "moves": " #optionsfull\n:menu_headings\n\ne\n#optionsfull\n:menu_headings\n\na\n#optionsfull\n\u001bs"
     }

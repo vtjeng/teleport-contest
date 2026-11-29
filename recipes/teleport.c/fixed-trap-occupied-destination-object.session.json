@@ -5,6 +5,8 @@
     {
       "seed": 71175,
       "datetime": "20261115140000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/teleport.c/fixed-trap-occupied-destination-object/.nethackrc",
       "nethackrc": "OPTIONS=name:Hubert,role:Valkyrie,race:dwarf,gender:female,align:lawful,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup\n",
       "moves": " \u0014  LLlllK.dbsss#wizgenesis\ngreen mold\n\u0014 Jjjjh.lysss"
     }

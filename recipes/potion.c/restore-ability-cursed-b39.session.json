@@ -5,6 +5,8 @@
     {
       "seed": 3939091,
       "datetime": "20420927170000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/potion.c/restore-ability-cursed-b39/.nethackrc",
       "nethackrc": "OPTIONS=name:RestoreCursedB39,role:Monk,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none\n",
       "moves": " .\u0017cursed potion of restore ability\nqj"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 8806621,
       "datetime": "20311013101010",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/mhitm-ad-plys-hero-attacker-setup-a78-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:PlysGhoul,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!acoustics,!safe_wait\n",
       "moves": "#polyself\nghoul\n #wizgenesis\nhostile orc\n "
     }

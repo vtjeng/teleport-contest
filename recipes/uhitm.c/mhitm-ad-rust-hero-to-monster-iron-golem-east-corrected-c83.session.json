@@ -5,6 +5,8 @@
     {
       "seed": 83517021,
       "datetime": "20410605091500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/mhitm-ad-rust-hero-to-monster-iron-golem-east-corrected-c83/.nethackrc",
       "nethackrc": "OPTIONS=name:C83RustHero,role:Wizard,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!autopickup,!acoustics,!safe_wait\n",
       "moves": " #polyself\nrust monster\n #wizgenesis\nhostile iron golem\n Fl"
     }

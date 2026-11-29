@@ -5,6 +5,8 @@
     {
       "seed": 7205533,
       "datetime": "20270826203000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/utf8map.c/mixed-to-utf8-forged-glyph-escape/.nethackrc",
       "nethackrc": "OPTIONS=horsename:R\\Gqq1,name:Mira,role:Knight,race:human,gender:female,!legacy,!tutorial,!splash_screen,!autopickup,!tips,symset:Enhanced1\n",
       "moves": "\n;m.s"
     }

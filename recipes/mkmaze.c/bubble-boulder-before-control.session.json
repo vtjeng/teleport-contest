@@ -5,6 +5,8 @@
     {
       "seed": 8432250,
       "datetime": "20270611100000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mkmaze.c/bubble-boulder-before-control/.nethackrc",
       "nethackrc": "OPTIONS=name:HealerWaterProbe,role:Healer,race:human,gender:female,align:neutral,pettype:cat,playmode:debug,!legacy,!tutorial,!splash_screen,acoustics,!autopickup,!tips\n",
       "moves": "  \u0017uncursed +0 helm of opposite alignment\n    #wizlevelport\n?\n>>K                        uncursed boulder\n        m"
     }

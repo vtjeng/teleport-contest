@@ -4,6 +4,8 @@
     {
       "seed": 9176059,
       "datetime": "20350406124530",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/teleport.c/leashed-pet-teletrap-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:TelePet,role:Archeologist,race:human,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen\n",
       "moves": " #wizwish\ncursed leash\najj n",
       "recorderIsDst": true

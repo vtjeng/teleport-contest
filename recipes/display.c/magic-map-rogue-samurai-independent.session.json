@@ -5,6 +5,8 @@
     {
       "seed": 19135002,
       "datetime": "20401011135623",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/display.c/magic-map-rogue-samurai-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:Rogue19135002,role:Samurai,race:human,gender:female,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics,!tips,!verbose\n",
       "moves": ".#wizlevelport\nrogue\n          #wizmap\n     "
     }

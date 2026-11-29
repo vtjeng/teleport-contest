@@ -4,6 +4,8 @@
     {
       "seed": 55441,
       "datetime": "20230514203000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/display.c/flush-screen-cursor-after-last-glyph/.nethackrc",
       "nethackrc": "OPTIONS=name:Odo,role:Priest,race:elf,gender:male,align:chaotic,pettype:none,!legacy,!tutorial,!splash_screen,!tips,!autopickup,playmode:debug\nMSGTYPE=hide \".\"\n",
       "moves": "l\u0017teleportation trap\nlh.   "
     }

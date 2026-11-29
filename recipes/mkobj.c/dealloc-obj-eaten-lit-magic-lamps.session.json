@@ -5,6 +5,8 @@
     {
       "seed": 5512093,
       "datetime": "20371203141522",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/mkobj.c/dealloc-obj-eaten-lit-magic-lamps/.nethackrc",
       "nethackrc": "OPTIONS=name:Lampeater,role:Samurai,race:human,gender:male,align:lawful,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips\n",
       "moves": ".\u0017lit magic lamp\n\u0017lit magic lamp\ndg#polyself\nxorn\nenfey..i\u001b"
     }

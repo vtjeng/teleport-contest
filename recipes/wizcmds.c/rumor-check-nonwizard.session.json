@@ -4,6 +4,8 @@
     {
       "seed": 9187403,
       "datetime": "20361109114500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/wizcmds.c/rumor-check-nonwizard/.nethackrc",
       "nethackrc": "OPTIONS=name:OrdinaryReader,role:Healer,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!acoustics,pettype:none\n",
       "moves": ".#wizrumorcheck\n"
     }

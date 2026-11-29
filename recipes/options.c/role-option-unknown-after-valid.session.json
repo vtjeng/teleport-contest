@@ -5,6 +5,8 @@
     {
       "seed": 50318827,
       "datetime": "20390614091512",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/role-option-unknown-after-valid/.nethackrc",
       "nethackrc": "OPTIONS=name:Tamsin,role:Healer,race:gnome,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\nOPTIONS=role:Bogusrole\n",
       "moves": "\ny       "
     }

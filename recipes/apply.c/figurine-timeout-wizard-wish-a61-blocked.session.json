@@ -4,6 +4,8 @@
     {
       "seed": 61193019,
       "datetime": "20420930131400",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/apply.c/figurine-timeout-wizard-wish-a61-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:FigTimer,role:Wizard,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!acoustics,playmode:debug\n",
       "moves": " .#wizintrinsic\n10000a\n #wizwish\ncursed figurine of a little dog\n"
     }

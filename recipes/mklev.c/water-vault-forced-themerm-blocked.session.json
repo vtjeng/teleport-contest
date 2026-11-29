@@ -4,6 +4,8 @@
     {
       "seed": 880123,
       "datetime": "20260926093000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mklev.c/water-vault-forced-themerm-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:VaultTester,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics\nOPTIONS=playmode:debug\n",
       "moves": " ."
     }

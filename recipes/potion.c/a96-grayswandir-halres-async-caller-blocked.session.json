@@ -5,6 +5,8 @@
     {
       "seed": 82604713,
       "datetime": "20350929142530",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/potion.c/a96-grayswandir-halres-async-caller-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:HalresCallerA96,role:Wizard,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen\n",
       "moves": "\u0017Grayswandir\nwaw-"
     }

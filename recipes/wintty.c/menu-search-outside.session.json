@@ -5,6 +5,8 @@
     {
       "seed": 17471059,
       "datetime": "20640519102133",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wintty.c/menu-search-outside/.nethackrc",
       "nethackrc": "OPTIONS=name:PromptCancel,role:Tourist,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "  #annotate\n\u001b  "
     }

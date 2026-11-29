@@ -5,6 +5,8 @@
     {
       "seed": 90416831,
       "datetime": "20440502113700",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/passive-object-thrown-dagger-disenchanter-b88-corrected/.nethackrc",
       "nethackrc": "OPTIONS=name:ThrownDrainB88,role:Wizard,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!acoustics,!safe_wait,!autopickup\n",
       "moves": "#wizintrinsic\n100a\n \u0017uncursed amulet of life saving\nPo\u0017+3 dagger\n#wizgenesis\nhostile sleeping disenchanter\ntpl"
     }

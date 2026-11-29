@@ -5,6 +5,8 @@
     {
       "seed": 8127340,
       "datetime": "20270617221500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/bind-key-spellings/.nethackrc",
       "nethackrc": "OPTIONS=name:Ansel,role:Wizard,race:gnome,gender:male,align:neutral,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!tips\nBIND=^-v:inventory\nBIND=006:inventory\nBIND=99z:inventory\nBIND=M-:look\nBIND=C-?:inventory\nBIND=<esc>:inventory\nBIND=<space>:inventory\nBIND=\\t:inventory\nBIND=mz:inventory,<enter>:look\nBIND=nz:look\n",
       "moves": "\n\u0016\u001b\u0006\u001b\u007f\u001b \u001b\t\u001b\u001b\u001bs"
     }

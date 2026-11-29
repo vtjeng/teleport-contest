@@ -5,6 +5,8 @@
     {
       "seed": 9184307,
       "datetime": "20360720130000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/mhitm-ad-stck-monster-pair-conflict-many-barbed-and-sleeping-mimics-b99/.nethackrc",
       "nethackrc": "OPTIONS=name:B99MimicDevilPairs,role:Wizard,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!acoustics,!safe_wait\n",
       "moves": "#wizintrinsic\na>>h\n \n#wizgenesis\n4 hostile barbed devil\n      #wizgenesis\n4 hostile sleeping giant mimic\n      .        .        .        .        ."
     }

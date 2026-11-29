@@ -5,6 +5,8 @@
     {
       "seed": 7132102,
       "datetime": "20381017111000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/cold-monster-hero-tourist-b132/.nethackrc",
       "nethackrc": "OPTIONS=name:ColdB132,role:Tourist,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!acoustics,!safe_wait,!debug_mongen\n",
       "moves": "#wizgenesis\nhostile ice troll\n. . . . . "
     }

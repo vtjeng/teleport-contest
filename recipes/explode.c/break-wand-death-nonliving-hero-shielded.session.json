@@ -5,6 +5,8 @@
     {
       "seed": 8642017,
       "datetime": "20480203141522",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/explode.c/break-wand-death-nonliving-hero-shielded/.nethackrc",
       "nethackrc": "OPTIONS=name:Ichiro,role:Samurai,race:human,gender:male,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,suppress_alert:3.7.0\n",
       "moves": "\u0017wand of death\n#polyself\nhuman zombie\nafy  "
     }

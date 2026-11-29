@@ -4,6 +4,8 @@
     {
       "seed": 9248106,
       "datetime": "20370312121700",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wizcmds.c/migration-integer-count/.nethackrc",
       "nethackrc": "OPTIONS=name:MigrationProbe,role:Monk,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,!autopickup,!acoustics,pettype:none,!debug_mongen,playmode:debug\n",
       "moves": ".#migratemons\n 4294967297\n#migratemons\n q-2147483648\n#migratemons\n a  \n"
     }

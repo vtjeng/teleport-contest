@@ -5,6 +5,8 @@
     {
       "seed": 6100853,
       "datetime": "20421102081500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/mondata.c/same_race-polymorphed-imp-unicorn-mummy-eat-lichen-samurai/.nethackrc",
       "nethackrc": "OPTIONS=name:Lio,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none\n",
       "moves": "\u00173 lichen corpses\nDaA\n   #polyself\nimp\ney #polyself\nwhite unicorn\n ey #polyself\nettin mummy\ney "
     }

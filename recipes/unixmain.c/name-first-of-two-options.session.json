@@ -4,6 +4,8 @@
     {
       "seed": 286915,
       "datetime": "20290913061700",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/unixmain.c/name-first-of-two-options/.nethackrc",
       "nethackrc": "OPTIONS=name:Ottilie,role:Priest,race:elf,gender:female,align:chaotic\nOPTIONS=!tutorial,!splash_screen,pettype:none,!autopickup,!legacy\nOPTIONS=name:Ludmila\n",
       "moves": "\n\u0018\u001b"
     }

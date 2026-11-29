@@ -4,6 +4,8 @@
     {
       "seed": 78787,
       "datetime": "20300909191900",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/invent.c/objsyms-numeric-3-no-headings-inventory-tourist/.nethackrc",
       "nethackrc": "OPTIONS=name:Gwendo,role:Tourist,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,menu_objsyms:3,!menu_headings\n",
       "moves": "i Da\n\u001b"
     }

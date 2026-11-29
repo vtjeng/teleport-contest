@@ -5,6 +5,8 @@
     {
       "seed": 83920154,
       "datetime": "20531030204512",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/nhlsel.c/wizloadlua-iterate-lua-error/.nethackrc",
       "nethackrc": "OPTIONS=name:Iterator,role:Monk,race:human,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": "  #wizloadlua\nsoko2-1\n#wizloadlua\nbigrm-11\n     :"
     }

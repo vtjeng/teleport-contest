@@ -5,6 +5,8 @@
     {
       "seed": 15941011,
       "datetime": "20560220114031",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/fruit-option-full-feedback/.nethackrc",
       "nethackrc": "OPTIONS=name:Fay,role:Wizard,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": ".#optionsfull\n:fruit\n\ndragonberry\n\u001b."
     }

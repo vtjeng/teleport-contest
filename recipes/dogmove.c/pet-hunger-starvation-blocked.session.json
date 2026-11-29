@@ -4,6 +4,8 @@
     {
       "seed": 13727027,
       "datetime": "20821116200000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/dogmove.c/pet-hunger-starvation-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:LeashField,role:Wizard,race:human,gender:male,align:chaotic,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen\n",
       "moves": " \u0017uncursed ring of slow digestion\n  Ppl  \u0017blessed scroll of genocide\n  rq  *\n  #optionsfull\n:debug_mongen\n\n  \u0007tame little dog\n  1800.          300.          "
     }

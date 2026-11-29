@@ -5,6 +5,8 @@
     {
       "seed": 8420131,
       "datetime": "20261023190000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/shk.c/shop-residency-subrooms/.nethackrc",
       "nethackrc": "OPTIONS=name:PriestAway,role:Healer,race:human,gender:male,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!acoustics,!debug_mongen,!autopickup\n",
       "moves": " #wizlevelport\n?\n w   #migratemons\n -100\n   "
     }

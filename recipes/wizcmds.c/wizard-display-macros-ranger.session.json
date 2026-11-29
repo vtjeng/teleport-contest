@@ -5,6 +5,8 @@
     {
       "seed": 16740052,
       "datetime": "20561023124500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wizcmds.c/wizard-display-macros-ranger/.nethackrc",
       "nethackrc": "OPTIONS=name:Macros16740052,role:Ranger,race:elf,gender:male,align:chaotic,playmode:debug,!debug_mongen,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": "  .#wizdispmacros\n .#wizdispmacros\n "
     }

@@ -5,6 +5,8 @@
     {
       "seed": 6120023,
       "datetime": "20391022174500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/domagictrap-ring-invisible-hero-feels-more-hidden/.nethackrc",
       "nethackrc": "OPTIONS=name:Hum,role:Priest,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time",
       "moves": "\u0017ring of invisibility\nPir j\u0017magic trap\n#sit\n"
     }

@@ -4,6 +4,8 @@
     {
       "seed": 8151001,
       "datetime": "20000110090000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/insight.c/attributes-enlightenment-pilot/.nethackrc",
       "nethackrc": "OPTIONS=name:Enlight,role:Caveman,race:human,gender:male,align:neutral\nOPTIONS=playmode:explore\n",
       "comment": "Independent explore-mode Caveman recipe selected for the magic-cancellation and full attributes sections.",
       "moves": "\u001b\u0018 \u001b"
@@ -11,6 +13,8 @@
     {
       "seed": 8151002,
       "datetime": "20000110090000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/insight.c/attributes-enlightenment-pilot/.nethackrc",
       "nethackrc": "OPTIONS=name:Enlight,role:Tourist,race:human,gender:male,align:neutral\nOPTIONS=playmode:explore\n",
       "comment": "Independent explore-mode Tourist variation reaches the no-magic-cancellation branch.",
       "moves": "\u001b\u0018 \u001b"
@@ -18,6 +22,8 @@
     {
       "seed": 8151011,
       "datetime": "20010405060708",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/insight.c/attributes-enlightenment-pilot/.nethackrc",
       "nethackrc": "OPTIONS=name:Enlight,role:Archeologist,race:human,gender:female,align:neutral,!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:explore\n",
       "comment": "Independently chosen explore route (new seed, date, and female Archeologist) reaches the automatic-searching report: You have automatic searching.",
       "moves": "\u001b\u0018 \u001b"
@@ -25,6 +31,8 @@
     {
       "seed": 8151012,
       "datetime": "20010405060708",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/insight.c/attributes-enlightenment-pilot/.nethackrc",
       "nethackrc": "OPTIONS=name:Enlight,role:Ranger,race:elf,gender:male,align:chaotic,!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:explore\n",
       "comment": "Independently chosen explore route (new seed, date, elven Ranger, and chaotic alignment) reaches automatic searching and racial infravision: You have automatic searching; You have infravision.",
       "moves": "\u001b\u0018 \u001b"
@@ -32,6 +40,8 @@
     {
       "seed": 8151004,
       "datetime": "20000110090000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/insight.c/attributes-enlightenment-pilot/.nethackrc",
       "nethackrc": "OPTIONS=name:Enlight,role:Caveman,race:human,gender:female,align:neutral\nOPTIONS=playmode:explore\nOPTIONS=!bones\n",
       "comment": "Independent female-role variation reaches the disabled-bones reminder branch.",
       "moves": "\u001b\u0018 \u001b"
@@ -39,6 +49,8 @@
     {
       "seed": 8151005,
       "datetime": "20000110090000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/insight.c/attributes-enlightenment-pilot/.nethackrc",
       "nethackrc": "OPTIONS=name:Enlight,role:Caveman,race:human,gender:male,align:neutral\n",
       "comment": "Independent normal-mode variation confirms the shared production command without the explore-only section.",
       "moves": "\u001b\u0018\u001b"
@@ -46,6 +58,8 @@
     {
       "seed": 2601,
       "datetime": "20000110090000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/insight.c/attributes-enlightenment-pilot/.nethackrc",
       "nethackrc": "OPTIONS=name:Enlight,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=playmode:debug,showexp,time,color,lit_corridor\nBIND=v:inventory\n",
       "comment": "Independent debug Wizard recipe exercises the numeric enlightenment details through the same command entry point.",
       "moves": "\u001b\u0018 \u001b"

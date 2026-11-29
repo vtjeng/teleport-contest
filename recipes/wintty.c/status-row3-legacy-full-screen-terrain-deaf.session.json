@@ -5,6 +5,8 @@
     {
       "seed": 5310771,
       "datetime": "20250314091500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wintty.c/status-row3-legacy-full-screen-terrain-deaf/.nethackrc",
       "nethackrc": "OPTIONS=name:Odile,role:Priest,race:human,gender:female,align:neutral\nOPTIONS=!tutorial,!splash_screen,pettype:none,!autopickup,!tips\nOPTIONS=terrainstatus,statuslines:3,deaf,!menu_overlay\n",
       "moves": " \ni\u001bhi\u001b:l"
     }

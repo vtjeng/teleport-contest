@@ -4,6 +4,8 @@
     {
       "seed": 53419022,
       "datetime": "20461015090000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/apply.c/leash-attach-detach-independent-b56/.nethackrc",
       "nethackrc": "OPTIONS=name:LeashAttachDetachB56,role:Wizard,race:human,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": " \u0007tame dog\n\u0017leash\nannann"
     }

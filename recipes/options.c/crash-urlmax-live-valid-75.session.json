@@ -5,6 +5,8 @@
     {
       "seed": 15641641,
       "datetime": "20560120101433",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/crash-urlmax-live-valid-75/.nethackrc",
       "nethackrc": "OPTIONS=name:Holt,role:Wizard,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": ".#optionsfull\n:crash_urlmax\n\n75\n#optionsfull\n       "
     }

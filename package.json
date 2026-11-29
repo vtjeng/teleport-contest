@@ -18,6 +18,7 @@
     "check:config-statements": "node scripts/generate-config-statements.mjs --check",
     "check:colors": "node scripts/generate-color-data.mjs --check",
     "check:fixed-datetime": "node scripts/check-fixed-datetime.mjs",
+    "check:fixed-js": "node scripts/check-fixed-js.mjs",
     "check:namespace-members": "node scripts/check-namespace-members.mjs",
     "check:relative-imports": "node scripts/check-relative-imports.mjs",
     "check:extcmds": "node scripts/generate-extcmds.mjs --check",

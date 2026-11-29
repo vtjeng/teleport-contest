@@ -5,6 +5,8 @@
     {
       "seed": 7400123,
       "datetime": "20420401100000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/detect.c/furniture_detect-crystal-ball-plane-of-air/.nethackrc",
       "nethackrc": "OPTIONS=name:Zeno,role:Wizard,race:elf,gender:male,align:chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time,!tips",
       "moves": " \u0016?\n>>M      nothing\n\u0017blessed crystal ball\naq {      n     n "
     }

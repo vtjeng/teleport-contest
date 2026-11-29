@@ -5,6 +5,8 @@
     {
       "seed": 63072120,
       "datetime": "20261001143000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/do_wear.c/a63-esp-amulet-stolen-by-one-hostile-monkey-quiet-pager-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:A63AmuletTheft,role:Wizard,race:human,gender:female,align:neutral\nOPTIONS=!verbose,!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,menustyle:traditional,pettype:none,!acoustics,!safe_wait,!autopickup\n",
       "moves": " #wizwish\nuncursed amulet of ESP\nPo#wizgenesis\n1 hostile monkey\n.. "
     }

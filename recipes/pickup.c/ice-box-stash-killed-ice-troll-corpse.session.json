@@ -5,6 +5,8 @@
     {
       "seed": 71250394,
       "datetime": "20450117120000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/pickup.c/ice-box-stash-killed-ice-troll-corpse/.nethackrc",
       "nethackrc": "OPTIONS=name:Freezer,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,!tips,time\n",
       "moves": " \u0017blessed gauntlets of power\nWe\u0017ice box\n#wizgenesis\nice troll\n#wizkill\nm.\u001bl ,b\n h #loot\nsg \u001b"
     }

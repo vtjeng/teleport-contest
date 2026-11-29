@@ -5,6 +5,8 @@
     {
       "seed": 15741001,
       "datetime": "20510319101200",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/do.c/zombify-mon-human-floor/.nethackrc",
       "nethackrc": "OPTIONS=name:ZombieTimer,role:Wizard,race:human,gender:female,align:neutral,playmode:debug,pauper,pettype:none,!legacy,!tutorial,!splash_screen,!autopickup,!debug_mongen,!acoustics,!safe_wait\n",
       "moves": "\u0017zombifying human corpse\n  m.   m.   m.   m.   m.   m.   m.   m.   m.   m.   m.   m.   m.   m.   m.   m.   m.   m.   m.   m.   "
     }

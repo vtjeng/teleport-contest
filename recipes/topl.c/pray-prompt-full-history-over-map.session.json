@@ -5,6 +5,8 @@
     {
       "seed": 6120943,
       "datetime": "20351126144500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/topl.c/pray-prompt-full-history-over-map/.nethackrc",
       "nethackrc": "OPTIONS=name:Brynja,role:Valkyrie,race:dwarf,gender:female,align:lawful,!legacy,!tutorial,!splash_screen,!autopickup,!tips,msg_window:full,paranoid_confirmation:pray\n",
       "moves": "::::::::::::::#pray\n\u0010 \u001b"
     }

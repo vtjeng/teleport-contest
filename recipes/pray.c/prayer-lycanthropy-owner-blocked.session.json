@@ -5,6 +5,8 @@
     {
       "seed": 15820031,
       "datetime": "20370817202931",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/pray.c/prayer-lycanthropy-owner-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:Frontier,role:Valkyrie,race:human,gender:female,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "\u0017blessed tin of werejackal meat\nee y      #pray\ny y             "
     }

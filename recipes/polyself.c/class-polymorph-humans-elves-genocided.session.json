@@ -4,6 +4,8 @@
     {
       "seed": 4402871,
       "datetime": "20370215201209",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/polyself.c/class-polymorph-humans-elves-genocided/.nethackrc",
       "nethackrc": "OPTIONS=name:Sela,role:Valkyrie,race:dwarf,gender:female,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!tips\n",
       "moves": " \u00175 uncursed scrolls of genocide\nre\n\nWoodland-elf\nre\nGreen-elf\nre\nGrey-elf\nre\nelf-lord\nre\nElvenking\n#polyself\n@\n\n\n\n"
     }

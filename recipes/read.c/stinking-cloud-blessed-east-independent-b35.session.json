@@ -4,6 +4,8 @@
     {
       "seed": 22374819,
       "datetime": "20320914102736",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/read.c/stinking-cloud-blessed-east-independent-b35/.nethackrc",
       "nethackrc": "OPTIONS=name:CloudB35,role:Wizard,race:human,gender:male,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none\n",
       "moves": " \u0017blessed scroll of stinking cloud\nrm    l."
     }

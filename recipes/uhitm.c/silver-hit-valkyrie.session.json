@@ -5,6 +5,8 @@
     {
       "seed": 18433002,
       "datetime": "20451013141516",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/silver-hit-valkyrie/.nethackrc",
       "nethackrc": "OPTIONS=name:SilverProbe,role:Valkyrie,race:human,gender:female,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "        \u00172 uncursed silver daggers\n        we        \u0007manes\n        Fh     Fl     Fk     Fj     Fy     Fu     Fb     Fn     Fh     Fl     Fk     Fj     Fy     Fu     Fb     Fn     Fh     Fl     Fk     Fj     Fy     Fu     Fb     Fn     "
     }

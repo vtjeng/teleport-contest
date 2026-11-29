@@ -5,6 +5,8 @@
     {
       "seed": 73918423,
       "datetime": "20370616110900",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/mhitm-knockback-four-giant-mummies-open-east-corrected-b64/.nethackrc",
       "nethackrc": "OPTIONS=name:RecoilMummiesB64,role:Wizard,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!acoustics,!safe_wait\n",
       "moves": "#wizintrinsic\na\n \u0017wand of digging\nzol#wizgenesis\n4 hostile giant mummy\n . . . . . . . . . . . . . . . . . . . . . . . ."
     }

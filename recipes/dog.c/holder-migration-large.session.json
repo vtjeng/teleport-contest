@@ -4,6 +4,8 @@
     {
       "seed": 8411124,
       "datetime": "20261023140000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dog.c/holder-migration-large/.nethackrc",
       "nethackrc": "OPTIONS=name:HolderLeave,role:Wizard,race:human,gender:male,align:neutral,playmode:debug,pettype:none,!legacy,!tutorial,!splash_screen,!acoustics,!debug_mongen,!autopickup\n",
       "moves": " #wizgenesis\npeaceful large mimic\nmj   #migratemons\n -1\nk   #migratemons\n   \n"
     }

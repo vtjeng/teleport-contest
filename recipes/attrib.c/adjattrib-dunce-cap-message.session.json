@@ -5,6 +5,8 @@
     {
       "seed": 6630218,
       "datetime": "20261114093000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/attrib.c/adjattrib-dunce-cap-message/.nethackrc",
       "nethackrc": "OPTIONS=name:Pellucid,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics\n",
       "moves": "FkFkFkFk\u0017dunce cap\nWe  \u0017blessed potion of enlightenment\nqf    "
     }

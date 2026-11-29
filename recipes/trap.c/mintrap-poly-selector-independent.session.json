@@ -5,6 +5,8 @@
     {
       "seed": 8344102,
       "datetime": "20310917110322",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/mintrap-poly-selector-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:PolyProbe,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,playmode:debug\n",
       "moves": " h#wizwish\npolymorph trap\n#wizgenesis\nhostile giant rat\nk.........."
     }

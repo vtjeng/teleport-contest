@@ -5,6 +5,8 @@
     {
       "seed": 3305581,
       "datetime": "20360115123000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/zap.c/bhitm-polymorph-long-worm-tail/.nethackrc",
       "nethackrc": "OPTIONS=name:Ylva,role:Valkyrie,race:dwarf,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,!autopickup,pettype:none,time,monpolycontrol\n",
       "moves": "\u001b#levelchange\n14\n\u001b\u0017wand of polymorph\n\u001b#wizgenesis\nhostile long worm\n\u001bms\u001bms\u001bms\u001bms\u001bzellong worm\n"
     }

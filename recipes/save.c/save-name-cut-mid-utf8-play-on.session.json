@@ -6,6 +6,8 @@
     {
       "seed": 3390217,
       "datetime": "20410305101500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/save.c/save-name-cut-mid-utf8-play-on/.nethackrc",
       "nethackrc": "OPTIONS=name:Wanderingcartographerofthenor€,role:Priest,race:human,gender:male,align:lawful,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "  s Sy  s i\u001b:"
     }

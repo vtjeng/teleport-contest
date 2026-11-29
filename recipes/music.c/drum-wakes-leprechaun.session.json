@@ -5,6 +5,8 @@
     {
       "seed": 8547721,
       "datetime": "20350812112743",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/music.c/drum-wakes-leprechaun/.nethackrc",
       "nethackrc": "OPTIONS=name:MusicPilot,role:Barbarian,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen\n",
       "moves": ".\u0017uncursed leather drum\n\u0007leprechaun\nae "
     }

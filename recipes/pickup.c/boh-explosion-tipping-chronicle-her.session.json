@@ -5,6 +5,8 @@
     {
       "seed": 40718264,
       "datetime": "20290605150000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/pickup.c/boh-explosion-tipping-chronicle-her/.nethackrc",
       "nethackrc": "OPTIONS=name:Brenna,role:Valkyrie,race:dwarf,gender:female,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": " #levelchange\n12\n           \u0017sack\n\u0017wand of cancellation\n\u0017bag of holding\naesf#tip\neg #chronicle\n  i"
     }

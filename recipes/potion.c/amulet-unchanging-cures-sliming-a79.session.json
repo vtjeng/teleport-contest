@@ -4,6 +4,8 @@
     {
       "seed": 64028019,
       "datetime": "20261002140000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/potion.c/amulet-unchanging-cures-sliming-a79/.nethackrc",
       "nethackrc": "OPTIONS=name:A79SlimeCure,role:Wizard,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none\n",
       "moves": " #wizintrinsic\nc\n #wizwish\namulet of unchanging\nPp"
     }

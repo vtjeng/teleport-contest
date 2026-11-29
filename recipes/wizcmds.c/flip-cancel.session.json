@@ -5,6 +5,8 @@
     {
       "seed": 1412805,
       "datetime": "20510304151617",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/wizcmds.c/flip-cancel/.nethackrc",
       "nethackrc": "OPTIONS=name:Flip1412805,role:Valkyrie,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!acoustics,!autopickup\n",
       "moves": ".#wizfliplevel\n\u001b."
     }

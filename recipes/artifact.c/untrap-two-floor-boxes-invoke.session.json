@@ -5,6 +5,8 @@
     {
       "seed": 1442909,
       "datetime": "20580409103011",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/artifact.c/untrap-two-floor-boxes-invoke/.nethackrc",
       "nethackrc": "OPTIONS=name:Untrap1442909,role:Rogue,race:human,gender:male,align:chaotic,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,!debug_mongen,time\n",
       "moves": " ll\u0017blessed Master Key of Thievery\n   \u0017unlocked trapped large box\n  dh   \u0017unlocked trapped chest\n  di   #invoke\ng>ny y    ."
     }

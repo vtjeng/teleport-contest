@@ -5,6 +5,8 @@
     {
       "seed": 137271,
       "datetime": "20460203101112",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/erode-destroy-worn-cloak.recipe/.nethackrc",
       "nethackrc": "OPTIONS=name:Erodecloak,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!autopickup,!acoustics\n",
       "moves": ".T\u0017uncursed thoroughly burnt leather cloak\nWe.....\u0017uncursed scroll of destroy armor\nrf ."
     }

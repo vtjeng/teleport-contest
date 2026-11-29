@@ -4,6 +4,8 @@
     {
       "seed": 7810102,
       "datetime": "20000111090000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/wield.c/ranger-fire-refill-seed7810102/.nethackrc",
       "nethackrc": "OPTIONS=name:QuiverFireProbe,role:Ranger,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics\n",
       "moves": "  nfdl"
     }

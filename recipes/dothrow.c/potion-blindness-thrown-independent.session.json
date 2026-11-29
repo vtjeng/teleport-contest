@@ -5,6 +5,8 @@
     {
       "seed": 7910044,
       "datetime": "20381022143752",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/dothrow.c/potion-blindness-thrown-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:BlindHit,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug\n",
       "moves": ".#wizwish\npotion of blindness\n\u0007grid bug\ntnh  \r"
     }

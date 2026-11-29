@@ -5,6 +5,8 @@
     {
       "seed": 73918421,
       "datetime": "20370614110500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/uhitm.c/mhitm-knockback-giant-mummy-hero-defender-independent-b64/.nethackrc",
       "nethackrc": "OPTIONS=name:RecoilWitnessB64,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!acoustics,!safe_wait\n",
       "moves": " #wizintrinsic\na\n  #wizgenesis\nhostile giant mummy\n . . . . . . . . . . . . . . . . . . . . . ."
     }

@@ -5,6 +5,8 @@
   {
    "seed": 88213,
    "datetime": "20040402181500",
+   "tzOffset": 300,
+   "configfile_path": "/tmp/nhrc/recipes/topl.c/prevmsg-restarts-after-yn-recall-combination/.nethackrc",
    "nethackrc": "OPTIONS=name:Thessaly,role:Ranger,race:elf,gender:female,align:chaotic\nOPTIONS=!autopickup,!legacy,!tutorial\nOPTIONS=suppress_alert:3.4.3\nOPTIONS=msg_window:combination\n",
    "moves": ":s#pray\n\u0010\u0010n\u0010\u0010\u0010   "
   }

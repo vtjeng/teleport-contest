@@ -5,6 +5,8 @@
     {
       "seed": 17471069,
       "datetime": "20640521102133",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/topl.c/wrapped-startup-topline/.nethackrc",
       "nethackrc": "OPTIONS=name:WrapTopline0123456789ABCDEFG,role:Tourist,race:human,gender:female,align:neutral,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": " ",
       "recorderIsDst": true

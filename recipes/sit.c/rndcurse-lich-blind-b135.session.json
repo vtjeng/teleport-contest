@@ -5,6 +5,8 @@
     {
       "seed": 7135101,
       "datetime": "20381104142000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/sit.c/rndcurse-lich-blind-b135/.nethackrc",
       "nethackrc": "OPTIONS=name:CurseSource,role:Wizard,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!acoustics,!autopickup,!debug_mongen,time\n",
       "moves": " #wizintrinsic\ni\n #wizgenesis\nmaster lich\nm. m. m. m. m."
     }

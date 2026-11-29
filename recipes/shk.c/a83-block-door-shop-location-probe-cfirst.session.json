@@ -4,6 +4,8 @@
     {
       "seed": 85271063,
       "datetime": "20420214101730",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/shk.c/a83-block-door-shop-location-probe-cfirst/.nethackrc",
       "nethackrc": "OPTIONS=name:A83DoorProbe,role:Healer,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug,!autopickup\n",
       "moves": " \u00165\n\u0006"
     }

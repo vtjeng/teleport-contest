@@ -5,6 +5,8 @@
     {
       "seed": 48122907,
       "datetime": "20420921143012",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/glyph-live-valid-color/.nethackrc",
       "nethackrc": "OPTIONS=name:Thea,role:Archeologist,race:dwarf,gender:female,align:lawful,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,symset:DECgraphics\n",
       "moves": " #optionsfull\n:glyph\n\nG_male_newt/0-0-255\nll"
     }

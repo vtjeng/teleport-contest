@@ -4,6 +4,8 @@
     {
       "seed": 367,
       "datetime": "20000110090000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/ok-to-quest-block/.nethackrc",
       "nethackrc": "OPTIONS=playmode:debug\nOPTIONS=!autopickup\nOPTIONS=race:human,role:Priest,gender:female,align:neutral",
       "moves": "  n#levelchange\n12\n #levelchange\n13\n "
     }

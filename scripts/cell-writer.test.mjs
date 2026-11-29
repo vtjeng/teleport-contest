@@ -73,6 +73,10 @@ const RESTORED = Object.freeze({
     'legacy_startup.js:restoreDisplay': 1,
     // The rows a menu covered, from copyRegion().
     'tty_menu.js:restoreRegion': 1,
+    // The screen under the extension selector page, copied from the grid
+    // when `?` was typed (phase2/extensions/API.md, "The selector is a page
+    // of its own").
+    'extensions.js:extension_selector': 1,
 });
 
 const FUNCTION_TYPES = new Set([

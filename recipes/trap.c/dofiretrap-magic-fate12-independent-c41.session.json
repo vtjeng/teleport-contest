@@ -5,6 +5,8 @@
     {
       "seed": 38170647,
       "datetime": "20360704101238",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/trap.c/dofiretrap-magic-fate12-independent-c41/.nethackrc",
       "nethackrc": "OPTIONS=name:FireProbe,role:Wizard,race:human,gender:female,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!acoustics,time\n",
       "moves": " h\u0017magic trap\nl.h"
     }

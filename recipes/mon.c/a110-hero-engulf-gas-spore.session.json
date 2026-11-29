@@ -5,6 +5,8 @@
     {
       "seed": 61106114,
       "datetime": "20420217133000",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/mon.c/a110-hero-engulf-gas-spore/.nethackrc",
       "nethackrc": "OPTIONS=name:CorpseA110,role:Wizard,race:human,gender:female,align:neutral\nOPTIONS=playmode:debug,pettype:none,pauper,!legacy,!tutorial,!splash_screen,!acoustics,!safe_wait\n",
       "moves": " \u0017cursed -28 ring of increase accuracy\nPal#polyself\npurple worm\n #wizgenesis\nhostile gas spore\n Fy      Fy      ."
     }

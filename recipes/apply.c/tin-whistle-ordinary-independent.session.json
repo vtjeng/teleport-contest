@@ -4,6 +4,8 @@
     {
       "seed": 73901281,
       "datetime": "20360929113400",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/apply.c/tin-whistle-ordinary-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:AirProbe,role=Wizard,race=human,gender=male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:dog,!autopickup,!acoustics\n",
       "moves": "\u0017tin whistle\nao"
     }

@@ -5,6 +5,8 @@
     {
       "seed": 62038817,
       "datetime": "20710405142200",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/polyself.c/polymon-stuck-mimic-becomes-small-mimic/.nethackrc",
       "nethackrc": "OPTIONS=name:StuckMimicPoly,role:Caveman,race:human,gender:male,align:neutral,pauper,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!debug_mongen,!autopickup,!acoustics,!safe_wait\n",
       "moves": "\u0017ring of polymorph control\nPar\u0017blessed tin opener\nwb\u0017blessed tin of small mimic meat\nj\u0017polymorph trap\n#wizintrinsic\n6q\n ec y     small mimic\n     sss:"
     }

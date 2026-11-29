@@ -4,6 +4,8 @@
     {
       "seed": 6170342,
       "datetime": "20360718121500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/zap.c/make-invisible-pet-helm-of-telepathy/.nethackrc",
       "nethackrc": "OPTIONS=name:Sensa,role:Samurai,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips,!autopickup,pettype:dog,playmode:debug\n",
       "moves": "\u0017helm of telepathy\n\u0017wand of make invisible\nWf\u001b\u0007jackal\nzgu\u001bmsmsmsmsmsms"
     }

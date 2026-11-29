@@ -6,6 +6,8 @@
     {
       "seed": 3381207,
       "datetime": "20470603221000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/files.c/wizkit-home-config-upper-case/.nethackrc",
       "nethackrc": "OPTIONS=name:Upcase,role:Priest,race:elf,gender:female,align:chaotic,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\nWIZKIT=.NETHACKRC\nelven mithril-coat\n2 potions of gain level\n",
       "moves": "\n i "
     }

@@ -4,6 +4,8 @@
     {
       "seed": 35561,
       "datetime": "20300606060600",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/pline.c/tutorial-engravings-msgtype-norep-knight/.nethackrc",
       "nethackrc": "OPTIONS=name:Ector,role:Knight,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!splash_screen,pettype:none\nMSGTYPE=norep \"You read: .*\"\nMSGTYPE=norep \"Something is engraved here on the floor.\"\n",
       "moves": " y   lh  lh  hhhy  "
     }

@@ -5,12 +5,16 @@
     {
       "seed": 7720413,
       "datetime": "20360305101500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/bones.c/getbones-genocided-species-defunct/.nethackrc",
       "nethackrc": "OPTIONS=name:Ossian,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!autopickup\n",
       "moves": "\u00163\n\u0007lichen\n\u0017wand of death\nzg.  y nnnny  "
     },
     {
       "seed": 7720447,
       "datetime": "20360307111500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/bones.c/getbones-genocided-species-defunct/.nethackrc",
       "nethackrc": "OPTIONS=name:Ossian,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen,playmode:debug,pettype:none,!autopickup\n",
       "moves": "\u0017uncursed scroll of genocide\nrf  lichen\n\u00163\nyy "
     }

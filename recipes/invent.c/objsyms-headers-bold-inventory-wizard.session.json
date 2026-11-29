@@ -4,6 +4,8 @@
     {
       "seed": 12121,
       "datetime": "20290310121200",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/invent.c/objsyms-headers-bold-inventory-wizard/.nethackrc",
       "nethackrc": "OPTIONS=name:Alaric,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,menu_objsyms:headers,menu_headings:bold\n",
       "moves": "i "
     }

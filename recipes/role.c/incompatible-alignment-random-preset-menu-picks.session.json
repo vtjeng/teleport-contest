@@ -5,6 +5,8 @@
     {
       "seed": 61216,
       "datetime": "20270513183000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/role.c/incompatible-alignment-random-preset-menu-picks/.nethackrc",
       "nethackrc": "OPTIONS=name:Kip,align:random\nOPTIONS=align:!lawful\nOPTIONS=align:!neutral\nOPTIONS=align:!chaotic\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n",
       "moves": "n    y\u0010\u0010\u0010\u001b"
     }

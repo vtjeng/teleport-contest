@@ -5,6 +5,8 @@
     {
       "seed": 19136011,
       "datetime": "20660919113241",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/Cav-strt.lua/start-human-arrival-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:CaveStart,role:Cavewoman,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": "   #wizlevelport\n?\n>y                #wizmap\n                "
     }

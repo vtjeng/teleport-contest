@@ -5,6 +5,8 @@
     {
       "seed": 19234013,
       "datetime": "20411013114221",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/spell.c/chain-lightning-forced-vulnerable-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:ChainWitness,role:Valkyrie,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics,!tips\n",
       "moves": " \u0007hostile goblin\n#wizcast\n>t            "
     }

@@ -5,6 +5,8 @@
     {
       "seed": 18233106,
       "datetime": "20581013152637",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/spell.c/menu-sort-counted-default-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:SpellRecount,role:Healer,race:human,gender:female,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!debug_mongen,!acoustics\n",
       "moves": ".++1a\u001b"
     }

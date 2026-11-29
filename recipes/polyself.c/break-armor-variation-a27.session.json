@@ -5,6 +5,8 @@
     {
       "seed": 8302702,
       "datetime": "20310421091500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/polyself.c/break-armor-variation-a27/.nethackrc",
       "nethackrc": "OPTIONS=name:Armorform,role:Valkyrie,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug\n",
       "moves": " \u0017+0 low boots\ni\u001bWei\u001b#polyself\ngiant ant\n      "
     }

@@ -4,6 +4,8 @@
     {
       "seed": 74028019,
       "datetime": "20261002141200",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/potion.c/lit-oil-burns-away-slime-barbarian-a79/.nethackrc",
       "nethackrc": "OPTIONS=name:A79BurnCure,role:Barbarian,race:human,gender:male,align:neutral,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none\n",
       "moves": " #wizintrinsic\nc\n #wizwish\nlit potion of oil\nqe"
     }

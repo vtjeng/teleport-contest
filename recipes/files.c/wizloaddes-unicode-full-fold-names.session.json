@@ -6,6 +6,8 @@
     {
       "seed": 6100377,
       "datetime": "20430521080000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/files.c/wizloaddes-unicode-full-fold-names/.nethackrc",
       "nethackrc": "OPTIONS=name:Probe,role:Caveman,race:dwarf,gender:male,align:lawful,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!tips,!autopickup,pettype:none,suppress_alert:3.4.3\n",
       "moves": " #wizloaddes\nï¬re\n          #wizloaddes\naï¬ral\n          #wizloaddes\nfÄ±re\n          #wizloaddes\nKnox\n          :"
     }

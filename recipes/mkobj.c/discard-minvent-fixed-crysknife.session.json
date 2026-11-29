@@ -5,6 +5,8 @@
     {
       "seed": 5180449,
       "datetime": "20310922083000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/mkobj.c/discard-minvent-fixed-crysknife/.nethackrc",
       "nethackrc": "OPTIONS=name:Ostler,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!acoustics,!autopickup\n",
       "moves": "\u0017uncursed fixed crysknife\n\u0007tame hill orc\ndfllsssssssss\u0017wand of teleportation\nzgk#wizmakemap\ns"
     }

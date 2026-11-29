@@ -5,6 +5,8 @@
     {
       "seed": 14928013,
       "datetime": "20660819143700",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/apply.c/mirror-cancel/.nethackrc",
       "nethackrc": "OPTIONS=name:Mirrorcancel,role:Ranger,race:human,gender:male,align:neutral,playmode:debug\nOPTIONS=!legacy,!tutorial,!splash_screen,!acoustics,!tips,!debug_mongen,pettype:none\n",
       "moves": " \u0017uncursed mirror\n\u0007peaceful Medusa\nyag\u001b:"
     }

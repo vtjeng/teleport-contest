@@ -5,6 +5,8 @@
     {
       "seed": 840051,
       "datetime": "20340917101100",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/display.c/feel-location-sensed-worm-independent-a51/.nethackrc",
       "nethackrc": "OPTIONS=name:FeelWorm,role:Wizard,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug\n",
       "moves": ".\u0007long worm\n#wizintrinsic\ni\n #wizintrinsic\nt\n ms"
     }

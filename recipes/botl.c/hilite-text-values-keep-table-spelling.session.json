@@ -5,6 +5,8 @@
     {
       "seed": 6603319,
       "datetime": "20330611204517",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/botl.c/hilite-text-values-keep-table-spelling/.nethackrc",
       "nethackrc": "OPTIONS=name:Tomoe,role:Samurai,race:human,gender:female,align:lawful,!legacy,!tutorial,!splash_screen,!autopickup,statushilites:4\nOPTIONS=hilite_status:hunger/Hungry/yellow/WEAK/red\nOPTIONS=hilite_status:cap/Burdened/cyan/overloaded/red&bold\nOPTIONS=hilite_status:alignment/Lawful/green\nOPTIONS=hilite_status:title/Hatamoto/blue&underline\nOPTIONS=hilite_status:condition/Blind+Stun/red\n",
       "moves": " #optionsfull\n>>>>>>l\na\nr\u001bj\u001bi\u001bb\u001b\u001b#optionsfull\n>>>>>c\nhunger/SATIATED/green cap/stressed/blue\n#optionsfull\n>>>>>>l\na\n\u001bs"
     }

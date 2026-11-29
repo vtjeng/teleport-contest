@@ -5,6 +5,8 @@
     {
       "seed": 1412811,
       "datetime": "20510506171819",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/sp_lev.c/flip-finalize-entry-blocked/.nethackrc",
       "nethackrc": "OPTIONS=name:FlipLuaFrontier,role:Barbarian,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none\n",
       "moves": ".#wizloaddes\nflip-finalize.lua\n"
     }

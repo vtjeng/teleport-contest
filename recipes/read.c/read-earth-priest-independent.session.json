@@ -4,6 +4,8 @@
     {
       "seed": 9281473,
       "datetime": "20310415141500",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/read.c/read-earth-priest-independent/.nethackrc",
       "nethackrc": "OPTIONS=name:EarthHelper,role:Priest,race:human,gender:female,align:lawful\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=playmode:debug,pettype:none,!autopickup,!debug_mongen\n",
       "moves": " \u0017scroll of earth\nri    "
     }
