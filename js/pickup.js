@@ -3890,54 +3890,59 @@ const TIPCHECK_EMPTY = TIPCHECK_CANNOT + 1;
 // "on the floor" in the target-selection menu.
 const FLOOR_TARGET = Symbol('tipcontainer_floor');
 
-// C ref: pickup.c tipcontainer_gettarget() (3870-3948). Asks the player
+// C ref: pickup.c tipcontainer_gettarget() (3905-4017). Asks the player
 // where to tip the container contents: on the floor (preselected) or into
-// a carried container.
+// a carried container. Pass 0 counts the eligible carried targets; with
+// none, no menu is shown and the contents go on the floor. With
+// `onlyCount`, it returns that count without a menu.
 //
 // Returns { target, cancelled }. target is null for "on the floor" or an
 // object for a carried container; cancelled is true when the user pressed
 // Escape.
-async function tipcontainer_gettarget(box, state) {
-    const items = [];
-
-    // pickup.c:3903-3905. "on the floor", preselected.
-    items.push({
-        selector: '-',
-        label: 'on the floor',
-        value: FLOOR_TARGET,
-        selected: true,
-    });
-
-    // pickup.c:3906. Blank separator.
-    items.push('');
-
-    // pickup.c:3908-3928. Inventory containers, excluding the box itself
-    // and known bags of tricks.
-    let n_conts = 0;
-    let hands_available = true;
-    for (let otmp = state.invent; otmp; otmp = otmp.nobj) {
-        if (otmp === box) continue;
-        if (!isContainer(otmp)) continue;
-        if (otmp.otyp === BAG_OF_TRICKS && otmp.dknown
-            && state.objects[otmp.otyp].oc_name_known) continue;
-        if (!n_conts++) hands_available = await u_handsy(state);
-        const exclude_it = !hands_available
-            || (otmp.olocked && otmp.lknown);
-        if (exclude_it) {
-            // pickup.c:3924-3927. Indented, no selector, unselectable.
-            items.push({
-                label: `    ${donameFresh(otmp, state)}`,
-            });
-        } else {
-            items.push({
-                selector: otmp.invlet,
-                label: donameFresh(otmp, state),
-                value: otmp,
-            });
+async function tipcontainer_gettarget(box, state, onlyCount = false) {
+    let items = [];
+    let count_tiptargets = 0;
+    for (let looppass = 0; looppass < 2; looppass++) {
+        if (looppass === 1) {
+            if (onlyCount) return count_tiptargets;
+            // Nothing but the floor.
+            if (count_tiptargets === 0) return { target: null, cancelled: false };
+            items = [{
+                selector: '-',
+                label: `on the ${surface(state.u.ux, state.u.uy, state)}`,
+                value: FLOOR_TARGET,
+                selected: true,
+            }, ''];
+        }
+        // Inventory containers, excluding the box itself and known bags of
+        // tricks.
+        let n_conts = 0;
+        let hands_available = true;
+        for (let otmp = state.invent; otmp; otmp = otmp.nobj) {
+            if (otmp === box) continue;
+            if (!isContainer(otmp)) continue;
+            if (otmp.otyp === BAG_OF_TRICKS && otmp.dknown
+                && state.objects[otmp.otyp].oc_name_known) continue;
+            if (!n_conts++) hands_available = await u_handsy(state);
+            const exclude_it = !hands_available
+                || (otmp.olocked && otmp.lknown);
+            if (looppass === 0) {
+                if (!exclude_it) count_tiptargets++;
+            } else if (exclude_it) {
+                // Indented, no selector, unselectable.
+                items.push({
+                    label: `    ${donameFresh(otmp, state)}`,
+                });
+            } else {
+                items.push({
+                    selector: otmp.invlet,
+                    label: donameFresh(otmp, state),
+                    value: otmp,
+                });
+            }
         }
     }
 
-    // pickup.c:3930-3933. Present the menu.
     const title =
         `Where to tip the contents of ${donameFresh(box, state)}`;
     const result = await select_menu(state, {
@@ -3952,7 +3957,6 @@ async function tipcontainer_gettarget(box, state) {
         cancelValue: null,
     });
 
-    // pickup.c:3936-3947. Interpret the result.
     if (result === null) {
         return { target: null, cancelled: true };
     }
@@ -4307,8 +4311,14 @@ export async function dotip(state = game) {
                     if (!isContainer(cobj))
                         cobj = nobj;
                     else {
+                        // With no carried target the prompt names the
+                        // surface the contents will land on.
+                        const targets = await tipcontainer_gettarget(
+                            cobj, state, true,
+                        );
                         const qbuf = safe_qbuf(
-                            'There is ', ' here, tip it?', cobj,
+                            'There is ', ` here, tip it${targets
+                                ? '' : ` onto the ${surface(cobj.ox, cobj.oy, state)}`}?`, cobj,
                             (o, s) => donameFresh(o, s), null, 'container',
                             state,
                         );

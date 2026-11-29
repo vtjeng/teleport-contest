@@ -110,7 +110,8 @@ test('dotip with a single container prompts ynq and quit returns ECMD_OK',
 
         // Place a single broken chest under the hero. The witnessed C path
         // has dotip() find one floor container, prompt "There is <name>
-        // here, tip it? [ynq] (q)", and the player answers 'q'.
+        // here, tip it onto the <surface>? [ynq] (q)", and the player
+        // answers 'q'.
         // C ref: pickup.c:3601-3611.
         placeFloorObjects(state, [
             { otyp: CHEST, obroken: 1 },
@@ -124,10 +125,11 @@ test('dotip with a single container prompts ynq and quit returns ECMD_OK',
         const result = await dotip(state);
         assert.equal(result, ECMD_OK,
             'dotip returns ECMD_OK when the player answers q');
-        // The toplines should contain the prompt text.
+        // The toplines should contain the prompt text. The hero carries no
+        // container, so f08b2abe names the surface the contents land on.
         const toplines = state._ttyToplines ?? '';
-        assert.ok(toplines.includes('here, tip it?'),
-            `expected "here, tip it?" in "${toplines}"`);
+        assert.ok(toplines.includes('here, tip it onto the stairs?'),
+            `expected "here, tip it onto the stairs?" in "${toplines}"`);
     });
 
 test('dotip with a single container and answer n offers inventory selection',
