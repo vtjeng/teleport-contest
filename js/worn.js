@@ -195,7 +195,7 @@ import { sync_impossible } from './source_steps.js';
 
 // C ref: worn.c worn[] (14-35): w_mask, the hero slot pointer it names, and
 // w_what, the slot's name in check_wornmask_slots() feedback.
-const WORN_SLOTS = Object.freeze([
+export const WORN_SLOTS = Object.freeze([
     Object.freeze({ mask: W_ARM, field: 'uarm', what: 'suit' }),
     Object.freeze({ mask: W_ARMC, field: 'uarmc', what: 'cloak' }),
     Object.freeze({ mask: W_ARMH, field: 'uarmh', what: 'helmet' }),

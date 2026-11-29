@@ -177,6 +177,9 @@ async function firstPass(input, options, out) {
     return { observations, saves };
 }
 
+// Wall time of every import, for the README's 10-second limit.
+const importTimes = [];
+
 async function checkSave(input, save, observations, options) {
     const segment = input.segments[save.segment];
     const record = JSON.parse(save.text);
@@ -186,7 +189,9 @@ async function checkSave(input, save, observations, options) {
     try {
         const storage = memoryStorage();
         for (const [name, value] of save.files) storage.setItem(name, value);
+        const started = performance.now();
         opened = await importLivesnap(imported, segment.config, { storage });
+        importTimes.push(performance.now() - started);
     } catch (error) {
         return [`${label}: import threw ${error.stack}`];
     }
@@ -337,7 +342,8 @@ async function main() {
         checked += result.checked;
         failed += result.failed;
     }
-    console.log(`${checked - failed}/${checked} boundaries passed`);
+    console.log(`${checked - failed}/${checked} boundaries passed; slowest import `
+        + `${Math.max(0, ...importTimes).toFixed(0)} ms`);
     if (failed) process.exitCode = 1;
 }
 

@@ -905,17 +905,8 @@ function restoreKnowledge(state, k, generated) {
             oc_buy_minseen: bound(rec.buyPriceMinimumSeen, o.oc_buy_minseen),
             oc_buy_maxseen: bound(rec.buyPriceMaximumSeen, o.oc_buy_maxseen) });
     }
-    // o_init.c discover_object(): each class fills its own run of slots,
-    // from svb.bases[class].
-    state.svd.disco.fill(0);
-    for (const name of k.objectDiscoveries) {
-        const i = ix('object', name);
-        let slot = state.svb.bases[state.objects[i].oc_class];
-        while (state.svd.disco[slot]) slot++;
-        state.svd.disco[slot] = i;
-    }
-    for (const [name, known] of Object.entries(k.eggKnowledge))
-        if (known) state.mvitals[unspecies(name)].mvflags |= MV_KNOWS_EGG;
+    discoveries(state, state.svd.disco, k.objectDiscoveries);
+    eggs(state.mvitals, k.eggKnowledge);
     // dungeon.c init_mapseen() makes each record, in its sorted place.
     state.svm.mapseenchn = [];
     for (const m of Object.values(k.levelOverview)) {
@@ -932,6 +923,33 @@ function restoreKnowledge(state, k, generated) {
         for (const room of m.rooms) entry.msrooms[unroom(room.room)] = { seen: room.seen ? 1 : 0, untended: room.untended ? 1 : 0 };
         entry.final_resting_place = linked(m.finalRestingPlaces.map((c) => ({ who: c.who, how: c.deathReason,
             when: c.deathDatetime, frpx: c.position[0], frpy: c.position[1], bonesknown: c.known })));
+    }
+}
+
+// o_init.c discover_object(): each class fills its own run of disco[]
+// slots, from svb.bases[class].
+function discoveries(state, disco, names) {
+    disco.fill(0);
+    for (const name of names) {
+        const i = ix('object', name);
+        let slot = state.svb.bases[state.objects[i].oc_class];
+        while (disco[slot]) slot++;
+        disco[slot] = i;
+    }
+}
+
+function eggs(mvitals, known) {
+    for (const [name, v] of Object.entries(known)) if (v) mvitals[unspecies(name)].mvflags |= MV_KNOWS_EGG;
+}
+
+// MonsterVitality (FIELDS 11.3) into an svm.mvitals[] array.
+function vitality(mvitals, records) {
+    for (const [name, v] of Object.entries(records)) {
+        const mv = mvitals[unspecies(name)];
+        if (!mv) continue;
+        mv.mvflags = (mv.mvflags & ~(G_GENOD | G_EXTINCT)) | (v.genocided ? G_GENOD : 0) | (v.extinct ? G_EXTINCT : 0);
+        Object.assign(mv, { born: v.born, died: v.died, seen_close: v.seenClose ? 1 : 0,
+            photographed: v.photographed ? 1 : 0 });
     }
 }
 
@@ -957,13 +975,7 @@ function restoreProgress(state, p) {
     }
     state.artidisco.fill(0);
     p.artifactDiscoveryOrder.forEach((name, i) => { state.artidisco[i] = ix('artifact', name); });
-    for (const [name, v] of Object.entries(p.monsterVitality)) {
-        const mv = state.mvitals[unspecies(name)];
-        if (!mv) continue;
-        mv.mvflags = (mv.mvflags & ~(G_GENOD | G_EXTINCT)) | (v.genocided ? G_GENOD : 0) | (v.extinct ? G_EXTINCT : 0);
-        Object.assign(mv, { born: v.born, died: v.died, seen_close: v.seenClose ? 1 : 0,
-            photographed: v.photographed ? 1 : 0 });
-    }
+    vitality(state.mvitals, p.monsterVitality);
     if (p.remainingOracles.length) {
         const offsets = new Map([...X.oracleKeys()].map(([off, k]) => [k, off]));
         state.svo ??= {};
@@ -1288,10 +1300,11 @@ export async function import_livesnap(record, state = game) {
     if (global.scriptState.data.questTextLoaded) state.questlua = ['law', 'neutral', 'chaos'];
     const cb = global.scriptState.data.callbacks;
     if (cb.commandBefore.length || cb.endTurn.length) {
-        state.tutorialCallbacks = { cmd_before: cb.commandBefore.length ? 'tutorial_cmd_before' : null,
-            end_turn: cb.endTurn.length ? 'tutorial_turn' : null };
+        // js/nhlua.js tutorial_enter().
+        state.tutorialCallbacks = { cmd_before: cb.commandBefore.length > 0, end_turn: cb.endTurn.length > 0 };
     }
     if (global.tutorial.hungerWarningCompleted) state.tutorial_events = { ...state.tutorial_events, hunger: false };
+    if (global.tutorial.suspension) restoreSuspension(r, global.tutorial.suspension, global.player);
     const go = global.ordering;
     state.gm.migrating_mons = r.chain(go.migratingMonsters, 'nmon', (m) => r.mon(m));
     state.gm.migrating_objs = r.chain(go.migratingObjects, 'nobj');
@@ -1333,6 +1346,24 @@ export async function import_livesnap(record, state = game) {
     rngStream(state.coreCtx, rng.core);
     rngStream(state.displayCtx, rng.display);
     return true;
+}
+
+// TutorialSuspension (FIELDS 11.6): what js/nhlua.js nhl_gamestate() put
+// aside. The suspended hero is read by restoreHero() into a view of the
+// game whose u, spells and slots are its own, so the live ones stay.
+function restoreSuspension(r, susp, player) {
+    const state = r.state;
+    const view = Object.create(state, { u: { value: structuredClone(state.u), writable: true },
+        svs: { value: { spl_book: structuredClone(state.svs.spl_book) } },
+        youmonst: { value: {} }, flags: { value: { ...state.flags } } });
+    restoreHero(Object.create(r, { state: { value: view } }), susp.hero, player);
+    Object.assign(state, { gmst_stored: true, gmst_moves: num(susp.moves), gmst_ubak: view.u,
+        gmst_invent: view.invent, gmst_spl_book: view.svs.spl_book,
+        gmst_disco: [...state.svd.disco], gmst_mvitals: structuredClone(state.mvitals) });
+    discoveries(state, state.gmst_disco, susp.objectDiscoveries);
+    for (const mv of state.gmst_mvitals) mv.mvflags &= ~MV_KNOWS_EGG;
+    eggs(state.gmst_mvitals, susp.eggKnowledge);
+    vitality(state.gmst_mvitals, susp.monsterVitality);
 }
 
 // derivations.json after the tables: class and template aliases are set as

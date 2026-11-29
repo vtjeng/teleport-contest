@@ -54,6 +54,7 @@ import {
     THRONE, TIMER_LEVEL, TOPLINE_EMPTY, TOPLINE_NEED_MORE, TREE, VISITED,
 } from './const.js';
 import { SADDLE, SPBOOK_CLASS, WAND_CLASS } from './objects.js';
+import { WORN_SLOTS } from './worn.js';
 import {
     S_altar, S_arrow_trap, S_digbeam, S_expl_tl, S_grave, S_ndoor, S_sw_tl, S_vbeam,
     S_vwall,
@@ -864,9 +865,33 @@ function scriptState(w) {
 function tutorialState(w) {
     return {
         hungerWarningCompleted: Boolean(w.state.tutorial_events && !w.state.tutorial_events.hunger),
-        // The suspended real-game hero (gmst_ubak, gmst_invent) is not
-        // exported yet; a game inside the tutorial exports without it.
-        suspension: null,
+        suspension: w.state.gmst_stored ? tutorialSuspension(w) : null,
+    };
+}
+
+// TutorialSuspension (FIELDS 11.6): the real game js/nhlua.js
+// nhl_gamestate() put aside on entering the tutorial: gmst_moves, the hero
+// gmst_ubak with the inventory gmst_invent (each object keeping its worn
+// mask, from which the equipment slots come, since setnotworn() cleared
+// them) and spells gmst_spl_book, and the discoveries gmst_disco and counts
+// gmst_mvitals. The hero record is written from a view of the game with
+// those in place of the live ones, and FIELDS 11.6's neutral values for
+// what nh.gamestate() does not keep.
+function tutorialSuspension(w) {
+    const s = w.state;
+    const view = { ...s, u: s.gmst_ubak, invent: s.gmst_invent, unweapon: false,
+        svs: { ...s.svs, spl_book: s.gmst_spl_book }, context: { ...s.context, travel: 0 },
+        youmonst: { ...s.youmonst, m_ap_type: 0 }, uball: null, uchain: null };
+    for (const [, g] of EQUIPMENT) view[g] = null;
+    for (const obj of chain(s.gmst_invent, 'nobj')) {
+        for (const slot of WORN_SLOTS) if (obj.owornmask & slot.mask) view[slot.field] = obj;
+    }
+    return {
+        moves: int64(s.gmst_moves),
+        hero: heroRecord(Object.create(w, { state: { value: view } })),
+        objectDiscoveries: s.gmst_disco.filter(Boolean).map((i) => key('object', i)),
+        monsterVitality: vitality(s, s.gmst_mvitals),
+        eggKnowledge: eggs(s, s.gmst_mvitals),
     };
 }
 
@@ -1090,9 +1115,7 @@ export function knowledgeState(w) {
             buyPriceMinimumSeen: buyMin, buyPriceMaximumSeen: buyMax,
         };
     }
-    const eggKnowledge = {};
-    for (const i of keyed('monster', state.mons))
-        if (state.mvitals[i]?.mvflags & MV_KNOWS_EGG) eggKnowledge[key('monster', i)] = true;
+    const eggKnowledge = eggs(state, state.mvitals);
     const levelOverview = {};
     for (const m of state.svm?.mapseenchn ?? []) {
         const memory = levelMemory(state, m);
@@ -1136,6 +1159,24 @@ function oracleKeys() {
         [off, i ? `oracle ${i}` : 'scornful oracle']));
 }
 
+// MonsterVitality (FIELDS 11.3) and egg knowledge (FIELDS 11.2) of an
+// svm.mvitals[] array.
+function vitality(state, mvitals) {
+    return Object.fromEntries(keyed('monster', state.mons).map((i) => {
+        const mv = mvitals[i] ?? {};
+        return [key('monster', i), {
+            genocided: Boolean(mv.mvflags & G_GENOD), extinct: Boolean(mv.mvflags & G_EXTINCT),
+            born: mv.born ?? 0, died: mv.died ?? 0,
+            seenClose: Boolean(mv.seen_close), photographed: Boolean(mv.photographed),
+        }];
+    }));
+}
+
+function eggs(state, mvitals) {
+    return Object.fromEntries(keyed('monster', state.mons)
+        .filter((i) => mvitals[i]?.mvflags & MV_KNOWS_EGG).map((i) => [key('monster', i), true]));
+}
+
 // ProgressState (FIELDS 11.3).
 export function progressState(w) {
     const state = w.state;
@@ -1150,15 +1191,7 @@ export function progressState(w) {
     // artiexist[] entry for them yet (js/extension_api.js), so all are false.
     for (const id of state.extensionRuntime?.types?.artifacts.keys() ?? [])
         artifacts[`mod:${id}`] = bools(undefined, ARTIFACT_ROWS);
-    const monsterVitality = {};
-    for (const i of keyed('monster', state.mons)) {
-        const mv = state.mvitals[i] ?? {};                // svm.mvitals[]
-        monsterVitality[key('monster', i)] = {
-            genocided: Boolean(mv.mvflags & G_GENOD), extinct: Boolean(mv.mvflags & G_EXTINCT),
-            born: mv.born ?? 0, died: mv.died ?? 0,
-            seenClose: Boolean(mv.seen_close), photographed: Boolean(mv.photographed),
-        };
-    }
+    const monsterVitality = vitality(state, state.mvitals);
     // svk.killer: the head is the immediate killer, `next` the delayed
     // ones, newest first (end.c delayed_killer()).
     const head = state.killer;
@@ -2476,62 +2509,12 @@ export function exportLivesnap(state, launch, counters) {
     };
 }
 
-// ── Import design (not built yet) ──
+// ── Import ──
 //
-// importLivesnap(record, config, context) will be the inverse of the export
-// above, in four stages, none of which draws a random number (FIELDS 0: the
-// import observation has `rng: []`).
-//
-// 1. Refuse. Compare record.config with `config` (seed, datetime, tzOffset,
-//    nethackrc, unix_username, configfile_path; module ids, order and bytes)
-//    and throw before any game owns input. Validate the record as
-//    scripts/livesnap-schema.mjs does, plus the authority.json invariants
-//    (each entity once in its ordering, inventories agreeing with placement).
-//
-// 2. Rebuild a fresh `state` (js/gstate.js resetGame()), then the options
-//    a game cannot change from config.nethackrc (legacy, pettype). Load the
-//    record's modules with js/extensions.js, in this order:
-//    check_saved_modules(record.config.jsModules, listing),
-//    load_enabled_extensions(state, savedIds), build_extension_types(state),
-//    restore_extension_state(state, moduleState) and, once the game below
-//    is rebuilt, restore_extension_reflections(state). Then rebuild every
-//    field from its record, inverting each mapping above:
-//      - global: u (heroRecord), flags/iflags/a11y (FLAG_BOOLEANS and the
-//        enum tables, read backwards), context (commandContext), the tty
-//        message window ring, gt.toplines and the statics FIELDS 12 names,
-//        the three ISAAC64 contexts (BigInt words from u64hex), objects[]
-//        and obj_descr overlays, fruit chain, mvitals, artifacts, quest,
-//        oracles, killers, dungeons, branches, sp_levchn, level_info and
-//        mapseen;
-//      - entities: allocate one struct per object and monster id first,
-//        then link them (nobj/nmon chains from the ordering arrays, cobj
-//        from Object.contents, minvent from Monster.inventory, ocontainer,
-//        ocarry, mextra arms), resolving every { $ref } through the id
-//        tables; timers and light sources last, since they point at
-//        objects and monsters;
-//      - levels: the current level part becomes state.level (rm cells from
-//        the map columns, rooms, doors, traps, engravings, stairs, regions,
-//        worms, bubbles, map descriptions); every other level part becomes a
-//        state._savedLevels[ledger] snapshot in the form js/save.js
-//        savelev() writes, with its turn stamps made relative to
-//        lastActiveMove again, so js/restore.js getlev() can load it later.
-//
-// 3. Run phase2/state/derivations.json in its `order`: ruleset tables
-//    (role_init(), which makes Light a clerical spell for a Priest),
-//    semantic projections (counts, Monk armour penalty), id registries,
-//    ownership back-links, chain links, object classes and monster
-//    templates (obj.oclass, mon.data), occupancy indexes (level.objects[][],
-//    level.monsters[][], worm tails, the mounted steed left out), room
-//    links, timer/light targets, named level anchors, then vision
-//    (vision_reset(), vision_recalc()) and the display: docrt(), then the
-//    presentation part's drawnGlyphs into gg.gbuf, the message window
-//    (currentMessages, toplin) and statusTimeShown.
-//
-// 4. Re-enter the command loop at a fresh rhack(0): the undo work on branch
-//    p2-undo is building that entry point in js/allmain.js (the boundary an
-//    undo restores to). The adapter then answers with the observation of
-//    that boundary (phase 'command', the exporting game's screen), and the
-//    next step() is read by parse() as the first key of a new command.
+// js/livesnap_import.js import_livesnap() is the inverse of the export
+// above; phase2-adapter.mjs importLivesnap() refuses a record whose config
+// differs from the launch's, and enters the command loop at the restored
+// boundary as an undo does (js/allmain.js moveloop_resume_command()).
 
 // The tables above, for the importer (js/livesnap_import.js), which reads
 // each of them backwards.
