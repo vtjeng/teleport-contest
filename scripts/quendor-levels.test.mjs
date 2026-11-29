@@ -343,6 +343,19 @@ test('white house: the ajar window opens with its own words', () => play('white-
     assert.deepEqual(g.game.level.mapDescriptions['52,10'], { text: 'an open window' });
 }));
 
+// API.md, door_message: a ray's door line (zap.c zap_over_floor) is
+// asked of the hook, and white_house.mjs onDoorMessage rewords it.
+test('white house: a fire ray burns the ajar window in its own words', () => play('white-house', async (g) => {
+    await g.place(54, 10);
+    // The wish gives a wand as item e; zap it west at the window (52, 10).
+    await g.keys('\x17wand of fire\r');
+    await g.settle();
+    g.messages();
+    await g.keys('zeh');
+    await g.settle();
+    assert.match(g.messages(), /The window is consumed in flames!/);
+}));
+
 test('white house: the mailbox is a fixture', () => play('white-house', async (g) => {
     await g.place(16, 9);
     await g.keys(',');
