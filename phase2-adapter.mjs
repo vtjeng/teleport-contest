@@ -216,6 +216,10 @@ class Phase2Session {
     // here for local diagnosis.
     segmentError = null;
 
+    // The session's js/undo.js UndoHistory, for local diagnosis and the
+    // undo checks (scripts/undo-exactness.mjs); the judge never reads it.
+    get history() { return this.#history; }
+
     constructor(config, storage) {
         this.#history = new UndoHistory(config.historyLimit ?? 100);
         this.#display = new GameDisplay(null);

@@ -1,6 +1,6 @@
 // An exact fingerprint of the game state, for checking undo
 // (scripts/undo-exactness.mjs). It is independent of
-// scripts/game-snapshot.mjs on purpose: it has its own roots and its own
+// js/undo.js on purpose: it has its own roots and its own
 // exclusions, records what the snapshot leaves out (non-enumerable
 // properties, accessors, property attributes, prototypes, key order, which
 // objects are the same object), and refuses what it cannot read.

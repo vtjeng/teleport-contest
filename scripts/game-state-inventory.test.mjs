@@ -1,6 +1,6 @@
 // Every module-level mutable binding in js/ must be classified in
 // scripts/game-state-inventory.mjs REGISTRY, so that undo
-// (scripts/game-snapshot.mjs) and session start and close know about it.
+// (js/undo.js) and session start and close know about it.
 
 import assert from 'node:assert/strict';
 import test from 'node:test';

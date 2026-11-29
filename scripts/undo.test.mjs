@@ -1,0 +1,422 @@
+// The rules of phase2/UNDO.md, played through phase2-adapter.mjs with the
+// keys a player types. scripts/undo-exactness.mjs checks the restored state
+// object by object on recorded sessions; these check each rule's behavior.
+//
+// Every game is the same wizard-mode Valkyrie (seed 7, a fixed date), so
+// the moves and messages below are this game's: 's' searches and takes a
+// turn, 'j' and 'k' and 'h' move or bump, '^R' redraws.
+
+import assert from 'node:assert/strict';
+import test from 'node:test';
+
+import { createSession } from '../phase2-adapter.mjs';
+import { game } from '../js/gstate.js';
+import { differs, fingerprint } from './undo-exactness.mjs';
+
+const CTRL_Z = '\x1a';
+const CTRL_Y = '\x19';
+const ESC = '\x1b';
+const SUSPEND = 'Suspend command not available.';
+
+// Every character choice is set, so there are no selection prompts: the
+// first observation is the opening story's --More--, and the space that
+// start() types reaches the first command boundary, history's first point.
+// Wizard mode (playmode:debug) gives a known inventory and the full options
+// menu with no extra prompts.
+const NETHACKRC = 'OPTIONS=name:Explorer,role:Valkyrie,race:human,'
+    + 'gender:female,align:neutral\n'
+    + 'OPTIONS=playmode:debug,!tutorial,!autopickup\n';
+
+class Game {
+    static async start({ rc = '', historyLimit } = {}) {
+        const g = new Game();
+        const config = { seed: 7, datetime: '20260115120000', tzOffset: 0, nethackrc: NETHACKRC + rc };
+        if (historyLimit !== undefined) config.historyLimit = historyLimit;
+        const { session } = await createSession(config);
+        g.session = session;
+        await g.type(' ');
+        assert.equal(g.last.phase, 'command');
+        return g;
+    }
+
+    // Type each character of `keys` as one key; returns the last
+    // observation. `all` collects every observation.
+    async type(keys) {
+        for (const key of keys) {
+            this.last = await this.session.step(key);
+            this.all.push(this.last);
+        }
+        return this.last;
+    }
+
+    all = [];
+
+    get top() { return row(this.last, 0); }
+
+    // The whole screen's text.
+    get text() { return this.last.screen.cells.map((r) => r.map((c) => c.ch).join('')).join('\n'); }
+
+    // Turn a boolean option or pick a compound option's value in the full
+    // options menu (m O): page forward to the option's row and select it;
+    // `value` is the letter to pick in a compound option's submenu.
+    async setOption(name, value = null) {
+        await this.type('mO');
+        for (let page = 0; page < 10; page++) {
+            const line = this.last.screen.cells.map((r) => r.map((c) => c.ch).join(''))
+                .find((text) => new RegExp(`^ ([a-zA-Z]) - ${name} `).test(text));
+            if (line) {
+                await this.type(`${line[1]}\n`);
+                if (value) await this.type(value);
+                return this.last;
+            }
+            await this.type('>');
+        }
+        throw new Error(`no ${name} row in the options menu`);
+    }
+
+    close() { return this.session.close(); }
+}
+
+function row(observation, r) {
+    return observation.screen.cells[r].map((c) => c.ch).join('').trimEnd();
+}
+
+// A travel shows the point it reached exactly as that point was first
+// shown, and runs no gameplay.
+function assertShows(observation, point) {
+    assert.equal(observation.phase, 'command');
+    assert.equal(observation.turn, point.turn);
+    assert.deepEqual(observation.screen, point.screen);
+    assert.deepEqual(observation.rng, []);
+    assert.deepEqual(observation.animationFrames, []);
+}
+
+test('A B C D E F, then #undo 5, then B C G plays as A B C G', async () => {
+    // phase2/README.md's example. Six moves of different kinds: a search, a
+    // step, a counted search (two keys, one move), a step, a redraw, and an
+    // inventory menu dismissed with Escape (two keys, one move); G is a
+    // seventh kind, a step west.
+    const [A, B, C, D, E, F, G] = ['s', 'j', '2s', 'k', '\x12', `i${ESC}`, 'h'];
+    const reference = await Game.start();
+    await reference.type(A);
+    const afterA = reference.last;
+    const tail = [];
+    for (const move of [B, C, G]) {
+        await reference.type(move);
+        tail.push(reference.last);
+    }
+    const referenceState = fingerprint();
+    await reference.close();
+
+    const branch = await Game.start();
+    await branch.type(A + B + C + D + E + F);
+    assertShows(await branch.type('#undo 5\n'), afterA);
+    const replayed = [];
+    for (const move of [B, C, G]) {
+        await branch.type(move);
+        replayed.push(branch.last);
+    }
+    // Same screens and PRNG calls, and the same state but for the undo
+    // conduct: B discarded the waiting moves, so it counts once.
+    assert.deepEqual(replayed, tail);
+    assert.equal(game.u.uconduct.reserved1, 1);
+    assert.equal(differs(fingerprint(0), referenceState), null);
+    await branch.close();
+});
+
+test('a counted ^Z undoes that many moves, and its keys leave nothing behind', async () => {
+    const g = await Game.start();
+    const start = g.last;
+    // Four moves; undoing three leaves the first.
+    await g.type('s');
+    const afterS = g.last;
+    await g.type('jkh');
+    const tip = g.last;
+    assertShows(await g.type(`3${CTRL_Z}`), afterS);
+    // Leading zeros are allowed: 03 is three.
+    await g.type('#redo 3\n');
+    assertShows(g.last, tip);
+    assertShows(await g.type(`03${CTRL_Z}`), afterS);
+    // 12 is more than the two moves behind this point: undo goes as far as it
+    // can, and the count's "Count: 12" echo is gone with it.
+    assertShows(await g.type(`12${CTRL_Z}`), start);
+    // ...and so is the count itself: the next 's' searches once, as the
+    // first 's' did, not twelve times.
+    await g.type('s');
+    assert.equal(g.last.turn, afterS.turn);
+    assert.deepEqual(g.last.screen, afterS.screen);
+    // At the first point there is nothing to undo: the screen stays.
+    await g.type(CTRL_Z);
+    assertShows(await g.type(CTRL_Z), start);
+    await g.close();
+});
+
+test('an all-zero count, or one edited with Backspace, sends ^Z to the game', async () => {
+    const g = await Game.start();
+    await g.type('s');
+    const beforeZero = g.last;
+    // 0^Z is NetHack's suspend command, and a move of its own...
+    assert.equal((await g.type(`0${CTRL_Z}`)).phase, 'command');
+    assert.equal(g.top, SUSPEND);
+    // ...which a bare ^Z takes back.
+    assertShows(await g.type(CTRL_Z), beforeZero);
+    // 5, Backspace: the count is no longer raw digits.
+    await g.type(`5\b${CTRL_Z}`);
+    assert.equal(g.top, SUSPEND);
+    await g.close();
+});
+
+test('with number_pad on, the count follows n; with number_pad:-1, ^Y undoes', async () => {
+    const g = await Game.start({ rc: 'OPTIONS=number_pad:1\n' });
+    await g.type('s');
+    const afterOne = g.last;
+    await g.type('ss');
+    const afterThree = g.last;
+    assertShows(await g.type(`n2${CTRL_Z}`), afterOne);
+    await g.type('#redo 2\n');
+    // A bare n^Z undoes one move; n0^Z is the suspend command.
+    await g.type(`n${CTRL_Z}`);
+    assert.equal(g.last.turn, afterThree.turn - 1);
+    await g.type(`n0${CTRL_Z}`);
+    assert.equal(g.top, SUSPEND);
+    // A digit is a movement command here (2 is south), so 2 then ^Z is a
+    // move followed by a bare undo of it.
+    const beforeStep = await g.type(CTRL_Z);
+    await g.type('2');
+    assertShows(await g.type(CTRL_Z), beforeStep);
+    await g.close();
+
+    const swapped = await Game.start({ rc: 'OPTIONS=number_pad:-1\n' });
+    await swapped.type('s');
+    const first = swapped.last;
+    await swapped.type('ss');
+    assert.equal((await swapped.type(CTRL_Y)).turn, first.turn + 1);
+    // Digits are counts again with the number pad off: 1^Y.
+    assertShows(await swapped.type(`1${CTRL_Y}`), first);
+    await swapped.close();
+});
+
+test('^Z in a prompt or after a prefix is that reader\'s key', async () => {
+    const g = await Game.start();
+    await g.type('s');
+    const beforeF = g.last;
+    await g.type(`F${CTRL_Z}`);
+    assert.equal(g.top, "The 'F' prefix should be followed by a movement command.");
+    // F ^Z was one move.
+    assertShows(await g.type(CTRL_Z), beforeF);
+    await g.close();
+});
+
+test('#undo and #redo are never autocompleted, and malformed counts are unknown commands', async () => {
+    const g = await Game.start();
+    // #u still completes to #untrap...
+    await g.type('#u');
+    assert.equal(g.top, '# untrap');
+    // (the first Escape erases the line, the second cancels the prompt)
+    await g.type(ESC + ESC);
+    // ...and #r stays ambiguous between #ride and #rub.
+    await g.type('#r\n');
+    assert.equal(g.top, '#r: unknown extended command.');
+    const beforeUnknown = g.last;
+    for (const line of ['undo 0', 'undo x', 'redo 0']) {
+        await g.type(`#${line}\n`);
+        assert.equal(g.top, `#${line}: unknown extended command.`);
+        // That line was a move: a bare ^Z takes it back.
+        assertShows(await g.type(CTRL_Z), beforeUnknown);
+    }
+    // Repeated spaces collapse to the one the count needs.
+    await g.type('s');
+    await g.type('#undo   1\n');
+    assertShows(g.last, beforeUnknown);
+    await g.close();
+});
+
+test('#redo replays undone moves until a new move discards them', async () => {
+    const g = await Game.start();
+    await g.type('s');
+    await g.type('j');
+    const afterJ = g.last;
+    await g.type(CTRL_Z);
+    assertShows(await g.type('#redo\n'), afterJ);
+    // Nothing left to redo: the screen is the one before '#'.
+    assertShows(await g.type('#redo\n'), afterJ);
+    await g.type(CTRL_Z);
+    await g.type('k');
+    const afterK = g.last;
+    assertShows(await g.type('#redo 9\n'), afterK);
+    await g.close();
+});
+
+test('cancelling the # prompt with no move to redo keeps the screen and joins the previous move', async () => {
+    const g = await Game.start();
+    // A cancel at the first point makes the screen after it the start.
+    await g.type(`#${ESC}`);
+    const startAfterCancel = g.last;
+    await g.type('s');
+    assertShows(await g.type(CTRL_Z), startAfterCancel);
+    await g.type('s');
+    const afterS = g.last;
+    // A move that leaves a message on the top line, so that the cancel,
+    // which clears it, changes the screen.
+    await g.type(`F${CTRL_Z}`);
+    assert.notEqual(g.top, '');
+    // Text typed, then Escape: the first Escape only erases the text...
+    assert.equal((await g.type(`#x${ESC}`)).phase, 'prompt');
+    // ...the second cancels, and Enter on an empty line cancels too.
+    await g.type(ESC);
+    await g.type('#\n');
+    const afterCancel = g.last;
+    assert.equal(afterCancel.phase, 'command');
+    assert.equal(g.top, '');
+    // The cancels are part of the F ^Z move: undo goes to before it, and
+    // redo ends on the screen the cancels left.
+    assertShows(await g.type(CTRL_Z), afterS);
+    assertShows(await g.type('#redo\n'), afterCancel);
+    await g.close();
+});
+
+test('cancelling the # prompt with moves to redo returns to the screen before # and keeps them', async () => {
+    const g = await Game.start();
+    await g.type('sj');
+    const afterJ = g.last;
+    const afterS = await g.type(CTRL_Z);
+    assertShows(await g.type(`#${ESC}`), afterS);
+    assertShows(await g.type('#\n'), afterS);
+    // #? shows the command list; Escape there re-prompts, and Escape on the
+    // re-prompt cancels.
+    await g.type('#?\n');
+    await g.type(ESC);
+    assertShows(await g.type(ESC), afterS);
+    // None of these was a move, so the undone move is still waiting, and the
+    // undo conduct is untouched.
+    assertShows(await g.type('#redo\n'), afterJ);
+    assert.equal(game.u.uconduct.reserved1, 0);
+    await g.close();
+});
+
+test('with !undo, ^Z suspends and bare #undo and #redo change nothing', async () => {
+    const g = await Game.start({ rc: 'OPTIONS=!undo\n' });
+    await g.type('s');
+    await g.type(CTRL_Z);
+    assert.equal(g.top, SUSPEND);
+    // The suspend message is not repeated when ^Z is typed again at once.
+    await g.type(CTRL_Z);
+    const beforeHash = g.last;
+    assert.equal(g.top, '');
+    for (const line of ['undo', 'redo']) assertShows(await g.type(`#${line}\n`), beforeHash);
+    // Counts are recognized only while undo is on.
+    await g.type('#undo 2\n');
+    assert.equal(g.top, '#undo 2: unknown extended command.');
+    await g.close();
+});
+
+test('changing the undo option is a move, and history covers the moves made while it was off', async () => {
+    const g = await Game.start();
+    await g.type('s');
+    await g.setOption('undo');
+    assert.equal(g.top, "'undo' option toggled off.");
+    await g.type('j');
+    const madeWhileOff = g.last;
+    await g.type(CTRL_Z);
+    assert.equal(g.top, SUSPEND);
+    const suspended = g.last;
+    await g.setOption('undo');
+    assert.equal(g.top, "'undo' option toggled on.");
+    // The first ^Z takes back turning it on, which leaves undo off...
+    assertShows(await g.type(CTRL_Z), suspended);
+    assert.equal(game.iflags.undo, false);
+    // ...so turn it on again, a new move; 2^Z then takes back that and the
+    // suspend, and reaches the move made while undo was off.
+    await g.setOption('undo');
+    assertShows(await g.type(`2${CTRL_Z}`), madeWhileOff);
+    await g.close();
+});
+
+test('a restore across a number_pad change reads the next key with the restored setting', async () => {
+    // Reference: number_pad off throughout, so "2s" is a count of two
+    // searches.
+    const reference = await Game.start();
+    await reference.type('s');
+    await reference.type('2s');
+    const counted = reference.last;
+    await reference.close();
+
+    const g = await Game.start();
+    await g.type('s');
+    // number_pad's submenu: b is "1 (on)".
+    await g.setOption('number_pad', 'b');
+    assert.equal(game.iflags.num_pad, true);
+    await g.type('s');
+    // Undo the search and the option change; with number_pad on, the count
+    // follows n.
+    await g.type(`n2${CTRL_Z}`);
+    assert.equal(game.iflags.num_pad, false);
+    await g.type('2s');
+    assert.equal(g.last.turn, counted.turn);
+    assert.deepEqual(g.last.screen, counted.screen);
+    assert.deepEqual(g.last.rng, counted.rng);
+    await g.close();
+});
+
+test('the undo conduct counts moves that discard undone moves, and follows undo and redo', async () => {
+    const g = await Game.start();
+    await g.type('sj');
+    await g.type(CTRL_Z);
+    assert.equal(game.u.uconduct.reserved1, 0);
+    // k discards the undone j: the conduct counts it before k is played.
+    await g.type('k');
+    assert.equal(game.u.uconduct.reserved1, 1);
+    await g.type('#conduct\n');
+    assert.match(g.text, / You have used undo once\./);
+    await g.type(ESC);
+    // Undoing k takes the count back down; redo replays k with its mark.
+    await g.type(`2${CTRL_Z}`);
+    assert.equal(game.u.uconduct.reserved1, 0);
+    await g.type('#redo 2\n');
+    assert.equal(game.u.uconduct.reserved1, 1);
+    // Resuming after another undo counts again.
+    await g.type(CTRL_Z);
+    await g.type('h');
+    assert.equal(game.u.uconduct.reserved1, 2);
+    await g.type('#conduct\n');
+    assert.match(g.text, / You have used undo twice\./);
+    await g.type(ESC);
+    // The end-of-game disclosure says it in the past tense. #quit, y to
+    // confirm, n to "Dump core?" (wizard mode), n to possessions and
+    // attributes, y to conduct.
+    await g.type('#quit\nynnny');
+    assert.match(g.text, / You used undo twice\./);
+    await g.close();
+});
+
+test('historyLimit keeps exactly that many moves behind the current point', async () => {
+    for (const [limit, moves] of [
+        // The smallest window: one move is kept.
+        [1, 3],
+        // The largest: 250 moves, played with a few to spare.
+        [250, 253],
+        // The default when config.historyLimit is omitted.
+        [undefined, 103],
+    ]) {
+        const g = await Game.start({ historyLimit: limit });
+        const points = [g.last];
+        for (let i = 0; i < moves; i++) points.push(await g.type('s'));
+        const kept = limit ?? 100;
+        assertShows(await g.type(`999${CTRL_Z}`), points[moves - kept]);
+        await g.close();
+    }
+});
+
+test('a finished game reads no more keys, undo included', async () => {
+    const g = await Game.start();
+    await g.type('s');
+    // #quit, y, then Escape to "Dump core?", every disclosure and the
+    // farewell, until the game ends (at most 20 keys).
+    await g.type('#quit\ny');
+    for (let i = 0; i < 20 && g.last.phase !== 'terminal'; i++) await g.type(ESC);
+    assert.equal(g.last.phase, 'terminal');
+    const end = g.last;
+    const after = await g.type(CTRL_Z);
+    assert.deepEqual(after, { ...end, rng: [], animationFrames: [] });
+    await g.close();
+});
