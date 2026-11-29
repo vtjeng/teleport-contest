@@ -20,13 +20,15 @@ import { HOST_FIELDS as UNDO_HOST_FIELDS } from '../js/undo.js';
 // that outlive a command, shk.c pickmovetime and empty_shops, spell.c
 // save_tport, selvar.c selection_flood_check_func and cmd.c's saved mouse
 // buttons, moved onto `game` on 29 November 2026 so that undo restores them);
-// 25 session = 13 transient C statics plus 12 host diagnostics and RNG-log
-// plumbing; 15 constant = lazily built tables, dead autotranslated globals,
-// js/undo.js's two shape caches and the five tables of shared frozen display
-// values (remembered glyphs, gbuf presentations, status owners, styles and
-// cells) that keep a redraw from making new objects. Measured 29 November
-// 2026.
-const EXPECTED = { game: 5, session: 25, constant: 15 };
+// 27 session = 13 transient C statics, 12 host diagnostics and RNG-log
+// plumbing, and the Livesnap importer's key index and transient default
+// expander table; 22 constant = lazily built tables, dead autotranslated
+// globals, js/undo.js's two shape caches, the five tables of shared frozen
+// display values (remembered glyphs, gbuf presentations, status owners,
+// styles and cells) that keep a redraw from making new objects, the four
+// Livesnap registry tables read from the kit's JSON, and the importer's
+// glyph, terrain and command tables. Measured 29 November 2026.
+const EXPECTED = { game: 5, session: 27, constant: 22 };
 
 const FOUND = scanModuleState();
 

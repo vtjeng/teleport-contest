@@ -805,7 +805,7 @@ function restoreHistory(state, h) {
     if (h.pendingMessage) state._ttyToplinesMove = h.pendingMessage.move == null ? null : num(h.pendingMessage.move);
     state._ttyPreviousMessage = h.repeatSuppressionMessage;
     state.iflags.last_msg = at(X.MESSAGE_KIND, h.lastMessageKind);
-    state.gl.last_hider = idNumber(h.lastHidingMonster);
+    state.gv.last_hider = idNumber(h.lastHidingMonster);
     if (h.whatDoesIntroShown) state._dowhatdoesAsked = true;
     if (h.versionInformationInitialized) state.gl.lua_ver = LUA_VERSION;
     state.gs.simple_options_help = h.simpleOptionsHelpEnabled;
@@ -1098,9 +1098,13 @@ function buildLevel(r, doc, current) {
         const offset = actual.length - actual.replace(/^ +/u, '').length;
         const eng = { engr_x: g.position[0], engr_y: g.position[1],
             engr_txt: [g.actualText, g.rememberedText, g.pristineText], engr_time: num(g.completionMove),
-            engr_type: X.ENGRAVING_TYPES.indexOf(g.type), engr_szeach: 0, engr_alloc: 0,
+            engr_type: X.ENGRAVING_TYPES.indexOf(g.type),
             guardobjects: g.guardsObjects, nowipeout: g.wipeproof, eread: g.read, erevealed: g.revealed };
         if (offset) eng.actual_text_offset = offset;
+        // engrave.c make_engr_at()'s allocation, which #stats reports: three
+        // texts the size of the longer one.
+        eng.engr_szeach = Math.max(...eng.engr_txt.map((t) => new TextEncoder().encode(t).length)) + 1;
+        eng.engr_alloc = eng.engr_szeach * 3;
         return eng;
     }), 'nxt_engr');
     const stairs = linked(o.stairs.map((id) => {
@@ -1258,6 +1262,9 @@ export async function import_livesnap(record, state = game) {
     // allmain.c moveloop() ran it once, before the boundary.
     rcfile_only_this_option(state);
     restoreFlags(state, global.gameplayFlags, global.player);
+    // The `undo` option (FIELDS 0 settings), which phase2/README.md says an
+    // import carries over.
+    state.iflags.undo = record.settings.historyEnabled;
     state.pl_character = global.player.characterCode;
     state.catname = global.player.catName;
     state.dogname = global.player.dogName;

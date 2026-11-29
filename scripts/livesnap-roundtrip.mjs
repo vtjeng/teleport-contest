@@ -28,7 +28,7 @@
 //
 // --kit checks the two games of phase2/example/session.json the same way,
 // at the boundary where each kit save was made, continuing with the keys the
-// example continues that save with.
+// example continues that save with; with --every, at those boundaries too.
 //
 // --example imports the two saves of phase2/example/session.json
 // (segments[1] and [3]) after playing the games before them, continues them
@@ -55,7 +55,10 @@ function parseArgs(argv) {
     for (const arg of argv) {
         const m = /^--(\w+)(?:=(.*))?$/.exec(arg);
         if (!m) options.targets.push(arg);
-        else if (m[1] === 'keys' || m[1] === 'every' || m[1] === 'paths') options[m[1]] = Number(m[2]);
+        else if (m[1] === 'keys' || m[1] === 'every' || m[1] === 'paths') {
+            options[m[1]] = Number(m[2]);
+            if (m[1] === 'every') options.everyGiven = true;
+        }
         else if (m[1] in options) options[m[1]] = true;
         else throw new Error(`unknown option ${arg}`);
     }
@@ -148,7 +151,7 @@ async function firstPass(input, options, out) {
             if (o.phase !== 'command') return;
             commands++;
             const wanted = input.boundaries ? input.boundaries.includes(index + step)
-                : level || commands % options.every === 1;
+                : level || (commands - 1) % options.every === 0;
             if (!wanted) return;
             try {
                 const record = await session.exportLivesnap();
@@ -239,7 +242,7 @@ async function checkSave(input, save, observations, options) {
 // The example's two games, each played to its save point and on with the
 // keys the example continues the supplied save with: the round trip of the
 // game that made each kit save.
-function kitInputs() {
+function kitInputs(options) {
     const example = JSON.parse(readFileSync(new URL('../phase2/example/session.json', import.meta.url), 'utf8'));
     const [first, second, third, fourth] = example.segments;
     const undo = third.keys.indexOf('\x1a');
@@ -247,9 +250,10 @@ function kitInputs() {
     const codes = (keys) => keys.map((k) => k.charCodeAt(0));
     return [
         { label: 'kit base game', segments: [{ config: config(first.config), keys: codes([...first.keys, ...second.keys]) }],
-            boundaries: [first.keys.length] },
+            boundaries: options.everyGiven ? null : [first.keys.length] },
         { label: 'kit Quendor game', segments: [{ config: config(third.config),
-            keys: codes([...third.keys.slice(0, undo), ...fourth.keys]) }], boundaries: [undo] },
+            keys: codes([...third.keys.slice(0, undo), ...fourth.keys]) }],
+        boundaries: options.everyGiven ? null : [undo] },
     ];
 }
 
@@ -330,7 +334,7 @@ async function main() {
     let checked = 0;
     let failed = 0;
     if (options.kit) {
-        for (const input of kitInputs()) {
+        for (const input of kitInputs(options)) {
             const result = await checkSession(input.label, null, options, input);
             checked += result.checked;
             failed += result.failed;

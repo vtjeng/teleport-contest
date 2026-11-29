@@ -407,6 +407,15 @@ export const REGISTRY = {
     'display.js:STATUS_OWNERS': ['constant', 'One frozen status-cell owner per distinct owner; values.'],
     'display.js:STATUS_STYLES': ['constant', 'One frozen {color, attr} per pair; values.'],
     'wintty.js:STATUS_CELLS': ['constant', 'One frozen status cell per content and shared owner; values.'],
+    'livesnap_registry.js:KEYS': ['constant', 'Registry keys read once from phase2/state/nethack-5.0.0.json at module load.'],
+    'livesnap_registry.js:VALUES': ['constant', 'As livesnap_registry.js:KEYS.'],
+    'livesnap_registry.js:OBJECT_STATE': ['constant', 'As livesnap_registry.js:KEYS.'],
+    'livesnap_registry.js:OBJECT_CONDITION': ['constant', 'As livesnap_registry.js:KEYS.'],
+    'livesnap_import.js:GLYPHS': ['constant', 'Every glyph number by its Livesnap record, built once from fixed tables.'],
+    'livesnap_import.js:TERRAIN': ['constant', 'Every (typ, flags) pair by its Livesnap record, built once from fixed tables.'],
+    'livesnap_import.js:extcmds': ['constant', 'The fixed extended-command table, loaded on the first import.'],
+    'livesnap_import.js:INDEX': ['session', 'Registry keys to C indexes for the import in progress; import_livesnap() rebuilds it at its start, since module types extend the tables.'],
+    'livesnap_import.js:likeKeys': ['session', 'transient: expandParts() sets it and clears it in the same call.'],
 };
 
 // State the scan cannot see because it lives on instances, registered by

@@ -110,3 +110,26 @@ test('export, import and export again give the same record, and play goes on ali
         await imported.session.close();
     }
 });
+
+test('an import starts a fresh undo history and keeps the undo preference', async () => {
+    const { session } = await createSession(CONFIG);
+    await play(session, [' ', 'l', 's']);
+    const record = await session.exportLivesnap();
+    await session.close();
+    const imported = await importLivesnap(structuredClone(record), CONFIG);
+    const first = imported.observation;
+    // Three moves, then a counted undo of nine: history begins at the
+    // import, so it goes back to the import's screen and no further.
+    await play(imported.session, ['j', 's', '\x12']);
+    const undone = await play(imported.session, ['9', '\x1a']);
+    assert.equal(undone.at(-1).phase, 'command');
+    assert.deepEqual(rows(undone.at(-1).screen), rows(first.screen));
+    await imported.session.close();
+    // settings.historyEnabled carries `OPTIONS=!undo` over: ^Z is then the
+    // suspend command (phase2/README.md).
+    const off = { ...record, settings: { historyEnabled: false } };
+    const again = await importLivesnap(off, CONFIG);
+    const [z] = await play(again.session, ['\x1a']);
+    assert.match(rows(z.screen)[0], /Suspend command not available\./);
+    await again.session.close();
+});

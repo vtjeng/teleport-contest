@@ -811,7 +811,7 @@ function historyState(w) {
         oldestAtNextWrite: Boolean(rows && cw.data[cw.maxrow]),
         repeatSuppressionMessage: s._ttyPreviousMessage ?? '', // gp.prevmsg
         lastMessageKind: MESSAGE_KIND[s.iflags.last_msg] ?? 'none',
-        lastHidingMonster: historicalId('monster', s.gl?.last_hider),
+        lastHidingMonster: historicalId('monster', s.gv?.last_hider), // mon.c hideunder()
         whatDoesIntroShown: Boolean(s._dowhatdoesAsked), // pager.c dowhatdoes() once
         versionInformationInitialized: Boolean(s.gl?.lua_ver),
         simpleOptionsHelpEnabled: Boolean(s.gs?.simple_options_help),

@@ -259,9 +259,15 @@ export async function permute_rectangles(state = game, rectangles, order, option
                             const cell = landing(x, y);
                             show_glyph_cell(x, y, cell?.open ? cell.presentation : stone);
                         } else {
+                            // A square the image leaves shows what the map
+                            // remembers there, a module's described glyph
+                            // included (js/extension_api.js
+                            // extension_presentation()).
                             const memory = state.level.at(x, y).remembered_glyph?.glyph;
+                            runtime.animating = false;
                             show_glyph_cell(x, y, memory === undefined ? stone
                                 : map_glyphinfo(memory, state));
+                            runtime.animating = true;
                         }
                     }
                 });
