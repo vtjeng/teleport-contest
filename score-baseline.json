@@ -2,7 +2,7 @@
   "example": {
     "adapter": "present",
     "segments": 4,
-    "passed": false,
+    "passed": true,
     "game1": {
       "screens": 7,
       "screensTotal": 7,

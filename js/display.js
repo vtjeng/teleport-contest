@@ -21,7 +21,7 @@ export function check_gold_symbol(state = game) {
 export const SCORER_DEC_MAP = DEC_TO_UNICODE;
 
 import { game } from './gstate.js';
-import { extension_presentation } from './extension_api.js';
+import { extension_presentation, refresh_reflections } from './extension_api.js';
 import { extension_branch_definition } from './extensions.js';
 import { glyphmap_use_color } from './display_glyphmap.js';
 import { select_menu, getlin, ttyMenuColorAttribute } from './windows.js';
@@ -8056,6 +8056,9 @@ export async function flush_screen(mode) {
         } else if (game.disp?.time_botl) {
             await timebot();
         }
+        // phase2/extensions/API.md, `api.map.reflect`: every flush shows
+        // each reflection target's source as it is now.
+        if (game.extensionRuntime?.reflections?.size) refresh_reflections(game);
         // C ref: display.c flush_screen() (2261-2263). A zero mode leaves the
         // existing cursor in place; all other modes select the hero.
         _buildScreenOutput(mode === 0 ? false : true);

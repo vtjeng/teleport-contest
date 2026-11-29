@@ -925,6 +925,7 @@ export function extension_water_name(x, y, state = game) {
 // listeners; a restore rebuilds them from the module state.
 export function clear_extension_reflections(state = game) {
     extension_runtime(state)?.reflections?.clear();
+    state.extensions?.reflectionBase?.clear();
 }
 
 // For a restore (a save, a Livesnap import, an undo): rebuild the current

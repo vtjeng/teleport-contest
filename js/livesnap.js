@@ -783,8 +783,9 @@ function commandContext(w) {
         savedMealHungerCategory: s.saved_hs ? hs(s.save_hs) : null,
         // api.transfer's pending `at` landing (js/extension_api.js
         // transfer()), which phase2/extensions/API.md keeps "in the command
-        // context" and FIELDS.md gives no field: a port extension, written
-        // only while a transfer is pending.
+        // context" and FIELDS.md gives no field. The key is this host's own
+        // convention, which the spec does not define; it is written only
+        // while a transfer is pending.
         extensions: s.extensions?.transferAt
             ? { [TRANSFER_LANDING]: { at: [...s.extensions.transferAt] } } : {},
     };

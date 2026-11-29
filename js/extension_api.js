@@ -69,6 +69,7 @@ import { cansee, recalc_block_point, vision_recalc_async } from './vision.js';
 import { set_levltyp } from './terrain.js';
 import { obstructed } from './lock.js';
 import { S_stone } from './symbols.js';
+import { GLYPH_UNEXPLORED_OFF } from './glyph_offsets.js';
 import { permute_rectangles } from './extension_permute.js';
 import {
     ACH_SOKO_PRIZE, GP_AVOID_MONPOS, LR_UPTELE, MIGR_EXACT_XY, MIGR_NOBREAK, MIGR_RANDOM,
@@ -383,7 +384,9 @@ export function map_description_at(x, y, state = game) {
 export function extension_presentation(x, y, presentation, state = game) {
     const runtime = extension_runtime(state);
     if (!runtime || runtime.animating) return presentation;
-    if (runtime.reflections?.size) {
+    if (runtime.reflections?.has(`${x},${y}`)) {
+        // What the target shows without its overlay, for refresh_reflections().
+        reflection_bases(state).set(`${x},${y}`, presentation);
         const reflected = reflected_presentation(x, y, presentation, state);
         if (reflected !== presentation) return reflected;
     }
@@ -625,19 +628,43 @@ export function reflected_presentation(x, y, presentation, state = game) {
     return reflected_glyph(state, ...source) ?? presentation;
 }
 
+// API.md, `reflect`: a target is "recomputed each time the target is drawn
+// and on every screen flush". js/display.js flush_screen() calls this: each
+// target is drawn again from what it would show without the overlay, which
+// show_glyph() leaves alone when the source shows the same as before.
+// The bases are game state, which undo restores with the screen they drew.
+const reflection_bases = (state) => (state.extensions.reflectionBase ??= new Map());
+
+export function refresh_reflections(state = game) {
+    const runtime = extension_runtime(state);
+    for (const [at, base] of reflection_bases(state)) {
+        if (!runtime.reflections.has(at)) continue;
+        const [x, y] = at.split(',').map(Number);
+        show_glyph_cell(x, y, base);
+    }
+}
+
 async function reflect(state, sx, sy, tx, ty) {
     check_square('api.map.reflect', sx, sy);
     check_square('api.map.reflect', tx, ty);
     const runtime = extension_runtime(state);
-    (runtime.reflections ??= new Map()).set(`${tx},${ty}`, [sx, sy]);
+    const at = `${tx},${ty}`;
+    (runtime.reflections ??= new Map()).set(at, [sx, sy]);
+    // Until the target is next drawn, its base is what the map remembers
+    // there; the buffer may still hold an earlier overlay's glyph.
+    const bases = reflection_bases(state);
+    const memory = state.level.at(tx, ty).remembered_glyph?.glyph;
+    const base = bases.get(at) ?? map_glyphinfo(memory ?? GLYPH_UNEXPLORED_OFF, state);
     const shown = reflected_glyph(state, sx, sy);
     if (shown) show_glyph_cell(tx, ty, shown);
+    bases.set(at, base);
     return shown !== null;
 }
 
 async function unreflect(state, tx, ty) {
     check_square('api.map.unreflect', tx, ty);
     extension_runtime(state).reflections?.delete(`${tx},${ty}`);
+    reflection_bases(state).delete(`${tx},${ty}`);
     await newsym_async(tx, ty, { state });
     return true;
 }
