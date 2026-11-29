@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { NROFARTIFACTS } from '../js/artifact.js';
+import { NROFARTIFACTS, createArtifactTable } from '../js/artifact.js';
 import { game } from '../js/gstate.js';
 import { runSegmentStrict as runSegment } from '../js/jsmain.js';
 import {
@@ -42,6 +42,9 @@ function discoveryState({ discosort = 'o', inv_order } = {}) {
     // artifacts.c artidisco[] holds the discovered artifacts in order and is
     // empty until discover_artifact() writes one, which no ported path does.
     state.artidisco = new Array(NROFARTIFACTS).fill(0);
+    // artilist[], which init_artifacts() builds at startup and whose length
+    // bounds the discovered-artifact loop.
+    state.artilist = createArtifactTable();
     return state;
 }
 

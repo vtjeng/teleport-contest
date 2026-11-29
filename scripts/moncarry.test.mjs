@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 
 import { LARGEST_INT } from '../js/const.js';
+import { game } from '../js/gstate.js';
 import { can_carry } from '../js/moncarry.js';
 import {
     AT_ENGL,
@@ -19,7 +20,13 @@ import {
     GEM_CLASS,
     ROCK_CLASS,
     WEAPON_CLASS,
+    objects_globals_init,
 } from '../js/objects.js';
+
+// can_carry() reads the object table (an extension module's `fixed` types),
+// which a game has from startup on; the default `game` and each state below
+// get a fresh copy of it.
+const objects = objects_globals_init(game);
 
 function monster(overrides = {}) {
     return {
@@ -129,7 +136,7 @@ test('can_carry preserves source exceptions for engulfers and collectors',
 
 test('can_carry rejects steeds and peaceful non-pets', () => {
     const steed = monster();
-    const state = { u: { usteed: steed } };
+    const state = { objects, u: { usteed: steed } };
     assert.equal(can_carry(steed, object(), {
         ...touchable,
         state,
@@ -183,7 +190,7 @@ test('can_carry preserves early no-hands results before later exclusions', () =>
     steed.data.mflags1 = M1_NOHANDS;
     assert.equal(can_carry(steed, handlessStack, {
         ...touchable,
-        state: { u: { usteed: steed } },
+        state: { objects, u: { usteed: steed } },
     }), 1);
 
     const shopkeeper = monster({ isshk: true });
