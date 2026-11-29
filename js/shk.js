@@ -2104,6 +2104,11 @@ async function insufficient_funds(shkp, item, cost, state, env) {
     return false;
 }
 
+// C ref: shk.c says().
+export function says(state = game) {
+    return Deaf(state.u) ? 'signs' : 'says';
+}
+
 // C ref: shk.c dopayobj() (2220-2302).
 export async function dopayobj(shkp, bp, obj, which, itemize, unseen,
     state = game, env = {}) {
