@@ -5,9 +5,9 @@
 //   --out <dir>  write the regenerated game files there (default: a
 //                temporary directory, removed afterwards unless --keep).
 // An entry with `regexCommit` is generated with js/posixregex.js from that
-// commit (git archive of its js/ tree), because the coverage-directed and
-// level-loading generators drop rc lines that the port's regex engine
-// rejects, and that engine has changed since. An entry with `reducedAlloc`
+// commit (git archive of its js/ tree), because the coverage-directed
+// generators drop rc lines that the port's regex engine rejects, and that
+// engine has changed since. An entry with `reducedAlloc`
 // is also cut to its recorded subset with subset.py and compared with
 // `reducedSha256` when that is given. Exit status 1 when any output differs.
 import { spawnSync } from 'node:child_process';

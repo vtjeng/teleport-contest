@@ -12,7 +12,7 @@ The tools were written during Phase I as untracked files under
 exercise. The Phase I batch number survives only as provenance, in
 `batches.json` and in "Generators and the batches they produced" below.
 
-## Run a batch
+## Batch runs
 
 Run every command from a batch directory of your own, such as
 `.cache/synth/<name>/` in this checkout; git ignores `.cache/`. The tools
@@ -68,12 +68,13 @@ environment value over 128 bytes, and the recorder's `HOME` sits under
 
 Run more than a few hundred games on the cloud VMs (see "Cloud runs").
 
-### Check the tools
+### Tool checks
 
 - `node rerecord-check.mjs --jobs 4 <recording>...` re-records each
   recording from its own keys, several at once, each in its own install
-  copy, and compares the files byte for byte. A difference is a tool
-  failure, not a port defect.
+  copy, and compares the files byte for byte. A difference means the
+  recording cannot be reproduced: a tool defect, or C output that varies
+  between runs (see "Hazards"). Neither is a port defect.
 - `node score-metrics.mjs --check <recording>...` compares the counts the
   replay reports with those of the judge's own runner
   (`frozen/ps_test_runner.mjs --worker-session`).
@@ -165,7 +166,7 @@ moves; no generator writes either.
   `runSegmentStrict()` in `js/jsmain.js` for each segment. It reports the
   first mismatch (RNG, screen, cursor or animation frame) and the judge's
   matched and total counts (`score-metrics.mjs`). C prints the recorder's
-  temporary `HOME` in the options help, so the replay substitutes the
+  temporary `HOME` in the options help and the rc-error summary, so the replay substitutes the
   port's path (`js/cfgfiles.js` `RECORDER_HOME`) where that turns a
   mismatch into a match, and the row is marked `hostAffected`.
 - `js-diag.mjs` replays a failing game a second time, in a workspace whose
@@ -221,19 +222,19 @@ measures each life from C's screens.
 ## Generators and the batches they produced
 
 `batches.json` records, for each Phase I batch, the generator, its exact
-arguments, the commit whose `js/posixregex.js` it used (`regexCommit`), the
-game count, the SHA-256 of the games file and the `.cache` file it came
+arguments, the commit whose `js/posixregex.js` it used (`regexCommit`, for the
+coverage-directed batches only), the game count, the SHA-256 of the games file and the `.cache` file it came
 from. `node regenerate.mjs` reproduces 23 of the 25 entries byte for byte
 (checked 28 November 2026); the other two have no recorded hash, as each
 entry's `note` explains.
 
-The coverage-directed and level-loading generators drop rc lines (regexes,
+The coverage-directed generators drop rc lines (regexes,
 highlight rules and others) that C would reject, so that C does not stop on
 its "N errors" summary and leave the bot playing blind. They decide with the
 port's regex engine, standing in for glibc `regcomp()`: `--regex-js`
 (default: this checkout's `js/posixregex.js`). Their output therefore
 changes when that engine does. `regenerate.mjs` extracts each batch's
-`regexCommit` with `git archive`. A coverage-directed generator also takes
+`regexCommit` with `git archive`. Each also takes
 `--coverage-map <coverage-functions.json>`, which narrows each family's
 target list for `--targets-out`; the games do not depend on it.
 
@@ -439,7 +440,7 @@ these changes:
   `make-sample.mjs` served the Phase I pre-publish gate, which the hosted
   Checkpoint run replaces in Phase II. They were not moved.
 
-## What was not moved
+## Tools not moved
 
 - Assembled copies that are not the generator of any batch: the forks'
   private builds (`gen18-A.mjs`…`M`, `gen20-A.mjs`…`O`, `gen21-P.mjs`…`T`,
@@ -468,7 +469,7 @@ these changes:
 - The shell wrappers (`pilot*.sh`, `replay-round.sh`, `botonly*.sh`,
   `botdir.sh`, `trial.sh`, `trynow.sh`, `stackcheck.sh`) and the coverage
   trial scripts (`covtry.sh`, `reduce*.py`, `cov*.py`), which depend on the
-  Phase I recorder and the coverage store in `.cache/lead/cov`. "Run a
-  batch" gives the commands they wrapped.
+  Phase I recorder and the coverage store in `.cache/lead/cov`. "Batch runs"
+  gives the commands they wrapped.
 - `.cache/c-diff-pilots/`: the gate's set of batch 13 and 14 pilot games,
   made by those generators, not a generator of its own.
