@@ -1679,7 +1679,7 @@ export async function getdir(s, state = game) {
     if (queued?.typ === CMDQ_DIR) {
         const index = queued.dz
             ? (queued.dz > 0 ? 8 : 9)
-            : xytodir(queued.dx, queued.dy);
+            : xytodir(sgn(queued.dx), sgn(queued.dy));
         dirsym = cmd_dirchars(state).charCodeAt(index);
     } else if (queued?.typ === CMDQ_KEY) {
         dirsym = queued.key;
