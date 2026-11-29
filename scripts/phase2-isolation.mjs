@@ -18,8 +18,9 @@
 // It also fails on any engine error (session.segmentError), which the adapter
 // reports as a 'terminal' observation rather than throwing, so an error that
 // happens in both runs still counts. Each child runs with the judge's V8 heap
-// (--max-old-space-size=768) and reports its peak RSS against the judge's
-// 1 GiB limit, and the RSS and post-gc() heap after each unit.
+// (--max-old-space-size=768) and no forced garbage collection, as the judge
+// runs, and reports its peak RSS against the judge's 1 GiB limit and the RSS
+// and V8 heap in use after each unit.
 //
 // A unit is either
 //   example:N   segment N of phase2/example/session.json, all its keys: a new
@@ -128,7 +129,6 @@ async function runUnits(units) {
     for (const unit of units) {
         const started = performance.now();
         const result = await playUnit(unit);
-        globalThis.gc?.();
         console.log(JSON.stringify({ unit, ...result,
             seconds: (performance.now() - started) / 1000,
             rssMiB: process.memoryUsage().rss / 2 ** 20,
@@ -138,7 +138,7 @@ async function runUnits(units) {
 }
 
 function child(units) {
-    const run = spawnSync(process.execPath, [`--max-old-space-size=${JUDGE_HEAP_MIB}`, '--expose-gc',
+    const run = spawnSync(process.execPath, [`--max-old-space-size=${JUDGE_HEAP_MIB}`,
         SCRIPT, '--run', ...units], { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 2 ** 20 });
     const lines = run.stdout.split('\n').filter((line) => line.startsWith('{'))
         .map((line) => JSON.parse(line));
