@@ -873,3 +873,18 @@ export function extension_level_id(uz, state = game) {
     if (!extension_runtime(state)?.branch || uz?.dnum !== state.sokoban_dnum) return null;
     return Is_special(uz, state)?.proto ?? null;
 }
+
+// API.md, "Branch name in game text" and `level.displayName`: the name the
+// game shows for dungeon `dnum`, which for the replaced Sokoban is the
+// definition's displayName (its internal name stays "Sokoban"), and the
+// label of the special level `proto` in the wizard's level lists.
+export function dungeon_display_name(dnum, state = game) {
+    const definition = extension_branch_definition(state);
+    const name = state.dungeons?.[dnum]?.dname;
+    return definition && dnum === state.sokoban_dnum ? definition.displayName : name;
+}
+
+export function special_level_label(proto, state = game) {
+    const level = extension_branch_definition(state)?.levels.find((l) => l.id === proto);
+    return level?.displayName ?? proto;
+}

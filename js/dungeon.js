@@ -12,7 +12,9 @@ import { finish_steps, ImpossibleCall, sync_impossible } from './source_steps.js
 import { isok } from './cmd_isok.js';
 import { rn2, rnd } from './rng.js';
 import { DUNGEON_DATA } from './dungeon_data.js';
-import { extension_dungeon_data } from './extensions.js';
+import {
+    dungeon_display_name, extension_dungeon_data, special_level_label,
+} from './extensions.js';
 import {
     BRANCH_LIMIT,
     D_ALIGN_CHAOTIC,
@@ -1604,7 +1606,7 @@ function print_branch(
             // arm starts with a literal space (dungeon.c:2272).
             const marker = bymenu ? chr_u_on_lvl(br.end1, state) : ' ';
             const buf = `${marker} ${br_string(br.type)}`
-                + ` to ${dungeon_at(br.end2.dnum, state).dname}: `
+                + ` to ${dungeon_display_name(br.end2.dnum, state)}: `
                 + `${depth(br.end1, state)}`;
             if (bymenu) {
                 tport_menu(items, buf, lchoices, br.end1,
@@ -1644,11 +1646,14 @@ export async function print_dungeon(state = game, { bymenu = true } = {}) {
         const descr = isUnplaced ? 'depth' : 'level';
         const nlev = dptr.num_dunlevs;
         let buf;
+        // An extension's replacement branch shows its display name
+        // (phase2/extensions/API.md, "Branch name in game text").
+        const dname = dungeon_display_name(i, state);
         if (nlev > 1) {
-            buf = `${dptr.dname}: ${makeplural(descr)} ${dptr.depth_start}`
+            buf = `${dname}: ${makeplural(descr)} ${dptr.depth_start}`
                 + ` to ${dptr.depth_start + nlev - 1}`;
         } else {
-            buf = `${dptr.dname}: ${descr} ${dptr.depth_start}`;
+            buf = `${dname}: ${descr} ${dptr.depth_start}`;
         }
 
         // Most entrances are uninteresting.
@@ -1671,7 +1676,8 @@ export async function print_dungeon(state = game, { bymenu = true } = {}) {
             print_branch(items, i, last_level, slev.dlevel.dlevel,
                 lchoices, bymenu, state);
 
-            let entry = `${chr_u_on_lvl(slev.dlevel, state)} ${slev.proto}: `
+            let entry = `${chr_u_on_lvl(slev.dlevel, state)} `
+                + `${special_level_label(slev.proto, state)}: `
                 + `${depth(slev.dlevel, state)}`;
             // Is_stronghold spelled out against state.
             if (on_level(slev.dlevel, state.stronghold_level)) {
@@ -1703,7 +1709,7 @@ export async function print_dungeon(state = game, { bymenu = true } = {}) {
             }
             items.push({
                 text: `   ${br_string(br.type)} to `
-                    + `${dungeon_at(br.end2.dnum, state).dname}`,
+                    + `${dungeon_display_name(br.end2.dnum, state)}`,
             });
         }
 
