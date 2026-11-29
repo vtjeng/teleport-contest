@@ -26,7 +26,7 @@ export const NETHACK_VERSION = mdlib_version_string('.');
 // nomakedefs.copyright_banner_c.
 const RECORDER_VERSION_ID = version_id_string(RECORDER_BUILD_DATE);
 const RECORDER_COPYRIGHT_BANNER_C = bannerc_string(RECORDER_BUILD_DATE);
-const LUA_VERSION = '5.5.1';
+export const LUA_VERSION = '5.5.1';
 const LUA_COPYRIGHT = 'Lua 5.5.1  Copyright (C) 1994-2026 Lua.org, PUC-Rio';
 
 // C ref: version.c get_feature_notice_ver(). Only the characters before the

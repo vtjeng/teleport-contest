@@ -1,0 +1,332 @@
+#!/usr/bin/env node
+// livesnap-roundtrip.mjs -- check Livesnap import (phase2-adapter.mjs
+// importLivesnap(), js/livesnap_import.js) against export.
+//
+// Usage:
+//   node scripts/livesnap-roundtrip.mjs [options] SESSION.json[:b1,b2,...] ...
+//   node scripts/livesnap-roundtrip.mjs --kit [options]
+//   node scripts/livesnap-roundtrip.mjs --example
+//
+// For each session, the first pass plays every segment through the adapter
+// and exports a record at the chosen command boundaries (by default every
+// --every-th one, the first after each level change and the last). Then,
+// for each record:
+//   1. importLivesnap() of the record, as JSON text parsed again, must
+//      return a 'command' observation with the exporting game's screen and
+//      no PRNG calls or animation frames;
+//   2. an export right after the import must equal the record after
+//      FIELDS.md section 0 canonicalization, presentation part included;
+//   3. the imported game, stepped with the next --keys keys of the session,
+//      must give the same observations (phase, turn, screen, PRNG calls and
+//      animation frames) as the original game did.
+// With --strip the import reads a copy with every schema default left out,
+// as the kit's saves are written. With --deep, step 1 also compares the
+// whole engine state reachable from `game` with the exporting game's
+// (scripts/livesnap-state-diff.mjs), which locates a field the import
+// misses before the continuation shows it.
+//
+// --kit checks the two games of phase2/example/session.json the same way,
+// at the boundary where each kit save was made, continuing with the keys the
+// example continues that save with.
+//
+// --example imports the two saves of phase2/example/session.json
+// (segments[1] and [3]) after playing the games before them, continues them
+// with the example's keys, and compares every observation with the
+// reference screens and PRNG calls, printing the first differing row.
+//
+// Exits non-zero on any failure.
+
+import { readFileSync } from 'node:fs';
+import { isDeepStrictEqual } from 'node:util';
+
+import { createSession, importLivesnap } from '../phase2-adapter.mjs';
+import { game } from '../js/gstate.js';
+import { recordedInputCodes } from '../js/jsmain.js';
+import { canonicalPresentation, canonicalRecord, diffRecords, strippedRecord } from './livesnap-schema.mjs';
+import { kitModule, launchConfig, memoryStorage } from './phase2-replay.mjs';
+import { dumpState, diffStates } from './livesnap-state-diff.mjs';
+
+function parseArgs(argv) {
+    const options = { keys: 20, every: 50, paths: 40, strip: false, deep: false, example: false, kit: false,
+        targets: [] };
+    for (const arg of argv) {
+        const m = /^--(\w+)(?:=(.*))?$/.exec(arg);
+        if (!m) options.targets.push(arg);
+        else if (m[1] === 'keys' || m[1] === 'every' || m[1] === 'paths') options[m[1]] = Number(m[2]);
+        else if (m[1] in options) options[m[1]] = true;
+        else throw new Error(`unknown option ${arg}`);
+    }
+    return options;
+}
+
+const rowText = (screen, y) => screen.cells[y].map((c) => c.ch).join('');
+
+// The first difference between two observations, or null.
+export function observationDifference(a, b) {
+    if (a.phase !== b.phase) return `phase ${a.phase} != ${b.phase}`;
+    if (a.turn !== b.turn) return `turn ${a.turn} != ${b.turn}`;
+    const screen = screenDifference(a.screen, b.screen);
+    if (screen) return screen;
+    if (!isDeepStrictEqual(a.rng, b.rng)) {
+        const i = a.rng.findIndex((c, n) => c !== b.rng[n]);
+        const at = i < 0 ? Math.min(a.rng.length, b.rng.length) : i;
+        return `PRNG call ${at} of ${a.rng.length}/${b.rng.length}: ${a.rng[at]} != ${b.rng[at]}`;
+    }
+    if (a.animationFrames.length !== b.animationFrames.length)
+        return `${a.animationFrames.length} != ${b.animationFrames.length} animation frames`;
+    for (let i = 0; i < a.animationFrames.length; i++) {
+        const d = screenDifference(a.animationFrames[i], b.animationFrames[i]);
+        if (d) return `animation frame ${i}: ${d}`;
+    }
+    return null;
+}
+
+// phase2/run-example.mjs versionMarkerColumn(): the judge ignores a row's
+// text from "Version" on.
+function versionColumn(cells) {
+    const text = cells.map((cell) => cell.ch).join('');
+    const match = /Version\s+\d+\.\d+\.\d+/.exec(text);
+    return match ? [...text.slice(0, match.index)].length : -1;
+}
+
+function screenDifference(a, b) {
+    for (let y = 0; y < a.cells.length; y++) {
+        const col = versionColumn(a.cells[y]);
+        if (col >= 0 && col === versionColumn(b.cells[y])
+            && isDeepStrictEqual(a.cells[y].slice(0, col), b.cells[y].slice(0, col))) continue;
+        if (!isDeepStrictEqual(a.cells[y], b.cells[y])) {
+            const x = a.cells[y].findIndex((c, i) => !isDeepStrictEqual(c, b.cells[y][i]));
+            return `row ${y} col ${x} ${JSON.stringify(a.cells[y][x])} != ${JSON.stringify(b.cells[y][x])}\n`
+                + `      got:      |${rowText(a, y)}|\n      expected: |${rowText(b, y)}|`;
+        }
+    }
+    if (!isDeepStrictEqual(a.cursor, b.cursor))
+        return `cursor ${JSON.stringify(a.cursor)} != ${JSON.stringify(b.cursor)}`;
+    return null;
+}
+
+// The record's differences from a re-export, after canonicalization.
+function recordDifferences(record, again) {
+    const out = diffRecords(canonicalRecord(again), canonicalRecord(record));
+    const p = diffRecords(canonicalPresentation(again), canonicalPresentation(record), '$.presentation');
+    return [...out, ...p];
+}
+
+// ── Sessions ──
+
+function sessionInput(path, spec) {
+    const session = JSON.parse(readFileSync(path, 'utf8'));
+    const segments = session.segments.map((segment) => ({
+        config: launchConfig(segment),
+        keys: recordedInputCodes(segment.moves ?? ''),
+    }));
+    return { segments, boundaries: spec ? spec.split(',').map(Number) : null };
+}
+
+// Play every segment, exporting at the chosen command boundaries. A
+// boundary is numbered by its observation's index across the session.
+async function firstPass(input, options, out) {
+    const storage = memoryStorage();
+    const observations = [];
+    const saves = [];
+    let index = 0;
+    for (const [s, segment] of input.segments.entries()) {
+        const { session, observation } = await createSession(segment.config, { storage });
+        const obs = [observation];
+        let levelKey = null;
+        let commands = 0;
+        const consider = async (o, step) => {
+            const here = `${game.u?.uz?.dnum}:${game.u?.uz?.dlevel}`;
+            const level = levelKey !== null && here !== levelKey;
+            levelKey = here;
+            if (o.phase !== 'command') return;
+            commands++;
+            const wanted = input.boundaries ? input.boundaries.includes(index + step)
+                : level || commands % options.every === 1;
+            if (!wanted) return;
+            try {
+                const record = await session.exportLivesnap();
+                saves.push({ segment: s, step, index: index + step,
+                    text: JSON.stringify(record), state: options.deep ? dumpState() : null });
+            } catch (error) {
+                out.push(`  export at ${index + step} failed: ${error.message}`);
+            }
+        };
+        await consider(observation, 0);
+        for (const [i, key] of segment.keys.entries()) {
+            if (obs.at(-1).phase === 'terminal') break;
+            const o = await session.step(key);
+            obs.push(o);
+            await consider(o, i + 1);
+        }
+        // The last command boundary of the segment, when not chosen yet.
+        await session.close();
+        observations.push(obs);
+        index += obs.length;
+    }
+    return { observations, saves };
+}
+
+async function checkSave(input, save, observations, options) {
+    const segment = input.segments[save.segment];
+    const record = JSON.parse(save.text);
+    const label = `boundary ${save.index} (segment ${save.segment}, step ${save.step}, turn ${record.game.manifest.checkpoint.moves})`;
+    const imported = options.strip ? strippedRecord(record) : record;
+    let opened;
+    try {
+        opened = await importLivesnap(imported, segment.config, { storage: memoryStorage() });
+    } catch (error) {
+        return [`${label}: import threw ${error.stack}`];
+    }
+    const { session, observation } = opened;
+    const problems = [];
+    try {
+        const original = observations[save.segment][save.step];
+        if (observation.phase !== 'command') problems.push(`import phase ${observation.phase}`);
+        if (observation.rng.length) problems.push(`import drew ${observation.rng.length} PRNG calls: ${observation.rng.slice(0, 5)}`);
+        if (observation.animationFrames.length) problems.push('import drew animation frames');
+        const screen = screenDifference(observation.screen, original.screen);
+        if (screen) problems.push(`import screen: ${screen}`);
+        if (session.segmentError) problems.push(`import ended the game: ${session.segmentError.stack}`);
+        if (save.state) {
+            const diff = diffStates(save.state, dumpState());
+            if (diff.length) problems.push(`state differs at ${diff.length} paths:\n${diff.slice(0, options.paths).map((d) => `      ${d}`).join('\n')}`);
+        }
+        if (observation.phase === 'command') {
+            const again = await session.exportLivesnap();
+            const diff = recordDifferences(record, again);
+            if (diff.length) {
+                problems.push(`re-export differs at ${diff.length} paths:\n${diff.slice(0, 20)
+                    .map((d) => `      ${d.path}: ${JSON.stringify(d.a)?.slice(0, 120)} != ${JSON.stringify(d.b)?.slice(0, 120)}`).join('\n')}`);
+            }
+        }
+        const keys = segment.keys.slice(save.step, save.step + options.keys);
+        for (const [i, key] of keys.entries()) {
+            const expected = observations[save.segment][save.step + i + 1];
+            if (!expected) break;
+            const got = await session.step(key);
+            const d = observationDifference(got, expected);
+            if (d) {
+                problems.push(`key ${i + 1} (${JSON.stringify(String.fromCharCode(key))}): ${d}`
+                    + (session.segmentError ? `\n      engine error: ${session.segmentError.stack}` : ''));
+                break;
+            }
+            if (got.phase === 'terminal') break;
+        }
+    } finally {
+        await session.close();
+    }
+    return problems.map((p) => `${label}: ${p}`);
+}
+
+// The example's two games, each played to its save point and on with the
+// keys the example continues the supplied save with: the round trip of the
+// game that made each kit save.
+function kitInputs() {
+    const example = JSON.parse(readFileSync(new URL('../phase2/example/session.json', import.meta.url), 'utf8'));
+    const [first, second, third, fourth] = example.segments;
+    const undo = third.keys.indexOf('\x1a');
+    const config = (c) => (c.jsModules ? { ...c, jsModules: c.jsModules.map(kitModule) } : c);
+    const codes = (keys) => keys.map((k) => k.charCodeAt(0));
+    return [
+        { label: 'kit base game', segments: [{ config: config(first.config), keys: codes([...first.keys, ...second.keys]) }],
+            boundaries: [first.keys.length] },
+        { label: 'kit Quendor game', segments: [{ config: config(third.config),
+            keys: codes([...third.keys.slice(0, undo), ...fourth.keys]) }], boundaries: [undo] },
+    ];
+}
+
+async function checkSession(path, spec, options, given = null) {
+    const input = given ?? sessionInput(path, spec);
+    const lines = [];
+    const { observations, saves } = await firstPass(input, options, lines);
+    let failed = 0;
+    for (const save of saves) {
+        const problems = await checkSave(input, save, observations, options);
+        if (problems.length) failed++;
+        lines.push(...problems.map((p) => `  ${p}`));
+    }
+    console.log(`${failed ? 'FAIL' : 'ok  '} ${path}: ${saves.length - failed}/${saves.length} boundaries`);
+    for (const line of lines) console.log(line);
+    return { checked: saves.length, failed };
+}
+
+// ── The worked example ──
+
+async function checkExample() {
+    const example = JSON.parse(readFileSync(new URL('../phase2/example/session.json', import.meta.url), 'utf8'));
+    const { screens, rng } = example.reference;
+    let at = 0;
+    let rngAt = 0;
+    let ok = true;
+    for (const [n, segment] of example.segments.entries()) {
+        let config = segment.config;
+        let record = null;
+        if (segment.load) {
+            record = JSON.parse(readFileSync(new URL(`../phase2/example/${segment.load.record}`, import.meta.url), 'utf8'));
+            config ??= record.config;
+        }
+        if (config.jsModules) config = { ...config, jsModules: config.jsModules.map((m) => (m.files ? m : kitModule(m))) };
+        let opened;
+        try {
+            opened = record ? await importLivesnap(record, config, { storage: memoryStorage() })
+                : await createSession(config, { storage: memoryStorage() });
+        } catch (error) {
+            console.log(`segment ${n}: ${record ? 'import' : 'launch'} threw ${error.stack}`);
+            return false;
+        }
+        const { session } = opened;
+        const observations = [opened.observation];
+        for (const key of segment.keys) observations.push(await session.step(key));
+        let first = null;
+        let matched = 0;
+        let total = 0;
+        observations.forEach((o, step) => {
+            for (const s of [...o.animationFrames, o.screen]) {
+                const d = screenDifference(s, screens[at]);
+                total++;
+                if (!d) matched++;
+                else { first ??= `observation ${step} (reference.screens[${at}]): ${d}`; if (process.env.ALLDIFF) console.log(`  obs ${step} screen ${at}: ${d.split("\n")[0]}`); }
+                at++;
+            }
+        });
+        const calls = observations.flatMap((o) => o.rng);
+        let same = 0;
+        while (same < calls.length && calls[same] === rng[rngAt + same]) same++;
+        console.log(`segment ${n} (${record ? `import ${segment.load.record}` : 'new game'}): screens ${matched}/${total}, `
+            + `PRNG ${same}/${calls.length}${session.segmentError ? `; engine error ${session.segmentError.stack}` : ''}`);
+        if (first) console.log(`  first difference: ${first}`);
+        if (same < calls.length) console.log(`  PRNG call ${same}: got ${calls[same]}, reference ${rng[rngAt + same]}`);
+        ok &&= !first && same === calls.length;
+        rngAt += calls.length;
+        await session.close();
+    }
+    return ok;
+}
+
+async function main() {
+    const options = parseArgs(process.argv.slice(2));
+    if (options.example) {
+        if (!await checkExample()) process.exitCode = 1;
+        return;
+    }
+    let checked = 0;
+    let failed = 0;
+    if (options.kit) {
+        for (const input of kitInputs()) {
+            const result = await checkSession(input.label, null, options, input);
+            checked += result.checked;
+            failed += result.failed;
+        }
+    }
+    for (const target of options.targets) {
+        const [path, spec] = target.split(':');
+        const result = await checkSession(path, spec, options);
+        checked += result.checked;
+        failed += result.failed;
+    }
+    console.log(`${checked - failed}/${checked} boundaries passed`);
+    if (failed) process.exitCode = 1;
+}
+
+await main();

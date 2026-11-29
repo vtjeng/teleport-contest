@@ -2525,3 +2525,14 @@ export function exportLivesnap(state, launch, counters) {
 //    undo restores to). The adapter then answers with the observation of
 //    that boundary (phase 'command', the exporting game's screen), and the
 //    next step() is read by parse() as the first key of a new command.
+
+// The tables above, for the importer (js/livesnap_import.js), which reads
+// each of them backwards.
+export {
+    FLAG_BOOLEANS, DISCLOSE, DISCO_SORT, LOOT_SORT, VANQUISHED_SORT, MENU_INVERT, PREVMSG,
+    PREFERRED_PET, ATTRIBUTES, HUNGER, HERO_TRAP, EQUIPMENT, CONDUCT, EVENTS, ENGRAVING_TYPE,
+    LOCK_TOOL, MESSAGE_KIND, LEVEL_FLAG_ROWS, BRANCH_TYPES, ANCHORS, LUA_ALIGN, AMASK, FEATURE_ROWS,
+    MSALIGN, MAPSEEN_FLAG_ROWS, QUEST_ROWS, ARTIFACT_ROWS, KILLER_FORMATS, RAY_DIRS, STRIKE_DIRS,
+    MONSTER_STATUSES, TRANSIT_BITS, SPEEDS, OBJECT_FLAGS, LOSS_REASONS, CORPSE_GENDERS, COLUMNS,
+    NULLABLE, LEVEL_FLAGS, ENGRAVING_TYPES, EXCLUSION_TYPES, oracleKeys,
+};

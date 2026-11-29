@@ -8,6 +8,7 @@
 //   validateRecord(record)   -> array of { path, message } (empty when valid)
 //   canonicalRecord(record)  -> the normalized record the judge compares
 //   diffRecords(a, b)        -> array of { path, a, b } leaf differences
+//   strippedRecord(record)   -> a copy with every schema default left out
 //
 // The repository has no JSON Schema 2020-12 library (node_modules has only
 // ajv 6, which reads draft-07), and phase2/state/livesnap.schema.json uses a
@@ -252,6 +253,58 @@ function expand(value, schema) {
         return out;
     }
     return value;
+}
+
+// The inverse of expand(): drop every property equal to its schema default,
+// innermost first, as the kit's canonical saves do. A round-trip check
+// imports a stripped copy so that the importer cannot rely on explicit
+// defaults (FIELDS.md section 1, "Default elision").
+function strip(value, schema) {
+    schema = resolve(schema);
+    if (!schema || typeof schema !== 'object') return value;
+    if (schema.allOf) for (const sub of schema.allOf) value = strip(value, sub);
+    for (const key of ['anyOf', 'oneOf']) {
+        if (!schema[key]) continue;
+        const branch = schema[key].find((sub) => matches(value, sub));
+        if (branch) value = strip(value, branch);
+    }
+    if (schema.if !== undefined && matches(value, schema.if) && schema.then)
+        value = strip(value, schema.then);
+    if (Array.isArray(value) && schema.items !== undefined)
+        return value.map((item) => strip(item, schema.items));
+    if (typeOf(value) === 'object') {
+        const properties = schema.properties ?? {};
+        for (const [name, member] of Object.entries(value)) {
+            const sub = properties[name] ?? (typeof schema.additionalProperties === 'object'
+                ? schema.additionalProperties : undefined);
+            if (!sub) continue;
+            value[name] = strip(member, sub);
+            const holder = sub && 'default' in sub ? sub : resolve(sub);
+            if (holder && 'default' in holder && isDeepStrictEqual(value[name], holder.default))
+                delete value[name];
+        }
+    }
+    return value;
+}
+
+// A copy of a session record with every schema default left out.
+export function strippedRecord(record) {
+    const out = structuredClone(record);
+    const modules = out.game?.parts?.global?.extensions?.['ai.mazesofmenace.phase2.modules.v1'];
+    likeKeys = new Map([...(modules?.objectTypes ?? []), ...(modules?.monsterTypes ?? [])]
+        .map((t) => [t.key, t.like]));
+    try {
+        out.game.manifest = strip(out.game.manifest, { $ref: '#/$defs/manifest' });
+        for (const [id, part] of Object.entries(out.game.parts)) {
+            const def = part.format === 'nethack-livesnap-global-1' ? 'globalDocument'
+                : part.format === 'nethack-livesnap-level-1' ? 'levelDocument'
+                    : 'presentationDocument';
+            out.game.parts[id] = strip(part, { $ref: `#/$defs/${def}` });
+        }
+    } finally {
+        likeKeys = new Map();
+    }
+    return out;
 }
 
 // One record of schema definition `defName` with its defaults expanded and

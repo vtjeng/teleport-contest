@@ -1,0 +1,1390 @@
+// livesnap_import.js -- Livesnap import: rebuild a game from a portable
+// record (phase2/state/FIELDS.md), the inverse of js/livesnap.js.
+//
+// phase2-adapter.mjs importLivesnap() checks the record's config, then
+// starts a game whose startup (js/jsmain.js NethackGame._startGame()) reads
+// the record's options and calls import_livesnap() in place of unixmain.c's
+// restore-or-new-game branch. It works in the order of restore.c
+// dorecover(), with the record in place of the save file:
+//
+//   1. expand the record's schema defaults (FIELDS 1, "Default elision");
+//   2. set the flags role_init() reads, load the record's extension modules
+//      and build the game's tables as js/allmain.js newgame_pre_mklev() does
+//      (FIELDS 4.1.1; derivations.json "ruleset-static-tables");
+//   3. allocate every object and monster by its id, then fill each record
+//      and link the chains and references (FIELDS 5-10);
+//   4. build each level part: the current one becomes state.level, every
+//      other one a state._savedLevels[ledger] snapshot in the form
+//      js/save.js savelev() writes, so js/restore.js getlev() can load it;
+//   5. run phase2/state/derivations.json in order, then redraw the screen
+//      the presentation part describes (FIELDS 14).
+//
+// Each mapping reads the exporter's own tables backwards, so a field's C
+// meaning is written in one place, js/livesnap.js. The import draws random
+// numbers only inside the table set-up of step 2, and step 3 then puts all
+// three ISAAC64 streams back as the record holds them; the adapter reports
+// the import with `rng: []`.
+
+import schema from '../phase2/state/livesnap.schema.json' with { type: 'json' };
+import { KEYS, OBJECT_STATE, VALUES } from './livesnap_registry.js';
+import * as X from './livesnap.js';
+import { game } from './gstate.js';
+import { newObject, newoextra } from './mkobj.js';
+import { newMonster } from './monst.js';
+import { newgame_pre_mklev } from './allmain.js';
+import {
+    check_saved_modules, extension_listing, extension_save_identity,
+    load_enabled_extensions, restore_extension_reflections, restore_extension_state,
+} from './extensions.js';
+import { GameMap } from './game.js';
+import { messageWindow } from './tty_message.js';
+import { init_mapseen, ledger_to_dlev, ledger_to_dnum, level_info } from './dungeon.js';
+import { init_oclass_probs } from './o_init.js';
+import { adj_erinys } from './mon.js';
+import { set_uasmon } from './polyself.js';
+import { reset_glyphmap } from './display_glyphmap.js';
+import { init_vision_globals, vision_reset, vision_recalc_async } from './vision.js';
+import {
+    bot, docrt, flush_screen, map_glyphinfo, remembered_glyph_from_presentation, show_glyph_cell,
+} from './display.js';
+import { cliparound } from './wintty.js';
+import { phase_of_the_moon, friday_13th, getnow } from './calendar.js';
+import { set_savefile_name } from './files.js';
+import { LUA_VERSION } from './version.js';
+import { maybe_shuffle_customizations } from './glyphs.js';
+import {
+    FOUNTAIN, GRAVE, LFILE_EXISTS, LS_MONSTER, LS_OBJECT, NON_PM, OBJ_BURIED, OBJ_CONTAINED,
+    OBJ_DELETED, OBJ_FLOOR, OBJ_FREE, OBJ_INVENT, OBJ_MIGRATING, OBJ_MINVENT, OBJ_ONBILL,
+    ROOMOFFSET, SDOOR, TIMER_LEVEL, TIMER_OBJECT, TOPLINE_EMPTY, TOPLINE_NEED_MORE, TOPLINE_NON_EMPTY,
+    VISITED,
+    I_SPECIAL, MV_KNOWS_EGG, G_GENOD, G_EXTINCT, MAX_TYPE, SHOPBASE,
+} from './const.js';
+import { GEM_CLASS, SPBOOK_CLASS, WAND_CLASS } from './objects.js';
+import { S_cloud, S_poisoncloud } from './symbols.js';
+import * as G from './glyph_offsets.js';
+
+// ── Schema defaults (FIELDS 1) ──
+//
+// A record may leave out any field with a schema default; the kit's saves
+// do. expand() fills them in, following the union branch a value matches.
+// The branches of every union in the schema differ in their discriminating
+// members' const, enum or required members, which is all matches() checks.
+
+const DEFS = schema.$defs;
+const deref = (s) => {
+    while (s?.$ref) s = DEFS[s.$ref.slice(8)];
+    return s;
+};
+let likeKeys = new Map();
+
+function matches(value, s) {
+    s = deref(s);
+    if (!s || s === true) return true;
+    const t = value === null ? 'null' : Array.isArray(value) ? 'array' : typeof value === 'number'
+        ? (Number.isInteger(value) ? 'integer' : 'number') : typeof value;
+    if (s.type && ![s.type].flat().some((x) => x === t || (x === 'number' && t === 'integer')))
+        return false;
+    const v = likeKeys.get(value) ?? value;
+    if ('const' in s && v !== s.const) return false;
+    if (s.enum && !s.enum.includes(v)) return false;
+    if (s.anyOf && !s.anyOf.some((b) => matches(value, b))) return false;
+    if (s.oneOf && !s.oneOf.some((b) => matches(value, b))) return false;
+    if (t !== 'object') return true;
+    if (s.required?.some((k) => !(k in value))) return false;
+    if (s.additionalProperties === false && Object.keys(value).some((k) => !s.properties?.[k]))
+        return false;
+    return Object.entries(s.properties ?? {}).every(([k, p]) => !(k in value)
+        || typeof value[k] === 'object' || matches(value[k], p));
+}
+
+function expand(value, s) {
+    s = deref(s);
+    if (!s || typeof s !== 'object') return value;
+    for (const sub of s.allOf ?? []) value = expand(value, sub);
+    const branch = (s.anyOf ?? s.oneOf)?.find((b) => matches(value, b));
+    if (branch) value = expand(value, branch);
+    if (s.if && s.then && matches(value, s.if)) value = expand(value, s.then);
+    if (Array.isArray(value)) return s.items ? value.map((v) => expand(v, s.items)) : value;
+    if (value === null || typeof value !== 'object') return value;
+    const props = s.properties ?? {};
+    const out = {};
+    for (const [k, v] of Object.entries(value)) {
+        const sub = props[k] ?? (typeof s.additionalProperties === 'object' ? s.additionalProperties : null);
+        out[k] = sub ? expand(v, sub) : v;
+    }
+    for (const [k, sub] of Object.entries(props)) {
+        const holder = 'default' in sub ? sub : deref(sub);
+        if (!(k in out) && holder && 'default' in holder) out[k] = expand(structuredClone(holder.default), sub);
+    }
+    return out;
+}
+
+const DOCUMENT = { 'nethack-livesnap-global-1': 'globalDocument',
+    'nethack-livesnap-level-1': 'levelDocument', 'nethack-livesnap-presentation-1': 'presentationDocument' };
+
+function expandParts(bundle) {
+    const modules = bundle.parts.global?.extensions?.['ai.mazesofmenace.phase2.modules.v1'];
+    likeKeys = new Map([...(modules?.objectTypes ?? []), ...(modules?.monsterTypes ?? [])]
+        .map((t) => [t.key, t.like]));
+    try {
+        return Object.fromEntries(Object.entries(bundle.parts).map(([id, part]) =>
+            [id, expand(part, { $ref: `#/$defs/${DOCUMENT[part.format]}` })]));
+    } finally {
+        likeKeys = new Map();
+    }
+}
+
+// ── Wire helpers (FIELDS 1, 3) ──
+
+const num = (s) => Number(s ?? 0);
+const pt = ([x, y]) => ({ x, y });
+// The C index or value of a registry key (the inverse of js/livesnap.js
+// key()), module types included; -1 (NON_PM) for null.
+let INDEX = null;
+function buildIndex(state) {
+    INDEX = {};
+    for (const [table, keys] of Object.entries(KEYS)) INDEX[table] = new Map(keys.map((k, i) => [k, i]));
+    for (const [table, values] of Object.entries(VALUES))
+        INDEX[table] = new Map(Object.entries(values).map(([v, k]) => [k, Number(v)]));
+    state.objects.forEach((o, i) => o?.mod_id && INDEX.object.set(`mod:${o.mod_id}`, i));
+    state.mons.forEach((m, i) => m?.mod_id && INDEX.monster.set(`mod:${m.mod_id}`, i));
+}
+const ix = (table, k) => (k == null ? -1 : INDEX[table].get(k) ?? -1);
+const unspecies = (k) => ix('monster', k);
+const flip = (table) => new Map(Object.entries(table).map(([c, w]) => [w, c]));
+const at = (list, k, fallback = 0) => {
+    const i = list.indexOf(k);
+    return i < 0 ? fallback : i;
+};
+// A level-id's d_level (FIELDS 3.1); C's zero level for null.
+const dlevelOf = (state, id) => (id ? { dnum: ledger_to_dnum(Number(id.slice(6)), state),
+    dlevel: ledger_to_dlev(Number(id.slice(6)), state) } : { dnum: 0, dlevel: 0 });
+const idNumber = (id) => (id ? Number(id.slice(id.lastIndexOf(':') + 1)) : 0);
+const unroom = (id) => (id ? Number(id.slice(5)) : 0);
+// A ROOMOFFSET-biased C room string of room slot ids, NUL-filled to 5.
+const roomString = (ids) => Array.from({ length: 5 }, (_, i) => (ids[i] ? unroom(ids[i]) + ROOMOFFSET : 0));
+
+// ── Glyphs (FIELDS 5.1, 8.2, 14) ──
+//
+// Every glyph number's record, once, read backwards; both sides have their
+// defaults expanded, since a record may leave them out.
+let GLYPHS = null;
+const glyphKey = (record) => JSON.stringify(sortKeys(expand(record, DEFS.drawnGlyph)));
+function glyphNumber(record) {
+    if (!GLYPHS) {
+        GLYPHS = new Map();
+        for (let g = G.MAX_GLYPH - 1; g >= 0; g--) GLYPHS.set(glyphKey(X.drawnGlyph(g)), g);
+    }
+    return GLYPHS.get(glyphKey(record)) ?? G.GLYPH_UNEXPLORED_OFF;
+}
+function sortKeys(v) {
+    if (Array.isArray(v)) return v.map(sortKeys);
+    if (v === null || typeof v !== 'object') return v;
+    return Object.fromEntries(Object.keys(v).sort().map((k) => [k, sortKeys(v[k])]));
+}
+// A remembered glyph record, as js/display.js keeps it; unexplored is none.
+const remembered = (record) => (record.kind === 'unexplored' ? undefined
+    : remembered_glyph_from_presentation({ glyph: glyphNumber(record) }));
+
+// TerrainFlagState (FIELDS 9.8): every (typ, flags) pair's record.
+let TERRAIN = null;
+function terrainBits(cell) {
+    if (!TERRAIN) {
+        TERRAIN = new Map();
+        for (let typ = KEYS.terrain.length - 1; typ >= 0; typ--) {
+            for (let flags = 31; flags >= 0; flags--)
+                TERRAIN.set(JSON.stringify(sortKeys(X.terrainFlagState(typ, flags))), [typ, flags]);
+        }
+    }
+    const probe = X.terrainFlagState(ix('terrain', cell.terrain), 0);
+    const key = Object.fromEntries(Object.keys(probe).map((k) => [k, cell[k] ?? probe[k]]));
+    return TERRAIN.get(JSON.stringify(sortKeys(key))) ?? [ix('terrain', cell.terrain), 0];
+}
+
+// ── Entities ──
+//
+// Every object and monster is allocated before any is filled, so that a
+// reference can be resolved whatever order the records come in.
+class Reader {
+    constructor(state, parts) {
+        this.state = state;
+        this.parts = parts;
+        this.objects = new Map();  // o_id -> obj
+        this.monsters = new Map(); // m_id -> mon
+        this.owner = new Map();    // entity -> part id
+        for (const [id, part] of Object.entries(parts)) {
+            for (const rec of Object.values(part.entities?.objects ?? {})) this.allocObject(rec, id);
+            for (const rec of Object.values(part.entities?.monsters ?? {})) {
+                const mon = newMonster({ m_id: idNumber(rec.id) });
+                this.monsters.set(mon.m_id, mon);
+                this.owner.set(mon, id);
+            }
+        }
+    }
+
+    allocObject(rec, part) {
+        const obj = newObject({ o_id: idNumber(rec.id) });
+        this.objects.set(obj.o_id, obj);
+        this.owner.set(obj, part);
+        return obj;
+    }
+
+    ref(r) {
+        if (!r) return null;
+        const id = r.$ref.slice(r.$ref.lastIndexOf('/') + 1);
+        return id.startsWith('object:') ? this.objects.get(idNumber(id)) ?? null
+            : this.monsters.get(idNumber(id)) ?? null;
+    }
+
+    obj(id) { return this.objects.get(idNumber(id)) ?? null; }
+    mon(id) { return this.monsters.get(idNumber(id)) ?? null; }
+
+    // A C chain of `ids` linked through `link`; its head.
+    chain(ids, link, lookup = (id) => this.obj(id)) {
+        const nodes = ids.map(lookup).filter(Boolean);
+        nodes.forEach((n, i) => { n[link] = nodes[i + 1] ?? null; });
+        return nodes[0] ?? null;
+    }
+}
+
+// ── Object (FIELDS 7.1) ──
+
+function fillObject(r, obj, rec, levels) {
+    const state = r.state;
+    obj.otyp = ix('object', rec.type);
+    obj.oclass = state.objects[obj.otyp]?.oc_class ?? 0;
+    obj.quan = num(rec.quantity);
+    obj.owt = rec.weight;
+    obj.invlet = rec.inventoryLetter;
+    obj.oartifact = rec.artifact ? ix('artifact', rec.artifact) : 0;
+    obj.age = num(rec.age);
+    obj.owornmask = num(rec.wornMask);
+    obj.oeaten = rec.nutritionRemaining;
+    obj.timed = rec.timersAttached;
+    const c = rec.condition;
+    Object.assign(obj, { oeroded: c.primaryDamage, oeroded2: c.secondaryDamage,
+        oerodeproof: c.damageProof, recharged: c.rechargeCount,
+        olocked: c.locked, obroken: c.broken, otrapped: c.hazardActive });
+    for (const [wire, m] of X.OBJECT_FLAGS) obj[m] = Boolean(rec[wire]);
+    obj.how_lost = at(X.LOSS_REASONS, rec.lossReason);
+    obj.cobj = r.chain(rec.contents, 'nobj');
+    for (let o = obj.cobj; o; o = o.nobj) o.v = obj;
+    const x = rec.extra;
+    if (x.givenName || x.attachedMonster || x.associatedIdentity || x.billingWeight) {
+        obj.oextra = newoextra();
+        if (x.givenName) obj.oextra.oname = x.givenName;
+        if (x.attachedMonster) {
+            const m = newMonster({ m_id: idNumber(x.attachedMonster.id) });
+            fillMonster(r, m, x.attachedMonster, levels);
+            obj.oextra.omonst = m;
+        }
+        if (x.associatedIdentity) obj.oextra.omid = idNumber(x.associatedIdentity);
+        if (x.billingWeight) obj.oextra.omid = x.billingWeight;
+    }
+    const p = rec.placement;
+    if (p.kind === 'migrating') {
+        obj.where = OBJ_MIGRATING;
+        if (p.destination) Object.assign(obj, { ox: p.destination.ledger !== undefined
+            ? ledger_to_dnum(p.destination.ledger, state) : 0,
+        oy: ledger_to_dlev(p.destination.ledger, state) });
+        obj.omigr_from_dnum = ledger_to_dnum(p.migrationOrigin.ledger, state);
+        obj.omigr_from_dlevel = ledger_to_dlev(p.migrationOrigin.ledger, state);
+        obj.owornmask = ix('migrationArrival', p.arrival) | (p.doNotBreak ? 1024 : 0)
+            | (p.doNotScatter ? 2048 : 0) | (p.toSpecies ? 4096 : 0) | (p.leftovers ? 8192 : 0);
+        if (p.toSpecies) obj.corpsenm = p.migrationTraits.reduce((m, t) => m | ix('migrationTrait', t), 0);
+    } else {
+        obj.where = { floor: OBJ_FLOOR, buried: OBJ_BURIED, contained: OBJ_CONTAINED,
+            'hero-inventory': OBJ_INVENT, 'monster-inventory': OBJ_MINVENT, 'shop-bill': OBJ_ONBILL,
+            deleted: OBJ_DELETED }[p.kind] ?? OBJ_FREE;
+        if (rec.position) [obj.ox, obj.oy] = rec.position;
+        if (p.kind === 'monster-inventory') obj.v = r.ref(p.monster);
+        if (p.kind === 'contained') obj.v = r.ref(p.container);
+    }
+    if (!p.toSpecies) typeFields(r, obj, rec);
+    const raw = rec.unmodeledState ?? {};
+    for (const k of ['spe', 'corpsenm', 'usecount']) if (k in raw) obj[k] = raw[k];
+    for (const k of ['olocked', 'obroken', 'otrapped', 'bypass']) if (raw[k]) obj[k] = true;
+    const saddle = rec.extensions?.['org.nethack.saddle-carrier-history'];
+    if (saddle) obj.corpsenm = idNumber(saddle.formerCarrier);
+}
+
+// The inverse of js/livesnap.js typeFields(): spe, corpsenm and usecount
+// from the fields the type's stateKind selects.
+function typeFields(r, obj, rec) {
+    const shape = r.state.objects[obj.otyp]?.mod?.like ?? obj.otyp;
+    const gender = () => at(X.CORPSE_GENDERS, rec.gender);
+    // mkobj.c mksobj() starts every object at NON_PM and a gem at 0.
+    obj.corpsenm = obj.oclass === GEM_CLASS ? 0 : NON_PM;
+    switch (OBJECT_STATE[shape]) {
+    case 'enchantment': obj.spe = rec.enchantment; break;
+    case 'charges': obj.spe = rec.charges; break;
+    case 'statue': obj.corpsenm = unspecies(rec.species); obj.spe = gender() | (rec.historic ? 4 : 0); break;
+    case 'corpse': case 'figurine': obj.corpsenm = unspecies(rec.species); obj.spe = gender(); break;
+    case 'egg':
+        obj.corpsenm = unspecies(rec.species);
+        obj.spe = rec.royalJellyUpgraded ? 2 : rec.laidByHero ? 1 : 0;
+        break;
+    case 'tin':
+        obj.corpsenm = unspecies(rec.species);
+        obj.spe = rec.tinContents === 'spinach' ? 1
+            : rec.preparation ? -ix('tinPreparation', rec.preparation) - 1 : 0;
+        break;
+    case 'fruit': obj.spe = idNumber(rec.fruit); break;
+    case 'candy wrapper': obj.spe = ix('candyWrapper', rec.wrapper); break;
+    case 'towel': obj.spe = rec.wetness; break;
+    case 'candelabrum': obj.spe = rec.attachedCandles; break;
+    case 'magic lamp': obj.spe = rec.djinniPresent ? 1 : 0; break;
+    case 'special container':
+        obj.spe = at(['ordinary', "Schrodinger's cat", 'royal coffers'], rec.specialContents);
+        break;
+    case 'leash': obj.corpsenm = rec.leashedMonster ? idNumber(rec.leashedMonster.$ref.split('/').at(-1)) : 0; break;
+    case 'potion origin': obj.corpsenm = rec.fromSink ? 1 : 0; break;
+    case 'spellbook study': obj.usecount = rec.studyCount; obj.corpsenm = 0; break;
+    case 'novel': obj.corpsenm = rec.novelIndex; obj.usecount = rec.studyCount; break;
+    case 'scare monster scroll': obj.spe = rec.pickupState === 'picked up' ? 1 : 0; break;
+    case 'mail scroll': obj.spe = at(['normal', 'bones or wish', 'written'], rec.provenance); break;
+    case 'venom': obj.spe = rec.createdByHero ? 1 : 0; break;
+    case 'light origin': obj.spe = rec.transformedFromSpecialLight ? 0 : 1; break;
+    case 'stack variant': obj.spe = rec.stackVariant; break;
+    default: break;
+    }
+}
+
+// ── Monster (FIELDS 6.1) ──
+
+function fillMonster(r, mon, rec, levels) {
+    const state = r.state;
+    mon.mnum = unspecies(rec.species);
+    mon.data = state.mons[mon.mnum];
+    mon.cham = unspecies(rec.originalShapechangerSpecies);
+    if (rec.position) [mon.mx, mon.my] = rec.position;
+    [mon.mux, mon.muy] = rec.believedHeroPosition;
+    rec.track.forEach((p, i) => { mon.mtrack[i] = pt(p); });
+    mon.mgoal = pt(rec.goal);
+    Object.assign(mon, { mhp: rec.hitPoints, mhpmax: rec.maximumHitPoints, m_lev: rec.level,
+        malign: rec.alignmentValue, movement: rec.movement, mspeed: at(X.SPEEDS, rec.speed),
+        permspeed: at(X.SPEEDS, rec.intrinsicSpeed), mlstmv: num(rec.lastMove),
+        mspec_used: rec.specialCooldown, meating: rec.eatingTurns, mtame: rec.tameness,
+        mfleetim: rec.fleeTurns, mblinded: rec.blindTurns, mfrozen: rec.frozenTurns,
+        mstrategy: num(rec.strategy) | 0, mtrapseen: num(rec.trapKnowledge) | 0,
+        mintrinsics: num(rec.intrinsicResistances), mextrinsics: num(rec.extrinsicResistances),
+        seen_resistance: num(rec.observedHeroResistances) });
+    for (const [wire, m] of X.MONSTER_STATUSES) mon[m] = Boolean(rec.statuses[wire]);
+    let mstate = 0;
+    for (const [wire, bit] of X.TRANSIT_BITS) if (rec.transitState[wire]) mstate |= bit;
+    if (rec.placement === 'limbo') mstate |= 0x08 | 0x04;
+    if (rec.placement === 'migrating') mstate |= 0x04;
+    if (rec.placement === 'detached') mstate |= 0x02;
+    mon.mstate = rec.unmodeledState?.mstate ?? mstate;
+    if (rec.speciesLeftovers) mon.migflags |= 8192;
+    appearanceFields(mon, rec.appearance);
+    mon.minvent = r.chain(rec.inventory, 'nobj');
+    for (let o = mon.minvent; o; o = o.nobj) o.v = mon;
+    mon.mw = r.ref(rec.wielded);
+    mon.misc_worn_check = num(rec.wornMask) | (rec.gearRecheckPending ? I_SPECIAL : 0);
+    mon.weapon_check = ix('weaponCheck', rec.weaponPreference);
+    const w = rec.wormState;
+    mon.wormno = w.kind === 'none' ? 0 : w.kind === 'level worm' ? idNumber(w.wormId) : w.segmentCount;
+    if (rec.placement === 'migrating' || rec.placement === 'limbo') {
+        const dest = dlevelOf(state, rec.destinationLevel);
+        [mon.mux, mon.muy] = [dest.dnum, dest.dlevel];
+        mon.mtrack[0] = { x: ix('migrationArrival', rec.arrivalMode),
+            y: (rec.arrivingFromDeeperLevel ? 1 : 0) | (rec.originWasWizardTower ? 2 : 0) };
+        mon.mtrack[1] = pt(rec.preferredPosition);
+        mon.mtrack[2] = { x: ledger_to_dnum(rec.originLevel.ledger, state),
+            y: ledger_to_dlev(rec.originLevel.ledger, state) };
+    }
+    monsterExtra(r, mon, rec.extra, levels.get(r.owner.get(mon)));
+}
+
+function appearanceFields(mon, a) {
+    const corpse = (value) => { (mon.mextra ??= {}).mcorpsenm = value; };
+    mon.m_ap_type = (a.descriptionKnown ? 8 : 0)
+        | ({ self: 0, 'map feature': 1, object: 2, monster: 3 }[a.kind] ?? 0);
+    mon.mappearance = 0;
+    if (a.kind === 'map feature') {
+        mon.mappearance = ix('mapSymbol', a.value);
+        if (a.altarAlignment) corpse(['unaligned', 'chaotic', 'neutral', , 'lawful'].indexOf(a.altarAlignment));
+    } else if (a.kind === 'object') {
+        mon.mappearance = ix('object', a.value);
+        if (a.objectSpecies !== undefined && a.objectSpecies !== null) corpse(unspecies(a.objectSpecies));
+        else if (a.fruit) corpse(idNumber(a.fruit));
+    } else if (a.kind === 'monster') {
+        mon.mappearance = unspecies(a.value);
+    }
+}
+
+function monsterExtra(r, mon, x, away) {
+    const state = r.state;
+    const extra = () => (mon.mextra ??= {});
+    const back = away ?? 0;
+    if (x.givenName) extra().mgivenname = x.givenName;
+    if (x.vaultGuard) {
+        const g = x.vaultGuard;
+        extra().egd = { parentmid: mon.m_id, fcbeg: g.restoreCursor, fcend: g.constructedLength,
+            vroom: unroom(g.vaultRoom), gdx: g.goal[0], gdy: g.goal[1], ogx: g.previousPosition[0],
+            ogy: g.previousPosition[1], gdlevel: dlevelOf(state, g.homeLevel), warncnt: g.warningCount,
+            dropgoldcnt: g.dropGoldDemandCount, gddone: g.released ? 1 : 0, witness: num(g.witnessFlags),
+            fakecorr: Array.from({ length: 32 }, (_, i) => {
+                const c = g.fakeCorridor[i];
+                if (!c) return { fx: 0, fy: 0, ftyp: 0, flags: 0 };
+                const [ftyp, flags] = terrainBits(c.state);
+                return { fx: c.position[0], fy: c.position[1], ftyp, flags };
+            }) };
+    }
+    if (x.priest) {
+        const p = x.priest;
+        extra().epri = { parentmid: mon.m_id, shroom: unroom(p.shrineRoom) + ROOMOFFSET,
+            shralign: ix('alignment', p.shrineAlignment), shrpos: pt(p.shrinePosition),
+            shrlevel: dlevelOf(state, p.shrineLevel), cheapskate_count: p.cheapskateCount,
+            intone_time: num(p.lastIntoneMove), enter_time: num(p.lastEnterMove),
+            hostile_time: num(p.lastHostileMove), peaceful_time: num(p.lastPeacefulMove) };
+    }
+    if (x.shopkeeper) {
+        const s = x.shopkeeper;
+        const bill = s.bill.map((b) => ({ bo_id: idNumber(b.objectId), useup: b.usedUp,
+            price: num(b.unitPrice), bquan: num(b.usedQuantity) }));
+        extra().eshk = { parentmid: mon.m_id, robbed: num(s.robbed), credit: num(s.credit),
+            debit: num(s.debit), loan: num(s.loan), shoptype: ix('roomType', s.shopType),
+            shoproom: unroom(s.shopRoom) + ROOMOFFSET, following: s.following, surcharge: s.surcharge,
+            dismiss_kops: s.dismissKops, shk: pt(s.homePosition), shd: pt(s.doorPosition),
+            shoplevel: dlevelOf(state, s.shopLevel), billct: bill.length, bill,
+            bill_p: s.occupancyRecheckPending ? -1000 : bill.length ? bill : null,
+            break_seq: s.breakSequence, seq_peaceful: s.sequenceWasPeaceful, visitct: s.visitCount,
+            customer: s.customerName, shknam: s.shopkeeperName };
+    }
+    if (x.minion) {
+        extra().emin = { parentmid: mon.m_id, min_align: ix('alignment', x.minion.alignment),
+            renegade: x.minion.renegade };
+    }
+    if (x.pet) {
+        const p = x.pet;
+        extra().edog = { parentmid: mon.m_id, droptime: num(p.lastDropMove) - back,
+            dropdist: p.lastDropDistance, apport: p.apport, whistletime: num(p.lastWhistleMove),
+            hungrytime: num(p.hungryAtMove) - back, ogoal: pt(p.previousGoal), abuse: p.abuse,
+            revivals: p.revivals, mhpmax_penalty: p.maximumHpPenalty, killed_by_u: p.heroTriedToKill };
+    }
+    if (x.bones) {
+        const b = x.bones;
+        extra().ebones = { role: ix('role', b.role), race: ix('race', b.race),
+            oldalign: { type: ix('alignment', b.oldAlignment.type), record: b.oldAlignment.record,
+                abuse: b.oldAlignment.abuse },
+            deathlevel: b.experienceLevelAtDeath, luck: b.luck, mnum: unspecies(b.species),
+            female: b.female ? 1 : 0, demigod: b.demigod ? 1 : 0, crowned: b.crowned ? 1 : 0,
+            parentmid: mon.m_id };
+    }
+}
+
+// ── Global part (FIELDS 4) ──
+
+// GameplayFlags (FIELDS 4.6), over the flags the rc file gave.
+function restoreFlags(state, gf, player) {
+    const f = state.flags;
+    for (const [wire, path] of X.FLAG_BOOLEANS) {
+        const invert = path.startsWith('!');
+        const [group, name] = path.replace('!', '').split('.');
+        state[group][name] = gf[wire] !== invert;
+    }
+    const alert = gf.suppressAlertsBefore.split('.').map(Number);
+    const disclose = flip(X.DISCLOSE);
+    Object.assign(f, {
+        paranoia_bits: num(gf.paranoidConfirmations), versinfo: num(gf.versionComponents),
+        autounlock: num(gf.autoUnlockActions), pile_limit: gf.pileLimit, end_top: gf.scoreListTop,
+        end_around: gf.scoreListAround, pickup_burden: ix('burden', gf.pickupBurden),
+        vanq_sortmode: at(X.VANQUISHED_SORT, gf.vanquishedSort),
+        pantheon: ix('pantheon', gf.selectedPantheon),
+        suppress_alert: alert.length === 3 ? ((alert[0] << 24) | (alert[1] << 16) | (alert[2] << 8)) >>> 0 : 0,
+        discosort: flip(X.DISCO_SORT).get(gf.discoverySort), sortloot: flip(X.LOOT_SORT).get(gf.lootSort),
+        inv_order: [...gf.inventoryClassOrder.map((k) => ix('objectClass', k)), 0],
+        pickup_types: gf.pickupClasses.map((k) => ix('objectClass', k)),
+        menu_style: ix('menuStyle', gf.menuStyle), lootabc: gf.lootLetterStyle === 'a/b/c',
+        runmode: ix('runDisplayMode', gf.runDisplayMode),
+        end_disclose: ['inventory', 'attributes', 'vanquished', 'genocided', 'conduct', 'overview']
+            .map((k) => disclose.get(gf.disclosurePolicy[k])),
+    });
+    f.inv_order.length = Math.max(f.inv_order.length, 1);
+    state.iflags.msg_history = gf.messageHistoryLimit;
+    const layout = gf.directionKeyLayout;
+    state.iflags.num_pad = !layout.startsWith('vi');
+    state.iflags.num_pad_mode = layout === 'vi with y-z swap' || layout.endsWith('pc compatibility') ? 1 : 0;
+    if (layout.startsWith('phone')) state.iflags.num_pad_mode |= 2;
+    state.iflags.menuinvertmode = at(X.MENU_INVERT, gf.menuInvertBehavior, 1);
+    state.iflags.prevmsg_window = flip(X.PREVMSG).get(gf.previousMessageDisplay);
+    // PlayerIdentity (FIELDS 4.5): what role_init() and u_init read.
+    f.initrole = ix('role', player.role);
+    f.initrace = ix('race', player.race);
+    f.initgend = player.initialGender === 'female' ? 1 : 0;
+    f.initalign = alignIndex(player.alignment);
+    f.female = player.gender === 'female';
+    state.wizard = f.debug;
+    state.discover = f.explore;
+}
+
+// role.c aligns[]: lawful, neutral, chaotic.
+const alignIndex = (k) => ['lawful', 'neutral', 'chaotic'].indexOf(k);
+
+function hexWord(s) {
+    return BigInt.asUintN(64, BigInt(`0x${s}`));
+}
+function rngStream(ctx, rec) {
+    Object.assign(ctx, { a: hexWord(rec.accumulator), b: hexWord(rec.lastResult),
+        c: hexWord(rec.counter), n: rec.remaining, m: rec.memory.map(hexWord), r: rec.results.map(hexWord) });
+}
+
+// Hero (FIELDS 5.1), into the u that u_init_misc() made.
+function restoreHero(r, h, player) {
+    const s = r.state;
+    const u = s.u;
+    [u.ux, u.uy] = h.position;
+    [u.ux0, u.uy0] = h.previousPosition;
+    Object.assign(u, { dx: h.direction.dx, dy: h.direction.dy, dz: h.direction.dz });
+    if (h.travelTarget) [u.tx, u.ty] = h.travelTarget;
+    u.uz = dlevelOf(s, h.level);
+    u.uz0 = dlevelOf(s, h.previousLevel);
+    if (h.destinationLevel) u.utolev = dlevelOf(s, h.destinationLevel);
+    const t = h.destinationType;
+    u.utotype = !h.destinationLevel ? 0 : ({ portal: 4, falling: 2, stairs: 1 }[t.mechanism] ?? 0)
+        | (t.removePortal ? 0x10 : 0) | (t.deferred ? 0x20 : 0);
+    u.ucamefrom = dlevelOf(s, h.cameFromLevel);
+    u.umoved = h.moved;
+    u.last_str_turn = h.corridorTurnBias;
+    u.umovement = h.movementPoints;
+    const e = h.experience;
+    Object.assign(u, { ulevel: e.currentLevel, ulevelmax: e.highestRecoverableLevel,
+        ulevelpeak: e.highestLevelEver, uexp: num(e.experiencePoints), urexp: num(e.scoreExperience),
+        uhpinc: [...e.levelHpGains], ueninc: [...e.levelEnergyGains],
+        uhp: h.health.current, uhpmax: h.health.maximum, uhppeak: h.health.peakMaximum,
+        uen: h.energy.current, uenmax: h.energy.maximum, uenpeak: h.energy.peakMaximum });
+    const p = h.polymorph;
+    Object.assign(u, { umonster: unspecies(p.baseSpecies), umonnum: unspecies(p.currentSpecies),
+        mcham: p.chameleonBaseSpecies ? unspecies(p.chameleonBaseSpecies) : 0, mh: p.currentHp,
+        mhmax: p.maximumHp, mtimedone: p.remainingTurns, mfemale: p.savedHumanGender === 'female' });
+    X.ATTRIBUTES.forEach((name, i) => {
+        const a = h.attributes[name];
+        u.acurr.a[i] = a.current;
+        u.amax.a[i] = a.maximum;
+        u.abon[i] = a.bonus;
+        u.aexe[i] = a.exercise;
+        u.atemp[i] = a.temporary;
+        u.atime[i] = a.temporaryTimeout;
+        u.macurr.a[i] = p.savedHumanCurrentAttributes[name];
+        u.mamax.a[i] = p.savedHumanMaximumAttributes[name];
+    });
+    if (p.appearance.kind !== 'self') appearanceFields(s.youmonst, p.appearance);
+    KEYS.property.forEach((name, i) => {
+        if (!name) return;
+        const prop = h.properties[name];
+        Object.assign(u.uprops[i], { intrinsic: num(prop.intrinsic), extrinsic: num(prop.extrinsic),
+            blocked: num(prop.blocked) });
+    });
+    Object.assign(u, { nv_range: h.visionRanges.night, xray_range: h.visionRanges.xray,
+        unblind_telepat_range: h.visionRanges.unblindTelepathy, uhunger: h.hunger.nutrition,
+        uhs: at(X.HUNGER, h.hunger.category) });
+    const al = h.alignment;
+    u.ualign = { type: ix('alignment', al.type), record: al.record, abuse: al.abuse };
+    u.ualignbase = [ix('alignment', al.baseCurrent), ix('alignment', al.baseOriginal)];
+    Object.assign(u, { uluck: h.luck.base, moreluck: h.luck.carriedBonus });
+    const cb = h.combatBonuses;
+    Object.assign(u, { uhitinc: cb.toHit, udaminc: cb.damage, uac: cb.armorClass,
+        uspellprot: cb.spellProtection, usptime: cb.spellProtectionRemaining,
+        uspmtime: cb.spellProtectionInterval });
+    const pr = h.prayer;
+    Object.assign(u, { ugangr: pr.godAnger, ugifts: pr.artifactGifts, ublessed: pr.blessing,
+        ublesscnt: pr.blessingCooldown, uinvulnerable: pr.invulnerable, udg_cnt: pr.demigodTurns });
+    const rm = h.rooms;
+    Object.assign(u, { urooms: roomString(rm.currentRooms), urooms0: roomString(rm.previousRooms),
+        uentered: roomString(rm.enteredRooms), ushops: roomString(rm.currentShops),
+        ushops0: roomString(rm.previousShops), ushops_entered: roomString(rm.enteredShops),
+        ushops_left: roomString(rm.leftShops) });
+    u.utrap = h.trap.remainingTurns;
+    u.utraptype = at(X.HERO_TRAP, h.trap.kind);
+    Object.assign(u, { uswallow: h.swallowing.active, uswldtim: h.swallowing.swallowedTurns,
+        ustuck: r.ref(h.swallowing.stuckTo), usteed: r.ref(h.riding.steed),
+        ugallop: h.riding.gallopTurns, urideturns: num(h.riding.totalRidingTurns) });
+    u.ustuck_mid = u.ustuck?.m_id ?? 0;
+    u.usteed_mid = u.usteed?.m_id ?? 0;
+    const pu = h.punishment;
+    s.uball = r.ref(pu.ball);
+    s.uchain = r.ref(pu.chain);
+    u.bc_felt = pu.feltMask;
+    u.bc_order = pu.displayOrder[0] === 'ball' ? 1 : pu.displayOrder[0] === 'chain' ? 2 : 0;
+    u.bglyph = glyphNumber(pu.ballUnderlyingGlyph);
+    u.cglyph = glyphNumber(pu.chainUnderlyingGlyph);
+    s.invent = r.chain(h.inventory, 'nobj');
+    for (const [slot, g] of X.EQUIPMENT) s[g] = r.ref(h.equipment[slot]);
+    s.unweapon = h.equipment.showBashingReminder;
+    const sk = h.skills;
+    u.weapon_slots = sk.slots;
+    u.skills_advanced = sk.advances;
+    sk.advancementHistory.forEach((k, i) => { u.skill_record[i] = ix('skill', k); });
+    KEYS.skill.forEach((name, i) => {
+        if (!name) return;
+        const e = sk.skills[name];
+        Object.assign(u.weapon_skills[i], { skill: e.current, max_skill: e.maximum, advance: e.advance });
+    });
+    u.twoweap = sk.twoWeaponing;
+    h.spells.forEach((sp, i) => {
+        Object.assign(s.svs.spl_book[i], { sp_id: ix('object', sp.spell), sp_lev: sp.level, sp_know: sp.knowledge });
+    });
+    for (const [wire, c] of X.CONDUCT) u.uconduct[c] = h.conduct[wire];
+    const rp = h.roleplay;
+    Object.assign(u.uroleplay, { blind: rp.blind, nudist: rp.nudist, deaf: rp.deaf, pauper: rp.pauper,
+        reroll: rp.rerollEnabled, numbones: rp.bonesFilesLoaded, numrerolls: rp.rerollsUsed });
+    for (const [wire, c] of X.EVENTS) {
+        const v = h.events[wire];
+        u.uevent[c] = typeof v === 'boolean' ? (v ? 1 : 0) : v;
+    }
+    const po = h.possessions;
+    Object.assign(u.uhave, { amulet: po.amulet ? 1 : 0, bell: po.bell ? 1 : 0, book: po.book ? 1 : 0,
+        menorah: po.candelabrum ? 1 : 0, questart: po.questArtifact ? 1 : 0 });
+    u.uachieved.fill(0);
+    h.achievements.forEach((a, i) => {
+        const n = ix('achievement', a.achievement);
+        u.uachieved[i] = a.gender === 'female' ? -n : n;
+    });
+    Object.assign(u, { umortality: h.mortality, ugrave_arise: unspecies(h.graveAriseSpecies),
+        umoney0: num(h.moneyAtStart), uinvault: h.vaultTurns, usleep: num(h.sleepStartMove),
+        ulycn: unspecies(h.lycanthropeSpecies),
+        usick_type: (h.sicknessKinds.includes('food poisoning') ? 1 : 0) | (h.sicknessKinds.includes('illness') ? 2 : 0),
+        umconf: h.confuseMonsterCharges, ucreamed: h.creamBlindnessTurns, uinwater: h.inWater,
+        uedibility: h.canSenseUnsafeFood, ucleansed: num(h.lastCleansedMove), uburied: h.buried,
+        uundetected: h.undetected, uhandedness: h.handedness === 'left-handed' ? 1 : 0 });
+}
+
+// Object.assign() that keeps a C bit field the engine holds as a number
+// (js/context.js zero_context_info() makes them 0) a number.
+function assign(target, values) {
+    for (const [k, v] of Object.entries(values))
+        target[k] = typeof v === 'boolean' && typeof target[k] === 'number' ? Number(v) : v;
+    return target;
+}
+
+// CommandContextState (FIELDS 12.1): svc.context and the statics it names.
+function restoreContext(r, cc, moves) {
+    const s = r.state;
+    const c = s.context;
+    const historical = (id) => idNumber(id);
+    const traitMask = (keys) => keys.reduce((m, k) => m | ix('migrationTrait', k), 0);
+    assign(c, {
+        no_of_wizards: cc.wizardCount, run: ix('commandRunMode', cc.runMode),
+        startingpet_mid: historical(cc.startingPet), startingpet_typ: unspecies(cc.startingPetSpecies),
+        current_fruit: historical(cc.currentFruit), mysteryforce: cc.mysteriousForceCounter,
+        rndencode: cc.randomizedEscapeIntroducer, warnlevel: cc.warningLevel,
+        next_attrib_check: num(cc.nextAttributeCheckMove), seer_turn: num(cc.nextClairvoyanceMove),
+        snickersnee_turn: num(cc.lastSnickersneeMove), stethoscope_seq: num(cc.lastStethoscopeMove),
+        travel: cc.travel, travel1: cc.firstTravelStep, forcefight: cc.forceFight, nopick: cc.suppressPickup,
+        made_amulet: cc.madeAmulet, mon_moving: cc.monstersMoving, mv: cc.movementInProgress,
+        bypasses: cc.objectBypassesPresent, door_opened: cc.doorOpenedThisMonsterTurn,
+        resume_wish: cc.resumeWish, tips: num(cc.tipsShown),
+    });
+    c.jingle = Array.from({ length: c.jingle.length }, (_, i) => cc.jingle.charCodeAt(i) || 0);
+    s.mkot_trap_warn_count = cc.makeObjectTrapWarningCount;
+    const d = cc.digging;
+    assign(c.digging, { effort: d.effort, level: dlevelOf(s, d.level), pos: pt(d.position),
+        lastdigtime: num(d.lastDigMove), down: d.down, chew: d.chewing, warned: d.warned, quiet: d.quiet });
+    const lock = cc.lockAttempt;
+    if (lock) {
+        const tool = lock.method.kind === 'picking' ? ix('object', flip(X.LOCK_TOOL).get(lock.method.tool)) : 0;
+        s.xlock = { usedtime: lock.usedTurns, chance: lock.successChance,
+            picktyp: tool || (lock.method.force === 'blade' ? 1 : 0), magic_key: lock.magicKey,
+            door: lock.door ? s.level?.at?.(...lock.door) ?? pt(lock.door) : null, box: r.ref(lock.box) };
+    }
+    c.tin.tin = r.ref(cc.tin.object);
+    c.tin.usedtime = cc.tin.usedTurns;
+    c.tin.reqtime = cc.tin.requiredTurns;
+    c.spbook.book = r.ref(cc.spellbook.object);
+    c.spbook.delay = cc.spellbook.remainingDelay;
+    const tk = cc.takeoff;
+    assign(c.takeoff, { mask: num(tk.remainingMask), what: num(tk.currentMask),
+        delay: tk.remainingDelay, cancelled_don: tk.cancelledPuttingOn, disrobing: tk.verb });
+    const m = cc.meal;
+    assign(c.victual, { piece: r.ref(m.object), usedtime: m.usedTurns, reqtime: m.requiredTurns,
+        nmod: m.nutritionPerTurnCode, canchoke: m.couldChoke, fullwarn: m.fullWarningGiven,
+        eating: m.eating, doreset: m.resetAtTurnEnd });
+    const e = cc.engraving;
+    assign(c.engraving, { text: e.text, nextc: e.nextCharacterIndex, stylus: r.ref(e.stylus),
+        type: at(X.ENGRAVING_TYPE, e.type), pos: pt(e.position), actionct: e.actionCount });
+    if (!e.text) c.engraving.nextc = null;
+    // dog.c makedog() ran once, in newgame(), and counted the name unless
+    // pettype:none kept it from making a pet.
+    s.gp.petname_used = s.gp.preferred_pet === 'n' ? 0 : 1;
+    const w = cc.warningTarget;
+    Object.assign(c.warntype, { obj: traitMask(w.objectTraits), polyd: traitMask(w.polymorphedTraits),
+        speciesidx: unspecies(w.species) });
+    c.polearm.hitmon = r.ref(cc.polearm.lastTarget);
+    c.objsplit.parent_oid = historical(cc.splitObjects.parent);
+    c.objsplit.child_oid = historical(cc.splitObjects.child);
+    assign(c.tribute, { enabled: cc.tribute.enabled, bookstock: cc.tribute.bookStocked,
+        Deathnotice: cc.tribute.deathNoticed });
+    c.novel.id = historical(cc.novel.object);
+    c.novel.count = cc.novel.passageCount;
+    cc.novel.passageIndices.forEach((v, i) => { c.novel.pasg[i] = v; });
+    const a = cc.achievementTracking;
+    assign(c.achieveo, { mines_prize_oid: historical(a.minesPrize),
+        soko_prize_oid: historical(a.sokobanPrize), castle_prize_old: historical(a.castlePrize),
+        minetn_reached: a.minetownReached });
+    if (a.minesPrizeType) c.achieveo.mines_prize_otyp = ix('object', a.minesPrizeType);
+    if (a.sokobanPrizeType) c.achieveo.soko_prize_otyp = ix('object', a.sokobanPrizeType);
+    if (a.castlePrizeType) c.achieveo.castle_prize_otyp = ix('object', a.castlePrizeType);
+    c.lifelist.total_seen_upclose = num(cc.lifeLists.seenUpClose);
+    c.lifelist.total_photographed = num(cc.lifeLists.photographed);
+    (s.command_queue ??= [[], []])[1] = cc.repeatCommand.map(repeatNode);
+    s.gb.bldrpush_oid = historical(cc.lastPushedBoulder);
+    s.gb.bldrpushtime = num(cc.lastBoulderPushMessageMove);
+    s.gn.noisetime = num(cc.lastMonsterCombatNoiseMove);
+    s.gf.far_noise = cc.lastMonsterCombatNoiseWasFar;
+    s.wailmsg = num(cc.lastWarningWailMove);
+    s.gf.followmsg = num(cc.lastShopkeeperFollowMessageMove);
+    s.shk_pickmovetime = num(cc.lastShopkeeperPickComplaintMove);
+    s.iflags.defer_decor = cc.deferredDecorPending;
+    if (cc.monsterAlignmentCacheMove !== '0' || cc.monsterAlignmentCacheSpecialLevel) {
+        s.align_shift_static = { oldmoves: num(cc.monsterAlignmentCacheMove),
+            lev: cc.monsterAlignmentCacheSpecialLevel
+                ? specialAt(s, cc.monsterAlignmentCacheSpecialLevel) : null };
+    }
+    s.go.oldcap = ix('burden', cc.lastReportedBurden);
+    s.lastinvnr = cc.inventoryLetterCursor;
+    if (cc.rememberedTravelTarget) s.iflags.travelcc = pt(cc.rememberedTravelTarget);
+    s.gb.bhitpos = pt(cc.lastHitPosition);
+    if (cc.lastMonsterCorpseDestroyed) s.gd.disintegested = true;
+    if (cc.savedMealHungerCategory) {
+        s.saved_hs = true;
+        s.save_hs = at(X.HUNGER, cc.savedMealHungerCategory);
+    }
+    void moves;
+}
+
+// The special level (sp_levchn entry) on a level, for align_shift()'s cache.
+function specialAt(state, id) {
+    const d = dlevelOf(state, id);
+    for (let sp = state.sp_levchn; sp; sp = sp.next)
+        if (sp.dlevel.dnum === d.dnum && sp.dlevel.dlevel === d.dlevel) return sp;
+    return null;
+}
+
+function repeatNode(e) {
+    switch (e.kind) {
+    case 'key': return { typ: 0, key: e.character.charCodeAt(0) };
+    case 'command': return { typ: 1, ec_entry: EXTCMDS().find((x) => x.ef_txt === e.command) };
+    case 'direction': return { typ: 2, dx: e.direction.dx, dy: e.direction.dy, dz: e.direction.dz };
+    case 'user input': return { typ: 3 };
+    default: return { typ: 4, value: e.value };
+    }
+}
+let extcmds = null;
+const EXTCMDS = () => extcmds;
+
+// HistoryState (FIELDS 12.2): the tty message window's ring and the
+// statics beside it.
+function restoreHistory(state, h) {
+    // The export lists the ring from its next write slot, cw.maxrow, so the
+    // oldest comes first; a ring that never wrapped holds them from slot 0.
+    // A full ring's rotation shows nowhere, so it is put back from slot 0.
+    const cw = messageWindow(state);
+    const rows = cw.data.length;
+    cw.data.fill(null);
+    cw.datlen.fill(0);
+    cw.moves = new Array(rows).fill(null);
+    cw.unsplit = new Array(rows).fill(false);
+    h.messages.forEach((m, i) => {
+        cw.data[i] = m.text;
+        // topl.c remember_topl(): the allocation, padded to eight bytes.
+        const bytes = new TextEncoder().encode(m.text).length + 1;
+        cw.datlen[i] = bytes + (8 - (bytes & 7));
+        cw.moves[i] = m.move == null ? null : num(m.move);
+    });
+    cw.maxrow = h.messages.length % rows;
+    cw.maxcol = (cw.maxrow - h.messageRecallOffset + rows) % rows;
+    state._ttyToplines = h.pendingMessage?.text ?? '';
+    state._ttyToplinesMove = h.pendingMessage ? num(h.pendingMessage.move) : state._ttyToplinesMove;
+    state._ttyPreviousMessage = h.repeatSuppressionMessage;
+    state.iflags.last_msg = at(X.MESSAGE_KIND, h.lastMessageKind);
+    state.gl.last_hider = idNumber(h.lastHidingMonster);
+    if (h.whatDoesIntroShown) state._dowhatdoesAsked = true;
+    if (h.versionInformationInitialized) state.gl.lua_ver = LUA_VERSION;
+    state.gs.simple_options_help = h.simpleOptionsHelpEnabled;
+    state.warn_obj_cnt = h.warningArtifactVisibleMonsterCount;
+    if (h.autoSelectHintWithoutConfirmationCount || h.autoSelectHintWithConfirmationCount) {
+        state.ga.A_first_hint = h.autoSelectHintWithoutConfirmationCount;
+        state.ga.A_second_hint = h.autoSelectHintWithConfirmationCount;
+    }
+    const later = (k, v) => { if (v) state[k] = v; };
+    later('_returnDoNotAnnoy', num(h.returningWeaponMessageCooldownMove));
+    later('elemental_clog_msgmv', num(h.elementalSiegeMessageCooldownMove));
+    later('cleaverClockwise', h.nextCleaverSweepDirection === 'clockwise');
+    later('mvl_change', at(['none', 'polymorph', 'lycanthropy'], h.pendingDelayedShapeChange));
+    later('ate_brains', num(h.lastCannibalismCheckMove));
+    state.iflags.prev_decor = ix('terrain', h.lastMentionedDecor);
+    state.gamelog = h.gameLog.map((g) => ({ turn: num(g.move), text: g.text,
+        flags: g.attributes.reduce((m, k) => m | ix('gameLogAttribute', k), 0) }));
+    if (h.wishHistory.length) {
+        state.wish_history = Array.from({ length: Math.max(h.wishHistory.length, 20) }, (_, i) => h.wishHistory[i] ?? null);
+        state.wish_history_idx = h.wishHistory.length % state.wish_history.length;
+    }
+}
+
+// DungeonState (FIELDS 11.1), over the dungeon init_dungeons() built: every
+// field comes from the record, matched by dungeon name, branch id and
+// special-level key.
+function restoreDungeon(state, d, levelIds) {
+    const amask = flip(X.AMASK);
+    const levelFlags = (dst, src) => {
+        dst.align = Number(amask.get(src.alignment) ?? 0);
+        for (const [wire, c] of X.LEVEL_FLAG_ROWS) dst[c] = src[wire];
+    };
+    const dnum = new Map(state.dungeons.slice(0, state.n_dgns).map((x, i) => [x.dname, i]));
+    for (const [name, rec] of Object.entries(d.dungeons)) {
+        const dg = state.dungeons[dnum.get(name)];
+        Object.assign(dg, { dname: rec.displayName, proto: rec.prototype, boneid: rec.bonesKey,
+            fill_lvl: rec.fillLevel, themerms: rec.themedRooms, entry_lev: rec.entryLevelNumber,
+            dunlev_ureached: rec.reachedLevelNumber, num_dunlevs: rec.levelCount,
+            ledger_start: rec.ledgerStart, depth_start: rec.depthStart });
+        levelFlags(dg.flags, { ...rec, alignment: rec.alignment });
+        if (rec.themedRoomsAlignmentOrder) {
+            const lua = flip(X.LUA_ALIGN);
+            (state._luathemes_loaded ??= {})[dnum.get(name)] = true;
+            (state.themeroom_align ??= {})[dnum.get(name)] = rec.themedRoomsAlignmentOrder.map((a) => lua.get(a));
+        }
+    }
+    const branches = new Map(state.branches.map((b) => [`branch:${b.id}`, b]));
+    state.branches = d.branchOrder.map((id) => {
+        const rec = d.branches[id];
+        const b = branches.get(id) ?? { id: idNumber(id), end1: { dnum: 0, dlevel: 0 }, end2: { dnum: 0, dlevel: 0 } };
+        if (rec.endpointA.kind === 'level') b.end1 = dlevelOf(state, rec.endpointA.level);
+        if (rec.endpointB.kind === 'level') b.end2 = dlevelOf(state, rec.endpointB.level);
+        b.type = at(X.BRANCH_TYPES, rec.type);
+        b.end1_up = rec.endOrientation === 'endpoint A upward';
+        return b;
+    });
+    state.branches.forEach((b, i) => { b.next = state.branches[i + 1] ?? null; });
+    state.svb.branches = state.branches[0] ?? null;
+    const specials = new Map((state.specialLevels ?? []).map((sp) => [sp.proto, sp]));
+    state.specialLevels = d.specialLevelOrder.map((id) => {
+        const rec = d.specialLevels[id];
+        const sp = specials.get(rec.key) ?? { proto: rec.key, flags: {} };
+        Object.assign(sp, { proto: rec.key, dlevel: dlevelOf(state, rec.level), boneid: rec.bonesKey,
+            rndlevs: rec.variantCount });
+        levelFlags(sp.flags, { ...rec.flags, alignment: rec.alignment });
+        sp.flags.town = rec.flags.town;
+        return sp;
+    });
+    state.specialLevels.forEach((sp, i) => { sp.next = state.specialLevels[i + 1] ?? null; });
+    state.sp_levchn = state.specialLevels[0] ?? null;
+    for (const rec of Object.values(d.generatedLevels)) {
+        const ledger = idNumber(rec.level);
+        let flags = level_info(ledger, state).flags & ~(VISITED | LFILE_EXISTS);
+        if (rec.visited) flags |= VISITED;
+        if (rec.partExists && !levelIds.current(rec.level)) flags |= LFILE_EXISTS;
+        level_info(ledger, state).flags = flags;
+    }
+    const topology = { ...state.dungeon_topology };
+    for (const [wire, c] of X.ANCHORS) topology[`d_${c}`] = dlevelOf(state, d.levelAnchors[wire]);
+    for (const [c, wire] of [['mines_dnum', 'minesDungeon'], ['quest_dnum', 'questDungeon'],
+        ['sokoban_dnum', 'sokobanDungeon'], ['tutorial_dnum', 'tutorialDungeon'], ['tower_dnum', 'towerDungeon']])
+        topology[`d_${c}`] = dnum.get(d[wire]);
+    for (const [k, v] of Object.entries(topology)) state[k.slice(2)] = v;
+    state.dungeon_topology = topology;
+    if (d.planeBubbleTraversal === 'forward') state.air_bubbles_up = true;
+    if (d.invocationPosition) state.inv_pos = pt(d.invocationPosition);
+}
+
+// KnowledgeState (FIELDS 11.2).
+function restoreKnowledge(state, k, generated) {
+    for (const [name, rec] of Object.entries(k.objectTypeKnowledge)) {
+        const o = state.objects[ix('object', name)];
+        const bound = (v, unseen) => (v === null ? unseen : num(v));
+        Object.assign(o, { oc_name_known: rec.nameKnown ? 1 : 0, oc_encountered: rec.encountered ? 1 : 0,
+            oc_uname: rec.userName,
+            oc_sell_minseen: bound(rec.sellPriceMinimumSeen, o.oc_sell_minseen),
+            oc_sell_maxseen: bound(rec.sellPriceMaximumSeen, o.oc_sell_maxseen),
+            oc_buy_minseen: bound(rec.buyPriceMinimumSeen, o.oc_buy_minseen),
+            oc_buy_maxseen: bound(rec.buyPriceMaximumSeen, o.oc_buy_maxseen) });
+    }
+    // o_init.c discover_object(): each class fills its own run of slots,
+    // from svb.bases[class].
+    state.svd.disco.fill(0);
+    for (const name of k.objectDiscoveries) {
+        const i = ix('object', name);
+        let slot = state.svb.bases[state.objects[i].oc_class];
+        while (state.svd.disco[slot]) slot++;
+        state.svd.disco[slot] = i;
+    }
+    for (const [name, known] of Object.entries(k.eggKnowledge))
+        if (known) state.mvitals[unspecies(name)].mvflags |= MV_KNOWS_EGG;
+    // dungeon.c init_mapseen() makes each record, in its sorted place.
+    state.svm.mapseenchn = [];
+    for (const m of Object.values(k.levelOverview)) {
+        const entry = init_mapseen(dlevelOf(state, m.level), state);
+        const f = m.features;
+        for (const [wire, c] of X.FEATURE_ROWS) entry.feat[c] = f[wire];
+        entry.feat.msalign = at(X.MSALIGN, f.altarAlignment);
+        entry.feat.shoptype = f.shopType === null ? 0 : f.shopType === 'untended' ? SHOPBASE - 1
+            : ix('roomType', f.shopType);
+        for (const [wire, c] of X.MAPSEEN_FLAG_ROWS) entry.flags[c] = m.flags[wire] ? 1 : 0;
+        entry.br = m.knownBranch ? state.branches.find((b) => `branch:${b.id}` === m.knownBranch) ?? null : null;
+        const custom = m.customName ?? generated[m.level]?.annotation ?? null;
+        if (custom) Object.assign(entry, { custom, custom_lth: custom.length });
+        for (const room of m.rooms) entry.msrooms[unroom(room.room)] = { seen: room.seen ? 1 : 0, untended: room.untended ? 1 : 0 };
+        entry.final_resting_place = linked(m.finalRestingPlaces.map((c) => ({ who: c.who, how: c.deathReason,
+            when: c.deathDatetime, frpx: c.position[0], frpy: c.position[1], bonesknown: c.known })));
+    }
+}
+
+// The head of a `next` chain of `nodes`.
+function linked(nodes, link = 'next') {
+    nodes.forEach((n, i) => { n[link] = nodes[i + 1] ?? null; });
+    return nodes[0] ?? null;
+}
+
+// ProgressState (FIELDS 11.3).
+function restoreProgress(state, p) {
+    const q = state.svq.quest_status;
+    for (const [wire, c] of X.QUEST_ROWS) if (p.quest[wire]) q[c] = 1;
+    const gender = (g) => at(['male', 'female', 'neuter'], g);
+    Object.assign(q, { ldrgend: gender(p.quest.leaderGender), nemgend: gender(p.quest.nemesisGender),
+        godgend: gender(p.quest.deityGender) });
+    if (p.quest.readinessRejections) q.not_ready = p.quest.readinessRejections;
+    if (p.quest.goalVisits) q.made_goal = p.quest.goalVisits;
+    if (p.quest.leader) q.leader_m_id = idNumber(p.quest.leader);
+    for (const [name, rec] of Object.entries(p.artifacts)) {
+        const a = state.artiexist[ix('artifact', name)];
+        if (a) for (const [wire, c] of X.ARTIFACT_ROWS) a[c] = rec[wire] ? 1 : 0;
+    }
+    state.artidisco.fill(0);
+    p.artifactDiscoveryOrder.forEach((name, i) => { state.artidisco[i] = ix('artifact', name); });
+    for (const [name, v] of Object.entries(p.monsterVitality)) {
+        const mv = state.mvitals[unspecies(name)];
+        if (!mv) continue;
+        mv.mvflags = (mv.mvflags & ~(G_GENOD | G_EXTINCT)) | (v.genocided ? G_GENOD : 0) | (v.extinct ? G_EXTINCT : 0);
+        Object.assign(mv, { born: v.born, died: v.died, seen_close: v.seenClose ? 1 : 0,
+            photographed: v.photographed ? 1 : 0 });
+    }
+    if (p.remainingOracles.length) {
+        const offsets = new Map([...X.oracleKeys()].map(([off, k]) => [k, off]));
+        state.svo ??= {};
+        state.svo.oracle_loc = p.remainingOracles.map((k) => offsets.get(k));
+        state.svo.oracle_cnt = p.remainingOracles.length;
+        state.go.oracle_flg = 1;
+    }
+    state.svt.tune = state.tune = p.castleTune;
+    const killer = (k) => ({ format: at(X.KILLER_FORMATS, k.format), name: k.name });
+    state.killer = { ...(p.immediateKiller ? killer(p.immediateKiller) : { name: '', format: 0 }),
+        next: linked(p.delayedKillers.map((k) => ({ id: ix('property', k.property), ...killer(k) }))) };
+}
+
+// StaticOverlays (FIELDS 11.4): the per-game object table, over
+// init_objects()'s shuffle.
+function restoreOverlays(state, o) {
+    const descr = (rec, i) => {
+        const obj = state.objects[i];
+        obj.oc_descr_idx = rec.descriptionSource ? ix('object', rec.descriptionSource) : i;
+        obj.oc_color = ix('color', rec.color);
+        obj.oc_material = ix('material', rec.material);
+        obj.oc_tough = rec.tough ? 1 : 0;
+        return obj;
+    };
+    for (const [name, rec] of Object.entries(o.objectDefinitions)) {
+        const i = ix('object', name);
+        const obj = descr(rec, i);
+        obj.oc_prob = rec.generationProbability;
+        const ray = obj.oc_class === WAND_CLASS || obj.oc_class === SPBOOK_CLASS;
+        obj.oc_dir = at(ray ? X.RAY_DIRS : X.STRIKE_DIRS, rec.directionBehavior);
+    }
+    for (const [name, rec] of Object.entries(o.appearanceDefinitions)) descr(rec, ix('object', name));
+    state.gf.ffruit = linked(o.fruits.map((f) => ({ fname: f.name, fid: idNumber(f.id) })), 'nextf');
+}
+
+// ── Levels (FIELDS 8, 9) ──
+//
+// One GameMap and the pieces js/save.js savelev() keeps beside it, from a
+// level part. A level the hero has left keeps its turn stamps relative to
+// the move it was left (`omoves`), as savelev() stores them.
+const MAX_ROOMS = 40; // MAXNROFROOMS; subroom ids start after it
+const columnDefault = (name) => (name === 'terrain' ? 'stone'
+    : name === 'terrainTransitionResidue' || name === 'seenDirections' ? 0
+        : X.NULLABLE.has(name) ? null : false);
+
+function buildLevel(r, doc, current) {
+    const state = r.state;
+    const omoves = num(doc.lastActiveMove);
+    const ledger = doc.identity.ledger;
+    const here = { dnum: ledger_to_dnum(ledger, state), dlevel: ledger_to_dlev(ledger, state) };
+    const away = current ? 0 : omoves;
+    const level = new GameMap();
+    const lastseentyp = Array.from({ length: 80 }, () => new Array(21).fill(0));
+    const { columns, memory } = doc.map;
+    for (let y = 0; y < 21; y++) {
+        for (let x = 0; x < 80; x++) {
+            const i = y * 80 + x;
+            const cell = Object.fromEntries(X.COLUMNS.map((n) => [n, columns[n]?.[i] ?? columnDefault(n)]));
+            const loc = level.locations[x][y];
+            [loc.typ, loc.flags] = terrainBits(cell);
+            loc.horizontal = cell.orientation === 'horizontal' || cell.fountainBlessed || cell.graveDisturbed;
+            if (loc.typ === FOUNTAIN || loc.typ === GRAVE) loc.horizontal = cell.fountainBlessed || cell.graveDisturbed;
+            if (loc.typ === SDOOR ? cell.arborealSecretDoor : cell.digDownAllowed) loc.candig = true;
+            loc.lit = cell.lit;
+            loc.waslit = cell.wasLit;
+            loc.seenv = cell.seenDirections;
+            loc.roomno = cell.room ? unroom(cell.room) + ROOMOFFSET
+                : Math.max(0, ix('roomMembershipSearch', cell.roomMembershipSearch));
+            loc.edge = cell.roomEdge;
+            loc.remembered_glyph = remembered(memory.rememberedGlyph?.[i] ?? { kind: 'unexplored' });
+            lastseentyp[x][y] = ix('terrain', memory.lastSeenTerrain?.[i] ?? 'stone');
+        }
+    }
+    const f = doc.flags;
+    Object.assign(level.flags, { nfountains: f.fountainCount, nsinks: f.sinkCount,
+        temperature: f.temperature, stasis_until: num(f.stasisUntilMove) - away });
+    for (const [wire, c] of X.LEVEL_FLAGS) level.flags[c] = f[wire];
+    level.doors = doc.doors.map(pt);
+    level.doorindex = level.doors.length;
+    // Rooms (FIELDS 8.3): rooms[] slots, then subrooms by their room id.
+    const rooms = new Map(doc.roomOrder.map((id) => [id, { ...zeroRoomFields(), roomnoidx: unroom(id) }]));
+    for (const [id, room] of rooms) {
+        const rec = doc.rooms[id];
+        const b = rec.bounds;
+        Object.assign(room, { lx: b.lowX, hx: b.highX, ly: b.lowY, hy: b.highY,
+            rtype: ix('roomType', rec.type), orig_rtype: ix('roomType', rec.originalType),
+            rlit: rec.lit ? 1 : 0, needfill: rec.fillingMode === 'level flags only' ? 2 : rec.needsFilling ? 1 : 0,
+            needjoining: rec.needsJoining, fdoor: rec.firstDoorIndex, doorct: rec.doorCount,
+            irregular: rec.irregular, sbrooms: rec.subrooms.map((s) => rooms.get(s)),
+            nsubrooms: rec.subrooms.length, resident: r.ref(rec.resident) });
+        if (unroom(id) <= MAX_ROOMS) room.created_roomnoidx = rec.roomNumberIndex;
+    }
+    const main = doc.roomOrder.filter((id) => unroom(id) <= MAX_ROOMS).map((id) => rooms.get(id));
+    const subrooms = doc.roomOrder.filter((id) => unroom(id) > MAX_ROOMS).map((id) => rooms.get(id));
+    // A level mklev.c gave rooms ends its rooms[] with the hx -1 sentinel.
+    level.rooms = main.length ? [...main, { hx: -1 }] : [];
+    level.nroom = main.length;
+    const e = doc.entities;
+    const o = doc.ordering;
+    level.traps = o.traps.map((id) => {
+        const t = e.traps[id];
+        const trap = { tx: t.position[0], ty: t.position[1], vl: {}, launch: { x: -1, y: -1 },
+            dst: t.destinationLevel ? dlevelOf(state, t.destinationLevel) : { dnum: -1, dlevel: -1 },
+            launch_otyp: 0, launch2: { x: 0, y: 0 }, conjoined: t.adjacentPitMask ?? 0, tnote: t.noteIndex ?? 0,
+            madeby_u: t.madeByHero, once: t.triggeredOnce, tseen: t.seen, ttyp: ix('trap', t.type) };
+        if (t.destinationPosition) trap.launch = pt(t.destinationPosition);
+        if (t.launchPosition) trap.launch = pt(t.launchPosition);
+        if (t.secondaryLaunchPosition) trap.launch2 = pt(t.secondaryLaunchPosition);
+        trap.teledest = trap.launch;
+        return trap;
+    });
+    const head_engr = linked(o.engravings.map((id) => {
+        const g = e.engravings[id];
+        const actual = g.recoverableText ?? g.actualText;
+        const offset = actual.length - actual.replace(/^ +/u, '').length;
+        const eng = { engr_x: g.position[0], engr_y: g.position[1],
+            engr_txt: [g.actualText, g.rememberedText, g.pristineText], engr_time: num(g.completionMove),
+            engr_type: X.ENGRAVING_TYPES.indexOf(g.type), engr_szeach: 0, engr_alloc: 0,
+            guardobjects: g.guardsObjects, nowipeout: g.wipeproof, eread: g.read, erevealed: g.revealed };
+        if (offset) eng.actual_text_offset = offset;
+        return eng;
+    }), 'nxt_engr');
+    const stairs = linked(o.stairs.map((id) => {
+        const st = e.stairs[id];
+        // mklev.c mkstairs()'s svl.level.upstair / dnstair, which bones.c
+        // reads: an ordinary stair to the next level of the same dungeon.
+        const to = dlevelOf(state, st.destinationLevel);
+        if (!st.ladder && to.dnum === here.dnum && to.dlevel >= 1 && to.dlevel === here.dlevel + (st.up ? -1 : 1))
+            level[st.up ? 'upstair' : 'dnstair'] = pt(st.position);
+        return { sx: st.position[0], sy: st.position[1], up: st.up, isladder: st.ladder,
+            tolev: dlevelOf(state, st.destinationLevel), u_traversed: st.traversedByHero };
+    }));
+    level.regions = o.regions.map((id) => {
+        const g = e.regions[id];
+        const region = { bounding_box: { lx: 80, ly: 21, hx: 0, hy: 0 }, rects: [], ttl: -1 };
+        for (const q of g.rectangles) {
+            const rect = { lx: q.lowX, ly: q.lowY, hx: q.highX, hy: q.highY };
+            region.rects.push(rect);
+            const bb = region.bounding_box;
+            Object.assign(bb, { lx: Math.min(bb.lx, rect.lx), ly: Math.min(bb.ly, rect.ly),
+                hx: Math.max(bb.hx, rect.hx), hy: Math.max(bb.hy, rect.hy) });
+        }
+        return Object.assign(region, {
+            ttl: g.expirationMove === null ? -1 : num(g.expirationMove) - omoves,
+            attach_2_u: g.attachment.kind === 'hero',
+            attach_2_m: g.attachment.kind === 'monster' ? r.ref(g.attachment.monster)?.m_id ?? 0 : 0,
+            enter_msg: g.enterMessage, leave_msg: g.leaveMessage, expire_f: 1, enter_f: null,
+            can_enter_f: null, leave_f: null, can_leave_f: null, inside_f: 0,
+            hero_inside: g.heroInside, heros_fault: g.blamedOnHero,
+            monsters: g.monstersInside.map(idNumber), max_monst: g.monsterRosterCapacity,
+            arg: g.damage, visible: g.visible, glyph_cmap: g.damage > 0 ? S_poisoncloud : S_cloud });
+    });
+    level.max_regions = doc.regionAllocationCapacity;
+    for (const id of o.worms) {
+        const w = e.worms[id];
+        level.worms[idNumber(id)] = { segments: w.segments.map(pt), growtime: num(w.nextGrowthMove) };
+    }
+    level.monlist = r.chain(o.monsters, 'nmon', (id) => r.mon(id));
+    const steed = r.state.u?.usteed;
+    for (let m = level.monlist; m; m = m.nmon) {
+        if (e.monsters[`monster:${m.m_id}`]?.placement !== 'floor' || m === steed) continue;
+        level.monsters[m.mx][m.my] = m;
+        if (m.wormno) for (const seg of level.worms[m.wormno]?.segments ?? []) level.monsters[seg.x][seg.y] = m;
+    }
+    level.objlist = r.chain(o.floorObjects, 'nobj');
+    level.buriedobjlist = r.chain(o.buriedObjects, 'nobj');
+    for (const pile of o.piles) level.objects[pile.at[0]][pile.at[1]] = r.chain(pile.objects, 'v');
+    if (e.cemetery.length) level.bonesinfo = linked(e.cemetery.map((c) => ({ who: c.who, how: c.deathReason, when: c.deathDatetime,
+        frpx: c.position[0], frpy: c.position[1], bonesknown: c.known })));
+    if (e.shopDamage.length) level.damagelist = linked(e.shopDamage.map((d) => {
+        const [typ, flags] = terrainBits(d.originalTerrain);
+        return { when: num(d.createdMove), cost: num(d.repairCost), place: pt(d.position), typ, flags };
+    }));
+    const md = doc.extensions['ai.mazesofmenace.phase2.map-descriptions.v1'];
+    if (md) {
+        level.mapDescriptions = Object.fromEntries(md.descriptions.map(({ position, ...rest }) =>
+            [`${position[0]},${position[1]}`, rest]));
+    }
+    const dest = (a) => ({ lx: a.area.lowX, ly: a.area.lowY, hx: a.area.highX, hy: a.area.highY,
+        nlx: a.exclusionArea.lowX, nly: a.exclusionArea.lowY, nhx: a.exclusionArea.highX, nhy: a.exclusionArea.highY });
+    const t = doc.heroTrack;
+    const wl = doc.waterLevel;
+    return {
+        level, subrooms, lastseentyp, billobjs: null, stairs, head_engr, omoves,
+        track: { utcnt: t.count, utpnt: t.nextIndex, utrack: t.slots.map(pt) },
+        updest: dest(doc.arrival.upDestination), dndest: dest(doc.arrival.downDestination),
+        timers: [], lights: [],
+        waterlevel: wl && {
+            bounds: { xmin: wl.bounds.lowX, ymin: wl.bounds.lowY, xmax: wl.bounds.highX, ymax: wl.bounds.highY },
+            bubbles: wl.order.map((id) => {
+                const b = wl.bubbles[id];
+                return { x: b.origin[0], y: b.origin[1], dx: b.velocity.dx, dy: b.velocity.dy,
+                    mask: { width: b.width, height: b.height, rows: [...b.rows] } };
+            }),
+            heroBubble: wl.heroSteeringBubble ? wl.order.indexOf(wl.heroSteeringBubble) : -1,
+        },
+        exclusion_zones: doc.exclusions.map((z) => ({ zonetype: X.EXCLUSION_TYPES.indexOf(z.type),
+            lx: z.rectangle.lowX, ly: z.rectangle.lowY, hx: z.rectangle.highX, hy: z.rectangle.highY })),
+    };
+}
+
+function zeroRoomFields() {
+    return { lx: 0, hx: 0, ly: 0, hy: 0, rtype: 0, orig_rtype: 0, rlit: 0, needfill: 0, needjoining: 0,
+        doorct: 0, fdoor: 0, nsubrooms: 0, irregular: false, sbrooms: [], resident: null };
+}
+
+// The current level's pieces go on `state`, as getlev() leaves them.
+function installCurrent(state, snap) {
+    state.level = snap.level;
+    state.lastseentyp = snap.lastseentyp;
+    state.stairs = snap.stairs;
+    state.head_engr = snap.head_engr;
+    const set = (d) => (Object.values(d).some(Boolean) ? d : undefined);
+    state.updest = set(snap.updest);
+    state.dndest = set(snap.dndest);
+    state.track = snap.track;
+    state.gb.billobjs = snap.billobjs;
+    state.subrooms = snap.subrooms;
+    state.nsubroom = snap.subrooms.length;
+    state.exclusion_zones = null;
+    for (const z of [...snap.exclusion_zones].reverse()) state.exclusion_zones = { ...z, next: state.exclusion_zones };
+    if (snap.waterlevel) {
+        state.air_bubbles = snap.waterlevel.bubbles;
+        state.waterlevel_bounds = snap.waterlevel.bounds;
+        state.hero_bubble = state.air_bubbles[snap.waterlevel.heroBubble] ?? null;
+    }
+}
+
+// ── Timers (FIELDS 9.5) and light sources (FIELDS 9.4) ──
+
+function restoreTimers(r, global, snaps, currentId) {
+    const records = global.entities.timers;
+    const live = [];
+    for (const id of global.scheduler.timerQueue) {
+        const t = records[id];
+        const isLevel = t.kind === 'level';
+        const timer = { next: null, timeout: num(t.deadline), tid: idNumber(id),
+            kind: isLevel ? TIMER_LEVEL : TIMER_OBJECT, func_index: ix('timerAction', t.action),
+            arg: isLevel ? (t.target.position[0] << 16) | t.target.position[1] : r.ref(t.target),
+            needs_fixup: false };
+        const part = isLevel ? t.target.level : r.owner.get(timer.arg);
+        (part !== currentId && snaps.get(part) ? snaps.get(part).timers : live).push(timer);
+    }
+    r.state.gt.timer_base = linked(live);
+}
+
+function restoreLights(r, global, snaps, currentId) {
+    const live = [];
+    for (const ref of global.ordering.lightSources) {
+        const [partId, path] = ref.$ref.split('#');
+        const part = partId || 'global';
+        const id = path.slice(path.lastIndexOf('/') + 1);
+        const rec = r.parts[part].entities.lightSources[id];
+        const target = rec.heroAttached ? r.state.youmonst : r.ref(rec.target);
+        const type = rec.heroAttached || id.startsWith('light:monster:') ? LS_MONSTER : LS_OBJECT;
+        const ls = { next: null, x: 0, y: 0, range: rec.radius, type, id: target, flags: 0 };
+        (part !== currentId && snaps.get(part) ? snaps.get(part).lights : live).push(ls);
+    }
+    r.state.gl.light_base = linked(live);
+}
+
+// ── Import (FIELDS 0) ──
+
+// Rebuild the game in `state` (js/gstate.js game, which NethackGame's
+// startup has reset and given the record's options) from `record`.
+export async function import_livesnap(record, state = game) {
+    const parts = expandParts(record.game);
+    const global = parts.global;
+    const currentId = record.game.manifest.currentLevel;
+    // Steps 1-2: what role_init() and the tables read, then the modules
+    // (FIELDS 4.1.1) and the tables (derivations "ruleset-static-tables").
+    INDEX = null;
+    buildIndex(state);
+    state.plname = global.player.name;
+    restoreFlags(state, global.gameplayFlags, global.player);
+    state.pl_character = global.player.characterCode;
+    state.catname = global.player.catName;
+    state.dogname = global.player.dogName;
+    state.horsename = global.player.horseName;
+    if (global.player.preferredPet) state.gp.preferred_pet = flip(X.PREFERRED_PET).get(global.player.preferredPet);
+    const mod = global.extensions['ai.mazesofmenace.phase2.modules.v1'];
+    const saved = record.config.jsModules ?? [];
+    check_saved_modules(saved, extension_listing(state));
+    await load_enabled_extensions(state, saved.map((m) => m.id));
+    const identity = extension_save_identity(state);
+    const ids = (list) => JSON.stringify(list.map((m) => [m.id, m.version, m.namespace]));
+    if (ids(identity) !== ids(mod?.modules ?? []))
+        throw new TypeError('the record\'s module identities differ from the configured modules\'');
+    await newgame_pre_mklev(state);
+    if (mod) restore_extension_state(state, mod.moduleState);
+    buildIndex(state);
+    state.svp.pl_fruit = global.player.fruitName;
+    // Step 3: entities and the global part.
+    const r = new Reader(state, parts);
+    const levels = new Map(Object.entries(parts).filter(([, p]) => p.format === 'nethack-livesnap-level-1')
+        .map(([id, p]) => [id, id === currentId ? 0 : num(p.lastActiveMove)]));
+    for (const [id, part] of Object.entries(parts)) {
+        for (const rec of Object.values(part.entities?.objects ?? {})) fillObject(r, r.obj(rec.id), rec, levels);
+        for (const rec of Object.values(part.entities?.monsters ?? {})) fillMonster(r, r.mon(rec.id), rec, levels);
+        void id;
+    }
+    const time = global.time;
+    state.moves = num(time.moves);
+    const id = global.identity;
+    state.context.ident = num(id.nextEntity);
+    state.svt.timer_id = num(id.nextTimer);
+    state.hero_seq = num(id.heroSequence);
+    restoreHero(r, global.hero, global.player);
+    restoreDungeon(state, global.dungeon, { current: (lid) => lid === currentId });
+    restoreKnowledge(state, global.knowledge, global.dungeon.generatedLevels);
+    restoreProgress(state, global.progress);
+    restoreOverlays(state, global.staticOverlays);
+    extcmds = (await import('./extcmdlist_data.js')).extcmdlist;
+    restoreContext(r, global.commandContext, state.moves);
+    restoreHistory(state, global.history);
+    // questpgr.c's static Lua state: once made, the pager draws nothing.
+    if (global.scriptState.data.questTextLoaded) state.questlua = ['law', 'neutral', 'chaos'];
+    const cb = global.scriptState.data.callbacks;
+    if (cb.commandBefore.length || cb.endTurn.length) {
+        state.tutorialCallbacks = { cmd_before: cb.commandBefore.length ? 'tutorial_cmd_before' : null,
+            end_turn: cb.endTurn.length ? 'tutorial_turn' : null };
+    }
+    if (global.tutorial.hungerWarningCompleted) state.tutorial_events = { ...state.tutorial_events, hunger: false };
+    const go = global.ordering;
+    state.gm.migrating_mons = r.chain(go.migratingMonsters, 'nmon', (m) => r.mon(m));
+    state.gm.migrating_objs = r.chain(go.migratingObjects, 'nobj');
+    state.gm.mydogs = r.chain(go.followersInTransit, 'nmon', (m) => r.mon(m));
+    // Step 4: levels.
+    const snaps = new Map();
+    for (const [lid, part] of Object.entries(parts)) {
+        if (part.format === 'nethack-livesnap-level-1') snaps.set(lid, buildLevel(r, part, lid === currentId));
+    }
+    // gb.billobjs, by the level of the shopkeeper whose bill holds each.
+    const bills = new Map();
+    for (const oid of go.billObjects) {
+        const rec = global.entities.objects[oid];
+        const part = r.owner.get(r.ref(rec.placement.shopkeeper)) ?? currentId;
+        if (!bills.has(part)) bills.set(part, []);
+        bills.get(part).push(oid);
+    }
+    for (const [lid, ids] of bills) if (snaps.get(lid)) snaps.get(lid).billobjs = r.chain(ids, 'nobj');
+    restoreTimers(r, global, snaps, currentId);
+    restoreLights(r, global, snaps, currentId);
+    state._savedLevels = {};
+    for (const [lid, snap] of snaps) {
+        if (lid === currentId) continue;
+        const ids = parts[lid].ordering.floorObjects.map(idNumber);
+        if (ids.length) snap.level._objlistOrder = ids;
+        delete snap.subrooms;
+        state._savedLevels[idNumber(lid)] = snap;
+    }
+    installCurrent(state, snaps.get(currentId));
+    // Step 5: derivations.json, in order.
+    deriveState(state);
+    restore_extension_reflections(state);
+    await redraw(state, parts.presentation);
+    const rng = global.rng;
+    rngStream(state.coreCtx, rng.core);
+    rngStream(state.displayCtx, rng.display);
+    return true;
+}
+
+// derivations.json after the tables: class and template aliases are set as
+// each record is filled; what remains is restore.c dorecover()'s tail.
+function deriveState(state) {
+    adj_erinys(state.u.ualign.abuse, state);
+    init_oclass_probs(state);
+    state.youmonst.cham = state.u.mcham;
+    const restoring = state.program_state.restoring;
+    state.program_state.restoring = 1;
+    try {
+        set_uasmon(state);
+    } finally {
+        state.program_state.restoring = restoring;
+    }
+    reset_glyphmap(state);
+    // allmain.c moveloop_preamble() and dorecover(): the state every command
+    // boundary has.
+    Object.assign(state.program_state, { beyond_savefile_load: 1, something_worth_saving: 1, in_moveloop: 1 });
+    state.flags.moonphase = phase_of_the_moon(state);
+    state.flags.friday13 = friday_13th(state);
+    state.urealtime.start_timing = getnow(state);
+    set_savefile_name(state);
+    maybe_shuffle_customizations(state);
+    init_vision_globals();
+    vision_reset();
+    state.vision_full_recalc = 1;
+    // u_on_newpos() leaves MAX_TYPE, "classify on the next status".
+    state.iflags.terrain_typ = MAX_TYPE;
+}
+
+// Presentation (FIELDS 14): docrt(), then the glyphs the record says the
+// screen showed where they differ from map memory, the status lines and
+// the message window.
+async function redraw(state, p) {
+    await cliparound(state.u.ux, state.u.uy, state);
+    await vision_recalc_async(0);
+    await docrt();
+    const drawn = new Map((p?.drawnGlyphs ?? []).map((d) => [`${d.x},${d.y}`, glyphNumber(d.glyph)]));
+    for (let y = 0; y < 21; y++) {
+        for (let x = 1; x < 80; x++) {
+            const want = drawn.get(`${x},${y}`)
+                ?? state.level.locations[x][y].remembered_glyph?.glyph ?? G.GLYPH_UNEXPLORED_OFF;
+            if ((state.gg.gbuf[y][x].glyphinfo?.glyph ?? G.GLYPH_UNEXPLORED_OFF) !== want)
+                show_glyph_cell(x, y, map_glyphinfo(want, state));
+        }
+    }
+    await flush_screen(1);
+    state.disp.botlx = true;
+    await bot();
+    const display = state.nhDisplay;
+    const shown = p?.messageWindow?.currentMessages?.[0];
+    if (shown) {
+        const rows = shown.split('\n');
+        rows.forEach((row, y) => {
+            for (let x = 0; x < row.length; x++) display.putch(x, y, row[x]);
+        });
+        // js/display.js _buildScreenOutput() repaints row 0 from it.
+        state._pending_message = rows.length > 1 ? rows.join('') : shown;
+        display.topMessage = state._pending_message;
+        if (rows.length > 1) state._pendingMessageLayout = { text: state._pending_message, rows };
+        display.toplin = p.messageWindow.requiresAcknowledgement ? TOPLINE_NEED_MORE : TOPLINE_NON_EMPTY;
+        messageWindow(state).cury = rows.length - 1;
+    } else {
+        display.toplin = TOPLINE_EMPTY;
+        display.topMessage = state._ttyToplines;
+    }
+    if (p?.statusTimeShown) state._statusTimeShown = num(p.statusTimeShown);
+}

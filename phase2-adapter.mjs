@@ -11,8 +11,8 @@
 // js/undo.js). Extension modules in config.jsModules are listed and checked
 // here (js/extensions.js list_extension_modules()) and loaded by the game
 // once its selection is final. session.exportLivesnap() writes a Livesnap
-// save (js/livesnap.js). Livesnap import is later work, and refuses with an
-// error that says so.
+// save (js/livesnap.js), and importLivesnap() starts a game from one
+// (js/livesnap_import.js; see "Livesnap import" below).
 //
 // How a game is stepped one key at a time
 // ---------------------------------------
@@ -49,6 +49,20 @@
 // chain carries the generation it was started with, and one that a travel
 // replaced does nothing more if termination ever wakes it.
 //
+// Livesnap import
+// ---------------
+// importLivesnap() refuses a record whose launch settings differ from
+// `config` (checkRecordConfig()), then starts a session whose startup reads
+// the record's options and rebuilds the game from it in place of a new game
+// (js/jsmain.js NethackGame._startGame(), js/livesnap_import.js). An error
+// in that rebuild throws from importLivesnap(), before any game owns input.
+// The game then enters the command loop as an undo does, at a fresh
+// rhack(0) (#drive(true)), with a fresh UndoHistory whose first point is
+// that boundary. What the rebuild drew from the PRNG is not gameplay, and
+// the record restores the streams afterwards, so the first observation
+// reports no calls and no frames. A key read during the rebuild would wait
+// for ever, so it throws instead.
+//
 // Process-wide engine state
 // -------------------------
 // The engine keeps one game per process: the `game` object of js/gstate.js,
@@ -70,7 +84,7 @@ import { getRngLog, isTerminated } from './js/rng.js';
 import { moveloop_core, moveloop_resume_command } from './js/allmain.js';
 import { nomux_get_cursor } from './js/tty_rawprint.js';
 import { UndoHistory } from './js/undo.js';
-import { list_extension_modules } from './js/extensions.js';
+import { check_saved_modules, list_extension_modules } from './js/extensions.js';
 import { exportLivesnap } from './js/livesnap.js';
 
 const ROWS = 24;
@@ -177,6 +191,22 @@ function boundaryPhase() {
 
 // ── Launch config ──
 
+// phase2/README.md, `importLivesnap(record, config)`: refuse a record
+// unless its launch settings are `config`'s (historyLimit aside) and its
+// modules are configured in the same order with the same bytes.
+const LAUNCH_KEYS = ['seed', 'datetime', 'tzOffset', 'nethackrc', 'unix_username', 'configfile_path'];
+function checkRecordConfig(record, config, listing) {
+    if (record?.format !== 'mazes-phase2-session-3' || record.game?.format !== 'nethack-livesnap-bundle-1')
+        throw new TypeError('importLivesnap() needs a mazes-phase2-session-3 record');
+    const saved = record.config ?? {};
+    for (const key of LAUNCH_KEYS) {
+        const want = key === 'tzOffset' ? config.tzOffset ?? 0 : config[key];
+        if (saved[key] !== want)
+            throw new TypeError(`the record's config.${key} differs from the launch config's`);
+    }
+    check_saved_modules(saved.jsModules, listing);
+}
+
 function checkConfig(config) {
     if (!config || typeof config !== 'object')
         throw new TypeError('createSession() needs a config object');
@@ -212,6 +242,8 @@ class Phase2Session {
     #passes = 0;
     #ended = false;
     #closed = false;
+    // True while a Livesnap import rebuilds the game.
+    #importing = false;
     // The launch config, which a Livesnap record repeats (FIELDS.md 0).
     #config;
     // Keys stepped and records exported: the process-local
@@ -231,13 +263,14 @@ class Phase2Session {
     // undo checks (scripts/undo-exactness.mjs); the judge never reads it.
     get history() { return this.#history; }
 
-    constructor(config, storage, extensionListing) {
+    constructor(config, storage, extensionListing, livesnap = null) {
         this.#config = config;
         this.#history = new UndoHistory(config.historyLimit ?? 100);
         this.#display = new GameDisplay(null);
         // A pending read is the boundary the caller is waiting for. Returning
         // nothing lets readKey() wait for the key that step() pushes.
         this.#display.onEmptyQueue = () => {
+            if (this.#importing) throw new Error('the Livesnap import waited for a key');
             if (this.#boundary?.phase === 'command') this.#history.reached();
             this.#settle();
             return null;
@@ -273,6 +306,7 @@ class Phase2Session {
             configfilePath: config.configfile_path ?? DEFAULT_CONFIGFILE_PATH,
             storage: storage ?? null,
             extensionListing,
+            livesnap,
         });
         this.#nh._pendingDisplay = this.#display;
     }
@@ -465,6 +499,38 @@ class Phase2Session {
         if (liveSession === this) liveSession = null;
     }
 
+    // Rebuild the game from a Livesnap record, then answer with the first
+    // boundary of a new command chain (see "Livesnap import" above).
+    async restore() {
+        resetArgumentMisuses();
+        this.#importing = true;
+        try {
+            if (!await this.#nh.start()) throw new Error('the Livesnap import ended the game');
+        } finally {
+            this.#importing = false;
+        }
+        this.#rngReported = getRngLog().length;
+        this.#frames = [];
+        const first = this.#next();
+        this.#drive(true);
+        return first;
+    }
+
+    static async import(record, config, storage) {
+        const listing = checkConfig(config);
+        checkRecordConfig(record, config, listing);
+        const session = new Phase2Session(config, storage, listing, record);
+        liveSession = session;
+        try {
+            const observation = await session.restore();
+            return { session, observation };
+        } catch (error) {
+            if (liveSession === session) liveSession = null;
+            session.#closed = true;
+            throw error;
+        }
+    }
+
     static async create(config, storage) {
         const extensionListing = checkConfig(config);
         const session = new Phase2Session(config, storage, extensionListing);
@@ -478,6 +544,6 @@ export async function createSession(config, context = {}) {
     return Phase2Session.create(config, context?.storage);
 }
 
-export async function importLivesnap(_record, _config, _context) {
-    throw new Error('Livesnap import is not implemented in this adapter yet');
+export async function importLivesnap(record, config, context = {}) {
+    return Phase2Session.import(record, config ?? record?.config, context?.storage);
 }

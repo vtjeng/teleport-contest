@@ -86,6 +86,7 @@ import {
 } from './wintty.js';
 import { LL_NONE, NHW_MESSAGE, REST_CURRENT_LEVEL, Upolyd } from './const.js';
 import { dorestore } from './restore.js';
+import { import_livesnap } from './livesnap_import.js';
 import {
     check_panic_save, chmod_savefile, delete_savefile, playgroundReadFile,
     playgroundWriteFile, restore_saved_game,
@@ -292,6 +293,9 @@ export class NethackGame {
         // The extension modules configured for the game, as
         // js/extensions.js list_extension_modules() checked them.
         this._extensionListing = opts.extensionListing ?? [];
+        // A Livesnap record to restore in place of a new game
+        // (phase2-adapter.mjs importLivesnap(), js/livesnap_import.js).
+        this._livesnap = opts.livesnap ?? null;
         // Cross-segment persistence handle. The judge sandbox passes a
         // shared Web-Storage-shaped object here so save / record /
         // bones survive across segments of a session; the browser
@@ -507,7 +511,8 @@ export class NethackGame {
         // vpline()'s raw_print() arm (pline.c:239) because
         // iflags.window_inited is still FALSE; a raw_print() or raw_printf()
         // prints directly.
-        for (const event of opts.startupEvents) {
+        // An import shows the record's screen instead, and reads no key.
+        for (const event of this._livesnap ? [] : opts.startupEvents) {
             if (event.pline) await ttyPline(event.text, g);
             else tty_raw_print(g, event.text);
             // raw_printf() and its vraw_printf() each add one (pline.c:557,
@@ -515,7 +520,7 @@ export class NethackGame {
             if (event.raw_printf) g.ge.early_raw_messages += 2;
             if (event.wait) await tty_wait_synch(g);
         }
-        if (configErrors) await tty_wait_synch(g);
+        if (configErrors && !this._livesnap) await tty_wait_synch(g);
 
         // The rc parser owns roleplay options until u_init_misc() preserves
         // them across its source memset boundary.
@@ -624,7 +629,7 @@ export class NethackGame {
         // unixmain.c:196-198: strip role,race,&c suffix; calls askname() if
         // plname[] is empty or holds a generic user name like "player" or
         // "games".
-        await plnamesuffix(g);
+        if (!this._livesnap) await plnamesuffix(g);
 
         // C ref: unixmain.c nethack_main() calls
         // init_sound_disp_gamewindows() after plnamesuffix() and before
@@ -643,6 +648,9 @@ export class NethackGame {
         // display of the new message window: wintty.c:1883 raises
         // iflags.window_inited, so pline() stops raw_print()ing from here.
         await displayPendingTtyMessageWindow(g);
+
+        // A Livesnap import takes the place of the branch below.
+        if (this._livesnap) return import_livesnap(this._livesnap, g);
 
         // ── Branch: restore saved game or start new one ──
         // C ref: unixmain.c nethack_main() checks for a save file between

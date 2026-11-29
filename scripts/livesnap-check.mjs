@@ -22,6 +22,7 @@
 // cannot carry (NaN, Infinity, undefined, BigInt) before serialization.
 
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { createSession } from '../phase2-adapter.mjs';
 import { canonicalRecord, diffRecords, validateRecord } from './livesnap-schema.mjs';
 
@@ -178,7 +179,8 @@ async function example(options) {
 }
 
 const args = process.argv.slice(2);
-if (args.includes('--example') || args.includes('--quendor')) {
+const isMain = process.argv[1] && new URL(import.meta.url).pathname === resolve(process.argv[1]);
+if (isMain && (args.includes('--example') || args.includes('--quendor'))) {
     const json = args.find((a) => a.startsWith('--json='))?.slice(7);
     await example({ json, quendor: args.includes('--quendor') });
 }

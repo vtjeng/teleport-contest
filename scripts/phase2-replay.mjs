@@ -70,6 +70,7 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 import { createHash } from 'node:crypto';
+import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
 import { normalizeSession } from '../frozen/session_loader.mjs';
 import { decodeScreen, diffCell } from '../frozen/screen-decode.mjs';
@@ -122,7 +123,7 @@ function sessionFiles(targets) {
     return [...new Set(files)];
 }
 
-function memoryStorage() {
+export function memoryStorage() {
     const values = new Map();
     return {
         getItem: (key) => (values.has(key) ? values.get(key) : null),
@@ -149,7 +150,7 @@ function launchClock(segment, inheritedIsDst) {
     return { datetime: local, tzOffset: (epoch - localAsUtc) / 60 };
 }
 
-function launchConfig(segment, { dst: inheritedIsDst, configfile }) {
+export function launchConfig(segment, { dst: inheritedIsDst, configfile } = {}) {
     const config = {
         seed: segment.seed,
         ...launchClock(segment, inheritedIsDst),
@@ -489,7 +490,7 @@ async function replaySession(path, options) {
 
 // A kit module named by its directory (`source`), as phase2/run-example.mjs
 // and the judge pass it: module.json and every .mjs file, read verbatim.
-function kitModule({ id, entry, source }) {
+export function kitModule({ id, entry, source }) {
     const root = new URL(`../phase2/${source}`, import.meta.url);
     const files = {};
     const walk = (url, prefix) => {
@@ -636,4 +637,4 @@ async function main() {
     else console.log(`  ${summary}`);
 }
 
-await main();
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await main();
