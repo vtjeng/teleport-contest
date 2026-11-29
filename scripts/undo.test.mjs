@@ -229,6 +229,27 @@ test('#undo and #redo are never autocompleted, and malformed counts are unknown 
     await g.type('s');
     await g.type('#undo   1\n');
     assertShows(g.last, beforeUnknown);
+    // A count typed before '#' is ignored: 3#undo undoes one move.
+    await g.type('ss');
+    const afterOneSearch = g.all.at(-2);
+    assertShows(await g.type('3#undo\n'), afterOneSearch);
+    await g.close();
+});
+
+test('with extmenu, the # menu leaves out undo and redo, and cancelling it is not a move', async () => {
+    const g = await Game.start({ rc: 'OPTIONS=extmenu\n' });
+    await g.type('sj');
+    const afterS = await g.type(CTRL_Z);
+    // The root menu lists the autocompleted commands by first letter: r
+    // offers only #ride and #rub, and u only #untrap.
+    await g.type('#');
+    assert.equal(g.last.phase, 'prompt');
+    assert.match(g.text, / r - ride or rub *\n/);
+    assert.match(g.text, / u - untrap \[untrap something\] *\n/);
+    assert.doesNotMatch(g.text, /\b(undo|redo)\b/);
+    // Escape at the root cancels: with a move to redo, the screen before '#'.
+    assertShows(await g.type(ESC), afterS);
+    assert.equal(game.u.uconduct.reserved1, 0);
     await g.close();
 });
 
