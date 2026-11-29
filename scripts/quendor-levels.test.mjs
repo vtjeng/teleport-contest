@@ -82,6 +82,23 @@ test('quarry: resting beside the seam finds the passage', () => play('quarry', a
     assert.equal(g.game.level.at(41, 19).typ, DOOR);
 }));
 
+// quarry.mjs mapHall reveals the hall when the hero first sees it from
+// inside; API.md, api.map.reveal: every trap in the rectangle becomes seen
+// and is mapped, here the lane x = 53..69 on y = 8 (holes and a rolling
+// boulder trap at (54, 8), built unseen).
+test('quarry: mapping the hall shows its lane traps', () => play('quarry', async (g) => {
+    const { t_at } = await import('../js/trap.js');
+    await g.place(58, 10);
+    await g.keys('s');
+    await g.settle();
+    assert.equal(g.state.puzzle_hall_mapped, true);
+    for (let x = 53; x <= 69; x++) {
+        const trap = t_at(x, 8, g.game);
+        if (trap) assert.equal(trap.tseen, 1, `trap at (${x}, 8)`);
+    }
+    assert.ok(t_at(54, 8, g.game), 'the rolling boulder trap');
+}));
+
 // ── Level 3, Flood Control Dam #3 (levels/reservoir.mjs, raft.mjs) ──
 
 // The console's six buttons are (36..41, 18); the yellow one powers it.

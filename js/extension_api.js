@@ -958,7 +958,9 @@ async function reveal(state, x1, y1, x2, y2) {
             const boulder = sobj_at(BOULDER, x, y, state);
             if (boulder) map_object(boulder, 1, state);
         }
-    for (let trap = state.level.traps; trap; trap = trap.ntrap)
+    // level.traps is C's ftrap chain in order, as js/mklev.js premap_detect()
+    // walks it.
+    for (const trap of state.level.traps)
         if (trap.tx >= x1 && trap.tx <= x2 && trap.ty >= y1 && trap.ty <= y2) {
             trap.tseen = 1;
             map_trap(trap, 1, state);
