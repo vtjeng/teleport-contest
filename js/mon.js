@@ -3239,13 +3239,13 @@ export function maybe_set_terrain_effects(mtmp, oldmdat, state = game) {
         || is_lava(mx, my, state) || IS_FOUNTAIN(state.level.at(mx, my)?.typ)) {
         if (!above(mdat)) {
             changed = !oldmdat || above(oldmdat);
-            state.pending_terrain_effects |= nonflyer_vs_liquid;
+            state.gp.pending_terrain_effects |= nonflyer_vs_liquid;
             mtmp.mstate |= nonflyer_vs_liquid;
         }
         if (!cantDrown(mdat)) {
             if (!changed)
                 changed = !oldmdat || cantDrown(oldmdat) !== cantDrown(mdat);
-            state.pending_terrain_effects |= candrown_vs_liquid;
+            state.gp.pending_terrain_effects |= candrown_vs_liquid;
             mtmp.mstate |= candrown_vs_liquid;
         }
     }
