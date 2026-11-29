@@ -11,7 +11,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { DOOR, ROOM, SDOOR } from '../js/const.js';
+import { DOOR, D_TRAPPED, ROOM, SDOOR } from '../js/const.js';
 import { corpse_to_glyph, objnum_to_glyph, statue_to_glyph } from '../js/display.js';
 import { stairway_find_dir } from '../js/stairs.js';
 import { QuendorGame } from './quendor-play.mjs';
@@ -516,6 +516,21 @@ test('white house: the ajar window opens with its own words', () => play('white-
     // door_message's replacement, and api.map.setDescription.
     assert.match(g.messages(), /With great effort, you open the window far enough to allow entry\./);
     assert.deepEqual(g.game.level.mapDescriptions['52,10'], { text: 'an open window' });
+}));
+
+// API.md, door_message: a booby-trapped door's KABOOM line (trap.c
+// b_trapped(), action "trapped") is asked of the hook when the hero opens,
+// kicks, unlocks or digs through the door. The window is made trapped here;
+// onDoorMessage then calls it a window.
+test('white house: a booby-trapped ajar window explodes in its own words', () => play('white-house', async (g) => {
+    g.state.thief_stage = 'absent';
+    g.game.level.at(52, 10).flags |= D_TRAPPED;
+    for (let i = 0; i < 10 && !g.state.window_hero_opened; i++) {
+        await g.place(53, 10);
+        await g.keys('oh');
+        await g.settle();
+    }
+    assert.match(g.messages(), /KABOOM!! {2}The window was booby-trapped!/);
 }));
 
 // API.md, door_message: a ray's door line (zap.c zap_over_floor) is
