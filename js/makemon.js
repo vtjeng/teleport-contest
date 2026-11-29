@@ -950,10 +950,10 @@ function cmp_init_mongen_order(i1, i2, mons) {
 }
 
 // C ref: makemon.c check_mongen_order(). Debug validation of sorted order,
-// compiled only when NH_DEVEL_STATUS != NH_STATUS_RELEASED. The released
-// build (NH_DEVEL_STATUS == NH_STATUS_RELEASED) omits this function entirely.
+// compiled when NH_DEVEL_STATUS != NH_STATUS_RELEASED, as in f08b2abe. It
+// only writes debugpline() lines, which the recorder's sysconf does not
+// enable (DEBUGFILES is commented out), so it has no visible effect.
 function check_mongen_order() {
-    // No-op in the released build.
 }
 
 // C ref: makemon.c init_mongen_order(). Initializes the monster generation

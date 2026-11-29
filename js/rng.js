@@ -35,13 +35,9 @@ export function pushRngLogEntry(entry) {
 }
 
 // C ref: rnd.c RND() (60-64): `isaac64_next_uint64(...) % x`, returned as
-// int. C converts a negative int x to uint64 before the division (2^64 + x)
-// and the int return keeps the remainder's low 32 bits.
+// int. Every caller below passes a positive x.
 function coreDraw(context, x) {
-    const val = isaac64_next_uint64(context);
-    if (x < 0)
-        return Number(BigInt.asIntN(32, val % BigInt.asUintN(64, BigInt(Math.trunc(x)))));
-    return Number(val % BigInt(x));
+    return Number(isaac64_next_uint64(context) % BigInt(x));
 }
 
 function logResult(name, args, result) {
@@ -236,30 +232,49 @@ export async function raceTermination(body) {
     return outcome;
 }
 
-// C ref: rnd.c rn2() (94-107). The recorder is a released build
-// (patchlevel.h:33), so a non-positive x reaches RND(x) with no impossible():
-// a negative x draws (mkroom.c morguemon()'s rn2(level_difficulty()) on a
-// dungeon -1 level), and zero, which divides by zero in C, answers 0 here.
-function rn2From(context, x, log) {
-    if (x === 0) return 0;
+// C ref: rnd.c rn2() (94-107), rnd() (154-166), rnl() (111-121) and d()
+// (174-187). f08b2abe is a work-in-progress build (patchlevel.h:35
+// NH_STATUS_WIP), so each reports a bad argument with impossible() and
+// returns without a draw or a log line: rn2() and rnl() 0, rnd() and d() 1.
+// mkroom.c morguemon()'s rn2(level_difficulty()) on a dungeon -1 level is
+// one. The callers are synchronous, so the report is queued
+// (source_steps.js sync_impossible()) to the state the draw is for.
+// source_steps.js installs that function here: importing it would close a
+// cycle back to this module, which leaves some modules evaluated before the
+// constants they read.
+let sync_impossible;
+export function setRandomReport(report) {
+    sync_impossible = report;
+}
+function rn2From(context, x, log, state = game) {
+    if (x <= 0) {
+        sync_impossible(`rn2(${x}) attempted`, state);
+        return 0;
+    }
     const val = coreDraw(context, x);
     log?.('rn2', x, val);
     return val;
 }
 
-function rndFrom(context, x, log) {
-    if (x <= 0) return 0;
+function rndFrom(context, x, log, state = game) {
+    if (x <= 0) {
+        sync_impossible(`rnd(${x}) attempted`, state);
+        return 1;
+    }
     const val = coreDraw(context, x) + 1;
     log?.('rnd', x, val);
     return val;
 }
 
-function rn1From(context, x, y, log) {
-    return rn2From(context, x, log) + y;
+function rn1From(context, x, y, log, state) {
+    return rn2From(context, x, log, state) + y;
 }
 
 function rnlFrom(context, state, x, log) {
-    if (x <= 0) return 0;
+    if (x <= 0) {
+        sync_impossible(`rnl(${x}) attempted`, state);
+        return 0;
+    }
 
     // you.h: Luck is the sum of u.uluck and u.moreluck.
     let adjustment = (state.u?.uluck ?? 0) + (state.u?.moreluck ?? 0);
@@ -280,7 +295,11 @@ function rnlFrom(context, state, x, log) {
     return result;
 }
 
-function dFrom(context, n, x, log) {
+function dFrom(context, n, x, log, state = game) {
+    if (x < 0 || n < 0 || (x === 0 && n !== 0)) {
+        sync_impossible(`d(${n},${x}) attempted`, state);
+        return 1;
+    }
     let result = n;
     for (let i = 0; i < n; i++) result += coreDraw(context, x);
     log?.('d', `${n},${x}`, result);
@@ -291,7 +310,7 @@ function rneFrom(context, state, x, log) {
     const ulevel = state.u?.ulevel ?? 1;
     const utmp = ulevel < 15 ? 5 : Math.trunc(ulevel / 3);
     let tmp = 1;
-    while (tmp < utmp && !rn2From(context, x, log)) tmp++;
+    while (tmp < utmp && !rn2From(context, x, log, state)) tmp++;
     log?.('rne', x, tmp);
     return tmp;
 }
@@ -314,10 +333,10 @@ function rnzFrom(context, state, i, log) {
 // wrappers below use the global context and add recorder logging.
 export function createCoreRandom(context, state = game) {
     return {
-        d: (n, x) => dFrom(context, n, x),
-        rn1: (x, y) => rn1From(context, x, y),
-        rn2: (x) => rn2From(context, x),
-        rnd: (x) => rndFrom(context, x),
+        d: (n, x) => dFrom(context, n, x, null, state),
+        rn1: (x, y) => rn1From(context, x, y, null, state),
+        rn2: (x) => rn2From(context, x, null, state),
+        rnd: (x) => rndFrom(context, x, null, state),
         rne: (x) => rneFrom(context, state, x),
         rnl: (x) => rnlFrom(context, state, x),
         rnz: (i) => rnzFrom(context, state, i),

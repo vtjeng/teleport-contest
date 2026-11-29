@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
+import { takeQueuedReports } from './queued-reports.mjs';
+
 import {
     AIR,
     ALTAR,
@@ -240,15 +242,18 @@ test('create_drawbridge stores its union mask only in location.flags', () => {
 });
 
 test('assign_rnd_level keeps the C two-way signed draw', () => {
-    // dungeon.c:1986-1995 uses `range > 0 ? rnd(range) : -rnd(-range)`.
-    // The zero arm therefore evaluates rnd(0), whose canonical RNG wrapper
-    // returns zero without consuming a draw; there is no third JS-only arm.
+    // dungeon.c:2024 uses `range > 0 ? rnd(range) : -rnd(-range)`.
+    // The zero arm therefore evaluates rnd(0), which the work-in-progress
+    // build reports and answers 1 without a draw (rnd.c:157-161); there is
+    // no third JS-only arm. Its one caller, do.c:1565, skips a zero range.
     const { state } = initialize(0x30d0);
     const destination = { dnum: 0, dlevel: 7 };
     const drawsBefore = getRngLog().length;
     assign_rnd_level(destination, { dnum: 0, dlevel: 7 }, 0, state);
-    assert.deepEqual(destination, { dnum: 0, dlevel: 7 });
+    // 7 - rnd(0), with rnd(0) answering 1.
+    assert.deepEqual(destination, { dnum: 0, dlevel: 6 });
     assert.equal(getRngLog().length, drawsBefore);
+    assert.deepEqual(takeQueuedReports(state), ['rnd(0) attempted']);
 
     assign_rnd_level(destination, { dnum: 0, dlevel: 7 }, -1, state);
     assert.equal(destination.dlevel, 6,

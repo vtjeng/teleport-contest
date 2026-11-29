@@ -34,6 +34,24 @@ const NO_C_RESOURCE = 'checks a C buffer, allocation or file read the port does 
 // The port saves and restores live object graphs, without C's counting and
 // writing passes, chained reads or deferred frees.
 const SAVE_GRAPH = 'checks a step of C\'s save or restore stream that the port\'s object-graph save has no counterpart for';
+// f08b2abe is a work-in-progress build (patchlevel.h:35 NH_DEVEL_STATUS
+// NH_STATUS_WIP), so config.h:636-638 defines EXTRA_SANITY_CHECKS. Its
+// rm.h:519-531 remove_monster() and place_worm_seg() report "no monster to
+// remove" and "place_worm_seg over mon" when svl.level.monsters[][]
+// disagrees with the caller, which only a bug causes. On 2026-11-29 no
+// recording under recordings/ or sessions/, nor any of the 75,658 unpacked
+// .session.json files under the lead checkout's .cache/ (synthetic batches;
+// packed archives not searched), showed either report.
+const MONSTER_INDEX = 'the work-in-progress build\'s rm.h remove_monster()/place_worm_seg() report of a monster index that disagrees with its caller; no recording shows one';
+// Other EXTRA_SANITY_CHECKS reports, of state a correct game keeps
+// consistent: wizcmds.c sanity_check() (sanity_check option, debug mode)
+// calls worm.c:684-702 and worn.c:436-468.
+const WIP_SANITY = 'a work-in-progress build (EXTRA_SANITY_CHECKS) check of state a correct game keeps consistent; no recording shows it';
+// mkmaze.c:112-118 and :131-135 and sp_lev.c:4665-4667 report a terrain
+// change off the map or with a bad type or lit value. The installed level
+// files pass none; only a hand-written file run with #wizloadlua (the rc
+// file) could, and the port cannot run the rc file as Lua.
+const WIP_TERRAIN = 'a work-in-progress build (EXTRA_SANITY_CHECKS) report of a bad terrain argument, which no installed level file passes';
 
 const EXCEPTIONS = new Map([
     ['src/dungeon.c get_dgn_flags', { count: 2, reason: DUNGEON_LUA }],
@@ -105,9 +123,52 @@ const EXCEPTIONS = new Map([
         reason: 'the port writes through state.nhDisplay and keeps no WIN_MESSAGE record to be missing' }],
     ['win/tty/wintty.c tty_putstatusfield', { count: 1,
         reason: 'the port keeps the status window in state._ttyStatus and has no WIN_STATUS record to be missing' }],
+    // cmd.c:791-795 and :869-872 are compiled in when NH_DEVEL_STATUS is
+    // not NH_STATUS_RELEASED. The first needs more than MAX_EXT_CMD (200,
+    // cmd.c:743) commands to list; the recorder's extcmdlist[] has 173. The
+    // second needs matchlevel past QBUFSZ - 2 (126), one character per pick,
+    // while two command names still share that prefix.
+    ['src/cmd.c extcmd_via_menu', { count: 2, reason: DEAD_IN_C }],
+    ['src/mkmaze.c set_levltyp', { count: 1, reason: WIP_TERRAIN }],
+    ['src/mkmaze.c set_levltyp_lit', { count: 1, reason: WIP_TERRAIN }],
+    ['src/sp_lev.c sel_set_feature', { count: 1, reason: WIP_TERRAIN }],
+    ['src/worm.c wormno_sanity_check', { count: 1, reason: WIP_SANITY }],
+    // worn.c:466 "Two-weapon insanity"; js/worn.js check_wornmask_slots()
+    // already has the embedded-scales half of the block (406-434).
+    ['src/worn.c check_wornmask_slots', { count: 1, reason: WIP_SANITY }],
+    ['src/dbridge.c do_entity', { count: 1, reason: MONSTER_INDEX }],
+    ['src/dogmove.c dog_move', { count: 2, reason: MONSTER_INDEX }],
+    ['src/dokick.c kickdmg', { count: 1, reason: MONSTER_INDEX }],
+    ['src/dothrow.c mhurtle_step', { count: 1, reason: MONSTER_INDEX }],
+    ['src/hack.c domove_swap_with_pet', { count: 1, reason: MONSTER_INDEX }],
+    ['src/hack.c domove_core', { count: 1, reason: MONSTER_INDEX }],
+    ['src/mhitm.c mdisplacem', { count: 2, reason: MONSTER_INDEX }],
+    ['src/mhitm.c gulpmm', { count: 4, reason: MONSTER_INDEX }],
+    ['src/mhitm.c mdamagem', { count: 1, reason: MONSTER_INDEX }],
+    ['src/mhitu.c mattacku', { count: 1, reason: MONSTER_INDEX }],
+    ['src/mhitu.c gulpmu', { count: 2, reason: MONSTER_INDEX }],
+    ['src/mkmaze.c movebubbles', { count: 1, reason: MONSTER_INDEX }],
+    ['src/mon.c mon_leaving_level', { count: 1, reason: MONSTER_INDEX }],
+    ['src/monmove.c postmov', { count: 2, reason: MONSTER_INDEX }],
+    ['src/monmove.c m_move', { count: 1, reason: MONSTER_INDEX }],
+    ['src/muse.c use_defensive', { count: 2, reason: MONSTER_INDEX }],
+    ['src/muse.c use_misc', { count: 1, reason: MONSTER_INDEX }],
+    ['src/muse.c muse_unslime', { count: 1, reason: MONSTER_INDEX }],
+    ['src/priest.c move_special', { count: 1, reason: MONSTER_INDEX }],
+    ['src/sp_lev.c create_monster', { count: 1, reason: MONSTER_INDEX }],
+    ['src/steed.c mount_steed', { count: 1, reason: MONSTER_INDEX }],
+    ['src/teleport.c rloc_to_core', { count: 1, reason: MONSTER_INDEX }],
+    ['src/vault.c parkguard', { count: 1, reason: MONSTER_INDEX }],
+    ['src/vault.c gd_move', { count: 1, reason: MONSTER_INDEX }],
+    ['src/worm.c toss_wsegs', { count: 1, reason: MONSTER_INDEX }],
+    ['src/worm.c worm_move', { count: 1, reason: MONSTER_INDEX }],
+    ['src/worm.c cutworm', { count: 2, reason: MONSTER_INDEX }],
+    ['src/worm.c place_wsegs', { count: 2, reason: MONSTER_INDEX }],
+    ['src/worm.c remove_worm', { count: 1, reason: MONSTER_INDEX }],
+    ['src/worm.c place_worm_tail_randomly', { count: 2, reason: MONSTER_INDEX }],
 ]);
 // The sum of the counts above.
-const EXCEPTION_PIN = 43;
+const EXCEPTION_PIN = 91;
 
 test('each ported C function ports or marks its missing diagnostics', async () => {
     const { deficits } = await scanDeficits({
