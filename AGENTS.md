@@ -104,6 +104,10 @@ same commit that raises a count.
 
 - Before committing, run lint and the focused tests near the files you
   changed with `node --test <file>`. Leave the full suite to Checkpoint.
+- When a part of the port is unverified although every recording passes,
+  or a difference has no obvious C owner, pick a technique from
+  `docs/deviation-detection.md`. Each entry gives what it catches, its
+  tool and its status. Add new techniques and ideas there.
 - Push `integration-checkpoint/*` branches for hosted validation without
   asking. Publish a candidate to `main`, without force, once Checkpoint
   passes on that exact commit. The judge checks `main` about every eight
