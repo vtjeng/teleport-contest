@@ -77,7 +77,7 @@ import { BAG_OF_TRICKS } from './objects.js';
 import { The, aobjnam } from './objnam.js';
 import { add_extension_artifact, discover_artifact } from './artifact.js';
 import {
-    add_to_container, freeinv, fully_identify_obj, hold_another_object, obfree, sobj_at,
+    add_to_container, freeinv, hold_another_object, obfree, sobj_at,
     update_inventory, useup, useupf,
 } from './invent.js';
 import { add_to_migration, bless, curse, isContainer, mksobj, uncurse, weight } from './mkobj.js';
@@ -215,11 +215,6 @@ async function make_artifact(state, obj, id) {
     await oname(obj, artifact.name, ONAME_LEVEL_DEF | ONAME_KNOW_ARTI, { state });
     obj.dknown = obj.known = obj.rknown = 1;
     discover_artifact(artifact.index, state);
-    if (artifact.identified) {
-        const { bknown } = obj;
-        fully_identify_obj(obj, state);
-        obj.bknown = bknown;
-    }
     return true;
 }
 
@@ -1025,7 +1020,7 @@ async function transfer_monster(state, installed, mid, levelId, x, y) {
         await migrate_to_level(mon, ledger_no(dest, state), MIGR_EXACT_XY, { x, y }, { state });
         return true;
     }
-    for (let m = state.migrating_mons; m; m = m.nmon) {
+    for (let m = state.gm?.migrating_mons; m; m = m.nmon) {
         if (m.m_id !== mid || !own_type(installed, 'monsters', m.data?.mod_id)) continue;
         m.mtrack[1].x = x;
         m.mtrack[1].y = y;

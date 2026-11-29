@@ -132,3 +132,86 @@ test('dam: the river sweeps the raft downstream to the quarry', () => play('floo
     assert.deepEqual(g.state.quarry_raft, [40, 2]);
     assert.equal(g.state.dam_raft, null);
 }));
+
+// ── The thief (levels/thief.mjs) ──
+
+const pirate = (g) => {
+    for (let m = g.game.level.monlist; m; m = m.nmon)
+        if (m.data.mod_id === 'quendor:dread_pirate') return m;
+    return null;
+};
+
+// The direction key from the hero to the adjacent square (x, y).
+const toward = (g, x, y) => ({ '-1,0': 'h', '1,0': 'l', '0,-1': 'k', '0,1': 'j', '-1,-1': 'y',
+    '1,-1': 'u', '-1,1': 'b', '1,1': 'n' })[`${x - g.hero.x},${y - g.hero.y}`];
+
+// A hero who brings the egg to the twisty maze, his lair, finds him at the
+// workbench (75, 12) when the level is built; he steals the egg, flees
+// through a closet and is sent to the White House kitchen at (48, 10).
+async function stolenEgg(g) {
+    await g.keys('\x17locked The Jewel-Encrusted Egg\r');
+    await g.settle();
+    assert.match(g.messages(), /e - the locked Jewel-Encrusted Egg\./);
+    await g.keys('\x16?\n>C');
+    await g.settle();
+    // sliding_maze.mjs buildSlidingMaze(): api.des.monster at the bench.
+    assert.equal(g.state.thief_stage, 'watching');
+    assert.ok(pirate(g)?.mpeaceful);
+    g.messages();
+    // He moves at speed 14; 40 turns is far more than the arc takes.
+    for (let i = 0; i < 40 && g.state.thief_stage !== 'house' && !g.ended; i++) {
+        await g.keys('s');
+        await g.settle();
+    }
+}
+
+test('thief: he steals the egg in his lair and escapes to the house', () => play(null, async (g) => {
+    await stolenEgg(g);
+    const lines = g.messages();
+    // One of thief.mjs's ten COURTESIES, then the theft (api.monster.take)
+    // and his escape (api.monster.transfer).
+    assert.match(lines, /^The stranger .*$/m);
+    assert.match(lines, /Suddenly you realize that you are missing your Jewel-Encrusted Egg!/);
+    assert.match(lines, /The dread pirate tips his hat, cries "plover!", and vanishes with the/);
+    assert.match(lines, /A seam opens in the workshop wall!\nThe dread pirate slips into a tiny dark closet\./);
+    assert.equal(g.state.thief_stage, 'house');
+    assert.equal(g.state.egg_home, 'thief-bag');
+    // api.markPrize: the egg is the branch's prize.
+    assert.equal(g.game.context.achieveo.soko_prize_oid, g.state.thief_egg_oid);
+    // Migrating to the White House kitchen, MIGR_EXACT_XY.
+    const traveller = g.game.gm.migrating_mons;
+    assert.equal(traveller?.data.mod_id, 'quendor:dread_pirate');
+    assert.deepEqual({ ...traveller.mtrack[1] }, { x: 48, y: 10 });
+}));
+
+test('thief: beaten in the house he is life-saved, retires and leaves the egg', () => play(null, async (g) => {
+    await stolenEgg(g);
+    await g.keys('\x16?\n>B');
+    await g.settle();
+    let thief = pirate(g);
+    assert.deepEqual([thief?.mx, thief?.my], [48, 10]);
+    // A hero who cannot lose, against a pirate with one hit point.
+    Object.assign(g.game.u, { uhp: 500, uhpmax: 500, uluck: 10 });
+    await g.place(47, 10);
+    g.messages();
+    for (let i = 0; i < 15 && (thief = pirate(g)) && g.state.thief_stage === 'house'; i++) {
+        const key = toward(g, thief.mx, thief.my);
+        thief.mhp = 1;
+        await g.keys(key ? `F${key}` : 's');
+        await g.settle();
+        if (/Really attack/.test(g.top)) await g.keys('y');
+        await g.settle();
+    }
+    await g.keys('s');
+    await g.settle();
+    const lines = g.messages();
+    // monster_lifesave saves him; his retirement line is one of five.
+    assert.match(lines, /You kill the dread pirate!  But wait\.\.\.\nThe dread pirate .*retir/);
+    assert.match(lines, /The dread pirate lays everything down, tips a black hat, and is gone\./);
+    assert.equal(g.state.thief_stage, 'defeated');
+    assert.equal(pirate(g), null);
+    // api.monster.remove(mid, true): his things, the bag holding the egg
+    // among them, lie where he stood; there is no corpse.
+    const bag = OBJECTS_AT(g, 48, 10).find((o) => o.cobj);
+    assert.equal(bag?.cobj.o_id, g.state.thief_egg_oid);
+}));
