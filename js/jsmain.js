@@ -118,11 +118,10 @@ function isUnportedBoundary(error) {
 
 const RECORDER_SYSTEM_OPTIONS = Object.freeze({
     // nethack-c/upstream/sys/unix/sysconf, which nethack-c/build-recorder.sh
-    // installs into the recorder's HACKDIR.  A local recorder may append its
-    // own user to the installed WIZARDS line, so the value below is the
-    // committed upstream list rather than whatever one checkout happens to
-    // have installed.
-    wizards: 'root games',
+    // installs into the recorder's HACKDIR and edits to WIZARDS=*, so any
+    // account, a Phase II launch's unix_username among them, may enter
+    // debug mode.
+    wizards: '*',
     explorers: '*',
     // GENERICUSERS: role.c plnamesuffix() asks "Who are you?" in place of
     // each of these names. The recorder's installed sysconf has the same
@@ -136,10 +135,10 @@ const RECORDER_SYSTEM_OPTIONS = Object.freeze({
 // than from any game input, so like the pinned seed and date it belongs to the
 // fixed recorder environment.
 //
-// The one requirement on this constant is that RECORDER_SYSTEM_OPTIONS.wizards
-// lists it.  Changing either value alone flips every playmode:debug session
-// into explore mode, so a test in scripts/runtime-foundation.test.mjs pins the
-// pair through the same predicate set_playmode() uses.
+// A launch's unixUsername (game.loginName) replaces it. Under the Phase II
+// recorder's WIZARDS=* no account changes the outcome, and a test in
+// scripts/runtime-foundation.test.mjs pins that through the same predicate
+// set_playmode() uses.
 //
 // Recorded evidence that the recorder's own account is authorized: no
 // playmode:debug session carries the "Only users root or games may access
@@ -159,8 +158,8 @@ function buildEnglishList(value) {
 
 // C refs: options.c:set_playmode() and unixmain.c:check_user_string().
 // This runs after tty initialization and before plnamesuffix(), matching the
-// Unix startup owner.  The account comes from exactly one place: the optional
-// loginName argument, defaulting to RECORDER_ACCOUNT.  Passing another name
+// Unix startup owner.  The account is the optional loginName argument, else
+// state.loginName (a launch's unixUsername), else RECORDER_ACCOUNT.  Passing another name
 // exercises the denied branch, and passing '' stands for check_user_string()
 // finding an empty pw_name (unixmain.c:709), which it rejects before scanning
 // the option string.
@@ -183,7 +182,7 @@ export function set_playmode(state = game, { loginName } = {}) {
     sysopt.explorers ??= RECORDER_SYSTEM_OPTIONS.explorers;
     sysopt.genericusers ??= RECORDER_SYSTEM_OPTIONS.genericusers;
 
-    const username = String(loginName ?? RECORDER_ACCOUNT);
+    const username = String(loginName ?? state.loginName ?? RECORDER_ACCOUNT);
     const authorized = (configuredUsers) => {
         const text = String(configuredUsers ?? '');
         if (text.startsWith('*')) return true;
@@ -277,6 +276,14 @@ export class NethackGame {
         // another.
         this._recorderIsDst = opts.recorderIsDst ?? JUDGE_RECORDER_IS_DST;
         this._nethackrc = opts.nethackrc || '';
+        // Phase II launch settings (phase2/README.md, "Launch config"), which
+        // Phase I callers leave out: tzOffset fixes the time zone
+        // (js/calendar.js), unixUsername is the account that sysconf's user
+        // lists check, and configfilePath is the options file's name as
+        // NetHack prints it.
+        this._tzOffset = opts.tzOffset;
+        this._loginName = opts.unixUsername;
+        this._configfile = opts.configfilePath ?? RECORDER_CONFIGFILE;
         // Cross-segment persistence handle. The judge sandbox passes a
         // shared Web-Storage-shaped object here so save / record /
         // bones survive across segments of a session; the browser
@@ -382,6 +389,8 @@ export class NethackGame {
         // YYYYMMDDHHMMSS value and leaks its current tm_isdst bit.
         g.fixedDatetime = this._datetime;
         g.recorderIsDst = this._recorderIsDst;
+        g.tzOffset = this._tzOffset;
+        g.loginName = this._loginName;
 
         // C initializes the game RNG before reading the configuration file.
         initRng(this._seed);
@@ -405,7 +414,7 @@ export class NethackGame {
         // path. The recorder HOME is a documented global environment value;
         // keep it in cfgfiles.js and use the canonical setter here so the
         // fixed BUFSZ truncation contract remains in one place.
-        set_configfile_name(RECORDER_CONFIGFILE, g);
+        set_configfile_name(this._configfile, g);
         // Parse nethackrc after the source-owned config buffer is initialized.
         const opts = parseNethackrc(this._nethackrc);
         g.plname = opts.name ?? '';
@@ -661,6 +670,7 @@ export class NethackGame {
                 // picks up the current segment's calendar.
                 g.fixedDatetime = this._datetime;
                 g.recorderIsDst = this._recorderIsDst;
+                g.tzOffset = this._tzOffset;
 
                 // C ref: dorecover():926-927 reglyph_darkroom(), vision_reset().
                 // Vision globals were not saved; rebuild them from the restored

@@ -14,19 +14,11 @@ export function check_gold_symbol(state = game) {
     state.iflags.invis_goldsym = goldch <= ' '.charCodeAt(0);
 }
 
-// DEC line-drawing characters that the scorer's screen-decode.mjs renderCell()
-// translates when decgfx=1. The scorer's DEC_MAP omits several VT100 entries
-// (backtick/diamond, degree, plus-minus, less-equal, greater-equal, not-equal,
-// scan lines, pi) that DEC_TO_UNICODE in terminal.js includes.  For the
-// headless scoring terminal, translate only the subset the scorer recognises;
-// characters outside this map stay as raw ASCII so both sides agree.
-export const SCORER_DEC_MAP = {
-    l: '┌', q: '─', k: '┐',
-    x: '│', m: '└', j: '┘',
-    t: '├', u: '┤', w: '┬',
-    v: '┴', n: '┼', a: '▒',
-    '~': '·',
-};
+// DEC line-drawing characters as Unicode, which a Phase II observation
+// requires (phase2/README.md, "DECgraphics decoded to Unicode"): every VT100
+// special-graphics character, including the altar's pi, the tree's
+// plus-or-minus and the water's diamond.
+export const SCORER_DEC_MAP = DEC_TO_UNICODE;
 
 import { game } from './gstate.js';
 import { glyphmap_use_color } from './display_glyphmap.js';
@@ -873,10 +865,12 @@ function mapColorEnabled(state) {
 function recorderMapColor(color, state) {
     if (!mapColorEnabled(state)) return NO_COLOR;
     // Recorder patch 006 serializes terminal-default gray as NO_COLOR. Black
-    // also decodes as NO_COLOR: use_darkgray remaps it to wire color 8, while
-    // !use_darkgray leaves zero in the shadow cell and the serializer treats
-    // that zero as its terminal-default sentinel.
-    if (color === CLR_GRAY || color === CLR_BLACK) return NO_COLOR;
+    // stays CLR_BLACK: use_darkgray remaps it to wire color 8 (bright black),
+    // while !use_darkgray leaves zero in the shadow cell, which the
+    // serializer treats as its terminal-default sentinel. GameDisplay
+    // serializes either as the default, as the Phase I decoder reads SGR 90;
+    // phase2-adapter.mjs tells them apart.
+    if (color === CLR_GRAY) return NO_COLOR;
     return color;
 }
 
@@ -7409,12 +7403,10 @@ function _recorderStatusAttribute(attrib) {
 function _recorderStatusStyle(style) {
     if (!style) return { color: NO_COLOR, attr: ATR_NONE };
     // Recorder patch 006 begins with terminal-default gray active. Selecting
-    // CLR_GRAY emits no observable transition. CLR_BLACK also decodes as the
-    // default whether use_darkgray remaps it to wire color 8 or leaves zero,
-    // which the serializer uses as its terminal-default sentinel.
+    // CLR_GRAY emits no observable transition. CLR_BLACK stays, as
+    // recorderMapColor() keeps it.
     return {
-        color: style.color === CLR_GRAY || style.color === CLR_BLACK
-            ? NO_COLOR : style.color,
+        color: style.color === CLR_GRAY ? NO_COLOR : style.color,
         attr: _recorderStatusAttribute(style.attrib),
     };
 }

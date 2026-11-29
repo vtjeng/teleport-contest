@@ -6132,6 +6132,10 @@ function applyOption(result, optionState, element, lineNumber, aliasState) {
     if (!name && prefixRow) {
         optionError(lineNumber, `unported prefix option '${statement}'`);
     }
+    // phase2/extensions/API.md, "The `mods` option", is a host option that C
+    // NetHack lacks: it names the extension modules a game enables. This port
+    // installs no module yet, so every value leaves the game ordinary NetHack.
+    if (!name && parsedName === 'mods') return;
     if (!name) {
         // options.c:687-689, the last arm of parseoptions().
         configErrorAdd(

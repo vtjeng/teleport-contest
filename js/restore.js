@@ -574,6 +574,7 @@ export async function dorestore(state = game) {
         state.ubirthday = time_from_yyyymmddhhmmss(
             snapshot.ubirthday,
             state.recorderIsDst ?? JUDGE_RECORDER_IS_DST,
+            state.tzOffset,
         );
     }
     if (snapshot.urealtime != null) state.urealtime = snapshot.urealtime;

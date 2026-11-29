@@ -2744,8 +2744,8 @@ test('reglyph_darkroom repairs the corridor and room squares it can decide',
 
 test('same_remembered_glyph separates S_room from S_darkroom', () => {
     // lock.c:584 asks whether map memory changed. Once reglyph_darkroom() has
-    // run, the two room cmaps draw one byte in one colour, so only the cmap
-    // index the record carries can answer.
+    // run, the two room cmaps draw one byte, the dark one in CLR_BLACK, so the
+    // cmap index the record carries answers.
     const x = 7;
     const y = 4;
     const state = feelingHeroBeside(x, y);
@@ -2776,7 +2776,10 @@ test('same_remembered_glyph separates S_room from S_darkroom', () => {
     const drawnDark = remembered_glyph_presentation(dark, state);
     const drawnLit = remembered_glyph_presentation(lit, state);
     assert.equal(drawnDark.ch, drawnLit.ch);
-    assert.equal(drawnDark.color, drawnLit.color);
+    // Recorder patch 006 records the dark one as bright black under
+    // use_darkgray, which phase2-adapter.mjs reports as colour 8.
+    assert.equal(drawnDark.color, CLR_BLACK);
+    assert.equal(drawnLit.color, NO_COLOR);
     assert.equal(drawnDark.dec, drawnLit.dec);
     assert.equal(same_remembered_glyph(lit, dark), false);
 
@@ -5272,11 +5275,10 @@ test('object mimics use display_monster zeroobj glyph and corpse metadata', () =
     // ILLOBJ_CLASS rather than zero (include/objects.h:78-83 says so in as
     // many words), so reset_glyphmap()'s object arm draws the strange-object
     // ']' rather than the RANDOM_CLASS symbol. objects[STRANGE_OBJECT]'s
-    // oc_color is CLR_BLACK, which recorderMapColor() folds onto the
-    // terminal default.
+    // oc_color is CLR_BLACK, which recorderMapColor() keeps.
     const genericZeroClass = {
         ch: object_class_symbol(ILLOBJ_CLASS, state).ch,
-        color: NO_COLOR,
+        color: CLR_BLACK,
         dec: false,
     };
     // display.h obj_to_glyph() numbers a generic object into the range
@@ -5385,7 +5387,7 @@ test('nearby zero-class object mimics stay outside the generic-glyph range', () 
         tty_map_cell_at(x, y, state).ch,
         object_class_symbol(ILLOBJ_CLASS, state).ch,
     );
-    assert.equal(tty_map_cell_at(x, y, state).color, NO_COLOR);
+    assert.equal(tty_map_cell_at(x, y, state).color, CLR_BLACK);
     assert.equal(
         remembered_glyph_presentation(
             state.level.at(x, y).remembered_glyph, state,
@@ -6397,12 +6399,14 @@ test('newsym layers seen traps below objects and above engravings', () => {
 
     trap.ttyp = PIT;
     state.iflags ??= {};
+    // A pit is CLR_BLACK whatever use_darkgray says; phase2-adapter.mjs
+    // turns it into bright black or the default as patch 006 does.
     state.iflags.wc2_darkgray = true;
     newsym(x, y);
-    assert.equal(tty_map_cell_at(x, y, state).color, NO_COLOR);
+    assert.equal(tty_map_cell_at(x, y, state).color, CLR_BLACK);
     state.iflags.wc2_darkgray = false;
     newsym(x, y);
-    assert.equal(tty_map_cell_at(x, y, state).color, NO_COLOR);
+    assert.equal(tty_map_cell_at(x, y, state).color, CLR_BLACK);
     trap.ttyp = LANDMINE;
 
     state.level.objects[x][y] = {
@@ -6737,7 +6741,7 @@ test('map_glyphinfo resolves each object arm at its own first glyph', () => {
                 state,
                 STRANGE_OBJECT,
             ).ch,
-            color: NO_COLOR, // objects[STRANGE_OBJECT] is CLR_BLACK.
+            color: CLR_BLACK, // objects[STRANGE_OBJECT].oc_color
             flags: MG_OBJPILE,
         }],
         [GLYPH_BODY_PILETOP_OFF, {
@@ -9341,6 +9345,9 @@ test('title formatting and matching use source byte limits', async () => {
     );
 });
 
+// Gray status rules become the default in the grid; black ones keep
+// CLR_BLACK, which serialize() writes as the default and phase2-adapter.mjs
+// reports as bright black under use_darkgray, as recorder patch 006 records it.
 test('gray and black status rules normalize at the recorder-facing grid boundary', async () => {
     const state = statusRenderingState();
     state.u.uprops[BLINDED] = { intrinsic: 1, extrinsic: 0, blocked: 0 };
@@ -9376,19 +9383,19 @@ test('gray and black status rules normalize at the recorder-facing grid boundary
         state,
         23,
         'HP:16',
-        { color: NO_COLOR, attr: ATR_BOLD },
+        { color: CLR_BLACK, attr: ATR_BOLD },
     );
     assertStatusTextStyle(
         state,
         23,
         'Blind',
-        { color: NO_COLOR, attr: ATR_UNDERLINE },
+        { color: CLR_BLACK, attr: ATR_UNDERLINE },
     );
     assertStatusTextStyle(
         state,
         23,
         'T:7',
-        { color: NO_COLOR, attr: ATR_NONE },
+        { color: CLR_BLACK, attr: ATR_NONE },
     );
 
     // options.c turns 'hitpointbar' on with status_initialize(REASSESS_ONLY),
@@ -9402,7 +9409,7 @@ test('gray and black status rules normalize at the recorder-facing grid boundary
         22,
         1,
         18,
-        { color: NO_COLOR, attr: ATR_INVERSE },
+        { color: CLR_BLACK, attr: ATR_INVERSE },
         'black full-HP visible title',
     );
     assert.deepEqual(
@@ -9410,7 +9417,7 @@ test('gray and black status rules normalize at the recorder-facing grid boundary
             color: state.nhDisplay.grid[22][19].color,
             attr: state.nhDisplay.grid[22][19].attr,
         },
-        { color: NO_COLOR, attr: ATR_INVERSE },
+        { color: CLR_BLACK, attr: ATR_INVERSE },
         'HP-bar padding keeps the highlight on the terminal',
     );
     assert.deepEqual(
@@ -9433,7 +9440,7 @@ test('gray and black status rules normalize at the recorder-facing grid boundary
         22,
         1,
         30,
-        { color: NO_COLOR, attr: ATR_INVERSE },
+        { color: CLR_BLACK, attr: ATR_INVERSE },
         'four-byte HP-bar padding remains literal and highlighted',
     );
 
@@ -9445,7 +9452,7 @@ test('gray and black status rules normalize at the recorder-facing grid boundary
         22,
         26,
         5,
-        { color: NO_COLOR, attr: ATR_INVERSE },
+        { color: CLR_BLACK, attr: ATR_INVERSE },
         'five-byte HP-bar padding keeps the highlight on the terminal',
     );
     assert.deepEqual(
@@ -9471,7 +9478,7 @@ test('gray and black status rules normalize at the recorder-facing grid boundary
         22,
         4,
         4,
-        { color: NO_COLOR, attr: ATR_INVERSE },
+        { color: CLR_BLACK, attr: ATR_INVERSE },
         'an internal four-space run remains literal and highlighted',
     );
 
@@ -9491,7 +9498,7 @@ test('gray and black status rules normalize at the recorder-facing grid boundary
         22,
         1,
         3,
-        { color: NO_COLOR, attr: ATR_INVERSE },
+        { color: CLR_BLACK, attr: ATR_INVERSE },
         'the highlighted prefix survives internal compression',
     );
     assertCellRange(
@@ -9499,7 +9506,7 @@ test('gray and black status rules normalize at the recorder-facing grid boundary
         22,
         9,
         17,
-        { color: NO_COLOR, attr: ATR_INVERSE },
+        { color: CLR_BLACK, attr: ATR_INVERSE },
         'the highlighted suffix survives internal compression',
     );
 
@@ -9519,7 +9526,7 @@ test('gray and black status rules normalize at the recorder-facing grid boundary
         22,
         1,
         3,
-        { color: NO_COLOR, attr: ATR_INVERSE },
+        { color: CLR_BLACK, attr: ATR_INVERSE },
         'the six-space run retains its highlighted prefix',
     );
     assertCellRange(
@@ -9527,7 +9534,7 @@ test('gray and black status rules normalize at the recorder-facing grid boundary
         22,
         10,
         21,
-        { color: NO_COLOR, attr: ATR_INVERSE },
+        { color: CLR_BLACK, attr: ATR_INVERSE },
         'the six-space run retains its highlighted suffix and tail padding',
     );
 
@@ -9539,19 +9546,19 @@ test('gray and black status rules normalize at the recorder-facing grid boundary
         state,
         23,
         'HP:16',
-        { color: NO_COLOR, attr: ATR_BOLD },
+        { color: CLR_BLACK, attr: ATR_BOLD },
     );
     assertStatusTextStyle(
         state,
         23,
         'Blind',
-        { color: NO_COLOR, attr: ATR_UNDERLINE },
+        { color: CLR_BLACK, attr: ATR_UNDERLINE },
     );
     assertStatusTextStyle(
         state,
         23,
         'T:7',
-        { color: NO_COLOR, attr: ATR_NONE },
+        { color: CLR_BLACK, attr: ATR_NONE },
     );
     assertStatusTextStyle(
         state,
@@ -9569,7 +9576,7 @@ test('gray and black status rules normalize at the recorder-facing grid boundary
         22,
         1,
         18,
-        { color: NO_COLOR, attr: ATR_INVERSE },
+        { color: CLR_BLACK, attr: ATR_INVERSE },
         'both use_darkgray states canonicalize black recorder cells',
     );
     assert.notEqual(CLR_GRAY, NO_COLOR, 'the assertion detects normalization');
@@ -10624,63 +10631,21 @@ test('a cmap glyph carries the accessibility kind its index falls in', () => {
     assert.equal(kindOf(S_pool), 'cmap');
 });
 
-// frozen/screen-decode.mjs renderCell() uses a DEC_MAP that deliberately omits
-// several VT100 characters that DEC_TO_UNICODE includes: backtick (diamond),
-// f (degree), g (plus-minus), y (less-equal), z (greater-equal), | (not-equal),
-// o/s (scan lines), { (pi).  When the headless scoring terminal translates DEC
-// characters, it must use SCORER_DEC_MAP — which matches the scorer's DEC_MAP —
-// instead of DEC_TO_UNICODE.  Using the full DEC_TO_UNICODE map produces Unicode
-// characters for entries the scorer does not translate, causing a mismatch where
-// the C side leaves the raw ASCII byte and the JS side emits the Unicode glyph.
-test('SCORER_DEC_MAP matches the scorer DEC_MAP and omits backtick', () => {
-    // The scorer's DEC_MAP from frozen/screen-decode.mjs, verified by reading
-    // the source.  SCORER_DEC_MAP must be identical to this set.
-    const expectedEntries = {
-        l: '┌', q: '─', k: '┐',
-        x: '│', m: '└', j: '┘',
-        t: '├', u: '┤', w: '┬',
-        v: '┴', n: '┼', a: '▒',
-        '~': '·',
-    };
-
-    // Every entry in the scorer's DEC_MAP appears in SCORER_DEC_MAP with the
-    // same Unicode character.
-    for (const [key, value] of Object.entries(expectedEntries)) {
-        assert.equal(
-            SCORER_DEC_MAP[key], value,
-            `SCORER_DEC_MAP['${key}'] should be ${value}`,
-        );
-    }
-
-    // SCORER_DEC_MAP has no extra entries beyond the scorer's DEC_MAP.
-    assert.equal(
-        Object.keys(SCORER_DEC_MAP).length,
-        Object.keys(expectedEntries).length,
-        'SCORER_DEC_MAP should have exactly the same number of entries '
-        + 'as the scorer DEC_MAP',
-    );
-
-    // Backtick (VT100 diamond) is the specific character that caused the
-    // seed0383 DECgraphics mismatch.  It appears in DEC_TO_UNICODE (which the
-    // browser rendering uses) but must NOT appear in SCORER_DEC_MAP (which the
-    // scoring terminal uses).  The scorer's renderCell leaves the raw backtick
-    // unchanged, so the JS port must do the same.
-    assert.ok(
-        DEC_TO_UNICODE['`'],
-        'DEC_TO_UNICODE should map backtick to diamond (U+25C6)',
-    );
-    assert.equal(
-        SCORER_DEC_MAP['`'], undefined,
-        'SCORER_DEC_MAP must not translate backtick — the scorer leaves it raw',
-    );
+// phase2/README.md requires DECgraphics decoded to Unicode, so the headless
+// terminal translates every VT100 special-graphics character, as the browser
+// does. frozen/screen-decode.mjs, Phase I's decoder, translates only l, q, k,
+// x, m, j, t, u, w, v, n, a and ~, so Phase I's comparison of these cells
+// fails for the others, such as the pool's diamond and the altar's pi.
+test('SCORER_DEC_MAP is the whole VT100 special-graphics map', () => {
+    assert.equal(SCORER_DEC_MAP, DEC_TO_UNICODE);
+    // Backtick (diamond) is the entry Phase I left out for seed0383.
+    assert.equal(SCORER_DEC_MAP['`'], '\u25c6');
+    assert.equal(SCORER_DEC_MAP['{'], '\u03c0');
 });
 
 // The DECgraphics pool symbol uses byte 0xe0 (128+96), whose low 7 bits are
-// 0x60 = backtick.  The displaySymbol helper returns {ch: '`', dec: true}.
-// Rendering this to a headless terminal must leave it as a raw backtick rather
-// than translating it to the Unicode diamond, because the scorer's DEC_MAP does
-// not include backtick.
-test('DECgraphics pool renders as raw backtick, not diamond', () => {
+// 0x60 = backtick, which the headless terminal draws as the diamond.
+test('DECgraphics pool renders as the Unicode diamond', () => {
     const state = {};
     initialize_symbols_from_options({
         symset: 'DECgraphics',
@@ -10693,21 +10658,7 @@ test('DECgraphics pool renders as raw backtick, not diamond', () => {
         'pool character should be the low 7 bits of DECgraphics 0xe0 = backtick');
     assert.equal(poolSymbol.dec, true,
         'pool should have dec=true because the DECgraphics byte has the high bit');
-
-    // Verify that the scoring terminal would leave this as raw backtick:
-    // SCORER_DEC_MAP does not contain backtick, so the fallback is the raw char.
-    assert.equal(
-        SCORER_DEC_MAP[poolSymbol.ch] || poolSymbol.ch,
-        '`',
-        'scoring path should leave the backtick untranslated',
-    );
-
-    // Verify that the browser path would correctly translate to diamond:
-    assert.equal(
-        DEC_TO_UNICODE[poolSymbol.ch],
-        '◆',
-        'browser path should translate backtick to Unicode diamond',
-    );
+    assert.equal(SCORER_DEC_MAP[poolSymbol.ch], '\u25c6');
 });
 
 // wizcmds.c's final docrt is separate from the tty intrinsic-menu repair.
