@@ -888,8 +888,11 @@ function commandContext(w) {
         unsafeSearchWarningCount: s.already_found_flag ?? 0,
         lastHitPosition: [s.gb.bhitpos.x, s.gb.bhitpos.y],
         lastMonsterCorpseDestroyed: Boolean(s.gd?.disintegested),
-        // eat.c's statics save_hs / saved_hs.
-        savedMealHungerCategory: s.saved_hs ? hs(s.save_hs) : null,
+        // eat.c newuhs()'s static save_hs as C holds it: newuhs() leaves it
+        // set after its flag saved_hs goes false. Its starting 0 (SATIATED)
+        // is written null, as phase2/example/base.livesnap.json writes it
+        // for a hero who has not eaten. The flag itself has no field.
+        savedMealHungerCategory: s.saved_hs || s.save_hs ? hs(s.save_hs) : null,
         // api.transfer's pending `at` landing (js/extension_api.js
         // transfer()), which phase2/extensions/API.md keeps "in the command
         // context" and FIELDS.md gives no field. The key is this host's own
