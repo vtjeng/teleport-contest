@@ -77,7 +77,7 @@ import {
     ACH_SOKO_PRIZE, GP_AVOID_MONPOS, LR_UPTELE, MIGR_EXACT_XY, MIGR_NOBREAK, MIGR_RANDOM,
     MM_ANGRY, MM_NOMSG, NO_MINVENT, OBJ_CONTAINED, OBJ_INVENT, ONAME_KNOW_ARTI, ONAME_LEVEL_DEF,
     SVALL, TEMP_LIT, UTOTYPE_NONE, W_NONDIGGABLE, W_NONPASSWALL, W_QUIVER, W_SWAPWEP, W_WEP,
-    OBJ_MIGRATING, TIMER_OBJECT,
+    OBJ_BURIED, OBJ_MIGRATING, TIMER_OBJECT,
 } from './const.js';
 import { BAG_OF_TRICKS } from './objects.js';
 import { The, aobjnam } from './objnam.js';
@@ -86,7 +86,9 @@ import {
     add_to_container, freeinv, hold_another_object, obfree, sobj_at,
     update_inventory, useup, useupf,
 } from './invent.js';
-import { add_to_migration, bless, curse, isContainer, mksobj, uncurse, weight } from './mkobj.js';
+import {
+    add_to_migration, bless, curse, extract_nexthere, extract_nobj, isContainer, mksobj, uncurse, weight,
+} from './mkobj.js';
 import { christen_monst, oname } from './do_name.js';
 import { createSpecialLevelApi, create_des_coder, sp_lev_frame } from './sp_lev.js';
 import { displayTtyMenuTextWindow } from './tty_menu.js';
@@ -257,10 +259,15 @@ export function extension_retain_stashes(state = game) {
         if (saved) saved.timers = saved.timers.filter((t) => t.kind !== TIMER_OBJECT || !nested.includes(t.arg));
         else for (const obj of nested) obj_stop_timers(obj, state);
         for (const obj of nested) obj.timed = 0;
-        // obj_extract_self() works on state.level, so a saved level stands in.
-        const here = state.level;
-        if (saved) state.level = saved.level;
-        try { obj_extract_self(box, { state }); } finally { state.level = here; }
+        // obj_extract_self() works on the current level; a saved level's
+        // floor pile and chains are unlinked as remove_object() does.
+        const level = saved?.level;
+        if (!level) obj_extract_self(box, { state });
+        else if (box.where === OBJ_BURIED) level.buriedobjlist = extract_nobj(box, level.buriedobjlist);
+        else {
+            level.objects[box.ox][box.oy] = extract_nexthere(box, level.objects[box.ox][box.oy]);
+            level.objlist = extract_nobj(box, level.objlist);
+        }
         add_to_migration(box, state);
         const { id } = branch.namespace.definition.levels
             .find(({ stashState }) => stashState && moduleState[stashState] === box.o_id);
