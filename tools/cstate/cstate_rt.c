@@ -1043,6 +1043,46 @@ sec_options(void)
     cs_obj_end();
 }
 
+/* FIELDS 11.6 TutorialSuspension: what nhlua.c nhl_gamestate() put aside
+ * on entering the tutorial (gg.gmst_*): the stored flag, the move, the
+ * hero (gmst_ubak, a struct you), the inventory, the discoveries, the
+ * monster counts and the spell book. */
+static void
+sec_tutorial(void)
+{
+    int i;
+    struct obj *o;
+
+    cs_obj_begin();
+    cs_key("gmst_stored"); cs_int(gg.gmst_stored);
+    cs_key("gmst_moves"); cs_int(gg.gmst_moves);
+    if (gg.gmst_stored) {
+        cs_key("gmst_ubak");
+        if (gg.gmst_ubak) cs_struct_you((struct you *) gg.gmst_ubak); else cs_null();
+        cs_key("gmst_invent");
+        cs_arr_begin();
+        for (o = gg.gmst_invent; o; o = o->nobj)
+            cs_struct_obj(o);
+        cs_arr_end();
+        cs_key("gmst_disco");
+        cs_arr_begin();
+        for (i = 0; gg.gmst_disco && i < NUM_OBJECTS; i++)
+            cs_int(((short *) gg.gmst_disco)[i]);
+        cs_arr_end();
+        cs_key("gmst_mvitals");
+        cs_arr_begin();
+        for (i = 0; gg.gmst_mvitals && i < NUMMONS; i++)
+            cs_struct_mvitals(&((struct mvitals *) gg.gmst_mvitals)[i]);
+        cs_arr_end();
+        cs_key("gmst_spl_book");
+        cs_arr_begin();
+        for (i = 0; i < MAXSPELL + 1; i++)
+            cs_struct_spell(&gg.gmst_spl_book[i]);
+        cs_arr_end();
+    }
+    cs_obj_end();
+}
+
 struct cs_section {
     const char *name;
     void (*fn)(void);
@@ -1072,7 +1112,7 @@ static struct cs_section cs_sections[] = {
     { "cmdctx", sec_cmdctx, 0 }, { "progress", sec_progress, 0 },
     { "extras", sec_extras, 0 }, { "rng", sec_rng, 0 },
     { "history", sec_history, 0 }, { "script", sec_script, 0 },
-    { "options", sec_options, 0 },
+    { "options", sec_options, 0 }, { "tutorial", sec_tutorial, 0 },
 };
 
 /* The level the hero is leaving, dumped when goto_level() hands it to

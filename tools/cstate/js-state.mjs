@@ -243,6 +243,10 @@ export function jsSections(game) {
         // message window; gt.toplines is state._ttyToplines and gp.prevmsg
         // state._ttyPreviousMessage.
         history: historyView(s),
+        // js/nhlua.js nhl_gamestate()'s copies, under C's gg.gmst_* names.
+        tutorial: { gmst_stored: s.gmst_stored ?? false, gmst_moves: s.gmst_moves ?? 0,
+            gmst_ubak: s.gmst_ubak, gmst_invent: chain(s.gmst_invent, 'nobj'), gmst_disco: s.gmst_disco,
+            gmst_mvitals: s.gmst_mvitals, gmst_spl_book: s.gmst_spl_book },
         // The option lists js/livesnap.js gameplayFlags() reads; the key
         // bindings are js/cmd.js's binding model.
         options: {

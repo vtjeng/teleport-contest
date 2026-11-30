@@ -1,0 +1,22 @@
+#!/bin/bash
+# Record generated games twice on the recorder and compare their state with
+# the C oracle. Run from the checkout root (the cloud runner's command):
+#
+#   bash tools/cstate/scenarios.sh <generator> <count> <seed> <jobs>
+#
+# <generator> is a file under tools/synthetic/generators/ that writes
+# recipes with --count, --seed and --out. Outputs, under out/: recipes/,
+# recordings/ (the first recording), rerecord.txt (rerecord-check.mjs: the
+# second recording against the first, byte for byte) and corpus/merged.json
+# (tools/cstate/corpus.mjs).
+set -uo pipefail
+GEN="$1"; COUNT="$2"; SEED="$3"; JOBS="$4"
+mkdir -p out/recordings
+bash nethack-c/build-recorder.sh > out/build-recorder.log 2>&1 || exit 3
+bash tools/cstate/build.sh .cache/cstate/oracle > out/build-oracle.log 2>&1 || exit 3
+node "tools/synthetic/generators/$GEN" --count "$COUNT" --seed "$SEED" --out out/recipes
+ls out/recipes/*.session.json | xargs -P "$JOBS" -I{} sh -c 'node tools/synthetic/record-session.mjs "$1" "out/recordings/$(basename "$1")" > /dev/null 2>&1' _ {}
+(cd out && node ../tools/synthetic/rerecord-check.mjs --jobs "$JOBS" recordings/*.session.json > rerecord.txt 2>&1); echo "rerecord exit $?"
+tail -3 out/rerecord.txt
+ls out/recordings/*.session.json > out/list.txt
+node tools/cstate/corpus.mjs .cache/cstate/oracle out/corpus "$JOBS" out/list.txt
