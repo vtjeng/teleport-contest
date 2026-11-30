@@ -2204,6 +2204,10 @@ function mausoleum(context) {
                             {
                                 id: CORPSE,
                                 corpsenm: species.pmidx,
+                                // themerms.lua names the class, montype "@":
+                                // lspo_object() then sets no gender flag, so
+                                // the corpse keeps mksobj()'s random gender.
+                                montype: '@',
                                 coordinate: { x: 0, y: 0 },
                             },
                             child,
