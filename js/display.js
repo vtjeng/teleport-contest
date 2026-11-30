@@ -8067,8 +8067,12 @@ export async function flush_screen(mode) {
             await timebot();
         }
         // phase2/extensions/API.md, `api.map.reflect`: every flush shows
-        // each reflection target's source as it is now.
-        if (game.extensionRuntime?.reflections?.size) refresh_reflections(game);
+        // each reflection target's source as it is now, except the repeat of
+        // a restored boundary's flush (js/allmain.js
+        // moveloop_resume_command()), the first flush after a resume.
+        const runtime = game.extensionRuntime;
+        if (runtime?.resumed) runtime.resumed = false;
+        else if (runtime?.reflections?.size) refresh_reflections(game);
         // C ref: display.c flush_screen() (2261-2263). A zero mode leaves the
         // existing cursor in place; all other modes select the hero.
         _buildScreenOutput(mode === 0 ? false : true);

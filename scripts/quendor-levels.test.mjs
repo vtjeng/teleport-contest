@@ -388,6 +388,33 @@ test('mirror box: a hallucinating hero\'s reflection is a random monster', boxPl
     assert.notEqual(cell.ch, '@');
 }));
 
+// phase2/UNDO.md "What undo and redo show": an undo shows the boundary
+// exactly as first shown, and the same key then plays as it first did. The
+// reflection targets redraw from the display PRNG at every flush, so the
+// flush that the resumed command chain repeats must not redraw them.
+test('mirror box: an undo puts a hallucinated reflection back as it was shown', boxPlay(async (g) => {
+    // The test above's set-up: mirrors that reflect the hero, the potion
+    // quaffed, the hero at (29, 10) in front of the box.
+    g.state.mirror_a = 4;
+    g.state.mirror_b = 2;
+    await g.keys('\x17potion of hallucination\r');
+    await g.settle();
+    await g.keys('qe');
+    await g.settle();
+    await g.place(29, 10);
+    await g.keys('s');
+    await g.settle();
+    const boundary = g.last;
+    // One search, a move whose flushes redraw the reflections; then ^Z.
+    await g.keys('s');
+    const first = g.last;
+    await g.keys('\x1a');
+    assert.deepEqual(g.last.screen, boundary.screen);
+    await g.keys('s');
+    assert.deepEqual(g.last.screen, first.screen);
+    assert.deepEqual(g.last.rng, first.rng);
+}));
+
 test('mirror box: a saved and resumed game keeps Quendor', boxPlay(async (g) => {
     const state = JSON.stringify(g.state);
     await g.saveAndResume();

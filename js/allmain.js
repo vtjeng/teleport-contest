@@ -1264,8 +1264,18 @@ async function moveloop_core_body() {
 // the number_pad branch parse() took), so the chain starts again here at
 // rhack(0), which reads the key afresh, and runs the rest of
 // moveloop_core(). Raced with termination as moveloop_core() is.
+//
+// The restored state also holds what parse()'s flush_screen(1) drew at that
+// boundary, and that flush runs again on the way to the wait. Each flush
+// redraws a reflection target from its source (phase2/extensions/API.md,
+// `reflect`), with display PRNG calls while the hero hallucinates, so the
+// second one would change the screen and the display PRNG that UNDO.md
+// ("What undo and redo show") says come back exactly as first shown. The
+// flag skips that one refresh (js/display.js flush_screen()); it lives on
+// the installation's non-enumerable runtime, which undo does not record.
 export async function moveloop_resume_command() {
     const g = game;
+    if (g.extensionRuntime) g.extensionRuntime.resumed = true;
     await raceTermination((async () => {
         await rhack(0, g);
         await moveloop_after_command(g);
