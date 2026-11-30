@@ -26,7 +26,9 @@
 //   api.pline / api.yn         ttyPline() / yn_function(q, "yn", 'n')
 //   api.createObject           mksobj(), then place_object() or
 //                              hold_another_object(); oname() for an artifact
-//   api.consume                useup() / useupf() wherever the object lies
+//   api.consume                useup() / useupf() for a carried or floor
+//                              object; inside a container, one fewer or
+//                              extract_object() and obfree()
 //   api.sendObject             add_to_migration() to the named level
 //   api.transfer               schedule_goto(), run by deferred_goto()
 //   api.teleport / api.hurtle  teleds() / dothrow.c hurtle()

@@ -19,8 +19,10 @@
 //   5. run phase2/state/derivations.json in order, then redraw the screen
 //      the presentation part describes (FIELDS 14).
 //
-// Where each derivations.json entry happens, in the registry's order (each
-// one draws no random number, as the registry requires):
+// Where each derivations.json entry happens, in the registry's order. The
+// registry forbids random draws in every entry; the port's table set-up and
+// redraw do draw, and the import then overwrites both streams with the
+// record's (below), so no draw is visible:
 //
 //   ruleset-static-tables    step 2: newgame_pre_mklev() builds the object,
 //                            monster and artifact tables (with the modules'
@@ -64,15 +66,15 @@
 // not read: FIELDS 4.4 reserves it, and Lua's random calls draw from core.
 //
 // Known gaps, each listed with its evidence in docs/testing.md, "Deliberate
-// gaps": state that C keeps and FIELDS.md has no field for comes back as a
-// C restore in a new process would make it. That covers the shops already
-// reported untended (shk.c empty_shops[]), iflags.getloc_travelmode,
-// gc.clicklook_cc, the debug-mode options debug_mongen and debug_hunger,
-// the message ring's write slot (restoreHistory()), the vision table
-// #wizloadlua leaves (deriveState()), the monster-generation order
-// makemon.c sorted once per process, which status fields are still
-// highlighted, and which of map row 20 and a third status line covers
-// screen row 21.
+// gaps". C state that FIELDS.md has no field for starts as a C restore in a
+// new process starts it: the shops already reported untended (shk.c
+// empty_shops[]), iflags.getloc_travelmode, gc.clicklook_cc, the debug-mode
+// options debug_mongen and debug_hunger, the vision table #wizloadlua leaves
+// (deriveState()) and the monster-generation order makemon.c sorts once per
+// process. The message ring's next write slot is set to 1
+// (restoreHistory()). The status line, including which fields are still
+// highlighted, and screen row 21, where map row 20 and a third status line
+// overlap, are drawn again from the game's state.
 
 import schema from '../phase2/state/livesnap.schema.json' with { type: 'json' };
 import { KEYS, OBJECT_STATE, VALUES } from './livesnap_registry.js';
@@ -668,7 +670,7 @@ function restoreRules(state, saved, rcRestOnSpace) {
     // binding, which the same record cannot tell apart (docs/testing.md,
     // "Deliberate gaps").
     // FIELDS 4.6 has no field for the debug-mode options debug_mongen and
-    // debug_hunger, so an import leaves them at the rc file's values.
+    // debug_hunger, so an import does not restore them.
     const keyText = (b) => `${b.key}\0${b.command}`;
     const model = state.commandBindings;
     const { num_pad: pad, num_pad_mode: mode } = state.iflags;

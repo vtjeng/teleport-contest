@@ -804,9 +804,10 @@ export function has_extension_listeners(event, state = game) {
 //
 // The answer is used only at the hook site, which acts on it as API.md,
 // section 3, gives each hook's "Returns": for example a false from
-// hero_step or hero_kick replaces the native action, a 'handled' from
-// cmd_before skips the command and spends one turn (js/cmd.js), and a
-// door_message string replaces NetHack's line. An "every" hook's answers
+// hero_step cancels the step with no time spent (js/hack.js), a false
+// from hero_kick replaces the kick but keeps its one-turn cost, a
+// 'handled' from cmd_before skips the command and spends one turn
+// (js/cmd.js), and a door_message string replaces NetHack's line. An "every" hook's answers
 // are ignored. object_used is first-true for "apply", "dip", "invoke" and
 // "read" but "every" for "loot" and "broken" (API.md, section 3).
 export async function extension_hook(event, payload, state = game) {

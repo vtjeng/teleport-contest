@@ -2221,8 +2221,8 @@ function roomRecord(w, id, r, ids) {
     };
 }
 
-// ── Level entities (FIELDS 9.1 Trap, 9.2 Engraving, 9.3 Stairway, 9.6
-// LongWorm, 9.7 Region, 9.10 WaterLevelState) ──
+// ── Level entities (FIELDS 9.1 Trap, 9.2 Engraving, 9.3 Stairway, 9.7
+// Region, 9.10 WaterLevelState; LongWorm (9.6) is in levelDocument()) ──
 
 const ENGRAVING_TYPES = [null, 'dust', 'engraving', 'burn', 'mark', 'blood', 'headstone'];
 
@@ -2331,7 +2331,8 @@ export function levelDocument(w, lev) {
     // light_base entries whose target this level owns, in chain order.
     const lights = lev.lights.filter((ls) => w.owner.get(ls.id) === lev.id)
         .map((ls, i) => lightRecord(w, ls, i + 1));
-    // worm.c wtails..wheads per wormno (level.worms[n].segments) and wgrowtime.
+    // LongWorm (FIELDS 9.6): worm.c wtails..wheads per wormno
+    // (level.worms[n].segments) and wgrowtime.
     const worms = [];
     (level.worms ?? []).forEach((worm, n) => {
         const m = worm && monsters.find((x) => x.wormno === n);
