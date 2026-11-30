@@ -39,6 +39,9 @@
 //              which readers join with "\n" (FIELDS 14).
 //   undrawn    drawnGlyphs null: a writer that did not record the drawn
 //              map, so the reader redraws (FIELDS 14, "Drawn glyphs").
+//   spec       the values FIELDS.md's wording gives where our writer,
+//              like the kit's saves, copies C's: travelTarget null unless
+//              commandContext.travel (FIELDS 5.1).
 //
 // None of these but `undrawn` may change what the imported game does: a
 // check imports the transformed record and compares its continuation with
@@ -168,6 +171,17 @@ function split(record) {
     return out;
 }
 
+// A writer that normalises C's raw values to FIELDS.md's wording. Its
+// record carries less of C's state (a finished travel's target), so the
+// re-export of its import differs; the imported game must still continue
+// as the original did.
+function spec(record) {
+    const out = structuredClone(record);
+    const g = out.game.parts.global;
+    if (!g.commandContext.travel) g.hero.travelTarget = null;
+    return out;
+}
+
 function undrawn(record) {
     const out = structuredClone(record);
     if (out.game.parts.presentation) out.game.parts.presentation.drawnGlyphs = null;
@@ -188,6 +202,7 @@ export const TRANSFORMS = {
     blanks,
     split,
     undrawn,
+    spec,
 };
 
 export function transformRecord(record, names) {

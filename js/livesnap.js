@@ -605,8 +605,13 @@ function heroRecord(w) {
         position: [u.ux, u.uy],
         previousPosition: [u.ux0, u.uy0],
         direction: { dx: u.dx, dy: u.dy, dz: u.dz },
-        // (u.tx, u.ty) only while context.travel is set.
-        travelTarget: s.context.travel ? [u.tx, u.ty] : null,
+        // (u.tx, u.ty) as C holds it: the last travel destination, kept
+        // after travel ends, or null while both are 0 (never set). FIELDS
+        // 5.1 says null once context.travel is clear, but the kit's example
+        // saves copy C's raw values elsewhere (savedHumanGender, the stale
+        // roomNumberIndex), and they leave this null for a hero who never
+        // travelled, whose u.tx and u.ty are 0.
+        travelTarget: u.tx || u.ty ? [u.tx, u.ty] : null,
         level: lid(u.uz),
         previousLevel: lid(u.uz0),
         // u.utolev / u.utotype (UTOTYPE_* bits): a pending level change.
@@ -986,8 +991,9 @@ function tutorialState(w) {
 // what nh.gamestate() does not keep.
 function tutorialSuspension(w) {
     const s = w.state;
-    const view = { ...s, u: s.gmst_ubak, invent: s.gmst_invent, unweapon: false,
-        svs: { ...s.svs, spl_book: s.gmst_spl_book }, context: { ...s.context, travel: 0 },
+    const view = { ...s, invent: s.gmst_invent, unweapon: false,
+        // FIELDS 11.6: the suspended hero's travelTarget is null.
+        svs: { ...s.svs, spl_book: s.gmst_spl_book }, u: { ...s.gmst_ubak, tx: 0, ty: 0 },
         youmonst: { ...s.youmonst, m_ap_type: 0 }, uball: null, uchain: null };
     for (const [, g] of EQUIPMENT) view[g] = null;
     for (const obj of chain(s.gmst_invent, 'nobj')) {
