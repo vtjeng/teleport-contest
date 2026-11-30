@@ -494,6 +494,9 @@ export function begin_extension_game(state, listing) {
             branch: null,
             notices: [],
             loaded: false,
+            // Set while a resumed command chain has not yet repeated its
+            // boundary's flush (js/allmain.js moveloop_resume_command()).
+            resumed: false,
         },
         enumerable: false,
         configurable: true,
