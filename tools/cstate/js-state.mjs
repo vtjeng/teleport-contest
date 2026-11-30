@@ -28,8 +28,34 @@ function unrle(pairs) {
     for (let i = 0; i < pairs.length; i += 2) for (let n = 0; n < pairs[i + 1]; n++) out.push(pairs[i]);
     return out;
 }
+// trap.h struct trap's vl union: which member is live depends on ttyp
+// (launch2 for a rolling boulder trap, whose first short launch_otyp
+// aliases; conjoined for a pit; tnote for a squeaky board); the others
+// alias it and mean nothing.
+const ROLLING_BOULDER_TRAP = 7;
+const PIT = 11;
+const SPIKED_PIT = 12;
+const SQKY_BOARD = 4;
+function liveVl(ttyp, vl) {
+    if (ttyp === ROLLING_BOULDER_TRAP) return { v_launch2: vl.v_launch2 };
+    if (ttyp === PIT || ttyp === SPIKED_PIT) return { v_conjoined: vl.v_conjoined };
+    if (ttyp === SQKY_BOARD) return { v_tnote: vl.v_tnote };
+    return {};
+}
+// dungeon.h LFILE_EXISTS: C's own level-file bookkeeping, which the port has
+// no files for; the export reads only VISITED (js/livesnap.js dungeonState()).
+const LFILE_EXISTS = 0x04;
+
+const withoutFileBit = (info) => info?.map((li) => (li ? { ...li, flags: li.flags & ~LFILE_EXISTS } : li));
+
+// The C dump with the forms the comparison does not use taken out: the run
+// lengths of map squares expanded, the dead members of trap unions dropped,
+// and level_info's file bit cleared.
 export function cSections(name, value) {
-    return name.startsWith('loc.') ? unrle(value) : value;
+    if (name.startsWith('loc.')) return unrle(value);
+    if (name === 'traps') return value.map((t) => ({ ...t, vl: liveVl(t.ttyp, t.vl) }));
+    if (name === 'dungeon') return { ...value, level_info: withoutFileBit(value.level_info) };
+    return value;
 }
 
 function locColumn(game, read) {
@@ -38,6 +64,8 @@ function locColumn(game, read) {
     for (let x = 0; x < COLNO; x++) for (let y = 0; y < ROWNO; y++) out.push(read(locs[x][y], x, y));
     return out;
 }
+
+const roomView = (r) => (r.created_roomnoidx === undefined ? r : { ...r, roomnoidx: r.created_roomnoidx });
 
 export function jsSections(game) {
     const s = game;
@@ -109,9 +137,15 @@ export function jsSections(game) {
         objects,
         piles,
         mongrid,
-        rooms: { nroom: s.level.nroom, nsubroom: s.nsubroom, rooms: rooms.slice(0, s.level.nroom),
-            subrooms: subrooms.slice(0, s.nsubroom) },
-        traps: first(s.level.traps, chain(s.gf?.ftrap, 'ntrap')),
+        // The port keeps C's roomnoidx, which sort_rooms() leaves stale, as
+        // created_roomnoidx (js/mklev.js add_room()); roomnoidx is the slot.
+        rooms: { nroom: s.level.nroom, nsubroom: s.nsubroom,
+            rooms: rooms.slice(0, s.level.nroom).map(roomView),
+            subrooms: subrooms.slice(0, s.nsubroom).map(roomView) },
+        // The port keeps the vl union's members on the trap itself.
+        traps: first(s.level.traps, chain(s.gf?.ftrap, 'ntrap')).map((t) => ({ ...t,
+            vl: liveVl(t.ttyp, { v_launch_otyp: t.launch_otyp, v_launch2: t.launch2,
+                v_conjoined: t.conjoined, v_tnote: t.tnote }) })),
         engr: chain(s.head_engr, 'nxt_engr'),
         timers: chain(s.gt?.timer_base, 'next'),
         lights: chain(s.gl?.light_base, 'next'),
@@ -141,7 +175,7 @@ export function jsSections(game) {
             n_dgns: first(s.svn?.n_dgns, s.n_dgns), dungeons: first(s.svd?.dungeons, s.dungeons),
             branches: list(first(s.svb?.branches, s.branches), 'next'),
             sp_levchn: list(first(s.svs?.sp_levchn, s.sp_levchn), 'next'),
-            level_info: first(s.svl?.level_info, s.level_info),
+            level_info: withoutFileBit(first(s.svl?.level_info, s.level_info)),
         },
         mapseen: list(s.svm?.mapseenchn, 'next'),
         mvitals: first(s.svm?.mvitals, s.mvitals),

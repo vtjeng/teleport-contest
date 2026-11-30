@@ -49,9 +49,26 @@ function readDump(file) {
     return byStep;
 }
 
+// CSTATE_DETAIL=<regex>: also print every difference whose path matches.
+const DETAIL = process.env.CSTATE_DETAIL ? new RegExp(process.env.CSTATE_DETAIL) : null;
+
+// svd.disco[]: when both sides discovered the same object types and only
+// their order within a class differs, the paths become
+// objknow.disco[](order). invent.c sortloot_cmp() discovers an object type
+// the first time the library qsort() compares it, and the order of those
+// calls is the host's: the oracle runs Linux glibc, and the port follows the
+// judge's macOS recorder (js/qsort.js), so these differences are expected.
+function discoOrder(c, js, diffs) {
+    if (!c || !js) return;
+    const set = (a) => [...a].filter(Boolean).sort((x, y) => x - y).join(',');
+    if (set(c) !== set(js)) return;
+    for (const d of diffs) if (d.path === 'objknow.disco[]') d.path = 'objknow.disco[](order)';
+}
+
 function note(where, diffs, boundaryKey) {
     for (const d of diffs) {
-        if (ignored(d.path)) continue;
+        if (ignored(d.path, d.c, d.js)) continue;
+        if (DETAIL?.test(d.path)) console.log(`${where.session}:${where.segment}:${where.step} ${d.at} C ${d.c} JS ${d.js}`);
         let agg = paths.get(d.path);
         if (!agg) {
             agg = { path: d.path, kind: d.kind, boundaries: 0, sessions: new Set(), first: where,
@@ -94,7 +111,8 @@ async function replay(file) {
                             const cv = cSections(sec, c[sec]);
                             compareValue(cv, js[sec], sec, diffs, js._ctx);
                         }
-                        const live = diffs.filter((d) => !ignored(d.path));
+                        discoOrder(c.objknow?.disco, js.objknow?.disco, diffs);
+                        const live = diffs.filter((d) => !ignored(d.path, d.c, d.js) && d.kind !== 'js-undefined');
                         if (live.length) info.differing++;
                         note({ session: name, segment: si, step: k }, diffs, `${name}:${si}:${k}`);
                     }

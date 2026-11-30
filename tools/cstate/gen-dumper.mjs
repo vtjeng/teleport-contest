@@ -60,7 +60,10 @@ const SKIP = new Set(['monst.nmon', 'obj.nobj', 'trap.ntrap', 'engr.nxt_engr', '
 const OVERRIDES = {
     'fe.arg': 'cs_timer_arg(p);',
     'ls_t.id': 'cs_light_id(p);',
-    'eshk.bill_p': 'cs_int(p->bill_p ? (long long) (p->bill_p - p->bill) : -1);',
+    // shk.c points bill_p at bill[0], or sets the (struct bill_x *) -1000
+    // sentinel; written "bill", -1000 or null.
+    'eshk.bill_p': 'if (!p->bill_p) cs_null(); else if (p->bill_p == (struct bill_x *) -1000) cs_int(-1000); '
+        + 'else if (p->bill_p == p->bill) cs_tag("bill"); else cs_int((long long) (p->bill_p - p->bill));',
 };
 
 const ast = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));

@@ -67,6 +67,8 @@ export function compareValue(c, js, path, diffs, ctx, at = path) {
         return;
     }
     if (typeof c === 'string') {
+        // eshk.bill_p at bill[0]; the port holds the bill array itself.
+        if (c === 'bill' && Array.isArray(js)) return;
         if (REF.test(c)) {
             const r = jsRef(js, ctx);
             if (r !== c) push(diffs, path, at, 'value', c, r && typeof r === 'object' ? js : r);
@@ -98,6 +100,8 @@ export function compareValue(c, js, path, diffs, ctx, at = path) {
             if ('pmidx' in js) j = js.pmidx;
             else if (ctx.roomIndex.has(js)) j = ctx.roomIndex.get(js);
         }
+        // A C unsigned 32-bit value (mstrategy) the port keeps signed.
+        if (typeof j === 'number' && j < 0 && c >= 2 ** 31 && (j >>> 0) === c) return;
         if (j !== c) push(diffs, path, at, 'value', c, js);
         return;
     }
