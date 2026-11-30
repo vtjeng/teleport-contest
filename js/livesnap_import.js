@@ -45,6 +45,7 @@ import { init_mapseen, lastseentyp_grid, ledger_to_dlev, ledger_to_dnum, level_i
 import { init_oclass_probs } from './o_init.js';
 import { adj_erinys } from './mon.js';
 import { set_uasmon } from './polyself.js';
+import { roles } from './roles.js';
 import { notice_mon_off, notice_mon_on } from './hack.js';
 import { reset_glyphmap } from './display_glyphmap.js';
 import { init_vision_globals, vision_reset, vision_recalc_async } from './vision.js';
@@ -1407,6 +1408,12 @@ export async function import_livesnap(record, state = game) {
     // beginner flag and gender over the record's (FIELDS 4.5, 4.6).
     Object.assign(state.flags, { pantheon: ix('pantheon', global.gameplayFlags.selectedPantheon),
         beginner: global.gameplayFlags.beginner, female: global.player.gender === 'female' });
+    // role_init() gives a role with no gods of its own (the Priest) those
+    // of the pantheon, which it picked at random.
+    if (!roles[state.flags.initrole].lgod) {
+        const { lgod, ngod, cgod } = roles[state.flags.pantheon];
+        Object.assign(state.urole, { lgod, ngod, cgod });
+    }
     if (mod) restore_extension_state(state, mod.moduleState);
     buildIndex(state);
     state.svp.pl_fruit = global.player.fruitName;

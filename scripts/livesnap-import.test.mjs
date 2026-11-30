@@ -386,3 +386,21 @@ test('an import keeps the hero\'s memory of a square whose terrain changed unsee
     const memory = (r) => r.game.parts[r.game.manifest.currentLevel].map.memory;
     assert.deepEqual(memory(again), memory(record));
 });
+
+test('an imported Priest keeps the gods of the record\'s pantheon', async () => {
+    // A Priest has no gods of his own: role.c role_init() takes them from
+    // flags.pantheon, a role it picks at random. The record names the
+    // pantheon (FIELDS 4.6 selectedPantheon); here the Samurai's, whose
+    // lawful god is the goddess Amaterasu Omikami (roles.js writes a
+    // goddess with a leading underscore), whichever one the new game picked.
+    const config = { ...CONFIG, nethackrc: CONFIG.nethackrc.replace('role:Valkyrie,race:human,gender:female,align:neutral',
+        'role:Priest,race:human,gender:male,align:lawful') };
+    const { session } = await createSession(config);
+    await play(session, [' ', 's']);
+    const record = await session.exportLivesnap();
+    await session.close();
+    record.game.parts.global.gameplayFlags.selectedPantheon = 'samurai';
+    const imported = await importLivesnap(record, config);
+    await imported.session.close();
+    assert.equal(game.urole.lgod, '_Amaterasu Omikami');
+});
