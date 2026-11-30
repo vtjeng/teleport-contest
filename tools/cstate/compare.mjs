@@ -1,0 +1,134 @@
+// Compare the port's hidden state with C's at every command boundary.
+//
+//   node tools/cstate/compare.mjs <dump-dir> <out.json> <file.session.json>...
+//
+// <dump-dir> holds the oracle's dumps (record.mjs: <session>.seg<i>.jsonl).
+// Each session is replayed through phase2-adapter.mjs as the judge drives
+// it, segment by segment with shared storage. At every observation whose
+// phase is 'command', the port's state (js-state.mjs jsSections()) is
+// compared with C's dump for the same step, section by section, member by
+// member under the C names (compareValue()). Differences are aggregated by
+// path, with array indices and entity ids generalised to [] (so
+// `monsters.mhp` is every monster's mhp), counting the boundaries and
+// sessions where the path differs, with the first occurrence and an example
+// of both values. IGNORE (ignore.mjs) lists every path left out, with its
+// reason.
+//
+// Also reported per session: boundaries where only one side is at a command
+// boundary, engine errors the adapter contained, and game.unported.
+import fs from 'node:fs';
+import path from 'node:path';
+import { createSession } from '../../phase2-adapter.mjs';
+import { game } from '../../js/gstate.js';
+import { launchConfig, memoryStorage } from '../../scripts/phase2-replay.mjs';
+import { normalizeSession } from '../../frozen/session_loader.mjs';
+import { jsSections, cSections } from './js-state.mjs';
+import { compareValue } from './compare-value.mjs';
+import { ignored } from './ignore.mjs';
+
+const [dumpDir, outFile, ...files] = process.argv.slice(2);
+if (!files.length) {
+    console.error('usage: node tools/cstate/compare.mjs <dump-dir> <out.json> <file.session.json>...');
+    process.exit(2);
+}
+
+const sessionName = (f) => path.basename(f).replace(/\.session\.json$/, '');
+const paths = new Map(); // generalised path -> aggregate
+const sessions = [];
+
+function readDump(file) {
+    if (!fs.existsSync(file)) return null;
+    const lines = fs.readFileSync(file, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
+    const byStep = new Map();
+    const current = {};
+    for (const l of lines) {
+        if (l.cstate) continue;
+        Object.assign(current, l.sections);
+        byStep.set(l.step, { ...current });
+    }
+    return byStep;
+}
+
+function note(where, diffs, boundaryKey) {
+    for (const d of diffs) {
+        if (ignored(d.path)) continue;
+        let agg = paths.get(d.path);
+        if (!agg) {
+            agg = { path: d.path, kind: d.kind, boundaries: 0, sessions: new Set(), first: where,
+                example: { at: d.at, c: d.c, js: d.js }, kinds: {}, _last: null };
+            paths.set(d.path, agg);
+        }
+        agg.kinds[d.kind] = (agg.kinds[d.kind] ?? 0) + 1;
+        if (agg._last !== boundaryKey) { agg.boundaries++; agg._last = boundaryKey; }
+        agg.sessions.add(where.session);
+    }
+}
+
+async function replay(file) {
+    const name = sessionName(file);
+    const { segments } = normalizeSession(JSON.parse(fs.readFileSync(file, 'utf8')));
+    const storage = memoryStorage();
+    const info = { session: name, boundaries: 0, compared: 0, onlyJs: [], onlyC: [], errors: [],
+        unported: [], differing: 0, missingDump: false };
+    for (const [si, segment] of segments.entries()) {
+        const dump = readDump(path.join(dumpDir, `${name}.seg${si}.jsonl`));
+        if (!dump) { info.missingDump = true; continue; }
+        const seen = new Set();
+        let session = null;
+        try {
+            const opened = await createSession(launchConfig(segment, {}), { storage });
+            session = opened.session;
+            let obs = opened.observation;
+            const keys = [...(segment.moves || '')];
+            for (let k = 0; ; k++) {
+                if (obs.phase === 'command') {
+                    info.boundaries++;
+                    seen.add(k);
+                    const c = dump.get(k);
+                    if (!c) info.onlyJs.push(`${si}:${k}`);
+                    else {
+                        info.compared++;
+                        const js = jsSections(game);
+                        const diffs = [];
+                        for (const sec of Object.keys(c)) {
+                            const cv = cSections(sec, c[sec]);
+                            compareValue(cv, js[sec], sec, diffs, js._ctx);
+                        }
+                        const live = diffs.filter((d) => !ignored(d.path));
+                        if (live.length) info.differing++;
+                        note({ session: name, segment: si, step: k }, diffs, `${name}:${si}:${k}`);
+                    }
+                }
+                if (obs.phase === 'terminal' || k >= keys.length) break;
+                obs = await session.step(keys[k]);
+            }
+            if (session.segmentError) info.errors.push(`${si}: ${session.segmentError.message}`);
+            info.unported.push(...[...(game.unported ?? [])]);
+        } catch (err) {
+            info.errors.push(`${si}: ${err.stack ?? err}`);
+        } finally {
+            await session?.close();
+        }
+        for (const k of dump.keys()) if (!seen.has(k)) info.onlyC.push(`${si}:${k}`);
+    }
+    info.unported = [...new Set(info.unported)];
+    return info;
+}
+
+for (const file of files) {
+    const t0 = Date.now();
+    const info = await replay(file);
+    sessions.push(info);
+    console.error(`${info.session}: ${info.compared}/${info.boundaries} boundaries compared, ${info.differing} differ`
+        + `${info.onlyC.length ? `, ${info.onlyC.length} only in C` : ''}${info.onlyJs.length ? `, ${info.onlyJs.length} only in JS` : ''}`
+        + `${info.errors.length ? `, ${info.errors.length} errors` : ''} (${Date.now() - t0} ms)`);
+}
+
+const out = {
+    sessions,
+    totals: { sessions: sessions.length, boundaries: sessions.reduce((a, s) => a + s.compared, 0) },
+    paths: [...paths.values()].map(({ _last, sessions: ss, ...rest }) => ({ ...rest, sessions: ss.size, sessionNames: [...ss] }))
+        .sort((a, b) => b.boundaries - a.boundaries || a.path.localeCompare(b.path)),
+};
+fs.writeFileSync(outFile, `${JSON.stringify(out, null, 1)}\n`);
+console.error(`${out.paths.length} differing paths over ${out.totals.boundaries} boundaries; wrote ${outFile}`);
