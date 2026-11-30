@@ -937,3 +937,50 @@ test('api.map.getmap: the flags of altars, thrones, trees, fountains and sinks',
     assert.deepEqual(flagsOf(SINK, 4), { pudding: false, dishwasher: false, ring: true });
     Object.assign(loc, saved);
 }));
+
+// API.md "The selector is a page of its own": closing it puts back the
+// screen as it was when `?` was typed. A Caveman's "Shall I pick" prompt
+// wraps its "]" onto row 1 (tty addtopl()), and the answer's menu then
+// clears both rows, as the C recorder shows without a module (the role
+// menu's row 1 is blank there). The message window's cursor is part of
+// what the selector must leave as it was.
+test('selector: a wrapped "Shall I pick" prompt is cleared from both rows after it', async () => {
+    const { createSession } = await import('../phase2-adapter.mjs');
+    const { kitModule } = await import('./quendor-play.mjs');
+    const { InMemoryStorage } = await import('../js/storage.js');
+    // Any seed and clock: nothing before the role menu draws a random
+    // number. The worked example's clock and debug-mode options; role
+    // Caveman alone leaves race, gender and alignment open, so the prompt is
+    // "Shall I pick your Caveman/Cavewoman's race, gender and alignment for
+    // you? [ynaq]", 81 columns, which wraps its "]" onto row 1.
+    const config = { seed: 203, datetime: '20260115120000', tzOffset: 0,
+        nethackrc: 'OPTIONS=role:Caveman\nOPTIONS=playmode:debug,!tutorial,!autopickup,!mail,pettype:none\n'
+            + 'OPTIONS=mods:quendor\n', jsModules: [kitModule('quendor')] };
+    // ? opens the selector, Enter accepts it, n declines the pick and opens
+    // the race menu.
+    const { session } = await createSession(config, { storage: new InMemoryStorage() });
+    let obs;
+    for (const key of '?\nn') obs = await session.step(key);
+    await session.close();
+    const row = (r) => obs.screen.cells[r].map((c) => c.ch).join('');
+    assert.match(row(0), /Pick a race or species/);
+    assert.equal(row(1).trim(), '');
+});
+
+// API.md "Box types": Is_box() is true for a type like "large box", and
+// obj.h Waterproof_container() tests Is_box(), so water cannot get into the
+// jeweled egg (trap.c water_damage(), 4774-4776), as it cannot into a large
+// box.
+test('egg: water cannot get into the box-like jeweled egg', () => play('quarry', async (g) => {
+    // Uncursed, so water_damage()'s cursed-box leak (rn2(3)) cannot apply.
+    await g.keys('\x17uncursed jeweled egg\r');
+    await g.settle();
+    const letter = g.messages().match(/^([a-zA-Z]) - .*jeweled egg/m)[1];
+    let egg = g.game.invent;
+    while (egg && egg.invlet !== letter) egg = egg.nobj;
+    const { water_damage } = await import('../js/trap_water_damage.js');
+    const lines = [];
+    // force = false, the ordinary call; the description is what the line names.
+    await water_damage(egg, 'jeweled egg', false, { message: async (text) => { lines.push(text); } });
+    assert.deepEqual(lines, ['The water cannot get into your jeweled egg.']);
+}));

@@ -30,6 +30,7 @@ import { splash_lit } from './apply_splash_lit.js';
 import { obj_resists } from './bury.js';
 import {
     carried,
+    isBox,
     isContainer,
     objectType,
 } from './mkobj.js';
@@ -82,11 +83,12 @@ import { Blind, Hallucination } from './youprop.js';
 
 
 
+// obj.h Waterproof_container() tests Is_box(), which is true for a module
+// type like a box (phase2/extensions/API.md, "Box types").
 function containerIsWaterproof(obj, objects) {
     return obj.otyp === objects.OILSKIN_SACK
         || obj.otyp === objects.ICE_BOX
-        || obj.otyp === objects.LARGE_BOX
-        || obj.otyp === objects.CHEST;
+        || isBox(obj);
 }
 
 // trap.c water_damage()'s update_inventory() calls, through a lazy import of

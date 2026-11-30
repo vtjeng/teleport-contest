@@ -2437,14 +2437,23 @@ export function save_exclusions(state = game) {
     return saved;
 }
 
-// C ref: dungeon.c load_exclusions() (2616-2634). getlev() pushes each saved
-// zone onto the head of sve.exclusion_zones, so a restored list is reversed.
+// C ref: dungeon.c load_exclusions() (2652-2681). getlev() pushes each saved
+// zone onto the head of sve.exclusion_zones, and f08b2abe then reverses the
+// chain once, so the restored list keeps the order it was saved in.
 export function load_exclusions(saved, state = game) {
     rest_push_each(saved ?? [], ({ zonetype, lx, ly, hx, hy }) => {
         state.exclusion_zones = {
             zonetype, lx, ly, hx, hy, next: state.exclusion_zones ?? null,
         };
     });
+    let reversed = null;
+    for (let zone = state.exclusion_zones ?? null; zone;) {
+        const next = zone.next;
+        zone.next = reversed;
+        reversed = zone;
+        zone = next;
+    }
+    state.exclusion_zones = reversed;
 }
 
 // C ref: dungeon.c find_mapseen() (2638-2649).
