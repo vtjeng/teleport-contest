@@ -1,0 +1,5382 @@
+{
+ "totals": {
+  "files": 5235,
+  "sessions": 5235,
+  "boundaries": 338968,
+  "outOfSync": 1422,
+  "desyncedSessions": 37,
+  "notReproduced": 0,
+  "errors": 0,
+  "cOnlyBoundaries": 37810,
+  "jsOnlyBoundaries": 8
+ },
+ "notReproduced": [],
+ "desynced": [
+  "recordings~files.c~save-restore-name-accent-case@1:0",
+  "recordings~files.c~save-restore-name-case@1:0",
+  "recordings~files.c~wizkit-home-config-upper-case@0:2",
+  "recordings~files.c~wizloaddes-case-variant-names@0:18",
+  "recordings~files.c~wizloaddes-unicode-fold-names@0:20",
+  "recordings~files.c~wizloaddes-unicode-full-fold-names@0:19",
+  "recordings~files.c~wizloadlua-case-variant-files@0:54",
+  "recordings~mkroom.c~mkundead-cursed-bell-dungeon-minus-one@0:88",
+  "recordings~pline.c~tutorial-msgtype-stop-gnu-space-class-healer@0:2",
+  "recordings~pline.c~tutorial-msgtype-stop-word-boundary-monk@0:2",
+  "recordings~posixregex.c~msgtype-fixed-repeat-backref@0:2",
+  "recordings~posixregex.c~re-bad-rc-06@0:0",
+  "recordings~posixregex.c~re-match-03@0:0",
+  "recordings~posixregex.c~re-match-10@0:0",
+  "recordings~posixregex.c~re-match-11@0:0",
+  "recordings~posixregex.c~re-match-13@0:0",
+  "recordings~posixregex.c~re-match-14@0:0",
+  "recordings~posixregex.c~re-match-22@0:0",
+  "recordings~posixregex.c~re-match-40@0:0",
+  "recordings~posixregex.c~re-match-41@0:0",
+  "recordings~posixregex.c~re-match-44@0:0",
+  "recordings~posixregex.c~re-match-45@0:0",
+  "recordings~posixregex.c~re-msgtype-4@0:0",
+  "recordings~posixregex.c~re-msgtype-6@0:0",
+  "recordings~restore.c~restore_menu-long-name-pick-aborts@1:1",
+  "recordings~save.c~save-name-cut-mid-utf8-restore@1:0",
+  "recordings~synthetic~coverage-directed-commands-g17-00719@0:320",
+  "recordings~synthetic~coverage-directed-commands-g17-01410@0:17",
+  "recordings~synthetic~coverage-directed-depth-g00423@0:0",
+  "recordings~synthetic~coverage-directed-depth-g01380@0:0",
+  "recordings~synthetic~coverage-directed-late-game-g20-00158@0:0",
+  "recordings~synthetic~coverage-directed-late-game-g20-00465@0:0",
+  "recordings~synthetic~coverage-directed-late-game-g20-00961@0:0",
+  "recordings~synthetic~level-loading-g01046@0:341",
+  "recordings~synthetic~pilots-b13-v1-p1-00076@0:0",
+  "recordings~synthetic~pilots-b14-v3-p3-00010@0:485",
+  "recordings~synthetic~pilots-b14-v3-p3-00090@0:18"
+ ],
+ "jsOnly": [
+  {
+   "session": "recordings~posixregex.c~msgtype-fixed-repeat-backref",
+   "steps": [
+    "0:1"
+   ]
+  },
+  {
+   "session": "recordings~posixregex.c~re-bad-menu-04",
+   "steps": [
+    "0:27"
+   ]
+  },
+  {
+   "session": "recordings~save.c~save-name-cut-mid-utf8-play-on",
+   "steps": [
+    "0:7",
+    "0:8",
+    "0:9",
+    "0:10",
+    "0:12",
+    "0:13"
+   ]
+  }
+ ],
+ "errors": [],
+ "normalisations": {
+  "boundaries": 378664,
+  "rules": [
+   {
+    "name": "hero.destinationLevel",
+    "wire": "null while u.utotype is 0",
+    "raw": "u.utolev keeps the last level change",
+    "boundaries": 378664,
+    "share": 1,
+    "sessions": 5204
+   },
+   {
+    "name": "knowledge.objectTypeKnowledge.*PriceMinimumSeen/MaximumSeen",
+    "wire": "null while min > max (unseen)",
+    "raw": "oc_*_minseen ULONG_MAX, oc_*_maxseen 0",
+    "example": "base.livesnap.json elides them (null) for unseen types",
+    "boundaries": 378664,
+    "share": 1,
+    "sessions": 5204
+   },
+   {
+    "name": "generatedLevels.visited",
+    "wire": "the VISITED bit alone",
+    "raw": "level_info[].flags also holds LFILE_EXISTS",
+    "boundaries": 378664,
+    "share": 1,
+    "sessions": 5204
+   },
+   {
+    "name": "hero.polymorph.chameleonBaseSpecies",
+    "wire": "null unless u.mcham > 0",
+    "raw": "u.mcham, NON_PM (-1) or 0",
+    "boundaries": 378591,
+    "share": 0.9998072169522321,
+    "sessions": 5204
+   },
+   {
+    "name": "dungeon.invocationPosition",
+    "wire": "null while svi.inv_pos is (0, 0)",
+    "raw": "svi.inv_pos (0, 0)",
+    "boundaries": 378399,
+    "share": 0.9993001711279657,
+    "sessions": 5204
+   },
+   {
+    "name": "hero.punishment.ball/chainUnderlyingGlyph",
+    "wire": "'unexplored' for an unpunished hero",
+    "raw": "u.bglyph / u.cglyph 0 (a giant ant) until first punished",
+    "example": "base.livesnap.json writes unexplored where C holds 0",
+    "boundaries": 375504,
+    "share": 0.9916548708089493,
+    "sessions": 5204
+   },
+   {
+    "name": "hero.travelTarget",
+    "wire": "null while context.travel is 0",
+    "raw": "u.tx, u.ty keep the last travel destination",
+    "boundaries": 82658,
+    "share": 0.21828850907400757,
+    "sessions": 377
+   },
+   {
+    "name": "commandContext.savedMealHungerCategory",
+    "wire": "null while eat.c saved_hs is false",
+    "raw": "eat.c newuhs() static save_hs keeps its last value",
+    "boundaries": 50270,
+    "share": 0.1327562165930746,
+    "sessions": 144
+   },
+   {
+    "name": "monster.believedHeroPosition / track (migrating)",
+    "wire": "[0, 0] and [] while migrating",
+    "raw": "mux/muy and mtrack[] hold the destination and arrival data",
+    "boundaries": 9849,
+    "share": 0.02600986626666385,
+    "sessions": 145
+   },
+   {
+    "name": "commandContext.achievementTracking.*PrizeType",
+    "wire": "null while the prize o_id is 0",
+    "raw": "context.achieveo.*_prize_otyp",
+    "boundaries": 66,
+    "share": 0.00017429700209156402,
+    "sessions": 4
+   },
+   {
+    "name": "hero.trap.kind",
+    "wire": "'none' while u.utrap is 0",
+    "raw": "u.utraptype keeps the last trap kind",
+    "boundaries": 0,
+    "share": 0,
+    "sessions": 0
+   },
+   {
+    "name": "commandContext.rememberedTravelTarget",
+    "wire": "null while iflags.travelcc.x is 0",
+    "raw": "iflags.travelcc",
+    "boundaries": 0,
+    "share": 0,
+    "sessions": 0
+   },
+   {
+    "name": "monster.wornMask",
+    "wire": "misc_worn_check without I_SPECIAL (gearRecheckPending)",
+    "raw": "misc_worn_check",
+    "boundaries": 0,
+    "share": 0,
+    "sessions": 0
+   }
+  ]
+ },
+ "paths": [
+  {
+   "path": "loc.candig[]",
+   "kinds": {
+    "js-undefined": 563707572
+   },
+   "boundaries": 338968,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "loc.candig[0]",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "misc.quest_status.got_final",
+   "kinds": {
+    "js-undefined": 338968
+   },
+   "boundaries": 338968,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "misc.quest_status.got_final",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "misc.quest_status.met_intermed",
+   "kinds": {
+    "js-undefined": 338968
+   },
+   "boundaries": 338968,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "misc.quest_status.met_intermed",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "misc.quest_status.offered_artifact",
+   "kinds": {
+    "js-undefined": 338968
+   },
+   "boundaries": 338968,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "misc.quest_status.offered_artifact",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "youmonst.female",
+   "kinds": {
+    "js-undefined": 338968
+   },
+   "boundaries": 338968,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "youmonst.female",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "youmonst.invis_blkd",
+   "kinds": {
+    "js-undefined": 338968
+   },
+   "boundaries": 338968,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "youmonst.invis_blkd",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "youmonst.isgd",
+   "kinds": {
+    "js-undefined": 338968
+   },
+   "boundaries": 338968,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "youmonst.isgd",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "youmonst.isminion",
+   "kinds": {
+    "js-undefined": 338968
+   },
+   "boundaries": 338968,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "youmonst.isminion",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "youmonst.ispriest",
+   "kinds": {
+    "js-undefined": 338968
+   },
+   "boundaries": 338968,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "youmonst.ispriest",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "youmonst.isshk",
+   "kinds": {
+    "js-undefined": 338968
+   },
+   "boundaries": 338968,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "youmonst.isshk",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "youmonst.iswiz",
+   "kinds": {
+    "js-undefined": 338968
+   },
+   "boundaries": 338968,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "youmonst.iswiz",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "youmonst.m_lev",
+   "kinds": {
+    "js-undefined": 338968
+   },
+   "boundaries": 338968,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "youmonst.m_lev",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "youmonst.malign",
+   "kinds": {
+    "js-undefined": 338968
+   },
+   "boundaries": 338968,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "youmonst.malign",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "youmonst.mavenge",
+   "kinds": {
+    "js-undefined": 338968
+   },
+   "boundaries": 338968,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "youmonst.mavenge",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "youmonst.mblinded",
+   "kinds": {
+    "js-undefined": 338968
+   },
+   "boundaries": 338968,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "youmonst.mblinded",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "youmonst.mburied",
+   "kinds": {
+    "js-undefined": 338968
+   },
+   "boundaries": 338968,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "youmonst.mburied",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "youmonst.mcan",
+   "kinds": {
+    "js-undefined": 338968
+   },
+   "boundaries": 338968,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "youmonst.mcan",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "youmonst.mcanmove",
+   "kinds": {
+    "js-undefined": 338968
+   },
+   "boundaries": 338968,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "youmonst.mcanmove",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "youmonst.mcansee",
+   "kinds": {
+    "js-undefined": 338968
+   },
+   "boundaries": 338968,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "youmonst.mcansee",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "youmonst.mcloned",
+   "kinds": {
+    "js-undefined": 338968
+   },
+   "boundaries": 338968,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "youmonst.mcloned",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "youmonst.mconf",
+   "kinds": {
+    "js-undefined": 338968
+   },
+   "boundaries": 338968,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "youmonst.mconf",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "youmonst.meating",
+   "kinds": {
+    "js-undefined": 338968
+   },
+   "boundaries": 338968,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "youmonst.meating",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "youmonst.meverseen",
+   "kinds": {
+    "js-undefined": 338968
+   },
+   "boundaries": 338968,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "youmonst.meverseen",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "youmonst.mextra",
+   "kinds": {
+    "js-undefined": 338968
+   },
+   "boundaries": 338968,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "youmonst.mextra",
+    "c": "null",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "youmonst.mextrinsics",
+   "kinds": {
+    "js-undefined": 338968
+   },
+   "boundaries": 338968,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "youmonst.mextrinsics",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "youmonst.mflee",
+   "kinds": {
+    "js-undefined": 338968
+   },
+   "boundaries": 338968,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "youmonst.mflee",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "youmonst.mfleetim",
+   "kinds": {
+    "js-undefined": 338968
+   },
+   "boundaries": 338968,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "youmonst.mfleetim",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "youmonst.mfrozen",
+   "kinds": {
+    "js-undefined": 338968
+   },
+   "boundaries": 338968,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "youmonst.mfrozen",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "youmonst.mgenmklev",
+   "kinds": {
+    "js-undefined": 338968
+   },
+   "boundaries": 338968,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "youmonst.mgenmklev",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "youmonst.mgoal",
+   "kinds": {
+    "js-undefined": 338968
+   },
+   "boundaries": 338968,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "youmonst.mgoal",
+    "c": "{\"x\":0,\"y\":0}",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "youmonst.mhp",
+   "kinds": {
+    "js-undefined": 338968
+   },
+   "boundaries": 338968,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "youmonst.mhp",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "youmonst.mhpmax",
+   "kinds": {
+    "js-undefined": 338968
+   },
+   "boundaries": 338968,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "youmonst.mhpmax",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "youmonst.migflags",
+   "kinds": {
+    "js-undefined": 338968
+   },
+   "boundaries": 338968,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "youmonst.migflags",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "youmonst.mintrinsics",
+   "kinds": {
+    "js-undefined": 338968
+   },
+   "boundaries": 338968,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "youmonst.mintrinsics",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "youmonst.minvent",
+   "kinds": {
+    "js-undefined": 338968
+   },
+   "boundaries": 338968,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "youmonst.minvent",
+    "c": "null",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "youmonst.minvis",
+   "kinds": {
+    "js-undefined": 338968
+   },
+   "boundaries": 338968,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "youmonst.minvis",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "youmonst.misc_worn_check",
+   "kinds": {
+    "js-undefined": 338968
+   },
+   "boundaries": 338968,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "youmonst.misc_worn_check",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "youmonst.mleashed",
+   "kinds": {
+    "js-undefined": 338968
+   },
+   "boundaries": 338968,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "youmonst.mleashed",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "youmonst.mlstmv",
+   "kinds": {
+    "js-undefined": 338968
+   },
+   "boundaries": 338968,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "youmonst.mlstmv",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "youmonst.movement",
+   "kinds": {
+    "js-undefined": 338968
+   },
+   "boundaries": 338968,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "youmonst.movement",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "youmonst.mpeaceful",
+   "kinds": {
+    "js-undefined": 338968
+   },
+   "boundaries": 338968,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "youmonst.mpeaceful",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "youmonst.mrevived",
+   "kinds": {
+    "js-undefined": 338968
+   },
+   "boundaries": 338968,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "youmonst.mrevived",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "youmonst.msleeping",
+   "kinds": {
+    "js-undefined": 338968
+   },
+   "boundaries": 338968,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "youmonst.msleeping",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "youmonst.mspare1",
+   "kinds": {
+    "js-undefined": 338968
+   },
+   "boundaries": 338968,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "youmonst.mspare1",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "youmonst.mspec_used",
+   "kinds": {
+    "js-undefined": 338968
+   },
+   "boundaries": 338968,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "youmonst.mspec_used",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "youmonst.mspeed",
+   "kinds": {
+    "js-undefined": 338968
+   },
+   "boundaries": 338968,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "youmonst.mspeed",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "youmonst.mspotted",
+   "kinds": {
+    "js-undefined": 338968
+   },
+   "boundaries": 338968,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "youmonst.mspotted",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "youmonst.mstate",
+   "kinds": {
+    "js-undefined": 338968
+   },
+   "boundaries": 338968,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "youmonst.mstate",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "youmonst.mstrategy",
+   "kinds": {
+    "js-undefined": 338968
+   },
+   "boundaries": 338968,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "youmonst.mstrategy",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "youmonst.mstun",
+   "kinds": {
+    "js-undefined": 338968
+   },
+   "boundaries": 338968,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "youmonst.mstun",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "youmonst.mtame",
+   "kinds": {
+    "js-undefined": 338968
+   },
+   "boundaries": 338968,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "youmonst.mtame",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "youmonst.mtemplit",
+   "kinds": {
+    "js-undefined": 338968
+   },
+   "boundaries": 338968,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "youmonst.mtemplit",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "youmonst.mtrack",
+   "kinds": {
+    "js-undefined": 338968
+   },
+   "boundaries": 338968,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "youmonst.mtrack",
+    "c": "[{\"x\":0,\"y\":0},{\"x\":0,\"y\":0},{\"x\":0,\"y\":0},{\"x\":0,\"y\":0}]",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "youmonst.mtrapped",
+   "kinds": {
+    "js-undefined": 338968
+   },
+   "boundaries": 338968,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "youmonst.mtrapped",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "youmonst.mtrapseen",
+   "kinds": {
+    "js-undefined": 338968
+   },
+   "boundaries": 338968,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "youmonst.mtrapseen",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "youmonst.mundetected",
+   "kinds": {
+    "js-undefined": 338968
+   },
+   "boundaries": 338968,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "youmonst.mundetected",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "youmonst.mux",
+   "kinds": {
+    "js-undefined": 338968
+   },
+   "boundaries": 338968,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "youmonst.mux",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "youmonst.muy",
+   "kinds": {
+    "js-undefined": 338968
+   },
+   "boundaries": 338968,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "youmonst.muy",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "youmonst.mw",
+   "kinds": {
+    "js-undefined": 338968
+   },
+   "boundaries": 338968,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "youmonst.mw",
+    "c": "null",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "youmonst.mwandexp",
+   "kinds": {
+    "js-undefined": 338968
+   },
+   "boundaries": 338968,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "youmonst.mwandexp",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "youmonst.mx",
+   "kinds": {
+    "js-undefined": 338968
+   },
+   "boundaries": 338968,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "youmonst.mx",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "youmonst.my",
+   "kinds": {
+    "js-undefined": 338968
+   },
+   "boundaries": 338968,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "youmonst.my",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "youmonst.perminvis",
+   "kinds": {
+    "js-undefined": 338968
+   },
+   "boundaries": 338968,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "youmonst.perminvis",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "youmonst.permspeed",
+   "kinds": {
+    "js-undefined": 338968
+   },
+   "boundaries": 338968,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "youmonst.permspeed",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "youmonst.seen_resistance",
+   "kinds": {
+    "js-undefined": 338968
+   },
+   "boundaries": 338968,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "youmonst.seen_resistance",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "youmonst.weapon_check",
+   "kinds": {
+    "js-undefined": 338968
+   },
+   "boundaries": 338968,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "youmonst.weapon_check",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "youmonst.wormno",
+   "kinds": {
+    "js-undefined": 338968
+   },
+   "boundaries": 338968,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "youmonst.wormno",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "dungeon.level_info[]",
+   "kinds": {
+    "js-undefined": 164477592,
+    "js-missing": 163
+   },
+   "boundaries": 338966,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "dungeon.level_info[0]",
+    "c": "{\"flags\":0}",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "misc.quest_status.leader_is_dead",
+   "kinds": {
+    "js-undefined": 338938
+   },
+   "boundaries": 338938,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "misc.quest_status.leader_is_dead",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "misc.quest_status.pissed_off",
+   "kinds": {
+    "js-undefined": 338915
+   },
+   "boundaries": 338915,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "misc.quest_status.pissed_off",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "misc.quest_status.cheater",
+   "kinds": {
+    "js-undefined": 338874
+   },
+   "boundaries": 338874,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "misc.quest_status.cheater",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "misc.quest_status.got_thanks",
+   "kinds": {
+    "js-undefined": 338874
+   },
+   "boundaries": 338874,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "misc.quest_status.got_thanks",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "misc.quest_status.killed_leader",
+   "kinds": {
+    "js-undefined": 338734
+   },
+   "boundaries": 338734,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "misc.quest_status.killed_leader",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "misc.inv_pos",
+   "kinds": {
+    "js-undefined": 338709
+   },
+   "boundaries": 338709,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "misc.inv_pos",
+    "c": "{\"x\":0,\"y\":0}",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "misc.quest_status.got_quest",
+   "kinds": {
+    "js-undefined": 338694
+   },
+   "boundaries": 338694,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "misc.quest_status.got_quest",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "misc.quest_status.first_locate",
+   "kinds": {
+    "js-undefined": 338271
+   },
+   "boundaries": 338271,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "misc.quest_status.first_locate",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "misc.quest_status.killed_nemesis",
+   "kinds": {
+    "js-undefined": 338239
+   },
+   "boundaries": 338239,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "misc.quest_status.killed_nemesis",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "misc.quest_status.met_leader",
+   "kinds": {
+    "js-undefined": 338085
+   },
+   "boundaries": 338085,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "misc.quest_status.met_leader",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "misc.quest_status.not_ready",
+   "kinds": {
+    "js-undefined": 338085
+   },
+   "boundaries": 338085,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "misc.quest_status.not_ready",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "misc.quest_status.met_nemesis",
+   "kinds": {
+    "js-undefined": 337931
+   },
+   "boundaries": 337931,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "misc.quest_status.met_nemesis",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "misc.quest_status.touched_artifact",
+   "kinds": {
+    "js-undefined": 337644
+   },
+   "boundaries": 337644,
+   "sessions": 5180,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "misc.quest_status.touched_artifact",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "misc.quest_status.made_goal",
+   "kinds": {
+    "js-undefined": 337589
+   },
+   "boundaries": 337589,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "misc.quest_status.made_goal",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "misc.quest_status.in_battle",
+   "kinds": {
+    "js-undefined": 337501
+   },
+   "boundaries": 337501,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "misc.quest_status.in_battle",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "misc.quest_status.first_start",
+   "kinds": {
+    "js-undefined": 337259
+   },
+   "boundaries": 337259,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "misc.quest_status.first_start",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "misc.quest_status.leader_m_id",
+   "kinds": {
+    "js-undefined": 336902
+   },
+   "boundaries": 336902,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "misc.quest_status.leader_m_id",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "u.bglyph",
+   "kinds": {
+    "value": 335967
+   },
+   "boundaries": 335967,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "u.bglyph",
+    "c": "0",
+    "js": "9622"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "u.cglyph",
+   "kinds": {
+    "value": 335967
+   },
+   "boundaries": 335967,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "u.cglyph",
+    "c": "0",
+    "js": "9622"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "misc.oracle_cnt",
+   "kinds": {
+    "js-undefined": 328622
+   },
+   "boundaries": 328622,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "misc.oracle_cnt",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "misc.uarmf",
+   "kinds": {
+    "js-undefined": 326628
+   },
+   "boundaries": 326628,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "misc.uarmf",
+    "c": "null",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "misc.uball",
+   "kinds": {
+    "js-undefined": 325645
+   },
+   "boundaries": 325645,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "misc.uball",
+    "c": "null",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "misc.uchain",
+   "kinds": {
+    "js-undefined": 325645
+   },
+   "boundaries": 325645,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "misc.uchain",
+    "c": "null",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "misc.ublindf",
+   "kinds": {
+    "js-undefined": 323384
+   },
+   "boundaries": 323384,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "misc.ublindf",
+    "c": "null",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "misc.uamul",
+   "kinds": {
+    "js-undefined": 321669
+   },
+   "boundaries": 321669,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "misc.uamul",
+    "c": "null",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "misc.uright",
+   "kinds": {
+    "js-undefined": 319983
+   },
+   "boundaries": 319983,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "misc.uright",
+    "c": "null",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "misc.uleft",
+   "kinds": {
+    "js-undefined": 315434
+   },
+   "boundaries": 315434,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "misc.uleft",
+    "c": "null",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "rooms.rooms[].sbrooms[]",
+   "kinds": {
+    "js-undefined": 52843636
+   },
+   "boundaries": 315006,
+   "sessions": 5147,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "rooms.rooms[0].sbrooms[0]",
+    "c": "null",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "youmonst.m_ap_type",
+   "kinds": {
+    "js-undefined": 305652
+   },
+   "boundaries": 305652,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "youmonst.m_ap_type",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "youmonst.mappearance",
+   "kinds": {
+    "js-undefined": 305652
+   },
+   "boundaries": 305652,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "youmonst.mappearance",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "rooms.rooms[].resident",
+   "kinds": {
+    "js-undefined": 2084614
+   },
+   "boundaries": 301465,
+   "sessions": 5142,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "rooms.rooms[0].resident",
+    "c": "null",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "misc.uarmh",
+   "kinds": {
+    "js-undefined": 295444
+   },
+   "boundaries": 295444,
+   "sessions": 4694,
+   "first": {
+    "session": "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "misc.uarmh",
+    "c": "null",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human",
+    "recordings~Cav-loca.lua~cav-loca-dwarf",
+    "recordings~Cav-loca.lua~cav-loca-human",
+    "recordings~Cav-strt.lua~start-dwarf-des-independent",
+    "recordings~Cav-strt.lua~start-human-arrival-independent",
+    "recordings~Hea-goal.lua~hea-goal-gnome-independent",
+    "recordings~Hea-goal.lua~hea-goal-human-independent",
+    "recordings~Hea-loca.lua~hea-loca-gnome-independent",
+    "recordings~Hea-loca.lua~hea-loca-human-independent"
+   ]
+  },
+  {
+   "path": "misc.uarmu",
+   "kinds": {
+    "js-undefined": 293509
+   },
+   "boundaries": 293509,
+   "sessions": 4962,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "misc.uarmu",
+    "c": "null",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "cmdctx.save_hs",
+   "kinds": {
+    "js-undefined": 289054
+   },
+   "boundaries": 289054,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "cmdctx.save_hs",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "cmdctx.saved_hs",
+   "kinds": {
+    "js-undefined": 289054
+   },
+   "boundaries": 289054,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "cmdctx.saved_hs",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "misc.uarmg",
+   "kinds": {
+    "js-undefined": 275637
+   },
+   "boundaries": 275637,
+   "sessions": 4318,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "misc.uarmg",
+    "c": "null",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "cmdctx.already_found_flag",
+   "kinds": {
+    "js-undefined": 257817
+   },
+   "boundaries": 257817,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "cmdctx.already_found_flag",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "misc.uquiver",
+   "kinds": {
+    "js-undefined": 246966
+   },
+   "boundaries": 246966,
+   "sessions": 4376,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "misc.uquiver",
+    "c": "null",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Hea-goal.lua~hea-goal-gnome-independent",
+    "recordings~Hea-goal.lua~hea-goal-human-independent"
+   ]
+  },
+  {
+   "path": "misc.uarmc",
+   "kinds": {
+    "js-undefined": 241445
+   },
+   "boundaries": 241445,
+   "sessions": 3182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "misc.uarmc",
+    "c": "null",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "misc.uarm",
+   "kinds": {
+    "js-undefined": 239259
+   },
+   "boundaries": 239259,
+   "sessions": 3934,
+   "first": {
+    "session": "recordings~Hea-goal.lua~hea-goal-gnome-independent",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "misc.uarm",
+    "c": "null",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Hea-goal.lua~hea-goal-gnome-independent",
+    "recordings~Hea-goal.lua~hea-goal-human-independent",
+    "recordings~Hea-loca.lua~hea-loca-gnome-independent",
+    "recordings~Hea-loca.lua~hea-loca-human-independent",
+    "recordings~Hea-strt.lua~hea-strt-human",
+    "recordings~Hea-strt.lua~hea-strt-male-human",
+    "recordings~Mon-goal.lua~mon-goal-direct-lawful-independent",
+    "recordings~Mon-goal.lua~mon-goal-direct-neutral-independent",
+    "recordings~Mon-loca.lua~mon-loca-direct-female-independent",
+    "recordings~Mon-loca.lua~mon-loca-direct-male-independent"
+   ]
+  },
+  {
+   "path": "level.stairs[].u_traversed",
+   "kinds": {
+    "js-undefined": 317185
+   },
+   "boundaries": 236128,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "level.stairs[1].u_traversed",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "misc.uarms",
+   "kinds": {
+    "js-undefined": 210876
+   },
+   "boundaries": 210876,
+   "sessions": 3455,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "misc.uarms",
+    "c": "null",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "misc.killer.id",
+   "kinds": {
+    "js-undefined": 191678
+   },
+   "boundaries": 191678,
+   "sessions": 1365,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 46
+   },
+   "example": {
+    "at": "misc.killer.id",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Cav-strt.lua~start-human-arrival-independent",
+    "recordings~Hea-goal.lua~hea-goal-gnome-independent",
+    "recordings~Hea-goal.lua~hea-goal-human-independent",
+    "recordings~Hea-loca.lua~hea-loca-gnome-independent",
+    "recordings~Hea-loca.lua~hea-loca-human-independent",
+    "recordings~Kni-strt.lua~knight-start-female-key"
+   ]
+  },
+  {
+   "path": "progress.killers[].id",
+   "kinds": {
+    "js-undefined": 191678
+   },
+   "boundaries": 191678,
+   "sessions": 1365,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 46
+   },
+   "example": {
+    "at": "progress.killers[0].id",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Cav-strt.lua~start-human-arrival-independent",
+    "recordings~Hea-goal.lua~hea-goal-gnome-independent",
+    "recordings~Hea-goal.lua~hea-goal-human-independent",
+    "recordings~Hea-loca.lua~hea-loca-gnome-independent",
+    "recordings~Hea-loca.lua~hea-loca-human-independent",
+    "recordings~Kni-strt.lua~knight-start-female-key"
+   ]
+  },
+  {
+   "path": "monsters.mextra.ebones",
+   "kinds": {
+    "js-undefined": 6078471
+   },
+   "boundaries": 168221,
+   "sessions": 1487,
+   "first": {
+    "session": "recordings~Cav-strt.lua~start-dwarf-des-independent",
+    "segment": 0,
+    "step": 28
+   },
+   "example": {
+    "at": "monsters[78].mextra.ebones",
+    "c": "null",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Cav-strt.lua~start-dwarf-des-independent",
+    "recordings~Cav-strt.lua~start-human-arrival-independent",
+    "recordings~Hea-loca.lua~hea-loca-gnome-independent",
+    "recordings~Hea-loca.lua~hea-loca-human-independent",
+    "recordings~Kni-loca.lua~kni-loca-female-independent",
+    "recordings~Kni-loca.lua~kni-loca-male-independent",
+    "recordings~Rog-loca.lua~start-outside-program",
+    "recordings~Rog-strt.lua~rog-strt-direct-male-independent",
+    "recordings~Tou-loca.lua~tou-loca-direct-male-independent",
+    "recordings~Tou-strt.lua~tou-strt-direct-independent"
+   ]
+  },
+  {
+   "path": "monsters.mextra.egd",
+   "kinds": {
+    "js-undefined": 6078570
+   },
+   "boundaries": 167999,
+   "sessions": 1458,
+   "first": {
+    "session": "recordings~Cav-strt.lua~start-dwarf-des-independent",
+    "segment": 0,
+    "step": 28
+   },
+   "example": {
+    "at": "monsters[78].mextra.egd",
+    "c": "null",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Cav-strt.lua~start-dwarf-des-independent",
+    "recordings~Cav-strt.lua~start-human-arrival-independent",
+    "recordings~Hea-loca.lua~hea-loca-gnome-independent",
+    "recordings~Hea-loca.lua~hea-loca-human-independent",
+    "recordings~Kni-loca.lua~kni-loca-female-independent",
+    "recordings~Kni-loca.lua~kni-loca-male-independent",
+    "recordings~Rog-loca.lua~start-outside-program",
+    "recordings~Rog-strt.lua~rog-strt-direct-male-independent",
+    "recordings~Tou-loca.lua~tou-loca-direct-male-independent",
+    "recordings~Tou-strt.lua~tou-strt-direct-independent"
+   ]
+  },
+  {
+   "path": "monsters.mextra.epri",
+   "kinds": {
+    "js-undefined": 5811443
+   },
+   "boundaries": 167665,
+   "sessions": 1489,
+   "first": {
+    "session": "recordings~Rog-loca.lua~start-outside-program",
+    "segment": 0,
+    "step": 28
+   },
+   "example": {
+    "at": "monsters[69].mextra.epri",
+    "c": "null",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Rog-loca.lua~start-outside-program",
+    "recordings~Rog-strt.lua~rog-strt-direct-male-independent",
+    "recordings~Tou-loca.lua~tou-loca-direct-male-independent",
+    "recordings~Tou-strt.lua~tou-strt-direct-independent",
+    "recordings~Tou-strt.lua~tou-strt-female-arrival-independent",
+    "recordings~Tou-strt.lua~tou-strt-male-arrival-independent",
+    "recordings~allmain.c~burdened-automatic-search-archeologist",
+    "recordings~allmain.c~distress-display-owner-before-control",
+    "recordings~allmain.c~distress-display-owner-monochrome",
+    "recordings~allmain.c~distress-display-owner-normal"
+   ]
+  },
+  {
+   "path": "monsters.mextra.emin",
+   "kinds": {
+    "js-undefined": 887388
+   },
+   "boundaries": 167653,
+   "sessions": 1491,
+   "first": {
+    "session": "recordings~Cav-strt.lua~start-dwarf-des-independent",
+    "segment": 0,
+    "step": 28
+   },
+   "example": {
+    "at": "monsters[78].mextra.emin",
+    "c": "null",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Cav-strt.lua~start-dwarf-des-independent",
+    "recordings~Cav-strt.lua~start-human-arrival-independent",
+    "recordings~Hea-loca.lua~hea-loca-gnome-independent",
+    "recordings~Hea-loca.lua~hea-loca-human-independent",
+    "recordings~Kni-loca.lua~kni-loca-female-independent",
+    "recordings~Kni-loca.lua~kni-loca-male-independent",
+    "recordings~Rog-loca.lua~start-outside-program",
+    "recordings~Rog-strt.lua~rog-strt-direct-male-independent",
+    "recordings~Tou-loca.lua~tou-loca-direct-male-independent",
+    "recordings~Tou-strt.lua~tou-strt-direct-independent"
+   ]
+  },
+  {
+   "path": "cmdctx.did_nothing_flag",
+   "kinds": {
+    "js-undefined": 164879
+   },
+   "boundaries": 164879,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "cmdctx.did_nothing_flag",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "monsters.mextra.mgivenname",
+   "kinds": {
+    "js-undefined": 5580143
+   },
+   "boundaries": 157582,
+   "sessions": 1333,
+   "first": {
+    "session": "recordings~Cav-strt.lua~start-dwarf-des-independent",
+    "segment": 0,
+    "step": 28
+   },
+   "example": {
+    "at": "monsters[78].mextra.mgivenname",
+    "c": "null",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Cav-strt.lua~start-dwarf-des-independent",
+    "recordings~Cav-strt.lua~start-human-arrival-independent",
+    "recordings~Hea-loca.lua~hea-loca-gnome-independent",
+    "recordings~Hea-loca.lua~hea-loca-human-independent",
+    "recordings~Kni-loca.lua~kni-loca-female-independent",
+    "recordings~Kni-loca.lua~kni-loca-male-independent",
+    "recordings~Rog-loca.lua~start-outside-program",
+    "recordings~Rog-strt.lua~rog-strt-direct-male-independent",
+    "recordings~Tou-loca.lua~tou-loca-direct-male-independent",
+    "recordings~allmain.c~distress-display-owner-before-control"
+   ]
+  },
+  {
+   "path": "monsters.mextra.eshk",
+   "kinds": {
+    "js-undefined": 6041967
+   },
+   "boundaries": 156554,
+   "sessions": 1340,
+   "first": {
+    "session": "recordings~Cav-strt.lua~start-dwarf-des-independent",
+    "segment": 0,
+    "step": 28
+   },
+   "example": {
+    "at": "monsters[78].mextra.eshk",
+    "c": "null",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Cav-strt.lua~start-dwarf-des-independent",
+    "recordings~Cav-strt.lua~start-human-arrival-independent",
+    "recordings~Hea-loca.lua~hea-loca-gnome-independent",
+    "recordings~Hea-loca.lua~hea-loca-human-independent",
+    "recordings~Kni-loca.lua~kni-loca-female-independent",
+    "recordings~Kni-loca.lua~kni-loca-male-independent",
+    "recordings~Rog-loca.lua~start-outside-program",
+    "recordings~Rog-strt.lua~rog-strt-direct-male-independent",
+    "recordings~Tou-loca.lua~tou-loca-direct-male-independent",
+    "recordings~Tou-strt.lua~tou-strt-direct-independent"
+   ]
+  },
+  {
+   "path": "misc.uswapwep",
+   "kinds": {
+    "js-undefined": 144593
+   },
+   "boundaries": 144593,
+   "sessions": 2583,
+   "first": {
+    "session": "recordings~Hea-goal.lua~hea-goal-gnome-independent",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "misc.uswapwep",
+    "c": "null",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Hea-goal.lua~hea-goal-gnome-independent",
+    "recordings~Hea-goal.lua~hea-goal-human-independent",
+    "recordings~Hea-loca.lua~hea-loca-gnome-independent",
+    "recordings~Hea-loca.lua~hea-loca-human-independent",
+    "recordings~Hea-strt.lua~hea-strt-human",
+    "recordings~Hea-strt.lua~hea-strt-male-human",
+    "recordings~Mon-goal.lua~mon-goal-direct-lawful-independent",
+    "recordings~Mon-goal.lua~mon-goal-direct-neutral-independent",
+    "recordings~Mon-loca.lua~mon-loca-direct-female-independent",
+    "recordings~Mon-loca.lua~mon-loca-direct-male-independent"
+   ]
+  },
+  {
+   "path": "level.dndest",
+   "kinds": {
+    "js-undefined": 139576
+   },
+   "boundaries": 139576,
+   "sessions": 5141,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "level.dndest",
+    "c": "{\"lx\":0,\"ly\":0,\"hx\":0,\"hy\":0,\"nlx\":0,\"nly\":0,\"nhx\":0,\"nhy\":0}",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "level.updest",
+   "kinds": {
+    "js-undefined": 139576
+   },
+   "boundaries": 139576,
+   "sessions": 5141,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "level.updest",
+    "c": "{\"lx\":0,\"ly\":0,\"hx\":0,\"hy\":0,\"nlx\":0,\"nly\":0,\"nhx\":0,\"nhy\":0}",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "misc.killer",
+   "kinds": {
+    "js-undefined": 136948
+   },
+   "boundaries": 136948,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "misc.killer",
+    "c": "{\"id\":0,\"format\":0,\"name\":\"\"}",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "progress.killers[]",
+   "kinds": {
+    "js-undefined": 136948
+   },
+   "boundaries": 136948,
+   "sessions": 5182,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "progress.killers[0]",
+    "c": "{\"id\":0,\"format\":0,\"name\":\"\"}",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "monsters.mextra.edog",
+   "kinds": {
+    "js-undefined": 5988306
+   },
+   "boundaries": 122149,
+   "sessions": 877,
+   "first": {
+    "session": "recordings~Cav-strt.lua~start-dwarf-des-independent",
+    "segment": 0,
+    "step": 28
+   },
+   "example": {
+    "at": "monsters[78].mextra.edog",
+    "c": "null",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Cav-strt.lua~start-dwarf-des-independent",
+    "recordings~Cav-strt.lua~start-human-arrival-independent",
+    "recordings~Hea-loca.lua~hea-loca-gnome-independent",
+    "recordings~Hea-loca.lua~hea-loca-human-independent",
+    "recordings~Kni-loca.lua~kni-loca-female-independent",
+    "recordings~Kni-loca.lua~kni-loca-male-independent",
+    "recordings~Rog-loca.lua~start-outside-program",
+    "recordings~Rog-strt.lua~rog-strt-direct-male-independent",
+    "recordings~Tou-loca.lua~tou-loca-direct-male-independent",
+    "recordings~Tou-strt.lua~tou-strt-direct-independent"
+   ]
+  },
+  {
+   "path": "misc.xlock",
+   "kinds": {
+    "js-undefined": 95642
+   },
+   "boundaries": 95642,
+   "sessions": 5138,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "misc.xlock",
+    "c": "{\"box\":null,\"picktyp\":0,\"chance\":0,\"usedtime\":0,\"magic_key\":0}",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "objects.oextra.omailcmd",
+   "kinds": {
+    "js-undefined": 278515
+   },
+   "boundaries": 95405,
+   "sessions": 652,
+   "first": {
+    "session": "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "segment": 0,
+    "step": 22
+   },
+   "example": {
+    "at": "objects[85].oextra.omailcmd",
+    "c": "null",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human",
+    "recordings~Hea-goal.lua~hea-goal-gnome-independent",
+    "recordings~Hea-goal.lua~hea-goal-human-independent",
+    "recordings~Kni-strt.lua~knight-start-female-key",
+    "recordings~Kni-strt.lua~knight-start-male-typed",
+    "recordings~Mon-goal.lua~mon-goal-direct-lawful-independent",
+    "recordings~Mon-goal.lua~mon-goal-direct-neutral-independent",
+    "recordings~Ran-goal.lua~ran-goal-direct-female-independent",
+    "recordings~Ran-goal.lua~ran-goal-direct-male-independent"
+   ]
+  },
+  {
+   "path": "objects.oextra.omid",
+   "kinds": {
+    "js-undefined": 277751
+   },
+   "boundaries": 94850,
+   "sessions": 622,
+   "first": {
+    "session": "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "segment": 0,
+    "step": 22
+   },
+   "example": {
+    "at": "objects[85].oextra.omid",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human",
+    "recordings~Hea-goal.lua~hea-goal-gnome-independent",
+    "recordings~Hea-goal.lua~hea-goal-human-independent",
+    "recordings~Kni-strt.lua~knight-start-female-key",
+    "recordings~Kni-strt.lua~knight-start-male-typed",
+    "recordings~Mon-goal.lua~mon-goal-direct-lawful-independent",
+    "recordings~Mon-goal.lua~mon-goal-direct-neutral-independent",
+    "recordings~Ran-goal.lua~ran-goal-direct-female-independent",
+    "recordings~Ran-goal.lua~ran-goal-direct-male-independent"
+   ]
+  },
+  {
+   "path": "monsters.mextra.epri.cheapskate_count",
+   "kinds": {
+    "js-undefined": 267679
+   },
+   "boundaries": 94517,
+   "sessions": 378,
+   "first": {
+    "session": "recordings~Cav-strt.lua~start-dwarf-des-independent",
+    "segment": 0,
+    "step": 28
+   },
+   "example": {
+    "at": "monsters[78].mextra.epri.cheapskate_count",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Cav-strt.lua~start-dwarf-des-independent",
+    "recordings~Cav-strt.lua~start-human-arrival-independent",
+    "recordings~Hea-loca.lua~hea-loca-gnome-independent",
+    "recordings~Hea-loca.lua~hea-loca-human-independent",
+    "recordings~Kni-loca.lua~kni-loca-female-independent",
+    "recordings~Kni-loca.lua~kni-loca-male-independent",
+    "recordings~allmain.c~distress-display-owner-before-control",
+    "recordings~allmain.c~distress-display-owner-monochrome",
+    "recordings~allmain.c~distress-display-owner-normal",
+    "recordings~allmain.c~mention-map-warning-notice-before-turn-end"
+   ]
+  },
+  {
+   "path": "level.updest.hx",
+   "kinds": {
+    "js-undefined": 93186
+   },
+   "boundaries": 93186,
+   "sessions": 997,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 46
+   },
+   "example": {
+    "at": "level.updest.hx",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human",
+    "recordings~Cav-loca.lua~cav-loca-dwarf",
+    "recordings~Cav-loca.lua~cav-loca-human",
+    "recordings~Cav-strt.lua~start-dwarf-des-independent",
+    "recordings~Cav-strt.lua~start-human-arrival-independent"
+   ]
+  },
+  {
+   "path": "level.updest.hy",
+   "kinds": {
+    "js-undefined": 93186
+   },
+   "boundaries": 93186,
+   "sessions": 997,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 46
+   },
+   "example": {
+    "at": "level.updest.hy",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human",
+    "recordings~Cav-loca.lua~cav-loca-dwarf",
+    "recordings~Cav-loca.lua~cav-loca-human",
+    "recordings~Cav-strt.lua~start-dwarf-des-independent",
+    "recordings~Cav-strt.lua~start-human-arrival-independent"
+   ]
+  },
+  {
+   "path": "level.updest.lx",
+   "kinds": {
+    "js-undefined": 93186
+   },
+   "boundaries": 93186,
+   "sessions": 997,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 46
+   },
+   "example": {
+    "at": "level.updest.lx",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human",
+    "recordings~Cav-loca.lua~cav-loca-dwarf",
+    "recordings~Cav-loca.lua~cav-loca-human",
+    "recordings~Cav-strt.lua~start-dwarf-des-independent",
+    "recordings~Cav-strt.lua~start-human-arrival-independent"
+   ]
+  },
+  {
+   "path": "level.updest.ly",
+   "kinds": {
+    "js-undefined": 93186
+   },
+   "boundaries": 93186,
+   "sessions": 997,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 46
+   },
+   "example": {
+    "at": "level.updest.ly",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human",
+    "recordings~Cav-loca.lua~cav-loca-dwarf",
+    "recordings~Cav-loca.lua~cav-loca-human",
+    "recordings~Cav-strt.lua~start-dwarf-des-independent",
+    "recordings~Cav-strt.lua~start-human-arrival-independent"
+   ]
+  },
+  {
+   "path": "level.updest.nhx",
+   "kinds": {
+    "js-undefined": 93186
+   },
+   "boundaries": 93186,
+   "sessions": 997,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 46
+   },
+   "example": {
+    "at": "level.updest.nhx",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human",
+    "recordings~Cav-loca.lua~cav-loca-dwarf",
+    "recordings~Cav-loca.lua~cav-loca-human",
+    "recordings~Cav-strt.lua~start-dwarf-des-independent",
+    "recordings~Cav-strt.lua~start-human-arrival-independent"
+   ]
+  },
+  {
+   "path": "level.updest.nhy",
+   "kinds": {
+    "js-undefined": 93186
+   },
+   "boundaries": 93186,
+   "sessions": 997,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 46
+   },
+   "example": {
+    "at": "level.updest.nhy",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human",
+    "recordings~Cav-loca.lua~cav-loca-dwarf",
+    "recordings~Cav-loca.lua~cav-loca-human",
+    "recordings~Cav-strt.lua~start-dwarf-des-independent",
+    "recordings~Cav-strt.lua~start-human-arrival-independent"
+   ]
+  },
+  {
+   "path": "level.updest.nlx",
+   "kinds": {
+    "js-undefined": 93186
+   },
+   "boundaries": 93186,
+   "sessions": 997,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 46
+   },
+   "example": {
+    "at": "level.updest.nlx",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human",
+    "recordings~Cav-loca.lua~cav-loca-dwarf",
+    "recordings~Cav-loca.lua~cav-loca-human",
+    "recordings~Cav-strt.lua~start-dwarf-des-independent",
+    "recordings~Cav-strt.lua~start-human-arrival-independent"
+   ]
+  },
+  {
+   "path": "level.updest.nly",
+   "kinds": {
+    "js-undefined": 93186
+   },
+   "boundaries": 93186,
+   "sessions": 997,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 46
+   },
+   "example": {
+    "at": "level.updest.nly",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human",
+    "recordings~Cav-loca.lua~cav-loca-dwarf",
+    "recordings~Cav-loca.lua~cav-loca-human",
+    "recordings~Cav-strt.lua~start-dwarf-des-independent",
+    "recordings~Cav-strt.lua~start-human-arrival-independent"
+   ]
+  },
+  {
+   "path": "level.dndest.hx",
+   "kinds": {
+    "js-undefined": 91870
+   },
+   "boundaries": 91870,
+   "sessions": 956,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 46
+   },
+   "example": {
+    "at": "level.dndest.hx",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human",
+    "recordings~Cav-loca.lua~cav-loca-dwarf",
+    "recordings~Cav-loca.lua~cav-loca-human",
+    "recordings~Cav-strt.lua~start-dwarf-des-independent",
+    "recordings~Cav-strt.lua~start-human-arrival-independent"
+   ]
+  },
+  {
+   "path": "level.dndest.hy",
+   "kinds": {
+    "js-undefined": 91870
+   },
+   "boundaries": 91870,
+   "sessions": 956,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 46
+   },
+   "example": {
+    "at": "level.dndest.hy",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human",
+    "recordings~Cav-loca.lua~cav-loca-dwarf",
+    "recordings~Cav-loca.lua~cav-loca-human",
+    "recordings~Cav-strt.lua~start-dwarf-des-independent",
+    "recordings~Cav-strt.lua~start-human-arrival-independent"
+   ]
+  },
+  {
+   "path": "level.dndest.lx",
+   "kinds": {
+    "js-undefined": 91870
+   },
+   "boundaries": 91870,
+   "sessions": 956,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 46
+   },
+   "example": {
+    "at": "level.dndest.lx",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human",
+    "recordings~Cav-loca.lua~cav-loca-dwarf",
+    "recordings~Cav-loca.lua~cav-loca-human",
+    "recordings~Cav-strt.lua~start-dwarf-des-independent",
+    "recordings~Cav-strt.lua~start-human-arrival-independent"
+   ]
+  },
+  {
+   "path": "level.dndest.ly",
+   "kinds": {
+    "js-undefined": 91870
+   },
+   "boundaries": 91870,
+   "sessions": 956,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 46
+   },
+   "example": {
+    "at": "level.dndest.ly",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human",
+    "recordings~Cav-loca.lua~cav-loca-dwarf",
+    "recordings~Cav-loca.lua~cav-loca-human",
+    "recordings~Cav-strt.lua~start-dwarf-des-independent",
+    "recordings~Cav-strt.lua~start-human-arrival-independent"
+   ]
+  },
+  {
+   "path": "level.dndest.nhx",
+   "kinds": {
+    "js-undefined": 91870
+   },
+   "boundaries": 91870,
+   "sessions": 956,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 46
+   },
+   "example": {
+    "at": "level.dndest.nhx",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human",
+    "recordings~Cav-loca.lua~cav-loca-dwarf",
+    "recordings~Cav-loca.lua~cav-loca-human",
+    "recordings~Cav-strt.lua~start-dwarf-des-independent",
+    "recordings~Cav-strt.lua~start-human-arrival-independent"
+   ]
+  },
+  {
+   "path": "level.dndest.nhy",
+   "kinds": {
+    "js-undefined": 91870
+   },
+   "boundaries": 91870,
+   "sessions": 956,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 46
+   },
+   "example": {
+    "at": "level.dndest.nhy",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human",
+    "recordings~Cav-loca.lua~cav-loca-dwarf",
+    "recordings~Cav-loca.lua~cav-loca-human",
+    "recordings~Cav-strt.lua~start-dwarf-des-independent",
+    "recordings~Cav-strt.lua~start-human-arrival-independent"
+   ]
+  },
+  {
+   "path": "level.dndest.nlx",
+   "kinds": {
+    "js-undefined": 91870
+   },
+   "boundaries": 91870,
+   "sessions": 956,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 46
+   },
+   "example": {
+    "at": "level.dndest.nlx",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human",
+    "recordings~Cav-loca.lua~cav-loca-dwarf",
+    "recordings~Cav-loca.lua~cav-loca-human",
+    "recordings~Cav-strt.lua~start-dwarf-des-independent",
+    "recordings~Cav-strt.lua~start-human-arrival-independent"
+   ]
+  },
+  {
+   "path": "level.dndest.nly",
+   "kinds": {
+    "js-undefined": 91870
+   },
+   "boundaries": 91870,
+   "sessions": 956,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 46
+   },
+   "example": {
+    "at": "level.dndest.nly",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human",
+    "recordings~Cav-loca.lua~cav-loca-dwarf",
+    "recordings~Cav-loca.lua~cav-loca-human",
+    "recordings~Cav-strt.lua~start-dwarf-des-independent",
+    "recordings~Cav-strt.lua~start-human-arrival-independent"
+   ]
+  },
+  {
+   "path": "objects.oextra.omonst",
+   "kinds": {
+    "js-undefined": 242552
+   },
+   "boundaries": 87403,
+   "sessions": 541,
+   "first": {
+    "session": "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "segment": 0,
+    "step": 22
+   },
+   "example": {
+    "at": "objects[85].oextra.omonst",
+    "c": "null",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human",
+    "recordings~Hea-goal.lua~hea-goal-gnome-independent",
+    "recordings~Hea-goal.lua~hea-goal-human-independent",
+    "recordings~Kni-strt.lua~knight-start-female-key",
+    "recordings~Kni-strt.lua~knight-start-male-typed",
+    "recordings~Mon-goal.lua~mon-goal-direct-lawful-independent",
+    "recordings~Mon-goal.lua~mon-goal-direct-neutral-independent",
+    "recordings~Ran-goal.lua~ran-goal-direct-female-independent",
+    "recordings~Ran-goal.lua~ran-goal-direct-male-independent"
+   ]
+  },
+  {
+   "path": "cmdctx.align_oldmoves",
+   "kinds": {
+    "js-undefined": 83695
+   },
+   "boundaries": 83695,
+   "sessions": 5006,
+   "first": {
+    "session": "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "cmdctx.align_oldmoves",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Arc-fila.lua~arc-fila-level-teleport-variation",
+    "recordings~Arc-fila.lua~arc-fila-level-teleport",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport-variation",
+    "recordings~Arc-filb.lua~arc-filb-level-teleport",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport-variation",
+    "recordings~Arc-goal.lua~arc-goal-level-teleport",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport-variation",
+    "recordings~Arc-loca.lua~arc-loca-level-teleport",
+    "recordings~Cav-goal.lua~cav-goal-dwarf",
+    "recordings~Cav-goal.lua~cav-goal-human"
+   ]
+  },
+  {
+   "path": "misc.uwep",
+   "kinds": {
+    "js-undefined": 47336
+   },
+   "boundaries": 47336,
+   "sessions": 410,
+   "first": {
+    "session": "recordings~Mon-goal.lua~mon-goal-direct-lawful-independent",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "misc.uwep",
+    "c": "null",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Mon-goal.lua~mon-goal-direct-lawful-independent",
+    "recordings~Mon-goal.lua~mon-goal-direct-neutral-independent",
+    "recordings~Mon-loca.lua~mon-loca-direct-female-independent",
+    "recordings~Mon-loca.lua~mon-loca-direct-male-independent",
+    "recordings~Mon-loca.lua~mon-loca-wu-wei-formation",
+    "recordings~Mon-strt.lua~mon-strt-direct-female-independent",
+    "recordings~Mon-strt.lua~mon-strt-direct-male-independent",
+    "recordings~Tou-fila.lua~tou-fila-direct-load-a",
+    "recordings~Tou-fila.lua~tou-fila-direct-load-b",
+    "recordings~Tou-loca.lua~tou-loca-direct-female-independent"
+   ]
+  },
+  {
+   "path": "objknow.disco[](order)",
+   "kinds": {
+    "value": 83816
+   },
+   "boundaries": 28957,
+   "sessions": 234,
+   "first": {
+    "session": "recordings~apply.c~flip-coin-glib-drop-independent-c36",
+    "segment": 0,
+    "step": 41
+   },
+   "example": {
+    "at": "objknow.disco[214]",
+    "c": "233",
+    "js": "255"
+   },
+   "someSessions": [
+    "recordings~apply.c~flip-coin-glib-drop-independent-c36",
+    "recordings~apply.c~unicorn-horn-inventory-menu-independent",
+    "recordings~artifact.c~discoveries-artifact-alignment-brackets",
+    "recordings~ball.c~litter-swapped-iron-ball",
+    "recordings~botl.c~incapacitated-status-sequence-disabled",
+    "recordings~botl.c~incapacitated-status-sequence",
+    "recordings~cmd.c~long-count-split",
+    "recordings~cmd.c~safe-count-split",
+    "recordings~display.c~redraw-map-reprints-unexplored-getpos",
+    "recordings~do.c~dodrop-via-itemaction-knight-47111304"
+   ]
+  },
+  {
+   "path": "objects.oextra.oname",
+   "kinds": {
+    "js-undefined": 43258
+   },
+   "boundaries": 27254,
+   "sessions": 239,
+   "first": {
+    "session": "recordings~apply.c~broken-light-wand-independent-b45",
+    "segment": 0,
+    "step": 61
+   },
+   "example": {
+    "at": "objects[66].oextra.oname",
+    "c": "null",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~apply.c~broken-light-wand-independent-b45",
+    "recordings~apply.c~mirror-medusa-variation",
+    "recordings~apply.c~mirror-medusa",
+    "recordings~artifact.c~invoke-create-portal-menu-cancel",
+    "recordings~artifact.c~vorpal-feedback-before-control",
+    "recordings~artifact.c~vorpal-feedback-monochrome",
+    "recordings~artifact.c~vorpal-feedback-normal",
+    "recordings~attrib.c~attribute-brain-prefix-before-control",
+    "recordings~attrib.c~attribute-brain-prefix-monochrome",
+    "recordings~attrib.c~attribute-brain-prefix-normal"
+   ]
+  },
+  {
+   "path": "monsters.mextra.eshk.bill[]",
+   "kinds": {
+    "js-undefined": 7427670
+   },
+   "boundaries": 22336,
+   "sessions": 340,
+   "first": {
+    "session": "recordings~Tou-loca.lua~tou-loca-direct-male-independent",
+    "segment": 0,
+    "step": 27
+   },
+   "example": {
+    "at": "monsters[246].mextra.eshk.bill[0]",
+    "c": "{\"bo_id\":0,\"useup\":0,\"price\":0,\"bquan\":0}",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Tou-loca.lua~tou-loca-direct-male-independent",
+    "recordings~artifact.c~invoke-create-portal-pick-dungeon",
+    "recordings~ball.c~ballfall-shaft",
+    "recordings~bones.c~bones-food-age-from-dead-hero-clock",
+    "recordings~bones.c~bones-ghost-drawn-into-revived-corpse",
+    "recordings~bones.c~bones-mummy-pack-ocarry-genocide",
+    "recordings~bones.c~bones-priest-forgets-temple-entry",
+    "recordings~bones.c~bones-shop-trap-repaired-on-load",
+    "recordings~bones.c~ghoul-rises-from-hero-bones",
+    "recordings~bones.c~resetobjs-unique-corpse-becomes-doppelganger-in-bones"
+   ]
+  },
+  {
+   "path": "monsters.mextra.eshk.unused",
+   "kinds": {
+    "js-undefined": 37157
+   },
+   "boundaries": 22336,
+   "sessions": 340,
+   "first": {
+    "session": "recordings~Tou-loca.lua~tou-loca-direct-male-independent",
+    "segment": 0,
+    "step": 27
+   },
+   "example": {
+    "at": "monsters[246].mextra.eshk.unused",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Tou-loca.lua~tou-loca-direct-male-independent",
+    "recordings~artifact.c~invoke-create-portal-pick-dungeon",
+    "recordings~ball.c~ballfall-shaft",
+    "recordings~bones.c~bones-food-age-from-dead-hero-clock",
+    "recordings~bones.c~bones-ghost-drawn-into-revived-corpse",
+    "recordings~bones.c~bones-mummy-pack-ocarry-genocide",
+    "recordings~bones.c~bones-priest-forgets-temple-entry",
+    "recordings~bones.c~bones-shop-trap-repaired-on-load",
+    "recordings~bones.c~ghoul-rises-from-hero-bones",
+    "recordings~bones.c~resetobjs-unique-corpse-becomes-doppelganger-in-bones"
+   ]
+  },
+  {
+   "path": "rooms.subrooms[].sbrooms[]",
+   "kinds": {
+    "js-undefined": 1445210
+   },
+   "boundaries": 9344,
+   "sessions": 223,
+   "first": {
+    "session": "recordings~Val-goal.lua~val-goal-direct-dwarf-independent",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "rooms.subrooms[0].sbrooms[1]",
+    "c": "null",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Val-goal.lua~val-goal-direct-dwarf-independent",
+    "recordings~Wiz-strt.lua~wizard-start-level-teleport",
+    "recordings~apply.c~apply-wielded-whip-independent",
+    "recordings~artifact.c~invoke-create-portal-pick-dungeon",
+    "recordings~ball.c~ballfall-shaft",
+    "recordings~bones.c~bones-artifact-recorded-on-restore",
+    "recordings~bones.c~bones-destinations-relative-to-level",
+    "recordings~bones.c~bones-file-named-by-special-level",
+    "recordings~bones.c~bones-food-age-from-dead-hero-clock",
+    "recordings~bones.c~bones-priest-forgets-temple-entry"
+   ]
+  },
+  {
+   "path": "rooms.subrooms[].resident",
+   "kinds": {
+    "js-undefined": 30497
+   },
+   "boundaries": 7216,
+   "sessions": 221,
+   "first": {
+    "session": "recordings~Val-goal.lua~val-goal-direct-dwarf-independent",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "rooms.subrooms[0].resident",
+    "c": "null",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~Val-goal.lua~val-goal-direct-dwarf-independent",
+    "recordings~Wiz-strt.lua~wizard-start-level-teleport",
+    "recordings~apply.c~apply-wielded-whip-independent",
+    "recordings~artifact.c~invoke-create-portal-pick-dungeon",
+    "recordings~ball.c~ballfall-shaft",
+    "recordings~bones.c~bones-artifact-recorded-on-restore",
+    "recordings~bones.c~bones-destinations-relative-to-level",
+    "recordings~bones.c~bones-file-named-by-special-level",
+    "recordings~bones.c~bones-food-age-from-dead-hero-clock",
+    "recordings~bones.c~bones-priest-forgets-temple-entry"
+   ]
+  },
+  {
+   "path": "iflags.in_lua",
+   "kinds": {
+    "value": 986
+   },
+   "boundaries": 986,
+   "sessions": 8,
+   "first": {
+    "session": "recordings~synthetic~coverage-directed-commands-g17-00824",
+    "segment": 0,
+    "step": 6
+   },
+   "example": {
+    "at": "iflags.in_lua",
+    "c": "0",
+    "js": "true"
+   },
+   "someSessions": [
+    "recordings~synthetic~coverage-directed-commands-g17-00824",
+    "recordings~synthetic~coverage-directed-late-game-g20-00524",
+    "recordings~synthetic~coverage-directed-late-game-g20-01466",
+    "recordings~synthetic~pilots-b13-v4-p4-00081",
+    "recordings~synthetic~pilots-b13-v5-p5-00039",
+    "recordings~synthetic~pilots-b14-v1-p1-00021",
+    "recordings~synthetic~pilots-b14-v3-p3-00019",
+    "recordings~vision.c~eyes-rogue-level"
+   ]
+  },
+  {
+   "path": "monsters.mextra.egd.unused",
+   "kinds": {
+    "js-undefined": 554
+   },
+   "boundaries": 554,
+   "sessions": 58,
+   "first": {
+    "session": "recordings~dokick.c~ghitm-gold-to-vault-guard",
+    "segment": 0,
+    "step": 15
+   },
+   "example": {
+    "at": "monsters[135].mextra.egd.unused",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~dokick.c~ghitm-gold-to-vault-guard",
+    "recordings~hack.c~refused-swap-spot-effects-human",
+    "recordings~hack.c~refused-swap-spot-effects-xorn",
+    "recordings~minion.c~census-skips-parked-vault-guard",
+    "recordings~mon.c~vault-guard-parked-corpse-300109",
+    "recordings~sp_lev.c~flip_vault_guard-vault-guard-wizfliplevel",
+    "recordings~synthetic~bot-vault-castle-g02417",
+    "recordings~synthetic~coverage-directed-early-g00837",
+    "recordings~synthetic~coverage-directed-late-game-g20-00220",
+    "recordings~synthetic~coverage-directed-lua-g00955"
+   ]
+  },
+  {
+   "path": "objects.spe",
+   "kinds": {
+    "value": 295
+   },
+   "boundaries": 295,
+   "sessions": 20,
+   "first": {
+    "session": "recordings~cmd.c~bind-after-param-live",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "objects[2].spe",
+    "c": "1",
+    "js": "0"
+   },
+   "someSessions": [
+    "recordings~cmd.c~bind-after-param-live",
+    "recordings~do_wear.c~takeoff-reset-welded-commands",
+    "recordings~dog.c~tower-keepdogs-healer",
+    "recordings~dog.c~tower-keepdogs-middle-control",
+    "recordings~engrave.c~wet-towel-wipes-dust-c80-n-slot-cfirst",
+    "recordings~insight.c~ustatusline-zap-probing-self-independent-b75",
+    "recordings~mkroom.c~leprehall-debug-level-teleport-c176",
+    "recordings~music.c~improvised-notes-stale-byte-portal-depth",
+    "recordings~options.c~boulder-live-cancel",
+    "recordings~options.c~doset-simple-color-off"
+   ]
+  },
+  {
+   "path": "rooms.rooms[].orig_rtype",
+   "kinds": {
+    "js-undefined": 753
+   },
+   "boundaries": 176,
+   "sessions": 20,
+   "first": {
+    "session": "recordings~display.c~wall-wish-turns-closed-door-wall-into-tee",
+    "segment": 0,
+    "step": 19
+   },
+   "example": {
+    "at": "rooms.rooms[10].orig_rtype",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~display.c~wall-wish-turns-closed-door-wall-into-tee",
+    "recordings~display.c~wall-wishes-turn-closed-door-wall-into-corner",
+    "recordings~display.c~wizloadlua-blind-feel-wall-angle",
+    "recordings~display.c~wizloadlua-teleport-redraw-wall-angle",
+    "recordings~display.c~wizloadlua-walk-wall-angle",
+    "recordings~display.c~wizloadlua-wall-angle-unknown-mode",
+    "recordings~explode.c~scatter-kicked-gold-off-map-edge",
+    "recordings~getpos.c~wizloadlua-travel-scan-wall-angle",
+    "recordings~mklev.c~wizmakemap-water-stairs-on-air",
+    "recordings~mkmap.c~wizloadlua-join-map-stale-irregular-room"
+   ]
+  },
+  {
+   "path": "objects.rknown",
+   "kinds": {
+    "value": 860
+   },
+   "boundaries": 140,
+   "sessions": 3,
+   "first": {
+    "session": "recordings~hack.c~drawbridge-up-ice-span-61207",
+    "segment": 0,
+    "step": 5
+   },
+   "example": {
+    "at": "objects[898].rknown",
+    "c": "0",
+    "js": "true"
+   },
+   "someSessions": [
+    "recordings~hack.c~drawbridge-up-ice-span-61207",
+    "recordings~mon.c~mm-aggression-tower-no-boundary",
+    "recordings~synthetic~coverage-directed-traps-shops-g18-00995"
+   ]
+  },
+  {
+   "path": "lights[].y",
+   "kinds": {
+    "value": 134
+   },
+   "boundaries": 134,
+   "sessions": 7,
+   "first": {
+    "session": "recordings~mhitu.c~seducer-feedback-sensing-before-control",
+    "segment": 0,
+    "step": 1006
+   },
+   "example": {
+    "at": "lights[7].y",
+    "c": "19",
+    "js": "20"
+   },
+   "someSessions": [
+    "recordings~mhitu.c~seducer-feedback-sensing-before-control",
+    "recordings~mhitu.c~seducer-feedback-sensing-monochrome",
+    "recordings~mhitu.c~seducer-feedback-sensing-normal",
+    "recordings~synthetic~coverage-directed-early-g01076",
+    "recordings~wizard.c~clone-final-redraw-before-control",
+    "recordings~wizard.c~clone-final-redraw-monochrome",
+    "recordings~wizard.c~clone-final-redraw-normal"
+   ]
+  },
+  {
+   "path": "lights[].x",
+   "kinds": {
+    "value": 116
+   },
+   "boundaries": 116,
+   "sessions": 7,
+   "first": {
+    "session": "recordings~mhitu.c~seducer-feedback-sensing-before-control",
+    "segment": 0,
+    "step": 974
+   },
+   "example": {
+    "at": "lights[7].x",
+    "c": "34",
+    "js": "35"
+   },
+   "someSessions": [
+    "recordings~mhitu.c~seducer-feedback-sensing-before-control",
+    "recordings~mhitu.c~seducer-feedback-sensing-monochrome",
+    "recordings~mhitu.c~seducer-feedback-sensing-normal",
+    "recordings~synthetic~coverage-directed-early-g01076",
+    "recordings~wizard.c~clone-final-redraw-before-control",
+    "recordings~wizard.c~clone-final-redraw-monochrome",
+    "recordings~wizard.c~clone-final-redraw-normal"
+   ]
+  },
+  {
+   "path": "monsters.mextra.epri.enter_time",
+   "kinds": {
+    "js-undefined": 195
+   },
+   "boundaries": 87,
+   "sessions": 3,
+   "first": {
+    "session": "recordings~priest.c~wizloadlua-minetn6-shrine-priest",
+    "segment": 0,
+    "step": 22
+   },
+   "example": {
+    "at": "monsters[54].mextra.epri.enter_time",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~priest.c~wizloadlua-minetn6-shrine-priest",
+    "recordings~priest.c~wizloadlua-sanctum-high-priest",
+    "recordings~synthetic~pilots-b14-v1-p1-00047"
+   ]
+  },
+  {
+   "path": "monsters.mextra.epri.hostile_time",
+   "kinds": {
+    "js-undefined": 195
+   },
+   "boundaries": 87,
+   "sessions": 3,
+   "first": {
+    "session": "recordings~priest.c~wizloadlua-minetn6-shrine-priest",
+    "segment": 0,
+    "step": 22
+   },
+   "example": {
+    "at": "monsters[54].mextra.epri.hostile_time",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~priest.c~wizloadlua-minetn6-shrine-priest",
+    "recordings~priest.c~wizloadlua-sanctum-high-priest",
+    "recordings~synthetic~pilots-b14-v1-p1-00047"
+   ]
+  },
+  {
+   "path": "monsters.mextra.epri.intone_time",
+   "kinds": {
+    "js-undefined": 195
+   },
+   "boundaries": 87,
+   "sessions": 3,
+   "first": {
+    "session": "recordings~priest.c~wizloadlua-minetn6-shrine-priest",
+    "segment": 0,
+    "step": 22
+   },
+   "example": {
+    "at": "monsters[54].mextra.epri.intone_time",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~priest.c~wizloadlua-minetn6-shrine-priest",
+    "recordings~priest.c~wizloadlua-sanctum-high-priest",
+    "recordings~synthetic~pilots-b14-v1-p1-00047"
+   ]
+  },
+  {
+   "path": "monsters.mextra.epri.peaceful_time",
+   "kinds": {
+    "js-undefined": 195
+   },
+   "boundaries": 87,
+   "sessions": 3,
+   "first": {
+    "session": "recordings~priest.c~wizloadlua-minetn6-shrine-priest",
+    "segment": 0,
+    "step": 22
+   },
+   "example": {
+    "at": "monsters[54].mextra.epri.peaceful_time",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~priest.c~wizloadlua-minetn6-shrine-priest",
+    "recordings~priest.c~wizloadlua-sanctum-high-priest",
+    "recordings~synthetic~pilots-b14-v1-p1-00047"
+   ]
+  },
+  {
+   "path": "engr[].engr_txt[]",
+   "kinds": {
+    "value": 60
+   },
+   "boundaries": 60,
+   "sessions": 1,
+   "first": {
+    "session": "recordings~synthetic~item-knowledge-h3-00090",
+    "segment": 0,
+    "step": 533
+   },
+   "example": {
+    "at": "engr[0].engr_txt[1]",
+    "c": "\" ncy say ?nat the |et|?ck ?ods gener?? y welcome your s?crifi?es.\"",
+    "js": "\"ncy say ?nat the |et|?ck ?ods gener?? y welcome your s?crifi?es.\""
+   },
+   "someSessions": [
+    "recordings~synthetic~item-knowledge-h3-00090"
+   ]
+  },
+  {
+   "path": "context.engraving.nextc",
+   "kinds": {
+    "value": 28
+   },
+   "boundaries": 28,
+   "sessions": 2,
+   "first": {
+    "session": "recordings~synthetic~coverage-directed-early-g00550",
+    "segment": 1,
+    "step": 2
+   },
+   "example": {
+    "at": "context.engraving.nextc",
+    "c": "null",
+    "js": "1"
+   },
+   "someSessions": [
+    "recordings~synthetic~coverage-directed-early-g00550",
+    "recordings~synthetic~coverage-directed-late-game-g20-01321"
+   ]
+  },
+  {
+   "path": "context.engraving.stylus",
+   "kinds": {
+    "value": 15
+   },
+   "boundaries": 15,
+   "sessions": 1,
+   "first": {
+    "session": "recordings~synthetic~coverage-directed-early-g00550",
+    "segment": 1,
+    "step": 2
+   },
+   "example": {
+    "at": "context.engraving.stylus",
+    "c": "\"obj:dangling\"",
+    "js": "\"obj:41\""
+   },
+   "someSessions": [
+    "recordings~synthetic~coverage-directed-early-g00550"
+   ]
+  },
+  {
+   "path": "monsters.mextra.mcorpsenm",
+   "kinds": {
+    "value": 15
+   },
+   "boundaries": 15,
+   "sessions": 2,
+   "first": {
+    "session": "recordings~pray.c~offer-worn-amulet-astral-high-altar",
+    "segment": 0,
+    "step": 1
+   },
+   "example": {
+    "at": "monsters[23].mextra.mcorpsenm",
+    "c": "59",
+    "js": "-1"
+   },
+   "someSessions": [
+    "recordings~pray.c~offer-worn-amulet-astral-high-altar",
+    "recordings~synthetic~coverage-directed-late-game-g20-00524"
+   ]
+  },
+  {
+   "path": "rooms.nsubroom",
+   "kinds": {
+    "value": 12
+   },
+   "boundaries": 12,
+   "sessions": 3,
+   "first": {
+    "session": "recordings~bones.c~bones-artifact-recorded-on-restore",
+    "segment": 1,
+    "step": 6
+   },
+   "example": {
+    "at": "rooms.nsubroom",
+    "c": "1",
+    "js": "0"
+   },
+   "someSessions": [
+    "recordings~bones.c~bones-artifact-recorded-on-restore",
+    "recordings~bones.c~bones-destinations-relative-to-level",
+    "recordings~bones.c~bones-file-named-by-special-level"
+   ]
+  },
+  {
+   "path": "rooms.subrooms[]",
+   "kinds": {
+    "js-missing": 12
+   },
+   "boundaries": 12,
+   "sessions": 3,
+   "first": {
+    "session": "recordings~bones.c~bones-artifact-recorded-on-restore",
+    "segment": 1,
+    "step": 6
+   },
+   "example": {
+    "at": "rooms.subrooms[0]",
+    "c": "{\"lx\":39,\"hx\":41,\"ly\":10,\"hy\":12,\"rtype\":9,\"orig_rtype\":9,\"rlit\":1,\"needfill\":1,\"needjoining\":1,\"doorct\":1,\"fdoor\":0,\"nsubrooms\":0,\"irregular\":0,\"roomnoidx\":41,...",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~bones.c~bones-artifact-recorded-on-restore",
+    "recordings~bones.c~bones-destinations-relative-to-level",
+    "recordings~bones.c~bones-file-named-by-special-level"
+   ]
+  },
+  {
+   "path": "monsters.mextra.eshk.surcharge",
+   "kinds": {
+    "value": 7
+   },
+   "boundaries": 7,
+   "sessions": 3,
+   "first": {
+    "session": "recordings~makemon.c~clone_mon-shopkeeper-gremlin-multiplies-in-water",
+    "segment": 0,
+    "step": 108
+   },
+   "example": {
+    "at": "monsters[70].mextra.eshk.surcharge",
+    "c": "1",
+    "js": "false"
+   },
+   "someSessions": [
+    "recordings~makemon.c~clone_mon-shopkeeper-gremlin-multiplies-in-water",
+    "recordings~synthetic~coverage-directed-traps-shops-g18-01390",
+    "recordings~synthetic~rare-commands-g00754"
+   ]
+  },
+  {
+   "path": "misc.killer.format",
+   "kinds": {
+    "js-undefined": 6
+   },
+   "boundaries": 6,
+   "sessions": 1,
+   "first": {
+    "session": "recordings~mon.c~a110-hero-engulf-gas-spore",
+    "segment": 0,
+    "step": 108
+   },
+   "example": {
+    "at": "misc.killer.format",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~mon.c~a110-hero-engulf-gas-spore"
+   ]
+  },
+  {
+   "path": "progress.killers[].format",
+   "kinds": {
+    "js-undefined": 6
+   },
+   "boundaries": 6,
+   "sessions": 1,
+   "first": {
+    "session": "recordings~mon.c~a110-hero-engulf-gas-spore",
+    "segment": 0,
+    "step": 108
+   },
+   "example": {
+    "at": "progress.killers[0].format",
+    "c": "0",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~mon.c~a110-hero-engulf-gas-spore"
+   ]
+  },
+  {
+   "path": "monsters.mextra.eshk.debit",
+   "kinds": {
+    "value": 5
+   },
+   "boundaries": 5,
+   "sessions": 1,
+   "first": {
+    "session": "recordings~shk.c~boh-explosion-scatters-gold-in-shop",
+    "segment": 0,
+    "step": 139
+   },
+   "example": {
+    "at": "monsters[171].mextra.eshk.debit",
+    "c": "26",
+    "js": "0"
+   },
+   "someSessions": [
+    "recordings~shk.c~boh-explosion-scatters-gold-in-shop"
+   ]
+  },
+  {
+   "path": "monsters.mextra.eshk.loan",
+   "kinds": {
+    "value": 5
+   },
+   "boundaries": 5,
+   "sessions": 1,
+   "first": {
+    "session": "recordings~shk.c~boh-explosion-scatters-gold-in-shop",
+    "segment": 0,
+    "step": 139
+   },
+   "example": {
+    "at": "monsters[171].mextra.eshk.loan",
+    "c": "26",
+    "js": "0"
+   },
+   "someSessions": [
+    "recordings~shk.c~boh-explosion-scatters-gold-in-shop"
+   ]
+  },
+  {
+   "path": "dungeon.level_info",
+   "kinds": {
+    "js-undefined": 2
+   },
+   "boundaries": 2,
+   "sessions": 1,
+   "first": {
+    "session": "recordings~do.c~checkpoint-off-msghistory-610927",
+    "segment": 0,
+    "step": 0
+   },
+   "example": {
+    "at": "dungeon.level_info",
+    "c": "[{\"flags\":0},{\"flags\":0},{\"flags\":0},{\"flags\":0},{\"flags\":0},{\"flags\":0},{\"flags\":0},{\"flags\":0},{\"flags\":0},{\"flags\":0},{\"flags\":0},{\"flags\":0},{\"flags\":0},{\"f...",
+    "js": "undefined"
+   },
+   "someSessions": [
+    "recordings~do.c~checkpoint-off-msghistory-610927"
+   ]
+  },
+  {
+   "path": "monsters.mundetected",
+   "kinds": {
+    "value": 2
+   },
+   "boundaries": 2,
+   "sessions": 1,
+   "first": {
+    "session": "recordings~bones.c~bones-destinations-relative-to-level",
+    "segment": 1,
+    "step": 23
+   },
+   "example": {
+    "at": "monsters[151].mundetected",
+    "c": "0",
+    "js": "1"
+   },
+   "someSessions": [
+    "recordings~bones.c~bones-destinations-relative-to-level"
+   ]
+  }
+ ],
+ "note": "all 5,235 recordings under recordings/ at 7a5fb17a (cloud job cstate-final-2): the port against the C oracle at every command boundary while the port still plays the recording"
+}
