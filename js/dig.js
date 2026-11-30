@@ -887,7 +887,8 @@ export async function dig(state = game, rawEnv = {}) {
         }
         if (IS_DOOR(location.typ, state) && (location.flags & D_TRAPPED)) {
             location.flags = D_NODOOR;
-            await b_trapped('door', NO_PART, state, { ...rawEnv, random, message });
+            await b_trapped('door', NO_PART, state, { ...rawEnv, random, message,
+                door: { x, y, command: 'dig' } });
             recalc_block_point(x, y, state);
             await newsym_async(x, y);
         }

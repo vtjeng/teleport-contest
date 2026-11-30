@@ -153,7 +153,7 @@ import {
     strstri,
     upstart,
     upwords,
-    push_front, lcase, atoi, strcmpi,
+    push_front, lcase, atoi,
 } from './hacklib.js';
 import { game } from './gstate.js';
 import {
@@ -3517,12 +3517,12 @@ export function create_particular_parse(str, state = game) {
     }
     // phase2/extensions/API.md, "Never random, never genocided, no bones":
     // wizard mode's ^G makes a module monster by its name, which
-    // name_to_monplus(), stopping at NUMMONS like C's, never finds.
-    if (d.which === NON_PM) {
-        const index = state.mons.findIndex((ptr) => ptr?.mod_id
-            && !strcmpi(ptr.pmnames[NEUTRAL], bufp));
-        if (index > 0) d.which = index;
-    }
+    // name_to_monplus(), stopping at NUMMONS like C's, never finds. The
+    // same lookup run on through the module types reads it as it reads a
+    // native name ("a grue", "2 grues"). The gender stays the native
+    // lookup's, so makemon() still draws a module monster's sex.
+    if (d.which === NON_PM)
+        d.which = name_to_monplus(bufp, { state, modules: true }).mnum;
     if (ismnum(d.which)) return d;
 
     const mndxRef = { value: d.which };

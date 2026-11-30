@@ -196,6 +196,7 @@ import {
     Hallucination,
 } from './youprop.js';
 import { sync_impossible } from './source_steps.js';
+import { extension_stash_kept } from './extension_api.js';
 
 export { christen_monst } from './do_name.js';
 // Re-export for existing dog-related callers. The source implementations live
@@ -1511,7 +1512,9 @@ export async function discard_migrations(state = game, rawEnv = {}) {
     let object = state.gm.migrating_objs;
     while (object) {
         const next = object.nobj;
-        const keep = isEndgameDestination({ dnum: object.ox, dlevel: object.oy });
+        // API.md, `level.stashState`: an end-of-game stash is kept too.
+        const keep = isEndgameDestination({ dnum: object.ox, dlevel: object.oy })
+            || extension_stash_kept(object, state);
         if (keep) {
             previousObject = object;
         } else {

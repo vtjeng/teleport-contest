@@ -362,6 +362,7 @@ import {
 import { dungeon_at } from './dungeon_table.js';
 import { finish_steps, sync_impossible } from './source_steps.js';
 import { branch_text_name } from './extensions.js';
+import { door_line } from './extension_api.js';
 
 // C ref: trap.c sokoban_guilt() (7036-7055). Sokoban is the current-level
 // flag. Conduct and luck remain the separate player values initialized by
@@ -3525,6 +3526,10 @@ export async function activate_statue_trap(
 }
 
 // C ref: trap.c b_trapped() (6694-6709), shared by trapped doors and tins.
+// `env.door` ({ x, y, command }) names the door of a hooked site: API.md,
+// `door_message`, asks its KABOOM line of the hook (action "trapped") when
+// the hero opens, unlocks, kicks or digs through it. #untrap, the Bell of
+// Opening and a rock-eater's chewing are not hooked and pass none.
 export async function b_trapped(item, bodypart, state = game, env = {}) {
     const random = env.random ?? coreRandom;
     const message = env.message ?? ttyPline;
@@ -3534,7 +3539,9 @@ export async function b_trapped(item, bodypart, state = game, env = {}) {
 
     // Soundeffect(se_kaboom, 80) is a sound-backend macro; it has no
     // screen, state, or RNG effect in the reference recorder.
-    await message(`KABOOM!!  ${The(item, state)} was booby-trapped!`, state);
+    const line = `KABOOM!!  ${The(item, state)} was booby-trapped!`;
+    await message(env.door ? await door_line(env.door.x, env.door.y, 'trapped',
+        env.door.command, line, state) : line, state);
     await wake_nearby(false, { ...env, state, random, message });
     await losehp(Maybe_Half_Phys(dmg, state.u), 'explosion', KILLED_BY_AN,
         state, { ...env, message });

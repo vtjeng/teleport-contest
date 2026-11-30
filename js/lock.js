@@ -623,7 +623,8 @@ async function picklock(state = game) {
     `You succeed in ${lock_action(state)}.`);
     if (xlock.door) {
         if (doorMask(xlock.door) & D_TRAPPED) {
-            await b_trapped('door', FINGER, state);
+            await b_trapped('door', FINGER, state,
+                { door: { x: u.ux + u.dx, y: u.uy + u.dy, command: 'lock' } });
             setDoorMask(xlock.door, D_NODOOR);
             unblock_point(u.ux + u.dx, u.uy + u.dy, state);
             if (in_rooms(u.ux + u.dx, u.uy + u.dy, SHOPBASE, state).length)
@@ -1251,7 +1252,8 @@ export async function doopen_indir(x, y, state = game, env = {}) {
         await message(messageAt(await door_line(cc.x, cc.y, 'opened', 'open',
             'The door opens.', state), cc.x, cc.y, state), state);
         if (doorMask(door) & D_TRAPPED) {
-            await b_trapped('door', FINGER, state, { ...env, random, message });
+            await b_trapped('door', FINGER, state, { ...env, random, message,
+                door: { x: cc.x, y: cc.y, command: 'open' } });
             setDoorMask(door, D_NODOOR);
             if (in_rooms(cc.x, cc.y, SHOPBASE, state).length)
                 add_damage(cc.x, cc.y, SHOP_DOOR_COST, state);

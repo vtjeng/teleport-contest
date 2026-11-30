@@ -91,8 +91,18 @@ function split_reason(state, moves) {
         const own = moveAt(trap.tx, trap.ty);
         if (trap_endpoints(trap).some(({ x, y }) => moveAt(x, y) !== own)) return 'split_trap';
     }
+    // A long worm is split when its placed segments (worm.c wtails through
+    // wheads, the head's hidden one included) would not all move together.
+    for (const segments of placed_worms(state)) {
+        const own = moveAt(segments[0].x, segments[0].y);
+        if (segments.some(({ x, y }) => moveAt(x, y) !== own)) return 'split_worm';
+    }
     return null;
 }
+
+// Each long worm's segments on the map (a segment off it has x 0).
+const placed_worms = (state) => (state.level.worms ?? []).filter(Boolean)
+    .map(({ segments }) => segments.filter(({ x }) => x)).filter((segments) => segments.length);
 
 // A trap's map endpoints: launch (C's launch, and teledest, which trap.h
 // aliases to it; js/trap.js makes trap.teledest the same object, but a copy
@@ -156,8 +166,11 @@ function commit(state, moves) {
         const squares = [];
         for (let x = from.x; x < from.x + from.width; x++)
             for (let y = from.y; y < from.y + from.height; y++)
+                // A long worm's tail squares hold the worm too; only its
+                // own square (mx, my) moves its position.
                 squares.push({ x, y, loc: level.locations[x][y], objects: level.objects[x][y],
-                    monster: level.monsters[x][y],
+                    monster: level.monsters[x][y], own: level.monsters[x][y]?.mx === x
+                        && level.monsters[x][y]?.my === y,
                     description: level.mapDescriptions?.[`${x},${y}`] });
         return squares;
     });
@@ -168,7 +181,7 @@ function commit(state, moves) {
             level.objects[x][y] = square.objects;
             for (let obj = square.objects; obj; obj = obj.nexthere) [obj.ox, obj.oy] = [x, y];
             level.monsters[x][y] = square.monster;
-            if (square.monster) [square.monster.mx, square.monster.my] = [x, y];
+            if (square.own) [square.monster.mx, square.monster.my] = [x, y];
         }
     });
     if (level.mapDescriptions) {
@@ -193,6 +206,11 @@ function commit(state, moves) {
             const to = shift(p.x, p.y);
             if (to) [p.x, p.y] = to;
         }
+    }
+    // A worm's segments ride with the squares that hold it.
+    for (const segments of placed_worms(state)) for (const p of segments) {
+        const to = shift(p.x, p.y);
+        if (to) [p.x, p.y] = to;
     }
     for (let engr = state.head_engr; engr; engr = engr.nxt_engr) {
         const at = shift(engr.engr_x, engr.engr_y);

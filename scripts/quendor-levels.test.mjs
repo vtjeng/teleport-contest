@@ -11,8 +11,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { DOOR, ROOM, SDOOR } from '../js/const.js';
+import { DOOR, D_TRAPPED, ROOM, SDOOR } from '../js/const.js';
 import { corpse_to_glyph, objnum_to_glyph, statue_to_glyph } from '../js/display.js';
+import { stairway_find_dir } from '../js/stairs.js';
 import { QuendorGame } from './quendor-play.mjs';
 
 // A game on `level`, with `body` run on it; the game must end with no
@@ -450,6 +451,40 @@ test('maze: stepping on a center control slides the rooms, their rooms and the h
     assert.equal(g.game.level.at(now.x + 2, now.y + 1).roomno - 3, mazeRooms(g).indexOf(before));
 }));
 
+// API.md, permuteRectangles moves monsters with their squares: a long
+// worm's segments (worm.c's wtails..wheads, the head's hidden one included)
+// ride with it, and a worm whose segments would not all move together
+// refuses the slide (split_worm).
+test('maze: a long worm in a sliding room rides it whole', () => play('twisty-maze', async (g) => {
+    const [, start] = Object.entries(g.state.maze_room_positions)[0];
+    await g.place(start.x + 4, start.y + 3);
+    // Wizard ^G puts the worm and its random tail beside the hero, inside
+    // the room.
+    await g.keys('\x07long worm\r');
+    await g.settle();
+    let worm = null;
+    for (let m = g.game.level.monlist; m; m = m.nmon) if (m.wormno) worm = m;
+    const placed = () => g.game.level.worms[worm.wormno].segments.filter((s) => s.x);
+    assert.ok(placed().length > 1, 'the worm has a tail');
+    await g.keys('k');
+    for (let i = 0; i < 6 && /--More--/.test(g.top); i++) await g.keys('\r');
+    await g.settle();
+    assert.equal(g.state.maze.shuffles, 1);
+    // Every segment is where the map holds the worm, the head's on its square.
+    for (const { x, y } of placed()) assert.equal(g.game.level.monsters[x][y], worm, `segment ${x},${y}`);
+    assert.deepEqual([placed().at(-1).x, placed().at(-1).y], [worm.mx, worm.my]);
+    // Swapping one tail square with the hero's alone would split it. The
+    // room around them would refuse first (split_room), so the level's
+    // rooms are hidden from the check for this call.
+    const api = g.game.extensionRuntime.installed[0].api;
+    const [tail] = placed(), nroom = g.game.level.nroom;
+    g.game.level.nroom = 0;
+    const result = await api.map.permuteRectangles([{ x: tail.x, y: tail.y, width: 1, height: 1 },
+        { x: g.hero.x, y: g.hero.y, width: 1, height: 1 }], [2, 1]);
+    g.game.level.nroom = nroom;
+    assert.deepEqual(result, { ok: false, reason: 'split_worm' });
+}));
+
 test('maze: the terminal pad leads to the troll room, its chute to the quarry', () => play('twisty-maze', async (g) => {
     const { terminal } = g.state.maze;
     const room = g.state.maze_room_positions[terminal.room];
@@ -517,6 +552,21 @@ test('white house: the ajar window opens with its own words', () => play('white-
     assert.deepEqual(g.game.level.mapDescriptions['52,10'], { text: 'an open window' });
 }));
 
+// API.md, door_message: a booby-trapped door's KABOOM line (trap.c
+// b_trapped(), action "trapped") is asked of the hook when the hero opens,
+// kicks, unlocks or digs through the door. The window is made trapped here;
+// onDoorMessage then calls it a window.
+test('white house: a booby-trapped ajar window explodes in its own words', () => play('white-house', async (g) => {
+    g.state.thief_stage = 'absent';
+    g.game.level.at(52, 10).flags |= D_TRAPPED;
+    for (let i = 0; i < 10 && !g.state.window_hero_opened; i++) {
+        await g.place(53, 10);
+        await g.keys('oh');
+        await g.settle();
+    }
+    assert.match(g.messages(), /KABOOM!! {2}The window was booby-trapped!/);
+}));
+
 // API.md, door_message: a ray's door line (zap.c zap_over_floor) is
 // asked of the hook, and white_house.mjs onDoorMessage rewords it.
 test('white house: a fire ray burns the ajar window in its own words', () => play('white-house', async (g) => {
@@ -549,6 +599,67 @@ test('white house: the trophy case\'s contents are disclosed at the end', () => 
         await g.keys(/Dump core/.test(g.screenText()) ? 'n' : /\[ynq\]/.test(g.screenText()) ? 'y' : '\r');
     }
     assert.match(seen, /Contents of the trophy case:[\s\S]*an uncursed leaflet/);
+}));
+
+// API.md, `level.stashState`: on ESCAPED and ASCENDED the stash's real gems
+// and amulets count as end.c get_valuables() counts the pack's, and its
+// artifacts as artifact_score() counts them, in the score and the final list.
+test('white house: an escape scores the trophy case\'s gems, amulets and artifacts', () => play('white-house', async (g) => {
+    g.state.thief_stage = 'absent';
+    // Two rubies (3500 each) and an amulet of strangulation (150).
+    await g.keys('\x172 rubies\r');
+    await g.settle();
+    await g.keys('\x17amulet of strangulation\r');
+    await g.settle();
+    await g.place(36, 13);
+    // #loot, i (put in), a (all types), then the rubies and the amulet.
+    await g.keys('#loot\ria\ref\r');
+    await g.settle();
+    // ^V to the Dungeons of Doom's first level, onto its up stairs.
+    await g.keys('\x16?\na');
+    await g.settle();
+    const up = stairway_find_dir(true, g.game);
+    await g.place(up.sx, up.sy);
+    await g.keys('<');
+    let seen = '';
+    for (let i = 0; i < 40 && !g.ended; i++) {
+        seen += `${g.screenText()}\n`;
+        await g.keys(/Dump core/.test(g.screenText()) ? 'n' : /\[yn/.test(g.screenText()) ? 'y' : '\r');
+    }
+    // 200 points without the stash; with it, 7150 for the gems and the
+    // amulet and 5000 for the case's Orcrist (artifact_score: 5/2 of its
+    // 2000 zorkmids), listed after the pack's artifacts.
+    assert.match(seen, /You escaped from the dungeon with 12350 points,/);
+    assert.match(seen, /Orcrist \(worth 2000 zorkmids and 5000 points\)/);
+    assert.match(seen, / {7}2 rubies \(worth 7000 zorkmids\),/);
+    assert.match(seen, / {7}1 amulet of strangulation \(worth 150 zorkmids\),/);
+}));
+
+// API.md, `level.stashState`, "Endgame retention (do.c cant_go_back)":
+// entering the endgame keeps the stash, on migrating_objs, so the end of
+// the game still discloses it.
+test('white house: the trophy case\'s contents outlast a trip to the Planes', () => play('white-house', async (g) => {
+    g.state.thief_stage = 'absent';
+    await g.keys('\x17ruby\r');
+    await g.settle();
+    await g.place(36, 13);
+    // #loot, i (put in), a (all types), then the ruby (item e).
+    await g.keys('#loot\ria\re\r');
+    await g.settle();
+    // ^V's menu, its third page, the Plane of Earth.
+    await g.keys('\x16?\n>>');
+    const earth = g.screenText().match(/([a-zA-Z]) - {3}earth/)[1];
+    await g.keys(earth);
+    for (let i = 0; i < 10 && /--More--|For what do you wish/.test(g.top); i++)
+        await g.keys(/For what do you wish/.test(g.top) ? '\x1b' : '\r');
+    assert.equal(g.game.u.uz.dnum, g.game.astral_level.dnum, 'on the Planes');
+    await g.keys('#quit\ry');
+    let seen = '';
+    for (let i = 0; i < 25 && !g.ended; i++) {
+        seen += `${g.screenText()}\n`;
+        await g.keys(/Dump core/.test(g.screenText()) ? 'n' : /\[ynq\]/.test(g.screenText()) ? 'y' : '\r');
+    }
+    assert.match(seen, /Contents of the trophy case:[\s\S]*an uncursed ruby/);
 }));
 
 test('white house: the mailbox is a fixture', () => play('white-house', async (g) => {
@@ -688,10 +799,96 @@ test('wizard ^G makes a module monster by its name', () => play('quarry', async 
     assert.ok(grue);
 }));
 
+// mondata.c name_to_monplus() reads a native name after "a ", "an " or
+// "the ", and with a plural "s" or a trailing word, keeping the longest
+// match; ^G's prompt reads a module name the same way.
+test('wizard ^G reads a module monster name with an article or a plural', () => play('quarry', async (g) => {
+    const grues = () => {
+        let n = 0;
+        for (let m = g.game.level.monlist; m; m = m.nmon) if (m.data.mod_id === 'quendor:grue') n++;
+        return n;
+    };
+    await g.keys('\x07a grue\r');
+    await g.settle();
+    assert.match(g.messages(), /A grue appears next to you\./);
+    assert.equal(grues(), 1);
+    // A count of two with the plural: create_particular_parse()'s count,
+    // then name_to_monplus()'s "s" suffix.
+    await g.keys('\x072 grues\r');
+    await g.settle();
+    assert.equal(grues(), 3);
+}));
+
+// API.md, `content.artifacts`: a module artifact is never made by #name
+// (SPFX_NOGEN | SPFX_RESTR). artifact.c restrict_name() refuses the name
+// for its object type, and do_name.c do_oname() scuffs it instead.
+test('#name never makes the egg artifact of a wished jeweled egg', () => play('twisty-maze', async (g) => {
+    await g.keys('\x17jeweled egg\r');
+    await g.settle();
+    g.messages();
+    // #name, i (a particular object), e (the egg), then the artifact's name.
+    await g.keys('#name\rieThe Jewel-Encrusted Egg\r');
+    await g.settle();
+    assert.match(g.messages(), /While engraving, your hand slips\.[\s\S]*You engrave: "/);
+    let egg = null;
+    for (let o = g.game.invent; o; o = o.nobj) if (o.invlet === 'e') egg = o;
+    assert.equal(egg.oartifact, 0);
+}));
+
 test('a wish names a module object type by its name', () => play('quarry', async (g) => {
     await g.keys('\x17leaflet\r');
     await g.settle();
     assert.match(g.messages(), /e - a leaflet\./);
+}));
+
+// ── Bones (API.md, "Never random, never genocided, no bones") ──
+
+// No bones file is made from a level holding a module type
+// (can_make_bones()), so debug mode's "Save bones?" is not asked when the
+// hero dies on the Dungeons of Doom's third level with a leaflet dropped
+// on its floor; without it, it is.
+for (const carry of ['', 'leaflet']) {
+    test(`bones: a death on Dlvl 3 ${carry ? 'beside a dropped leaflet asks no' : 'asks'} "Save bones?"`, () => play(null, async (g) => {
+        await g.keys('\x163\r');
+        await g.settle();
+        if (carry) {
+            g.messages();
+            await g.keys(`\x17${carry}\r`);
+            await g.settle();
+            const item = g.messages().match(/^([a-zA-Z]) - /m)[1];
+            await g.keys(`d${item}`);
+            await g.settle();
+        }
+        g.messages();
+        await g.keys('\x17wand of death\r');
+        await g.settle();
+        const wand = g.messages().match(/^([a-zA-Z]) - .*wand/m)[1];
+        // Zapped at herself: "You irradiate yourself with pure energy!"
+        await g.keys(`z${wand}.`);
+        let seen = '';
+        for (let i = 0; i < 30 && !g.ended; i++) {
+            seen += `${g.top}\n`;
+            await g.keys(/Die\?/.test(g.top) ? 'y' : /\[yn/.test(g.top) ? 'n' : '\r');
+        }
+        if (carry) assert.doesNotMatch(seen, /Save bones\?/);
+        else assert.match(seen, /Save bones\?/);
+    }));
+}
+
+// ── Float support (API.md, `level.floatState`) ──
+
+// extension_water_support_at() is pure: it reads the level's floatState key.
+// A pair at the square supports it; anything else, a longer array included
+// ("non-pair"), does not.
+test('floatState: only an [x, y] pair supports its square', () => play('flood-dam-3', async (g) => {
+    const { extension_water_support_at } = await import('../js/extension_api.js');
+    g.state.dam_raft = [60, 10];
+    assert.equal(extension_water_support_at(60, 10, g.game), true);
+    assert.equal(extension_water_support_at(61, 10, g.game), false);
+    g.state.dam_raft = [60, 10, 0];
+    assert.equal(extension_water_support_at(60, 10, g.game), false);
+    g.state.dam_raft = null;
+    assert.equal(extension_water_support_at(60, 10, g.game), false);
 }));
 
 // ── The host's map record (js/extension_api.js getmap) ──

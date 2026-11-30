@@ -904,7 +904,7 @@ export async function kick_door(x, y, avrg_attrib, state = game) {
             await exercise(A_STR, false, state, coreRandom,
                 { encumberMessage: encumber_msg });
             maploc.flags = D_NODOOR;
-            await b_trapped('door', FOOT, state);
+            await b_trapped('door', FOOT, state, { door: { x, y, command: 'kick' } });
         } else if (acurr(state, A_STR) > 18 && !rn2(5) && !shopdoor) {
             await say('shattered', 'As you kick the door, it shatters to pieces!');
             await exercise(A_STR, true, state, coreRandom,
@@ -974,7 +974,7 @@ export async function kick_nondoor(x, y, avrg_attrib, state = game) {
             await exercise(A_DEX, true, state, random);
             if (mask & D_TRAPPED) {
                 maploc.flags = D_NODOOR;
-                await b_trapped('door', FOOT, state);
+                await b_trapped('door', FOOT, state, { door: { x, y, command: 'kick' } });
             } else if (mask !== D_NODOOR && !(mask & D_LOCKED)) {
                 maploc.flags = D_ISOPEN;
             }

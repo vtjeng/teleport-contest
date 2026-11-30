@@ -62,6 +62,7 @@ import {
 } from './display.js';
 import { lcase } from './hacklib.js';
 import { obj_extract_self } from './invent.js';
+import { obj_stop_timers } from './timeout.js';
 import { place_object } from './mkobj.js';
 import { levltyp_to_name } from './cmd.js';
 import { t_at } from './trap.js';
@@ -76,6 +77,7 @@ import {
     ACH_SOKO_PRIZE, GP_AVOID_MONPOS, LR_UPTELE, MIGR_EXACT_XY, MIGR_NOBREAK, MIGR_RANDOM,
     MM_ANGRY, MM_NOMSG, NO_MINVENT, OBJ_CONTAINED, OBJ_INVENT, ONAME_KNOW_ARTI, ONAME_LEVEL_DEF,
     SVALL, TEMP_LIT, UTOTYPE_NONE, W_NONDIGGABLE, W_NONPASSWALL, W_QUIVER, W_SWAPWEP, W_WEP,
+    OBJ_BURIED, OBJ_MIGRATING, TIMER_OBJECT,
 } from './const.js';
 import { BAG_OF_TRICKS } from './objects.js';
 import { The, aobjnam } from './objnam.js';
@@ -84,7 +86,9 @@ import {
     add_to_container, freeinv, hold_another_object, obfree, sobj_at,
     update_inventory, useup, useupf,
 } from './invent.js';
-import { add_to_migration, bless, curse, isContainer, mksobj, uncurse, weight } from './mkobj.js';
+import {
+    add_to_migration, bless, curse, extract_nexthere, extract_nobj, isContainer, mksobj, uncurse, weight,
+} from './mkobj.js';
 import { christen_monst, oname } from './do_name.js';
 import { createSpecialLevelApi, create_des_coder, sp_lev_frame } from './sp_lev.js';
 import { displayTtyMenuTextWindow } from './tty_menu.js';
@@ -229,6 +233,52 @@ export function extension_stashes(state = game) {
     }
     return stashes;
 }
+
+// API.md, `level.stashState`, "Endgame retention (do.c cant_go_back)":
+// entering the endgame, before the other levels and the migrations are
+// discarded, each stash on the departing level or a saved one leaves its
+// level for migrating_objs, bound for its own branch level (MIGR_RANDOM,
+// with that level as its origin too). Every timer on it and in it stops.
+// discard_migrations() keeps it (extension_stash_kept), so the end of the
+// game still finds it; no endgame level is its destination, so it never
+// lands on one.
+export function extension_retain_stashes(state = game) {
+    const branch = extension_runtime(state)?.branch;
+    const moduleState = branch && state.extensions.moduleState[branch.module.id];
+    for (const box of extension_stashes(state)) {
+        if (box.where === OBJ_MIGRATING) continue;
+        const nested = [];
+        const walk = (obj) => { for (; obj; obj = obj.nobj) { nested.push(obj); walk(obj.cobj); } };
+        nested.push(box);
+        walk(box.cobj);
+        const holds = (level) => [level.objlist, level.buriedobjlist]
+            .some((list) => { for (let o = list; o; o = o.nobj) if (o === box) return true; return false; });
+        const saved = holds(state.level) ? null
+            : Object.values(state._savedLevels ?? {}).find(({ level }) => holds(level));
+        // A saved level's timers are kept with it; the live ones are global.
+        if (saved) saved.timers = saved.timers.filter((t) => t.kind !== TIMER_OBJECT || !nested.includes(t.arg));
+        else for (const obj of nested) obj_stop_timers(obj, state);
+        for (const obj of nested) obj.timed = 0;
+        // obj_extract_self() works on the current level; a saved level's
+        // floor pile and chains are unlinked as remove_object() does.
+        const level = saved?.level;
+        if (!level) obj_extract_self(box, { state });
+        else if (box.where === OBJ_BURIED) level.buriedobjlist = extract_nobj(box, level.buriedobjlist);
+        else {
+            level.objects[box.ox][box.oy] = extract_nexthere(box, level.objects[box.ox][box.oy]);
+            level.objlist = extract_nobj(box, level.objlist);
+        }
+        add_to_migration(box, state);
+        const { id } = branch.namespace.definition.levels
+            .find(({ stashState }) => stashState && moduleState[stashState] === box.o_id);
+        const dest = branch_level(state, id);
+        [box.ox, box.oy, box.omigr_from_dnum, box.omigr_from_dlevel] = [dest.dnum, dest.dlevel, dest.dnum, dest.dlevel];
+        box.owornmask = MIGR_RANDOM;
+    }
+}
+
+// Whether discard_migrations() keeps migrating `obj`: an end-of-game stash.
+export const extension_stash_kept = (obj, state = game) => extension_stashes(state).includes(obj);
 
 // API.md, `api.createObject`'s `artifact` and `api.consume`: an artifact
 // its module keeps (one api.consume used up) still exists, with no origin.
@@ -912,13 +962,15 @@ function level_by_name(state, name) {
 }
 
 // API.md, `level.floatState`: whether the current level's float square,
-// [x, y] in its module's state, is (x, y).
+// [x, y] in its module's state, is (x, y). Only a pair supports: "Any other
+// value (null, undefined, non-pair) provides no support." (x, y) is a map
+// square, so a pair equal to it is in range.
 export function extension_water_support_at(x, y, state = game) {
     const runtime = extension_runtime(state);
     const id = runtime?.branch && extension_level_id(state.u.uz, state);
     const key = id && runtime.branch.namespace.definition.levels.find((l) => l.id === id)?.floatState;
     const at = key && state.extensions.moduleState[runtime.branch.module.id]?.[key];
-    return Array.isArray(at) && at[0] === x && at[1] === y;
+    return Array.isArray(at) && at.length === 2 && at[0] === x && at[1] === y;
 }
 
 // A hero landing square API.md's teleport and transfer accept: open

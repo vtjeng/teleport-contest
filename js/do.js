@@ -9,7 +9,7 @@
 import {
     clear_extension_reflections, extension_hook, extension_level_id, has_extension_listeners,
 } from './extensions.js';
-import { extension_transfer_landing } from './extension_api.js';
+import { extension_retain_stashes, extension_transfer_landing } from './extension_api.js';
 import {
     ALL_FINISHED,
     ALL_TYPES,
@@ -2746,6 +2746,9 @@ export async function goto_level(
     // snapshots and map-overview rows for discarded levels are removed.
     const cant_go_back = (newdungeon && In_endgame(newlevel, state))
         || leaving_tutorial;
+    // API.md, `level.stashState`: the end-of-game stashes outlast the
+    // endgame's discard (not the tutorial's), before this level is freed.
+    if (cant_go_back && !leaving_tutorial) extension_retain_stashes(state);
     if (!cant_go_back) {
         update_mlstmv(state);
     } else {
