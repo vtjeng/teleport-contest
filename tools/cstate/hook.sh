@@ -59,6 +59,10 @@ fs.appendFileSync('rnd.c', '\nconst isaac64_ctx *cstate_rng(int);\n'
     + 'const isaac64_ctx *cstate_rng(int i) { return &rnglist[i].rng_state; }\n');
 edit('save.c', '    program_state.saving++; /* even if current mode is FREEING */\n',
     '    program_state.saving++; /* even if current mode is FREEING */ { extern void cstate_savelev(NHFILE *, xint8); cstate_savelev(nhfp, lev); }\n');
+// nhlua.c's nhcore_call_available[] and questpgr.c's questlua (statics).
+fs.appendFileSync('nhlua.c', '\nint cstate_nhcore_available(int);\n'
+    + 'int cstate_nhcore_available(int i) { return nhcore_call_available[i]; }\n');
+fs.appendFileSync('questpgr.c', '\nint cstate_questlua(void);\nint cstate_questlua(void) { return questlua != 0; }\n');
 const t = '../win/tty/termcap.c';
 edit(t, 'void\nnomux_capture_write_input_boundary(void)\n{\n    nomux_seq++;\n',
     'void cstate_input_boundary(int); int cstate_nomux_seq(void) { return nomux_seq; } void\nnomux_capture_write_input_boundary(void)\n{\n    nomux_seq++; cstate_input_boundary(nomux_seq);\n');

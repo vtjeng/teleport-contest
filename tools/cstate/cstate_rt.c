@@ -927,6 +927,68 @@ sec_history(void)
     cs_obj_end();
 }
 
+/* FIELDS 11.5 ScriptState: nhcore.lua's nh_lua_variables table (the
+ * callbacks live in its _CB_<event> entries), read with the Lua C API
+ * without running any Lua; the nhcore_call_available[] gates; whether the
+ * quest pager's interpreter is loaded. */
+int cstate_nhcore_available(int);
+int cstate_questlua(void);
+static void
+cs_lua_value(lua_State *L, int idx, int depth)
+{
+    int t = lua_type(L, idx);
+
+    if (t == LUA_TTABLE && depth < 4) {
+        cs_obj_begin();
+        lua_pushnil(L);
+        while (lua_next(L, idx < 0 ? idx - 1 : idx)) {
+            if (lua_type(L, -2) == LUA_TSTRING) {
+                cs_key(lua_tostring(L, -2));
+            } else {
+                char buf[32];
+
+                Sprintf(buf, "%lld", (long long) lua_tointeger(L, -2));
+                cs_key(buf);
+            }
+            cs_lua_value(L, -1, depth + 1);
+            lua_pop(L, 1);
+        }
+        cs_obj_end();
+    } else if (t == LUA_TBOOLEAN) {
+        cs_int(lua_toboolean(L, idx));
+    } else if (t == LUA_TNUMBER) {
+        cs_int((long long) lua_tointeger(L, idx));
+    } else if (t == LUA_TSTRING) {
+        cs_str(lua_tostring(L, idx));
+    } else {
+        cs_null();
+    }
+}
+static void
+sec_script(void)
+{
+    int i;
+
+    cs_obj_begin();
+    cs_key("nh_lua_variables");
+    if (gl.luacore) {
+        int top = lua_gettop(gl.luacore);
+
+        lua_getglobal(gl.luacore, "nh_lua_variables");
+        cs_lua_value(gl.luacore, -1, 0);
+        lua_settop(gl.luacore, top);
+    } else {
+        cs_null();
+    }
+    cs_key("nhcore_call_available");
+    cs_arr_begin();
+    for (i = 0; i < NUM_NHCORE_CALLS; i++)
+        cs_int(cstate_nhcore_available(i));
+    cs_arr_end();
+    cs_key("questlua"); cs_int(cstate_questlua());
+    cs_obj_end();
+}
+
 struct cs_section {
     const char *name;
     void (*fn)(void);
@@ -955,7 +1017,7 @@ static struct cs_section cs_sections[] = {
     { "mvitals", sec_mvitals, 0 }, { "objknow", sec_objknow, 0 },
     { "cmdctx", sec_cmdctx, 0 }, { "progress", sec_progress, 0 },
     { "extras", sec_extras, 0 }, { "rng", sec_rng, 0 },
-    { "history", sec_history, 0 },
+    { "history", sec_history, 0 }, { "script", sec_script, 0 },
 };
 
 /* The level the hero is leaving, dumped when goto_level() hands it to

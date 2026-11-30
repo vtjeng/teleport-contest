@@ -55,6 +55,17 @@ export function cSections(name, value) {
     if (name.startsWith('loc.')) return unrle(value);
     if (name === 'traps') return value.map((t) => ({ ...t, vl: liveVl(t.ttyp, t.vl) }));
     if (name === 'dungeon') return { ...value, level_info: withoutFileBit(value.level_info) };
+    // nhcore.lua nh_callback_rm() leaves a callback's table empty rather
+    // than removing it; an empty table registers nothing.
+    // Of nhcore_call_available[] the port keeps, and the export writes, only
+    // the two tutorial gates (NHCORE_ENTER_TUTORIAL 5, NHCORE_LEAVE_TUTORIAL
+    // 6); C also turns off a call whose nhcore.lua function is missing
+    // (nhlua.c:187), which no export reads.
+    if (name === 'script' && value.nh_lua_variables) {
+        return { ...value, nhcore_call_available: value.nhcore_call_available.slice(5, 7),
+            nh_lua_variables: Object.fromEntries(Object.entries(value.nh_lua_variables)
+                .filter(([, v]) => !(v && typeof v === 'object' && !Object.keys(v).length))) };
+    }
     return value;
 }
 
@@ -232,6 +243,17 @@ export function jsSections(game) {
         // message window; gt.toplines is state._ttyToplines and gp.prevmsg
         // state._ttyPreviousMessage.
         history: historyView(s),
+        // js/nhlua.js keeps the tutorial's two callbacks as
+        // state.tutorialCallbacks and the tutorial gates of
+        // nhcore_call_available[] (the others it treats as available).
+        script: {
+            nh_lua_variables: s.tutorialCallbacks ? {
+                _CB_cmd_before: s.tutorialCallbacks.cmd_before ? { tutorial_cmd_before: 1 } : {},
+                _CB_end_turn: s.tutorialCallbacks.end_turn ? { tutorial_turn: 1 } : {},
+            } : {},
+            nhcore_call_available: [5, 6].map((i) => s.gl?.nhcore_call_available?.[i] ?? true),
+            questlua: Boolean(s.questlua),
+        },
         // The ISAAC64 contexts as the oracle writes them (hex words).
         rng: { core: isaacView(s.coreCtx), display: isaacView(s.displayCtx) },
         progress: {
