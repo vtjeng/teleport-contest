@@ -822,13 +822,16 @@ function commandContext(w) {
             nutritionPerTurnCode: v.nmod, couldChoke: Boolean(v.canchoke),
             fullWarningGiven: Boolean(v.fullwarn), eating: Boolean(v.eating),
             resetAtTurnEnd: Boolean(v.doreset) },
-        // context.engraving.nextc points into text; the port holds its index.
+        // context.engraving.nextc points into text; the port holds the rest
+        // of text from there (js/engrave.js), so its index is the length
+        // engraved so far (FIELDS 12.1 nextCharacterIndex, an int).
         // A reference must name an entity of the record, and a bare finger
         // is C's &hands_obj, which is none (a restored game holds a copy of
         // it), so a stylus outside the record is written as null (FIELDS
         // 12.1, nullable `stylus`); the import reads a null stylus with text
         // left to engrave as the finger again.
-        engraving: { text: c.engraving.text, nextCharacterIndex: c.engraving.nextc ?? 0,
+        engraving: { text: c.engraving.text,
+            nextCharacterIndex: c.engraving.nextc == null ? 0 : c.engraving.text.length - c.engraving.nextc.length,
             stylus: w.owner.has(c.engraving.stylus) ? w.objectRef(c.engraving.stylus) : null, type: ENGRAVING_TYPE[c.engraving.type],
             position: xy(c.engraving.pos), actionCount: c.engraving.actionct },
         warningTarget: { objectTraits: traits(c.warntype.obj),
