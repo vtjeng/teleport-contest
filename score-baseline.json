@@ -11281,6 +11281,10 @@
       "screens": 4,
       "rng": 2382
     },
+    "pickup.c/autopickup-exception-refused-trap-step-discoveries.session.json": {
+      "screens": 28,
+      "rng": 2670
+    },
     "pickup.c/autopickup-floor-object.session.json": {
       "screens": 3,
       "rng": 2382

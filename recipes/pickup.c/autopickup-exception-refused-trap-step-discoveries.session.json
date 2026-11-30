@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "comment": "A refused step onto a known dart trap whose square holds a dart and an unseen skeleton key, with autopickup and AUTOPICKUP_EXCEPTION rules set, then the discoveries list (\\). pickup.c autopick() names the pile only after the hero arrives, so the refused move leaves the key unencountered and out of the list. Keys from the generated game tools/synthetic/generators/script-and-option-state.mjs --seed 2026120102 option-lists-035, cut at the trap prompt.",
+  "segments": [
+    {
+      "seed": 1732161030,
+      "datetime": "20101005191823",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/pickup.c/autopickup-exception-refused-trap-step-discoveries/.nethackrc",
+      "nethackrc": "OPTIONS=name:Fenna,role:Monk,race:human,gender:male,align:lawful\nOPTIONS=playmode:debug,!tutorial,!legacy,!tips,pettype:none,autopickup,pickup_types:$?!/=\"+\nMSGTYPE=stop \"There is .*here\"\nMSGTYPE=norep \"Unknown command.*\"\nOPTIONS=menucolors\nMENUCOLOR=\"cursed\"=red&bold\nAUTOPICKUP_EXCEPTION=\">.*rock\"\nAUTOPICKUP_EXCEPTION=\"<.*arrow\"\n",
+      "moves": " 5ski\u001b,jb5s5su\u001b5sbybl\u001b\\   \u001b"
+    }
+  ]
+}

@@ -1140,7 +1140,19 @@ function autopickTestObject(otmp, calc_costly, state, preflightOnly) {
         ...otmp,
         oextra: otmp.oextra ? { ...otmp.oextra } : otmp.oextra,
     };
-    return autopick_testobj(projected, calc_costly, state);
+    // doname() also runs observe_object(), which marks the type encountered
+    // (objects[].oc_encountered) and enters it in svd.disco[]. C names the
+    // pile only once the hero has arrived, so a move that stops first (a
+    // refused trap confirmation) must leave both as they were: name against
+    // copies of the type and the discoveries list.
+    const objects = [...state.objects];
+    objects[otmp.otyp] = { ...objects[otmp.otyp] };
+    const typeState = {
+        ...state,
+        objects,
+        svd: { ...state.svd, disco: [...state.svd.disco] },
+    };
+    return autopick_testobj(projected, calc_costly, typeState);
 }
 
 // C ref: pickup.c autopick() (975-1003). Return the count and menu items
