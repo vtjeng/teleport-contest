@@ -24,7 +24,7 @@ import { createSession } from '../../phase2-adapter.mjs';
 import { game } from '../../js/gstate.js';
 import { launchConfig, memoryStorage } from '../../scripts/phase2-replay.mjs';
 import { normalizeSession } from '../../frozen/session_loader.mjs';
-import { jsSections, cSections } from './js-state.mjs';
+import { jsSections, cSections, savedLevelState } from './js-state.mjs';
 import { compareValue } from './compare-value.mjs';
 import { ignored } from './ignore.mjs';
 
@@ -54,8 +54,12 @@ function readDump(file) {
     }
     const byStep = new Map();
     const current = {};
+    // savelev() lines: the level the hero left, keyed by the step of the
+    // next boundary (cstate_rt.c cstate_savelev()).
+    byStep.savelevs = [];
     for (const l of lines) {
         if (l.cstate) continue;
+        if (l.savelev !== undefined) { byStep.savelevs.push(l); continue; }
         Object.assign(current, l.sections);
         byStep.set(l.step, { ...current });
     }
@@ -76,6 +80,20 @@ function discoOrder(c, js, diffs) {
     const set = (a) => [...a].filter(Boolean).sort((x, y) => x - y).join(',');
     if (set(c) !== set(js)) return;
     for (const d of diffs) if (d.path === 'objknow.disco[]') d.path = 'objknow.disco[](order)';
+}
+
+// js/save.js save_level_relative_times() keeps a departed level's
+// stasis_until and its pets' edog droptime and hungrytime relative to the
+// move the hero left (as C's level file holds them); the oracle dumps them
+// absolute at savelev() entry, so they are made relative here.
+function relativeTimes(sections, omoves) {
+    const edog = (m) => {
+        const e = m?.mextra?.edog;
+        if (e) { e.droptime -= omoves; e.hungrytime -= omoves; }
+    };
+    if (sections.level?.flags) sections.level.flags.stasis_until -= omoves;
+    for (const m of sections.monsters ?? []) edog(m._);
+    for (const o of sections.objects ?? []) edog(o._.oextra?.omonst);
 }
 
 function note(where, diffs, boundaryKey) {
@@ -136,6 +154,17 @@ async function replay(file) {
                             compareValue(cv, js[sec], sec, diffs, js._ctx);
                         }
                         discoOrder(c.objknow?.disco, js.objknow?.disco, diffs);
+                        // Each level the hero has left since the last
+                        // boundary, against the port's saved copy of it.
+                        while (dump.savelevs.length && dump.savelevs[0].step <= k) {
+                            const left = dump.savelevs.shift();
+                            const saved = game._savedLevels?.[left.savelev];
+                            if (!saved) { diffs.push({ path: 'departed', at: `departed[${left.savelev}]`, kind: 'only-c', c: 'saved level', js: 'undefined' }); continue; }
+                            const dv = jsSections(savedLevelState(game, saved));
+                            relativeTimes(left.sections, saved.omoves);
+                            for (const sec of Object.keys(left.sections))
+                                compareValue(cSections(sec, left.sections[sec]), dv[sec], `departed.${sec}`, diffs, dv._ctx);
+                        }
                         const live = diffs.filter((d) => !ignored(d.path, d.c, d.js) && d.kind !== 'js-undefined');
                         if (live.length) info.differing++;
                         note({ session: name, segment: si, step: k }, diffs, `${name}:${si}:${k}`);

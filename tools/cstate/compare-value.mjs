@@ -55,7 +55,7 @@ function push(diffs, path, at, kind, c, js) {
 const REF = /^(mon|obj|trap):/;
 
 export function compareValue(c, js, path, diffs, ctx, at = path) {
-    if (path === 'monsters' || path === 'objects') return compareEntities(c, js, path, diffs, ctx);
+    if (/^(departed\.)?(monsters|objects)$/.test(path)) return compareEntities(c, js, path, diffs, ctx);
     if (js === undefined) {
         push(diffs, path, at, isDefault(c) ? 'js-undefined' : 'js-missing', c, js);
         return;
@@ -139,7 +139,7 @@ export function compareValue(c, js, path, diffs, ctx, at = path) {
 // Monsters and objects: match the two sides' entries by m_id / o_id, then
 // compare the chain each is on (_at), its place in it (_i) and its members.
 function compareEntities(c, js, path, diffs, ctx) {
-    const idOf = path === 'monsters' ? (e) => e._.m_id : (e) => e._.o_id;
+    const idOf = path.endsWith('monsters') ? (e) => e._.m_id : (e) => e._.o_id;
     const jsById = new Map(js.map((e) => [idOf(e), e]));
     const seen = new Set();
     for (const ce of c) {

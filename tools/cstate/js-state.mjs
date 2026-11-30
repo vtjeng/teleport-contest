@@ -244,3 +244,17 @@ export function jsSections(game) {
     sections._ctx = { youmonst: s.youmonst, liveMon, liveObj, roomIndex };
     return sections;
 }
+
+// A level the hero has left, as js/save.js savelev() keeps it in
+// game._savedLevels[ledger], dressed as a game state so jsSections() reads
+// it as it reads the current level: no hero inventory or migration chains,
+// and gs.subrooms gathered from the rooms' sbrooms in slot order.
+export function savedLevelState(game, saved) {
+    const nested = (r) => (r.sbrooms ?? []).slice(0, r.nsubrooms).flatMap((sub) => [sub, ...nested(sub)]);
+    const subrooms = saved.level.rooms.slice(0, saved.level.nroom).flatMap(nested)
+        .sort((a, b) => a.roomnoidx - b.roomnoidx);
+    return { ...game, level: saved.level, stairs: saved.stairs, head_engr: saved.head_engr,
+        lastseentyp: saved.lastseentyp, track: saved.track, updest: saved.updest, dndest: saved.dndest,
+        exclusion_zones: saved.exclusion_zones ?? null, invent: null, gm: {}, gb: { billobjs: null },
+        subrooms, nsubroom: subrooms.length, uball: null, uchain: null };
+}

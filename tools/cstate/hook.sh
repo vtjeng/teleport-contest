@@ -57,8 +57,10 @@ fs.appendFileSync('track.c', '\nint cstate_track(int, coordxy *, coordxy *);\n'
 // rnd.c's rnglist[] (CORE 0, DISP 1), the two ISAAC64 streams.
 fs.appendFileSync('rnd.c', '\nconst isaac64_ctx *cstate_rng(int);\n'
     + 'const isaac64_ctx *cstate_rng(int i) { return &rnglist[i].rng_state; }\n');
+edit('save.c', '    program_state.saving++; /* even if current mode is FREEING */\n',
+    '    program_state.saving++; /* even if current mode is FREEING */ { extern void cstate_savelev(NHFILE *, xint8); cstate_savelev(nhfp, lev); }\n');
 const t = '../win/tty/termcap.c';
 edit(t, 'void\nnomux_capture_write_input_boundary(void)\n{\n    nomux_seq++;\n',
-    'void cstate_input_boundary(int); void\nnomux_capture_write_input_boundary(void)\n{\n    nomux_seq++; cstate_input_boundary(nomux_seq);\n');
+    'void cstate_input_boundary(int); int cstate_nomux_seq(void) { return nomux_seq; } void\nnomux_capture_write_input_boundary(void)\n{\n    nomux_seq++; cstate_input_boundary(nomux_seq);\n');
 JS
 echo "[ok] cstate oracle added to $(pwd)"

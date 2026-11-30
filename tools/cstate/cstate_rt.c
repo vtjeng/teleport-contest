@@ -958,9 +958,69 @@ static struct cs_section cs_sections[] = {
     { "history", sec_history, 0 },
 };
 
-static int cs_pending;   /* parse() is waiting for a command's first key */
-static int cs_started;
+/* The level the hero is leaving, dumped when goto_level() hands it to
+ * savelev() to write and free (WRITING | FREEING): a line
+ * {"savelev":ledger,"step":S,"sections":{...}} with every section the
+ * level owns, written whole. S is the step index of the next input
+ * boundary, the boundary compare.mjs checks the port's saved copy at. */
+static void
+sec_level_objects(void)
+{
+    cs_arr_begin();
+    cs_obj_chain(fobj, "fobj");
+    cs_obj_chain(svl.level.buriedobjlist, "buriedobjlist");
+    cs_minvents(fmon);
+    cs_arr_end();
+}
+static void
+sec_level_monsters(void)
+{
+    cs_arr_begin();
+    cs_mon_chain(fmon, "fmon");
+    cs_arr_end();
+}
+static struct cs_section cs_level_sections[] = {
+    { "monsters", sec_level_monsters, 0 }, { "objects", sec_level_objects, 0 },
+    { "piles", sec_piles, 0 }, { "mongrid", sec_mongrid, 0 }, { "rooms", sec_rooms, 0 },
+    { "traps", sec_traps, 0 }, { "engr", sec_engr, 0 }, { "level", sec_level, 0 },
+    { "loc.glyph", sec_loc_glyph, 0 }, { "loc.typ", sec_loc_typ, 0 },
+    { "loc.seenv", sec_loc_seenv, 0 }, { "loc.flags", sec_loc_flags, 0 },
+    { "loc.horizontal", sec_loc_horizontal, 0 }, { "loc.lit", sec_loc_lit, 0 },
+    { "loc.waslit", sec_loc_waslit, 0 }, { "loc.roomno", sec_loc_roomno, 0 },
+    { "loc.edge", sec_loc_edge, 0 }, { "loc.candig", sec_loc_candig, 0 },
+    { "loc.lastseentyp", sec_loc_lastseentyp, 0 }, { "extras", sec_extras, 0 },
+};
 static FILE *cs_file;
+static int cs_started;
+extern int cstate_nomux_seq(void);
+void cstate_savelev(NHFILE *, xint8);
+void
+cstate_savelev(NHFILE *nhfp, xint8 lev)
+{
+    unsigned i;
+
+    if (!cs_file || !((nhfp->mode & WRITING) && (nhfp->mode & FREEING)))
+        return;
+    cs_collect();
+    fprintf(cs_file, "{\"savelev\":%d,\"step\":%d,\"sections\":{", (int) lev, cstate_nomux_seq());
+    for (i = 0; i < SIZE(cs_level_sections); i++) {
+        char *buf = 0;
+        size_t len = 0;
+
+        cs_out = open_memstream(&buf, &len);
+        cs_depth = 0;
+        cs_n[0] = 0;
+        cs_after_key = 0;
+        (*cs_level_sections[i].fn)();
+        fclose(cs_out);
+        fprintf(cs_file, "%s\"%s\":%s", i ? "," : "", cs_level_sections[i].name, buf);
+        free(buf);
+    }
+    fputs("}}\n", cs_file);
+    fflush(cs_file);
+}
+
+static int cs_pending;   /* parse() is waiting for a command's first key */
 
 /* parse(): the next input boundary, if it reads the first key of a new
  * command, is a command boundary. */
