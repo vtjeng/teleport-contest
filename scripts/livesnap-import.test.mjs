@@ -632,3 +632,23 @@ test('an interrupted lock pick keeps its door through export and import', async 
     assert.deepEqual(again.game.parts.global.commandContext.lockAttempt,
         record.game.parts.global.commandContext.lockAttempt);
 });
+
+test('a long message placed without update_topl() redraws unbroken on ^P', async () => {
+    // FIELDS 12.2: only a line update_topl() started has a move; one placed
+    // directly (putmsghistory() on restore, a prompt's answer) has none and
+    // holds no newlines, so ^P (topl.c tty_doprev_message(), single-message
+    // mode) prints it running to the screen edge, where an update_topl()
+    // line breaks between words. Twenty "placed" words make a 139-column
+    // line whose 79th column falls inside a word.
+    const text = Array(20).fill('placed').join(' ');
+    const { session } = await createSession(CONFIG);
+    await play(session, [' ', 's']);
+    const record = await session.exportLivesnap();
+    await session.close();
+    Object.assign(record.game.parts.global.history, { oldestAtNextWrite: false, messageRecallOffset: 0,
+        pendingMessage: null, messages: [{ text, move: null }] });
+    const imported = await importLivesnap(record, CONFIG);
+    const [, second] = await play(imported.session, ['\x10', '\x10']);
+    await imported.session.close();
+    assert.ok(rows(second.screen)[0].startsWith(text.slice(0, 79)), rows(second.screen)[0]);
+});

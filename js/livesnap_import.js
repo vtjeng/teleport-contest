@@ -933,6 +933,12 @@ function restoreHistory(state, h) {
         const bytes = utf8Text(m.text).length + 1;
         cw.datlen[i] = bytes + (8 - (bytes & 7));
         cw.moves[i] = m.move == null ? null : num(m.move);
+        // topl.c: a line update_topl() started keeps the newlines where it
+        // wrapped, and ^P redraws it at those breaks; one placed directly (a
+        // prompt's answer, putmsghistory() on restore) holds none and wraps
+        // at the screen edge (js/topl.js cw.unsplit). FIELDS 12.2 gives
+        // exactly the first kind a move, so a null move marks the second.
+        cw.unsplit[i] = m.move == null;
     });
     // A ring whose next write slot holds a message has wrapped; that slot
     // is then the oldest message's.
