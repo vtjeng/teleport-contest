@@ -38,7 +38,12 @@ const sessions = [];
 
 function readDump(file) {
     if (!fs.existsSync(file)) return null;
-    const lines = fs.readFileSync(file, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
+    // The recorder can stop the game while it writes its last line, so a
+    // line that does not parse ends the dump.
+    const lines = [];
+    for (const l of fs.readFileSync(file, 'utf8').split('\n').filter(Boolean)) {
+        try { lines.push(JSON.parse(l)); } catch { break; }
+    }
     const byStep = new Map();
     const current = {};
     for (const l of lines) {

@@ -69,7 +69,9 @@ function* boundaries(file) {
     const current = {};
     for (const line of fs.readFileSync(file, 'utf8').split('\n')) {
         if (!line) continue;
-        const l = JSON.parse(line);
+        let l;
+        // A last line cut short when the recorder stopped the game.
+        try { l = JSON.parse(line); } catch { return; }
         if (l.cstate) continue;
         Object.assign(current, l.sections);
         yield current;
