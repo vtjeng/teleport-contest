@@ -75,6 +75,9 @@ const regionView = (r) => ({ ...r,
     enter_f: callbackIndex(r.enter_f), can_leave_f: callbackIndex(r.can_leave_f),
     leave_f: callbackIndex(r.leave_f), inside_f: callbackIndex(r.inside_f),
     player_flags: (r.hero_inside ? 1 : 0) | (r.heros_fault ? 0 : 2) });
+const hex64 = (v) => BigInt.asUintN(64, BigInt(v)).toString(16).padStart(16, '0');
+const isaacView = (x) => (x ? { n: x.n, a: hex64(x.a), b: hex64(x.b), c: hex64(x.c),
+    r: x.r.map(hex64), m: x.m.map(hex64) } : undefined);
 const roomView = (r) => (r.created_roomnoidx === undefined ? r : { ...r, roomnoidx: r.created_roomnoidx });
 
 export function jsSections(game) {
@@ -216,6 +219,8 @@ export function jsSections(game) {
             track: s.track ? { utcnt: s.track.utcnt, utpnt: s.track.utpnt,
                 utrack: Array.from({ length: 100 }, (_, i) => s.track.utrack[i] ?? { x: 0, y: 0 }) } : undefined,
         },
+        // The ISAAC64 contexts as the oracle writes them (hex words).
+        rng: { core: isaacView(s.coreCtx), display: isaacView(s.displayCtx) },
         progress: {
             artiexist: s.artiexist, artidisco: s.artidisco,
             killers: chain(s.killer, 'next'),

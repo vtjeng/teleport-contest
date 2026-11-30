@@ -54,6 +54,9 @@ fs.appendFileSync('worm.c', '\nstruct wseg **cstate_wtails(void);\nlong *cstate_
     + 'struct wseg *cstate_wseg_next(struct wseg *s) { return s->nseg; }\n');
 fs.appendFileSync('track.c', '\nint cstate_track(int, coordxy *, coordxy *);\n'
     + 'int cstate_track(int i, coordxy *x, coordxy *y) { if (i < 0) return i == -1 ? utcnt : utpnt; *x = utrack[i].x; *y = utrack[i].y; return 0; }\n');
+// rnd.c's rnglist[] (CORE 0, DISP 1), the two ISAAC64 streams.
+fs.appendFileSync('rnd.c', '\nconst isaac64_ctx *cstate_rng(int);\n'
+    + 'const isaac64_ctx *cstate_rng(int i) { return &rnglist[i].rng_state; }\n');
 const t = '../win/tty/termcap.c';
 edit(t, 'void\nnomux_capture_write_input_boundary(void)\n{\n    nomux_seq++;\n',
     'void cstate_input_boundary(int); void\nnomux_capture_write_input_boundary(void)\n{\n    nomux_seq++; cstate_input_boundary(nomux_seq);\n');

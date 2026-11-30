@@ -856,6 +856,48 @@ sec_extras(void)
     cs_obj_end();
 }
 
+/* rnd.c rnglist[]: the core and display ISAAC64 streams (FIELDS 4.4), each
+ * as n, a, b, c and the r[] and m[] words in lower-case hex, through the
+ * accessor hook.sh appends to rnd.c. */
+#include "isaac64.h"
+const isaac64_ctx *cstate_rng(int);
+
+static void
+cs_isaac(const isaac64_ctx *x)
+{
+    char buf[20];
+    int i;
+
+    cs_obj_begin();
+    cs_key("n"); cs_int(x->n);
+    Sprintf(buf, "%016llx", (unsigned long long) x->a); cs_key("a"); cs_tag(buf);
+    Sprintf(buf, "%016llx", (unsigned long long) x->b); cs_key("b"); cs_tag(buf);
+    Sprintf(buf, "%016llx", (unsigned long long) x->c); cs_key("c"); cs_tag(buf);
+    cs_key("r");
+    cs_arr_begin();
+    for (i = 0; i < ISAAC64_SZ; i++) {
+        Sprintf(buf, "%016llx", (unsigned long long) x->r[i]);
+        cs_tag(buf);
+    }
+    cs_arr_end();
+    cs_key("m");
+    cs_arr_begin();
+    for (i = 0; i < ISAAC64_SZ; i++) {
+        Sprintf(buf, "%016llx", (unsigned long long) x->m[i]);
+        cs_tag(buf);
+    }
+    cs_arr_end();
+    cs_obj_end();
+}
+static void
+sec_rng(void)
+{
+    cs_obj_begin();
+    cs_key("core"); cs_isaac(cstate_rng(0));
+    cs_key("display"); cs_isaac(cstate_rng(1));
+    cs_obj_end();
+}
+
 struct cs_section {
     const char *name;
     void (*fn)(void);
@@ -883,7 +925,7 @@ static struct cs_section cs_sections[] = {
     { "dungeon", sec_dungeon, 0 }, { "mapseen", sec_mapseen, 0 },
     { "mvitals", sec_mvitals, 0 }, { "objknow", sec_objknow, 0 },
     { "cmdctx", sec_cmdctx, 0 }, { "progress", sec_progress, 0 },
-    { "extras", sec_extras, 0 },
+    { "extras", sec_extras, 0 }, { "rng", sec_rng, 0 },
 };
 
 static int cs_pending;   /* parse() is waiting for a command's first key */
