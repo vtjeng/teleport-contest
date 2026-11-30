@@ -937,3 +937,25 @@ test('api.map.getmap: the flags of altars, thrones, trees, fountains and sinks',
     assert.deepEqual(flagsOf(SINK, 4), { pudding: false, dishwasher: false, ring: true });
     Object.assign(loc, saved);
 }));
+
+// API.md "The selector is a page of its own": closing it puts back the
+// screen as it was when `?` was typed. A Caveman's "Shall I pick" prompt
+// wraps its "]" onto row 1 (tty addtopl()), and the answer's menu then
+// clears both rows, as the C recorder shows without a module (the role
+// menu's row 1 is blank there). The message window's cursor is part of
+// what the selector must leave as it was.
+test('selector: a wrapped "Shall I pick" prompt is cleared from both rows after it', async () => {
+    const { createSession } = await import('../phase2-adapter.mjs');
+    const { kitModule } = await import('./quendor-play.mjs');
+    const { InMemoryStorage } = await import('../js/storage.js');
+    const config = { seed: 203, datetime: '20260115120000', tzOffset: 0,
+        nethackrc: 'OPTIONS=role:Caveman\nOPTIONS=playmode:debug,!tutorial,!autopickup,!mail,pettype:none\n'
+            + 'OPTIONS=mods:quendor\n', jsModules: [kitModule('quendor')] };
+    const { session } = await createSession(config, { storage: new InMemoryStorage() });
+    let obs;
+    for (const key of '?\nn') obs = await session.step(key);
+    await session.close();
+    const row = (r) => obs.screen.cells[r].map((c) => c.ch).join('');
+    assert.match(row(0), /Pick a race or species/);
+    assert.equal(row(1).trim(), '');
+});

@@ -532,10 +532,16 @@ export async function extension_selector(state = game) {
     const { PICK_ANY } = await import('./const.js');
     const display = state.nhDisplay;
     const listing = extension_listing(state);
+    const { messageWindow } = await import('./tty_message.js');
+    const cw = messageWindow(state);
+    // The message window's cursor is screen state too: a "Shall I pick"
+    // prompt that wrapped leaves cw->cury on row 1, and the answer's
+    // clear_nhwindow(WIN_MESSAGE) erases down to it (wintty.c:1052-1055).
     const saved = {
         cells: display.grid.map((row) => row.map((cell) => ({ ...cell }))),
         cursor: [display.cursorCol, display.cursorRow],
         toplin: display.toplin,
+        message: cw && [cw.curx, cw.cury],
     };
     display.clearScreen();
     const items = [
@@ -576,6 +582,7 @@ export async function extension_selector(state = game) {
             display.restoreCell(col, row, saved.cells[row][col]);
     display.setCursor(...saved.cursor);
     display.toplin = saved.toplin;
+    if (cw) [cw.curx, cw.cury] = saved.message;
 }
 
 // ── Loading the enabled modules (API.md, "Loading", section 2) ──
