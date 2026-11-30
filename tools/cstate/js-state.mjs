@@ -78,6 +78,15 @@ const regionView = (r) => ({ ...r,
 const hex64 = (v) => BigInt.asUintN(64, BigInt(v)).toString(16).padStart(16, '0');
 const isaacView = (x) => (x ? { n: x.n, a: hex64(x.a), b: hex64(x.b), c: hex64(x.c),
     r: x.r.map(hex64), m: x.m.map(hex64) } : undefined);
+function historyView(s) {
+    const wt = s.wintty;
+    const cw = wt?.wins?.[wt.messageWindow];
+    const out = { toplines: s._ttyToplines ?? '', toplin: s.nhDisplay?.toplin,
+        prevmsg: s._ttyPreviousMessage ?? '' };
+    if (cw) Object.assign(out, { rows: cw.data?.length, maxrow: cw.maxrow, maxcol: cw.maxcol,
+        flags: cw.flags, data: cw.data });
+    return out;
+}
 const roomView = (r) => (r.created_roomnoidx === undefined ? r : { ...r, roomnoidx: r.created_roomnoidx });
 
 export function jsSections(game) {
@@ -219,6 +228,10 @@ export function jsSections(game) {
             track: s.track ? { utcnt: s.track.utcnt, utpnt: s.track.utpnt,
                 utrack: Array.from({ length: 100 }, (_, i) => s.track.utrack[i] ?? { x: 0, y: 0 }) } : undefined,
         },
+        // js/tty_message.js messageWindow(): the port's copy of the tty
+        // message window; gt.toplines is state._ttyToplines and gp.prevmsg
+        // state._ttyPreviousMessage.
+        history: historyView(s),
         // The ISAAC64 contexts as the oracle writes them (hex words).
         rng: { core: isaacView(s.coreCtx), display: isaacView(s.displayCtx) },
         progress: {

@@ -898,6 +898,35 @@ sec_rng(void)
     cs_obj_end();
 }
 
+/* The tty message history (FIELDS 12.2): wins[WIN_MESSAGE]'s ring of
+ * remembered lines data[0..rows), maxrow (next write slot) and maxcol (^P
+ * cursor), its flags; gt.toplines (the pending line), ttyDisplay->toplin and
+ * gp.prevmsg (the repeat-suppression text). */
+#include "wintty.h"
+static void
+sec_history(void)
+{
+    struct WinDesc *cw = (WIN_MESSAGE != WIN_ERR) ? wins[WIN_MESSAGE] : 0;
+    long i;
+
+    cs_obj_begin();
+    if (cw) {
+        cs_key("rows"); cs_int(cw->rows);
+        cs_key("maxrow"); cs_int(cw->maxrow);
+        cs_key("maxcol"); cs_int(cw->maxcol);
+        cs_key("flags"); cs_int(cw->flags);
+        cs_key("data");
+        cs_arr_begin();
+        for (i = 0; i < cw->rows; i++)
+            cs_str(cw->data[i]);
+        cs_arr_end();
+    }
+    cs_key("toplines"); cs_str(gt.toplines);
+    cs_key("toplin"); cs_int(ttyDisplay ? ttyDisplay->toplin : -1);
+    cs_key("prevmsg"); cs_str(gp.prevmsg);
+    cs_obj_end();
+}
+
 struct cs_section {
     const char *name;
     void (*fn)(void);
@@ -926,6 +955,7 @@ static struct cs_section cs_sections[] = {
     { "mvitals", sec_mvitals, 0 }, { "objknow", sec_objknow, 0 },
     { "cmdctx", sec_cmdctx, 0 }, { "progress", sec_progress, 0 },
     { "extras", sec_extras, 0 }, { "rng", sec_rng, 0 },
+    { "history", sec_history, 0 },
 };
 
 static int cs_pending;   /* parse() is waiting for a command's first key */
