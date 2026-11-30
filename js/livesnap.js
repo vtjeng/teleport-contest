@@ -2113,6 +2113,8 @@ const COLUMNS = ['terrain', 'orientation', 'wallMode', 'wallNonDiggable', 'wallN
 const NULLABLE = new Set(['orientation', 'wallMode', 'doorState', 'drawbridgeDirection',
     'drawbridgeSubstrate', 'ladderDirection', 'iceOrigin', 'altarAlignment',
     'roomMembershipSearch', 'room']);
+// The value a FIELDS 8.2 map column takes when it is left out; the importer
+// fills absent columns with it.
 const columnDefault = (name) => (name === 'terrain' ? 'stone'
     : name === 'terrainTransitionResidue' || name === 'seenDirections' ? 0
         : NULLABLE.has(name) ? null : false);
@@ -2372,9 +2374,7 @@ export function levelDocument(w, lev) {
             lightSources: byKey(lights),
             worms: byKey(worms),
             // level.bonesinfo chain: who, how, when, frpx/frpy, bonesknown.
-            cemetery: chain(level.bonesinfo, 'next').map((b) => ({ who: b.who,
-                deathReason: b.how, deathDatetime: b.when, position: [b.frpx, b.frpy],
-                known: Boolean(b.bonesknown) })),
+            cemetery: chain(level.bonesinfo, 'next').map(cemeteryEntry),
             // level.damagelist chain: when, cost, place, typ + flags.
             shopDamage: chain(level.damagelist, 'next').map((d) => ({ createdMove: int64(d.when),
                 repairCost: int64(d.cost), position: xy(d.place),
@@ -2661,6 +2661,6 @@ export {
     LOCK_TOOL, MESSAGE_KIND, LEVEL_FLAG_ROWS, BRANCH_TYPES, ANCHORS, LUA_ALIGN, AMASK, FEATURE_ROWS,
     MSALIGN, MAPSEEN_FLAG_ROWS, QUEST_ROWS, ARTIFACT_ROWS, KILLER_FORMATS, RAY_DIRS, STRIKE_DIRS,
     MONSTER_STATUSES, TRANSIT_BITS, SPEEDS, OBJECT_FLAGS, LOSS_REASONS, CORPSE_GENDERS, COLUMNS,
-    NULLABLE, LEVEL_FLAGS, ENGRAVING_TYPES, EXCLUSION_TYPES, ATTRS, MENU_COLORS, COORDS, PERMINV,
-    MENU_OBJSYMS, CONDITIONS, oracleKeys,
+    LEVEL_FLAGS, ENGRAVING_TYPES, EXCLUSION_TYPES, ATTRS, MENU_COLORS, COORDS, PERMINV,
+    MENU_OBJSYMS, CONDITIONS, oracleKeys, columnDefault,
 };

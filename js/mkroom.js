@@ -208,7 +208,7 @@ import { finish_steps, sync_impossible } from './source_steps.js';
 // decl.h:1203), and every getlev() follows a savelev() that frees the level
 // it leaves and zeroes all of svr.rooms[] (save.c:560-564), or starts a
 // fresh process, so a slot rest_room() does not read is all zero.
-function zero_room() {
+export function zero_room() {
     return {
         lx: 0, hx: 0, ly: 0, hy: 0, rtype: 0, orig_rtype: 0, rlit: 0,
         needfill: 0, needjoining: 0, doorct: 0, fdoor: 0, nsubrooms: 0,
