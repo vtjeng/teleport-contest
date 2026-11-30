@@ -6100,6 +6100,10 @@ function applyOption(result, optionState, element, lineNumber, aliasState) {
     // settled on; a symbol assignment reaches parsesymbols() (663) only with
     // got_match still false, so it has no row and gets no negation check.
     const matchedRow = name ? matchedOptionRow(name) : null;
+    // The re-read heeds mention_decor and, as parseoptions() reaches it only
+    // for an unmatched name, an S_ assignment; anything else returns quietly.
+    if (result.reread && (matchedRow ? matchedRow.name !== 'mention_decor'
+        : !isSymbolAssignment)) return;
     if (!name && isSymbolAssignment) name = parsedName;
     const prefixRow = !name
         ? matchedPrefixOptionRow(statement, parsedName) : null;
@@ -6715,7 +6719,22 @@ export function hide_unhide_msgtypes(hide, hide_mask, state = game) {
 // statement that parseNethackrc() dispatches through
 // CONFIG_STATEMENT_HANDLERS.
 export function parseNethackrc(rc, random = rn2) {
+    const steps = parseNethackrcSteps(rc, random);
+    let step;
+    while (!(step = steps.next()).done);
+    return step.value;
+}
+
+// parseNethackrc() as a generator that returns the result. `reread` is
+// cfgfiles.c rcfile_only_this_option()'s read (see js/cfgfiles.js): every
+// statement but OPTIONS and every option but mention_decor disregarded, and
+// errors on unmatched names and statements ignored (cfgfiles.c:1431, 1454;
+// options.c:673-674). That read prints its reports as they come, so it
+// also yields the result before each CHOOSE draws (parse_conf_file()), to
+// let the caller print the reports so far first.
+export function* parseNethackrcSteps(rc, random = rn2, reread = false) {
     const result = defaultResult();
+    result.reread = reread;
     if (!rc) return result;
     // C initoptions7154 fills before configuration parsing.
     if (!glyphid_cache_status(result)) fill_glyphid_cache(result);
@@ -6734,6 +6753,10 @@ export function parseNethackrc(rc, random = rn2) {
     // than keeping a second local representation here.  parse_conf_file()
     // yields every statement it hands to parse_config_line().
     for (const configLine of parse_conf_file(rc, result, random)) {
+        if (!configLine) {
+            yield result;
+            continue;
+        }
         const { lineNumber } = configLine;
         // parse_config_line() normalizes a separate copy of p->buf with
         // mungspaces(); is_config_section() has already trimmed outer
@@ -6751,7 +6774,8 @@ export function parseNethackrc(rc, random = rn2) {
             // ignore_statement_errors guard belongs to
             // rcfile_interface_options()'s earlier windowtype-only pass, which
             // this port does not make.
-            configErrorAdd(result, "Not a config statement, missing '='");
+            if (!reread)
+                configErrorAdd(result, "Not a config statement, missing '='");
             continue;
         }
 
@@ -6762,10 +6786,11 @@ export function parseNethackrc(rc, random = rn2) {
         // rcfile_interface_options() pass ignores unmatched rows, but the full
         // rcfile() read that builds this result reports and keeps reading.
         if (!statementRow) {
-            configErrorAdd(result, 'Unknown config statement');
+            if (!reread) configErrorAdd(result, 'Unknown config statement');
             continue;
         }
         const statement = CONFIG_STATEMENT_HANDLERS[statementRow.name];
+        if (reread && statement?.kind !== 'options') continue;
         if (!statement) {
             result.unportedConfigStatements.push(statementRow.name);
             continue;

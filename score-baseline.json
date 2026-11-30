@@ -2014,8 +2014,8 @@
       "rng": 2811
     },
     "cfgfiles.c/choose-empty-skips-open-section.session.json": {
-      "screens": 1,
-      "rng": 2752
+      "screens": 3,
+      "rng": 2754
     },
     "cfgfiles.c/config-error-control-byte-option-barbarian.session.json": {
       "screens": 4,
@@ -2030,8 +2030,16 @@
       "rng": 2118
     },
     "cfgfiles.c/first-line-too-long.session.json": {
-      "screens": 2,
+      "screens": 4,
       "rng": 2454
+    },
+    "cfgfiles.c/rcfile-reread-quiet-after-legacy.session.json": {
+      "screens": 5,
+      "rng": 2166
+    },
+    "cfgfiles.c/rcfile-reread-repeats-errors.session.json": {
+      "screens": 17,
+      "rng": 2367
     },
     "cfgfiles.c/symbols-error-long-definition.session.json": {
       "screens": 4,
@@ -5823,7 +5831,7 @@
     },
     "files.c/decgraphics-boolean-forgets-choose.session.json": {
       "screens": 7,
-      "rng": 2171
+      "rng": 2178
     },
     "files.c/novel-history-before-control.session.json": {
       "screens": 13,
@@ -5843,7 +5851,7 @@
     },
     "files.c/roguesymset-before-sections-forgets-choose.session.json": {
       "screens": 7,
-      "rng": 2783
+      "rng": 2793
     },
     "files.c/save-restore-name-accent-case.session.json": {
       "screens": 4,
@@ -5867,11 +5875,11 @@
     },
     "files.c/symset-in-chosen-section-forgets-choose.session.json": {
       "screens": 7,
-      "rng": 4157
+      "rng": 4165
     },
     "files.c/symset-unknown-name-forgets-choose.session.json": {
       "screens": 7,
-      "rng": 2743
+      "rng": 2750
     },
     "files.c/wizkit-absolute-path-home-fallback.session.json": {
       "screens": 12,
@@ -5911,7 +5919,7 @@
     },
     "files.c/wizkit-home-config-choose.session.json": {
       "screens": 12,
-      "rng": 2569
+      "rng": 2571
     },
     "files.c/wizkit-home-config-priest.session.json": {
       "screens": 12,
@@ -10790,7 +10798,7 @@
       "rng": 6990
     },
     "options.c/status-gold-S-option-before-control-coin-symset.session.json": {
-      "screens": 0,
+      "screens": 10,
       "rng": 4411
     },
     "options.c/status-gold-S_coin-option-control-char-then-SYMBOLS-line.session.json": {

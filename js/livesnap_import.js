@@ -1474,7 +1474,7 @@ export async function import_livesnap(record, state = game) {
     buildIndex(state);
     state.plname = global.player.name;
     // allmain.c moveloop() ran it once, before the boundary.
-    rcfile_only_this_option(state);
+    await rcfile_only_this_option(state, false);
     restoreFlags(state, global.gameplayFlags, global.player);
     // The `undo` option (FIELDS 0 settings), which phase2/README.md says an
     // import carries over.

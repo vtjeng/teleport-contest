@@ -53,6 +53,9 @@ export function quest_info(typ, state = game) {
 export function initializeQuestPagerLua(random = rn2, state = game) {
     if (state.questlua) return state.questlua;
     nhlL_newstate(state);
+    // nhl_init() sets iflags.in_lua, which nothing clears while this state
+    // lasts (see js/mklev.js l_nhcore_init()).
+    (state.iflags ??= {}).in_lua = true;
     const align = ['law', 'neutral', 'chaos'];
     for (let index = align.length; index > 1; --index) {
         const selected = random(index);

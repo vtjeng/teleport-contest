@@ -77,12 +77,12 @@ const WINDOWS_RC = 'part of rcfile_interface_options(), which only sys/windows/w
 // f08b2abe defers mention_decor: options.c initoptions_finish() disregards it
 // before the rc file is read (options.c:7352), and allmain.c moveloop(),
 // maybe_do_tutorial() and end.c done2() read it again through
-// cfgfiles.c rcfile_only_this_option(). The port reads the rc file once and
-// applies the stored value at those points instead of re-reading.
+// cfgfiles.c rcfile_only_this_option(). js/cfgfiles.js re-reads the rc file
+// there through js/options.js parseNethackrcSteps() with its `reread` flag.
 const DECOR_REREAD = 'part of cfgfiles.c rcfile_only_this_option()\'s re-read of the rc file '
-    + 'for mention_decor, which js/cfgfiles.js rcfile_only_this_option() replaces by applying '
-    + 'the value the startup read stored; the config-error reports a re-read can repeat are '
-    + 'not modelled';
+    + 'for mention_decor, which js/cfgfiles.js rcfile_only_this_option() makes with '
+    + 'js/options.js parseNethackrcSteps()\'s `reread` flag disregarding every statement but '
+    + 'OPTIONS and every option but mention_decor';
 const NO_CALLER = 'no caller in the compiled build';
 const LUA_UNUSED = 'a Lua binding that no shipped dat/*.lua program calls';
 const LUA_PLUMBING = 'Lua runtime plumbing (userdata, stack pushes, registration, memory and step accounting) with no game effect';
@@ -216,8 +216,8 @@ export const C_FUNCTION_VERDICTS = Object.freeze({
     'cfgfiles.c rcfile_only_this_statement': unreachable(NO_CALLER),
     'cfgfiles.c config_unmatched_ignored': ported('js/options.js parseNethackrc',
         'returns FALSE outside rcfile_interface_options(), which the recorder never runs, and '
-        + 'rcfile_only_this_option(), whose re-read js/cfgfiles.js replaces with the stored '
-        + 'mention_decor value; parseNethackrc() reports the unmatched entry'),
+        + 'rcfile_only_this_option()\'s re-read, where parseNethackrcSteps()\'s `reread` flag '
+        + 'keeps the unmatched entry quiet; otherwise parseNethackrc() reports it'),
     'cfgfiles.c assure_syscf_file': noEffect('exits only when the sysconf file is unreadable, '
         + 'and the recorder always installs one'),
 

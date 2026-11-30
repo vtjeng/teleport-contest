@@ -633,7 +633,7 @@ export async function done2(state = game) {
         }
         if (abandonTutorial) {
             // mention_decor can be processed now
-            rcfile_only_this_option(state);
+            await rcfile_only_this_option(state);
             schedule_goto(
                 state.u.ucamefrom,
                 UTOTYPE_ATSTAIRS,

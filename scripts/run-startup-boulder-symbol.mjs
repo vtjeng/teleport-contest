@@ -60,14 +60,19 @@ export const STARTUP_BOULDER_CASES = Object.freeze([
     Object.freeze({
         label: 'boulder follows S_boulder',
         // Reversing the same comma pair leaves boulder as the last source
-        // operation and therefore writes '0' to both tables.
+        // operation of the startup read, which writes '0' to both tables.
+        // cfgfiles.c rcfile_only_this_option() then reads the file again
+        // after the tutorial starts, heeding only mention_decor, so
+        // S_boulder:?, which matches no option, is applied again to the
+        // primary table alone (options.c:661-666). The Phase II recorder
+        // shows "boulder [?]" in #optionsfull.
         optionLines: Object.freeze([
             'OPTIONS=boulder:0,S_boulder:?',
         ]),
-        primary: 0x30,
+        primary: 0x3F,
         rogue: 0x30,
-        active: '0',
-        menu: '0',
+        active: '?',
+        menu: '?',
         errors: 0,
     }),
     Object.freeze({

@@ -1745,11 +1745,14 @@ export async function load_special(name, state, callerEnv = null) {
     // The port registers each level program under its name without ".lua";
     // nhl_loadlua() runs it in a protected call, and a Lua error prints
     // impossible() and fails the load.
-    if (!loaded || (loaded.kind === 'level'
+    const failed = !loaded || (loaded.kind === 'level'
         && await nhl_pcall_handle(lua, () => (builder
             ? run_extension_builder(builder, specialLevelApi, state)
             : runLevelLoader(name, loaded.file, lua, specialLevelApi, state)),
-        name, state))) {
+        name, state));
+    // load_lua() ends in nhl_done(), which clears iflags.in_lua.
+    (state.iflags ??= {}).in_lua = false;
+    if (failed) {
         state.gc.coder = null; // C: give_up: Free(gc.coder)
         return false;
     }
