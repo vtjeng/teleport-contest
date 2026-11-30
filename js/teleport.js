@@ -25,7 +25,7 @@ import {
     ECMD_TIME,
     SHOPBASE,
     DIED,
-    KILLED_BY,
+    KILLED_BY_AN,
     GP_ALLOW_U,
     GP_ALLOW_XY,
     GP_AVOID_MONPOS,
@@ -2141,10 +2141,11 @@ function levelInSokoban(level, state) {
         && level.dnum === state.sokoban_dnum);
 }
 
+// svk.killer, which C zero-fills: format 0 is KILLED_BY_AN.
 function killerForLevelTele(state) {
-    state.killer ??= { name: '', format: KILLED_BY };
+    state.killer ??= { name: '', format: KILLED_BY_AN };
     state.killer.name ??= '';
-    state.killer.format ??= KILLED_BY;
+    state.killer.format ??= KILLED_BY_AN;
     return state.killer;
 }
 
