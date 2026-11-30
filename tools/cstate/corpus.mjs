@@ -61,7 +61,8 @@ async function doChunk(n) {
         // normalisations.mjs reads only C's dumps.
         const normFile = path.join(dumps, 'norm.json');
         await run('sh', ['-c', `"${process.execPath}" "${path.join(HERE, 'normalisations.mjs')}" "${dumps}" > "${normFile}"`], log);
-        const norm = fs.existsSync(normFile) ? JSON.parse(fs.readFileSync(normFile, 'utf8')) : null;
+        let norm = null;
+        try { norm = JSON.parse(fs.readFileSync(normFile, 'utf8')); } catch { /* reported by its absence */ }
         fs.writeFileSync(result, JSON.stringify({ ...cmp, notReproduced, norm }));
     } finally {
         fs.rmSync(dumps, { recursive: true, force: true });
