@@ -64,6 +64,10 @@
       "count": 1,
       "reason": "worn.c setworn() (93-107, 120-131) changes no property and calls no set_artifact_intrinsic() for W_SWAPWEP or W_QUIVER, so js/worn.js setworn_steps() yields nothing that prints or waits for this slot (addSlotEffects() returns first and the removal arm is skipped), and the call completes before it returns."
     },
+    "js/extension_api.js | extension_retain_stashes | obj_extract_self": {
+      "count": 1,
+      "reason": "API.md \"Endgame retention\": the call extracts a stash container from the current level's floor or buried chain before the level is freed. A stash container is never carried, and obj_extract_self() returns a Promise only from its OBJ_INVENT arm (freeinv()); every other arm only unlinks the object."
+    },
     "js/extralev.js | makerogueghost | curse": {
       "count": 6,
       "reason": "extralev.c makerogueghost() (288-353) curses floor objects it has just made with mksobj_at(). mkobj.c curse() (1783-1819) and bless() (1745-1765) print or wait only for a lit object whose light radius changes (maybe_adjust_light()), the spellbook the hero is studying (book_cursed()) and the two-weapon uswapwep (drop_uswapwep()); js/mkobj.js curse() and bless() return a Promise only from those arms."

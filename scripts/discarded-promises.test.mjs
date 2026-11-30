@@ -85,8 +85,10 @@ const ALLOWLIST = JSON.parse(readFileSync(
 // branch): either can be a new shapechanger whose first newcham() prompts.
 // 118 and 170 since mon.js apply_newcham_steps() yields newmonhp_steps()
 // (same branch). 119 and 171 with bones.js resetobjs()'s obj_extract_self()
-// of an in-use object (bones.c resetobjs(), 29 November 2026).
-const ALLOWLIST_PINS = { entries: 119, calls: 171 };
+// of an in-use object (bones.c resetobjs(), 29 November 2026). 120 and 172
+// with extension_api.js extension_retain_stashes()'s obj_extract_self() of
+// a floor or buried stash container (API.md, endgame retention).
+const ALLOWLIST_PINS = { entries: 120, calls: 172 };
 
 // Callees that take an object out of a chain. A carried object goes through
 // invent.c freeinv(), whose impossible() reports and artifact intrinsic
@@ -97,9 +99,10 @@ const ALLOWLIST_PINS = { entries: 119, calls: 171 };
 const REMOVAL_CALLEES = new Set([
     'obj_extract_self', 'freeinv', 'freeinv_core', 'delobj', 'delobj_core', 'delallobj',
 ]);
-// 16 obj_extract_self() callers whose object is never carried, and
+// 17 obj_extract_self() callers whose object is never carried (the 17th,
+// extension_api.js extension_retain_stashes(), since 29 November 2026), and
 // read.js unpunish()'s delobj() of the iron chain.
-const REMOVAL_PIN = 17;
+const REMOVAL_PIN = 18;
 
 test('every discarded promise in js/ is on the allowlist with a reason', () => {
     const current = scanDiscardedPromises(readJsSources());
