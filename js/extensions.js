@@ -795,12 +795,20 @@ export function has_extension_listeners(event, state = game) {
     return (extension_runtime(state)?.listeners?.[event]?.length ?? 0) > 0;
 }
 
-// Run `event`'s listeners in installed order, then registration order,
-// each on its own copy of the payload, and answer what ended the loop:
-// false (or 'handled' for cmd_before) for an admission hook, true (or
-// 'used_up' for object_used) for a first-true hook, the replacement line
-// for door_message, or undefined when no listener ended it. The host
-// awaits each listener before the next.
+// Run `event`'s listeners in installed order (config.jsModules order),
+// then registration order, each on its own copy of the payload, and answer
+// what ended the loop: false (or 'handled' for cmd_before) for an
+// admission hook, true (or 'used_up' for object_used) for a first-true
+// hook, the replacement line for door_message, or undefined when no
+// listener ended it. The host awaits each listener before the next.
+//
+// The answer is used only at the hook site, which acts on it as API.md,
+// section 3, gives each hook's "Returns": for example a false from
+// hero_step or hero_kick replaces the native action, a 'handled' from
+// cmd_before skips the command and spends one turn (js/cmd.js), and a
+// door_message string replaces NetHack's line. An "every" hook's answers
+// are ignored. object_used is first-true for "apply", "dip", "invoke" and
+// "read" but "every" for "loot" and "broken" (API.md, section 3).
 export async function extension_hook(event, payload, state = game) {
     const listeners = extension_runtime(state)?.listeners?.[event];
     if (!listeners?.length) return undefined;

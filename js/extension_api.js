@@ -10,6 +10,38 @@
 // module (API.md, "Semantic Entity Views"). Every operation names its
 // engine state through `state` (the game), so nothing here keeps state of
 // its own between games.
+//
+// Entry points: make_extension_api() builds the `api` object a module's
+// install(api) receives (js/extensions.js load_enabled_extensions());
+// register_extension_content() builds the modules' types (js/extensions.js
+// build_extension_types()); hook sites call the payload helpers
+// monster_hook(), object_hook() and door_line(); js/display.js calls
+// extension_presentation() for map descriptions and reflections.
+//
+// How the operations map onto native code. Each is a call into the engine
+// function C would use for the same effect, so messages, PRNG draws and
+// screen updates follow NetHack's own paths:
+//
+//   api.rn2 / api.displayRn2   rn2() on the core stream / rn2_on_display_rng()
+//   api.pline / api.yn         ttyPline() / yn_function(q, "yn", 'n')
+//   api.createObject           mksobj(), then place_object() or
+//                              hold_another_object(); oname() for an artifact
+//   api.consume                useup() / useupf() wherever the object lies
+//   api.sendObject             add_to_migration() to the named level
+//   api.transfer               schedule_goto(), run by deferred_goto()
+//   api.teleport / api.hurtle  teleds() / dothrow.c hurtle()
+//   api.map.setTerrain,        set_levltyp(), recalc_block_point(), newsym()
+//     setStructure             and a vision recalculation
+//   api.map.reveal             map_background(), map_trap(), map_object()
+//   api.map.reflect            a display overlay (extensionRuntime.reflections)
+//                              drawn at each show_glyph() and flush
+//   api.monster.create         makemon() (js/makemon_create.js
+//                              makemon_runtime()) with NO_MINVENT | MM_NOMSG,
+//                              then tamedog() for a tame one
+//   api.monster.remove / flee  mongone() (relobj() first to drop) / monflee()
+//   api.monster.transfer       migrate_to_level() with MIGR_EXACT_XY
+//   api.des.*                  js/sp_lev.js, the level coder that runs .lua
+//                              level programs (createSpecialLevelApi())
 
 import { game } from './gstate.js';
 import { rn2, rn2_on_display_rng } from './rng.js';

@@ -37,6 +37,28 @@
 // so explicit and elided defaults compare equal. Only members marked
 // "O, absent", fields that an object's type does not select, and all-default
 // map columns are left out.
+//
+// Call and order. phase2-adapter.mjs session.exportLivesnap() calls
+// exportLivesnap() only when the last observation's phase is 'command'
+// (phase2/README.md, `exportLivesnap()`). The export runs in four passes:
+//
+//   1. prepareWriter(): list the retained levels (retainedLevels()) and give
+//      every object and monster its owning part (FIELDS 10.1), so that each
+//      reference can be written with its part scope;
+//   2. globalDocument(): the global part (FIELDS 4.1 GlobalDocument), from
+//      IdentityState to the Phase II module extension (FIELDS 4.1.1);
+//   3. levelDocument() for each retained level (FIELDS 8.1 LevelDocument),
+//      then presentationDocument() (FIELDS 14);
+//   4. the manifest (FIELDS 2.1), which lists the parts and the
+//      `requirements` the module and map-description extensions add.
+//
+// Known gaps, each listed with its evidence in docs/testing.md, "Deliberate
+// gaps": two live timers with one `tid` (a bones level's timers keep their
+// ids) are written as one `timer:<tid>` entry, since FIELDS 0 allows no
+// other timer id; and the screen state FIELDS 14 cannot carry (top-line
+// text C has marked empty, which status fields are still highlighted, an
+// attribute change C has not redrawn, raw-printed WIZKIT errors, a UTF-8
+// symbol the recorder did not capture) is not written.
 
 import SCHEMA from '../phase2/state/livesnap.schema.json' with { type: 'json' };
 import { KEYS, OBJECT_CONDITION, OBJECT_STATE, VALUES } from './livesnap_registry.js';
@@ -253,7 +275,7 @@ export function prepareWriter(state) {
 
 // ── Global part: identity, time, RNG, player, flags (FIELDS 4.2-4.6) ──
 
-// FIELDS 4.2. nextEntity is C's context.ident, the one m_id/o_id counter;
+// IdentityState (FIELDS 4.2). nextEntity is C's context.ident, the one m_id/o_id counter;
 // nextTimer is svt.timer_id; dungeon.c add_branch()'s static branch_id is
 // the branch count, since every branch is made at dungeon set-up;
 // heroSequence is C's hero_seq. No light is anonymous in 5.0, so
@@ -270,7 +292,7 @@ function identityState(w, gameId) {
     };
 }
 
-// FIELDS 4.3. The clock is pinned, so both elapsed counters are 0. The
+// TimeState (FIELDS 4.3). The clock is pinned, so both elapsed counters are 0. The
 // birth instant is u.ubirthday, a time_t: in a new game it is
 // config.datetime read as local time and shifted by tzOffset, but a game
 // restored from a save keeps the birthday its save holds (restore.c
@@ -286,10 +308,12 @@ function timeState(w, turns) {
     };
 }
 
-// FIELDS 4.4. js/isaac64.js keeps C's ISAAC64 state as BigInts:
+// RngState (FIELDS 4.4). js/isaac64.js keeps C's ISAAC64 state as BigInts:
 // a (accumulator), b (lastResult), c (counter), n (remaining), m (memory),
 // r (results). state.coreCtx is the core stream, state.displayCtx the
-// display one; `lua` is a fresh, never-advanced stream from the seed.
+// display one; `lua` is a fresh, never-advanced stream from the seed, since
+// FIELDS 4.4 reserves it and Lua's random calls draw from core. The streams
+// are copied word for word, so an import continues the same sequences.
 const hex64 = (v) => BigInt.asUintN(64, BigInt(v)).toString(16).padStart(16, '0');
 
 function rngStream(ctx) {
@@ -308,7 +332,7 @@ function seededStream(seed) {
     return rngStream(isaac64_init(bytes));
 }
 
-// FIELDS 4.5. plname, the role/race/alignment of u_init, flags.female and
+// PlayerIdentity (FIELDS 4.5). plname, the role/race/alignment of u_init, flags.female and
 // flags.initgend (the gender chosen at start), pl_character, the rc file's
 // pettype (gp.preferred_pet), pet names and gp.pl_fruit.
 const PREFERRED_PET = { d: 'little dog', c: 'kitten', h: 'pony' };
@@ -1869,6 +1893,9 @@ function allTimers(w) {
         : lev.timers ?? []).map((timer) => ({ timer, level: lev.id })));
 }
 
+// Timer (FIELDS 9.5). Its id is `timer:<tid>` (FIELDS 0); a bones level's
+// timer can share a tid with a live one, and the two then write one id
+// (docs/testing.md, "Deliberate gaps").
 // struct timer: timeout is the absolute move it fires, tid its id,
 // func_index its timeout_funcs[] row, arg the object (TIMER_OBJECT) or, for
 // melt_ice_away (TIMER_LEVEL), the square packed as (x << 16) | y.
@@ -1885,7 +1912,8 @@ export function timerRecord(w, timer, level = w.currentLevel.id) {
     };
 }
 
-// ── Global collections (FIELDS 10) ──
+// ── Global collections (FIELDS 10.1 GlobalEntities, 10.2 GlobalOrdering,
+// 10.3 Scheduler) ──
 
 // Every light, in order: the live chain (gl.light_base, the current level's
 // and the global lights together), then each level the hero left, in
@@ -2193,7 +2221,8 @@ function roomRecord(w, id, r, ids) {
     };
 }
 
-// ── Entities (FIELDS 9.1-9.7) ──
+// ── Level entities (FIELDS 9.1 Trap, 9.2 Engraving, 9.3 Stairway, 9.6
+// LongWorm, 9.7 Region, 9.10 WaterLevelState) ──
 
 const ENGRAVING_TYPES = [null, 'dust', 'engraving', 'burn', 'mark', 'blood', 'headstone'];
 
@@ -2501,7 +2530,7 @@ function menuColorRules(state) {
     return rules.reverse();
 }
 
-// ── Global part (FIELDS 4.1) ──
+// ── Global part (FIELDS 4.1 GlobalDocument) ──
 
 const RULESET = { name: 'NetHack', version: '5.0.0', variant: 'upstream' };
 
@@ -2558,7 +2587,8 @@ function moduleExtensions(w) {
     } };
 }
 
-// ── Manifest and envelope (FIELDS 0, 2) ──
+// ── Manifest and envelope (FIELDS 0 session record; FIELDS 2.1 Manifest,
+// 2.4 Checkpoint, 2.5 PartReference) ──
 
 // `launch` is the createSession() config; `counters` holds the
 // process-local facts the judge ignores (gameId, generation, inputSequence)
@@ -2592,8 +2622,8 @@ export function exportLivesnap(state, launch, counters) {
     return {
         format: 'mazes-phase2-session-3',
         config,
-        // The `undo` option (phase2/README.md), iflags.undo on branch
-        // p2-undo; on by default, so on while the option does not exist.
+        // The `undo` option (phase2/UNDO.md, "The `undo` option";
+        // js/optlist_data.js), iflags.undo, which is on by default.
         settings: { historyEnabled: state.iflags.undo !== false },
         game: {
             format: 'nethack-livesnap-bundle-1', schemaVersion: 1,

@@ -15,6 +15,15 @@
 //    '#' prompt (js/getline.js tty_get_ext_cmd()) and the #undo and #redo rows
 //    (js/cmd.js).
 //
+// In short: at each boundary (UndoHistory.reached()) a capture records every
+// object reachable from snapshotRoots() (the game and the vision.c buffers)
+// that changed since the last point; it leaves out the host plumbing in
+// HOST_FIELDS and every non-enumerable property (game.extensionRuntime among
+// them), and the host's storage writes are journalled beside it
+// (UndoHistory.journal()). A travel writes the recorded slots back into the
+// same objects, puts storage back and rebuilds the extension reflection
+// overlays; the adapter then restarts the command chain.
+//
 // Why a restore restarts the command chain. When the player undoes, the game is
 // parked in an await deep in the engine (moveloop_core -> rhack -> parse ->
 // readchar -> nhgetch -> readKey), and that call stack's locals are not game
@@ -863,7 +872,9 @@ export class UndoHistory {
 
     // Play reached a command boundary; the game is parked there. A move
     // ended here, unless a travel brought the game here, or a cancelled
-    // prompt makes its keys part of the previous move.
+    // prompt makes its keys part of the previous move. UNDO.md, "Moves"
+    // (the point), "Redo and branching" (truncate() drops the redo tail)
+    // and "Retention" (prune() keeps config.historyLimit moves).
     reached() {
         this.#prefix = '';
         if (this.#traveling) {
@@ -928,7 +939,9 @@ export class UndoHistory {
     }
 
     // Called with each key before the game reads it. Returns the undo the
-    // key asks for, or null when it is the game's. A key that starts a move
+    // key asks for, or null when it is the game's (UNDO.md, "`^Z`": the
+    // undo key, with any count typed before it, at a command boundary).
+    // u.uconduct.reserved1 is the undo conduct (UNDO.md, "Undo conduct"). A key that starts a move
     // while undone moves wait to be redone marks the undo conduct first, at
     // no time or PRNG cost; if the "move" turns out to be a travel or a
     // cancelled prompt instead, the travel puts the count back down.
@@ -943,7 +956,8 @@ export class UndoHistory {
         return null;
     }
 
-    // The point a request travels to, or null when it does not travel.
+    // The point a request travels to, or null when it does not travel
+    // (UNDO.md, "`#undo` and `#redo`", "Cancelling", "The `undo` option").
     // { kind: 'undo' | 'redo', count } goes as far as it can. With the undo
     // option off, bare #undo and #redo are no-ops that only put the screen
     // back as it was before '#'. { kind: 'cancel' } is the

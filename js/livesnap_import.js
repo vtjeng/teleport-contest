@@ -19,11 +19,60 @@
 //   5. run phase2/state/derivations.json in order, then redraw the screen
 //      the presentation part describes (FIELDS 14).
 //
+// Where each derivations.json entry happens, in the registry's order (each
+// one draws no random number, as the registry requires):
+//
+//   ruleset-static-tables    step 2: newgame_pre_mklev() builds the object,
+//                            monster and artifact tables (with the modules'
+//                            types, js/extensions.js build_extension_types());
+//                            restoreOverlays() lays StaticOverlays over them;
+//   semantic-projections     in each restore*() / fill*() function: counts,
+//                            presence flags and C bit fields are computed
+//                            from the closed records, and restoreRules()
+//                            rebuilds the command table from the layout,
+//                            restOnSpace and saved bindings. The Monk
+//                            body-armor penalty needs nothing: js/uhitm.js
+//                            reads the role and uarm at each attack;
+//   identity-registries      Reader's constructor: every object and monster,
+//                            allocated by id before any is filled;
+//   ownership-links          fillObject() and fillMonster(): obj.where from
+//                            the placement, and obj.v, the C union that
+//                            js/mkobj.js reads as ocarry or ocontainer;
+//   ordered-chains           Reader.chain(): nobj, nmon, cobj, minvent, a
+//                            pile's nexthere (also obj.v) and the global
+//                            chains, linked in the record's order;
+//   object-class-from-type   fillObject(): oclass from objects[otyp];
+//   monster-template-from-species  fillMonster(): data = mons[mnum];
+//   level-occupancy-indexes  buildLevel(): level.objects[x][y] from `piles`,
+//                            level.monsters[][] from floor monsters and worm
+//                            segments, leaving out the steed;
+//   room-links               buildLevel(): sbrooms, nsubrooms, resident;
+//   timer-and-light-target-links  restoreTimers(), restoreLights();
+//   dungeon-level-anchors    restoreDungeon(): levelAnchors into the
+//                            d_oracle_level-style aliases (ANCHORS);
+//   vision-and-lighting      deriveState(): vision_reset() rebuilds the
+//                            clear and could-see tables from the terrain,
+//                            then redraw() runs vision_recalc_async();
+//   presentation             restoreDisplayOptions() and redraw().
+//
 // Each mapping reads the exporter's own tables backwards, so a field's C
 // meaning is written in one place, js/livesnap.js. The import draws random
-// numbers only inside the table set-up of step 2, and step 3 then puts all
-// three ISAAC64 streams back as the record holds them; the adapter reports
-// the import with `rng: []`.
+// numbers in the table set-up of step 2, and the display stream in redraw()
+// while the hero hallucinates; at its very end it puts the record's core and
+// display ISAAC64 streams (FIELDS 4.4 RngState) back over both, so the
+// adapter reports the import with `rng: []`. The record's `lua` stream is
+// not read: FIELDS 4.4 reserves it, and Lua's random calls draw from core.
+//
+// Known gaps, each listed with its evidence in docs/testing.md, "Deliberate
+// gaps": state that C keeps and FIELDS.md has no field for comes back as a
+// C restore in a new process would make it. That covers the shops already
+// reported untended (shk.c empty_shops[]), iflags.getloc_travelmode,
+// gc.clicklook_cc, the debug-mode options debug_mongen and debug_hunger,
+// the message ring's write slot (restoreHistory()), the vision table
+// #wizloadlua leaves (deriveState()), the monster-generation order
+// makemon.c sorted once per process, which status fields are still
+// highlighted, and which of map row 20 and a third status line covers
+// screen row 21.
 
 import schema from '../phase2/state/livesnap.schema.json' with { type: 'json' };
 import { KEYS, OBJECT_STATE, VALUES } from './livesnap_registry.js';
@@ -614,7 +663,12 @@ function restoreRules(state, saved, rcRestOnSpace) {
     // The rc file's special-key rows stay, since FIELDS records only commands.
     // A rest_on_space other than the rc file's was toggled in play, where
     // options.c's opt_rest_on_space arm runs cmd.c update_rest_on_space()
-    // and rebinds Space, so the table is rebuilt with the record's.
+    // and rebinds Space, so the table is rebuilt with the record's. A C
+    // game restored from a save with the other value keeps the rc file's
+    // binding, which the same record cannot tell apart (docs/testing.md,
+    // "Deliberate gaps").
+    // FIELDS 4.6 has no field for the debug-mode options debug_mongen and
+    // debug_hunger, so an import leaves them at the rc file's values.
     const keyText = (b) => `${b.key}\0${b.command}`;
     const model = state.commandBindings;
     const { num_pad: pad, num_pad_mode: mode } = state.iflags;
@@ -1532,7 +1586,14 @@ export async function import_livesnap(record, state = game) {
     // the dead monsters mon.c dmonsfree() will unlink (not a vault guard).
     state.iflags.purge_monsters = 0;
     for (let m = state.level.monlist; m; m = m.nmon) if (m.mhp < 1 && !m.isgd) state.iflags.purge_monsters++;
-    // Step 5: derivations.json, in order.
+    // Step 5: derivations.json, in order. The ones before
+    // "vision-and-lighting" were made as the records above were read (see
+    // the table at the top of this file); deriveState() runs dorecover()'s
+    // tail and resets vision, restore_extension_reflections() rebuilds the
+    // module's reflection overlays from the api.state key its level
+    // definition names (API.md, `level.reflectionState`), and redraw() is
+    // "presentation". The RNG streams
+    // go back last, over whatever the redraw drew from the display stream.
     if (parts.presentation) restoreDisplayOptions(state, parts.presentation);
     deriveState(state);
     restore_extension_reflections(state);
@@ -1606,6 +1667,11 @@ function deriveState(state) {
     state.urealtime.start_timing = getnow(state);
     set_savefile_name(state);
     maybe_shuffle_customizations(state);
+    // derivations "vision-and-lighting": FIELDS.md holds no vision table, so
+    // vision.c vision_reset() rebuilds it from the restored terrain, as a C
+    // restore does, and redraw() then recalculates what the hero sees. A
+    // debug-mode #wizloadlua that left the table stale differs here
+    // (docs/testing.md, "Deliberate gaps").
     init_vision_globals();
     vision_reset();
     state.vision_full_recalc = 1;
