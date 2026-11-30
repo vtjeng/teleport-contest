@@ -22,6 +22,7 @@ import { fileURLToPath } from 'node:url';
 
 import { createSession } from '../../phase2-adapter.mjs';
 import { game } from '../../js/gstate.js';
+import { ledger_no } from '../../js/dungeon.js';
 import { launchConfig, memoryStorage } from '../../scripts/phase2-replay.mjs';
 import { normalizeSession } from '../../frozen/session_loader.mjs';
 import { jsSections, cSections, savedLevelState } from './js-state.mjs';
@@ -92,6 +93,12 @@ function relativeTimes(sections, omoves) {
         if (e) { e.droptime -= omoves; e.hungrytime -= omoves; }
     };
     if (sections.level?.flags) sections.level.flags.stasis_until -= omoves;
+    // save.c savemonchn() calls forget_temple_entry() for each priest after
+    // the oracle's dump point, as the port's savelev() does.
+    for (const m of sections.monsters ?? []) {
+        const e = m._.ispriest && m._.mextra?.epri;
+        if (e) e.intone_time = e.enter_time = e.peaceful_time = e.hostile_time = 0;
+    }
     for (const m of sections.monsters ?? []) edog(m._);
     for (const o of sections.objects ?? []) edog(o._.oextra?.omonst);
 }
@@ -158,10 +165,19 @@ async function replay(file) {
                         // boundary, against the port's saved copy of it.
                         while (dump.savelevs.length && dump.savelevs[0].step <= k) {
                             const left = dump.savelevs.shift();
+                            // A save or restore writes the hero's own level
+                            // too; only a level the hero is no longer on is
+                            // a departed one.
+                            if (left.savelev === ledger_no(game.u.uz, game)) continue;
                             const saved = game._savedLevels?.[left.savelev];
                             if (!saved) { diffs.push({ path: 'departed', at: `departed[${left.savelev}]`, kind: 'only-c', c: 'saved level', js: 'undefined' }); continue; }
                             const dv = jsSections(savedLevelState(game, saved));
                             relativeTimes(left.sections, saved.omoves);
+                            // The fruit chain is global, not the level's.
+                            if (left.sections.extras) delete left.sections.extras.fruits;
+                            // savelev_core() purges dead monsters
+                            // (dmonsfree()) after the oracle's dump point.
+                            if (left.sections.monsters) left.sections.monsters = left.sections.monsters.filter((m) => m._.mhp > 0);
                             for (const sec of Object.keys(left.sections))
                                 compareValue(cSections(sec, left.sections[sec]), dv[sec], `departed.${sec}`, diffs, dv._ctx);
                         }
