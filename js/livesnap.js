@@ -459,6 +459,12 @@ function gameplayFlags(w) {
     const s = w.state;
     const f = s.flags;
     const out = Object.fromEntries(FLAG_BOOLEANS.map(([wire, c]) => [wire, cFlag(s, c)]));
+    // FIELDS 4.6: tutorialEnabled is flags.tutorial "unless negated or
+    // declined". C keeps flags.tutorial set when the player declines
+    // (options.c ask_do_tutorial() answers in a local), so a decline shows
+    // only as u.ucamefrom never set: allmain.c maybe_do_tutorial() sets it
+    // exactly when the hero enters the tutorial.
+    out.tutorialEnabled &&= Boolean(s.u.ucamefrom?.dnum || s.u.ucamefrom?.dlevel);
     // flags.suppress_alert packs a version as (major << 24 | minor << 16 |
     // patch << 8), version.c; 0 is unset.
     const alert = f.suppress_alert >>> 0;

@@ -254,3 +254,23 @@ test('a punished hero\'s displayOrder says where the ball and chain lie (FIELDS 
     await session.close();
     assert.ok(counts.same > 0 && counts.apart > 0);
 });
+
+test('tutorialEnabled is false once the tutorial is declined, true once it is entered (FIELDS 4.6)', async () => {
+    // FIELDS 4.6: tutorialEnabled is flags.tutorial "unless negated or
+    // declined"; C keeps the flag set after a decline. The rc file sets
+    // every choice but the tutorial, so the first prompt is "Do you want a
+    // tutorial?" after the legend and welcome: `n` declines it, `y` enters it.
+    const config = { ...rc(''), nethackrc: rc('').nethackrc.replace('!tutorial,', '') };
+    for (const [answer, expected] of [['n', false], ['y', true]]) {
+        const { session, observation } = await createSession(config, { storage: memoryStorage() });
+        const shows = (obs, text) => obs.screen.cells.some((row) => row.map((c) => c.ch).join('').includes(text));
+        let o = observation;
+        while (!shows(o, 'Do you want a tutorial?')) o = await session.step('\x1b');
+        o = await session.step(answer);
+        while (o.phase !== 'command') o = await session.step('\x1b');
+        const record = await session.exportLivesnap();
+        await session.close();
+        assert.equal(flagsOf(record).tutorialEnabled, expected, `answer ${answer}`);
+        assert.equal(flagsOf(await reexport(record, config)).tutorialEnabled, expected);
+    }
+});
