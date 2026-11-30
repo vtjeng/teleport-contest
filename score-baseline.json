@@ -5854,8 +5854,8 @@
       "rng": 2789
     },
     "files.c/savef-keeps-first-name-after-generic-rename.session.json": {
-      "screens": 27,
-      "rng": 3124
+      "screens": 42,
+      "rng": 3322
     },
     "files.c/selectsaved-menu-new-character.session.json": {
       "screens": 14,
@@ -13606,12 +13606,12 @@
       "rng": 2890
     },
     "restore.c/restgamestate-role_init-asks-for-generic-saved-name.session.json": {
-      "screens": 24,
-      "rng": 2934
+      "screens": 36,
+      "rng": 5426
     },
     "restore.c/restgamestate-role_init-name-suffix-replaces-saved-role.session.json": {
-      "screens": 27,
-      "rng": 3131
+      "screens": 46,
+      "rng": 9549
     },
     "restore.c/restgamestate-saved-flags-override-rc.session.json": {
       "screens": 48,
@@ -18910,12 +18910,12 @@
       "rng": 5121
     },
     "unixunix.c/panic-save-question-across-segments.session.json": {
-      "screens": 17,
-      "rng": 2209
+      "screens": 42,
+      "rng": 7779
     },
     "unixunix.c/panic-save-question-space-takes-default.session.json": {
-      "screens": 13,
-      "rng": 2782
+      "screens": 17,
+      "rng": 2785
     },
     "utf8map.c/mixed-to-utf8-backslash-pair.session.json": {
       "screens": 6,
