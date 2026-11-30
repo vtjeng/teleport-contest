@@ -743,6 +743,7 @@ long *cstate_wgrowtime(void);
 coordxy cstate_wseg_x(struct wseg *);
 coordxy cstate_wseg_y(struct wseg *);
 struct wseg *cstate_wseg_next(struct wseg *);
+int cstate_track(int, coordxy *, coordxy *);
 
 /* gr.regions[0..svn.n_regions) (NhRegion, region.h), each worm's segments
  * from tail to head with its growth time (worm.c wtails[] / wgrowtime[]),
@@ -824,6 +825,25 @@ sec_extras(void)
         cs_obj_end();
     }
     cs_arr_end();
+    /* track.c's utcnt, utpnt and utrack[UTSZ] (UTSZ 100), through the
+       accessor hook.sh appends there. */
+    cs_key("track");
+    cs_obj_begin();
+    cs_key("utcnt"); cs_int(cstate_track(-1, 0, 0));
+    cs_key("utpnt"); cs_int(cstate_track(-2, 0, 0));
+    cs_key("utrack");
+    cs_arr_begin();
+    for (i = 0; i < 100; i++) {
+        coordxy tx, ty;
+
+        (void) cstate_track(i, &tx, &ty);
+        cs_obj_begin();
+        cs_key("x"); cs_int(tx);
+        cs_key("y"); cs_int(ty);
+        cs_obj_end();
+    }
+    cs_arr_end();
+    cs_obj_end();
     cs_key("fruits");
     cs_arr_begin();
     for (f = gf.ffruit; f; f = f->nextf) {

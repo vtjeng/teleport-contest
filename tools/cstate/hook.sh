@@ -52,6 +52,8 @@ fs.appendFileSync('worm.c', '\nstruct wseg **cstate_wtails(void);\nlong *cstate_
     + 'struct wseg **cstate_wtails(void) { return wtails; }\nlong *cstate_wgrowtime(void) { return wgrowtime; }\n'
     + 'coordxy cstate_wseg_x(struct wseg *s) { return s->wx; }\ncoordxy cstate_wseg_y(struct wseg *s) { return s->wy; }\n'
     + 'struct wseg *cstate_wseg_next(struct wseg *s) { return s->nseg; }\n');
+fs.appendFileSync('track.c', '\nint cstate_track(int, coordxy *, coordxy *);\n'
+    + 'int cstate_track(int i, coordxy *x, coordxy *y) { if (i < 0) return i == -1 ? utcnt : utpnt; *x = utrack[i].x; *y = utrack[i].y; return 0; }\n');
 const t = '../win/tty/termcap.c';
 edit(t, 'void\nnomux_capture_write_input_boundary(void)\n{\n    nomux_seq++;\n',
     'void cstate_input_boundary(int); void\nnomux_capture_write_input_boundary(void)\n{\n    nomux_seq++; cstate_input_boundary(nomux_seq);\n');

@@ -211,6 +211,10 @@ export function jsSections(game) {
             worms: (s.level.worms ?? []).flatMap((w, n) => (w && n ? [{ wormno: n, growtime: w.growtime,
                 segments: w.segments }] : [])),
             fruits: chain(s.gf?.ffruit, 'nextf'),
+            // track.c utrack[] has UTSZ (100) slots; the port's array holds
+            // the ones written so far, and the rest are C's zeroed slots.
+            track: s.track ? { utcnt: s.track.utcnt, utpnt: s.track.utpnt,
+                utrack: Array.from({ length: 100 }, (_, i) => s.track.utrack[i] ?? { x: 0, y: 0 }) } : undefined,
         },
         progress: {
             artiexist: s.artiexist, artidisco: s.artidisco,
