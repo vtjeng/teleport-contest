@@ -932,11 +932,11 @@ export async function scatter(
             state,
             { ...env, message },
         ));
+    // C's strchr(u.urooms, *in_rooms(u.ux, u.uy, SHOPBASE)). The port keeps
+    // u.urooms as an array of room numbers, and strchr() also matches 0,
+    // the string's terminator, when the hero stands in no shop.
     const atShopWithHero = ops.heroInShop
-        ?? ((roomno) => {
-            const rooms = state.u?.urooms ?? state.u?.ushops ?? '';
-            return rooms.includes(String.fromCharCode(roomno));
-        });
+        ?? ((roomno) => roomno === 0 || Array.from(state.u?.urooms ?? []).includes(roomno));
     if (ops.shopOrigin != null) {
         shopOrigin = Boolean(ops.shopOrigin);
         shopkeeper = ops.shopkeeper ?? null;
