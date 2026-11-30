@@ -18,6 +18,21 @@
 // save (js/livesnap.js), and importLivesnap() starts a game from one
 // (js/livesnap_import.js; see "Livesnap import" below).
 //
+// Where each Phase II feature lives. The headers of js/livesnap.js,
+// js/livesnap_import.js, js/extensions.js, js/extension_api.js and
+// js/undo.js each list that feature's facts one per line:
+//   Livesnap export, every record field (manifest, global, level parts,
+//     presentation part)        js/livesnap.js exportLivesnap()
+//   Livesnap import, refusals, what is recomputed, PRNG/RNG restore order
+//                               js/livesnap_import.js import_livesnap()
+//   Extension modules: module.json rules, loading, mods option, hook loops,
+//     module state (api.state, moduleState)   js/extensions.js
+//   The api object a module receives: every operation's return values,
+//     refusals and content limits             js/extension_api.js
+//   api.map.permuteRectangles                 js/extension_permute.js
+//   Undo and redo: keys, counts, history limit, undo conduct, snapshots
+//                                             js/undo.js
+//
 // How a game is stepped one key at a time
 // ---------------------------------------
 // The engine is the Phase I one (js/jsmain.js): NethackGame.start() runs

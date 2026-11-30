@@ -38,6 +38,27 @@
 // "O, absent", fields that an object's type does not select, and all-default
 // map columns are left out.
 //
+// Export facts at a glance (each line stands alone):
+// - Export is refused (throws) unless the last observation's phase is
+//   'command'; it is a pure read with no PRNG draw.
+// - manifest.gameId is always "game:phase2-session"; manifest.generation
+//   counts this session's exports from 1; checkpoint.inputSequence counts
+//   the keys step() passed on to the game in this session (an undo key
+//   that travels does not count; an imported game starts at 0);
+//   checkpoint.turnSequence and TimeState.turnSequence are game.moves.
+// - Every export includes the presentation part; manifest.levels is in
+//   string order of levelId; requirements are sorted.
+// - RNG streams: core and display are the live ISAAC64 states; lua is a
+//   fresh stream seeded from config.seed, never advanced (seededStream()).
+// - Fields equal to their schema default are written explicitly, not
+//   elided.
+// - Extension state: the global part's modules.v1 extension holds
+//   `modules` (id, version, namespace in installed order) and
+//   `moduleState` (each module's api.state map, with __host_enabled), and
+//   the modules' objectTypes, monsterTypes and artifactTypes; with
+//   no module enabled, global.extensions is {} and config.jsModules is
+//   omitted.
+//
 // Call and order. phase2-adapter.mjs session.exportLivesnap() calls
 // exportLivesnap() only when the last observation's phase is 'command'
 // (phase2/README.md, `exportLivesnap()`). The export runs in four passes:
@@ -302,7 +323,7 @@ function timeState(w, turns) {
     const birth = new Date(w.state.ubirthday * 1000);
     return {
         moves: int64(w.state.moves),
-        turnSequence: int64(turns),
+        turnSequence: int64(turns), // game.moves again (see exportLivesnap())
         elapsedSimulationSeconds: '0',
         birthDatetime: birth.toISOString().replace(/\.\d{3}Z$/, 'Z'),
         realTimeSeconds: '0',
@@ -1810,7 +1831,7 @@ export function objectRecord(w, obj) {
             ? [obj.ox, obj.oy] : null,
         quantity: int64(obj.quan),
         weight: obj.owt,
-        inventoryLetter: obj.invlet || '',
+        inventoryLetter: obj.invlet || '', // C invlet, which a dropped object keeps
         artifact: obj.oartifact ? key('artifact', obj.oartifact) : null,
         age: int64(obj.age),
         // A migrating object's owornmask holds its arrival (placement above).
@@ -2297,8 +2318,13 @@ function regionRecord(w, lev, r, n, byId) {
     };
 }
 
+// WaterLevelState (FIELDS 9.10; LevelDocument.waterLevel, FIELDS 8.1) for
+// the Planes of Water and Air:
 // mkmaze.c bubbles (state.air_bubbles, or the saved level's waterlevel):
-// x, y, dx, dy, mask { width, height, rows }; bounds are gbxmin..gbymax.
+// x, y, dx, dy, mask { width, height, rows }. bounds are C's
+// gbxmin..gbymax, which setup_waterlevel() sets on the 80x21 map to
+// lowX 4, lowY 2, highX 77, highY 19 (js/mkmaze.js). heroSteeringBubble is
+// non-null only on the current level when it is the Plane of Water.
 function waterLevelRecord(state, lev) {
     const saved = lev.current ? (state.air_bubbles?.length
         ? { bounds: state.waterlevel_bounds ?? { xmin: 4, ymin: 2, xmax: 77, ymax: 19 },
@@ -2603,7 +2629,16 @@ function moduleExtensions(w) {
 
 // `launch` is the createSession() config; `counters` holds the
 // process-local facts the judge ignores (gameId, generation, inputSequence)
-// and turns, the completed engine turns.
+// and turns. phase2-adapter.mjs session.exportLivesnap() passes:
+//   gameId         always the fixed string 'game:phase2-session';
+//   generation     this session's export count, 1 for its first export;
+//   inputSequence  keys step() passed on to the game in this session: not
+//                  an undo key that travels, nor a key after the game
+//                  ended; an imported game's session starts again at 0;
+//   turns          game.moves, the move counter (C svm.moves), written as both
+//                  checkpoint.turnSequence and TimeState.turnSequence.
+// Every export writes all three part kinds: global, one level part per
+// retained level, and the presentation part (never optional here).
 export function exportLivesnap(state, launch, counters) {
     const w = prepareWriter(state);
     const global = globalDocument(w, launch, counters);
@@ -2616,9 +2651,16 @@ export function exportLivesnap(state, launch, counters) {
             part: { partId: lev.id, format: 'nethack-livesnap-level-1' },
             roomOrder: doc.roomOrder });
     }
+    // The presentation part is written in every export (FIELDS 14).
     w.part = 'presentation';
     parts.presentation = presentationDocument(w);
+    // manifest.levels: string order of levelId, so "level:10" sorts before
+    // "level:2" (not numeric ledger order).
     levels.sort((a, b) => (a.levelId < b.levelId ? -1 : a.levelId > b.levelId ? 1 : 0));
+    // manifest.requirements: the modules.v1 id when the global part carries
+    // the module extension (some module enabled), and the
+    // map-descriptions.v1 id when any part, current level or not, carries
+    // map descriptions; sorted.
     const requirements = [];
     if (Object.keys(global.extensions).length)
         requirements.push('ai.mazesofmenace.phase2.modules.v1');

@@ -24,6 +24,54 @@
 //   4. Hook sites call extension_hook(event, payload); API.md section 3
 //      says where each one is and how its listeners' answers end the loop.
 //
+// Extension host facts at a glance (each line stands alone):
+// - Refused before character creation (list_extension_modules(),
+//   check_module_json()): a module.json field other than id, version,
+//   name, description, defaultEnabled, entry, replaces, adds; an id not
+//   matching /^[a-z][a-z0-9_-]{1,31}$/; a version that is not a positive
+//   integer; a name over 60 or a description over 160 printable ASCII
+//   characters; an entry that is not a module-tree .mjs path; "replaces"
+//   naming any branch but "sokoban" (this host replaces Sokoban only);
+//   any "adds" (added unconnected branches are not supported).
+// - Refused when an enabled module is loaded, after character creation
+//   (load_enabled_extensions(), module_tree_urls()): an import cycle
+//   (circular imports) among its files; an import of anything outside its
+//   own file tree, including bare specifiers such as 'node:fs'; an entry
+//   with no install export; a `definition` export when module.json has no
+//   "replaces"; an install(api) that returns a Promise (async install);
+//   a definition that breaks check_definition() (at most 4 conducts, one
+//   to five levels, direction "up", level ids /^[a-z][a-z0-9-]{1,31}$/).
+// - Loading needs no filesystem: each file becomes a base64
+//   data:text/javascript URL, relative imports rewritten to those URLs;
+//   a //# sourceURL=<module id>/<path> line names it in stack traces.
+// - The mods option: names split on spaces or '+', matched without case;
+//   "none" alone enables nothing; an unknown name is reported and skipped;
+//   a second module replacing the same branch is reported and skipped;
+//   the enabled list keeps config.jsModules (installed) order
+//   (parse_mods_option()).
+// - Hook loops (HOOK_RULES): first-false hooks stop at false (cmd_before
+//   also at 'handled'); monster_lifesave, chat and object_used stop at
+//   true (object_used also at 'used_up'), but object_used with how "loot"
+//   or "broken" runs every listener; door_message stops at the first
+//   non-empty string, and "" falls back to NetHack's own line; every other
+//   hook runs every listener and ignores the answers.
+// - Replacing Sokoban (extension_dungeon_data()): the branch keeps the
+//   internal name "Sokoban", has exactly n levels and is entered at the
+//   bottom (entry -1); definition.levels[i] gets dungeon base n - i, so
+//   levels[0], at base n, is where the stairs from the Dungeons of Doom
+//   arrive, and the last level is the top.
+// - Module state: install writes { __host_enabled: true } into the
+//   module's moduleState entry before install(api) runs, so
+//   api.state.get('__host_enabled') is true.
+// - Livesnap import: check_saved_modules() needs the record's modules
+//   among the configured ones in the same relative order with identical
+//   entry and files; restore_extension_state() replaces each module's
+//   state with its saved entry ({ __host_enabled: true } when missing) and
+//   refuses a saved schema_version that differs from the module version.
+// - Undo: game.extensions (enabled ids and moduleState) is part of every
+//   history point and is rolled back with the game; game.extensionRuntime
+//   (loaded modules, listeners, builders, types) is not.
+//
 // Where the extension's state lives
 // ---------------------------------
 // Everything a save, a Livesnap record or an undo snapshot must carry is in
@@ -361,8 +409,9 @@ const DATA_URL_PREFIX = 'data:text/javascript;base64,';
 
 // The data: URL of every file reachable from the module's entry, keyed by
 // path, with each relative import rewritten to its target's URL. Throws an
-// ExtensionModuleError for an import that leaves the tree, names a missing
-// or non-.mjs file, or closes a cycle.
+// ExtensionModuleError for an import that leaves the tree (a bare
+// specifier such as 'node:fs' included), names a missing or non-.mjs file,
+// or closes a cycle: circular imports among a module's files refuse it.
 export function module_tree_urls(listing) {
     const { files } = listing.record;
     const urls = new Map();
@@ -690,6 +739,8 @@ export async function load_enabled_extensions(state = game, ids = null) {
             throw new ExtensionModuleError(module.id, 'its entry does not export install(api)');
         const installed = { module, namespace, content: namespace.content ?? null };
         if (namespace.definition !== undefined) {
+            // A definition without module.json "replaces" is refused here,
+            // at load, not by check_module_json().
             if (!module.replaces)
                 throw new ExtensionModuleError(module.id,
                     'it exports a definition, so module.json must say which branch it "replaces"');

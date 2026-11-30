@@ -44,6 +44,48 @@
 //   api.monster.transfer       migrate_to_level() with MIGR_EXACT_XY
 //   api.des.*                  js/sp_lev.js, the level coder that runs .lua
 //                              level programs (createSpecialLevelApi())
+//
+// What operations answer, refuse and limit (each line stands alone; a
+// TypeError is thrown at the module, false or null means no effect):
+// - api.state.set: values are copied as JSON-like data; a string longer
+//   than 1048576 (1 MiB) code points, a member named __proto__ or a value
+//   nested too deeply throws TypeError; get of a missing key is undefined.
+// - api.transfer(levelId, message, at): TypeError when the hero is already
+//   on that level, message is not a string or at is not [x, y] on the map;
+//   returns false while a level change is already pending (u.utotype set),
+//   so a second transfer in the same command changes nothing; otherwise
+//   schedule_goto() and true.
+// - api.markPrize(oid): false (no change) when a prize was already marked
+//   or the Sokoban prize achievement is held, or no branch is loaded.
+// - api.setLock(oid, ...): false for an object that is not one of the
+//   calling module's own box types (a native chest included).
+// - api.monster.create: TypeError for a type not of this module; null,
+//   with no random draw, when goodpos() fails at (x, y); null too when
+//   makemon fails or a tame request does not take.
+// - api.monster.flee(mid, turns): turns 1 to 127, else TypeError.
+// - api.monster.transfer(mid, level, x, y): false for (x, y) off the map
+//   (x < 1 included) or a monster that is not the module's own.
+// - api.step / step_toward(): neighbours scanned row by row (dy -1..1
+//   outer, dx -1..1 inner); the first square that most reduces squared
+//   distance wins, so ties keep the earlier square; no diagonal through a
+//   door.
+// - api.map.setStructure / setTerrain: false and no change when the square
+//   is not a kind they may convert (setTerrain changes only stone, room,
+//   corridor, pool, moat, or a vertical or horizontal wall, so a door
+//   gives false).
+// - api.objects_at off the map returns []; api.monsterAt returns null.
+// - api.passage: printable ASCII and newlines, at most 65536 bytes; lines
+//   wrap at 76 characters, at the last space when there is one.
+// - Content limits (register_extension_content(), build_object_type(),
+//   build_monster_type()): namespace /^[a-z][a-z0-9_]{1,31}$/; ids
+//   <namespace>:<name>; monster level 0..49, speed 0..60, ac -40..10,
+//   magic_resistance 0..100, alignment -20..20, at most 6 attacks; object
+//   weight and cost 0..30000; artifact cost 0..100000; an object may not
+//   be like a coin, iron ball, iron chain, venom or a spellbook other
+//   than the novel; a module object type starts name-known and
+//   encountered (oc_name_known = oc_encountered = 1) with oc_prob 0, so it
+//   is never generated at random; two modules declaring one id must give identical JSON text,
+//   else the second module is refused.
 
 import { game } from './gstate.js';
 import { rn2, rn2_on_display_rng } from './rng.js';
@@ -1013,7 +1055,9 @@ const open_landing = (state, x, y) => !m_at(x, y, state) && (ACCESSIBLE(state.le
     || ((state.level.at(x, y).typ === POOL || state.level.at(x, y).typ === MOAT)
         && extension_water_support_at(x, y, state)));
 
-// API.md, `api.transfer`.
+// API.md, `api.transfer`. Returns false, changing nothing, while a
+// transfer or other level change is already pending (u.utotype set): the
+// first transfer of a command stands.
 async function transfer(state, levelId, message, at) {
     const dest = level_by_name(state, levelId);
     if (on_level(dest, state.u.uz)) throw new TypeError('api.transfer: the hero is on that level');

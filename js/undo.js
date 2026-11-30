@@ -24,6 +24,26 @@
 // same objects, puts storage back and rebuilds the extension reflection
 // overlays; the adapter then restarts the command chain.
 //
+// Undo facts at a glance (each line stands alone):
+// - A history point is stored as change records: only the objects that
+//   changed since the previous point (Snapshots.capture()), not a full copy,
+//   a JSON or Livesnap export, or a key replay.
+// - Moves kept: config.historyLimit, 100 when the launch config gives none
+//   (phase2-adapter.mjs); older points are pruned.
+// - The undo key is ^Z (0x1a), or ^Y (0x19) when number_pad is off and the
+//   y/z swap (num_pad_mode & 1, i.e. number_pad:-1) is on (undoKey()).
+// - A count before the key (87^Z) undoes that many moves; an all-zero count
+//   (0^Z) is not an undo, so the game itself receives the ^Z (undoRequest()).
+// - The undo conduct is u.uconduct.reserved1: the first key of a new move
+//   typed while undone moves wait to be redone raises it by one, before the
+//   game reads the key (UndoHistory.beforeKey()).
+// - With the undo option off, bare #undo and #redo do nothing but restore
+//   the screen from before '#'; ^Z goes to the game.
+// - Storage writes (save files in context.storage) are journalled and
+//   reversed by a travel; game.extensions (module state) is restored with
+//   the game; game.extensionRuntime is left out, and the reflection
+//   overlays are rebuilt after each travel.
+//
 // Why a restore restarts the command chain. When the player undoes, the game is
 // parked in an await deep in the engine (moveloop_core -> rhack -> parse ->
 // readchar -> nhgetch -> readKey), and that call stack's locals are not game

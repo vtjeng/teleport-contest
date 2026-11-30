@@ -65,6 +65,35 @@
 // adapter reports the import with `rng: []`. The record's `lua` stream is
 // not read: FIELDS 4.4 reserves it, and Lua's random calls draw from core.
 //
+// Import facts at a glance (each line stands alone):
+// - PRNG / RNG state on import: core and display streams installed LAST,
+//   after the screen redraw (end of import_livesnap()); lua stream ignored;
+//   boundaryReseeding is not read.
+// - Import refuses (throws, so importLivesnap() rejects) when: the record is
+//   not mazes-phase2-session-3; its config.seed, datetime, tzOffset,
+//   nethackrc, unix_username or configfile_path differs from the launch
+//   config (historyLimit is not compared; phase2-adapter.mjs
+//   checkRecordConfig()); its config.jsModules are not configured modules
+//   in the same relative order with identical entry and files
+//   (js/extensions.js check_saved_modules()); the module identities (id,
+//   version, namespace) differ from the configured modules'; a saved
+//   moduleState schema_version differs from the module's version; an
+//   autopickup-exception, message-rule or menu-colour pattern does not
+//   compile; a key binding or autocompletion names an unknown command; or
+//   the rebuild would wait for a key.
+// - Module state on import: each loaded module's api.state map is replaced
+//   by its saved moduleState entry, no defaults merged; a module with no
+//   entry gets { __host_enabled: true }; a key naming no loaded module is
+//   ignored (js/extensions.js restore_extension_state()).
+// - Recomputed, not read: the count of dead monsters awaiting cleanup
+//   (iflags.purge_monsters, every current-level monster with hit points
+//   below 1 except a vault guard), the vision and line-of-sight tables,
+//   object classes, monster templates, occupancy indexes, room links and
+//   chains (the derivations table above).
+// - The undo option comes from settings.historyEnabled; the hero's
+//   birthday from time.birthDatetime; the observation after an import
+//   reports no PRNG calls (`rng: []`).
+//
 // Known gaps, each listed with its evidence in docs/testing.md, "Deliberate
 // gaps". C state that FIELDS.md has no field for starts as a C restore in a
 // new process starts it: the shops already reported untended (shk.c
@@ -1580,7 +1609,8 @@ export async function import_livesnap(record, state = game) {
     const door = state.xlock?.door;
     if (door) state.xlock.door = state.level.at(door.x, door.y);
     // FIELDS 6.1: the cleanup counter is the number of `deleted` nodes,
-    // the dead monsters mon.c dmonsfree() will unlink (not a vault guard).
+    // the dead monsters awaiting cleanup that mon.c dmonsfree() will unlink
+    // (hit points below 1, not a vault guard); recounted here, never read.
     state.iflags.purge_monsters = 0;
     for (let m = state.level.monlist; m; m = m.nmon) if (m.mhp < 1 && !m.isgd) state.iflags.purge_monsters++;
     // Step 5: derivations.json, in order. The ones before
@@ -1589,7 +1619,7 @@ export async function import_livesnap(record, state = game) {
     // tail and resets vision, restore_extension_reflections() rebuilds the
     // module's reflection overlays from the api.state key its level
     // definition names (API.md, `level.reflectionState`), and redraw() is
-    // "presentation". The RNG streams
+    // "presentation". The RNG (PRNG) streams, core and display,
     // go back last, over whatever the redraw drew from the display stream.
     if (parts.presentation) restoreDisplayOptions(state, parts.presentation);
     deriveState(state);
