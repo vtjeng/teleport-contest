@@ -101,8 +101,10 @@ async function valley(des) {
     await des.object({ id: CORPSE, montype: PM_ARCHEOLOGIST });
     await des.object({ id: CORPSE, montype: PM_BARBARIAN });
     await des.object({ id: CORPSE, montype: PM_BARBARIAN });
-    await des.object({ id: CORPSE, montype: PM_CAVE_DWELLER });
-    await des.object({ id: CORPSE, montype: PM_CAVE_DWELLER });
+    // valley.lua names these "caveman" and "cavewoman", the male and female
+    // names, which give the corpse that gender (sp_lev.c lspo_object()).
+    await des.object({ id: CORPSE, montype: PM_CAVE_DWELLER, male: true });
+    await des.object({ id: CORPSE, montype: PM_CAVE_DWELLER, female: true });
     await des.object({ id: CORPSE, montype: PM_HEALER });
     await des.object({ id: CORPSE, montype: PM_HEALER });
     await des.object({ id: CORPSE, montype: PM_KNIGHT });
