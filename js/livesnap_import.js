@@ -60,7 +60,7 @@ import { maybe_shuffle_customizations } from './glyphs.js';
 import { load_symset } from './symbols.js';
 import { add_menu_coloring_parsed } from './coloratt.js';
 import { parse_status_hl1 } from './options.js';
-import { PRIMARYSET, ROGUESET } from './const.js';
+import { ALTAR, PRIMARYSET, ROGUESET } from './const.js';
 import {
     FOUNTAIN, GRAVE, LFILE_EXISTS, LS_MONSTER, LS_OBJECT, NON_PM, OBJ_BURIED, OBJ_CONTAINED,
     OBJ_DELETED, OBJ_FLOOR, OBJ_FREE, OBJ_INVENT, OBJ_MIGRATING, OBJ_MINVENT, OBJ_ONBILL,
@@ -232,9 +232,14 @@ function terrainBits(cell) {
 function terrainCellBits(cell) {
     if (!TERRAIN) {
         TERRAIN = new Map();
+        // The smallest flags giving a state win. An altar's AM_MASK is one of
+        // 0, 1, 2 and 4 (Align2amask()); 3, which Amask2align() also reads as
+        // lawful, would otherwise beat 4.
         for (let typ = KEYS.terrain.length - 1; typ >= 0; typ--) {
-            for (let flags = 31; flags >= 0; flags--)
+            for (let flags = 31; flags >= 0; flags--) {
+                if (typ === ALTAR && (flags & 7) === 3) continue;
                 TERRAIN.set(JSON.stringify(sortKeys(X.terrainFlagState(typ, flags))), [typ, flags]);
+            }
         }
     }
     const probe = X.terrainFlagState(ix('terrain', cell.terrain), 0);

@@ -17,6 +17,7 @@ import { observationDifference } from './livesnap-roundtrip.mjs';
 import { TRANSFORMS, transformRecord } from './livesnap-transform.mjs';
 import { QuendorGame } from './quendor-play.mjs';
 import { game } from '../js/gstate.js';
+import { ALTAR } from '../js/const.js';
 
 const kit = (name) => JSON.parse(readFileSync(new URL(`../phase2/example/${name}`, import.meta.url), 'utf8'));
 const example = kit('session.json');
@@ -239,4 +240,22 @@ test('an import starts a fresh undo history and keeps the undo preference', asyn
     const [z] = await play(again.session, ['\x1a']);
     assert.match(rows(z.screen)[0], /Suspend command not available\./);
     await again.session.close();
+});
+
+test('an altar of each alignment imports with the altar mask C gives it', async () => {
+    // mkroom.c and sp_lev.c set rm.altarmask from Align2amask(): AM_NONE 0,
+    // AM_CHAOTIC 1, AM_NEUTRAL 2 or AM_LAWFUL 4, each with or without
+    // AM_SHRINE 8. The square two east of the hero, in the start room, is
+    // made an altar of each in turn.
+    for (const mask of [0, 1, 2, 4, 8, 9, 10, 12]) {
+        const { session } = await createSession(CONFIG);
+        await play(session, [' ', 's']);
+        const [x, y] = [game.u.ux + 2, game.u.uy];
+        Object.assign(game.level.locations[x][y], { typ: ALTAR, flags: mask });
+        const record = await session.exportLivesnap();
+        await session.close();
+        const imported = await importLivesnap(record, CONFIG);
+        assert.equal(game.level.locations[x][y].flags, mask, `altar mask ${mask}`);
+        await imported.session.close();
+    }
 });
