@@ -307,3 +307,23 @@ test('an import keeps the record\'s pantheon, beginner flag and current gender',
     assert.equal(again.gameplayFlags.beginner ?? false, false);
     assert.equal(again.player.gender, 'male');
 });
+
+test('a monster dead at the boundary is purged after an import as in the exporting game', async () => {
+    // FIELDS 6.1: a `deleted` monster is a dead node awaiting dmonsfree(),
+    // and a reader rebuilds the cleanup counter (iflags.purge_monsters)
+    // from the number of them. CONFIG's Valkyrie has her kitten beside her;
+    // the record makes it such a node (hit points 0), and the next turn's
+    // dmonsfree() must find the count it expects, with no impossible().
+    const { session } = await createSession(CONFIG);
+    await play(session, [' ', 's']);
+    const record = await session.exportLivesnap();
+    await session.close();
+    const level = record.game.parts[record.game.manifest.currentLevel];
+    const pet = Object.values(level.entities.monsters).find((m) => m.extra?.pet);
+    Object.assign(pet, { placement: 'deleted', hitPoints: 0 });
+    const imported = await importLivesnap(record, CONFIG);
+    const [after] = await play(imported.session, ['s']);
+    await imported.session.close();
+    assert.doesNotMatch(rows(after.screen)[0], /dmonsfree/);
+    assert.equal(after.phase, 'command');
+});

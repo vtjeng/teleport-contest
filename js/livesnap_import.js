@@ -422,7 +422,9 @@ function fillMonster(r, mon, rec, levels) {
     for (const [wire, bit] of X.TRANSIT_BITS) if (rec.transitState[wire]) mstate |= bit;
     if (rec.placement === 'limbo') mstate |= 0x08 | 0x04;
     if (rec.placement === 'migrating') mstate |= 0x04;
-    if (rec.placement === 'detached') mstate |= 0x02;
+    // mon.c m_detach() sets MON_DETACH on every monster it takes off the
+    // map, a dead one (`deleted`) included.
+    if (rec.placement === 'detached' || rec.placement === 'deleted') mstate |= 0x02;
     mon.mstate = rec.unmodeledState?.mstate ?? mstate;
     if (rec.speciesLeftovers) mon.migflags |= 8192;
     appearanceFields(mon, rec.appearance);
@@ -1473,6 +1475,10 @@ export async function import_livesnap(record, state = game) {
         state._savedLevels[idNumber(lid)] = snap;
     }
     installCurrent(state, snaps.get(currentId));
+    // FIELDS 6.1: the cleanup counter is the number of `deleted` nodes,
+    // the dead monsters mon.c dmonsfree() will unlink (not a vault guard).
+    state.iflags.purge_monsters = 0;
+    for (let m = state.level.monlist; m; m = m.nmon) if (m.mhp < 1 && !m.isgd) state.iflags.purge_monsters++;
     // Step 5: derivations.json, in order.
     if (parts.presentation) restoreDisplayOptions(state, parts.presentation);
     deriveState(state);
