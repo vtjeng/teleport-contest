@@ -155,6 +155,7 @@ import {
     is_bat,
     is_neuter,
     is_unicorn,
+    is_mplayer,
     mindless,
     mon_learns_traps,
     throws_rocks,
@@ -321,6 +322,7 @@ import {
     mkobj_at,
     mksobj,
     next_ident,
+    is_sword,
     rnd_class,
     set_corpsenm,
     weight,
@@ -464,6 +466,7 @@ import {
     SLIME_MOLD,
     SLING,
     SPBOOK_CLASS,
+    SPE_BOOK_OF_THE_DEAD,
     SPE_DIG,
     SPETUM,
     STATUE,
@@ -1087,7 +1090,8 @@ function addFreshMonsterObject(monster, obj, normalized) {
 }
 
 // C ref: makemon.c mongets(). Lawful minions receive uncursed, nonnegative,
-// proofed gear; the separate prince-quality floor follows that normalization.
+// proofed gear, and a player-monster's sword is +3..+6; the invocation items
+// are normalized; the separate prince-quality floor follows.
 export function mongets(monster, otyp, normalized) {
     if (!otyp) return null;
     const obj = mksobj(otyp, true, false, normalized);
@@ -1099,6 +1103,21 @@ export function mongets(monster, otyp, normalized) {
         if (obj.spe < 0) obj.spe = 0;
         obj.oerodeproof = true;
         obj.oeroded = obj.oeroded2 = 0;
+    } else if (is_mplayer(monster.data) && is_sword(obj)) {
+        obj.spe = 3 + normalized.random.rn2(4);
+    }
+    // The invocation items come plain: an unlit, empty Candelabrum whose
+    // age (burn time) is 0, an uncursed Bell, a cursed Book of the Dead.
+    if (obj.otyp === CANDELABRUM_OF_INVOCATION) {
+        obj.spe = 0;
+        obj.age = 0;
+        obj.lamplit = false;
+        obj.blessed = obj.cursed = false;
+    } else if (obj.otyp === BELL_OF_OPENING) {
+        obj.blessed = obj.cursed = false;
+    } else if (obj.otyp === SPE_BOOK_OF_THE_DEAD) {
+        obj.blessed = false;
+        obj.cursed = true;
     }
     if (monster.data.mflags2 & M2_PRINCE) {
         if (obj.oclass === WEAPON_CLASS && obj.spe < 1) obj.spe = 1;
