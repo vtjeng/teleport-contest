@@ -460,3 +460,24 @@ test('a context pointer to an entity on another level is kept by its id', async 
     await imported.session.close();
     assert.deepEqual(again.game.parts.global.commandContext, cc);
 });
+
+test('a vault guard parked dead is imported without MON_DETACH', async () => {
+    // mon.c mondead() returns before m_detach() for a vault guard whose
+    // corridor is not yet clear (vault.c grddead() parks him), so he stays
+    // on the list dead, without MON_DETACH and not counted for dmonsfree().
+    // The kitten of the dead-node test is made such a guard.
+    const { session } = await createSession(CONFIG);
+    await play(session, [' ', 's']);
+    const record = await session.exportLivesnap();
+    await session.close();
+    const level = record.game.parts[record.game.manifest.currentLevel];
+    const pet = Object.values(level.entities.monsters).find((m) => m.extra?.pet);
+    Object.assign(pet, { placement: 'deleted', hitPoints: 0 });
+    pet.statuses.vaultGuard = true;
+    const imported = await importLivesnap(record, CONFIG);
+    let guard = null;
+    for (let m = game.level.monlist; m; m = m.nmon) if (m.isgd) guard = m;
+    assert.equal(guard.mstate & 0x02, 0); // MON_DETACH
+    assert.equal(game.iflags.purge_monsters, 0);
+    await imported.session.close();
+});
