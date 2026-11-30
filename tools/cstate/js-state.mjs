@@ -243,6 +243,15 @@ export function jsSections(game) {
         // message window; gt.toplines is state._ttyToplines and gp.prevmsg
         // state._ttyPreviousMessage.
         history: historyView(s),
+        // The option lists js/livesnap.js gameplayFlags() reads; the key
+        // bindings are js/cmd.js's binding model.
+        options: {
+            apelist: chain(s.ga?.apelist, 'next'),
+            plinemsg_types: chain(s.gp?.plinemsg_types, 'next'),
+            menu_colorings: chain(s.gm?.menu_colorings, 'next'),
+            cmdbinds: (s.commandBindings?.bindings ?? []).map((b) => ({ key: b.key & 0xFF,
+                userbind: b.userbind, param: b.param ?? null, command: b.command })),
+        },
         // js/nhlua.js keeps the tutorial's two callbacks as
         // state.tutorialCallbacks and the tutorial gates of
         // nhcore_call_available[] (the others it treats as available).

@@ -989,6 +989,60 @@ sec_script(void)
     cs_obj_end();
 }
 
+/* FIELDS 4.6 option lists: ga.apelist (AUTOPICKUP_EXCEPTION),
+ * gp.plinemsg_types (MSGTYPE), gm.menu_colorings (MENUCOLOR), and
+ * gc.Cmd.cmdbinds, the key binding chain (BIND), each in chain order. */
+static void
+sec_options(void)
+{
+    struct autopickup_exception *ape;
+    struct plinemsg_type *pm;
+    struct menucoloring *mc;
+    struct Cmd_bind *b;
+
+    cs_obj_begin();
+    cs_key("apelist");
+    cs_arr_begin();
+    for (ape = ga.apelist; ape; ape = ape->next) {
+        cs_obj_begin();
+        cs_key("pattern"); cs_str(ape->pattern);
+        cs_key("grab"); cs_int(ape->grab);
+        cs_obj_end();
+    }
+    cs_arr_end();
+    cs_key("plinemsg_types");
+    cs_arr_begin();
+    for (pm = gp.plinemsg_types; pm; pm = pm->next) {
+        cs_obj_begin();
+        cs_key("msgtype"); cs_int(pm->msgtype);
+        cs_key("pattern"); cs_str(pm->pattern);
+        cs_obj_end();
+    }
+    cs_arr_end();
+    cs_key("menu_colorings");
+    cs_arr_begin();
+    for (mc = gm.menu_colorings; mc; mc = mc->next) {
+        cs_obj_begin();
+        cs_key("origstr"); cs_str(mc->origstr);
+        cs_key("color"); cs_int(mc->color);
+        cs_key("attr"); cs_int(mc->attr);
+        cs_obj_end();
+    }
+    cs_arr_end();
+    cs_key("cmdbinds");
+    cs_arr_begin();
+    for (b = gc.Cmd.cmdbinds; b; b = b->next) {
+        cs_obj_begin();
+        cs_key("key"); cs_int(b->key);
+        cs_key("userbind"); cs_int(b->userbind);
+        cs_key("param"); cs_str(b->param);
+        cs_key("command"); cs_str(b->cmd ? b->cmd->ef_txt : 0);
+        cs_obj_end();
+    }
+    cs_arr_end();
+    cs_obj_end();
+}
+
 struct cs_section {
     const char *name;
     void (*fn)(void);
@@ -1018,6 +1072,7 @@ static struct cs_section cs_sections[] = {
     { "cmdctx", sec_cmdctx, 0 }, { "progress", sec_progress, 0 },
     { "extras", sec_extras, 0 }, { "rng", sec_rng, 0 },
     { "history", sec_history, 0 }, { "script", sec_script, 0 },
+    { "options", sec_options, 0 },
 };
 
 /* The level the hero is leaving, dumped when goto_level() hands it to
