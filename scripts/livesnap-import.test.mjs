@@ -327,3 +327,20 @@ test('a monster dead at the boundary is purged after an import as in the exporti
     assert.doesNotMatch(rows(after.screen)[0], /dmonsfree/);
     assert.equal(after.phase, 'command');
 });
+
+test('a glob imports with the species of its type', async () => {
+    // mkobj.c mksobj_init() gives a glob corpsenm PM_GRAY_OOZE plus its
+    // type's offset from GLOB_OF_GRAY_OOZE; FIELDS 7.1 types a glob
+    // (stateKind none) by its object type alone, so a reader derives it.
+    // eat.c eatcorpse() reads it when the glob is eaten. CONFIG's
+    // Valkyrie wishes (^W, debug mode) for a glob of brown pudding.
+    const { session } = await createSession(CONFIG);
+    await play(session, [' ', ...'\x17glob of brown pudding\r']);
+    const glob = () => { for (let o = game.invent; o; o = o.nobj) if (o.globby) return o; return null; };
+    const species = glob().corpsenm;
+    const record = await session.exportLivesnap();
+    await session.close();
+    const imported = await importLivesnap(record, CONFIG);
+    assert.equal(glob().corpsenm, species);
+    await imported.session.close();
+});
