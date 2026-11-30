@@ -98,6 +98,8 @@ const out = {
         files: files.length,
         sessions: merged.sessions.length,
         boundaries: merged.sessions.reduce((a, s) => a + s.compared, 0),
+        outOfSync: merged.sessions.reduce((a, s) => a + s.outOfSync, 0),
+        desyncedSessions: merged.sessions.filter((s) => s.desync).length,
         notReproduced: merged.notReproduced.length,
         errors: merged.sessions.filter((s) => s.errors.length).length,
     },

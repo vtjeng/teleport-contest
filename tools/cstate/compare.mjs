@@ -86,7 +86,11 @@ async function replay(file) {
     const { segments } = normalizeSession(JSON.parse(fs.readFileSync(file, 'utf8')));
     const storage = memoryStorage();
     const info = { session: name, boundaries: 0, compared: 0, onlyJs: [], onlyC: [], errors: [],
-        unported: [], differing: 0, missingDump: false };
+        unported: [], differing: 0, missingDump: false, desync: null, outOfSync: 0 };
+    // A state comparison means something only while the port still plays
+    // the recording: from the first step whose PRNG calls differ from the
+    // recording's, boundaries are counted in outOfSync and not compared.
+    let inSync = true;
     for (const [si, segment] of segments.entries()) {
         const dump = readDump(path.join(dumpDir, `${name}.seg${si}.jsonl`));
         if (!dump) { info.missingDump = true; continue; }
@@ -98,7 +102,14 @@ async function replay(file) {
             let obs = opened.observation;
             const keys = [...(segment.moves || '')];
             for (let k = 0; ; k++) {
-                if (obs.phase === 'command') {
+                const want = (segment.steps?.[k]?.rng ?? []).map((e) => e.replace(/ @ .*$/u, ''))
+                    .filter((e) => !e.startsWith('~'));
+                if (inSync && segment.steps?.[k] && JSON.stringify(want) !== JSON.stringify(obs.rng)) {
+                    inSync = false;
+                    info.desync = `${si}:${k}`;
+                }
+                if (obs.phase === 'command' && !inSync) info.outOfSync++;
+                else if (obs.phase === 'command') {
                     info.boundaries++;
                     seen.add(k);
                     const c = dump.get(k);
@@ -127,7 +138,7 @@ async function replay(file) {
         } finally {
             await session?.close();
         }
-        for (const k of dump.keys()) if (!seen.has(k)) info.onlyC.push(`${si}:${k}`);
+        for (const k of dump.keys()) if (!seen.has(k) && inSync) info.onlyC.push(`${si}:${k}`);
     }
     info.unported = [...new Set(info.unported)];
     return info;

@@ -65,6 +65,16 @@ function locColumn(game, read) {
     return out;
 }
 
+// region.c callbacks[] (INSIDE_GAS_CLOUD 0, EXPIRE_GAS_CLOUD 1, NO_CALLBACK
+// -1), which the port names by function; region.h player_flags
+// (REG_HERO_INSIDE 1, REG_NOT_HEROS 2), which it keeps as two booleans.
+const CALLBACK = { inside_gas_cloud: 0, expire_gas_cloud: 1 };
+const callbackIndex = (f) => (f == null ? -1 : CALLBACK[typeof f === 'function' ? f.name : f] ?? f);
+const regionView = (r) => ({ ...r,
+    expire_f: callbackIndex(r.expire_f), can_enter_f: callbackIndex(r.can_enter_f),
+    enter_f: callbackIndex(r.enter_f), can_leave_f: callbackIndex(r.can_leave_f),
+    leave_f: callbackIndex(r.leave_f), inside_f: callbackIndex(r.inside_f),
+    player_flags: (r.hero_inside ? 1 : 0) | (r.heros_fault ? 0 : 2) });
 const roomView = (r) => (r.created_roomnoidx === undefined ? r : { ...r, roomnoidx: r.created_roomnoidx });
 
 export function jsSections(game) {
@@ -190,6 +200,13 @@ export function jsSections(game) {
             align_oldmoves: s.align_shift_static?.oldmoves,
             align_lev: s.align_shift_static?.lev?.dlevel ?? s.align_shift_static?.lev ?? null,
             save_hs: s.save_hs, saved_hs: s.saved_hs, pickmovetime: s.shk_pickmovetime,
+        },
+        // Each level worm as worm.c holds it: segments tail to head.
+        extras: {
+            regions: (s.level.regions ?? []).map(regionView),
+            worms: (s.level.worms ?? []).flatMap((w, n) => (w && n ? [{ wormno: n, growtime: w.growtime,
+                segments: w.segments }] : [])),
+            fruits: chain(s.gf?.ffruit, 'nextf'),
         },
         progress: {
             artiexist: s.artiexist, artidisco: s.artidisco,
