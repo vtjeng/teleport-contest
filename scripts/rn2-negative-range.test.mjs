@@ -13,6 +13,8 @@ import test from 'node:test';
 
 import { game } from '../js/gstate.js';
 import { isaac64_next_uint64 } from '../js/isaac64.js';
+// Installs sync_impossible() as rng.js's reporter, as every game loads it.
+import '../js/source_steps.js';
 import {
     cloneIsaacContext, d, enableRngLog, getRngLog, initRng, rn2, rnd, rnl,
 } from '../js/rng.js';

@@ -390,6 +390,7 @@ export const REGISTRY = {
     'rng.js:_rngLogEnabled': ['session', 'Logging switch, set by enableRngLog() at session start.'],
     'rng.js:_termination': ['session', 'Segment termination state and its pending race waiters; resetTermination() at start.'],
     'rng.js:_queuedOutput': ['session', 'Queued-output diagnostics; resetQueuedOutput() at start.'],
+    'rng.js:syncImpossible': ['constant', 'source_steps.js sync_impossible(), which that module installs once when it loads.'],
 
     // Caches and tables built from fixed data.
     'glyph_ids.js:SOURCE_GLYPH_NUMBER_BY_FOLDED_ID': ['constant', 'Index built once at module load from the glyph ID catalog.'],

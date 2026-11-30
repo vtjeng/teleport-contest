@@ -3,7 +3,6 @@
 
 import { isaac64_init, isaac64_next_uint64 } from './isaac64.js';
 import { game } from './gstate.js';
-import { sync_impossible } from './source_steps.js';
 
 let _rngLog = [];
 let _rngLogEnabled = false;
@@ -238,9 +237,16 @@ export async function raceTermination(body) {
 // development build (patchlevel.h:35 NH_STATUS_WIP), so a range they cannot
 // draw from is reported with impossible("rn2(%d) attempted") and answered
 // without a draw: 0, or 1 for rnd() and d(). The report is queued for the
-// nearest waiting caller to print (see "Queued output" above).
+// nearest waiting caller to print (see "Queued output" above), through
+// js/source_steps.js sync_impossible(), which that module installs here:
+// importing it would load the display modules from rng.js, which they import.
+let syncImpossible;
+export function set_rng_impossible(report) {
+    syncImpossible = report;
+}
+
 function attempted(call, state) {
-    sync_impossible(`${call} attempted`, state);
+    syncImpossible(`${call} attempted`, state);
 }
 
 function rn2From(context, x, log, state = game) {
