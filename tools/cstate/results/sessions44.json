@@ -1,8 +1,9 @@
 {
- "note": "44 sessions (sessions/ and sessions/holdout/) at 40db2df4 plus the oracle sections of d1d55521: the port against the C oracle at every command boundary",
+ "note": "the 44 sessions (sessions/ and sessions/holdout/), the port at this commit against the C oracle at every command boundary",
  "totals": {
   "sessions": 44,
   "boundaries": 5254,
+  "outOfSync": 0,
   "cOnlyBoundaries": 81,
   "jsOnlyBoundaries": 0,
   "errors": 0
@@ -11,6 +12,7 @@
   {
    "session": "seed0004-feeding-pony",
    "compared": 302,
+   "desync": null,
    "onlyC": [],
    "onlyJs": [],
    "errors": [],
@@ -19,6 +21,7 @@
   {
    "session": "seed0006-wizard-water-demon",
    "compared": 41,
+   "desync": null,
    "onlyC": [],
    "onlyJs": [],
    "errors": [],
@@ -27,6 +30,7 @@
   {
    "session": "seed0007-rogue-snake-swamp",
    "compared": 110,
+   "desync": null,
    "onlyC": [
     "0:19"
    ],
@@ -37,6 +41,7 @@
   {
    "session": "seed0012-monk-vault-escort",
    "compared": 209,
+   "desync": null,
    "onlyC": [],
    "onlyJs": [],
    "errors": [],
@@ -45,6 +50,7 @@
   {
    "session": "seed0013-friday13-save-then-fullmoon-restore",
    "compared": 47,
+   "desync": null,
    "onlyC": [
     "0:33",
     "0:35"
@@ -56,6 +62,7 @@
   {
    "session": "seed0013-rogue-friday13-combat",
    "compared": 38,
+   "desync": null,
    "onlyC": [
     "0:33",
     "0:35"
@@ -67,6 +74,7 @@
   {
    "session": "seed0014-dequa-fountain-explore",
    "compared": 508,
+   "desync": null,
    "onlyC": [],
    "onlyJs": [],
    "errors": [],
@@ -75,6 +83,7 @@
   {
    "session": "seed0015-valk-level2-pit-dog-wait",
    "compared": 37,
+   "desync": null,
    "onlyC": [],
    "onlyJs": [],
    "errors": [],
@@ -83,6 +92,7 @@
   {
    "session": "seed0016-healer-newmoon-eat-zap",
    "compared": 17,
+   "desync": null,
    "onlyC": [],
    "onlyJs": [],
    "errors": [],
@@ -91,6 +101,7 @@
   {
    "session": "seed0017-samurai-altar-pray",
    "compared": 47,
+   "desync": null,
    "onlyC": [],
    "onlyJs": [],
    "errors": [],
@@ -99,6 +110,7 @@
   {
    "session": "seed0030-ten-diverse-deaths",
    "compared": 1638,
+   "desync": null,
    "onlyC": [
     "2:58",
     "2:60",
@@ -167,6 +179,7 @@
   {
    "session": "seed0077-rogue-chargen",
    "compared": 12,
+   "desync": null,
    "onlyC": [],
    "onlyJs": [],
    "errors": [],
@@ -175,6 +188,7 @@
   {
    "session": "seed0102-ranger-name-cancel",
    "compared": 8,
+   "desync": null,
    "onlyC": [],
    "onlyJs": [],
    "errors": [],
@@ -183,6 +197,7 @@
   {
    "session": "seed0103-knight-ride-pony",
    "compared": 10,
+   "desync": null,
    "onlyC": [],
    "onlyJs": [],
    "errors": [],
@@ -191,6 +206,7 @@
   {
    "session": "seed0104-knight-ride-combat",
    "compared": 22,
+   "desync": null,
    "onlyC": [],
    "onlyJs": [],
    "errors": [],
@@ -199,6 +215,7 @@
   {
    "session": "seed0105-valk-chat-lamp-ration",
    "compared": 8,
+   "desync": null,
    "onlyC": [],
    "onlyJs": [],
    "errors": [],
@@ -207,6 +224,7 @@
   {
    "session": "seed0107-samurai-twoweapon-enhance",
    "compared": 42,
+   "desync": null,
    "onlyC": [],
    "onlyJs": [],
    "errors": [],
@@ -215,6 +233,7 @@
   {
    "session": "seed0108-wizard-extcmd-wishlist",
    "compared": 43,
+   "desync": null,
    "onlyC": [],
    "onlyJs": [],
    "errors": [],
@@ -223,6 +242,7 @@
   {
    "session": "seed0200-monk-north-search",
    "compared": 29,
+   "desync": null,
    "onlyC": [],
    "onlyJs": [],
    "errors": [],
@@ -231,6 +251,7 @@
   {
    "session": "seed0360-wizard-world-tour",
    "compared": 335,
+   "desync": null,
    "onlyC": [],
    "onlyJs": [],
    "errors": [],
@@ -239,6 +260,7 @@
   {
    "session": "seed0361-archeologist-tour",
    "compared": 117,
+   "desync": null,
    "onlyC": [],
    "onlyJs": [],
    "errors": [],
@@ -247,6 +269,7 @@
   {
    "session": "seed0367-priest-quest-tour",
    "compared": 74,
+   "desync": null,
    "onlyC": [],
    "onlyJs": [],
    "errors": [],
@@ -255,6 +278,7 @@
   {
    "session": "seed0373-barbarian-quest-tour",
    "compared": 24,
+   "desync": null,
    "onlyC": [],
    "onlyJs": [],
    "errors": [],
@@ -263,6 +287,7 @@
   {
    "session": "seed0383-wizard-hallucinate",
    "compared": 49,
+   "desync": null,
    "onlyC": [],
    "onlyJs": [],
    "errors": [],
@@ -271,6 +296,7 @@
   {
    "session": "seed0501-priest-cast-read-turn",
    "compared": 9,
+   "desync": null,
    "onlyC": [],
    "onlyJs": [],
    "errors": [],
@@ -279,6 +305,7 @@
   {
    "session": "seed0900-tourist-explore-actions",
    "compared": 15,
+   "desync": null,
    "onlyC": [],
    "onlyJs": [],
    "errors": [],
@@ -287,6 +314,7 @@
   {
    "session": "seed1150-caveman-explore-move",
    "compared": 38,
+   "desync": null,
    "onlyC": [],
    "onlyJs": [],
    "errors": [],
@@ -295,6 +323,7 @@
   {
    "session": "seed1500-rogue-explore-move",
    "compared": 23,
+   "desync": null,
    "onlyC": [],
    "onlyJs": [],
    "errors": [],
@@ -303,6 +332,7 @@
   {
    "session": "seed2200-wizard-quaff-zap-read",
    "compared": 56,
+   "desync": null,
    "onlyC": [],
    "onlyJs": [],
    "errors": [],
@@ -311,6 +341,7 @@
   {
    "session": "seed2600-wizard-custom-binds",
    "compared": 21,
+   "desync": null,
    "onlyC": [],
    "onlyJs": [],
    "errors": [],
@@ -319,6 +350,7 @@
   {
    "session": "seed5002-wizard-coverage-pair",
    "compared": 79,
+   "desync": null,
    "onlyC": [
     "1:177",
     "1:198",
@@ -337,6 +369,7 @@
   {
    "session": "seed5006-tourist-stress-disaster",
    "compared": 32,
+   "desync": null,
    "onlyC": [],
    "onlyJs": [],
    "errors": [],
@@ -345,6 +378,7 @@
   {
    "session": "seed8000-tourist-starter",
    "compared": 19,
+   "desync": null,
    "onlyC": [],
    "onlyJs": [],
    "errors": [],
@@ -353,6 +387,7 @@
   {
    "session": "seed0002-healer-reflection-drummer",
    "compared": 367,
+   "desync": null,
    "onlyC": [],
    "onlyJs": [],
    "errors": [],
@@ -361,6 +396,7 @@
   {
    "session": "seed0009-swimmer-mforce",
    "compared": 33,
+   "desync": null,
    "onlyC": [
     "0:47",
     "0:53",
@@ -373,6 +409,7 @@
   {
    "session": "seed0060-orc-rogue-kick-search",
    "compared": 31,
+   "desync": null,
    "onlyC": [],
    "onlyJs": [],
    "errors": [],
@@ -381,6 +418,7 @@
   {
    "session": "seed0101-ranger-quiver-throw-travel-engrave",
    "compared": 10,
+   "desync": null,
    "onlyC": [],
    "onlyJs": [],
    "errors": [],
@@ -389,6 +427,7 @@
   {
    "session": "seed0106-priest-extcmd-sweep",
    "compared": 96,
+   "desync": null,
    "onlyC": [],
    "onlyJs": [],
    "errors": [],
@@ -397,6 +436,7 @@
   {
    "session": "seed0116-wizard-wear-shop",
    "compared": 48,
+   "desync": null,
    "onlyC": [
     "0:87",
     "0:90",
@@ -409,6 +449,7 @@
   {
    "session": "seed0398-wizard-wandpoly-pile",
    "compared": 23,
+   "desync": null,
    "onlyC": [],
    "onlyJs": [],
    "errors": [],
@@ -417,6 +458,7 @@
   {
    "session": "seed0399-wizard-hallu-actions",
    "compared": 34,
+   "desync": null,
    "onlyC": [],
    "onlyJs": [],
    "errors": [],
@@ -425,6 +467,7 @@
   {
    "session": "seed0700-samurai-explore-descend",
    "compared": 43,
+   "desync": null,
    "onlyC": [],
    "onlyJs": [],
    "errors": [],
@@ -433,6 +476,7 @@
   {
    "session": "seed1800-tourist-eat-throw",
    "compared": 7,
+   "desync": null,
    "onlyC": [],
    "onlyJs": [],
    "errors": [],
@@ -441,6 +485,7 @@
   {
    "session": "seed4500-knight-coverage",
    "compared": 503,
+   "desync": null,
    "onlyC": [
     "0:1035",
     "0:1077"
@@ -2182,8 +2227,7 @@
   {
    "path": "rooms.rooms[].sbrooms[]",
    "kinds": {
-    "js-undefined": 849607,
-    "value": 1265
+    "js-undefined": 849607
    },
    "boundaries": 4815,
    "sessions": 43,
@@ -3191,8 +3235,7 @@
   {
    "path": "rooms.subrooms[].sbrooms[]",
    "kinds": {
-    "js-undefined": 30429,
-    "value": 3
+    "js-undefined": 30429
    },
    "boundaries": 164,
    "sessions": 6,

@@ -18,6 +18,8 @@
 // boundary, engine errors the adapter contained, and game.unported.
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
 import { createSession } from '../../phase2-adapter.mjs';
 import { game } from '../../js/gstate.js';
 import { launchConfig, memoryStorage } from '../../scripts/phase2-replay.mjs';
@@ -26,13 +28,19 @@ import { jsSections, cSections } from './js-state.mjs';
 import { compareValue } from './compare-value.mjs';
 import { ignored } from './ignore.mjs';
 
+const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+
 const [dumpDir, outFile, ...files] = process.argv.slice(2);
 if (!files.length) {
     console.error('usage: node tools/cstate/compare.mjs <dump-dir> <out.json> <file.session.json>...');
     process.exit(2);
 }
 
-const sessionName = (f) => path.basename(f).replace(/\.session\.json$/, '');
+// A recording's dump name: its path from the repository root with each
+// directory separator as `~`, since recordings in different directories
+// share file names (recordings/bigrm-1.lua/ and bigrm-2.lua/ both hold
+// wizloaddes-repeated-random-variants).
+const sessionName = (f) => path.relative(REPO, path.resolve(f)).replace(/\.session\.json$/, '').replaceAll(path.sep, '~');
 const paths = new Map(); // generalised path -> aggregate
 const sessions = [];
 

@@ -19,6 +19,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
+const REPO = path.resolve(HERE, '..', '..');
 const CHUNK = 8;
 const [oracle, outDir, jobsArg, listFile] = process.argv.slice(2);
 if (!listFile) {
@@ -49,7 +50,7 @@ async function doChunk(n) {
         const reproduced = [];
         const notReproduced = [];
         for (const f of chunks[n]) {
-            const name = path.basename(f).replace(/\.session\.json$/, '');
+            const name = path.relative(REPO, path.resolve(f)).replace(/\.session\.json$/, '').replaceAll(path.sep, '~');
             const check = path.join(dumps, `${name}.check.json`);
             const ok = fs.existsSync(check) && JSON.parse(fs.readFileSync(check, 'utf8')).same;
             (ok ? reproduced : notReproduced).push(f);
