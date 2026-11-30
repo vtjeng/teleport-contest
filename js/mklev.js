@@ -598,7 +598,13 @@ export function initialize_themeroom_branch(state = game, random = rn2) {
 function themerooms_post_level_generate(state = game) {
     const dnum = state.u?.uz?.dnum ?? 0;
     if (!luathemes_at(dnum, state)) return;
+    // mklev.c:1184-1188: the callback runs with iflags.in_lua set and clears
+    // it afterwards, so a quest-pager state made earlier no longer counts as
+    // running Lua once a level with themes has been generated.
+    (state.iflags ??= {}).in_lua = true;
+    state.themeroom_failed = false;
     run_themeroom_postprocess({ state });
+    state.iflags.in_lua = false;
     wallification(1, 0, COLNO - 1, ROWNO - 1, state);
     // mklev.c:1191. makerooms() made (or reused) gc.coder for the themes.
     if (state.gc?.coder) state.gc.coder = null;
