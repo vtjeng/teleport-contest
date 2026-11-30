@@ -732,9 +732,10 @@ test('panic ends the segment after getret() without another screen', async () =>
     assert.equal(game.program_state.gameover, true);
     assert.equal(game.program_state.panicking, 1);
     assert.equal(game.iflags.window_inited, false);
-    // The error save: set_error_savefile() names save/<uid>wizard.e, and
-    // dosave0() writes the game there, not to the regular save file.
+    // The error save: set_error_savefile() names save/<uid>wizard.e, but
+    // dosave0()'s set_savefile_name() (save.c:102) names the regular save
+    // file again, and the game is written there.
     assert.ok(!game.unported.has('files.c set_error_savefile'));
-    assert.notEqual(storage.getItem(`vfs:save/${RECORDER_UID}wizard.e`), null);
-    assert.equal(storage.getItem(`vfs:save/${RECORDER_UID}wizard`), null);
+    assert.equal(storage.getItem(`vfs:save/${RECORDER_UID}wizard.e`), null);
+    assert.notEqual(storage.getItem(`vfs:save/${RECORDER_UID}wizard`), null);
 });

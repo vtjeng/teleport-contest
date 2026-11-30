@@ -1189,8 +1189,9 @@ export async function panic(str, state = game) {
         else
             tty_raw_print(state, `Report error to "wizard"${maybe_rebuild}`);
     }
-    // set_error_savefile() points gs.SAVEF at the ".e" panic save file, which
-    // the next segment's unixmain.c finds through check_panic_save().
+    // set_error_savefile() points gs.SAVEF at the ".e" panic save file, but
+    // dosave0()'s set_savefile_name() (save.c:102) resets it, so the panic
+    // save is written as the hero's regular save file.
     if (state.program_state.something_worth_saving
         && !state.iflags?.debug_fuzzer) {
         // Loaded on use: js/save.js imports this module.

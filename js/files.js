@@ -146,12 +146,12 @@ export function nh_basename(fname, keepSuffix) {
 // gs.SAVEF, the name of the save file every files.c save-file call opens,
 // creates or deletes. It is state of its own, not a function of svp.plname:
 // only set_savefile_name(), set_error_savefile() and plname_from_file() write
-// it. A hero renamed by role_init()'s plnamesuffix() (role.c:1988) is
-// therefore saved under the name that restore_saved_game() and
-// check_panic_save() gave the file before newgame(), and a saved-games menu
-// shown by that same call leaves gs.SAVEF at the last file it listed. A new
-// process starts with it empty (decl.c). Only the functions below read or
-// write it.
+// it. Between startup and a save it can name another hero's file: a
+// saved-games menu leaves it at the last file it listed, and role_init()'s
+// plnamesuffix() (role.c:1988) can rename the hero. save.c dosave0() calls
+// set_savefile_name() first, so a save always lands in the current hero's
+// file. A new process starts with it empty (decl.c). Only the functions
+// below read or write it.
 function SAVEF(state) {
     return (state.gs ??= {}).SAVEF ?? '';
 }

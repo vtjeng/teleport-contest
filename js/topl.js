@@ -602,10 +602,11 @@ function savedHistory(state) {
 }
 
 // C ref: topl.c msghistory_snapshot().  The entries are C's strings; see
-// savedHistory().
+// savedHistory(). Its WIN_ERR test: once tty_exit_nhwindows() has freed
+// the windows, as end.c panic() does before its save, there is no history.
 function snapshot(state, purge) {
     const cw = messageWindow(state);
-    if (!cw) return null;
+    if (!cw || state.nhDisplay?.ttyDisplayFreed) return null;
     remember_topl(state);
     if (!purge) cw.flags |= WIN_LOCKHISTORY;
     const entries = savedHistory(state);
