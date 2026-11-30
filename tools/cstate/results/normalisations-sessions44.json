@@ -1,0 +1,112 @@
+{
+ "total": 5335,
+ "sessions": 44,
+ "rules": [
+  {
+   "name": "hero.destinationLevel",
+   "wire": "null while u.utotype is 0",
+   "raw": "u.utolev keeps the last level change",
+   "boundaries": 5335,
+   "share": 1,
+   "sessions": 44
+  },
+  {
+   "name": "hero.polymorph.chameleonBaseSpecies",
+   "wire": "null unless u.mcham > 0",
+   "raw": "u.mcham, NON_PM (-1) or 0",
+   "boundaries": 5335,
+   "share": 1,
+   "sessions": 44
+  },
+  {
+   "name": "knowledge.objectTypeKnowledge.*PriceMinimumSeen/MaximumSeen",
+   "wire": "null while min > max (unseen)",
+   "raw": "oc_*_minseen ULONG_MAX, oc_*_maxseen 0",
+   "example": "base.livesnap.json elides them (null) for unseen types",
+   "boundaries": 5335,
+   "share": 1,
+   "sessions": 44
+  },
+  {
+   "name": "dungeon.invocationPosition",
+   "wire": "null while svi.inv_pos is (0, 0)",
+   "raw": "svi.inv_pos (0, 0)",
+   "boundaries": 5335,
+   "share": 1,
+   "sessions": 44
+  },
+  {
+   "name": "generatedLevels.visited",
+   "wire": "the VISITED bit alone",
+   "raw": "level_info[].flags also holds LFILE_EXISTS",
+   "boundaries": 5335,
+   "share": 1,
+   "sessions": 44
+  },
+  {
+   "name": "hero.punishment.ball/chainUnderlyingGlyph",
+   "wire": "'unexplored' for an unpunished hero",
+   "raw": "u.bglyph / u.cglyph 0 (a giant ant) until first punished",
+   "example": "base.livesnap.json writes unexplored where C holds 0",
+   "boundaries": 5007,
+   "share": 0.9385192127460169,
+   "sessions": 44
+  },
+  {
+   "name": "commandContext.savedMealHungerCategory",
+   "wire": "null while eat.c saved_hs is false",
+   "raw": "eat.c newuhs() static save_hs keeps its last value",
+   "boundaries": 1241,
+   "share": 0.23261480787253982,
+   "sessions": 10
+  },
+  {
+   "name": "hero.travelTarget",
+   "wire": "null while context.travel is 0",
+   "raw": "u.tx, u.ty keep the last travel destination",
+   "boundaries": 647,
+   "share": 0.12127460168697282,
+   "sessions": 5
+  },
+  {
+   "name": "monster.believedHeroPosition / track (migrating)",
+   "wire": "[0, 0] and [] while migrating",
+   "raw": "mux/muy and mtrack[] hold the destination and arrival data",
+   "boundaries": 325,
+   "share": 0.06091846298031865,
+   "sessions": 2
+  },
+  {
+   "name": "hero.trap.kind",
+   "wire": "'none' while u.utrap is 0",
+   "raw": "u.utraptype keeps the last trap kind",
+   "boundaries": 0,
+   "share": 0,
+   "sessions": 0
+  },
+  {
+   "name": "commandContext.rememberedTravelTarget",
+   "wire": "null while iflags.travelcc.x is 0",
+   "raw": "iflags.travelcc",
+   "boundaries": 0,
+   "share": 0,
+   "sessions": 0
+  },
+  {
+   "name": "commandContext.achievementTracking.*PrizeType",
+   "wire": "null while the prize o_id is 0",
+   "raw": "context.achieveo.*_prize_otyp",
+   "boundaries": 0,
+   "share": 0,
+   "sessions": 0
+  },
+  {
+   "name": "monster.wornMask",
+   "wire": "misc_worn_check without I_SPECIAL (gearRecheckPending)",
+   "raw": "misc_worn_check",
+   "boundaries": 0,
+   "share": 0,
+   "sessions": 0
+  }
+ ]
+}
