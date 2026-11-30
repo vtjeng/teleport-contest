@@ -1439,11 +1439,18 @@ export function wipe_engr_at(x, y, count, magical = false, env = {}) {
 // do.c save_currentstate() reaches for the insurance checkpoint. Writing
 // resets every non-empty engraving's engr_txt[actual_text] to the start of
 // its text buffer, so the leading spaces that wipe_engr_at() skipped become
-// part of the text again. Nothing is written here: the port keeps the level
-// in memory, and FREEING-mode teardown lives in save.js.
+// part of the text again; engr_txt[remembered_text] goes back to the start
+// of its buffer too (engrave.c:1588), taking back the spaces
+// rest_engravings() skipped. Nothing is written here: the port keeps the
+// level in memory, and FREEING-mode teardown lives in save.js.
 export function save_engravings(state = game) {
     for (let ep = state.head_engr ?? null; ep; ep = ep.nxt_engr) {
-        if (!ep.engr_txt[0] || !ep.actual_text_offset) continue;
+        if (!ep.engr_txt[0]) continue;
+        if (ep.remembered_text_offset) {
+            ep.engr_txt[1] = ' '.repeat(ep.remembered_text_offset) + ep.engr_txt[1];
+            ep.remembered_text_offset = 0;
+        }
+        if (!ep.actual_text_offset) continue;
         ep.engr_txt[0] = ' '.repeat(ep.actual_text_offset) + ep.engr_txt[0];
         ep.actual_text_offset = 0;
     }
@@ -1457,8 +1464,9 @@ export function save_engravings(state = game) {
 // start, leading spaces included (save_engravings() writes it that way);
 // reading it back skips those spaces again for the actual and remembered
 // texts and marks the engraving finished at the current turn. The port
-// keeps the chain in memory, so the buffer is the text with
-// actual_text_offset spaces in front of it.
+// keeps the chain in memory, so each buffer is the text with
+// actual_text_offset (remembered_text_offset) spaces in front of it; the
+// next save_engravings() puts them back.
 export function rest_engravings(saved, state = game) {
     state.head_engr = null;
     rest_push_each(saved, (ep) => {
@@ -1469,8 +1477,11 @@ export function rest_engravings(saved, state = game) {
         const text = buffer.replace(/^ +/u, '');
         ep.engr_txt[0] = text;
         ep.actual_text_offset = buffer.length - text.length;
-        if (typeof ep.engr_txt[1] === 'string')
-            ep.engr_txt[1] = ep.engr_txt[1].replace(/^ +/u, '');
+        if (typeof ep.engr_txt[1] === 'string') {
+            const memory = ' '.repeat(ep.remembered_text_offset ?? 0) + ep.engr_txt[1];
+            ep.engr_txt[1] = memory.replace(/^ +/u, '');
+            ep.remembered_text_offset = memory.length - ep.engr_txt[1].length;
+        }
         ep.engr_time = state.moves;
     }, 'nxt_engr');
     // Reverse the pushed chain back into saved order (engrave.c:1641-1651).
