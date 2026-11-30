@@ -53,7 +53,7 @@ export const VERDICT_CATEGORIES = Object.freeze([
 // entries; the test fails in either direction.
 export const VERDICT_TOTALS = Object.freeze({
     otherName: 140,
-    unreachable: 169,
+    unreachable: 168,
     noVisibleEffect: 216,
     unportedVisible: 3,
 });
@@ -728,10 +728,6 @@ export const C_FUNCTION_VERDICTS = Object.freeze({
     'symbols.c symset_is_compatible': unreachable(NO_CALLER),
     'symbols.c parse_sym_line': ported('js/symbols.js readSymbolSetFile',
         'the symbol-set file read, from embedded data'),
-    'symbols.c load_symset': unreachable('its callers are initoptions_init()\'s TERM "AT" '
-        + 'and "vt" arms (record-session.mjs sets TERM=xterm-256color), MSDOS, WIN32 and Mac '
-        + 'arms, options.c:4193 under #ifndef ENHANCED_SYMBOLS (config.h:368 defines it), and '
-        + 'unixmain.c\'s -DECgraphics and -IBMgraphics; ' + CMDLINE),
     'symbols.c free_symsets': noEffect(MEMORY),
     'symbols.c savedsym_free': noEffect(MEMORY),
     'symbols.c savedsym_find': noEffect(SAVEOPTIONS),
