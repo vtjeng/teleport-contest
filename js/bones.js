@@ -117,6 +117,7 @@ import { end_burn, restore_timers, timer_is_local } from './timeout.js';
 import { place_wsegs } from './worm.js';
 import { deltrap } from './trap.js';
 import { rest_engravings, sanitize_engravings } from './engrave.js';
+import { rest_rooms } from './mkroom.js';
 import { bytesText, textBytes } from './hacklib.js';
 import {
     ghostfruit, reset_oattached_mids, rest_level_relative_times, rest_stairs,
@@ -1415,10 +1416,10 @@ async function restoreBonesLevel(bonesData, state) {
     restobjchn_ghostly(level.objlist, false, ghost, state);
 
     installLevel(level, state);
-    // restore.c getlev():1185-1192 derives gd.doorindex from the last room
-    // (fdoor + doorct) instead of reading it.
-    const lastRoom = mapseen_room(level.nroom - 1, state);
-    level.doorindex = level.nroom ? lastRoom.fdoor + lastRoom.doorct : 0;
+    // C ref: restore.c getlev():1132 rest_rooms(), which reads each subroom
+    // back into its gs.subrooms[] slot and clears every resident; getlev()
+    // then derives gd.doorindex from the last room (rest_rooms() does both).
+    rest_rooms(state);
     // getlev() reads the bones file's svl.lastseentyp[][].
     state.lastseentyp = copy_lastseentyp_grid(bonesData.lastseentyp);
     await find_lev_obj(state);

@@ -2241,10 +2241,7 @@ const arrival = (d = {}) => ({ area: rect(d.lx, d.ly, d.hx, d.hy),
 // svr.rooms[0..nroom) then gs.subrooms[] in slot order; room:<n> is the
 // rooms[] slot, a subroom's from MAXNROFROOMS + 1, which the port keeps in
 // roomnoidx (js/dungeon.js ROOM_INDEX()). Every level's subrooms are
-// gathered from its rooms' sbrooms: a saved level keeps no subroom array,
-// and state.subrooms is not rebuilt when a level is loaded from bones
-// (recordings/bones.c/bones-artifact-recorded-on-restore, where it held none
-// while a room had one, so the record named an undefined subroom).
+// gathered from its rooms' sbrooms: a saved level keeps no subroom array.
 function roomList(state, lev) {
     const main = lev.level.rooms.slice(0, lev.level.nroom);
     // A subroom can hold subrooms of its own, so gather them all.
