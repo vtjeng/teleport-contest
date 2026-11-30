@@ -53,7 +53,6 @@ import { enabled_extension_records, extension_save_identity } from './extensions
 import { init_oracles } from './rumors.js';
 import { RANDOM_TEXT_FILES } from './random_text_data.js';
 import { lcase } from './hacklib.js';
-import { hands_obj } from './mkobj.js';
 import { changed_key_binds, key2txt } from './cmd.js';
 import { AUTOCOMP_ADJ, AUTOCOMPLETE, extcmdlist } from './extcmdlist_data.js';
 import {
@@ -756,11 +755,13 @@ function commandContext(w) {
             fullWarningGiven: Boolean(v.fullwarn), eating: Boolean(v.eating),
             resetAtTurnEnd: Boolean(v.doreset) },
         // context.engraving.nextc points into text; the port holds its index.
-        // A bare finger is C's &hands_obj, no entity of the record, so it is
-        // written as null (FIELDS 10, nullable `stylus`); the import reads a
-        // null stylus with text left to engrave as the finger again.
+        // A reference must name an entity of the record, and a bare finger
+        // is C's &hands_obj, which is none (a restored game holds a copy of
+        // it), so a stylus outside the record is written as null (FIELDS
+        // 12.1, nullable `stylus`); the import reads a null stylus with text
+        // left to engrave as the finger again.
         engraving: { text: c.engraving.text, nextCharacterIndex: c.engraving.nextc ?? 0,
-            stylus: c.engraving.stylus === hands_obj ? null : w.objectRef(c.engraving.stylus), type: ENGRAVING_TYPE[c.engraving.type],
+            stylus: w.owner.has(c.engraving.stylus) ? w.objectRef(c.engraving.stylus) : null, type: ENGRAVING_TYPE[c.engraving.type],
             position: xy(c.engraving.pos), actionCount: c.engraving.actionct },
         warningTarget: { objectTraits: traits(c.warntype.obj),
             polymorphedTraits: traits(c.warntype.polyd),

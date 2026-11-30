@@ -505,9 +505,15 @@ test('an engraving in progress with a bare finger exports no object and imports 
         stylus: null, type: 'dust', position, actionCount: 1 };
     const { imported, again } = await reimported(record);
     assert.equal(game.context.engraving.stylus, hands_obj);
+    // A game restored from a save holds a copy of hands_obj, also no
+    // entity of the record.
+    game.context.engraving.stylus = { ...hands_obj };
+    const copied = await imported.session.exportLivesnap();
     await imported.session.close();
-    assert.deepEqual(again.game.parts.global.commandContext.engraving,
-        record.game.parts.global.commandContext.engraving);
+    for (const r of [again, copied]) {
+        assert.deepEqual(r.game.parts.global.commandContext.engraving,
+            record.game.parts.global.commandContext.engraving);
+    }
 });
 
 test('an import takes the birth instant from the record, not the launch', async () => {
