@@ -454,6 +454,10 @@ async function getbones() {
 // C ref: nhlua.c l_nhcore_init()
 export function l_nhcore_init(state = game, random = rn2) {
     nhlL_newstate(state);
+    // nhl_init() sets iflags.in_lua (nhlua.c:2328), and this state is never
+    // closed, so it stays set until another state's nhl_done() or makerooms()
+    // clears it (cfgfiles.js rcfile_only_this_option() reads it).
+    (state.iflags ??= {}).in_lua = true;
     const align = [A_LAWFUL, A_NEUTRAL, A_CHAOTIC];
     shuffle_core_values(align, random);
     state.splev_align = align;
@@ -581,6 +585,9 @@ export function initialize_themeroom_branch(state = game, random = rn2) {
         state._luathemes_loaded[dnum] = true;
     }
     initialize_themeroom_postprocess_branch(state);
+    // makerooms() clears iflags.in_lua after loading the themes and after
+    // each themed-room call (mklev.c:385-434).
+    (state.iflags ??= {}).in_lua = false;
     return state.themeroom_align[dnum];
 }
 

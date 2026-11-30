@@ -95,6 +95,6 @@ export async function maybe_do_tutorial(state = game) {
         state.iflags.nofollowers = false;
     } else {
         // no tutorial, so okay to process mention_decor now
-        rcfile_only_this_option(state);
+        await rcfile_only_this_option(state);
     }
 }

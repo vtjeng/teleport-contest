@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "comment": "cfgfiles.c config_erradd() with iflags.in_lua set. The startup read reports a too-long OPTIONS element and an empty one. legacy is on, so newgame() shows the legacy text through questpgr.c com_pager(), whose nhl_init() makes the quest pager's Lua state and sets iflags.in_lua (nhlua.c:2328); that state lasts until the game ends and nothing after it calls nhl_done(). allmain.c maybe_do_tutorial() and moveloop() then read the options file again (rcfile_only_this_option()), and config_erradd() keeps both reports unshown and uncounted (cfgfiles.c:1584-1592), so after the moon message play goes straight on, with no repeated report and no error count. Spaces dismiss the startup errors, the legacy text and the welcome; the Monk then searches. Seed, clock, character and keys chosen independently of every recorded session.",
+  "segments": [
+    {
+      "seed": 6110437,
+      "datetime": "20391103154012",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/cfgfiles.c/rcfile-reread-quiet-after-legacy/.nethackrc",
+      "nethackrc": "OPTIONS=name:Probe,role:Monk,race:human,gender:male,align:neutral\nOPTIONS=!tutorial,!splash_screen,pettype:none,!autopickup\nOPTIONS=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nOPTIONS=time,,showexp\n",
+      "moves": "\n  s"
+    }
+  ]
+}

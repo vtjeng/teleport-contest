@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "comment": "cfgfiles.c rcfile_only_this_option(opt_mention_decor): allmain.c maybe_do_tutorial() (no tutorial) and moveloop() each read the options file again once play has begun, with every statement but OPTIONS and every option but mention_decor disregarded. parse_conf_buf() still reports the section [early] that comes before any CHOOSE, CHOOSE=wren,lark draws its section again (rn2(2), after the key that dismisses the report before it), and parseoptions() still reports the empty element of the chosen section's OPTIONS=time,,mention_decor. config_erradd() prints each report with pline() under the welcome message, each stopping at --More--, and config_error_done() adds \"2 errors in <file>\" and waits, so the startup error appears three times. Spaces dismiss each --More--; the Healer then searches, looks and shows her inventory. Seed, clock, character, sections and keys chosen independently of every recorded session.",
+  "segments": [
+    {
+      "seed": 51830277,
+      "datetime": "20410214102233",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/cfgfiles.c/rcfile-reread-repeats-errors/.nethackrc",
+      "nethackrc": "OPTIONS=name:Ottilie,role:Healer,race:gnome,gender:female,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\n[early]\nOPTIONS=showexp\nCHOOSE=wren,lark\n[wren]\nOPTIONS=time,,mention_decor\n[lark]\nOPTIONS=S_tree:%,mention_decor\n",
+      "moves": "\n           s:i\u001b"
+    }
+  ]
+}

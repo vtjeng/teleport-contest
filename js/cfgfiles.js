@@ -25,18 +25,58 @@ import {
 import { add_menu_coloring } from './coloratt.js';
 import { rn2 } from './rng.js';
 
-// C ref: cfgfiles.c rcfile_only_this_option(opt_mention_decor), the one
-// option options.c initoptions_finish() disregards during the startup read
-// (f08b2abe). Re-reading the options file for that option alone applies the
-// value the file gave, which jsmain.js keeps as rcfileMentionDecor (null
-// when the file never names it); setting it resets iflags.prev_decor, as
-// optfn_boolean() does.
-export function rcfile_only_this_option(state = game) {
+// C ref: cfgfiles.c rcfile_only_this_option(opt_mention_decor) (2062-2075),
+// for the one option options.c initoptions_finish() disregards during the
+// startup read (f08b2abe). allmain.c maybe_do_tutorial() and moveloop() and
+// end.c done2() call it once play has begun. rcfile() reads the options
+// file ($HOME/.nethackrc, state.homeConfigText) again with every statement
+// but OPTIONS and every option but mention_decor disregarded
+// (js/options.js parseNethackrc()'s `reread`), and that read still does
+// what parse_conf_buf() does on its own: each CHOOSE draws its section
+// again, and a too-long line, a section without CHOOSE or a bad CHOOSE is
+// reported again. So are an OPTIONS element too long or empty, and an S_
+// element, which matches no option, still reaches parsesymbols(),
+// switch_symbols(TRUE) and check_gold_symbol() (options.c:661-666). The
+// windows are up, so config_erradd() prints each report with pline(), and
+// config_error_done() adds the count and waits in wait_synch().
+//
+// livesnap_import.js passes `reread` false: the exported game has made the
+// read, so only mention_decor is applied, from the startup read's value,
+// which jsmain.js keeps as rcfileMentionDecor (null when the file never
+// names it). Setting it resets iflags.prev_decor, as optfn_boolean() does.
+export async function rcfile_only_this_option(state = game, reread = true) {
     // Each OPTIONS line of the re-read reaches parseoptions(..., TRUE), which
     // sets go.opt_initial, disregarded or not.
     if (state.rcfileHasOptions) (state.go ??= {}).opt_initial = true;
-    if (state.rcfileMentionDecor == null) return;
-    state.flags.mention_decor = state.rcfileMentionDecor;
+    let decor = state.rcfileMentionDecor;
+    if (reread) {
+        const { parseNethackrcSteps } = await import('./options.js');
+        const { replay_symbol_operations } = await import('./symbols.js');
+        const { ttyPline } = await import('./tty_message.js');
+        const steps = parseNethackrcSteps(state.homeConfigText, rn2, true);
+        let shown = 0;
+        let step;
+        const show = async ({ startupEvents }) => {
+            while (shown < startupEvents.length)
+                await ttyPline(startupEvents[shown++].text, state);
+        };
+        // config_erradd() keeps a report unshown and uncounted while
+        // iflags.in_lua is set (cfgfiles.c:1584-1592): a Lua state made since
+        // the last nhl_done(), such as l_nhcore_init()'s on a restore or the
+        // quest pager's for the legacy text, leaves it set.
+        const quiet = state.iflags.in_lua;
+        while (!(step = steps.next()).done) if (!quiet) await show(step.value);
+        const opts = step.value;
+        replay_symbol_operations(opts, state);
+        if (!quiet && config_error_done(opts.configErrorFrame, state)) {
+            await show(opts);
+            const { tty_wait_synch } = await import('./tty_rawprint.js');
+            await tty_wait_synch(state);
+        }
+        decor = opts.mention_decor_set ? opts.flags.mention_decor : null;
+    }
+    if (decor == null) return;
+    state.flags.mention_decor = decor;
     state.iflags.prev_decor = STONE;
 }
 
@@ -314,7 +354,8 @@ export function vconfig_error_add(str) {
 // C ref: cfgfiles.c config_erradd() (1543-1589).
 // program_state.config_error_ready is true for the whole rc read, so the early
 // pline()-and-return arm at 1557 belongs to the interactive 'O' command rather
-// than to this path, and iflags.in_lua is false outside a Lua callback.
+// than to this path. Its iflags.in_lua arm matters only to the play-time
+// re-read, where rcfile_only_this_option() above takes it.
 export function config_erradd(frame, str) {
     const buf = str || 'Unknown error';
     // config_erradd() adds a period unless the message already ends in one of
@@ -495,6 +536,9 @@ export function* parse_conf_file(rc, state = game, random = rn2) {
                     continue;
                 }
                 state.gc.config_section_chosen = null;
+                // A play-time re-read prints the reports before the draw
+                // (js/options.js parseNethackrcSteps()).
+                if (state.reread) yield null;
                 const rawDelimiter = find_optparam(paddingTrimmedLine);
                 state.gc.config_section_chosen = choose_random_part(
                     paddingTrimmedLine.slice(rawDelimiter + 1), ',', random,

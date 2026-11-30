@@ -57,11 +57,16 @@ export const LEGACY_BOULDER_CASES = Object.freeze([
     }),
     Object.freeze({
         label: 'direct prefix follows S_boulder',
+        // BOU=48 wins the startup read, but cfgfiles.c
+        // rcfile_only_this_option() reads the file again after the tutorial
+        // starts with every statement but OPTIONS disregarded, and applies
+        // S_boulder:? again (options.c:661-666). The Phase II recorder shows
+        // "boulder [?]" in #optionsfull.
         optionLines: Object.freeze(['OPTIONS=S_boulder:?', 'BOU=48']),
-        primary: 0x30,
+        primary: 0x3F,
         rogue: 0,
-        active: '0',
-        menu: '0',
+        active: '?',
+        menu: '?',
         waits: 0,
     }),
     Object.freeze({

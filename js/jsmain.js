@@ -818,7 +818,7 @@ export class NethackGame {
                 // Friday the 13th) but skips gear-equip, pickup, and seer_turn.
                 await runMoveloopPreambleAtStartupBoundary(true, g);
                 // allmain.c moveloop(): the one deferred option.
-                rcfile_only_this_option(g);
+                await rcfile_only_this_option(g);
                 return true;
             }
 
@@ -864,7 +864,7 @@ export class NethackGame {
         await runMoveloopPreambleAtStartupBoundary(false, g);
         await maybe_do_tutorial(g);
         // allmain.c moveloop(): the one deferred option, after the tutorial.
-        rcfile_only_this_option(g);
+        await rcfile_only_this_option(g);
         return true;
     }
 
