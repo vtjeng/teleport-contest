@@ -6093,7 +6093,8 @@ export async function monkilled(mdef, fltxt, how, state = game, env = {}) {
         await mondead(mdef, state, env); /* "never leaves a corpse" */
     else
         await mondied(mdef, state, env); /* "and maybe leaves a corpse" */
-    state.gd.disintegested = false;
+    // C leaves gd.disintegested set (only xkilled() resets it), so a later
+    // vamprises() outside monkilled()/xkilled() reads this kill's value.
 
     if (mdef.mhp >= 1) return; /* !DEADMONSTER(): "life-saved" */
 
