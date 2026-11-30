@@ -7,8 +7,8 @@
 # <generator> is a file under tools/synthetic/generators/ that writes
 # recipes with --count, --seed and --out. Outputs, under out/: recipes/,
 # recordings/ (the first recording), rerecord.txt (rerecord-check.mjs: the
-# second recording against the first, byte for byte) and corpus/merged.json
-# (tools/cstate/corpus.mjs).
+# second recording against the first, byte for byte), corpus/merged.json
+# (tools/cstate/corpus.mjs) and replay.jsonl (scripts/phase2-replay.mjs).
 set -uo pipefail
 GEN="$1"; COUNT="$2"; SEED="$3"; JOBS="$4"
 mkdir -p out/recordings
@@ -20,3 +20,7 @@ ls out/recipes/*.session.json | xargs -P "$JOBS" -I{} sh -c 'node tools/syntheti
 tail -3 out/rerecord.txt
 ls out/recordings/*.session.json > out/list.txt
 node tools/cstate/corpus.mjs .cache/cstate/oracle out/corpus "$JOBS" out/list.txt
+# The port's own replay of each recording (screens and PRNG), as the corpus
+# check compares state only while the PRNG calls match.
+node scripts/phase2-replay.mjs --json out/recordings > out/replay.jsonl 2> out/replay.err
+node -e 'const l=require("fs").readFileSync("out/replay.jsonl","utf8").split("\n").filter((x)=>x.startsWith("{\"session\"")).map(JSON.parse);console.log(`replay: ${l.filter((j)=>j.passed).length}/${l.length} recordings match every screen and PRNG call`)'

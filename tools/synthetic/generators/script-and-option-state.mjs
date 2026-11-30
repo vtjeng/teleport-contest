@@ -65,7 +65,11 @@ const MSGTYPES = ['hide "You see here .*"', 'norep "You hear .*"', 'stop "There 
     'hide ".*welcome.*"', 'norep "You see no objects here."', 'show "It\'s a wall."'];
 const MENUCOLORS = ['"blessed"=green', '"cursed"=red&bold', '"uncursed"=yellow', '" [Ww]and"=cyan&underline',
     '"gold"=yellow&inverse', '"[0-9]+ .*arrows?"=magenta'];
-const AP_EXCEPTIONS = ['<*arrow', '>*corpse', '<*gold piece*', '>*boulder*', '<*gem*', '>*rock*'];
+// Patterns are regular expressions (options.c add_autopickup_exception()
+// compiles them); a pattern that does not compile reports the host C
+// library's regerror() text, which differs between glibc and the judge's
+// macOS, so every pattern here compiles.
+const AP_EXCEPTIONS = ['<.*arrow', '>.*corpse', '<.*gold piece.*', '>.*boulder', '<.*gem', '>.*rock'];
 const BINDS = [['v', 'search'], ['V', 'inventory'], ['^E', 'look'], ['g', 'nothing'], ['s', 'wait'],
     ['@', 'autopickup'], ['K', 'pickup'], ['M-x', 'attributes']];
 
