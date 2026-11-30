@@ -205,7 +205,9 @@ function translateDecSpans(text) {
 function phase2Cells(text) {
     const cells = Array.from({ length: ROWS }, () => Array.from(
         { length: COLS }, () => ({ ch: ' ', color: 'default', attr: 0 })));
-    const s = translateDecSpans(String(text || ''));
+    // One cell per Unicode scalar (phase2/README.md, `ch`), so an astral
+    // character such as an emoji fills one cell, not one per UTF-16 unit.
+    const s = Array.from(translateDecSpans(String(text || '')));
     let row = 0;
     let col = 0;
     let color = 'default';
@@ -216,7 +218,7 @@ function phase2Cells(text) {
         if (ch === '\x1b' && s[i + 1] === '[') {
             let j = i + 2;
             while (j < s.length && /[0-9;?]/.test(s[j])) j++;
-            const params = s.slice(i + 2, j);
+            const params = s.slice(i + 2, j).join('');
             if (s[j] === 'C') col += parseInt(params, 10) || 1;
             else if (s[j] === 'm') {
                 for (const token of (params || '0').split(';')) {
