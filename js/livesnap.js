@@ -2416,7 +2416,11 @@ export function levelDocument(w, lev) {
         flags: levelFlags(lev),
         arrival: { upDestination: arrival(lev.updest), downDestination: arrival(lev.dndest) },
         map: mapRecord(lev),
-        doors: level.doors.slice(0, level.doorindex).map(xy),
+        // A level the hero left has no gd.doorindex of its own: C's level
+        // file holds none, and restore.c getlev() derives it from the last
+        // room (fdoor + doorct), as js/mkroom.js rest_rooms() does on return.
+        doors: level.doors.slice(0, lev.current ? level.doorindex : level.nroom
+            ? rooms[level.nroom - 1][1].fdoor + rooms[level.nroom - 1][1].doorct : 0).map(xy),
         rooms: Object.fromEntries(rooms.map(([id, r]) => [id, roomRecord(w, id, r, roomIds)])),
         roomOrder: rooms.map(([id]) => id),
         entities: {
