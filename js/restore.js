@@ -91,7 +91,8 @@ import { parseSnapshot } from './snapshot.js';
 import { restore_oracles } from './rumors.js';
 import { assign_graphics } from './symbols.js';
 import { role_init } from './role_init.js';
-import { costly_adjacent, costly_spot, find_objowner, set_residency, restshk } from './shk.js';
+import { set_residency, restshk } from './shk.js';
+import { costly_adjacent, costly_spot, find_objowner } from './shk.js';
 import { rest_rooms } from './mkroom.js';
 import { stairway_add, stairway_at, stairway_free_all } from './stairs.js';
 import {

@@ -56,7 +56,8 @@ import { maybe_write_timer, save_timers } from './timeout.js';
 import { initrack } from './track.js';
 import {
     create_savefile, delete_savefile, have_savefile_name, open_savefile,
-    savefile_creatable, set_savefile_name,
+    savefile_creatable,
+    set_savefile_name,
 } from './files.js';
 import { docrt } from './display.js';
 import { clearTtyMessageWindow, displayPendingTtyMessageWindow, ttyPline } from './tty_message.js';

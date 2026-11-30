@@ -230,7 +230,8 @@ import {
     movobj,
 } from './hack.js';
 import { goodpos } from './teleport.js';
-import { is_in_usignarr, ordin, push_front, sgn, upstart, lcase } from './hacklib.js';
+import { ordin, push_front, sgn, upstart, lcase } from './hacklib.js';
+import { is_in_usignarr } from './hacklib.js';
 import {
     impossible, impossible_printer, livelog_printf, youFeel, norep_printer,
 } from './pline.js';

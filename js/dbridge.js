@@ -31,7 +31,8 @@ import { BOULDER, IRON_CHAIN } from './objects.js';
 import { update_monster_region } from './region.js';
 import { deltrap, drown, lava_effects, t_at } from './trap.js';
 import { revive_nasty, spoteffects } from './hack.js';
-import { enexto, rloc_to_async, teleds } from './teleport.js';
+import { enexto, teleds } from './teleport.js';
+import { rloc_to_async } from './teleport.js';
 import {
     block_point,
     cansee,

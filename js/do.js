@@ -260,7 +260,8 @@ import { dmonsfree, makemon_runtime } from './makemon_create.js';
 import { fumaroles, movebubbles } from './mkmaze.js';
 import {
     healmon, kill_genocided_monsters, m_in_air, m_into_limbo, mnexto, mondied, newcham, pm_to_cham, set_ustuck,
-    iter_mons, maybe_set_terrain_effects, wake_nearto, zombie_form,
+    iter_mons, wake_nearto, zombie_form,
+    maybe_set_terrain_effects,
 } from './mon.js';
 import { m_at } from './monst.js';
 import { gulp_blnd_check } from './mhitu.js';

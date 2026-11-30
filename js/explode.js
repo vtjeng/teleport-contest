@@ -190,7 +190,8 @@ import {
     zap_over_floor,
 } from './zap.js';
 import { breaks } from './dothrow.js';
-import { Mgender, mon_pmname, Monnam, pmname, rndmonnam } from './do_name.js';
+import { mon_pmname, Monnam, rndmonnam } from './do_name.js';
+import { Mgender, pmname } from './do_name.js';
 import { done } from './end.js';
 import { encumber_msg } from './pickup.js';
 import {

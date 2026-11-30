@@ -277,7 +277,8 @@ import { monster_attack_allowed } from './extension_api.js';
 import {
     Acid_resistance, Blind, Confusion, Deaf, Fumbling, HBlinded,
     Hallucination, Maybe_Half_Phys, Sleep_resistance, Stone_resistance,
-    Stoned, Stunned, Unaware,
+    Stoned, Stunned,
+    Unaware,
 } from './youprop.js';
 
 /* C ref: mthrowu.c:24-28. Breath weapon names indexed by BZ_OFS_AD(typ).
