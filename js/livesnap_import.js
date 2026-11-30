@@ -41,7 +41,7 @@ import { messageWindow } from './tty_message.js';
 import { setToplinesViaUpdateTopl } from './topl.js';
 import { dungeon_at } from './dungeon_table.js';
 import { lcase, utf8Text } from './hacklib.js';
-import { init_mapseen, ledger_to_dlev, ledger_to_dnum, level_info } from './dungeon.js';
+import { init_mapseen, lastseentyp_grid, ledger_to_dlev, ledger_to_dnum, level_info } from './dungeon.js';
 import { init_oclass_probs } from './o_init.js';
 import { adj_erinys } from './mon.js';
 import { set_uasmon } from './polyself.js';
@@ -426,8 +426,9 @@ function fillMonster(r, mon, rec, levels) {
     if (rec.placement === 'limbo') mstate |= 0x08 | 0x04;
     if (rec.placement === 'migrating') mstate |= 0x04;
     // mon.c m_detach() sets MON_DETACH on every monster it takes off the
-    // map, a dead one (`deleted`) included.
-    if (rec.placement === 'detached' || rec.placement === 'deleted') mstate |= 0x02;
+    // map, a dead one (`deleted`) included, but mondead() parks a vault
+    // guard whose corridor is not yet clear (vault.c grddead()) without it.
+    if (rec.placement === 'detached' || (rec.placement === 'deleted' && !mon.isgd)) mstate |= 0x02;
     mon.mstate = rec.unmodeledState?.mstate ?? mstate;
     if (rec.speciesLeftovers) mon.migflags |= 8192;
     appearanceFields(mon, rec.appearance);
@@ -1607,11 +1608,19 @@ async function redraw(state, p, glyphs) {
     // (hack.c notice_all_mons(), display.c show_glyph()), so the redraw
     // holds the block C's newgame() holds (allmain.c notice_mon_off()).
     notice_mon_off(state);
+    // The vision recalculations newsym() the squares in sight, which
+    // updates the hero's memory of them (lastseentyp, waslit, seenv) where
+    // the terrain changed out of sight of a redraw (a vault guard's
+    // corridor); the record holds the exporter's memory, put back below.
+    const seen = lastseentyp_grid(state).map((col) => [...col]);
+    const memory = state.level.locations.map((col) => col.map((loc) => [loc.waslit, loc.seenv]));
     await cliparound(state.u.ux, state.u.uy, state);
     await vision_recalc_async(0);
     const felt = state.u.bc_felt;
     await docrt();
     notice_mon_on(state);
+    state.lastseentyp = seen;
+    state.level.locations.forEach((col, x) => col.forEach((loc, y) => { [loc.waslit, loc.seenv] = memory[x][y]; }));
     // For a blind hero, docrt() feels the squares around him, and
     // display.c feel_location() clears u.bc_felt's bit for a ball or chain
     // not on top there; the exporting game ran no such redraw.

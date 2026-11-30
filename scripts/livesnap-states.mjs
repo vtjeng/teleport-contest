@@ -31,6 +31,8 @@ export const STATES = {
     shopBill: (g) => chain(g.level?.monlist, 'nmon').some((m) => m.isshk && m.mextra?.eshk?.billct > 0),
     inShop: (g) => { const s = g.u?.ushops; return Boolean(s && (typeof s === 'string' ? s.charCodeAt(0) : s[0])); },
     engulfed: (g) => Boolean(g.u?.uswallow),
+    // A vault guard killed before his corridor cleared (vault.c grddead()).
+    parkedGuard: (g) => chain(g.level?.monlist, 'nmon').some((m) => m.isgd && m.mhp < 1),
     riding: (g) => Boolean(g.u?.usteed),
     planes: (g) => In_endgame(g.u?.uz, g),
     polymorphed: (g) => Upolyd(g.u),

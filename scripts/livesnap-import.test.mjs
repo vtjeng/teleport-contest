@@ -17,7 +17,7 @@ import { observationDifference } from './livesnap-roundtrip.mjs';
 import { TRANSFORMS, transformRecord } from './livesnap-transform.mjs';
 import { QuendorGame } from './quendor-play.mjs';
 import { game } from '../js/gstate.js';
-import { ALTAR } from '../js/const.js';
+import { ALTAR, DOOR, HWALL, VWALL } from '../js/const.js';
 
 const kit = (name) => JSON.parse(readFileSync(new URL(`../phase2/example/${name}`, import.meta.url), 'utf8'));
 const example = kit('session.json');
@@ -360,4 +360,29 @@ test('an import shows the status time the record says the status line showed', a
     const { session: imported, observation } = await importLivesnap(record, config);
     await imported.close();
     assert.match(rows(observation.screen)[23], / T:3 /);
+});
+
+test('an import keeps the hero\'s memory of a square whose terrain changed unseen', async () => {
+    // A vault guard's corridor (vault.c) changes a wall in view without a
+    // newsym(), so the hero still remembers it as wall (lastseentyp). The
+    // import's redraw sees the square again; the record holds the
+    // exporter's memory, which a re-export must give back unchanged.
+    // CONFIG's Valkyrie starts in a lit room; the nearest wall in her view
+    // becomes a doorway.
+    const { session } = await createSession(CONFIG);
+    await play(session, [' ', 's']);
+    const walls = [];
+    game.level.locations.forEach((col, x) => col.forEach((loc, y) => {
+        if ((loc.typ === VWALL || loc.typ === HWALL) && game.lastseentyp[x][y] === loc.typ) walls.push([x, y]);
+    }));
+    const [x, y] = walls.sort((a, b) => Math.hypot(a[0] - game.u.ux, a[1] - game.u.uy)
+        - Math.hypot(b[0] - game.u.ux, b[1] - game.u.uy))[0];
+    Object.assign(game.level.locations[x][y], { typ: DOOR, flags: 0 });
+    const record = await session.exportLivesnap();
+    await session.close();
+    const imported = await importLivesnap(structuredClone(record), CONFIG);
+    const again = await imported.session.exportLivesnap();
+    await imported.session.close();
+    const memory = (r) => r.game.parts[r.game.manifest.currentLevel].map.memory;
+    assert.deepEqual(memory(again), memory(record));
 });
