@@ -55,6 +55,10 @@ async function recordOne(file) {
                     }
                 }
                 check.segments.push({ steps: steps.length, reference: ref.length, firstDiff });
+                // CSTATE_KEEP_STEPS=1 keeps the oracle's own recording.
+                if (process.env.CSTATE_KEEP_STEPS) {
+                    fs.writeFileSync(path.join(outDir, `${name}.seg${i}.steps.json`), JSON.stringify(steps));
+                }
             }
         } finally {
             delete process.env.NETHACK_CSTATE;
