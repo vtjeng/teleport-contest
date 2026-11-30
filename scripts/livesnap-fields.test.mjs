@@ -327,3 +327,36 @@ test('gender is C\'s flags.female, the polymorphed form\'s, while polymorphed (F
     assert.deepEqual(validateRecord(record), []);
     assert.deepEqual(diffRecords(canonicalRecord(await reexport(record, config)), canonicalRecord(record)), []);
 });
+
+test('a migrating monster\'s believedHeroPosition and track are C\'s mux, muy and mtrack (FIELDS 6.1)', async () => {
+    // FIELDS 6.1 says to write [0, 0] and an empty track while C reuses
+    // those members for migration data; the kit's example saves copy C's
+    // raw values where FIELDS.md words a normalisation (their
+    // savedHumanGender is u.mfemale's 0 for a female hero who never
+    // polymorphed), so these copy C's. recordings/dog.c/
+    // holder-migration-engulfer sends its monsters from level 1 to level 2
+    // with debug mode's #migratemons by its 69th key. dog.c
+    // migrate_to_level() leaves (mux, muy) the destination's (dnum, dlevel),
+    // mtrack[1] the arrival square and mtrack[2] the origin's (dnum, dlevel).
+    const segment = JSON.parse(readFileSync(new URL(
+        '../recordings/dog.c/holder-migration-engulfer.session.json', import.meta.url), 'utf8')).segments[0];
+    const config = launchConfig(segment);
+    const { session } = await createSession(config, { storage: memoryStorage() });
+    let o;
+    for (const key of recordedInputCodes(segment.moves).slice(0, 69)) o = await session.step(key);
+    assert.equal(o.phase, 'command');
+    const record = await session.exportLivesnap();
+    await session.close();
+    const g = record.game.parts.global;
+    const migrating = g.ordering.migratingMonsters.map((id) => g.entities.monsters[id]);
+    assert.ok(migrating.length > 0);
+    for (const m of migrating) {
+        assert.equal(m.destinationLevel, 'level:2');
+        assert.deepEqual(m.believedHeroPosition, [0, 2]);
+        assert.equal(m.track.length, 4);
+        assert.deepEqual(m.track[1], m.preferredPosition);
+        assert.deepEqual(m.track[2], [0, 1]);
+    }
+    assert.deepEqual(validateRecord(record), []);
+    assert.deepEqual(diffRecords(canonicalRecord(await reexport(record, config)), canonicalRecord(record)), []);
+});

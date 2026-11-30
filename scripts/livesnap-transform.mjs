@@ -42,7 +42,9 @@
 //   spec       the values FIELDS.md's wording gives where our writer,
 //              like the kit's saves, copies C's: travelTarget null unless
 //              commandContext.travel (FIELDS 5.1); a polymorphed hero's
-//              gender the human form's, savedHumanGender (FIELDS 4.5).
+//              gender the human form's, savedHumanGender (FIELDS 4.5); a
+//              migrating or limbo monster's believedHeroPosition [0, 0]
+//              and track empty (FIELDS 6.1).
 //
 // None of these but `undrawn` may change what the imported game does: a
 // check imports the transformed record and compares its continuation with
@@ -184,6 +186,11 @@ function spec(record) {
     if (!g.commandContext.travel) g.hero.travelTarget = null;
     const poly = g.hero.polymorph;
     if (poly.currentSpecies !== poly.baseSpecies) g.player.gender = poly.savedHumanGender;
+    for (const m of Object.values(g.entities.monsters ?? {})) {
+        if (m.placement !== 'migrating' && m.placement !== 'limbo') continue;
+        m.believedHeroPosition = [0, 0];
+        m.track = [];
+    }
     return out;
 }
 
