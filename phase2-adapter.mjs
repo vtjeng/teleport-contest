@@ -10,7 +10,11 @@
 // This version plays ordinary NetHack with undo and redo (phase2/UNDO.md,
 // js/undo.js). Extension modules in config.jsModules are listed and checked
 // here (js/extensions.js list_extension_modules()) and loaded by the game
-// once its selection is final. session.exportLivesnap() writes a Livesnap
+// once its selection is final, after character creation and before the
+// dungeon is built. Loading needs no filesystem: each module file becomes a
+// data URL (data:text/javascript;base64,...) whose relative imports are
+// rewritten to the data URLs of the files they name, and import() runs the
+// entry (js/extensions.js import_module_tree()). session.exportLivesnap() writes a Livesnap
 // save (js/livesnap.js), and importLivesnap() starts a game from one
 // (js/livesnap_import.js; see "Livesnap import" below).
 //
@@ -58,10 +62,23 @@
 // in that rebuild throws from importLivesnap(), before any game owns input.
 // The game then enters the command loop as an undo does, at a fresh
 // rhack(0) (#drive(true)), with a fresh UndoHistory whose first point is
-// that boundary. What the rebuild drew from the PRNG is not gameplay, and
-// the record restores the streams afterwards, so the first observation
-// reports no calls and no frames. A key read during the rebuild would wait
-// for ever, so it throws instead.
+// that boundary. The first observation reports no PRNG calls and no frames.
+// RNG streams restored on import: only core and display (FIELDS 4.4
+// RngState), put back at their saved positions at the very end of the
+// import, after the screen redraw, over whatever the rebuild drew.
+// The lua RNG stream is not restored (not read); Lua's random calls draw
+// from core. The lua RNG stream the export writes is a fresh stream seeded
+// from the launch seed, never advanced. A key read during the rebuild
+// would wait for ever, so it throws instead.
+//
+// Other facts of the Livesnap record (js/livesnap.js, js/livesnap_import.js).
+// Schema defaults: the export never omits a field equal to its default; it
+// writes the default value explicitly (FIELDS 0 lets the judge expand
+// elided defaults, so both forms compare equal). The import allocates every object and
+// monster by its id before filling any record, so references resolve in
+// any order; it rebuilds the vision (line-of-sight) tables from the restored
+// terrain, since the record holds none (derivations "vision-and-lighting");
+// and it sets the hero's birth time from the record's time.birthDatetime.
 //
 // Process-wide engine state
 // -------------------------
