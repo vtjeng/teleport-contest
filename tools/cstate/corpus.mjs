@@ -58,7 +58,11 @@ async function doChunk(n) {
         if (reproduced.length)
             await run(process.execPath, [path.join(HERE, 'compare.mjs'), dumps, part, ...reproduced], log);
         const cmp = fs.existsSync(part) ? JSON.parse(fs.readFileSync(part, 'utf8')) : { sessions: [], paths: [] };
-        fs.writeFileSync(result, JSON.stringify({ ...cmp, notReproduced }));
+        // normalisations.mjs reads only C's dumps.
+        const normFile = path.join(dumps, 'norm.json');
+        await run('sh', ['-c', `"${process.execPath}" "${path.join(HERE, 'normalisations.mjs')}" "${dumps}" > "${normFile}"`], log);
+        const norm = fs.existsSync(normFile) ? JSON.parse(fs.readFileSync(normFile, 'utf8')) : null;
+        fs.writeFileSync(result, JSON.stringify({ ...cmp, notReproduced, norm }));
     } finally {
         fs.rmSync(dumps, { recursive: true, force: true });
     }
@@ -77,13 +81,22 @@ async function worker() {
 await Promise.all(Array.from({ length: Number(jobsArg) }, worker));
 
 // Merge.
-const merged = { sessions: [], notReproduced: [], paths: new Map() };
+const merged = { sessions: [], notReproduced: [], paths: new Map(), norm: new Map(), normTotal: 0 };
 for (let n = 0; n < chunks.length; n++) {
     const file = path.join(chunkDir, `${n}.json`);
     if (!fs.existsSync(file)) { merged.notReproduced.push(...chunks[n].map((f) => `${f} (chunk ${n} failed)`)); continue; }
     const c = JSON.parse(fs.readFileSync(file, 'utf8'));
     merged.sessions.push(...c.sessions);
     merged.notReproduced.push(...c.notReproduced);
+    if (c.norm) {
+        merged.normTotal += c.norm.total;
+        for (const r of c.norm.rules) {
+            const m = merged.norm.get(r.name) ?? { ...r, boundaries: 0, sessions: 0 };
+            m.boundaries += r.boundaries;
+            m.sessions += r.sessions;
+            merged.norm.set(r.name, m);
+        }
+    }
     for (const p of c.paths) {
         const m = merged.paths.get(p.path);
         if (!m) { merged.paths.set(p.path, { ...p }); continue; }
@@ -104,6 +117,8 @@ const out = {
         errors: merged.sessions.filter((s) => s.errors.length).length,
     },
     notReproduced: merged.notReproduced,
+    normalisations: { boundaries: merged.normTotal, rules: [...merged.norm.values()]
+        .map((r) => ({ ...r, share: r.boundaries / merged.normTotal })).sort((a, b) => b.share - a.share) },
     sessions: merged.sessions,
     paths: [...merged.paths.values()].sort((a, b) => b.boundaries - a.boundaries || a.path.localeCompare(b.path)),
 };
