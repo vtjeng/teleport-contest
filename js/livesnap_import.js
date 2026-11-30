@@ -1641,7 +1641,8 @@ async function redraw(state, p, glyphs) {
     const felt = state.u.bc_felt;
     await docrt();
     notice_mon_on(state);
-    state.lastseentyp = seen;
+    const grid = lastseentyp_grid(state);
+    seen.forEach((col, x) => { grid[x] = col; });
     state.level.locations.forEach((col, x) => col.forEach((loc, y) => { [loc.waslit, loc.seenv] = memory[x][y]; }));
     // For a blind hero, docrt() feels the squares around him, and
     // display.c feel_location() clears u.bc_felt's bit for a ball or chain
