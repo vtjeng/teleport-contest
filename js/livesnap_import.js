@@ -1397,6 +1397,10 @@ export async function import_livesnap(record, state = game) {
     if (ids(identity) !== ids(mod?.modules ?? []))
         throw new TypeError('the record\'s module identities differ from the configured modules\'');
     await newgame_pre_mklev(state);
+    // Its role_init() and u_init_misc() start a new game's pantheon,
+    // beginner flag and gender over the record's (FIELDS 4.5, 4.6).
+    Object.assign(state.flags, { pantheon: ix('pantheon', global.gameplayFlags.selectedPantheon),
+        beginner: global.gameplayFlags.beginner, female: global.player.gender === 'female' });
     if (mod) restore_extension_state(state, mod.moduleState);
     buildIndex(state);
     state.svp.pl_fruit = global.player.fruitName;
