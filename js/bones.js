@@ -1431,9 +1431,9 @@ async function restoreBonesLevel(bonesData, state) {
     rest_level_relative_times(state);
 
     // C ref: restore.c getlev():1166 rest_engravings(), after the object
-    // chains. save_engravings() writes head_engr in chain order and
-    // rest_engravings() pushes each one it reads, so the restored chain is
-    // reversed; it then strips leading spaces and stamps engr_time.
+    // chains. save_engravings() writes head_engr in chain order, and
+    // rest_engravings() restores that order; it then strips leading spaces
+    // and stamps engr_time.
     rest_engravings((bonesData.engravings ?? []).map((saved) =>
         ({ ...saved, engr_txt: [...saved.engr_txt] })), state);
 

@@ -1449,10 +1449,11 @@ export function save_engravings(state = game) {
     }
 }
 
-// C ref: engrave.c rest_engravings() (1584-1619). Each engraving read is
-// pushed onto head_engr, so the chain comes back in the reverse of the order
-// save_engravings() wrote it; `saved` is that chain, or an array of its
-// engravings, head first. A level file holds each text buffer from its
+// C ref: engrave.c rest_engravings() (1606-1652). Each engraving read is
+// pushed onto head_engr, and the chain is then reversed once, so it comes
+// back in the order save_engravings() wrote it (phase2/BUGFIXES.md #30,
+// 410ddee8d); `saved` is that chain, or an array of its engravings, head
+// first. A level file holds each text buffer from its
 // start, leading spaces included (save_engravings() writes it that way);
 // reading it back skips those spaces again for the actual and remembered
 // texts and marks the engraving finished at the current turn. The port
@@ -1472,6 +1473,14 @@ export function rest_engravings(saved, state = game) {
             ep.engr_txt[1] = ep.engr_txt[1].replace(/^ +/u, '');
         ep.engr_time = state.moves;
     }, 'nxt_engr');
+    // Reverse the pushed chain back into saved order (engrave.c:1641-1651).
+    let prev = null;
+    for (let cur = state.head_engr, next; cur; cur = next) {
+        next = cur.nxt_engr;
+        cur.nxt_engr = prev;
+        prev = cur;
+    }
+    state.head_engr = prev;
 }
 
 // C ref: engrave.c sanitize_engravings() (1498-1505). While loading bones,
