@@ -1,7 +1,8 @@
 // restore.c getlev() rebuilds several of a level's lists with readers that
 // push each saved record onto the front of the list, so a restored list is
-// the reverse of the one savelev() wrote. These tests pin that order for the
-// lists whose order no cheap recorded play shows; the recipes under
+// the reverse of the one savelev() wrote, unless the reader then reverses it
+// back, as rest_engravings() does. These tests pin that order for the lists
+// whose order no cheap recorded play shows; the recipes under
 // recipes/restore.c/ cover the others.
 
 import assert from 'node:assert/strict';
@@ -36,13 +37,18 @@ function engravingSquares(state = game) {
 }
 
 // engrave.c rest_engravings() pushes each engraving it reads onto
-// head_engr. An engraving's place in the chain decides nothing a player
-// sees: make_engr_at() keeps one engraving per square, so engr_at() finds
-// the same one in any order, and the other walks only count them or mark
-// each one. The order is pinned here instead of by a recipe.
-test('a level the hero returns to has its engravings in reverse', async () => {
+// head_engr, then reverses the chain once, so it keeps the order
+// save_engravings() wrote (phase2/BUGFIXES.md #30). An engraving's place in
+// the chain decides nothing a player sees: make_engr_at() keeps one
+// engraving per square, so engr_at() finds the same one in any order, and
+// the other walks only count them or mark each one. The chain order is
+// exported (FIELDS 9.2, ordering.engravings), so it is pinned here instead
+// of by a recipe.
+test('a level the hero returns to keeps its engravings in order', async () => {
     assert.match(source('engrave.c'),
         /ep->nxt_engr = head_engr;\s*head_engr = ep;\s*ep->engr_txt\[actual_text\] = engr_text_space\(ep\);/u);
+    assert.match(source('engrave.c'),
+        /enxt = ecur->nxt_engr, ecur->nxt_engr = eprev;\s*eprev = ecur, ecur = enxt;\s*\}\s*head_engr = eprev;/u);
     // ESC dismisses the welcome message's --More--.
     await runSegment({ ...SCRIBE, moves: '\u001b', storage: new InMemoryStorage() });
     const made = engravingSquares();
@@ -51,17 +57,17 @@ test('a level the hero returns to has its engravings in reverse', async () => {
     await runSegment({ ...SCRIBE, moves: '\u001b\u00162\n\u001b\u00161\n\u001b',
         storage: new InMemoryStorage() });
     assert.equal(game.u.uz.dlevel, 1);
-    assert.deepEqual(engravingSquares(), [...made].reverse());
+    assert.deepEqual(engravingSquares(), made);
 });
 
-test('a whole-game restore has the hero level\'s engravings in reverse', async () => {
+test('a whole-game restore keeps the hero level\'s engravings in order', async () => {
     const storage = new InMemoryStorage();
     await runSegment({ ...SCRIBE, moves: '\u001bSy', storage });
     const saved = engravingSquares();
     assert.equal(saved.length, 3);
     // The second process restores; n declines to keep the debug save file.
     await runSegment({ ...SCRIBE, seed: SCRIBE.seed + 1, moves: ' n', storage });
-    assert.deepEqual(engravingSquares(), [...saved].reverse());
+    assert.deepEqual(engravingSquares(), saved);
 });
 
 // restore.c restdamage() pushes each pending shop repair onto
