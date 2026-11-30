@@ -302,3 +302,28 @@ test('travelTarget keeps C\'s u.tx and u.ty after travel ends (FIELDS 5.1)', asy
     assert.deepEqual(validateRecord(record), []);
     assert.deepEqual(diffRecords(canonicalRecord(await reexport(record, config)), canonicalRecord(record)), []);
 });
+
+test('gender is C\'s flags.female, the polymorphed form\'s, while polymorphed (FIELDS 4.5)', async () => {
+    // FIELDS 4.5 words gender as the human form's, which C keeps in
+    // u.mfemale while polymorphed; the kit's example saves copy C's raw
+    // values instead (their savedHumanGender is u.mfemale's 0, "male", for
+    // a female hero who never polymorphed), so gender is flags.female. A
+    // male Samurai turned into a wood nymph, always female (M2_FEMALE), by
+    // debug mode's #polyself has flags.female set and u.mfemale clear; the
+    // role and form are chosen for that, and any such pair would do.
+    const config = { ...rc('OPTIONS=playmode:debug\n'),
+        nethackrc: rc('OPTIONS=playmode:debug\n').nethackrc.replace('Valkyrie', 'Samurai').replace('female', 'male') };
+    const { session, observation } = await createSession(config, { storage: memoryStorage() });
+    let o = observation;
+    while (o.phase !== 'command') o = await session.step('\x1b');
+    for (const key of '#polyself\rwood nymph\r') o = await session.step(key);
+    while (o.phase !== 'command') o = await session.step('\x1b');
+    const record = await session.exportLivesnap();
+    await session.close();
+    const g = record.game.parts.global;
+    assert.equal(g.hero.polymorph.currentSpecies, 'wood nymph');
+    assert.equal(g.player.gender, 'female');
+    assert.equal(g.hero.polymorph.savedHumanGender, 'male');
+    assert.deepEqual(validateRecord(record), []);
+    assert.deepEqual(diffRecords(canonicalRecord(await reexport(record, config)), canonicalRecord(record)), []);
+});

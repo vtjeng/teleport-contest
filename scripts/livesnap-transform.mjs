@@ -41,7 +41,8 @@
 //              map, so the reader redraws (FIELDS 14, "Drawn glyphs").
 //   spec       the values FIELDS.md's wording gives where our writer,
 //              like the kit's saves, copies C's: travelTarget null unless
-//              commandContext.travel (FIELDS 5.1).
+//              commandContext.travel (FIELDS 5.1); a polymorphed hero's
+//              gender the human form's, savedHumanGender (FIELDS 4.5).
 //
 // None of these but `undrawn` may change what the imported game does: a
 // check imports the transformed record and compares its continuation with
@@ -172,13 +173,17 @@ function split(record) {
 }
 
 // A writer that normalises C's raw values to FIELDS.md's wording. Its
-// record carries less of C's state (a finished travel's target), so the
-// re-export of its import differs; the imported game must still continue
-// as the original did.
+// record carries less of C's state (a finished travel's target; the
+// polymorphed form's gender, which a reader can then only take to be the
+// human form's), so the re-export of its import differs. The imported game
+// must still continue as the original did, unless the form's gender
+// differs from the human form's.
 function spec(record) {
     const out = structuredClone(record);
     const g = out.game.parts.global;
     if (!g.commandContext.travel) g.hero.travelTarget = null;
+    const poly = g.hero.polymorph;
+    if (poly.currentSpecies !== poly.baseSpecies) g.player.gender = poly.savedHumanGender;
     return out;
 }
 
