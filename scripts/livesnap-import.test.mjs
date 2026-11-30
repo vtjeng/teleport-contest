@@ -425,26 +425,38 @@ test('a game on the Rogue level imports with the Rogue level\'s symbols', async 
         { ...shown, rng: [], animationFrames: [] }), null);
 });
 
-test('a polearm target left on another level is kept by its m_id', async () => {
-    // save.c savemonchn() turns context.polearm.hitmon into its m_id when
-    // the target's level is saved, and restore.c restmonchn() takes it back
-    // when that level is read again; FIELDS 12.1 polearm.lastTarget is then
-    // a ref into that level's part. CONFIG's wizard level-teleports (^V) to
-    // level 2, leaving level 1's monsters there; one is made the target.
+test('a context pointer to an entity on another level is kept by its id', async () => {
+    // save.c saveobjchn() and savemonchn() turn context.victual.piece,
+    // tin.tin, spbook.book and polearm.hitmon into the entity's id when its
+    // level is saved, and restore.c takes the entity back when that level is
+    // read again; FIELDS 12.1 then refers into that level's part. CONFIG's
+    // wizard level-teleports (^V) to level 2, leaving level 1's objects and
+    // monsters there; one of each is made each field's referent.
     const { session } = await createSession(CONFIG);
     // Enter dismisses the arrival's messages (a shopkeeper's greeting too).
     let shown = (await play(session, [...' \x162\r'])).at(-1);
     for (let n = 0; n < 5 && shown.phase !== 'command'; n++) [shown] = await play(session, ['\r']);
     const record = await session.exportLivesnap();
     await session.close();
-    const [part, level] = Object.entries(record.game.parts).find(([id, p]) => id !== record.game.manifest.currentLevel
-        && Object.keys(p.entities?.monsters ?? {}).length);
-    const id = Object.keys(level.entities.monsters)[0];
-    record.game.parts.global.commandContext.polearm.lastTarget = { $ref: `${part}#/entities/monsters/${id}` };
+    const left = (kind) => {
+        for (const [part, p] of Object.entries(record.game.parts)) {
+            if (!part.startsWith('level:') || part === record.game.manifest.currentLevel) continue;
+            const id = Object.keys(p.entities?.[kind] ?? {})[0];
+            if (id) return { ref: { $ref: `${part}#/entities/${kind}/${id}` }, id: Number(id.split(':')[1]) };
+        }
+        return null;
+    };
+    const cc = record.game.parts.global.commandContext;
+    const object = left('objects');
+    const monster = left('monsters');
+    cc.meal.object = cc.tin.object = cc.spellbook.object = object.ref;
+    cc.polearm.lastTarget = monster.ref;
     const imported = await importLivesnap(structuredClone(record), CONFIG);
-    assert.equal(game.context.polearm.hitmon, null);
-    assert.equal(game.context.polearm.m_id, Number(id.split(':')[1]));
+    const c = game.context;
+    assert.deepEqual([c.victual.piece, c.victual.o_id, c.tin.tin, c.tin.o_id, c.spbook.book, c.spbook.o_id],
+        [null, object.id, null, object.id, null, object.id]);
+    assert.deepEqual([c.polearm.hitmon, c.polearm.m_id], [null, monster.id]);
     const again = await imported.session.exportLivesnap();
     await imported.session.close();
-    assert.deepEqual(again.game.parts.global.commandContext.polearm, record.game.parts.global.commandContext.polearm);
+    assert.deepEqual(again.game.parts.global.commandContext, cc);
 });

@@ -774,6 +774,15 @@ function assign(target, values) {
 }
 
 // CommandContextState (FIELDS 12.1): svc.context and the statics it names.
+// FIELDS 12.1: a context ref into a level the hero left is held by its id
+// with a null pointer, as save.c saveobjchn() and savemonchn() leave it,
+// until restore.c finds the entity there again: [pointer, id].
+function held(r, ref, key) {
+    const entity = r.ref(ref);
+    const part = entity && r.owner.get(entity);
+    return part && part !== r.current && part !== 'global' ? [null, entity[key]] : [entity, 0];
+}
+
 function restoreContext(r, cc, moves) {
     const s = r.state;
     const c = s.context;
@@ -803,16 +812,17 @@ function restoreContext(r, cc, moves) {
             picktyp: tool || (lock.method.force === 'blade' ? 1 : 0), magic_key: lock.magicKey,
             door: lock.door ? s.level?.at?.(...lock.door) ?? pt(lock.door) : null, box: r.ref(lock.box) };
     }
-    c.tin.tin = r.ref(cc.tin.object);
+    [c.tin.tin, c.tin.o_id] = held(r, cc.tin.object, 'o_id');
     c.tin.usedtime = cc.tin.usedTurns;
     c.tin.reqtime = cc.tin.requiredTurns;
-    c.spbook.book = r.ref(cc.spellbook.object);
+    [c.spbook.book, c.spbook.o_id] = held(r, cc.spellbook.object, 'o_id');
     c.spbook.delay = cc.spellbook.remainingDelay;
     const tk = cc.takeoff;
     assign(c.takeoff, { mask: num(tk.remainingMask), what: num(tk.currentMask),
         delay: tk.remainingDelay, cancelled_don: tk.cancelledPuttingOn, disrobing: tk.verb });
     const m = cc.meal;
-    assign(c.victual, { piece: r.ref(m.object), usedtime: m.usedTurns, reqtime: m.requiredTurns,
+    [c.victual.piece, c.victual.o_id] = held(r, m.object, 'o_id');
+    assign(c.victual, { usedtime: m.usedTurns, reqtime: m.requiredTurns,
         nmod: m.nutritionPerTurnCode, canchoke: m.couldChoke, fullwarn: m.fullWarningGiven,
         eating: m.eating, doreset: m.resetAtTurnEnd });
     const e = cc.engraving;
@@ -825,12 +835,7 @@ function restoreContext(r, cc, moves) {
     const w = cc.warningTarget;
     Object.assign(c.warntype, { obj: traitMask(w.objectTraits), polyd: traitMask(w.polymorphedTraits),
         speciesidx: unspecies(w.species) });
-    // A target on another level is held by m_id until restore.c
-    // restmonchn() finds it there again (FIELDS 12.1 polearm).
-    const target = r.ref(cc.polearm.lastTarget);
-    const away = target && r.owner.get(target) !== r.current;
-    c.polearm.hitmon = away ? null : target;
-    c.polearm.m_id = away ? target.m_id : 0;
+    [c.polearm.hitmon, c.polearm.m_id] = held(r, cc.polearm.lastTarget, 'm_id');
     c.objsplit.parent_oid = historical(cc.splitObjects.parent);
     c.objsplit.child_oid = historical(cc.splitObjects.child);
     assign(c.tribute, { enabled: cc.tribute.enabled, bookstock: cc.tribute.bookStocked,

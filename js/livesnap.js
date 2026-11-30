@@ -744,13 +744,13 @@ function commandContext(w) {
             warned: Boolean(c.digging.warned), quiet: Boolean(c.digging.quiet),
         },
         lockAttempt: lockAttempt(w),
-        tin: { object: w.objectRef(c.tin.tin), usedTurns: c.tin.usedtime,
+        tin: { object: w.objectRef(c.tin.tin ?? leftBehind(w, 'o_id', c.tin.o_id)), usedTurns: c.tin.usedtime,
             requiredTurns: c.tin.reqtime },
-        spellbook: { object: w.objectRef(c.spbook.book), remainingDelay: c.spbook.delay },
+        spellbook: { object: w.objectRef(c.spbook.book ?? leftBehind(w, 'o_id', c.spbook.o_id)), remainingDelay: c.spbook.delay },
         takeoff: { remainingMask: int64(c.takeoff.mask), currentMask: int64(c.takeoff.what),
             remainingDelay: c.takeoff.delay, cancelledPuttingOn: Boolean(c.takeoff.cancelled_don),
             verb: c.takeoff.disrobing ?? '' },
-        meal: { object: w.objectRef(v.piece), usedTurns: v.usedtime, requiredTurns: v.reqtime,
+        meal: { object: w.objectRef(v.piece ?? leftBehind(w, 'o_id', v.o_id)), usedTurns: v.usedtime, requiredTurns: v.reqtime,
             nutritionPerTurnCode: v.nmod, couldChoke: Boolean(v.canchoke),
             fullWarningGiven: Boolean(v.fullwarn), eating: Boolean(v.eating),
             resetAtTurnEnd: Boolean(v.doreset) },
@@ -761,9 +761,8 @@ function commandContext(w) {
         warningTarget: { objectTraits: traits(c.warntype.obj),
             polymorphedTraits: traits(c.warntype.polyd),
             species: species(c.warntype.speciesidx) },
-        // A target on a level the hero left is known by its m_id alone
-        // (save.c savemonchn()), and taken again when that level comes back.
-        polearm: { lastTarget: w.monsterRef(c.polearm.hitmon ?? leftTarget(w, c.polearm.m_id)) },
+        // A target on a level the hero left is known by its m_id alone.
+        polearm: { lastTarget: w.monsterRef(c.polearm.hitmon ?? leftBehind(w, 'm_id', c.polearm.m_id)) },
         splitObjects: { parent: historicalId('object', c.objsplit.parent_oid),
             child: historicalId('object', c.objsplit.child_oid) },
         tribute: { enabled: Boolean(c.tribute.enabled), bookStocked: Boolean(c.tribute.bookstock),
@@ -1331,10 +1330,15 @@ const alignment = (value) => key('alignment', value);
 // The part that owns an entity: its claimed part, or the part being written.
 const ownerOf = (w, entity) => w.owner.get(entity) ?? w.part;
 
-// The polearm target left on another level, by its m_id; none on this one.
-function leftTarget(w, mid) {
-    const mon = mid ? index(w).byMid.get(mid) : null;
-    return mon && w.owner.get(mon) !== w.currentLevel.id ? mon : null;
+// save.c saveobjchn() and savemonchn() keep a context pointer to an entity
+// on a level the hero leaves by its id alone (victual, tin and spbook by
+// o_id, polearm by m_id), and restore.c points it back when that level is
+// read again: the entity with that id on such a level, or null.
+function leftBehind(w, key, id) {
+    if (!id) return null;
+    for (const [entity, part] of w.owner)
+        if (entity[key] === id && part !== w.currentLevel.id && part !== 'global') return entity;
+    return null;
 }
 
 // Lookups built once per export, kept on the writer (never on game state):
