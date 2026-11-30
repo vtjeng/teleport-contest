@@ -72,7 +72,7 @@ function* boundaries(file) {
         let l;
         // A last line cut short when the recorder stopped the game.
         try { l = JSON.parse(line); } catch { return; }
-        if (l.cstate) continue;
+        if (l.cstate || l.savelev !== undefined) continue; // a departed level, not a boundary
         Object.assign(current, l.sections);
         yield current;
     }
