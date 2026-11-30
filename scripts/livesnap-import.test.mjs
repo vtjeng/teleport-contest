@@ -17,6 +17,7 @@ import { observationDifference } from './livesnap-roundtrip.mjs';
 import { TRANSFORMS, transformRecord } from './livesnap-transform.mjs';
 import { QuendorGame } from './quendor-play.mjs';
 import { game } from '../js/gstate.js';
+import { ALTAR, DOOR, HWALL, VWALL } from '../js/const.js';
 
 const kit = (name) => JSON.parse(readFileSync(new URL(`../phase2/example/${name}`, import.meta.url), 'utf8'));
 const example = kit('session.json');
@@ -239,4 +240,244 @@ test('an import starts a fresh undo history and keeps the undo preference', asyn
     const [z] = await play(again.session, ['\x1a']);
     assert.match(rows(z.screen)[0], /Suspend command not available\./);
     await again.session.close();
+});
+
+test('an altar of each alignment imports with the altar mask C gives it', async () => {
+    // mkroom.c and sp_lev.c set rm.altarmask from Align2amask(): AM_NONE 0,
+    // AM_CHAOTIC 1, AM_NEUTRAL 2 or AM_LAWFUL 4, each with or without
+    // AM_SHRINE 8. The square two east of the hero, in the start room, is
+    // made an altar of each in turn.
+    for (const mask of [0, 1, 2, 4, 8, 9, 10, 12]) {
+        const { session } = await createSession(CONFIG);
+        await play(session, [' ', 's']);
+        const [x, y] = [game.u.ux + 2, game.u.uy];
+        Object.assign(game.level.locations[x][y], { typ: ALTAR, flags: mask });
+        const record = await session.exportLivesnap();
+        await session.close();
+        const imported = await importLivesnap(record, CONFIG);
+        assert.equal(game.level.locations[x][y].flags, mask, `altar mask ${mask}`);
+        await imported.session.close();
+    }
+});
+
+test('an engraving whose visible text starts with blanks comes back without a recoverable prefix', async () => {
+    // FIELDS 9.2: recoverableText, when present, ends with actualText; when
+    // omitted it is actualText. A dust engraving " ab" (a wipe can leave a
+    // leading blank) beside the hero, and one whose wipe skipped two blanks
+    // ("  cd", visible "cd"), must each be exported again as they were read.
+    const { session } = await createSession(CONFIG);
+    await play(session, [' ', 's']);
+    const record = await session.exportLivesnap();
+    await session.close();
+    const level = record.game.parts[record.game.manifest.currentLevel];
+    const [x, y] = record.game.parts.global.hero.position;
+    const engraving = (dx, actualText, recoverableText) => ({ id: `engraving:${x + dx}:${y}`, position: [x + dx, y],
+        type: 'dust', completionMove: '1', actualText, rememberedText: actualText, pristineText: 'abcd',
+        // In view of the hero, so revealed (display.c map_engraving()).
+        guardsObjects: false, wipeproof: false, read: false, revealed: true, extensions: {},
+        ...(recoverableText ? { recoverableText } : {}) });
+    const added = [engraving(1, ' ab'), engraving(2, 'cd', '  cd')];
+    for (const e of added) level.entities.engravings[e.id] = e;
+    level.ordering.engravings = [...added.map((e) => e.id), ...level.ordering.engravings];
+    const imported = await importLivesnap(record, CONFIG);
+    const again = await imported.session.exportLivesnap();
+    await imported.session.close();
+    const back = again.game.parts[again.game.manifest.currentLevel].entities.engravings;
+    for (const e of added) assert.deepEqual(back[e.id], e);
+});
+
+test('an import keeps the record\'s pantheon, beginner flag and current gender', async () => {
+    // A new game's role_init() and u_init_misc() set flags.pantheon from the
+    // role, flags.beginner true and flags.female from the starting gender;
+    // a record can hold others: a game restored from another role's save
+    // (FIELDS 4.6 selectedPantheon), a hero past experience level 1
+    // (beginner) and one an amulet of change made male (FIELDS 4.5 gender).
+    // CONFIG's Valkyrie is female, so each value below differs from hers.
+    const { session } = await createSession(CONFIG);
+    await play(session, [' ', 's']);
+    const record = await session.exportLivesnap();
+    await session.close();
+    const global = record.game.parts.global;
+    Object.assign(global.gameplayFlags, { selectedPantheon: 'wizard', beginner: false });
+    global.player.gender = 'male';
+    const imported = await importLivesnap(record, CONFIG);
+    const again = (await imported.session.exportLivesnap()).game.parts.global;
+    await imported.session.close();
+    assert.equal(again.gameplayFlags.selectedPantheon, 'wizard');
+    assert.equal(again.gameplayFlags.beginner ?? false, false);
+    assert.equal(again.player.gender, 'male');
+});
+
+test('a monster dead at the boundary is purged after an import as in the exporting game', async () => {
+    // FIELDS 6.1: a `deleted` monster is a dead node awaiting dmonsfree(),
+    // and a reader rebuilds the cleanup counter (iflags.purge_monsters)
+    // from the number of them. CONFIG's Valkyrie has her kitten beside her;
+    // the record makes it such a node (hit points 0), and the next turn's
+    // dmonsfree() must find the count it expects, with no impossible().
+    const { session } = await createSession(CONFIG);
+    await play(session, [' ', 's']);
+    const record = await session.exportLivesnap();
+    await session.close();
+    const level = record.game.parts[record.game.manifest.currentLevel];
+    const pet = Object.values(level.entities.monsters).find((m) => m.extra?.pet);
+    Object.assign(pet, { placement: 'deleted', hitPoints: 0 });
+    const imported = await importLivesnap(record, CONFIG);
+    const [after] = await play(imported.session, ['s']);
+    await imported.session.close();
+    assert.doesNotMatch(rows(after.screen)[0], /dmonsfree/);
+    assert.equal(after.phase, 'command');
+});
+
+test('a glob imports with the species of its type', async () => {
+    // mkobj.c mksobj_init() gives a glob corpsenm PM_GRAY_OOZE plus its
+    // type's offset from GLOB_OF_GRAY_OOZE; FIELDS 7.1 types a glob
+    // (stateKind none) by its object type alone, so a reader derives it.
+    // eat.c eatcorpse() reads it when the glob is eaten. CONFIG's
+    // Valkyrie wishes (^W, debug mode) for a glob of brown pudding.
+    const { session } = await createSession(CONFIG);
+    await play(session, [' ', ...'\x17glob of brown pudding\r']);
+    const glob = () => { for (let o = game.invent; o; o = o.nobj) if (o.globby) return o; return null; };
+    const species = glob().corpsenm;
+    const record = await session.exportLivesnap();
+    await session.close();
+    const imported = await importLivesnap(record, CONFIG);
+    assert.equal(glob().corpsenm, species);
+    await imported.session.close();
+});
+
+test('an import shows the status time the record says the status line showed', async () => {
+    // FIELDS 14 "Status time shown": with the `time` option on, a record
+    // whose statusTimeShown is not the current turn imports with the status
+    // line showing that turn. Four searches take the turn to 5; the record
+    // then says the line still shows turn 3, as a run's last step can leave it.
+    const config = { ...CONFIG, nethackrc: `${CONFIG.nethackrc}OPTIONS=time\n` };
+    const { session } = await createSession(config);
+    await play(session, [' ', 's', 's', 's', 's']);
+    const record = await session.exportLivesnap();
+    await session.close();
+    assert.equal(record.game.manifest.checkpoint.moves, '5');
+    record.game.parts.presentation.statusTimeShown = '3';
+    const { session: imported, observation } = await importLivesnap(record, config);
+    await imported.close();
+    assert.match(rows(observation.screen)[23], / T:3 /);
+});
+
+test('an import keeps the hero\'s memory of a square whose terrain changed unseen', async () => {
+    // A vault guard's corridor (vault.c) changes a wall in view without a
+    // newsym(), so the hero still remembers it as wall (lastseentyp). The
+    // import's redraw sees the square again; the record holds the
+    // exporter's memory, which a re-export must give back unchanged.
+    // CONFIG's Valkyrie starts in a lit room; the nearest wall in her view
+    // becomes a doorway.
+    const { session } = await createSession(CONFIG);
+    await play(session, [' ', 's']);
+    const walls = [];
+    game.level.locations.forEach((col, x) => col.forEach((loc, y) => {
+        if ((loc.typ === VWALL || loc.typ === HWALL) && game.lastseentyp[x][y] === loc.typ) walls.push([x, y]);
+    }));
+    const [x, y] = walls.sort((a, b) => Math.hypot(a[0] - game.u.ux, a[1] - game.u.uy)
+        - Math.hypot(b[0] - game.u.ux, b[1] - game.u.uy))[0];
+    Object.assign(game.level.locations[x][y], { typ: DOOR, flags: 0 });
+    const record = await session.exportLivesnap();
+    await session.close();
+    const imported = await importLivesnap(structuredClone(record), CONFIG);
+    const again = await imported.session.exportLivesnap();
+    await imported.session.close();
+    const memory = (r) => r.game.parts[r.game.manifest.currentLevel].map.memory;
+    assert.deepEqual(memory(again), memory(record));
+});
+
+test('an imported Priest keeps the gods of the record\'s pantheon', async () => {
+    // A Priest has no gods of his own: role.c role_init() takes them from
+    // flags.pantheon, a role it picks at random. The record names the
+    // pantheon (FIELDS 4.6 selectedPantheon); here the Samurai's, whose
+    // lawful god is the goddess Amaterasu Omikami (roles.js writes a
+    // goddess with a leading underscore), whichever one the new game picked.
+    const config = { ...CONFIG, nethackrc: CONFIG.nethackrc.replace('role:Valkyrie,race:human,gender:female,align:neutral',
+        'role:Priest,race:human,gender:male,align:lawful') };
+    const { session } = await createSession(config);
+    await play(session, [' ', 's']);
+    const record = await session.exportLivesnap();
+    await session.close();
+    record.game.parts.global.gameplayFlags.selectedPantheon = 'samurai';
+    const imported = await importLivesnap(record, config);
+    await imported.session.close();
+    assert.equal(game.urole.lgod, '_Amaterasu Omikami');
+});
+
+test('a game on the Rogue level imports with the Rogue level\'s symbols', async () => {
+    // restore.c dorecover() and do.c goto_level() switch to the Rogue
+    // symbol set (assign_graphics(ROGUESET)) on that level; the rc file's
+    // set is the primary one. CONFIG's wizard level-teleports (^V) there,
+    // and the import must show the exporting game's screen.
+    const { session } = await createSession(CONFIG);
+    await play(session, [' ']);
+    const { dlevel } = game.rogue_level;
+    // The Enter after the arrival's --More-- ("You materialize on a
+    // different level!") returns to the command loop.
+    const shown = (await play(session, [...`\x16${dlevel}\r\r`])).at(-1);
+    assert.equal(shown.phase, 'command');
+    const record = await session.exportLivesnap();
+    await session.close();
+    const imported = await importLivesnap(record, CONFIG);
+    await imported.session.close();
+    assert.equal(observationDifference({ ...imported.observation, rng: [], animationFrames: [] },
+        { ...shown, rng: [], animationFrames: [] }), null);
+});
+
+test('a context pointer to an entity on another level is kept by its id', async () => {
+    // save.c saveobjchn() and savemonchn() turn context.victual.piece,
+    // tin.tin, spbook.book and polearm.hitmon into the entity's id when its
+    // level is saved, and restore.c takes the entity back when that level is
+    // read again; FIELDS 12.1 then refers into that level's part. CONFIG's
+    // wizard level-teleports (^V) to level 2, leaving level 1's objects and
+    // monsters there; one of each is made each field's referent.
+    const { session } = await createSession(CONFIG);
+    // Enter dismisses the arrival's messages (a shopkeeper's greeting too).
+    let shown = (await play(session, [...' \x162\r'])).at(-1);
+    for (let n = 0; n < 5 && shown.phase !== 'command'; n++) [shown] = await play(session, ['\r']);
+    const record = await session.exportLivesnap();
+    await session.close();
+    const left = (kind) => {
+        for (const [part, p] of Object.entries(record.game.parts)) {
+            if (!part.startsWith('level:') || part === record.game.manifest.currentLevel) continue;
+            const id = Object.keys(p.entities?.[kind] ?? {})[0];
+            if (id) return { ref: { $ref: `${part}#/entities/${kind}/${id}` }, id: Number(id.split(':')[1]) };
+        }
+        return null;
+    };
+    const cc = record.game.parts.global.commandContext;
+    const object = left('objects');
+    const monster = left('monsters');
+    cc.meal.object = cc.tin.object = cc.spellbook.object = object.ref;
+    cc.polearm.lastTarget = monster.ref;
+    const imported = await importLivesnap(structuredClone(record), CONFIG);
+    const c = game.context;
+    assert.deepEqual([c.victual.piece, c.victual.o_id, c.tin.tin, c.tin.o_id, c.spbook.book, c.spbook.o_id],
+        [null, object.id, null, object.id, null, object.id]);
+    assert.deepEqual([c.polearm.hitmon, c.polearm.m_id], [null, monster.id]);
+    const again = await imported.session.exportLivesnap();
+    await imported.session.close();
+    assert.deepEqual(again.game.parts.global.commandContext, cc);
+});
+
+test('a vault guard parked dead is imported without MON_DETACH', async () => {
+    // mon.c mondead() returns before m_detach() for a vault guard whose
+    // corridor is not yet clear (vault.c grddead() parks him), so he stays
+    // on the list dead, without MON_DETACH and not counted for dmonsfree().
+    // The kitten of the dead-node test is made such a guard.
+    const { session } = await createSession(CONFIG);
+    await play(session, [' ', 's']);
+    const record = await session.exportLivesnap();
+    await session.close();
+    const level = record.game.parts[record.game.manifest.currentLevel];
+    const pet = Object.values(level.entities.monsters).find((m) => m.extra?.pet);
+    Object.assign(pet, { placement: 'deleted', hitPoints: 0 });
+    pet.statuses.vaultGuard = true;
+    const imported = await importLivesnap(record, CONFIG);
+    let guard = null;
+    for (let m = game.level.monlist; m; m = m.nmon) if (m.isgd) guard = m;
+    assert.equal(guard.mstate & 0x02, 0); // MON_DETACH
+    assert.equal(game.iflags.purge_monsters, 0);
+    await imported.session.close();
 });

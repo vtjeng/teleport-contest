@@ -332,7 +332,7 @@ const PORT_ONLY_MEMBERS = {
     'gb.status_hilite_enabled': 6,
     'gb.status_hilite_percent': 2,
     'gb.status_hilite_rule': 10,
-    'gb.status_hilite_str': 8,
+    'gb.status_hilite_str': 9, // 9th: js/livesnap.js statusHighlightRules()
     'gb.status_hilite_text': 4,
     'gb.status_hilite_times': 21,
     'gb.status_hilite_type': 4,

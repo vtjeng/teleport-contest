@@ -2656,7 +2656,7 @@ function parse_status_hl2(result, s) {
 // groups, handing every statement to parse_status_hl2().  The first statement
 // that fails abandons the rest of the value, and the default highlight
 // duration is stored only when none failed.
-function parse_status_hl1(result, op) {
+export function parse_status_hl1(result, op) {
     // `op` is a char pointer in C.  Its component limit and pointer walk are
     // byte-based, including a cut through the middle of a UTF-8 sequence.
     // Keep the groups as bytes until parse_status_hl2() reads them so the

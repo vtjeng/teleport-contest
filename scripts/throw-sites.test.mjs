@@ -49,7 +49,9 @@ const CLASSES = new Set(['panic', 'lua-error', 'guard', 'invariant', 'unported']
 // under 673 keys with its three refusals of a record whose command
 // bindings, autocompletions or rule patterns this build cannot hold
 // (FIELDS 4.6).
-const LIST_PINS = { entries: 673, sites: 677 };
+// js/livesnap_import.js restoreDisplayOptions() added one invariant (FIELDS 14
+// menu-colour patterns).
+const LIST_PINS = { entries: 674, sites: 678 };
 
 test('every throw in js/ is on the list with a class and a reason', () => {
     const current = scanThrowSites(readJsSources());
