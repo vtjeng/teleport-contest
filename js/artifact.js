@@ -235,7 +235,8 @@ import {
 } from './tty_message.js';
 import { dismount_steed } from './steed.js';
 import { livelog_printf } from './pline.js';
-import { freeinv, getobj, hold_another_object, nxtobj, obj_extract_self, obfree, update_inventory, useup } from './invent.js';
+import { freeinv, getobj, hold_another_object, nxtobj, obj_extract_self, obfree, update_inventory } from './invent.js';
+import { useup } from './invent.js';
 import {
     aobjnam, bare_artifactname, distant_name, killer_xname, otense, simple_typename,
     the, The, Tobjnam, vtense, xnameFresh, yname,

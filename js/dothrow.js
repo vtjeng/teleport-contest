@@ -445,7 +445,8 @@ import {
     which_armor,
 } from './worn.js';
 import { bhit, boomhit, hit, miss } from './zap.js';
-import { check_caitiff, hmon, passive_obj } from './uhitm.js';
+import { hmon, passive_obj } from './uhitm.js';
+import { check_caitiff } from './uhitm.js';
 import { m_at, place_monster, remove_monster } from './monst.js';
 import { minliquid, seemimic_async, setmangry, wake_nearto, wakeup } from './mon.js';
 import { mpickobj, mpickobjRuntime, remove_worn_item } from './steal.js';

@@ -431,7 +431,8 @@ import { set_uinwater } from './hack.js';
 import { GLYPH_UNEXPLORED_OFF } from './glyph_offsets.js';
 import { canspotmon } from './display.js';
 import {
-    Sick, Slimed, Stoned, Strangled, Punished, Jumping,
+    Sick, Slimed, Stoned, Strangled, Punished,
+    Jumping,
 } from './youprop.js';
 
 export const MAX_COMMAND_COUNT = 32767;

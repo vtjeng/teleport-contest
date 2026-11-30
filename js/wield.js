@@ -127,7 +127,8 @@ import {
     WORM_TOOTH,
 } from './objects.js';
 import { discover_object } from './o_init.js';
-import { alter_cost, inside_shop, says, shop_keeper } from './shk.js';
+import { alter_cost, inside_shop, shop_keeper } from './shk.js';
+import { says } from './shk.js';
 import { shkname } from './shknam.js';
 import { arti_light_description } from './light.js';
 import { begin_burn, end_burn } from './timeout.js';
@@ -147,7 +148,8 @@ import {
     setworn,
 } from './worn.js';
 import {
-    Blind, Deaf, Glib, Hallucination, Stone_resistance,
+    Blind, Glib, Hallucination, Stone_resistance,
+    Deaf,
 } from './youprop.js';
 
 // C ref: wield.c setuwep() (100-137). Slot changes and status invalidation

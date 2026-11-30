@@ -261,7 +261,8 @@ import {
     query_objlist_sortflags,
     u_safe_from_fatal_corpse,
 } from './pickup.js';
-import { hide_unhide_msgtypes, TTY_WINCAP } from './options.js';
+import { hide_unhide_msgtypes } from './options.js';
+import { TTY_WINCAP } from './options.js';
 import { displayTtyMenuTextWindow } from './tty_menu.js';
 import { add_menu_heading, getlin, select_menu } from './windows.js';
 import { def_char_to_objclass } from './drawing.js';

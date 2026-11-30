@@ -1,7 +1,8 @@
 // tutorial_startup.js -- Tutorial query at the new-game command boundary.
 // C refs: options.c ask_do_tutorial() and allmain.c maybe_do_tutorial().
 
-import { get_configfile, rcfile_only_this_option } from './cfgfiles.js';
+import { get_configfile } from './cfgfiles.js';
+import { rcfile_only_this_option } from './cfgfiles.js';
 import { PICK_ONE, UTOTYPE_NONE } from './const.js';
 import { assign_level, find_level } from './dungeon.js';
 import { nh_basename } from './files.js';

@@ -100,7 +100,8 @@ import {
     strstri,
     upstart, lcase, highc,
 } from './hacklib.js';
-import { carrying, fully_identify_obj, getobj, update_inventory } from './invent.js';
+import { carrying, getobj, update_inventory } from './invent.js';
+import { fully_identify_obj } from './invent.js';
 import {
     humanoid,
     is_animal,

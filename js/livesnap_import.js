@@ -81,6 +81,7 @@ import { KEYS, OBJECT_STATE, VALUES } from './livesnap_registry.js';
 import * as X from './livesnap.js';
 import { game } from './gstate.js';
 import { hands_obj, newObject, newoextra } from './mkobj.js';
+import { zero_room } from './mkroom.js';
 import { newMonster } from './monst.js';
 import { newgame_pre_mklev } from './allmain.js';
 import {
@@ -704,7 +705,7 @@ function rngStream(ctx, rec) {
 }
 
 // Hero (FIELDS 5.1), into the u that u_init_misc() made.
-function restoreHero(r, h, player) {
+function restoreHero(r, h) {
     const s = r.state;
     const u = s.u;
     [u.ux, u.uy] = h.position;
@@ -1127,8 +1128,7 @@ function restoreKnowledge(state, k, generated) {
         const custom = m.customName ?? generated[m.level]?.annotation ?? null;
         if (custom) Object.assign(entry, { custom, custom_lth: custom.length });
         for (const room of m.rooms) entry.msrooms[unroom(room.room)] = { seen: room.seen ? 1 : 0, untended: room.untended ? 1 : 0 };
-        entry.final_resting_place = linked(m.finalRestingPlaces.map((c) => ({ who: c.who, how: c.deathReason,
-            when: c.deathDatetime, frpx: c.position[0], frpy: c.position[1], bonesknown: c.known })));
+        entry.final_resting_place = linked(m.finalRestingPlaces.map(cemetery));
     }
 }
 
@@ -1164,6 +1164,11 @@ function linked(nodes, link = 'next') {
     nodes.forEach((n, i) => { n[link] = nodes[i + 1] ?? null; });
     return nodes[0] ?? null;
 }
+
+// A C `struct cemetery` record of a CemeteryEntry (FIELDS 9.8), for a
+// mapseen's final_resting_place and a level's bonesinfo chain.
+const cemetery = (c) => ({ who: c.who, how: c.deathReason, when: c.deathDatetime,
+    frpx: c.position[0], frpy: c.position[1], bonesknown: c.known });
 
 // ProgressState (FIELDS 11.3).
 function restoreProgress(state, p) {
@@ -1223,10 +1228,6 @@ function restoreOverlays(state, o) {
 // level part. A level the hero has left keeps its turn stamps relative to
 // the move it was left (`omoves`), as savelev() stores them.
 const MAX_ROOMS = 40; // MAXNROFROOMS; subroom ids start after it
-const columnDefault = (name) => (name === 'terrain' ? 'stone'
-    : name === 'terrainTransitionResidue' || name === 'seenDirections' ? 0
-        : X.NULLABLE.has(name) ? null : false);
-
 function buildLevel(r, doc, current) {
     const state = r.state;
     const omoves = num(doc.lastActiveMove);
@@ -1239,7 +1240,7 @@ function buildLevel(r, doc, current) {
     for (let y = 0; y < 21; y++) {
         for (let x = 0; x < 80; x++) {
             const i = y * 80 + x;
-            const cell = Object.fromEntries(X.COLUMNS.map((n) => [n, columns[n]?.[i] ?? columnDefault(n)]));
+            const cell = Object.fromEntries(X.COLUMNS.map((n) => [n, columns[n]?.[i] ?? X.columnDefault(n)]));
             const loc = level.locations[x][y];
             [loc.typ, loc.flags] = terrainBits(cell);
             loc.horizontal = cell.orientation === 'horizontal' || cell.fountainBlessed || cell.graveDisturbed;
@@ -1267,7 +1268,7 @@ function buildLevel(r, doc, current) {
     level.doorindex = level.doors.length;
     // Rooms (FIELDS 8.3): rooms[] slots, then subrooms by their room id.
     const rooms = new Map(doc.roomOrder.map((id) => [id, {
-        ...zeroRoomFields(),
+        ...zero_room(),
         roomnoidx: unroom(id),
     }]));
     for (const [id, rec] of Object.entries(doc.rooms)) {
@@ -1362,8 +1363,7 @@ function buildLevel(r, doc, current) {
     level.objlist = r.chain(o.floorObjects, 'nobj');
     level.buriedobjlist = r.chain(o.buriedObjects, 'nobj');
     for (const pile of o.piles) level.objects[pile.at[0]][pile.at[1]] = r.chain(pile.objects, 'v');
-    if (e.cemetery.length) level.bonesinfo = linked(e.cemetery.map((c) => ({ who: c.who, how: c.deathReason, when: c.deathDatetime,
-        frpx: c.position[0], frpy: c.position[1], bonesknown: c.known })));
+    if (e.cemetery.length) level.bonesinfo = linked(e.cemetery.map(cemetery));
     if (e.shopDamage.length) level.damagelist = linked(e.shopDamage.map((d) => {
         const [typ, flags] = terrainBits(d.originalTerrain);
         return { when: num(d.createdMove), cost: num(d.repairCost), place: pt(d.position), typ, flags };
@@ -1394,11 +1394,6 @@ function buildLevel(r, doc, current) {
         exclusion_zones: doc.exclusions.map((z) => ({ zonetype: X.EXCLUSION_TYPES.indexOf(z.type),
             lx: z.rectangle.lowX, ly: z.rectangle.lowY, hx: z.rectangle.highX, hy: z.rectangle.highY })),
     };
-}
-
-function zeroRoomFields() {
-    return { lx: 0, hx: 0, ly: 0, hy: 0, rtype: 0, orig_rtype: 0, rlit: 0, needfill: 0, needjoining: 0,
-        doorct: 0, fdoor: 0, nsubrooms: 0, irregular: false, sbrooms: [], resident: null };
 }
 
 // The current level's pieces go on `state`, as getlev() leaves them.
@@ -1527,7 +1522,7 @@ export async function import_livesnap(record, state = game) {
     state.context.ident = num(id.nextEntity);
     state.svt.timer_id = num(id.nextTimer);
     state.hero_seq = num(id.heroSequence);
-    restoreHero(r, global.hero, global.player);
+    restoreHero(r, global.hero);
     restoreKnowledge(state, global.knowledge, global.dungeon.generatedLevels);
     restoreProgress(state, global.progress);
     restoreOverlays(state, global.staticOverlays);
@@ -1548,7 +1543,7 @@ export async function import_livesnap(record, state = game) {
         state.tutorialCallbacks = { cmd_before: cb.commandBefore.length > 0, end_turn: cb.endTurn.length > 0 };
     }
     if (global.tutorial.hungerWarningCompleted) state.tutorial_events = { ...state.tutorial_events, hunger: false };
-    if (global.tutorial.suspension) restoreSuspension(r, global.tutorial.suspension, global.player);
+    if (global.tutorial.suspension) restoreSuspension(r, global.tutorial.suspension);
     const go = global.ordering;
     state.gm.migrating_mons = r.chain(go.migratingMonsters, 'nmon', (m) => r.mon(m));
     state.gm.migrating_objs = r.chain(go.migratingObjects, 'nobj');
@@ -1611,12 +1606,12 @@ export async function import_livesnap(record, state = game) {
 // TutorialSuspension (FIELDS 11.6): what js/nhlua.js nhl_gamestate() put
 // aside. The suspended hero is read by restoreHero() into a view of the
 // game whose u, spells and slots are its own, so the live ones stay.
-function restoreSuspension(r, susp, player) {
+function restoreSuspension(r, susp) {
     const state = r.state;
     const view = Object.create(state, { u: { value: structuredClone(state.u), writable: true },
         svs: { value: { spl_book: structuredClone(state.svs.spl_book) } },
         youmonst: { value: {} }, flags: { value: { ...state.flags } } });
-    restoreHero(Object.create(r, { state: { value: view } }), susp.hero, player);
+    restoreHero(Object.create(r, { state: { value: view } }), susp.hero);
     Object.assign(state, { gmst_stored: true, gmst_moves: num(susp.moves), gmst_ubak: view.u,
         gmst_invent: view.invent, gmst_spl_book: view.svs.spl_book,
         gmst_disco: [...state.svd.disco], gmst_mvitals: structuredClone(state.mvitals) });

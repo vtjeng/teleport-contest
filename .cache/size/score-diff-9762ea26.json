@@ -1,0 +1,17 @@
+{
+  "baseline": "1d9090a0b2a217932c32bb0ed9bde36c33c5149b",
+  "candidate": "9762ea26799ed4d0c9b38d81d0ee2f1c82a8cb47",
+  "scoredCategories": [
+    "engine",
+    "adapter",
+    "extension",
+    "dependency"
+  ],
+  "fullCreditBytes": 262144,
+  "sizeExponent": 0.25,
+  "deletionWeight": 0,
+  "addedNormalizedBytes": 368375,
+  "deletedNormalizedBytes": 36890,
+  "weightedDeltaBytes": 368375,
+  "rawPoints": 45.923232235499626
+}
