@@ -180,6 +180,22 @@ export function jsSections(game) {
         mapseen: list(s.svm?.mapseenchn, 'next'),
         mvitals: first(s.svm?.mvitals, s.mvitals),
         objknow: { disco: first(s.svd?.disco, s.disco), objects: s.objects },
+        // Homes as js/livesnap.js commandContext() reads them.
+        cmdctx: {
+            bldrpush_oid: s.gb?.bldrpush_oid, bldrpushtime: s.gb?.bldrpushtime,
+            noisetime: s.gn?.noisetime, far_noise: s.gf?.far_noise, wailmsg: s.wailmsg,
+            followmsg: s.gf?.followmsg, oldcap: s.go?.oldcap, lastinvnr: s.lastinvnr,
+            did_nothing_flag: s.did_nothing_flag, already_found_flag: s.already_found_flag,
+            bhitpos: s.gb?.bhitpos, disintegested: s.gd?.disintegested, last_hider: s.gl?.last_hider,
+            align_oldmoves: s.align_shift_static?.oldmoves,
+            align_lev: s.align_shift_static?.lev?.dlevel ?? s.align_shift_static?.lev ?? null,
+            save_hs: s.save_hs, saved_hs: s.saved_hs, pickmovetime: s.shk_pickmovetime,
+        },
+        progress: {
+            artiexist: s.artiexist, artidisco: s.artidisco,
+            killers: chain(s.killer, 'next'),
+            gamelog: s.gamelog,
+        },
     };
     const roomIndex = new Map(rooms.map((r, i) => [r, i]));
     sections._ctx = { youmonst: s.youmonst, liveMon, liveObj, roomIndex };

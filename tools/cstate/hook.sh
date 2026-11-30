@@ -29,12 +29,26 @@ function edit(p, old, replacement) {
     if (s.split(old).length !== 2) throw new Error(`hook.sh: expected one ${JSON.stringify(old)} in ${p}`);
     fs.writeFileSync(p, s.replace(old, () => replacement));
 }
-edit('cmd.c', 'staticfn int\nparse(void)\n{', 'void cstate_parse_entry(void);\nstaticfn int\nparse(void)\n{');
+// Every edit keeps each line where it was: the recorder logs each PRNG
+// call with its caller's file and line, which must not move.
+edit('cmd.c', 'staticfn int\nparse(void)\n{', 'void cstate_parse_entry(void); staticfn int\nparse(void)\n{');
 edit('cmd.c', '    flush_screen(1); /* Flush screen buffer. Put the cursor on the hero. */\n',
-    '    flush_screen(1); /* Flush screen buffer. Put the cursor on the hero. */\n    cstate_parse_entry();\n');
+    '    flush_screen(1); /* Flush screen buffer. Put the cursor on the hero. */ cstate_parse_entry();\n');
 fs.appendFileSync('cmd.c', '\n#include "cstate_rt.c"\n');
+// Expose function-local statics through pointers cstate_rt.c defines
+// (set on each call; assignments only).
+edit('makemon.c', '    static NEARDATA s_level *lev;\n    int alshift;\n',
+    '    static NEARDATA s_level *lev;\n    int alshift; extern long *cstate_align_oldmoves; extern s_level **cstate_align_lev;'
+    + ' cstate_align_oldmoves = &oldmoves, cstate_align_lev = &lev;\n');
+edit('eat.c', '    static boolean saved_hs = FALSE;\n    int h = u.uhunger;\n',
+    '    static boolean saved_hs = FALSE;\n    int h = u.uhunger; extern unsigned *cstate_save_hs; extern boolean *cstate_saved_hs;'
+    + ' cstate_save_hs = &save_hs, cstate_saved_hs = &saved_hs;\n');
+edit('shk.c', '        static NEARDATA long pickmovetime = 0L;\n',
+    '        static NEARDATA long pickmovetime = 0L; extern long *cstate_pickmovetime; cstate_pickmovetime = &pickmovetime;\n');
+fs.appendFileSync('artifact.c', '\nconst struct arti_info *cstate_artiexist(void);\nconst xint16 *cstate_artidisco(void);\n'
+    + 'const struct arti_info *cstate_artiexist(void) { return artiexist; }\nconst xint16 *cstate_artidisco(void) { return artidisco; }\n');
 const t = '../win/tty/termcap.c';
 edit(t, 'void\nnomux_capture_write_input_boundary(void)\n{\n    nomux_seq++;\n',
-    'void cstate_input_boundary(int);\nvoid\nnomux_capture_write_input_boundary(void)\n{\n    nomux_seq++;\n    cstate_input_boundary(nomux_seq);\n');
+    'void cstate_input_boundary(int); void\nnomux_capture_write_input_boundary(void)\n{\n    nomux_seq++; cstate_input_boundary(nomux_seq);\n');
 JS
 echo "[ok] cstate oracle added to $(pwd)"
