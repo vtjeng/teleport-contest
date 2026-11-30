@@ -126,9 +126,9 @@ import { game } from './gstate.js';
 import { upstart } from './hacklib.js';
 import {
     add_to_container,
-    add_to_minv,
     obfree,
 } from './invent.js';
+import { mpickobj } from './steal.js';
 import { new_light_source } from './light.js';
 import {
     newmcorpsenm,
@@ -1083,8 +1083,11 @@ async function m_initgrp_runtime(
 }
 
 function addFreshMonsterObject(monster, obj, normalized) {
-    const merged = add_to_minv(monster, obj, normalized);
-    // C ref: mpickobj().  Merging and freeing the new object is ordinary
+    // C ref: mpickobj(), which also forgets what the hero knew of the object
+    // (unknow_object()) when the monster is unseen: a Samurai's lacquered
+    // splint mail on a monster made out of sight loses rknown.
+    const merged = mpickobj(monster, obj, normalized);
+    // Merging and freeing the new object is ordinary
     // success; mongets() exposes that by returning null to its caller.
     return merged ? null : obj;
 }
