@@ -4038,11 +4038,11 @@
       "c": null,
       "reason": "FIELDS 4.6: a reader compiles every autopickup-exception and message-rule pattern and rejects a record whose pattern does not compile."
     },
-    "js/livesnap_import.js | restoreDisplayOptions | `invalid pattern ${JSON.stringify(rule.pattern)}`": {
+    "js/livesnap_import.js | restoreDisplayOptions | `invalid menu colour ${JSON.stringify(rule)}`": {
       "count": 1,
       "class": "invariant",
       "c": null,
-      "reason": "FIELDS 14: a reader validates every menu-colour pattern and rejects a record whose pattern does not compile."
+      "reason": "FIELDS 14: a reader validates every menu-colour rule and rejects a record whose pattern does not compile or whose colour or attribute it cannot read."
     }
   }
 }

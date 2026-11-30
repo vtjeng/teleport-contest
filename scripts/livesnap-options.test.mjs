@@ -99,3 +99,20 @@ test('a status highlight added in play colours the imported game\'s status line'
     // `$:0` is red from then on.
     assert.equal(await roundTrip(config(), `${page(6)}e\rgold/always/red\r${page(7)}b\r5\r`, WALK), null);
 });
+
+test('a menu colour is read in any spelling the rc file accepts', async () => {
+    // FIELDS 14 colorSpec: a colour name and an optional attribute. "light
+    // blue" may also come as "light-blue" (coloratt.c match_str2clr() reads
+    // blanks, dashes and underscores alike), and "no color" as "no-color".
+    const { session } = await createSession(config());
+    await play(session, ' ');
+    const record = await session.exportLivesnap();
+    await session.close();
+    record.game.parts.presentation.displayOptions.menuColorRules = [
+        { pattern: 'lance', colorSpec: 'light-blue&bold' }, { pattern: 'spear', colorSpec: 'no-color' }];
+    const imported = await importLivesnap(record, config());
+    const again = await imported.session.exportLivesnap();
+    await imported.session.close();
+    assert.deepEqual(again.game.parts.presentation.displayOptions.menuColorRules, [
+        { pattern: 'lance', colorSpec: 'light blue&bold' }, { pattern: 'spear', colorSpec: 'no color' }]);
+});

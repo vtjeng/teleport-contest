@@ -58,7 +58,7 @@ import { rcfile_only_this_option } from './cfgfiles.js';
 import { LUA_VERSION } from './version.js';
 import { maybe_shuffle_customizations } from './glyphs.js';
 import { load_symset } from './symbols.js';
-import { add_menu_coloring_parsed } from './coloratt.js';
+import { add_menu_coloring_parsed, match_str2attr, match_str2clr } from './coloratt.js';
 import { parse_status_hl1 } from './options.js';
 import { ALTAR, PRIMARYSET, ROGUESET } from './const.js';
 import {
@@ -1557,10 +1557,13 @@ function restoreDisplayOptions(state, p) {
     // use_menu_color on, so the rules come before the record's flag.
     state.gm.menu_colorings = null;
     for (const rule of d.menuColorRules) {
+        // Read as coloratt.c add_menu_coloring() reads a MENUCOLOR line.
         const [color, attribute] = rule.colorSpec.split('&');
+        const c = match_str2clr(color, true);
+        const a = attribute === undefined ? 0 : match_str2attr(attribute);
         // FIELDS 14: a reader rejects an invalid pattern.
-        if (!add_menu_coloring_parsed(state, rule.pattern, X.MENU_COLORS.indexOf(color),
-            Number(attr.get(attribute) ?? 0))) throw new TypeError(`invalid pattern ${JSON.stringify(rule.pattern)}`);
+        if (c === null || a === null || !add_menu_coloring_parsed(state, rule.pattern, c, a))
+            throw new TypeError(`invalid menu colour ${JSON.stringify(rule)}`);
     }
     // Each string through botl.c parse_status_hl1(), as an rc file's
     // OPTIONS=hilite_status line is read.
