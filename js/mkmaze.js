@@ -1144,14 +1144,21 @@ export async function fixup_special(state = game, env = {}) {
     }
 
     if (env.isMedusaLevel?.(state.u.uz)) {
-        const room = state.level.rooms[0];
+        // C's svr.rooms[0]. A level with no rooms (#wizloaddes of a roomless
+        // map here) leaves it as save.c savelev() zeroed it, with
+        // clear_level_structures()'s hx = -1: somex() then asks rn2(0).
+        const room = state.level.rooms[0] ?? { lx: 0, ly: 0, hx: -1, hy: 0 };
         const objectEnv = env.levelObjectEnv();
+        // somex(), somey() and the statue makers can queue an impossible()
+        // report, which C prints before it goes on.
+        const sx = () => printQueued(env.somex(room));
+        const sy = () => printQueued(env.somey(room));
         for (let attempts = rnd(4); attempts; --attempts) {
-            const x = env.somex(room);
-            const y = env.somey(room);
+            const x = await sx();
+            const y = await sy();
             if (!env.goodpos(x, y, null, 0, { state })) continue;
             let retries = 0;
-            const statue = env.mkTtObject(x, y, objectEnv);
+            const statue = await printQueued(env.mkTtObject(x, y, objectEnv));
             while (++retries < 100 && statue
                 && env.badStatueSpecies(statue.corpsenm, state)) {
                 env.setCorpsenm(statue, env.rndmonnum(objectEnv), objectEnv);
@@ -1159,14 +1166,11 @@ export async function fixup_special(state = game, env = {}) {
         }
         let statue;
         if (rn2(2)) {
-            statue = env.mkTtObject(
-                env.somex(room), env.somey(room), objectEnv,
-            );
+            statue = env.mkTtObject(await sx(), await sy(), objectEnv);
         } else {
-            statue = env.mkCorpstat(
-                env.somex(room), env.somey(room), objectEnv,
-            );
+            statue = env.mkCorpstat(await sx(), await sy(), objectEnv);
         }
+        statue = await printQueued(statue);
         let retries = 0;
         while (++retries < 100 && statue
             && env.badStatueSpecies(statue.corpsenm, state)) {

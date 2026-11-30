@@ -240,14 +240,15 @@ test('create_drawbridge stores its union mask only in location.flags', () => {
 });
 
 test('assign_rnd_level keeps the C two-way signed draw', () => {
-    // dungeon.c:1986-1995 uses `range > 0 ? rnd(range) : -rnd(-range)`.
-    // The zero arm therefore evaluates rnd(0), whose canonical RNG wrapper
-    // returns zero without consuming a draw; there is no third JS-only arm.
+    // dungeon.c:2024 uses `range > 0 ? rnd(range) : -rnd(-range)`. The
+    // zero arm therefore evaluates rnd(0), which the development build
+    // reports as impossible and answers 1 without a draw (rnd.c:157-162):
+    // dlevel 7 becomes 6. There is no third JS-only arm.
     const { state } = initialize(0x30d0);
     const destination = { dnum: 0, dlevel: 7 };
     const drawsBefore = getRngLog().length;
     assign_rnd_level(destination, { dnum: 0, dlevel: 7 }, 0, state);
-    assert.deepEqual(destination, { dnum: 0, dlevel: 7 });
+    assert.deepEqual(destination, { dnum: 0, dlevel: 6 });
     assert.equal(getRngLog().length, drawsBefore);
 
     assign_rnd_level(destination, { dnum: 0, dlevel: 7 }, -1, state);

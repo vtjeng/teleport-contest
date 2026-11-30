@@ -5642,7 +5642,7 @@
       "rng": 2512
     },
     "engrave.c/rest-engravings-skips-leading-space.session.json": {
-      "screens": 34,
+      "screens": 35,
       "rng": 7451
     },
     "engrave.c/tutorial-arrival-engraving-escape.session.json": {
@@ -8686,8 +8686,8 @@
       "rng": 4194
     },
     "mkroom.c/mkundead-cursed-bell-dungeon-minus-one.session.json": {
-      "screens": 97,
-      "rng": 5666
+      "screens": 115,
+      "rng": 5767
     },
     "mkroom.c/mkundead-cursed-bell-no-generation.session.json": {
       "screens": 40,
@@ -15523,7 +15523,7 @@
     },
     "synthetic/coverage-directed-depth-g00306.session.json": {
       "screens": 1193,
-      "rng": 75688
+      "rng": 75689
     },
     "synthetic/coverage-directed-depth-g00423.session.json": {
       "screens": 4,
@@ -15695,7 +15695,7 @@
     },
     "synthetic/coverage-directed-early-g01062.session.json": {
       "screens": 1291,
-      "rng": 34578
+      "rng": 34581
     },
     "synthetic/coverage-directed-early-g01076.session.json": {
       "screens": 750,
@@ -16326,8 +16326,8 @@
       "rng": 68864
     },
     "synthetic/level-loading-g01046.session.json": {
-      "screens": 337,
-      "rng": 45908
+      "screens": 769,
+      "rng": 55804
     },
     "synthetic/multi-segment-h4-00002.session.json": {
       "screens": 468,
@@ -16666,8 +16666,8 @@
       "rng": 10636
     },
     "synthetic/strong-bot-short-s2-00001.session.json": {
-      "screens": 2339,
-      "rng": 120351
+      "screens": 2340,
+      "rng": 120353
     },
     "synthetic/strong-bot-short-s2-00002.session.json": {
       "screens": 2267,

@@ -169,17 +169,6 @@ const EXCEPTIONS = new Map([
 ]);
 // The sum of the counts above.
 const EXCEPTION_PIN = 91;
-// Known gaps the scan cannot see, so they have no entry above: rnd.c:97-101,
-// 116-121, 157-161 and 179-184, compiled in by the work-in-progress build,
-// report "rn2(%d) attempted", "rnl(%d) attempted", "rnd(%d) attempted" and
-// "d(%d,%d) attempted" for a non-positive argument and return without a draw.
-// Their one checked fragment, "attempted", appears elsewhere in js/. Only a C
-// bug reaches them: the one recorded case is morguemon()'s
-// rn2(level_difficulty()) on a dungeon -1 level that a wished magic portal
-// leads to, a state C itself reports as program disorder
-// (recordings/mkroom.c/mkundead-cursed-bell-dungeon-minus-one, which the
-// port matches to screen 97 of 115). js/rng.js keeps the release build's
-// behaviour.
 
 test('each ported C function ports or marks its missing diagnostics', async () => {
     const { deficits } = await scanDeficits({

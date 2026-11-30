@@ -1021,7 +1021,7 @@ export function assign_level(dest, src) {
 export function assign_rnd_level(dest, src, range, state = game) {
     assign_level(dest, src);
     // C uses the two-way conditional literally.  In particular, range==0
-    // still evaluates rnd(-range); rnd(0) is its canonical no-draw result.
+    // still evaluates rnd(-range): rnd(0) reports impossible() and answers 1.
     const amount = range > 0 ? rnd(range) : -rnd(-range);
     dest.dlevel += amount;
     const maximum = dunlevs_in_dungeon(dest, state);
