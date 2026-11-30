@@ -49,7 +49,21 @@ import { fingerprint as fingerprintParts } from './undo-fingerprint.mjs';
 // The whole-state digest plus one per top-level key of `game`, so that a
 // failure can name the keys that differ. `conduct`, when given, stands in for
 // the undo conduct while the digest is taken.
+//
+// An undo writes `game`'s enumerable keys back in their recorded order, which
+// leaves its non-enumerable ones (game.extensionRuntime, js/extensions.js)
+// in front of them. Nothing in the game reads that order, so the digest is
+// taken with each non-enumerable key moved after the others; otherwise a
+// travel would differ from a fresh run only in it, reported as
+// "(outside game)".
 export function fingerprint(conduct = null) {
+    for (const key of Reflect.ownKeys(game)) {
+        const d = Object.getOwnPropertyDescriptor(game, key);
+        if (!d.enumerable && d.configurable) {
+            delete game[key];
+            Object.defineProperty(game, key, d);
+        }
+    }
     const c = game.u.uconduct;
     const kept = c.reserved1;
     if (conduct !== null) c.reserved1 = conduct;
