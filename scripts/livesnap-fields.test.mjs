@@ -182,3 +182,23 @@ test('a level loaded from bones lists its subrooms (FIELDS 8.1 roomOrder)', asyn
     }
     assert.ok(checked > 0);
 });
+
+test('a skeleton key\'s lock attempt is a picking method named by its object key (FIELDS 12.1)', async () => {
+    // Debug mode wishes for a skeleton key (e) and a large box (f), drops
+    // the box and locks it with the key at once: lock.c picklock() keeps
+    // gx.xlock after success, so the record still holds the attempt. Before
+    // the fix the tool's name was looked up under "skeleton" and the
+    // attempt was written as forcing with a blade.
+    const config = rc('OPTIONS=playmode:debug\n');
+    const { session, observation } = await createSession(config, { storage: memoryStorage() });
+    let o = observation;
+    while (o.phase !== 'command') o = await session.step('\x1b');
+    for (const key of ['\x17', ...'skeleton key\r', '\x17', ...'large box\r', 'd', 'f', 'a', 'e', '.', 'y'])
+        o = await session.step(key);
+    assert.equal(o.phase, 'command');
+    const record = await session.exportLivesnap();
+    await session.close();
+    const lock = record.game.parts.global.commandContext.lockAttempt;
+    assert.deepEqual(lock.method, { kind: 'picking', tool: 'skeleton key' });
+    assert.deepEqual(diffRecords(canonicalRecord(await reexport(record, config)), canonicalRecord(record)), []);
+});

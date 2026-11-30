@@ -864,7 +864,7 @@ function restoreContext(r, cc, moves) {
         lastdigtime: num(d.lastDigMove), down: d.down, chew: d.chewing, warned: d.warned, quiet: d.quiet });
     const lock = cc.lockAttempt;
     if (lock) {
-        const tool = lock.method.kind === 'picking' ? ix('object', flip(X.LOCK_TOOL).get(lock.method.tool)) : 0;
+        const tool = lock.method.kind === 'picking' ? ix('object', lock.method.tool) : 0;
         s.xlock = { usedtime: lock.usedTurns, chance: lock.successChance,
             picktyp: tool || (lock.method.force === 'blade' ? 1 : 0), magic_key: lock.magicKey,
             door: lock.door ? pt(lock.door) : null, box: r.ref(lock.box) };

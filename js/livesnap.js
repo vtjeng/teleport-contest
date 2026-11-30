@@ -695,7 +695,6 @@ function heroRecord(w) {
 
 const ENGRAVING_TYPE = ['none', 'dust', 'engraving', 'burn', 'mark', 'blood',
     'headstone']; // context.engraving.type: 0, DUST..HEADSTONE
-const LOCK_TOOL = { skeleton: 'skeleton key', 'lock pick': 'lock pick', 'credit card': 'credit card' };
 // A ruleset monster-trait mask (M2_* bits) as its ordered trait keys.
 const traits = (mask) => Object.entries(VALUES.migrationTrait)
     .filter(([bit]) => mask & bit).map(([, k]) => k);
@@ -717,7 +716,9 @@ function lockAttempt(w) {
     // picking, or is_blade (1) / 0 while forcing.
     const x = w.state.xlock;
     if (!x || (!x.box && !x.door && !x.usedtime)) return null;
-    const tool = x.picktyp > 1 ? LOCK_TOOL[key('object', x.picktyp)] : null;
+    // FIELDS 12.1: a picking method's `tool` (`skeleton key`, `lock pick`
+    // or `credit card`) is the tool's own ruleset object key.
+    const tool = x.picktyp > 1 ? key('object', x.picktyp) : null;
     return {
         usedTurns: x.usedtime, successChance: x.chance,
         method: tool ? { kind: 'picking', tool }
@@ -2658,7 +2659,7 @@ export function exportLivesnap(state, launch, counters) {
 export {
     FLAG_BOOLEANS, DISCLOSE, DISCO_SORT, LOOT_SORT, VANQUISHED_SORT, MENU_INVERT, PREVMSG,
     PREFERRED_PET, ATTRIBUTES, HUNGER, HERO_TRAP, EQUIPMENT, CONDUCT, EVENTS, ENGRAVING_TYPE,
-    LOCK_TOOL, MESSAGE_KIND, LEVEL_FLAG_ROWS, BRANCH_TYPES, ANCHORS, LUA_ALIGN, AMASK, FEATURE_ROWS,
+    MESSAGE_KIND, LEVEL_FLAG_ROWS, BRANCH_TYPES, ANCHORS, LUA_ALIGN, AMASK, FEATURE_ROWS,
     MSALIGN, MAPSEEN_FLAG_ROWS, QUEST_ROWS, ARTIFACT_ROWS, KILLER_FORMATS, RAY_DIRS, STRIKE_DIRS,
     MONSTER_STATUSES, TRANSIT_BITS, SPEEDS, OBJECT_FLAGS, LOSS_REASONS, CORPSE_GENDERS, COLUMNS,
     NULLABLE, LEVEL_FLAGS, ENGRAVING_TYPES, EXCLUSION_TYPES, ATTRS, MENU_COLORS, COORDS, PERMINV,
