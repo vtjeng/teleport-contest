@@ -18,6 +18,8 @@ export const IGNORE = [
     { pattern: /^objknow\.objects\[\]\.oc_(buy|sell)_minseen$/u,
         when: (c, js) => c === '-1' && js === String(Number.MAX_SAFE_INTEGER),
         reason: 'the unseen sentinel: C\'s ULONG_MAX (dumped as -1), the port\'s MAX_SAFE_INTEGER; js/livesnap.js priceBounds() writes null for both (min > max)' },
+    { pattern: /^objects\.lua_ref_cnt$/u,
+        reason: 'C\'s count of Lua handles to the object, which its garbage collector keeps; FIELDS 7 derives it from ScriptState and the export does not write it' },
     { pattern: /^monsters\.mextra\.mcorpsenm$/u,
         when: (c, js) => c === '-1' && js === 'undefined',
         reason: 'NON_PM; js/livesnap.js reads mextra.mcorpsenm ?? NON_PM' },

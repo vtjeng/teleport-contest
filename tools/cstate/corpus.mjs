@@ -1,0 +1,109 @@
+// Run the hidden-state oracle over many recordings in parallel and merge
+// the comparisons.
+//
+//   node tools/cstate/corpus.mjs <oracle-dir> <out-dir> <jobs> <list-file>
+//
+// <list-file> names one .session.json per line. The files are split into
+// chunks of CHUNK; each worker plays a chunk on the oracle (record.mjs) into
+// a temporary directory, compares the port with it (compare.mjs), deletes
+// the dumps, and leaves <out-dir>/chunks/<n>.json and its logs.
+// <out-dir>/merged.json then holds every chunk's sessions and the paths
+// merged: boundaries and sessions summed, the earliest chunk's first
+// occurrence and example kept. Recordings the oracle does not reproduce
+// (record.mjs prints DIFFERS) are listed in merged.json `notReproduced` and
+// their comparisons are left out.
+import { spawn } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const CHUNK = 8;
+const [oracle, outDir, jobsArg, listFile] = process.argv.slice(2);
+if (!listFile) {
+    console.error('usage: node tools/cstate/corpus.mjs <oracle-dir> <out-dir> <jobs> <list-file>');
+    process.exit(2);
+}
+const files = fs.readFileSync(listFile, 'utf8').split('\n').map((l) => l.trim()).filter(Boolean);
+const chunkDir = path.join(outDir, 'chunks');
+fs.mkdirSync(chunkDir, { recursive: true });
+const chunks = [];
+for (let i = 0; i < files.length; i += CHUNK) chunks.push(files.slice(i, i + CHUNK));
+
+function run(cmd, args, logFile) {
+    return new Promise((resolve) => {
+        const log = fs.openSync(logFile, 'a');
+        const child = spawn(cmd, args, { stdio: ['ignore', log, log] });
+        child.on('close', (code) => { fs.closeSync(log); resolve(code); });
+    });
+}
+
+async function doChunk(n) {
+    const result = path.join(chunkDir, `${n}.json`);
+    if (fs.existsSync(result)) return;
+    const dumps = fs.mkdtempSync(path.join(os.tmpdir(), `cstate-${n}-`));
+    const log = path.join(chunkDir, `${n}.log`);
+    try {
+        await run(process.execPath, [path.join(HERE, 'record.mjs'), oracle, dumps, ...chunks[n]], log);
+        const reproduced = [];
+        const notReproduced = [];
+        for (const f of chunks[n]) {
+            const name = path.basename(f).replace(/\.session\.json$/, '');
+            const check = path.join(dumps, `${name}.check.json`);
+            const ok = fs.existsSync(check) && JSON.parse(fs.readFileSync(check, 'utf8')).same;
+            (ok ? reproduced : notReproduced).push(f);
+        }
+        const part = path.join(dumps, 'compare.json');
+        if (reproduced.length)
+            await run(process.execPath, [path.join(HERE, 'compare.mjs'), dumps, part, ...reproduced], log);
+        const cmp = fs.existsSync(part) ? JSON.parse(fs.readFileSync(part, 'utf8')) : { sessions: [], paths: [] };
+        fs.writeFileSync(result, JSON.stringify({ ...cmp, notReproduced }));
+    } finally {
+        fs.rmSync(dumps, { recursive: true, force: true });
+    }
+}
+
+let next = 0;
+let done = 0;
+async function worker() {
+    while (next < chunks.length) {
+        const n = next++;
+        await doChunk(n);
+        done++;
+        if (done % 10 === 0) console.error(`${done}/${chunks.length} chunks`);
+    }
+}
+await Promise.all(Array.from({ length: Number(jobsArg) }, worker));
+
+// Merge.
+const merged = { sessions: [], notReproduced: [], paths: new Map() };
+for (let n = 0; n < chunks.length; n++) {
+    const file = path.join(chunkDir, `${n}.json`);
+    if (!fs.existsSync(file)) { merged.notReproduced.push(...chunks[n].map((f) => `${f} (chunk ${n} failed)`)); continue; }
+    const c = JSON.parse(fs.readFileSync(file, 'utf8'));
+    merged.sessions.push(...c.sessions);
+    merged.notReproduced.push(...c.notReproduced);
+    for (const p of c.paths) {
+        const m = merged.paths.get(p.path);
+        if (!m) { merged.paths.set(p.path, { ...p }); continue; }
+        m.boundaries += p.boundaries;
+        m.sessions += p.sessions;
+        m.sessionNames = [...m.sessionNames, ...p.sessionNames];
+        for (const [k, v] of Object.entries(p.kinds)) m.kinds[k] = (m.kinds[k] ?? 0) + v;
+    }
+}
+const out = {
+    totals: {
+        files: files.length,
+        sessions: merged.sessions.length,
+        boundaries: merged.sessions.reduce((a, s) => a + s.compared, 0),
+        notReproduced: merged.notReproduced.length,
+        errors: merged.sessions.filter((s) => s.errors.length).length,
+    },
+    notReproduced: merged.notReproduced,
+    sessions: merged.sessions,
+    paths: [...merged.paths.values()].sort((a, b) => b.boundaries - a.boundaries || a.path.localeCompare(b.path)),
+};
+fs.writeFileSync(path.join(outDir, 'merged.json'), JSON.stringify(out));
+console.log(JSON.stringify(out.totals));
