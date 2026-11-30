@@ -18,6 +18,7 @@ import { TRANSFORMS, transformRecord } from './livesnap-transform.mjs';
 import { QuendorGame } from './quendor-play.mjs';
 import { game } from '../js/gstate.js';
 import { ALTAR, DOOR, HWALL, VWALL } from '../js/const.js';
+import { hands_obj } from '../js/mkobj.js';
 
 const kit = (name) => JSON.parse(readFileSync(new URL(`../phase2/example/${name}`, import.meta.url), 'utf8'));
 const example = kit('session.json');
@@ -480,4 +481,124 @@ test('a vault guard parked dead is imported without MON_DETACH', async () => {
     assert.equal(guard.mstate & 0x02, 0); // MON_DETACH
     assert.equal(game.iflags.purge_monsters, 0);
     await imported.session.close();
+});
+
+// The record's commandContext, after a re-export of its import.
+async function reimported(record, config = CONFIG) {
+    const imported = await importLivesnap(record, config);
+    const again = await imported.session.exportLivesnap();
+    return { imported, again };
+}
+
+test('an engraving in progress with a bare finger exports no object and imports the finger', async () => {
+    // C engraves with fingers through &hands_obj (decl.c), no entity of the
+    // record, so the stylus is written null; engrave.c engrave() clears the
+    // stylus only as it empties the text, so null beside text still to
+    // engrave is the finger. "Elbereth" in the dust, one action done, is
+    // such a state, as an engraving interrupted after its first turn.
+    const { session } = await createSession(CONFIG);
+    await play(session, [' ', 's']);
+    const record = await session.exportLivesnap();
+    await session.close();
+    const position = record.game.parts.global.hero.position;
+    record.game.parts.global.commandContext.engraving = { text: 'Elbereth', nextCharacterIndex: 1,
+        stylus: null, type: 'dust', position, actionCount: 1 };
+    const { imported, again } = await reimported(record);
+    assert.equal(game.context.engraving.stylus, hands_obj);
+    await imported.session.close();
+    assert.deepEqual(again.game.parts.global.commandContext.engraving,
+        record.game.parts.global.commandContext.engraving);
+});
+
+test('an import takes the birth instant from the record, not the launch', async () => {
+    // FIELDS 4.3 birthDatetime is u.ubirthday's instant; a game restored
+    // from a save keeps its save's, which differs from config.datetime.
+    // 2025-06-01T00:00:00Z is any instant other than CONFIG's datetime.
+    const { session } = await createSession(CONFIG);
+    await play(session, [' ', 's']);
+    const record = await session.exportLivesnap();
+    await session.close();
+    record.game.parts.global.time.birthDatetime = '2025-06-01T00:00:00Z';
+    const { imported, again } = await reimported(record);
+    assert.equal(game.ubirthday, Date.UTC(2025, 5, 1) / 1000);
+    await imported.session.close();
+    assert.equal(again.game.parts.global.time.birthDatetime, '2025-06-01T00:00:00Z');
+});
+
+test('an import keeps a shown monster that was never seen in its present shape unseen', async () => {
+    // read.c forget() clears meverseen and leaves the map drawn; the
+    // import's redraw draws the monster (display.c display_monster() sets
+    // the flag), so the record's everSeen must be put back. CONFIG's kitten
+    // stands beside the hero, in view.
+    const { session } = await createSession(CONFIG);
+    await play(session, [' ', 's']);
+    const record = await session.exportLivesnap();
+    await session.close();
+    const level = record.game.parts[record.game.manifest.currentLevel];
+    const pet = Object.values(level.entities.monsters).find((m) => m.extra?.pet);
+    pet.statuses.everSeen = false;
+    const { imported, again } = await reimported(record);
+    await imported.session.close();
+    assert.equal(again.game.parts[again.game.manifest.currentLevel].entities.monsters[pet.id].statuses.everSeen, false);
+});
+
+test('a wrapped message ring imports so that a second ^P shows the previous message', async () => {
+    // msg_window:combination: the first ^P redraws the top line, the second
+    // the newest committed message (topl.c tty_doprev_message()), unless
+    // the ring's next write slot is 0, where it opens the full history. A
+    // full ring of 20 numbered messages (msghistory's default) with the
+    // newest last.
+    const config = { ...CONFIG, nethackrc: `${CONFIG.nethackrc}OPTIONS=msg_window:combination\n` };
+    const { session } = await createSession(config);
+    await play(session, [' ', 's']);
+    const record = await session.exportLivesnap();
+    await session.close();
+    Object.assign(record.game.parts.global.history, { oldestAtNextWrite: true, messageRecallOffset: 0,
+        messages: Array.from({ length: 20 }, (_, i) => ({ text: `Message ${i + 1}.`, move: null })) });
+    const imported = await importLivesnap(record, config);
+    const [, second] = await play(imported.session, ['\x10', '\x10']);
+    await imported.session.close();
+    assert.equal(second.phase, 'command');
+    assert.equal(rows(second.screen)[0].trimEnd(), 'Message 20.');
+});
+
+test('an import keeps a warned-of species the hero\'s form does not give', async () => {
+    // set_uasmon()'s polysense() sets the species from the form alone, but
+    // the Warn_of_mon intrinsic of wizcmds.c warns of grid bugs (FIELDS
+    // 12.1 warningTarget.species).
+    const { session } = await createSession(CONFIG);
+    await play(session, [' ', 's']);
+    const record = await session.exportLivesnap();
+    await session.close();
+    record.game.parts.global.commandContext.warningTarget.species = 'grid bug';
+    const { imported, again } = await reimported(record);
+    await imported.session.close();
+    assert.equal(again.game.parts.global.commandContext.warningTarget.species, 'grid bug');
+});
+
+test('a hallucinated reflection imports as the record drew it', async () => {
+    // API.md `reflect`: a target is redrawn from the display PRNG while the
+    // hero hallucinates, and the import's redraw runs before the record's
+    // display PRNG is in place, so the target must show the drawn glyph.
+    // The set-up is scripts/quendor-levels.test.mjs's hallucination test.
+    const g = await QuendorGame.start('colossal-cave');
+    g.state.lever_roles = ['clockwise', 'counterclockwise', 'back', 'forward'];
+    g.state.mirror_a = 4;
+    g.state.mirror_b = 2;
+    await g.keys('\x17potion of hallucination\r');
+    await g.settle();
+    await g.keys('qe');
+    await g.settle();
+    await g.place(29, 10);
+    await g.keys('s');
+    await g.settle();
+    const record = await g.session.exportLivesnap();
+    const shown = g.last.screen;
+    const [next] = await play(g.session, ['s']);
+    await g.close();
+    const imported = await importLivesnap(record, record.config);
+    assert.deepEqual(imported.observation.screen, shown);
+    const [after] = await play(imported.session, ['s']);
+    await imported.session.close();
+    assert.equal(observationDifference(after, next), null);
 });

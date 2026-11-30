@@ -29,11 +29,11 @@ import schema from '../phase2/state/livesnap.schema.json' with { type: 'json' };
 import { KEYS, OBJECT_STATE, VALUES } from './livesnap_registry.js';
 import * as X from './livesnap.js';
 import { game } from './gstate.js';
-import { newObject, newoextra } from './mkobj.js';
+import { hands_obj, newObject, newoextra } from './mkobj.js';
 import { newMonster } from './monst.js';
 import { newgame_pre_mklev } from './allmain.js';
 import {
-    check_saved_modules, extension_listing, extension_save_identity,
+    check_saved_modules, extension_listing, extension_runtime, extension_save_identity,
     load_enabled_extensions, restore_extension_reflections, restore_extension_state,
 } from './extensions.js';
 import { GameMap } from './game.js';
@@ -826,7 +826,11 @@ function restoreContext(r, cc, moves) {
         nmod: m.nutritionPerTurnCode, canchoke: m.couldChoke, fullwarn: m.fullWarningGiven,
         eating: m.eating, doreset: m.resetAtTurnEnd });
     const e = cc.engraving;
-    assign(c.engraving, { text: e.text, nextc: e.nextCharacterIndex, stylus: r.ref(e.stylus),
+    // engrave.c engrave() clears the stylus only as it empties the text, so a
+    // null stylus beside text still to engrave is the bare finger, &hands_obj
+    // (the export writes it as null: it is no entity of the record).
+    assign(c.engraving, { text: e.text, nextc: e.nextCharacterIndex,
+        stylus: e.stylus ? r.ref(e.stylus) : e.text ? hands_obj : null,
         type: at(X.ENGRAVING_TYPE, e.type), pos: pt(e.position), actionct: e.actionCount });
     if (!e.text) c.engraving.nextc = null;
     // dog.c makedog() ran once, in newgame(), and counted the name unless
@@ -908,23 +912,31 @@ const EXTCMDS = () => extcmds;
 function restoreHistory(state, h) {
     // The export lists the ring from its next write slot, cw.maxrow, so the
     // oldest comes first; a ring that never wrapped holds them from slot 0.
-    // A full ring's rotation shows nowhere, so it is put back from slot 0.
+    // A wrapped ring's rotation shows nowhere (FIELDS 12.2: "A runtime ring
+    // reconstructs its fixed capacity"), and every rotation but one behaves
+    // alike: topl.c tty_doprev_message()'s combination arm never finds
+    // maxcol == maxrow - 1 while maxrow is 0, so a second ^P there opens
+    // the full history instead of the previous message. A continuous game
+    // has its next write slot at 0 once in a ring's length of wraps, so a
+    // wrapped ring is put back with it at slot 1.
     const cw = messageWindow(state);
     const rows = cw.data.length;
+    const base = h.oldestAtNextWrite && rows > 1 ? 1 : 0;
     cw.data.fill(null);
     cw.datlen.fill(0);
     cw.moves = new Array(rows).fill(null);
     cw.unsplit = new Array(rows).fill(false);
-    h.messages.forEach((m, i) => {
+    h.messages.forEach((m, n) => {
+        const i = (base + n) % rows;
         cw.data[i] = m.text;
         // topl.c remember_topl(): the allocation, padded to eight bytes.
         const bytes = utf8Text(m.text).length + 1;
         cw.datlen[i] = bytes + (8 - (bytes & 7));
         cw.moves[i] = m.move == null ? null : num(m.move);
     });
-    // A ring whose next write slot holds a message has wrapped; slot 0 is
-    // then that oldest message's.
-    cw.maxrow = h.oldestAtNextWrite ? 0 : h.messages.length % rows;
+    // A ring whose next write slot holds a message has wrapped; that slot
+    // is then the oldest message's.
+    cw.maxrow = h.oldestAtNextWrite ? base : h.messages.length % rows;
     cw.maxcol = (cw.maxrow - h.messageRecallOffset + rows) % rows;
     // gt.toplines as topl.c update_topl() left it (FIELDS 12.2).
     const pm = h.pendingMessage;
@@ -1441,6 +1453,9 @@ export async function import_livesnap(record, state = game) {
     }
     const time = global.time;
     state.moves = num(time.moves);
+    // FIELDS 4.3: "A loader converts that instant to the ruleset's saved
+    // birth-time value", u.ubirthday's time_t, in place of the launch's.
+    state.ubirthday = Date.parse(time.birthDatetime) / 1000;
     const id = global.identity;
     state.context.ident = num(id.nextEntity);
     state.svt.timer_id = num(id.nextTimer);
@@ -1543,11 +1558,18 @@ function deriveState(state) {
     state.youmonst.data = null;
     const restoring = state.program_state.restoring;
     state.program_state.restoring = 1;
+    // set_uasmon() ends in polysense(), which sets the warned-of species and
+    // traits from the hero's form alone; the record's warningTarget (FIELDS
+    // 12.1) also holds one set otherwise (wizcmds.c's Warn_of_mon intrinsic
+    // warns of grid bugs), so it is put back over what polysense() made.
+    const { speciesidx, polyd } = state.context.warntype;
     try {
         set_uasmon(state);
     } finally {
         state.program_state.restoring = restoring;
     }
+    Object.assign(state.context.warntype, { speciesidx, polyd,
+        species: speciesidx >= 0 ? state.mons[speciesidx] : null });
     // restore.c dorecover(): the symbol set in use is not saved, and the
     // rc file's selects the primary one, so a game on the Rogue level takes
     // its symbols, as goto_level() does on arrival.
@@ -1636,10 +1658,18 @@ async function redraw(state, p, glyphs) {
     // corridor); the record holds the exporter's memory, put back below.
     const seen = lastseentyp_grid(state).map((col) => [...col]);
     const memory = state.level.locations.map((col) => col.map((loc) => [loc.waslit, loc.seenv]));
+    // The vision recalculation and docrt() draw monsters, and display.c
+    // display_monster() marks each one it draws as ever seen
+    // (meverseen), but a record can hold a shown monster that was never
+    // seen in its present shape (read.c forget() clears the flag and leaves
+    // the map as it was); FIELDS 6.1 `everSeen` is what the record says.
+    const everSeen = [];
+    for (let m = state.level.monlist; m; m = m.nmon) everSeen.push([m, m.meverseen]);
     await cliparound(state.u.ux, state.u.uy, state);
     await vision_recalc_async(0);
     const felt = state.u.bc_felt;
     await docrt();
+    for (const [m, flag] of everSeen) m.meverseen = flag;
     notice_mon_on(state);
     const grid = lastseentyp_grid(state);
     seen.forEach((col, x) => { grid[x] = col; });
@@ -1652,6 +1682,14 @@ async function redraw(state, p, glyphs) {
     // FIELDS 14, "Drawn glyphs": a null list (the default) is a writer that
     // did not record the drawn map, so what docrt() drew stands.
     const drawn = new Map((p?.drawnGlyphs ?? []).map((d) => [`${d.x},${d.y}`, glyphNumber(d.glyph)]));
+    // A reflection target (API.md, `reflect`) is redrawn from its source at
+    // every show_glyph() and flush, by display PRNG calls while the hero
+    // hallucinates, and the display PRNG is not the record's until the end
+    // of the import. So the overlays are held back while the drawn glyphs go
+    // on and the screen is flushed: a target shows what the record drew.
+    const runtime = extension_runtime(state);
+    const reflections = runtime?.reflections;
+    if (reflections) runtime.reflections = new Map();
     for (let y = 0; y < 21 && p?.drawnGlyphs; y++) {
         for (let x = 1; x < 80; x++) {
             const want = drawn.get(`${x},${y}`)
@@ -1661,6 +1699,7 @@ async function redraw(state, p, glyphs) {
         }
     }
     await flush_screen(1);
+    if (reflections) runtime.reflections = reflections;
     state.disp.botlx = true;
     await bot();
     const display = state.nhDisplay;

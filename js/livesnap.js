@@ -53,6 +53,7 @@ import { enabled_extension_records, extension_save_identity } from './extensions
 import { init_oracles } from './rumors.js';
 import { RANDOM_TEXT_FILES } from './random_text_data.js';
 import { lcase } from './hacklib.js';
+import { hands_obj } from './mkobj.js';
 import { changed_key_binds, key2txt } from './cmd.js';
 import { AUTOCOMP_ADJ, AUTOCOMPLETE, extcmdlist } from './extcmdlist_data.js';
 import {
@@ -270,13 +271,13 @@ function identityState(w, gameId) {
     };
 }
 
-// FIELDS 4.3. The clock is pinned, so both elapsed counters are 0; the
-// birth instant is config.datetime as local time shifted by tzOffset.
-function timeState(w, launch, turns) {
-    const d = launch.datetime;
-    const local = Date.UTC(+d.slice(0, 4), +d.slice(4, 6) - 1, +d.slice(6, 8),
-        +d.slice(8, 10), +d.slice(10, 12), +d.slice(12, 14));
-    const birth = new Date(local + (launch.tzOffset ?? 0) * 60000);
+// FIELDS 4.3. The clock is pinned, so both elapsed counters are 0. The
+// birth instant is u.ubirthday, a time_t: in a new game it is
+// config.datetime read as local time and shifted by tzOffset, but a game
+// restored from a save keeps the birthday its save holds (restore.c
+// restgamestate()), which shirt designs (read.c hawaiian_design()) read.
+function timeState(w, turns) {
+    const birth = new Date(w.state.ubirthday * 1000);
     return {
         moves: int64(w.state.moves),
         turnSequence: int64(turns),
@@ -755,8 +756,11 @@ function commandContext(w) {
             fullWarningGiven: Boolean(v.fullwarn), eating: Boolean(v.eating),
             resetAtTurnEnd: Boolean(v.doreset) },
         // context.engraving.nextc points into text; the port holds its index.
+        // A bare finger is C's &hands_obj, no entity of the record, so it is
+        // written as null (FIELDS 10, nullable `stylus`); the import reads a
+        // null stylus with text left to engrave as the finger again.
         engraving: { text: c.engraving.text, nextCharacterIndex: c.engraving.nextc ?? 0,
-            stylus: w.objectRef(c.engraving.stylus), type: ENGRAVING_TYPE[c.engraving.type],
+            stylus: c.engraving.stylus === hands_obj ? null : w.objectRef(c.engraving.stylus), type: ENGRAVING_TYPE[c.engraving.type],
             position: xy(c.engraving.pos), actionCount: c.engraving.actionct },
         warningTarget: { objectTraits: traits(c.warntype.obj),
             polymorphedTraits: traits(c.warntype.polyd),
@@ -2495,7 +2499,7 @@ function globalDocument(w, launch, counters) {
         format: 'nethack-livesnap-global-1', schemaVersion: 1, ruleset: { ...RULESET },
         partId: 'global',
         identity: identityState(w, counters.gameId),
-        time: timeState(w, launch, counters.turns),
+        time: timeState(w, counters.turns),
         rng: { core: rngStream(w.state.coreCtx), display: rngStream(w.state.displayCtx),
             lua: seededStream(launch.seed) },
         player: playerIdentity(w, launch),
