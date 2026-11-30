@@ -673,3 +673,21 @@ test('a ring whose oldest entry is next to be overwritten lists every later entr
     const text = rows(shown.screen).map((r) => r.trim());
     assert.ok(text.includes('Three.') && text.includes('Two.'), text.join('\n'));
 });
+
+test('an import rebuilds the worn-slot bits of the no-property entry', async () => {
+    // worn.c setworn() adds each worn slot's mask to
+    // u.uprops[oc_oprop].extrinsic, also when oc_oprop is 0, and do_wear.c
+    // Ring_off_or_gone() reports "Strange... I didn't know you had that
+    // ring." when a ring's bit is missing. FIELDS 5 carries the ruleset's
+    // properties only. CONFIG's Valkyrie wields a long sword and wears a
+    // small shield, neither with a property.
+    const { session } = await createSession(CONFIG);
+    await play(session, [' ', 's']);
+    const expected = game.u.uprops[0].extrinsic;
+    const record = await session.exportLivesnap();
+    await session.close();
+    assert.notEqual(expected, 0);
+    const imported = await importLivesnap(record, CONFIG);
+    assert.equal(game.u.uprops[0].extrinsic, expected);
+    await imported.session.close();
+});

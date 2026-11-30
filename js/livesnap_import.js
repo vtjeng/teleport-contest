@@ -61,7 +61,8 @@ import { maybe_shuffle_customizations } from './glyphs.js';
 import { assign_graphics, load_symset } from './symbols.js';
 import { add_menu_coloring_parsed, match_str2attr, match_str2clr } from './coloratt.js';
 import { parse_status_hl1 } from './options.js';
-import { ALTAR, Is_rogue_level, PRIMARYSET, ROGUESET } from './const.js';
+import { ALTAR, Is_rogue_level, PRIMARYSET, ROGUESET, W_QUIVER, W_SWAPWEP } from './const.js';
+import { WORN_SLOTS } from './worn.js';
 import {
     FOUNTAIN, GRAVE, LFILE_EXISTS, LS_MONSTER, LS_OBJECT, NON_PM, OBJ_BURIED, OBJ_CONTAINED,
     OBJ_DELETED, OBJ_FLOOR, OBJ_FREE, OBJ_INVENT, OBJ_MIGRATING, OBJ_MINVENT, OBJ_ONBILL,
@@ -1585,6 +1586,13 @@ function deriveState(state) {
     }
     Object.assign(state.context.warntype, { speciesidx, polyd,
         species: speciesidx >= 0 ? state.mons[speciesidx] : null });
+    // worn.c setworn() adds each slot's mask (but a swap weapon's or the
+    // quiver's) to u.uprops[oc_oprop].extrinsic, also for an object with no
+    // property (oc_oprop 0), and Ring_off_or_gone() checks it. FIELDS 5
+    // carries the ruleset's properties only, so u.uprops[0] is rebuilt from
+    // the worn slots.
+    state.u.uprops[0].extrinsic = WORN_SLOTS.reduce((mask, { mask: m, field }) => (m & (W_SWAPWEP | W_QUIVER)
+        || !state[field] || state.objects[state[field].otyp].oc_oprop ? mask : mask | m), 0);
     // restore.c dorecover(): the symbol set in use is not saved, and the
     // rc file's selects the primary one, so a game on the Rogue level takes
     // its symbols, as goto_level() does on arrival.
