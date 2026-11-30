@@ -49,7 +49,7 @@ import { notice_mon_off, notice_mon_on } from './hack.js';
 import { reset_glyphmap } from './display_glyphmap.js';
 import { init_vision_globals, vision_reset, vision_recalc_async } from './vision.js';
 import {
-    bot, docrt, flush_screen, installLevel, reglyph_darkroom, map_glyphinfo, remembered_glyph_from_presentation, show_glyph_cell,
+    bot, docrt, flush_screen, installLevel, reglyph_darkroom, timebot_now, map_glyphinfo, remembered_glyph_from_presentation, show_glyph_cell,
 } from './display.js';
 import { cliparound } from './wintty.js';
 import { phase_of_the_moon, friday_13th, getnow } from './calendar.js';
@@ -1646,5 +1646,14 @@ async function redraw(state, p, glyphs) {
         display.toplin = TOPLINE_EMPTY;
         display.topMessage = state._ttyToplines;
     }
-    if (p?.statusTimeShown) state._statusTimeShown = num(p.statusTimeShown);
+    // FIELDS 14 "Status time shown": what timebot() does with moves at that
+    // turn, the field drawn even if unchanged (gu.update_all); moves stays.
+    if (p?.statusTimeShown) {
+        const moves = state.moves;
+        state.moves = num(p.statusTimeShown);
+        (state.gu ??= {}).update_all = true;
+        timebot_now();
+        state.gu.update_all = false;
+        state.moves = moves;
+    }
 }

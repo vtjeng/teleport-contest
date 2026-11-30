@@ -344,3 +344,20 @@ test('a glob imports with the species of its type', async () => {
     assert.equal(glob().corpsenm, species);
     await imported.session.close();
 });
+
+test('an import shows the status time the record says the status line showed', async () => {
+    // FIELDS 14 "Status time shown": with the `time` option on, a record
+    // whose statusTimeShown is not the current turn imports with the status
+    // line showing that turn. Four searches take the turn to 5; the record
+    // then says the line still shows turn 3, as a run's last step can leave it.
+    const config = { ...CONFIG, nethackrc: `${CONFIG.nethackrc}OPTIONS=time\n` };
+    const { session } = await createSession(config);
+    await play(session, [' ', 's', 's', 's', 's']);
+    const record = await session.exportLivesnap();
+    await session.close();
+    assert.equal(record.game.manifest.checkpoint.moves, '5');
+    record.game.parts.presentation.statusTimeShown = '3';
+    const { session: imported, observation } = await importLivesnap(record, config);
+    await imported.close();
+    assert.match(rows(observation.screen)[23], / T:3 /);
+});
