@@ -918,6 +918,7 @@ cstate_input_boundary(int seq)
                 continue;
             }
             fprintf(cs_file, "%s\"%s\":%s", wrote++ ? "," : "", cs_sections[i].name, buf);
+            fflush(cs_file); /* a crash in a later section keeps this one */
             free(cs_sections[i].prev);
             cs_sections[i].prev = buf;
         }

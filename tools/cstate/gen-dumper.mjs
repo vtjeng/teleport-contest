@@ -58,6 +58,11 @@ const SKIP = new Set(['monst.nmon', 'obj.nobj', 'trap.ntrap', 'engr.nxt_engr', '
     'instance_flags.wcolors']);
 // Members written by hand-written code in cstate_rt.c.
 const OVERRIDES = {
+    // nextc points into text while an engraving is in progress; a restored
+    // game holds the saved process's address, so it is written as an index
+    // only when it points into text.
+    'engrave_info.nextc': 'if (p->nextc >= p->text && p->nextc <= p->text + sizeof p->text) '
+        + 'cs_int((long long) (p->nextc - p->text)); else cs_null();',
     'fe.arg': 'cs_timer_arg(p);',
     'ls_t.id': 'cs_light_id(p);',
     // shk.c points bill_p at bill[0], or sets the (struct bill_x *) -1000
