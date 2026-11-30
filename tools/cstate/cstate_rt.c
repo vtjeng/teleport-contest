@@ -643,6 +643,99 @@ sec_misc(void)
     cs_obj_end();
 }
 
+/* Function-local statics the export reads, which hook.sh exposes through
+ * these pointers: each is set the first time its function runs, and until
+ * then the static still holds its initial value (0 / NULL / FALSE). */
+long *cstate_align_oldmoves;      /* makemon.c align_shift() oldmoves */
+s_level **cstate_align_lev;       /* makemon.c align_shift() lev */
+unsigned *cstate_save_hs;         /* eat.c newuhs() save_hs */
+boolean *cstate_saved_hs;         /* eat.c newuhs() saved_hs */
+long *cstate_pickmovetime;        /* shk.c pick_pick() pickmovetime */
+/* artifact.c's file statics, through accessors hook.sh appends there. */
+const struct arti_info *cstate_artiexist(void);
+const xint16 *cstate_artidisco(void);
+
+/* The cross-command globals and statics FIELDS 12.1 names (js/livesnap.js
+ * commandContext()). */
+static void
+sec_cmdctx(void)
+{
+    cs_obj_begin();
+    cs_key("bldrpush_oid"); cs_int(gb.bldrpush_oid);
+    cs_key("bldrpushtime"); cs_int(gb.bldrpushtime);
+    cs_key("noisetime"); cs_int(gn.noisetime);
+    cs_key("far_noise"); cs_int(gf.far_noise);
+    cs_key("wailmsg"); cs_int(gw.wailmsg);
+    cs_key("followmsg"); cs_int(gf.followmsg);
+    cs_key("oldcap"); cs_int(go.oldcap);
+    cs_key("lastinvnr"); cs_int(gl.lastinvnr);
+    cs_key("did_nothing_flag"); cs_int(gd.did_nothing_flag);
+    cs_key("already_found_flag"); cs_int(ga.already_found_flag);
+    cs_key("bhitpos"); cs_struct_nhcoord(&gb.bhitpos);
+    cs_key("disintegested"); cs_int(gd.disintegested);
+    cs_key("last_hider"); cs_int(gl.last_hider);
+    cs_key("align_oldmoves"); cs_int(cstate_align_oldmoves ? *cstate_align_oldmoves : 0);
+    cs_key("align_lev");
+    if (cstate_align_lev && *cstate_align_lev)
+        cs_struct_d_level(&(*cstate_align_lev)->dlevel);
+    else
+        cs_null();
+    cs_key("save_hs"); cs_int(cstate_save_hs ? *cstate_save_hs : 0);
+    cs_key("saved_hs"); cs_int(cstate_saved_hs ? *cstate_saved_hs : 0);
+    cs_key("pickmovetime"); cs_int(cstate_pickmovetime ? *cstate_pickmovetime : 0);
+    cs_obj_end();
+}
+/* artiexist[] (bit-fields per artifact) and artidisco[]; svk.killer's
+ * chain, the immediate killer first, then the delayed ones; gg.gamelog. */
+static void
+sec_progress(void)
+{
+    int i;
+    const struct arti_info *ax = cstate_artiexist();
+    const xint16 *ad = cstate_artidisco();
+    struct kinfo *k;
+    struct gamelog_line *g;
+
+    cs_obj_begin();
+    cs_key("artiexist");
+    cs_arr_begin();
+    for (i = 0; i <= NROFARTIFACTS; i++) {
+        cs_obj_begin();
+        cs_key("exists"); cs_int(ax[i].exists);
+        cs_key("found"); cs_int(ax[i].found);
+        cs_key("gift"); cs_int(ax[i].gift);
+        cs_key("wish"); cs_int(ax[i].wish);
+        cs_key("named"); cs_int(ax[i].named);
+        cs_key("viadip"); cs_int(ax[i].viadip);
+        cs_key("lvldef"); cs_int(ax[i].lvldef);
+        cs_key("bones"); cs_int(ax[i].bones);
+        cs_key("rndm"); cs_int(ax[i].rndm);
+        cs_obj_end();
+    }
+    cs_arr_end();
+    cs_key("artidisco");
+    cs_arr_begin();
+    for (i = 0; i < NROFARTIFACTS; i++)
+        cs_int(ad[i]);
+    cs_arr_end();
+    cs_key("killers");
+    cs_arr_begin();
+    for (k = &svk.killer; k; k = k->next)
+        cs_struct_kinfo(k);
+    cs_arr_end();
+    cs_key("gamelog");
+    cs_arr_begin();
+    for (g = gg.gamelog; g; g = g->next) {
+        cs_obj_begin();
+        cs_key("turn"); cs_int(g->turn);
+        cs_key("flags"); cs_int(g->flags);
+        cs_key("text"); cs_str(g->text);
+        cs_obj_end();
+    }
+    cs_arr_end();
+    cs_obj_end();
+}
+
 struct cs_section {
     const char *name;
     void (*fn)(void);
@@ -669,6 +762,7 @@ static struct cs_section cs_sections[] = {
     { "loc.lastseentyp", sec_loc_lastseentyp, 0 },
     { "dungeon", sec_dungeon, 0 }, { "mapseen", sec_mapseen, 0 },
     { "mvitals", sec_mvitals, 0 }, { "objknow", sec_objknow, 0 },
+    { "cmdctx", sec_cmdctx, 0 }, { "progress", sec_progress, 0 },
 };
 
 static int cs_pending;   /* parse() is waiting for a command's first key */
