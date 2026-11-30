@@ -293,10 +293,20 @@ function rngSnapshot() {
 
 // The live TTY message history, oldest first, as topl.c
 // msghistory_snapshot() returns it, released again for later writes.
+// A test that ends the game reads the history after tty_exit_nhwindows() has
+// freed the display, when msghistory_snapshot() answers null as topl.c's
+// does (WIN_ERR); read the history the message window still holds.
 function messageHistory() {
-    const history = msghistory_snapshot(false, game);
-    free_msghistory_snapshot(false, game);
-    return history;
+    const display = game.nhDisplay;
+    const freed = display?.ttyDisplayFreed;
+    if (freed) display.ttyDisplayFreed = false;
+    try {
+        const history = msghistory_snapshot(false, game);
+        free_msghistory_snapshot(false, game);
+        return history;
+    } finally {
+        if (freed) display.ttyDisplayFreed = true;
+    }
 }
 
 function deferred() {
