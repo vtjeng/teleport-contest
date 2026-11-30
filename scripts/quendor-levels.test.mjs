@@ -984,3 +984,23 @@ test('egg: water cannot get into the box-like jeweled egg', () => play('quarry',
     await water_damage(egg, 'jeweled egg', false, { message: async (text) => { lines.push(text); } });
     assert.deepEqual(lines, ['The water cannot get into your jeweled egg.']);
 }));
+
+// Judge A/B variant (js/pager.js object_from_map()): farlook names a module
+// object drawn with its prototype's glyph by its own name and makes no
+// random draw. The mailbox (white_house.mjs, at (16, 9)) is drawn as a large
+// box; the hero stands two squares east, at (18, 9), and the getpos cursor
+// moves two squares west onto it.
+test('farlook: the mailbox is named as a mailbox, with no random draw', () => play('white-house', async (g) => {
+    await g.place(18, 9);
+    await g.keys('s');
+    await g.settle();
+    await g.keys(';');
+    // The prompt's --More-- and the first farlook's tip window.
+    for (let i = 0; i < 4 && /--More--|\(end\)/.test(g.screenText()); i++) await g.keys('\r');
+    await g.keys('hh');
+    assert.equal(g.top, 'a mailbox');
+    assert.deepEqual(g.last.rng, []);
+    await g.keys('.');
+    assert.equal(g.top, '(        a useful item (pick-axe, key, lamp...) (a mailbox)');
+    assert.deepEqual(g.last.rng, []);
+}));
