@@ -736,6 +736,106 @@ sec_progress(void)
     cs_obj_end();
 }
 
+/* worm.c's file statics, through accessors hook.sh appends there. */
+struct wseg;
+struct wseg **cstate_wtails(void);
+long *cstate_wgrowtime(void);
+coordxy cstate_wseg_x(struct wseg *);
+coordxy cstate_wseg_y(struct wseg *);
+struct wseg *cstate_wseg_next(struct wseg *);
+
+/* gr.regions[0..svn.n_regions) (NhRegion, region.h), each worm's segments
+ * from tail to head with its growth time (worm.c wtails[] / wgrowtime[]),
+ * and gf.ffruit's chain. */
+static void
+sec_extras(void)
+{
+    int i, j;
+    struct wseg **wt = cstate_wtails();
+    long *wg = cstate_wgrowtime();
+    struct wseg *seg;
+    struct fruit *f;
+
+    cs_obj_begin();
+    cs_key("regions");
+    cs_arr_begin();
+    for (i = 0; i < svn.n_regions; i++) {
+        NhRegion *r = gr.regions[i];
+
+        cs_obj_begin();
+        cs_key("bounding_box");
+        cs_obj_begin();
+        cs_key("lx"); cs_int(r->bounding_box.lx);
+        cs_key("ly"); cs_int(r->bounding_box.ly);
+        cs_key("hx"); cs_int(r->bounding_box.hx);
+        cs_key("hy"); cs_int(r->bounding_box.hy);
+        cs_obj_end();
+        cs_key("rects");
+        cs_arr_begin();
+        for (j = 0; j < r->nrects; j++) {
+            cs_obj_begin();
+            cs_key("lx"); cs_int(r->rects[j].lx);
+            cs_key("ly"); cs_int(r->rects[j].ly);
+            cs_key("hx"); cs_int(r->rects[j].hx);
+            cs_key("hy"); cs_int(r->rects[j].hy);
+            cs_obj_end();
+        }
+        cs_arr_end();
+        cs_key("attach_2_u"); cs_int(r->attach_2_u);
+        cs_key("attach_2_m"); cs_int(r->attach_2_m);
+        cs_key("enter_msg"); cs_str(r->enter_msg);
+        cs_key("leave_msg"); cs_str(r->leave_msg);
+        cs_key("ttl"); cs_int(r->ttl);
+        cs_key("expire_f"); cs_int(r->expire_f);
+        cs_key("can_enter_f"); cs_int(r->can_enter_f);
+        cs_key("enter_f"); cs_int(r->enter_f);
+        cs_key("can_leave_f"); cs_int(r->can_leave_f);
+        cs_key("leave_f"); cs_int(r->leave_f);
+        cs_key("inside_f"); cs_int(r->inside_f);
+        cs_key("player_flags"); cs_int(r->player_flags);
+        cs_key("monsters");
+        cs_arr_begin();
+        for (j = 0; j < r->n_monst; j++)
+            cs_int(r->monsters[j]);
+        cs_arr_end();
+        cs_key("visible"); cs_int(r->visible);
+        cs_key("glyph"); cs_int(r->glyph);
+        cs_key("arg"); cs_int(r->arg.a_int);
+        cs_obj_end();
+    }
+    cs_arr_end();
+    cs_key("worms");
+    cs_arr_begin();
+    for (i = 1; i < MAX_NUM_WORMS; i++) {
+        if (!wt[i])
+            continue;
+        cs_obj_begin();
+        cs_key("wormno"); cs_int(i);
+        cs_key("growtime"); cs_int(wg[i]);
+        cs_key("segments");
+        cs_arr_begin();
+        for (seg = wt[i]; seg; seg = cstate_wseg_next(seg)) {
+            cs_obj_begin();
+            cs_key("x"); cs_int(cstate_wseg_x(seg));
+            cs_key("y"); cs_int(cstate_wseg_y(seg));
+            cs_obj_end();
+        }
+        cs_arr_end();
+        cs_obj_end();
+    }
+    cs_arr_end();
+    cs_key("fruits");
+    cs_arr_begin();
+    for (f = gf.ffruit; f; f = f->nextf) {
+        cs_obj_begin();
+        cs_key("fname"); cs_chars(f->fname, PL_FSIZ);
+        cs_key("fid"); cs_int(f->fid);
+        cs_obj_end();
+    }
+    cs_arr_end();
+    cs_obj_end();
+}
+
 struct cs_section {
     const char *name;
     void (*fn)(void);
@@ -763,6 +863,7 @@ static struct cs_section cs_sections[] = {
     { "dungeon", sec_dungeon, 0 }, { "mapseen", sec_mapseen, 0 },
     { "mvitals", sec_mvitals, 0 }, { "objknow", sec_objknow, 0 },
     { "cmdctx", sec_cmdctx, 0 }, { "progress", sec_progress, 0 },
+    { "extras", sec_extras, 0 },
 };
 
 static int cs_pending;   /* parse() is waiting for a command's first key */

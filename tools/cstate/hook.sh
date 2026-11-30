@@ -47,6 +47,11 @@ edit('shk.c', '        static NEARDATA long pickmovetime = 0L;\n',
     '        static NEARDATA long pickmovetime = 0L; extern long *cstate_pickmovetime; cstate_pickmovetime = &pickmovetime;\n');
 fs.appendFileSync('artifact.c', '\nconst struct arti_info *cstate_artiexist(void);\nconst xint16 *cstate_artidisco(void);\n'
     + 'const struct arti_info *cstate_artiexist(void) { return artiexist; }\nconst xint16 *cstate_artidisco(void) { return artidisco; }\n');
+fs.appendFileSync('worm.c', '\nstruct wseg **cstate_wtails(void);\nlong *cstate_wgrowtime(void);\n'
+    + 'coordxy cstate_wseg_x(struct wseg *);\ncoordxy cstate_wseg_y(struct wseg *);\nstruct wseg *cstate_wseg_next(struct wseg *);\n'
+    + 'struct wseg **cstate_wtails(void) { return wtails; }\nlong *cstate_wgrowtime(void) { return wgrowtime; }\n'
+    + 'coordxy cstate_wseg_x(struct wseg *s) { return s->wx; }\ncoordxy cstate_wseg_y(struct wseg *s) { return s->wy; }\n'
+    + 'struct wseg *cstate_wseg_next(struct wseg *s) { return s->nseg; }\n');
 const t = '../win/tty/termcap.c';
 edit(t, 'void\nnomux_capture_write_input_boundary(void)\n{\n    nomux_seq++;\n',
     'void cstate_input_boundary(int); void\nnomux_capture_write_input_boundary(void)\n{\n    nomux_seq++; cstate_input_boundary(nomux_seq);\n');

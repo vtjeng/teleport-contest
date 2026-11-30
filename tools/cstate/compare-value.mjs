@@ -99,6 +99,8 @@ export function compareValue(c, js, path, diffs, ctx, at = path) {
         else if (typeof js === 'object') {
             if ('pmidx' in js) j = js.pmidx;
             else if (ctx.roomIndex.has(js)) j = ctx.roomIndex.get(js);
+            // A subroom: its svr.rooms[] slot is its roomnoidx.
+            else if ('roomnoidx' in js && 'sbrooms' in js) j = js.roomnoidx;
         }
         // A C unsigned 32-bit value (mstrategy) the port keeps signed.
         if (typeof j === 'number' && j < 0 && c >= 2 ** 31 && (j >>> 0) === c) return;
