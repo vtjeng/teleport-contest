@@ -77,6 +77,22 @@ function messageState(iflags) {
     };
 }
 
+// pline.c:280-281: vpline() clears iflags.last_msg after every message it
+// shows (the raw_print() arm, at 242, is vplineRawPrint()'s). Each entry
+// must do the same on its own path; the C oracle (tools/cstate/) found
+// hooked_tty_getlin() leaving an earlier "You see here" kind in place after
+// an extended-command prompt, which the Livesnap export writes
+// (lastMessageKind).
+test('every vpline() entry clears iflags.last_msg', () => {
+    assert.match(upstream('src/pline.c'),
+        /putmesg\(line\);\s*execplinehandler\(line\);\s*\/\* this gets cleared after every pline message \*\/\s*iflags\.last_msg = PLNMSG_UNKNOWN;/u);
+    for (const [file, name] of VPLINE_ENTRIES) {
+        const fn = functions(file).get(name);
+        const text = source(file).slice(fn.start, fn.end);
+        assert.match(text, /iflags\.last_msg = PLNMSG_UNKNOWN;/u, `${file} ${name}`);
+    }
+});
+
 test('the C sources still take the raw_print() arm as ported', () => {
     // pline.c:236-243: the arm resets last_msg and skips to pline_done. Its
     // in_pline half is not ported (js/tty_message.js vplineRawPrint()).

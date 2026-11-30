@@ -4,6 +4,7 @@
 import {
     MAX_MSG_HISTORY,
     OVERRIDE_MSGTYPE,
+    PLNMSG_UNKNOWN,
     SUPPRESS_HISTORY,
     TOPLINE_SPECIAL_PROMPT,
     WIN_LOCKHISTORY,
@@ -802,6 +803,9 @@ export async function tty_yn_function(query, resp, def, state = game, selector =
         // addtopl() leaves ttyDisplay->toplin at TOPLINE_NEED_MORE.
         display.toplin = TOPLINE_NEED_MORE;
         state._ttyPreviousMessage = prompt;
+        // pline.c:280-281: vpline() clears iflags.last_msg after every
+        // message it shows, this prompt included.
+        state.iflags.last_msg = PLNMSG_UNKNOWN;
     }
 
     // Every key below is the byte readchar() returns, as on the unrestricted
