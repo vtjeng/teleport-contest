@@ -1666,13 +1666,12 @@ async function redraw(state, p, glyphs) {
         display.topMessage = state._ttyToplines;
     }
     // FIELDS 14 "Status time shown": what timebot() does with moves at that
-    // turn, the field drawn even if unchanged (gu.update_all); moves stays.
+    // turn; moves stays. bot() above stored the current turn, which the
+    // shown one differs from, so the field is drawn.
     if (p?.statusTimeShown) {
         const moves = state.moves;
         state.moves = num(p.statusTimeShown);
-        (state.gu ??= {}).update_all = true;
         timebot_now();
-        state.gu.update_all = false;
         state.moves = moves;
     }
 }
