@@ -677,6 +677,17 @@ const traits = (mask) => Object.entries(VALUES.migrationTrait)
     .filter(([bit]) => mask & bit).map(([, k]) => k);
 const historicalId = (kind, n) => (n ? `${kind}:${n}` : null);
 
+// The coordinate of a square's location record (js/game.js holds them in
+// level.locations[x][y] and they carry no coordinate of their own), as C's
+// gx.xlock.door is a pointer into levl[][].
+function squareOf(state, loc) {
+    for (const [x, col] of state.level.locations.entries()) {
+        const y = col.indexOf(loc);
+        if (y >= 0) return [x, y];
+    }
+    return null;
+}
+
 function lockAttempt(w) {
     // gx.xlock (js/lock.js state.xlock): picktyp is the tool's otyp while
     // picking, or is_blade (1) / 0 while forcing.
@@ -688,7 +699,7 @@ function lockAttempt(w) {
         method: tool ? { kind: 'picking', tool }
             : { kind: 'forcing', force: x.picktyp ? 'blade' : 'blunt' },
         magicKey: Boolean(x.magic_key), box: w.objectRef(x.box),
-        door: x.door ? [x.door.x, x.door.y] : null,
+        door: x.door ? squareOf(w.state, x.door) : null,
     };
 }
 

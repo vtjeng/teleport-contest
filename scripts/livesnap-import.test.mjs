@@ -608,3 +608,27 @@ test('a hallucinated reflection imports as the record drew it', async () => {
     await imported.session.close();
     assert.equal(observationDifference(after, next), null);
 });
+
+test('an interrupted lock pick keeps its door through export and import', async () => {
+    // FIELDS 12.1 lockAttempt.door is a current-level coordinate; C's
+    // gx.xlock.door points at that square's rm, and lock.c lock_action()
+    // reads its doormask ("You resume your attempt at picking the lock.").
+    // Any door of CONFIG's first level serves; two turns spent of a lock
+    // pick's attempt.
+    const { session } = await createSession(CONFIG);
+    await play(session, [' ', 's']);
+    const record = await session.exportLivesnap();
+    await session.close();
+    const imported0 = await importLivesnap(record, CONFIG);
+    let door = null;
+    game.level.locations.forEach((col, x) => col.forEach((loc, y) => { if (!door && loc.typ === DOOR) door = [x, y]; }));
+    await imported0.session.close();
+    assert.ok(door, 'the level has a door');
+    record.game.parts.global.commandContext.lockAttempt = { usedTurns: 2, successChance: 50,
+        method: { kind: 'picking', tool: 'lock pick' }, magicKey: false, box: null, door };
+    const { imported, again } = await reimported(record);
+    assert.equal(game.xlock.door, game.level.at(...door));
+    await imported.session.close();
+    assert.deepEqual(again.game.parts.global.commandContext.lockAttempt,
+        record.game.parts.global.commandContext.lockAttempt);
+});

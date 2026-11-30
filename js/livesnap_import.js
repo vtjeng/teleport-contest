@@ -810,7 +810,7 @@ function restoreContext(r, cc, moves) {
         const tool = lock.method.kind === 'picking' ? ix('object', flip(X.LOCK_TOOL).get(lock.method.tool)) : 0;
         s.xlock = { usedtime: lock.usedTurns, chance: lock.successChance,
             picktyp: tool || (lock.method.force === 'blade' ? 1 : 0), magic_key: lock.magicKey,
-            door: lock.door ? s.level?.at?.(...lock.door) ?? pt(lock.door) : null, box: r.ref(lock.box) };
+            door: lock.door ? pt(lock.door) : null, box: r.ref(lock.box) };
     }
     [c.tin.tin, c.tin.o_id] = held(r, cc.tin.object, 'o_id');
     c.tin.usedtime = cc.tin.usedTurns;
@@ -1512,6 +1512,11 @@ export async function import_livesnap(record, state = game) {
         state._savedLevels[idNumber(lid)] = snap;
     }
     installCurrent(state, snaps.get(currentId));
+    // FIELDS 12.1 lockAttempt.door is a square of the current level; C's
+    // gx.xlock.door points at its rm, which lock.c lock_action() and
+    // picklock() read (doormask), so it is found once the level is in.
+    const door = state.xlock?.door;
+    if (door) state.xlock.door = state.level.at(door.x, door.y);
     // FIELDS 6.1: the cleanup counter is the number of `deleted` nodes,
     // the dead monsters mon.c dmonsfree() will unlink (not a vault guard).
     state.iflags.purge_monsters = 0;
