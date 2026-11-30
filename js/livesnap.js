@@ -465,6 +465,13 @@ function gameplayFlags(w) {
     // only as u.ucamefrom never set: allmain.c maybe_do_tutorial() sets it
     // exactly when the hero enters the tutorial.
     out.tutorialEnabled &&= Boolean(s.u.ucamefrom?.dnum || s.u.ucamefrom?.dlevel);
+    // FIELDS 4.6: beginner is flags.beginner "(none; cleared on XP gain)",
+    // true "until cleared by earning experience". C clears it only once
+    // u.urexp reaches 2000 (1000 for a Wizard), exper.c more_experienced(),
+    // which is where play earns score experience (end.c adds more only as
+    // the game ends); so it is written false as soon as any has been
+    // earned (u.urexp > 0).
+    out.beginner &&= !(s.u.urexp > 0);
     // flags.suppress_alert packs a version as (major << 24 | minor << 16 |
     // patch << 8), version.c; 0 is unset.
     const alert = f.suppress_alert >>> 0;

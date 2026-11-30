@@ -291,15 +291,17 @@ test('an import keeps the record\'s pantheon, beginner flag and current gender',
     // A new game's role_init() and u_init_misc() set flags.pantheon from the
     // role, flags.beginner true and flags.female from the starting gender;
     // a record can hold others: a game restored from another role's save
-    // (FIELDS 4.6 selectedPantheon), a hero past experience level 1
-    // (beginner) and one an amulet of change made male (FIELDS 4.5 gender).
-    // CONFIG's Valkyrie is female, so each value below differs from hers.
+    // (FIELDS 4.6 selectedPantheon), a hero whose score experience reached
+    // exper.c's 2000, where C clears beginner, and one an amulet of change
+    // made male (FIELDS 4.5 gender). CONFIG's Valkyrie is female, so each
+    // value below differs from hers.
     const { session } = await createSession(CONFIG);
     await play(session, [' ', 's']);
     const record = await session.exportLivesnap();
     await session.close();
     const global = record.game.parts.global;
     Object.assign(global.gameplayFlags, { selectedPantheon: 'wizard', beginner: false });
+    global.hero.experience.scoreExperience = '2000';
     global.player.gender = 'male';
     const imported = await importLivesnap(record, CONFIG);
     const again = (await imported.session.exportLivesnap()).game.parts.global;

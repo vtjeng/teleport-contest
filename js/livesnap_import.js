@@ -1557,6 +1557,9 @@ export async function import_livesnap(record, state = game) {
     state.svt.timer_id = num(id.nextTimer);
     state.hero_seq = num(id.heroSequence);
     restoreHero(r, global.hero);
+    // The record's beginner folds in any score experience (FIELDS 4.6);
+    // C's flag stays set until u.urexp reaches exper.c's threshold.
+    state.flags.beginner ||= state.u.urexp < (state.flags.initrole === ix('role', 'wizard') ? 1000 : 2000);
     restoreKnowledge(state, global.knowledge, global.dungeon.generatedLevels);
     restoreProgress(state, global.progress);
     restoreOverlays(state, global.staticOverlays);

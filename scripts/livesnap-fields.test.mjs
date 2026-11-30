@@ -274,3 +274,39 @@ test('tutorialEnabled is false once the tutorial is declined, true once it is en
         assert.equal(flagsOf(await reexport(record, config)).tutorialEnabled, expected);
     }
 });
+
+test('beginner is false once score experience is earned, and C\'s flag comes back on import (FIELDS 4.6)', async () => {
+    // FIELDS 4.6: beginner is flags.beginner "(none; cleared on XP gain)".
+    // C clears the flag only at u.urexp >= 2000 (exper.c
+    // more_experienced()). 20 is the u.urexp one experience point earns
+    // (4 * exp), well under that threshold; 0 is a game that has earned none.
+    // js/gstate.js rebinds `game` for each session, so read it live.
+    const gs = await import('../js/gstate.js');
+    for (const [urexp, expected] of [[0, true], [20, false]]) {
+        const { session, observation } = await createSession(rc(''), { storage: memoryStorage() });
+        let o = observation;
+        while (o.phase !== 'command') o = await session.step('\x1b');
+        gs.game.u.urexp = urexp;
+        const record = await session.exportLivesnap();
+        await session.close();
+        assert.equal(flagsOf(record).beginner, expected, `urexp ${urexp}`);
+        const { session: restored } = await importLivesnap(structuredClone(record), rc(''), { storage: memoryStorage() });
+        // The restored game holds C's flag: still set below the threshold.
+        assert.equal(gs.game.flags.beginner, true, `restored flag, urexp ${urexp}`);
+        assert.equal(flagsOf(await restored.exportLivesnap()).beginner, expected);
+        await restored.close();
+    }
+    // A Wizard's threshold is 1000: at u.urexp 1000 C has cleared her flag,
+    // and the restored game must not set it again.
+    const wizard = { ...rc(''), nethackrc: rc('').nethackrc.replace('role:Valkyrie', 'role:Wizard').replace('align:lawful', 'align:neutral') };
+    const { session, observation } = await createSession(wizard, { storage: memoryStorage() });
+    let o = observation;
+    while (o.phase !== 'command') o = await session.step('\x1b');
+    gs.game.u.urexp = 1000;
+    gs.game.flags.beginner = false;
+    const record = await session.exportLivesnap();
+    await session.close();
+    const { session: restored } = await importLivesnap(structuredClone(record), wizard, { storage: memoryStorage() });
+    assert.equal(gs.game.flags.beginner, false, 'a Wizard at urexp 1000');
+    await restored.close();
+});
