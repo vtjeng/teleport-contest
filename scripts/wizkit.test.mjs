@@ -11,7 +11,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { RECORDER_HOME } from '../js/cfgfiles.js';
+import { RECORDER_CONFIGFILE, RECORDER_HOME } from '../js/cfgfiles.js';
 import {
     read_wizkit, resolveHostRootPath, resolveRecorderHomePath,
 } from '../js/files.js';
@@ -85,8 +85,11 @@ function rowText(display, row) {
 async function wizkitRows(wizkit, keys) {
     // read_wizkit() runs after tty_init_nhwindows() has raised
     // iflags.cbreak, so getret() takes a space (js/tty_startup.js).
+    // The judge's default options file, /home/rodney/.nethackrc
+    // (phase2/README.md), whose directory is HOME.
     const state = {
         wizard: true, wizkit, iflags: { cbreak: true }, nhDisplay: new GameDisplay(null),
+        configfile: RECORDER_CONFIGFILE,
     };
     for (let i = 0; i < keys; ++i) state.nhDisplay.pushKey(' '.charCodeAt(0));
     game.unported = new Set();
@@ -107,7 +110,7 @@ test('read_wizkit reports access() and $HOME failures with their errno', async (
     assert.deepEqual(await wizkitRows('rumors/kit', 1),
         { rows: ['Access to rumors/kit denied (20).'], unread: 0, unported: [] });
     // $HOME/.nethackrc is a file, so $HOME/.nethackrc/kit fails with ENOTDIR
-    // (20), and C names the judge's HOME (recorder patch 010).
+    // (20), and C names HOME, the options file's directory.
     // tty_raw_print() drops bytes beyond the 80-column terminal edge.
     assert.deepEqual(await wizkitRows('.nethackrc/kit', 2), {
         rows: ['Access to .nethackrc/kit denied (2).',

@@ -724,9 +724,9 @@ async function wizkit_raw_printf(state, message) {
 // environment variable is not part of a session's input, and the recorder
 // does not set it. access() resolves the name in the playground, C's working
 // directory; when it fails, C reports its errno and tries $HOME/<name>, and
-// reports any failure there other than ENOENT. The message names the
-// judge's HOME, which recorder patch 010 shows in place of the local
-// recorder's temporary one.
+// reports any failure there other than ENOENT. HOME is the directory of
+// the options file, which the recorder writes there and a segment names as
+// configfile_path (phase2/README.md).
 //
 // Answers the text C's stream reads, or null where C returns NULL. A
 // directory opens for reading and its first fgets() fails, so it reads as
@@ -747,8 +747,9 @@ async function fopen_wizkit_file(state) {
         return null;
     }
     await wizkit_raw_printf(state, `Access to ${name} denied (${target.errno}).`);
-    const { DEFAULT_CONFIGFILE, RECORDER_HOME } = await import('./cfgfiles.js');
-    const home = resolveRecorderHomePath(name, DEFAULT_CONFIGFILE);
+    const { get_configfile } = await import('./cfgfiles.js');
+    const rc = get_configfile(state);
+    const home = resolveRecorderHomePath(name, nh_basename(rc, true));
     if (home.kind === 'file') return state.homeConfigText ?? '';
     if (home.kind === 'directory') return '';
     if (home.kind !== 'absent') {
@@ -757,7 +758,7 @@ async function fopen_wizkit_file(state) {
     }
     if (home.errno !== ENOENT) {
         await wizkit_raw_printf(state, "Couldn't open default gw.wizkit file "
-            + `${RECORDER_HOME}/${name} (${home.errno}).`);
+            + `${rc.slice(0, rc.lastIndexOf('/'))}/${name} (${home.errno}).`);
     }
     return null;
 }
