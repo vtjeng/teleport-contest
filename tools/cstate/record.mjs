@@ -14,8 +14,12 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
 import { isDeepStrictEqual } from 'node:util';
 import { loadKitRecorder, withPrivateInstall } from '../synthetic/recorder.mjs';
+
+const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 
 const [oracleDir, outDir, ...files] = process.argv.slice(2);
 if (!files.length) {
@@ -26,7 +30,11 @@ const install = path.resolve(oracleDir, 'install/games/lib/nethackdir');
 fs.mkdirSync(outDir, { recursive: true });
 const { recordSegment, segmentTimezone } = await loadKitRecorder();
 
-const sessionName = (f) => path.basename(f).replace(/\.session\.json$/, '');
+// A recording's dump name: its path from the repository root with each
+// directory separator as `~`, since recordings in different directories
+// share file names (recordings/bigrm-1.lua/ and bigrm-2.lua/ both hold
+// wizloaddes-repeated-random-variants).
+const sessionName = (f) => path.relative(REPO, path.resolve(f)).replace(/\.session\.json$/, '').replaceAll(path.sep, '~');
 
 async function recordOne(file) {
     const name = sessionName(file);
