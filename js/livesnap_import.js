@@ -926,8 +926,12 @@ function restoreHistory(state, h) {
     cw.datlen.fill(0);
     cw.moves = new Array(rows).fill(null);
     cw.unsplit = new Array(rows).fill(false);
+    // FIELDS 12.2: with oldestAtNextWrite the next write slot holds
+    // messages[0], "followed by the ring's empty slots, then the remaining
+    // entries", which end just before it; a full ring has no empty slots.
+    const gap = h.oldestAtNextWrite ? rows - h.messages.length : 0;
     h.messages.forEach((m, n) => {
-        const i = (base + n) % rows;
+        const i = (base + n + (n > 0 ? gap : 0)) % rows;
         cw.data[i] = m.text;
         // topl.c remember_topl(): the allocation, padded to eight bytes.
         const bytes = utf8Text(m.text).length + 1;

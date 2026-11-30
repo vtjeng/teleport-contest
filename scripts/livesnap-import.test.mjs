@@ -652,3 +652,24 @@ test('a long message placed without update_topl() redraws unbroken on ^P', async
     await imported.session.close();
     assert.ok(rows(second.screen)[0].startsWith(text.slice(0, 79)), rows(second.screen)[0]);
 });
+
+test('a ring whose oldest entry is next to be overwritten lists every later entry on ^P', async () => {
+    // FIELDS 12.2: with oldestAtNextWrite the next write slot holds
+    // messages[0], "followed by the ring's empty slots, then the remaining
+    // entries" (upstream's level-change insurance checkpoint leaves this
+    // without a full ring). msg_window:reversed's ^P (topl.c
+    // tty_doprev_message()) walks back from the slot before the next write
+    // one, so it lists Three. and Two.; three messages are any short ring.
+    const config = { ...CONFIG, nethackrc: `${CONFIG.nethackrc}OPTIONS=msg_window:reversed\n` };
+    const { session } = await createSession(config);
+    await play(session, [' ', 's']);
+    const record = await session.exportLivesnap();
+    await session.close();
+    Object.assign(record.game.parts.global.history, { oldestAtNextWrite: true, messageRecallOffset: 0,
+        messages: ['One.', 'Two.', 'Three.'].map((text) => ({ text, move: null })) });
+    const imported = await importLivesnap(record, config);
+    const [shown] = await play(imported.session, ['\x10']);
+    await imported.session.close();
+    const text = rows(shown.screen).map((r) => r.trim());
+    assert.ok(text.includes('Three.') && text.includes('Two.'), text.join('\n'));
+});
