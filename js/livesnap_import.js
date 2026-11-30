@@ -1206,8 +1206,10 @@ function buildLevel(r, doc, current) {
     });
     const head_engr = linked(o.engravings.map((id) => {
         const g = e.engravings[id];
-        const actual = g.recoverableText ?? g.actualText;
-        const offset = actual.length - actual.replace(/^ +/u, '').length;
+        // FIELDS 9.2: the recoverable text ends with the visible one, and
+        // its extra prefix is what wipe_engr_at() skipped; without one,
+        // nothing was skipped, though the visible text may start with blanks.
+        const offset = (g.recoverableText ?? g.actualText).length - g.actualText.length;
         const eng = { engr_x: g.position[0], engr_y: g.position[1],
             engr_txt: [g.actualText, g.rememberedText, g.pristineText], engr_time: num(g.completionMove),
             engr_type: X.ENGRAVING_TYPES.indexOf(g.type),

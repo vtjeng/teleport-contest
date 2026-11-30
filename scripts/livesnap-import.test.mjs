@@ -259,3 +259,29 @@ test('an altar of each alignment imports with the altar mask C gives it', async 
         await imported.session.close();
     }
 });
+
+test('an engraving whose visible text starts with blanks comes back without a recoverable prefix', async () => {
+    // FIELDS 9.2: recoverableText, when present, ends with actualText; when
+    // omitted it is actualText. A dust engraving " ab" (a wipe can leave a
+    // leading blank) beside the hero, and one whose wipe skipped two blanks
+    // ("  cd", visible "cd"), must each be exported again as they were read.
+    const { session } = await createSession(CONFIG);
+    await play(session, [' ', 's']);
+    const record = await session.exportLivesnap();
+    await session.close();
+    const level = record.game.parts[record.game.manifest.currentLevel];
+    const [x, y] = record.game.parts.global.hero.position;
+    const engraving = (dx, actualText, recoverableText) => ({ id: `engraving:${x + dx}:${y}`, position: [x + dx, y],
+        type: 'dust', completionMove: '1', actualText, rememberedText: actualText, pristineText: 'abcd',
+        // In view of the hero, so revealed (display.c map_engraving()).
+        guardsObjects: false, wipeproof: false, read: false, revealed: true, extensions: {},
+        ...(recoverableText ? { recoverableText } : {}) });
+    const added = [engraving(1, ' ab'), engraving(2, 'cd', '  cd')];
+    for (const e of added) level.entities.engravings[e.id] = e;
+    level.ordering.engravings = [...added.map((e) => e.id), ...level.ordering.engravings];
+    const imported = await importLivesnap(record, CONFIG);
+    const again = await imported.session.exportLivesnap();
+    await imported.session.close();
+    const back = again.game.parts[again.game.manifest.currentLevel].entities.engravings;
+    for (const e of added) assert.deepEqual(back[e.id], e);
+});
