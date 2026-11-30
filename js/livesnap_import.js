@@ -921,7 +921,8 @@ function restoreContext(r, cc, moves) {
     // engrave.c engrave() clears the stylus only as it empties the text, so a
     // null stylus beside text still to engrave is the bare finger, &hands_obj
     // (the export writes it as null: it is no entity of the record).
-    assign(c.engraving, { text: e.text, nextc: e.nextCharacterIndex,
+    // nextc is the rest of text from nextCharacterIndex (js/engrave.js).
+    assign(c.engraving, { text: e.text, nextc: e.text?.slice(e.nextCharacterIndex ?? 0) ?? null,
         stylus: e.stylus ? r.ref(e.stylus) : e.text ? hands_obj : null,
         type: at(X.ENGRAVING_TYPE, e.type), pos: pt(e.position), actionct: e.actionCount });
     if (!e.text) c.engraving.nextc = null;
