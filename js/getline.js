@@ -27,7 +27,8 @@ import {
     extcmds_match,
 } from './cmd.js';
 import { docorner, flush_screen } from './display.js';
-import { panic } from './end.js';
+import { NH_abort, panic } from './end.js';
+import { recorderHost } from './recorder_host.js';
 import { game } from './gstate.js';
 import {
     bytesText,
@@ -202,7 +203,12 @@ async function hooked_tty_getlin(query, hook, state) {
     //    message window, and the port aborts at the next key instead, one
     //    screen later than macOS.
     // getline.c:53-55: more() runs unless WIN_STOP is set, and WIN_STOP is
-    // then cleared whether or not it ran.
+    // then cleared whether or not it ran. With js/recorder_host.js's abort
+    // set to 'linux', cw is NULL before the message window exists, and line
+    // 55's store faults: report.c panictrace_handler() catches the SIGSEGV,
+    // writes "Signal received." to stderr and calls NH_abort().
+    if (recorderHost.abort === 'linux' && messageWindowId(state) === WIN_ERR)
+        await NH_abort(state);
     const cw = messageWindow(state);
     if (display.toplin === TOPLINE_NEED_MORE && !(cw?.flags & WIN_STOP))
         await dismissPendingTtyMessage(state);

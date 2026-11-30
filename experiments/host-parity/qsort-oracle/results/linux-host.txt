@@ -1,0 +1,6 @@
+commit: dd4ea2a32257ffc2cce41db5e42f066ae7db9ead
+run: local, 2026-11-29
+ldd (Ubuntu GLIBC 2.39-0ubuntu8.12) 2.39
+Linux 6.18.58.1-microsoft-standard-WSL2 x86_64
+cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+v22.23.2
