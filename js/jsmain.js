@@ -87,6 +87,7 @@ import {
 } from './wintty.js';
 import { LL_NONE, NHW_MESSAGE, REST_CURRENT_LEVEL, Upolyd } from './const.js';
 import { dorestore } from './restore.js';
+import { save_currentstate } from './do.js';
 import {
     check_panic_save, chmod_savefile, delete_savefile, playgroundReadFile,
     playgroundWriteFile, restore_saved_game,
@@ -728,6 +729,9 @@ export class NethackGame {
                 // C ref: dorecover():931 program_state.restoring = 0 (before
                 // docrt). Set up display for the restored game.
                 g.program_state.restoring = 0;
+                // C ref: dorecover() save_currentstate(), "first checkpoint
+                // of the restored session" (restore.c:961-966).
+                save_currentstate(g);
 
                 // C ref: dorecover():933-940. Before docrt() erases the screen,
                 // a raw configuration message waits for the player to see it.
