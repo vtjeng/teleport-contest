@@ -224,3 +224,33 @@ test('a corpse\'s embedded monster is a floor remnant, not a deleted node (FIELD
     for (const m of remnants) assert.equal(m.placement, 'floor');
     assert.deepEqual(diffRecords(canonicalRecord(await reexport(record, config)), canonicalRecord(record)), []);
 });
+
+test('a punished hero\'s displayOrder says where the ball and chain lie (FIELDS 5.1)', async () => {
+    // sessions/holdout/seed4500-knight-coverage: the knight is punished
+    // from early on and drags the ball while sighted. displayOrder must be
+    // empty exactly when the two are not on one floor square. Before the
+    // fix it copied u.bc_order, which C refreshes only while blind, and the
+    // first 700 keys gave stale values at key 512 and later.
+    const segment = JSON.parse(readFileSync(new URL(
+        '../sessions/holdout/seed4500-knight-coverage.session.json', import.meta.url), 'utf8')).segments[0];
+    const { session } = await createSession(launchConfig(segment), { storage: memoryStorage() });
+    const counts = { same: 0, apart: 0 };
+    for (const key of recordedInputCodes(segment.moves).slice(0, 700)) {
+        const o = await session.step(key);
+        if (o.phase !== 'command') continue;
+        const record = await session.exportLivesnap();
+        const p = record.game.parts.global.hero.punishment;
+        if (!p.ball || !p.chain) continue;
+        const object = (ref) => {
+            const [part, path] = ref.$ref.split('#');
+            return record.game.parts[part || 'global'].entities.objects[path.split('/').pop()];
+        };
+        const [ball, chain] = [object(p.ball), object(p.chain)];
+        const same = ball.placement.kind === 'floor' && chain.placement.kind === 'floor'
+            && String(ball.position) === String(chain.position);
+        counts[same ? 'same' : 'apart']++;
+        assert.equal(p.displayOrder.length > 0, same);
+    }
+    await session.close();
+    assert.ok(counts.same > 0 && counts.apart > 0);
+});

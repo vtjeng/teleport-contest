@@ -86,6 +86,7 @@ import {
 } from './const.js';
 import { SADDLE, SPBOOK_CLASS, WAND_CLASS } from './objects.js';
 import { WORN_SLOTS } from './worn.js';
+import { bc_order } from './ball.js';
 import {
     S_altar, S_arrow_trap, S_digbeam, S_expl_tl, S_grave, S_ndoor, S_sw_tl, S_vbeam,
     S_vwall,
@@ -566,8 +567,12 @@ function heroRecord(w) {
         achievements.push({ achievement: key('achievement', Math.abs(a)),
             gender: rank ? (a < 0 ? 'female' : 'male') : null });
     }
-    // BCPOS_DIFFER 0, BCPOS_CHAIN 1 (chain on top), BCPOS_BALL 2 (ball on top).
-    const displayOrder = [[], ['ball', 'chain'], ['chain', 'ball']][u.bc_order] ?? [];
+    // FIELDS 5.1 PunishmentState: displayOrder is where the two lie now,
+    // which ball.c bc_order() computes (BCPOS_DIFFER 0, BCPOS_CHAIN 1: chain
+    // on top, BCPOS_BALL 2: ball on top). u.bc_order is not it: C refreshes
+    // that only while the hero is blind, and reads it only then.
+    const displayOrder = s.uball && s.uchain
+        ? [[], ['ball', 'chain'], ['chain', 'ball']][bc_order(s)] : [];
     const self = { kind: 'self', value: null };
     return {
         position: [u.ux, u.uy],
@@ -637,7 +642,7 @@ function heroRecord(w) {
             totalRidingTurns: int64(u.urideturns) },
         punishment: {
             ball: ent(s.uball), chain: ent(s.uchain), feltMask: u.bc_felt,
-            displayOrder: s.uball && s.uchain ? displayOrder : [],
+            displayOrder,
             ballUnderlyingGlyph: rememberedGlyph(u.bglyph),
             chainUnderlyingGlyph: rememberedGlyph(u.cglyph),
         },
