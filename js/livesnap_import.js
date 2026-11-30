@@ -45,10 +45,11 @@ import { init_mapseen, ledger_to_dlev, ledger_to_dnum, level_info } from './dung
 import { init_oclass_probs } from './o_init.js';
 import { adj_erinys } from './mon.js';
 import { set_uasmon } from './polyself.js';
+import { notice_mon_off, notice_mon_on } from './hack.js';
 import { reset_glyphmap } from './display_glyphmap.js';
 import { init_vision_globals, vision_reset, vision_recalc_async } from './vision.js';
 import {
-    bot, docrt, flush_screen, installLevel, map_glyphinfo, remembered_glyph_from_presentation, show_glyph_cell,
+    bot, docrt, flush_screen, installLevel, reglyph_darkroom, map_glyphinfo, remembered_glyph_from_presentation, show_glyph_cell,
 } from './display.js';
 import { cliparound } from './wintty.js';
 import { phase_of_the_moon, friday_13th, getnow } from './calendar.js';
@@ -56,6 +57,10 @@ import { set_savefile_name } from './files.js';
 import { rcfile_only_this_option } from './cfgfiles.js';
 import { LUA_VERSION } from './version.js';
 import { maybe_shuffle_customizations } from './glyphs.js';
+import { load_symset } from './symbols.js';
+import { add_menu_coloring_parsed } from './coloratt.js';
+import { parse_status_hl1 } from './options.js';
+import { PRIMARYSET, ROGUESET } from './const.js';
 import {
     FOUNTAIN, GRAVE, LFILE_EXISTS, LS_MONSTER, LS_OBJECT, NON_PM, OBJ_BURIED, OBJ_CONTAINED,
     OBJ_DELETED, OBJ_FLOOR, OBJ_FREE, OBJ_INVENT, OBJ_MIGRATING, OBJ_MINVENT, OBJ_ONBILL,
@@ -521,6 +526,8 @@ function monsterExtra(r, mon, x, away) {
 // GameplayFlags (FIELDS 4.6), over the flags the rc file gave.
 function restoreFlags(state, gf, player) {
     const f = state.flags;
+    // The rc file's rest_on_space, which the live command table was bound with.
+    const rcRestOnSpace = Boolean(f.rest_on_space);
     for (const [wire, path] of X.FLAG_BOOLEANS) {
         const invert = path.startsWith('!');
         const [group, name] = path.replace('!', '').split('.');
@@ -550,7 +557,7 @@ function restoreFlags(state, gf, player) {
     if (layout.startsWith('phone')) state.iflags.num_pad_mode |= 2;
     state.iflags.menuinvertmode = at(X.MENU_INVERT, gf.menuInvertBehavior, 1);
     state.iflags.prevmsg_window = flip(X.PREVMSG).get(gf.previousMessageDisplay);
-    restoreRules(state, gf);
+    restoreRules(state, gf, rcRestOnSpace);
     // PlayerIdentity (FIELDS 4.5): what role_init() and u_init read.
     f.initrole = ix('role', player.role);
     f.initrace = ix('race', player.race);
@@ -565,7 +572,7 @@ function restoreFlags(state, gf, player) {
 // over the ones the rc file gave: they are authoritative under the
 // continuous policy, so an exception, rule or binding changed in play comes
 // back. Each list is in head-first order (js/livesnap.js gameplayFlags()).
-function restoreRules(state, saved) {
+function restoreRules(state, saved, rcRestOnSpace) {
     // FIELDS 4.6: a reader compiles every pattern and rejects an invalid one.
     const rules = (list, fields) => list.reduceRight((next, rule) => {
         const regex = regex_init();
@@ -592,15 +599,15 @@ function restoreRules(state, saved) {
     // and the reset_commands() it runs then picks gc.Cmd.extcmd_char from
     // the bound table (recordings/cmd.c/extcmd-prompt-char-live-number-pad).
     // The rc file's special-key rows stay, since FIELDS records only commands.
-    // The table keeps the rc file's rest_on_space binding: C restores a saved
-    // rest_on_space without rebinding Space
-    // (recordings/restore.c/rest-on-space-bound-by-rc-saved-flag-off).
+    // A rest_on_space other than the rc file's was toggled in play, where
+    // options.c's opt_rest_on_space arm runs cmd.c update_rest_on_space()
+    // and rebinds Space, so the table is rebuilt with the record's.
     const keyText = (b) => `${b.key}\0${b.command}`;
     const model = state.commandBindings;
     const { num_pad: pad, num_pad_mode: mode } = state.iflags;
     const sameLayout = !model || (model.numPad === Boolean(pad) && model.swapYZ === (Boolean(mode & 1) && !pad)
         && model.pcHack === (Boolean(mode & 1) && Boolean(pad)) && model.phone === (Boolean(mode & 2) && Boolean(pad)));
-    if (sameLayout && changed_key_binds(state).map(([k, c]) => keyText({ key: key2txt(k), command: c })).join()
+    if (sameLayout && rcRestOnSpace === Boolean(state.flags.rest_on_space) && changed_key_binds(state).map(([k, c]) => keyText({ key: key2txt(k), command: c })).join()
         === saved.commandBindings.map(keyText).join()) return;
     const named = { '<space>': 32, '<esc>': 27, '<enter>': 10, '<del>': 127 };
     const binds = [...saved.commandBindings].reverse().map((b) => {
@@ -1525,6 +1532,20 @@ function restoreDisplayOptions(state, p) {
     const m = p.mapWindow;
     const d = p.displayOptions;
     const attr = flip(X.ATTRS);
+    // Menu colours and status highlights replace the rc file's, since the
+    // options menu adds and removes them. Adding a menu colour turns
+    // use_menu_color on, so the rules come before the record's flag.
+    state.gm.menu_colorings = null;
+    for (const rule of d.menuColorRules) {
+        const [color, attribute] = rule.colorSpec.split('&');
+        // FIELDS 14: a reader rejects an invalid pattern.
+        if (!add_menu_coloring_parsed(state, rule.pattern, X.MENU_COLORS.indexOf(color),
+            Number(attr.get(attribute) ?? 0))) throw new TypeError(`invalid pattern ${JSON.stringify(rule.pattern)}`);
+    }
+    // Each string through botl.c parse_status_hl1(), as an rc file's
+    // OPTIONS=hilite_status line is read.
+    i.status_hilites = [];
+    for (const rule of d.statusHighlightRules) parse_status_hl1({ iflags: i, liveConfigErrors: [] }, rule);
     Object.assign(i, { wc_hilite_pet: m.highlightPets, hilite_pile: m.highlightObjectPiles,
         getloc_usemenu: m.useLocationMenus, getpos_coords: flip(X.COORDS).get(m.coordinateDisplay) ?? 'n',
         getloc_filter: at(['none', 'view', 'area'], m.locationFilter), getloc_moveskip: m.skipSimilarTerrain,
@@ -1540,16 +1561,34 @@ function restoreDisplayOptions(state, p) {
         attr: Number(attr.get(d.menuHeadingAttribute) ?? 7) };
     // js/options.js parseNethackrc() makes status_conditions for every game.
     for (const c of X.CONDITIONS) i.status_conditions[lcase(c)] = d.statusConditions.includes(c);
+    // A symbol set chosen in play: the rc file's is installed already.
+    // options.c doset() then runs reglyph_darkroom() (opt_need_redraw),
+    // which gives S_darkroom the new set's S_room; the remembered glyphs it
+    // also rewrites are the record's again in redraw().
+    let changed = false;
+    for (const [set, name] of [[PRIMARYSET, d.primarySymbolSet], [ROGUESET, d.rogueSymbolSet]]) {
+        if ((state.gs.symset[set]?.name ?? null) === name) continue;
+        load_symset(name, set, state);
+        changed = true;
+    }
+    if (changed) reglyph_darkroom(state);
 }
 
 // Presentation (FIELDS 14): docrt(), then the glyphs the record says the
 // screen showed where they differ from map memory, the status lines and
 // the message window.
 async function redraw(state, p, glyphs) {
+    // FIELDS 0 and 14: the import shows the exporting game's screen and
+    // prints nothing. With spot_monsters or mention_map on, this vision
+    // recalculation would announce what the exporter's next one does
+    // (hack.c notice_all_mons(), display.c show_glyph()), so the redraw
+    // holds the block C's newgame() holds (allmain.c notice_mon_off()).
+    notice_mon_off(state);
     await cliparound(state.u.ux, state.u.uy, state);
     await vision_recalc_async(0);
     const felt = state.u.bc_felt;
     await docrt();
+    notice_mon_on(state);
     // For a blind hero, docrt() feels the squares around him, and
     // display.c feel_location() clears u.bc_felt's bit for a ball or chain
     // not on top there; the exporting game ran no such redraw.

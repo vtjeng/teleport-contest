@@ -1,0 +1,101 @@
+// Livesnap import of a game whose options were changed in play, through the
+// options menu (`m O`, the full menu): the import must give back the
+// exporting game's screen and play on as the original game does, and a
+// second export must equal the first (FIELDS.md section 0, "How reloads are
+// scored"). An import reads the record's own rc file first, so only a change
+// made in play can be lost; each test changes one option the record carries
+// (FIELDS 4.6 GameplayFlags, FIELDS 14 PresentationDocument).
+
+import assert from 'node:assert/strict';
+import test from 'node:test';
+
+import { createSession, importLivesnap } from '../phase2-adapter.mjs';
+import { canonicalPresentation, canonicalRecord, diffRecords } from './livesnap-schema.mjs';
+import { observationDifference } from './livesnap-roundtrip.mjs';
+
+// A Valkyrie with every choice set, so that no prompt comes before the
+// first command; seed 101 starts her in a room beside her little dog, with
+// a lance two squares south-west (any seed with a pet in view would do).
+const RC = 'OPTIONS=name:Tester,role:Valkyrie,race:human,gender:female,align:lawful,!autopickup,!tutorial\n';
+const config = (extra = '') => ({ seed: 101, datetime: '20260414173108', tzOffset: 0, nethackrc: RC + extra });
+
+// The full options menu at its n-th page: `m O`, then `>` per page.
+const page = (n) => ` mO${'>'.repeat(n - 1)}`;
+
+async function play(session, keys) {
+    const out = [];
+    for (const key of keys) out.push(await session.step(key));
+    return out;
+}
+
+// Plays `before`, exports, plays `after`; then imports the record and plays
+// `after` again. Returns the first difference, or null.
+async function roundTrip(launch, before, after) {
+    const { session } = await createSession(launch);
+    const shown = (await play(session, [...before])).at(-1);
+    assert.equal(shown.phase, 'command');
+    const record = await session.exportLivesnap();
+    const original = await play(session, [...after]);
+    await session.close();
+    const imported = await importLivesnap(JSON.parse(JSON.stringify(record)), launch);
+    try {
+        const screen = observationDifference({ ...imported.observation, rng: [], animationFrames: [] },
+            { ...shown, rng: [], animationFrames: [] });
+        if (screen) return `import: ${screen}`;
+        const again = await imported.session.exportLivesnap();
+        const diff = [...diffRecords(canonicalRecord(again), canonicalRecord(record)),
+            ...diffRecords(canonicalPresentation(again), canonicalPresentation(record), '$.presentation')];
+        if (diff.length) return `re-export: ${diff[0].path}`;
+        const resumed = await play(imported.session, [...after]);
+        for (const [i, o] of resumed.entries()) {
+            const d = observationDifference(o, original[i]);
+            if (d) return `key ${i + 1}: ${d}`;
+        }
+        return null;
+    } finally {
+        await imported.session.close();
+    }
+}
+
+// The walk south-west onto the lance and back, with a search: each step
+// recalculates vision with the dog in view.
+const WALK = 'bhhs,lls';
+
+test('a game that turned on spot_monsters or mention_map imports without a notice', async () => {
+    // Page 4, `n`: spot_monsters (a11y.mon_notices); page 3, `m`:
+    // mention_map (a11y.glyph_updates). The export comes before any move
+    // has noticed the dog, so the import's own redraw must not notice it.
+    for (const [n, letter] of [[4, 'n'], [3, 'm']])
+        assert.equal(await roundTrip(config(), `${page(n)}${letter}\r`, WALK), null, `page ${n} ${letter}`);
+});
+
+test('rest_on_space changed in play rebinds the space key after an import', async () => {
+    // Page 4, `c`: rest_on_space. Turned on in play, Space then waits a
+    // turn; turned off in play over the rc file's, Space is no command.
+    assert.equal(await roundTrip(config(), `${page(4)}c\r`, '  s  '), null, 'turned on');
+    assert.equal(await roundTrip(config('OPTIONS=rest_on_space\n'), `${page(4)}c\r`, '  s  '), null, 'turned off');
+});
+
+test('a symbol set chosen in play is the imported game\'s', async () => {
+    // Page 7, `e`: symset, then `h`, DECgraphics, from the set menu; and
+    // over an rc file's DECgraphics, `a`, the default symbols. The walk and
+    // pickup leave lit floor out of sight, drawn as dark room (S_darkroom),
+    // which takes the new set's S_room symbol.
+    assert.equal(await roundTrip(config(), `${page(7)}e\rh`, 'bhh,\r'), null, 'DECgraphics chosen');
+    assert.equal(await roundTrip(config('OPTIONS=symset:DECgraphics\n'), `${page(7)}e\ra`, WALK), null,
+        'default chosen over the rc file\'s');
+});
+
+test('a menu colour added in play colours the imported game\'s menus', async () => {
+    // Page 7, `l`: menu colors; `a` adds the pattern "lance", `b` red, `a`
+    // no attribute, and `x` leaves. Adding a rule turns menucolors on. The
+    // inventory (`i`) then shows the lance in red.
+    assert.equal(await roundTrip(config(), `${page(7)}l\ralance\rbax`, `${WALK}i\x1b`), null);
+});
+
+test('a status highlight added in play colours the imported game\'s status line', async () => {
+    // Page 6, `e`: hilite_status, the rule "gold/always/red"; then page 7,
+    // `b`: statushilites 5, which turns highlighting on. The gold field
+    // `$:0` is red from then on.
+    assert.equal(await roundTrip(config(), `${page(6)}e\rgold/always/red\r${page(7)}b\r5\r`, WALK), null);
+});

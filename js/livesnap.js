@@ -45,6 +45,7 @@ import {
 } from './dungeon.js';
 import { dungeon_at } from './dungeon_table.js';
 import { menuOverlay } from './tty_menu.js';
+import { status_hilite_linestr_done, status_hilite_linestr_gather } from './display.js';
 import { isaac64_init } from './isaac64.js';
 import { messageWindow } from './tty_message.js';
 import { game } from './gstate.js';
@@ -2416,11 +2417,10 @@ export function presentationDocument(w) {
             skipSimilarTerrain: Boolean(i.getloc_moveskip),
             petHighlightAttribute: ATTRS[i.wc2_petattr] ?? 'inverse',
         },
-        // Symbol, custom-glyph, status-highlight and menu-color overrides are
-        // left at their defaults: FIELDS 0 drops parts.presentation from the
-        // compared record, and an import reads them again from the record's
-        // own rc file (SYMBOLS, MENUCOLOR, HILITE_STATUS), so only a change
-        // made in play is lost.
+        // Symbol and custom-glyph overrides are left at their defaults: the
+        // options menu cannot change them, and an import reads them again
+        // from the record's own rc file (SYMBOLS). Status highlights and
+        // menu colours, which the menu can add and remove, are written.
         displayOptions: {
             useColor: Boolean(i.wc_color), useInverse: Boolean(i.wc_inverse),
             customColors: Boolean(i.customcolors), customSymbols: Boolean(i.customsymbols),
@@ -2438,6 +2438,8 @@ export function presentationDocument(w) {
             menuOverlay: menuOverlay(state),
             useMenuColor: Boolean(i.use_menu_color),
             topScoresWindow: Boolean(i.toptenwin),
+            statusHighlightRules: statusHighlightRules(state),
+            menuColorRules: menuColorRules(state),
         },
         drawnGlyphs: drawn,
         // The status line's time (status_vals[BL_TIME], state._statusTimeShown)
@@ -2446,6 +2448,29 @@ export function presentationDocument(w) {
             && Number(state._statusTimeShown) !== state.moves ? int64(state._statusTimeShown) : null,
         extensions: {},
     };
+}
+
+// FIELDS 14 statusHighlightRules: botl.c status_hilite_linestr_gather()'s
+// rule strings, which are in the order FIELDS names (fields in status-field
+// order, each field's rules in add order, then the condition rules grouped
+// by colour and attributes), as the options menu lists them.
+// The list is a scratch one that C frees after each use, as done() does.
+function statusHighlightRules(state) {
+    status_hilite_linestr_gather(state);
+    const rules = state.gb.status_hilite_str.map((row) => row.str);
+    status_hilite_linestr_done(state);
+    return rules;
+}
+
+// FIELDS 14 menuColorRules, in declaration order: coloratt.c
+// add_menu_coloring_parsed() prepends each rule to gm.menu_colorings.
+function menuColorRules(state) {
+    const rules = [];
+    for (let rule = state.gm?.menu_colorings; rule; rule = rule.next) {
+        rules.push({ pattern: rule.origstr,
+            colorSpec: MENU_COLORS[rule.color] + (rule.attr ? `&${ATTRS[rule.attr]}` : '') });
+    }
+    return rules.reverse();
 }
 
 // ── Global part (FIELDS 4.1) ──
