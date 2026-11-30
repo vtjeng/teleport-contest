@@ -236,10 +236,15 @@ export async function raceTermination(body) {
     return outcome;
 }
 
-// C ref: rnd.c rn2() (94-107). The recorder is a released build
-// (patchlevel.h:33), so a non-positive x reaches RND(x) with no impossible():
-// a negative x draws (mkroom.c morguemon()'s rn2(level_difficulty()) on a
-// dungeon -1 level), and zero, which divides by zero in C, answers 0 here.
+// C ref: rnd.c rn2() (94-107), as the 5.0.0 release built it: a non-positive
+// x reaches RND(x) with no impossible(), so a negative x draws, and zero,
+// which divides by zero in C, answers 0 here. f08b2abe is a work-in-progress
+// build (patchlevel.h:35), whose rn2(), rnl(), rnd() and d() instead report a
+// bad argument and return without a draw (rnd.c:97-101, 116-121, 157-161,
+// 179-184). Only a C bug passes one; the one recorded case is morguemon()'s
+// rn2(level_difficulty()) on a dungeon -1 level, which C reports as program
+// disorder (recordings/mkroom.c/mkundead-cursed-bell-dungeon-minus-one).
+// scripts/c-diagnostic-markers.test.mjs lists these reports as known gaps.
 function rn2From(context, x, log) {
     if (x === 0) return 0;
     const val = coreDraw(context, x);

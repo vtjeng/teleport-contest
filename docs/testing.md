@@ -150,8 +150,9 @@ The other pin files hold no deliberate gap. `NOT_GAP_LISTS` in
   lists in `scripts/column-zero-guard.test.mjs` record that each listed
   function tests a drawn column as C does, and claim nothing about other
   behaviour; the pin-file rule does not find them.
-- C diagnostics that test a resource or state the port does not have, or
-  that cannot fire in C either: `scripts/c-diagnostic-markers.test.mjs`.
+- C diagnostics that test a resource or state the port does not have, that
+  cannot fire in C either, or that only a C bug fires:
+  `scripts/c-diagnostic-markers.test.mjs`.
 - Sites a source scan cannot read: `scripts/check-fixed-datetime.test.mjs`,
   `scripts/check-namespace-members.test.mjs`,
   `scripts/missile-callee-defaults.test.mjs` and

@@ -5665,8 +5665,10 @@ function safe_oname(obj) {
 }
 
 // C ref: mon.c make_corpse() (563-941). Creates a monster corpse, a special
-// object, or nothing if that species leaves no corpse. The release build
-// excludes the development-only PM roster; dragons, unicorns and long worms
+// object, or nothing if that species leaves no corpse. The work-in-progress
+// f08b2abe build lists every remaining species by name (mon.c:735-888)
+// instead of `default:`; the list names all 382 PM_ values, so the port's
+// default arm is equivalent. Dragons, unicorns and long worms
 // create their special drops before jumping to `default_1`, while the undead
 // and golem cases break out of the switch with their own objects.
 async function make_corpse(mtmp, corpseflags, state, env) {

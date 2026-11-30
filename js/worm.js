@@ -586,8 +586,9 @@ export async function sanity_check_worm(worm, state = game) {
 }
 
 // C ref: worm.c wormno_sanity_check() (680-703). Its whole body is under
-// #ifdef EXTRA_SANITY_CHECKS, which config.h:634-638 defines only when
-// NH_DEVEL_STATUS is not NH_STATUS_RELEASED; patchlevel.h:33 sets RELEASED,
-// so the recorder compiles an empty function.
+// #ifdef EXTRA_SANITY_CHECKS, which config.h:636-638 defines because
+// patchlevel.h:35 sets NH_STATUS_WIP. It reports only a corrupt
+// wheads[0]/wtails[0], which the port has no counterpart for, so it stays
+// empty; scripts/c-diagnostic-markers.test.mjs lists the report.
 export function wormno_sanity_check(_state = game) {
 }

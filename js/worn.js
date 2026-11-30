@@ -1591,7 +1591,10 @@ export const _wornInternals = Object.freeze({
 // name an inventory object with that slot's owornmask bit and no other slot
 // bit, and no other inventory object may claim the slot. The embedded-scales
 // and two-weapon checks are under #ifdef EXTRA_SANITY_CHECKS, which the
-// released recorder build leaves undefined (config.h:634-638). `env` passes
+// work-in-progress f08b2abe build defines (config.h:636-638); the
+// embedded-scales check is folded into the slot loop below, and the
+// two-weapon report, of state a correct game keeps consistent, is left out
+// (scripts/c-diagnostic-markers.test.mjs). `env` passes
 // impossible()'s message operations through, which a test can replace.
 export async function check_wornmask_slots(state = game, env = {}) {
     /* we'll skip ball and chain here--they warrant separate sanity check */
