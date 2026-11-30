@@ -853,8 +853,11 @@ export function set_mimic_sym(monster, normalized) {
                 PM_WIZARD - PM_ARCHEOLOGIST + 1,
                 PM_ARCHEOLOGIST,
             );
+        // C writes `!can_be_hatched(mndx)`, which is true only for species
+        // 0: can_be_hatched() returns NON_PM (-1), not 0, for an egg that
+        // cannot hatch, so such an egg keeps its species.
         } else if ((appearance === EGG
-                    && can_be_hatched(species, normalized) === NON_PM)
+                    && !can_be_hatched(species, normalized))
                    || (appearance === TIN && noCorpse)) {
             species = NON_PM;
         }
