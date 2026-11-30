@@ -1441,11 +1441,15 @@ const SPEEDS = ['normal', 'slowed', 'fast']; // mspeed 0, MSLOW 1, MFAST 2
 // placement (FIELDS 6.1) from the chain and mstate: C's limbo is
 // MON_LIMBO | MON_MIGRATING; a monster on gm.mydogs travels with the hero;
 // one dead on its level's list (DEADMONSTER, mhp < 1) awaits dmonsfree().
-function monsterPlacement(w, mon) {
+// An object's embedded remnant (OMONST) is no such node (FIELDS 6.1:
+// "Embedded remnants inside objects are nested records"): save_mtraits()
+// zeroes a dead monster's hit points and clears MON_DETACH, so its state
+// word, and thus its placement, is `floor`.
+function monsterPlacement(w, mon, remnant) {
     if (hasBits(mon.mstate, 0x08)) return 'limbo';
     if (hasBits(mon.mstate, 0x04)) return 'migrating';
     if (chain(w.state.gm?.mydogs, 'nmon').includes(mon)) return 'following';
-    if (mon.mhp < 1) return 'deleted';
+    if (mon.mhp < 1 && !remnant) return 'deleted';
     if (hasBits(mon.mstate, 0x02)) return 'detached';
     return 'floor';
 }
@@ -1483,8 +1487,8 @@ export function monsterAppearance(w, mon) {
 
 // `part` is the part whose chains hold the monster; an embedded remnant
 // (OMONST) takes its object's part.
-export function monsterRecord(w, mon, part = ownerOf(w, mon)) {
-    const placement = monsterPlacement(w, mon);
+export function monsterRecord(w, mon, part = ownerOf(w, mon), remnant = false) {
+    const placement = monsterPlacement(w, mon, remnant);
     const migrating = placement === 'migrating' || placement === 'limbo';
     // A level the hero left keeps pet times relative to the move it was left
     // (js/save.js shift_level_edog_times()); the wire holds absolute moves.
@@ -1828,7 +1832,7 @@ export function objectRecord(w, obj) {
             givenName: oextra.oname || null, // ONAME
             // OMONST: the remembered monster of a corpse, statue or figurine,
             // a nested record in this object's part.
-            attachedMonster: oextra.omonst ? monsterRecord(w, oextra.omonst, ownerOf(w, obj)) : null,
+            attachedMonster: oextra.omonst ? monsterRecord(w, oextra.omonst, ownerOf(w, obj), true) : null,
             // OMID: a glob's billing weight, otherwise a ghost's m_id.
             associatedIdentity: !obj.globby && oextra.omid ? `monster:${oextra.omid}` : null,
             billingWeight: obj.globby && oextra.omid ? oextra.omid : null,

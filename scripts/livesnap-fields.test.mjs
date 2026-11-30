@@ -202,3 +202,25 @@ test('a skeleton key\'s lock attempt is a picking method named by its object key
     assert.deepEqual(lock.method, { kind: 'picking', tool: 'skeleton key' });
     assert.deepEqual(diffRecords(canonicalRecord(await reexport(record, config)), canonicalRecord(record)), []);
 });
+
+test('a corpse\'s embedded monster is a floor remnant, not a deleted node (FIELDS 6.1)', async () => {
+    // sessions/seed0006-wizard-water-demon: by its 80th key a kobold zombie
+    // lies dead as a corpse that carries the monster (mkobj.c save_mtraits()
+    // zeroes its hit points and clears MON_DETACH). Before the fix its
+    // remnant was written `deleted`, which the reader turned back into
+    // MON_DETACH.
+    const segment = JSON.parse(readFileSync(new URL(
+        '../sessions/seed0006-wizard-water-demon.session.json', import.meta.url), 'utf8')).segments[0];
+    const config = launchConfig(segment);
+    const { session } = await createSession(config, { storage: memoryStorage() });
+    let o;
+    for (const key of recordedInputCodes(segment.moves).slice(0, 80)) o = await session.step(key);
+    assert.equal(o.phase, 'command');
+    const record = await session.exportLivesnap();
+    await session.close();
+    const remnants = Object.values(record.game.parts['level:1'].entities.objects)
+        .map((obj) => obj.extra?.attachedMonster).filter(Boolean);
+    assert.ok(remnants.length > 0);
+    for (const m of remnants) assert.equal(m.placement, 'floor');
+    assert.deepEqual(diffRecords(canonicalRecord(await reexport(record, config)), canonicalRecord(record)), []);
+});
