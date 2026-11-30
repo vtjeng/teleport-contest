@@ -141,7 +141,11 @@ export function jsSections(game) {
         u: s.u,
         flags: s.flags,
         iflags: s.iflags,
-        context: s.context,
+        // The port keeps context.engraving.nextc as the rest of text from
+        // C's nextc (js/engrave.js); the oracle writes C's index.
+        context: { ...s.context, engraving: { ...s.context.engraving,
+            nextc: s.context.engraving?.nextc == null ? null
+                : s.context.engraving.text.length - s.context.engraving.nextc.length } },
         youmonst: s.youmonst,
         monsters,
         objects,
