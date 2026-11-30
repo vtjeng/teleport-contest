@@ -88,6 +88,7 @@ import {
 } from './dungeon.js';
 import { dungeon_at } from './dungeon_table.js';
 import { menuOverlay } from './tty_menu.js';
+import { updateToplLines } from './topl.js';
 import { status_hilite_linestr_done, status_hilite_linestr_gather } from './display.js';
 import { isaac64_init } from './isaac64.js';
 import { messageWindow } from './tty_message.js';
@@ -916,10 +917,16 @@ function historyState(w) {
     const cw = messageWindow(s);
     const rows = cw?.data?.length ?? 0;
     const messages = [];
+    // topl.c update_topl() puts a newline in gt.toplines where it wraps a
+    // long line, and remember_topl() keeps it; the port keeps the text
+    // unwrapped, with cw.unsplit marking lines written directly (no
+    // newline), so the text is written as C holds it.
+    const cols = s.nhDisplay?.cols ?? 80;
+    const asC = (text, unsplit) => (unsplit ? text : updateToplLines(text, cols).join('\n'));
     for (let i = 0, idx = cw?.maxrow ?? 0; i < rows; ++i, idx = (idx + 1) % rows) {
-        if (cw.data[idx]) messages.push({ text: cw.data[idx], move: moveOf(cw.moves?.[idx]) });
+        if (cw.data[idx]) messages.push({ text: asC(cw.data[idx], cw.unsplit?.[idx]), move: moveOf(cw.moves?.[idx]) });
     }
-    const pending = s._ttyToplines;
+    const pending = s._ttyToplines && asC(s._ttyToplines, s._ttyToplines === s._ttyUnsplitToplines);
     const wishes = s.wish_history ?? [];
     const idx = s.wish_history_idx ?? 0;
     return {

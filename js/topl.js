@@ -179,7 +179,7 @@ export function addtoplRows(text, columns) {
 
 // C ref: topl.c update_topl() 284-297.  The lines it splits gt.toplines
 // into, each newline taking the place of a space.
-function updateToplLines(message, columns) {
+export function updateToplLines(message, columns) {
     const logicalLines = [];
     let remaining = String(message);
     while (remaining.length >= columns) {

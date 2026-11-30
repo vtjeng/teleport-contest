@@ -1023,9 +1023,12 @@ function restoreHistory(state, h) {
     // messages[0], "followed by the ring's empty slots, then the remaining
     // entries", which end just before it; a full ring has no empty slots.
     const gap = h.oldestAtNextWrite ? rows - h.messages.length : 0;
+    // A wrapped line's newlines replaced spaces (js/livesnap.js
+    // historyState()); the port keeps the text unwrapped.
+    const unwrap = (m) => (m.move == null ? m.text : m.text.replaceAll('\n', ' '));
     h.messages.forEach((m, n) => {
         const i = (base + n + (n > 0 ? gap : 0)) % rows;
-        cw.data[i] = m.text;
+        cw.data[i] = unwrap(m);
         // topl.c remember_topl(): the allocation, padded to eight bytes.
         const bytes = utf8Text(m.text).length + 1;
         cw.datlen[i] = bytes + (8 - (bytes & 7));
@@ -1043,7 +1046,7 @@ function restoreHistory(state, h) {
     cw.maxcol = (cw.maxrow - h.messageRecallOffset + rows) % rows;
     // gt.toplines as topl.c update_topl() left it (FIELDS 12.2).
     const pm = h.pendingMessage;
-    setToplinesViaUpdateTopl(pm?.text ?? '', state, !pm ? state._ttyToplinesMove : pm.move == null ? null : num(pm.move));
+    setToplinesViaUpdateTopl(pm ? pm.text.replaceAll('\n', ' ') : '', state, !pm ? state._ttyToplinesMove : pm.move == null ? null : num(pm.move));
     state._ttyPreviousMessage = h.repeatSuppressionMessage;
     state.iflags.last_msg = at(X.MESSAGE_KIND, h.lastMessageKind);
     state.gl.last_hider = idNumber(h.lastHidingMonster);
