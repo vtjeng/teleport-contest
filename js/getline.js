@@ -12,6 +12,7 @@ import {
     BUFSZ,
     COLNO,
     OVERRIDE_MSGTYPE,
+    PLNMSG_UNKNOWN,
     SUPPRESS_HISTORY,
     WIN_ERR,
     WIN_STOP,
@@ -241,6 +242,9 @@ async function hooked_tty_getlin(query, hook, state) {
             // addtopl() leaves ttyDisplay->toplin at TOPLINE_NEED_MORE.
             display.toplin = TOPLINE_NEED_MORE;
             state._ttyPreviousMessage = `${query} `;
+            // pline.c:280-281: vpline() clears iflags.last_msg after every
+            // message it shows, this prompt included.
+            state.iflags.last_msg = PLNMSG_UNKNOWN;
         }
 
         for (;;) {
