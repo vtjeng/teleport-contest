@@ -4752,9 +4752,9 @@
   {
    "path": "rooms.subrooms[].sbrooms[]",
    "kinds": {
-    "js-undefined": 1445210
+    "js-undefined": 1445498
    },
-   "boundaries": 9344,
+   "boundaries": 9356,
    "sessions": 223,
    "first": {
     "session": "recordings~Val-goal.lua~val-goal-direct-dwarf-independent",
@@ -4868,36 +4868,6 @@
    ]
   },
   {
-   "path": "objects.spe",
-   "kinds": {
-    "value": 295
-   },
-   "boundaries": 295,
-   "sessions": 20,
-   "first": {
-    "session": "recordings~cmd.c~bind-after-param-live",
-    "segment": 0,
-    "step": 0
-   },
-   "example": {
-    "at": "objects[2].spe",
-    "c": "1",
-    "js": "0"
-   },
-   "someSessions": [
-    "recordings~cmd.c~bind-after-param-live",
-    "recordings~do_wear.c~takeoff-reset-welded-commands",
-    "recordings~dog.c~tower-keepdogs-healer",
-    "recordings~dog.c~tower-keepdogs-middle-control",
-    "recordings~engrave.c~wet-towel-wipes-dust-c80-n-slot-cfirst",
-    "recordings~insight.c~ustatusline-zap-probing-self-independent-b75",
-    "recordings~mkroom.c~leprehall-debug-level-teleport-c176",
-    "recordings~music.c~improvised-notes-stale-byte-portal-depth",
-    "recordings~options.c~boulder-live-cancel",
-    "recordings~options.c~doset-simple-color-off"
-   ]
-  },
-  {
    "path": "rooms.rooms[].orig_rtype",
    "kinds": {
     "js-undefined": 753
@@ -4925,29 +4895,6 @@
     "recordings~getpos.c~wizloadlua-travel-scan-wall-angle",
     "recordings~mklev.c~wizmakemap-water-stairs-on-air",
     "recordings~mkmap.c~wizloadlua-join-map-stale-irregular-room"
-   ]
-  },
-  {
-   "path": "objects.rknown",
-   "kinds": {
-    "value": 860
-   },
-   "boundaries": 140,
-   "sessions": 3,
-   "first": {
-    "session": "recordings~hack.c~drawbridge-up-ice-span-61207",
-    "segment": 0,
-    "step": 5
-   },
-   "example": {
-    "at": "objects[898].rknown",
-    "c": "0",
-    "js": "true"
-   },
-   "someSessions": [
-    "recordings~hack.c~drawbridge-up-ice-span-61207",
-    "recordings~mon.c~mm-aggression-tower-no-boundary",
-    "recordings~synthetic~coverage-directed-traps-shops-g18-00995"
    ]
   },
   {
@@ -5097,27 +5044,6 @@
    ]
   },
   {
-   "path": "engr[].engr_txt[]",
-   "kinds": {
-    "value": 60
-   },
-   "boundaries": 60,
-   "sessions": 1,
-   "first": {
-    "session": "recordings~synthetic~item-knowledge-h3-00090",
-    "segment": 0,
-    "step": 533
-   },
-   "example": {
-    "at": "engr[0].engr_txt[1]",
-    "c": "\" ncy say ?nat the |et|?ck ?ods gener?? y welcome your s?crifi?es.\"",
-    "js": "\"ncy say ?nat the |et|?ck ?ods gener?? y welcome your s?crifi?es.\""
-   },
-   "someSessions": [
-    "recordings~synthetic~item-knowledge-h3-00090"
-   ]
-  },
-  {
    "path": "context.engraving.nextc",
    "kinds": {
     "value": 28
@@ -5158,74 +5084,6 @@
    },
    "someSessions": [
     "recordings~synthetic~coverage-directed-early-g00550"
-   ]
-  },
-  {
-   "path": "monsters.mextra.mcorpsenm",
-   "kinds": {
-    "value": 15
-   },
-   "boundaries": 15,
-   "sessions": 2,
-   "first": {
-    "session": "recordings~pray.c~offer-worn-amulet-astral-high-altar",
-    "segment": 0,
-    "step": 1
-   },
-   "example": {
-    "at": "monsters[23].mextra.mcorpsenm",
-    "c": "59",
-    "js": "-1"
-   },
-   "someSessions": [
-    "recordings~pray.c~offer-worn-amulet-astral-high-altar",
-    "recordings~synthetic~coverage-directed-late-game-g20-00524"
-   ]
-  },
-  {
-   "path": "rooms.nsubroom",
-   "kinds": {
-    "value": 12
-   },
-   "boundaries": 12,
-   "sessions": 3,
-   "first": {
-    "session": "recordings~bones.c~bones-artifact-recorded-on-restore",
-    "segment": 1,
-    "step": 6
-   },
-   "example": {
-    "at": "rooms.nsubroom",
-    "c": "1",
-    "js": "0"
-   },
-   "someSessions": [
-    "recordings~bones.c~bones-artifact-recorded-on-restore",
-    "recordings~bones.c~bones-destinations-relative-to-level",
-    "recordings~bones.c~bones-file-named-by-special-level"
-   ]
-  },
-  {
-   "path": "rooms.subrooms[]",
-   "kinds": {
-    "js-missing": 12
-   },
-   "boundaries": 12,
-   "sessions": 3,
-   "first": {
-    "session": "recordings~bones.c~bones-artifact-recorded-on-restore",
-    "segment": 1,
-    "step": 6
-   },
-   "example": {
-    "at": "rooms.subrooms[0]",
-    "c": "{\"lx\":39,\"hx\":41,\"ly\":10,\"hy\":12,\"rtype\":9,\"orig_rtype\":9,\"rlit\":1,\"needfill\":1,\"needjoining\":1,\"doorct\":1,\"fdoor\":0,\"nsubrooms\":0,\"irregular\":0,\"roomnoidx\":41,...",
-    "js": "undefined"
-   },
-   "someSessions": [
-    "recordings~bones.c~bones-artifact-recorded-on-restore",
-    "recordings~bones.c~bones-destinations-relative-to-level",
-    "recordings~bones.c~bones-file-named-by-special-level"
    ]
   },
   {
@@ -5294,48 +5152,6 @@
    ]
   },
   {
-   "path": "monsters.mextra.eshk.debit",
-   "kinds": {
-    "value": 5
-   },
-   "boundaries": 5,
-   "sessions": 1,
-   "first": {
-    "session": "recordings~shk.c~boh-explosion-scatters-gold-in-shop",
-    "segment": 0,
-    "step": 139
-   },
-   "example": {
-    "at": "monsters[171].mextra.eshk.debit",
-    "c": "26",
-    "js": "0"
-   },
-   "someSessions": [
-    "recordings~shk.c~boh-explosion-scatters-gold-in-shop"
-   ]
-  },
-  {
-   "path": "monsters.mextra.eshk.loan",
-   "kinds": {
-    "value": 5
-   },
-   "boundaries": 5,
-   "sessions": 1,
-   "first": {
-    "session": "recordings~shk.c~boh-explosion-scatters-gold-in-shop",
-    "segment": 0,
-    "step": 139
-   },
-   "example": {
-    "at": "monsters[171].mextra.eshk.loan",
-    "c": "26",
-    "js": "0"
-   },
-   "someSessions": [
-    "recordings~shk.c~boh-explosion-scatters-gold-in-shop"
-   ]
-  },
-  {
    "path": "dungeon.level_info",
    "kinds": {
     "js-undefined": 2
@@ -5378,5 +5194,5 @@
    ]
   }
  ],
- "note": "all 5,235 recordings under recordings/ at 7a5fb17a (cloud job cstate-final-2): the port against the C oracle at every command boundary while the port still plays the recording"
+ "note": "all 5,235 recordings under recordings/ at 498b651d (cloud job cstate-fixes-1): the port against the C oracle at every command boundary while the port still plays the recording"
 }
