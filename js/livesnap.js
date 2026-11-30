@@ -761,7 +761,9 @@ function commandContext(w) {
         warningTarget: { objectTraits: traits(c.warntype.obj),
             polymorphedTraits: traits(c.warntype.polyd),
             species: species(c.warntype.speciesidx) },
-        polearm: { lastTarget: w.monsterRef(c.polearm.hitmon) },
+        // A target on a level the hero left is known by its m_id alone
+        // (save.c savemonchn()), and taken again when that level comes back.
+        polearm: { lastTarget: w.monsterRef(c.polearm.hitmon ?? leftTarget(w, c.polearm.m_id)) },
         splitObjects: { parent: historicalId('object', c.objsplit.parent_oid),
             child: historicalId('object', c.objsplit.child_oid) },
         tribute: { enabled: Boolean(c.tribute.enabled), bookStocked: Boolean(c.tribute.bookstock),
@@ -1328,6 +1330,12 @@ const alignment = (value) => key('alignment', value);
 
 // The part that owns an entity: its claimed part, or the part being written.
 const ownerOf = (w, entity) => w.owner.get(entity) ?? w.part;
+
+// The polearm target left on another level, by its m_id; none on this one.
+function leftTarget(w, mid) {
+    const mon = mid ? index(w).byMid.get(mid) : null;
+    return mon && w.owner.get(mon) !== w.currentLevel.id ? mon : null;
+}
 
 // Lookups built once per export, kept on the writer (never on game state):
 // monsters by m_id, the shopkeeper whose bill names an o_id, and the timer

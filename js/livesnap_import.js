@@ -825,7 +825,12 @@ function restoreContext(r, cc, moves) {
     const w = cc.warningTarget;
     Object.assign(c.warntype, { obj: traitMask(w.objectTraits), polyd: traitMask(w.polymorphedTraits),
         speciesidx: unspecies(w.species) });
-    c.polearm.hitmon = r.ref(cc.polearm.lastTarget);
+    // A target on another level is held by m_id until restore.c
+    // restmonchn() finds it there again (FIELDS 12.1 polearm).
+    const target = r.ref(cc.polearm.lastTarget);
+    const away = target && r.owner.get(target) !== r.current;
+    c.polearm.hitmon = away ? null : target;
+    c.polearm.m_id = away ? target.m_id : 0;
     c.objsplit.parent_oid = historical(cc.splitObjects.parent);
     c.objsplit.child_oid = historical(cc.splitObjects.child);
     assign(c.tribute, { enabled: cc.tribute.enabled, bookstock: cc.tribute.bookStocked,
@@ -1421,6 +1426,7 @@ export async function import_livesnap(record, state = game) {
     // then entities and the rest of the global part.
     restoreDungeon(state, global.dungeon, { current: (lid) => lid === currentId });
     const r = new Reader(state, parts);
+    r.current = currentId;
     const levels = new Map(Object.entries(parts).filter(([, p]) => p.format === 'nethack-livesnap-level-1')
         .map(([id, p]) => [id, id === currentId ? 0 : num(p.lastActiveMove)]));
     for (const [id, part] of Object.entries(parts)) {
