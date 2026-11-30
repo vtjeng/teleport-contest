@@ -41,14 +41,16 @@ import { messageWindow } from './tty_message.js';
 import { setToplinesViaUpdateTopl } from './topl.js';
 import { dungeon_at } from './dungeon_table.js';
 import { lcase, utf8Text } from './hacklib.js';
-import { init_mapseen, ledger_to_dlev, ledger_to_dnum, level_info } from './dungeon.js';
+import { init_mapseen, lastseentyp_grid, ledger_to_dlev, ledger_to_dnum, level_info } from './dungeon.js';
 import { init_oclass_probs } from './o_init.js';
 import { adj_erinys } from './mon.js';
 import { set_uasmon } from './polyself.js';
+import { roles } from './roles.js';
+import { notice_mon_off, notice_mon_on } from './hack.js';
 import { reset_glyphmap } from './display_glyphmap.js';
 import { init_vision_globals, vision_reset, vision_recalc_async } from './vision.js';
 import {
-    bot, docrt, flush_screen, installLevel, map_glyphinfo, remembered_glyph_from_presentation, show_glyph_cell,
+    bot, docrt, flush_screen, installLevel, reglyph_darkroom, timebot_now, map_glyphinfo, remembered_glyph_from_presentation, show_glyph_cell,
 } from './display.js';
 import { cliparound } from './wintty.js';
 import { phase_of_the_moon, friday_13th, getnow } from './calendar.js';
@@ -56,6 +58,10 @@ import { set_savefile_name } from './files.js';
 import { rcfile_only_this_option } from './cfgfiles.js';
 import { LUA_VERSION } from './version.js';
 import { maybe_shuffle_customizations } from './glyphs.js';
+import { assign_graphics, load_symset } from './symbols.js';
+import { add_menu_coloring_parsed, match_str2attr, match_str2clr } from './coloratt.js';
+import { parse_status_hl1 } from './options.js';
+import { ALTAR, Is_rogue_level, PRIMARYSET, ROGUESET } from './const.js';
 import {
     FOUNTAIN, GRAVE, LFILE_EXISTS, LS_MONSTER, LS_OBJECT, NON_PM, OBJ_BURIED, OBJ_CONTAINED,
     OBJ_DELETED, OBJ_FLOOR, OBJ_FREE, OBJ_INVENT, OBJ_MIGRATING, OBJ_MINVENT, OBJ_ONBILL,
@@ -63,7 +69,8 @@ import {
     VISITED,
     I_SPECIAL, MV_KNOWS_EGG, NHCORE_ENTER_TUTORIAL, NHCORE_LEAVE_TUTORIAL, NUM_NHCORE_CALLS, G_GENOD, G_EXTINCT, MAX_TYPE, SHOPBASE,
 } from './const.js';
-import { GEM_CLASS, SPBOOK_CLASS, WAND_CLASS } from './objects.js';
+import { GEM_CLASS, GLOB_OF_BLACK_PUDDING, GLOB_OF_GRAY_OOZE, SPBOOK_CLASS, WAND_CLASS } from './objects.js';
+import { PM_GRAY_OOZE } from './monsters.js';
 import { S_cloud, S_poisoncloud } from './symbols.js';
 import { regex_compile, regex_init } from './posixregex.js';
 import { changed_key_binds, key2txt } from './cmd.js';
@@ -227,9 +234,14 @@ function terrainBits(cell) {
 function terrainCellBits(cell) {
     if (!TERRAIN) {
         TERRAIN = new Map();
+        // The smallest flags giving a state win. An altar's AM_MASK is one of
+        // 0, 1, 2 and 4 (Align2amask()); 3, which Amask2align() also reads as
+        // lawful, would otherwise beat 4.
         for (let typ = KEYS.terrain.length - 1; typ >= 0; typ--) {
-            for (let flags = 31; flags >= 0; flags--)
+            for (let flags = 31; flags >= 0; flags--) {
+                if (typ === ALTAR && (flags & 7) === 3) continue;
                 TERRAIN.set(JSON.stringify(sortKeys(X.terrainFlagState(typ, flags))), [typ, flags]);
+            }
         }
     }
     const probe = X.terrainFlagState(ix('terrain', cell.terrain), 0);
@@ -351,8 +363,10 @@ function fillObject(r, obj, rec, levels) {
 function typeFields(r, obj, rec) {
     const shape = r.state.objects[obj.otyp]?.mod?.like ?? obj.otyp;
     const gender = () => at(X.CORPSE_GENDERS, rec.gender);
-    // mkobj.c mksobj() starts every object at NON_PM and a gem at 0.
+    // mkobj.c mksobj() starts every object at NON_PM, a gem at 0 and a
+    // glob at its type's species (mksobj_init()), which no field carries.
     obj.corpsenm = obj.oclass === GEM_CLASS ? 0 : NON_PM;
+    if (shape >= GLOB_OF_GRAY_OOZE && shape <= GLOB_OF_BLACK_PUDDING) obj.corpsenm = PM_GRAY_OOZE + shape - GLOB_OF_GRAY_OOZE;
     switch (OBJECT_STATE[shape]) {
     case 'enchantment': obj.spe = rec.enchantment; break;
     case 'charges': obj.spe = rec.charges; break;
@@ -412,7 +426,10 @@ function fillMonster(r, mon, rec, levels) {
     for (const [wire, bit] of X.TRANSIT_BITS) if (rec.transitState[wire]) mstate |= bit;
     if (rec.placement === 'limbo') mstate |= 0x08 | 0x04;
     if (rec.placement === 'migrating') mstate |= 0x04;
-    if (rec.placement === 'detached') mstate |= 0x02;
+    // mon.c m_detach() sets MON_DETACH on every monster it takes off the
+    // map, a dead one (`deleted`) included, but mondead() parks a vault
+    // guard whose corridor is not yet clear (vault.c grddead()) without it.
+    if (rec.placement === 'detached' || (rec.placement === 'deleted' && !mon.isgd)) mstate |= 0x02;
     mon.mstate = rec.unmodeledState?.mstate ?? mstate;
     if (rec.speciesLeftovers) mon.migflags |= 8192;
     appearanceFields(mon, rec.appearance);
@@ -521,6 +538,8 @@ function monsterExtra(r, mon, x, away) {
 // GameplayFlags (FIELDS 4.6), over the flags the rc file gave.
 function restoreFlags(state, gf, player) {
     const f = state.flags;
+    // The rc file's rest_on_space, which the live command table was bound with.
+    const rcRestOnSpace = Boolean(f.rest_on_space);
     for (const [wire, path] of X.FLAG_BOOLEANS) {
         const invert = path.startsWith('!');
         const [group, name] = path.replace('!', '').split('.');
@@ -550,7 +569,7 @@ function restoreFlags(state, gf, player) {
     if (layout.startsWith('phone')) state.iflags.num_pad_mode |= 2;
     state.iflags.menuinvertmode = at(X.MENU_INVERT, gf.menuInvertBehavior, 1);
     state.iflags.prevmsg_window = flip(X.PREVMSG).get(gf.previousMessageDisplay);
-    restoreRules(state, gf);
+    restoreRules(state, gf, rcRestOnSpace);
     // PlayerIdentity (FIELDS 4.5): what role_init() and u_init read.
     f.initrole = ix('role', player.role);
     f.initrace = ix('race', player.race);
@@ -565,7 +584,7 @@ function restoreFlags(state, gf, player) {
 // over the ones the rc file gave: they are authoritative under the
 // continuous policy, so an exception, rule or binding changed in play comes
 // back. Each list is in head-first order (js/livesnap.js gameplayFlags()).
-function restoreRules(state, saved) {
+function restoreRules(state, saved, rcRestOnSpace) {
     // FIELDS 4.6: a reader compiles every pattern and rejects an invalid one.
     const rules = (list, fields) => list.reduceRight((next, rule) => {
         const regex = regex_init();
@@ -592,15 +611,15 @@ function restoreRules(state, saved) {
     // and the reset_commands() it runs then picks gc.Cmd.extcmd_char from
     // the bound table (recordings/cmd.c/extcmd-prompt-char-live-number-pad).
     // The rc file's special-key rows stay, since FIELDS records only commands.
-    // The table keeps the rc file's rest_on_space binding: C restores a saved
-    // rest_on_space without rebinding Space
-    // (recordings/restore.c/rest-on-space-bound-by-rc-saved-flag-off).
+    // A rest_on_space other than the rc file's was toggled in play, where
+    // options.c's opt_rest_on_space arm runs cmd.c update_rest_on_space()
+    // and rebinds Space, so the table is rebuilt with the record's.
     const keyText = (b) => `${b.key}\0${b.command}`;
     const model = state.commandBindings;
     const { num_pad: pad, num_pad_mode: mode } = state.iflags;
     const sameLayout = !model || (model.numPad === Boolean(pad) && model.swapYZ === (Boolean(mode & 1) && !pad)
         && model.pcHack === (Boolean(mode & 1) && Boolean(pad)) && model.phone === (Boolean(mode & 2) && Boolean(pad)));
-    if (sameLayout && changed_key_binds(state).map(([k, c]) => keyText({ key: key2txt(k), command: c })).join()
+    if (sameLayout && rcRestOnSpace === Boolean(state.flags.rest_on_space) && changed_key_binds(state).map(([k, c]) => keyText({ key: key2txt(k), command: c })).join()
         === saved.commandBindings.map(keyText).join()) return;
     const named = { '<space>': 32, '<esc>': 27, '<enter>': 10, '<del>': 127 };
     const binds = [...saved.commandBindings].reverse().map((b) => {
@@ -755,6 +774,15 @@ function assign(target, values) {
 }
 
 // CommandContextState (FIELDS 12.1): svc.context and the statics it names.
+// FIELDS 12.1: a context ref into a level the hero left is held by its id
+// with a null pointer, as save.c saveobjchn() and savemonchn() leave it,
+// until restore.c finds the entity there again: [pointer, id].
+function held(r, ref, key) {
+    const entity = r.ref(ref);
+    const part = entity && r.owner.get(entity);
+    return part && part !== r.current && part !== 'global' ? [null, entity[key]] : [entity, 0];
+}
+
 function restoreContext(r, cc, moves) {
     const s = r.state;
     const c = s.context;
@@ -784,16 +812,17 @@ function restoreContext(r, cc, moves) {
             picktyp: tool || (lock.method.force === 'blade' ? 1 : 0), magic_key: lock.magicKey,
             door: lock.door ? s.level?.at?.(...lock.door) ?? pt(lock.door) : null, box: r.ref(lock.box) };
     }
-    c.tin.tin = r.ref(cc.tin.object);
+    [c.tin.tin, c.tin.o_id] = held(r, cc.tin.object, 'o_id');
     c.tin.usedtime = cc.tin.usedTurns;
     c.tin.reqtime = cc.tin.requiredTurns;
-    c.spbook.book = r.ref(cc.spellbook.object);
+    [c.spbook.book, c.spbook.o_id] = held(r, cc.spellbook.object, 'o_id');
     c.spbook.delay = cc.spellbook.remainingDelay;
     const tk = cc.takeoff;
     assign(c.takeoff, { mask: num(tk.remainingMask), what: num(tk.currentMask),
         delay: tk.remainingDelay, cancelled_don: tk.cancelledPuttingOn, disrobing: tk.verb });
     const m = cc.meal;
-    assign(c.victual, { piece: r.ref(m.object), usedtime: m.usedTurns, reqtime: m.requiredTurns,
+    [c.victual.piece, c.victual.o_id] = held(r, m.object, 'o_id');
+    assign(c.victual, { usedtime: m.usedTurns, reqtime: m.requiredTurns,
         nmod: m.nutritionPerTurnCode, canchoke: m.couldChoke, fullwarn: m.fullWarningGiven,
         eating: m.eating, doreset: m.resetAtTurnEnd });
     const e = cc.engraving;
@@ -806,7 +835,7 @@ function restoreContext(r, cc, moves) {
     const w = cc.warningTarget;
     Object.assign(c.warntype, { obj: traitMask(w.objectTraits), polyd: traitMask(w.polymorphedTraits),
         speciesidx: unspecies(w.species) });
-    c.polearm.hitmon = r.ref(cc.polearm.lastTarget);
+    [c.polearm.hitmon, c.polearm.m_id] = held(r, cc.polearm.lastTarget, 'm_id');
     c.objsplit.parent_oid = historical(cc.splitObjects.parent);
     c.objsplit.child_oid = historical(cc.splitObjects.child);
     assign(c.tribute, { enabled: cc.tribute.enabled, bookstock: cc.tribute.bookStocked,
@@ -1194,8 +1223,10 @@ function buildLevel(r, doc, current) {
     });
     const head_engr = linked(o.engravings.map((id) => {
         const g = e.engravings[id];
-        const actual = g.recoverableText ?? g.actualText;
-        const offset = actual.length - actual.replace(/^ +/u, '').length;
+        // FIELDS 9.2: the recoverable text ends with the visible one, and
+        // its extra prefix is what wipe_engr_at() skipped; without one,
+        // nothing was skipped, though the visible text may start with blanks.
+        const offset = (g.recoverableText ?? g.actualText).length - g.actualText.length;
         const eng = { engr_x: g.position[0], engr_y: g.position[1],
             engr_txt: [g.actualText, g.rememberedText, g.pristineText], engr_time: num(g.completionMove),
             engr_type: X.ENGRAVING_TYPES.indexOf(g.type),
@@ -1383,6 +1414,16 @@ export async function import_livesnap(record, state = game) {
     if (ids(identity) !== ids(mod?.modules ?? []))
         throw new TypeError('the record\'s module identities differ from the configured modules\'');
     await newgame_pre_mklev(state);
+    // Its role_init() and u_init_misc() start a new game's pantheon,
+    // beginner flag and gender over the record's (FIELDS 4.5, 4.6).
+    Object.assign(state.flags, { pantheon: ix('pantheon', global.gameplayFlags.selectedPantheon),
+        beginner: global.gameplayFlags.beginner, female: global.player.gender === 'female' });
+    // role_init() gives a role with no gods of its own (the Priest) those
+    // of the pantheon, which it picked at random.
+    if (!roles[state.flags.initrole].lgod) {
+        const { lgod, ngod, cgod } = roles[state.flags.pantheon];
+        Object.assign(state.urole, { lgod, ngod, cgod });
+    }
     if (mod) restore_extension_state(state, mod.moduleState);
     buildIndex(state);
     state.svp.pl_fruit = global.player.fruitName;
@@ -1390,6 +1431,7 @@ export async function import_livesnap(record, state = game) {
     // then entities and the rest of the global part.
     restoreDungeon(state, global.dungeon, { current: (lid) => lid === currentId });
     const r = new Reader(state, parts);
+    r.current = currentId;
     const levels = new Map(Object.entries(parts).filter(([, p]) => p.format === 'nethack-livesnap-level-1')
         .map(([id, p]) => [id, id === currentId ? 0 : num(p.lastActiveMove)]));
     for (const [id, part] of Object.entries(parts)) {
@@ -1455,6 +1497,10 @@ export async function import_livesnap(record, state = game) {
         state._savedLevels[idNumber(lid)] = snap;
     }
     installCurrent(state, snaps.get(currentId));
+    // FIELDS 6.1: the cleanup counter is the number of `deleted` nodes,
+    // the dead monsters mon.c dmonsfree() will unlink (not a vault guard).
+    state.iflags.purge_monsters = 0;
+    for (let m = state.level.monlist; m; m = m.nmon) if (m.mhp < 1 && !m.isgd) state.iflags.purge_monsters++;
     // Step 5: derivations.json, in order.
     if (parts.presentation) restoreDisplayOptions(state, parts.presentation);
     deriveState(state);
@@ -1502,6 +1548,10 @@ function deriveState(state) {
     } finally {
         state.program_state.restoring = restoring;
     }
+    // restore.c dorecover(): the symbol set in use is not saved, and the
+    // rc file's selects the primary one, so a game on the Rogue level takes
+    // its symbols, as goto_level() does on arrival.
+    if (Is_rogue_level(state.u.uz, state)) assign_graphics(ROGUESET, state);
     reset_glyphmap(state);
     // allmain.c moveloop_preamble() and dorecover(): the state every command
     // boundary has.
@@ -1525,6 +1575,23 @@ function restoreDisplayOptions(state, p) {
     const m = p.mapWindow;
     const d = p.displayOptions;
     const attr = flip(X.ATTRS);
+    // Menu colours and status highlights replace the rc file's, since the
+    // options menu adds and removes them. Adding a menu colour turns
+    // use_menu_color on, so the rules come before the record's flag.
+    state.gm.menu_colorings = null;
+    for (const rule of d.menuColorRules) {
+        // Read as coloratt.c add_menu_coloring() reads a MENUCOLOR line.
+        const [color, attribute] = rule.colorSpec.split('&');
+        const c = match_str2clr(color, true);
+        const a = attribute === undefined ? 0 : match_str2attr(attribute);
+        // FIELDS 14: a reader rejects an invalid pattern.
+        if (c === null || a === null || !add_menu_coloring_parsed(state, rule.pattern, c, a))
+            throw new TypeError(`invalid menu colour ${JSON.stringify(rule)}`);
+    }
+    // Each string through botl.c parse_status_hl1(), as an rc file's
+    // OPTIONS=hilite_status line is read.
+    i.status_hilites = [];
+    for (const rule of d.statusHighlightRules) parse_status_hl1({ iflags: i, liveConfigErrors: [] }, rule);
     Object.assign(i, { wc_hilite_pet: m.highlightPets, hilite_pile: m.highlightObjectPiles,
         getloc_usemenu: m.useLocationMenus, getpos_coords: flip(X.COORDS).get(m.coordinateDisplay) ?? 'n',
         getloc_filter: at(['none', 'view', 'area'], m.locationFilter), getloc_moveskip: m.skipSimilarTerrain,
@@ -1540,16 +1607,43 @@ function restoreDisplayOptions(state, p) {
         attr: Number(attr.get(d.menuHeadingAttribute) ?? 7) };
     // js/options.js parseNethackrc() makes status_conditions for every game.
     for (const c of X.CONDITIONS) i.status_conditions[lcase(c)] = d.statusConditions.includes(c);
+    // A symbol set chosen in play: the rc file's is installed already.
+    // options.c doset() then runs reglyph_darkroom() (opt_need_redraw),
+    // which gives S_darkroom the new set's S_room; the remembered glyphs it
+    // also rewrites are the record's again in redraw().
+    let changed = false;
+    for (const [set, name] of [[PRIMARYSET, d.primarySymbolSet], [ROGUESET, d.rogueSymbolSet]]) {
+        if ((state.gs.symset[set]?.name ?? null) === name) continue;
+        load_symset(name, set, state);
+        changed = true;
+    }
+    if (changed) reglyph_darkroom(state);
 }
 
 // Presentation (FIELDS 14): docrt(), then the glyphs the record says the
 // screen showed where they differ from map memory, the status lines and
 // the message window.
 async function redraw(state, p, glyphs) {
+    // FIELDS 0 and 14: the import shows the exporting game's screen and
+    // prints nothing. With spot_monsters or mention_map on, this vision
+    // recalculation would announce what the exporter's next one does
+    // (hack.c notice_all_mons(), display.c show_glyph()), so the redraw
+    // holds the block C's newgame() holds (allmain.c notice_mon_off()).
+    notice_mon_off(state);
+    // The vision recalculations newsym() the squares in sight, which
+    // updates the hero's memory of them (lastseentyp, waslit, seenv) where
+    // the terrain changed out of sight of a redraw (a vault guard's
+    // corridor); the record holds the exporter's memory, put back below.
+    const seen = lastseentyp_grid(state).map((col) => [...col]);
+    const memory = state.level.locations.map((col) => col.map((loc) => [loc.waslit, loc.seenv]));
     await cliparound(state.u.ux, state.u.uy, state);
     await vision_recalc_async(0);
     const felt = state.u.bc_felt;
     await docrt();
+    notice_mon_on(state);
+    const grid = lastseentyp_grid(state);
+    seen.forEach((col, x) => { grid[x] = col; });
+    state.level.locations.forEach((col, x) => col.forEach((loc, y) => { [loc.waslit, loc.seenv] = memory[x][y]; }));
     // For a blind hero, docrt() feels the squares around him, and
     // display.c feel_location() clears u.bc_felt's bit for a ball or chain
     // not on top there; the exporting game ran no such redraw.
@@ -1587,5 +1681,13 @@ async function redraw(state, p, glyphs) {
         display.toplin = TOPLINE_EMPTY;
         display.topMessage = state._ttyToplines;
     }
-    if (p?.statusTimeShown) state._statusTimeShown = num(p.statusTimeShown);
+    // FIELDS 14 "Status time shown": what timebot() does with moves at that
+    // turn; moves stays. bot() above stored the current turn, which the
+    // shown one differs from, so the field is drawn.
+    if (p?.statusTimeShown) {
+        const moves = state.moves;
+        state.moves = num(p.statusTimeShown);
+        timebot_now();
+        state.moves = moves;
+    }
 }

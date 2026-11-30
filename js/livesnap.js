@@ -45,6 +45,7 @@ import {
 } from './dungeon.js';
 import { dungeon_at } from './dungeon_table.js';
 import { menuOverlay } from './tty_menu.js';
+import { status_hilite_linestr_done, status_hilite_linestr_gather } from './display.js';
 import { isaac64_init } from './isaac64.js';
 import { messageWindow } from './tty_message.js';
 import { game } from './gstate.js';
@@ -743,13 +744,13 @@ function commandContext(w) {
             warned: Boolean(c.digging.warned), quiet: Boolean(c.digging.quiet),
         },
         lockAttempt: lockAttempt(w),
-        tin: { object: w.objectRef(c.tin.tin), usedTurns: c.tin.usedtime,
+        tin: { object: w.objectRef(c.tin.tin ?? leftBehind(w, 'o_id', c.tin.o_id)), usedTurns: c.tin.usedtime,
             requiredTurns: c.tin.reqtime },
-        spellbook: { object: w.objectRef(c.spbook.book), remainingDelay: c.spbook.delay },
+        spellbook: { object: w.objectRef(c.spbook.book ?? leftBehind(w, 'o_id', c.spbook.o_id)), remainingDelay: c.spbook.delay },
         takeoff: { remainingMask: int64(c.takeoff.mask), currentMask: int64(c.takeoff.what),
             remainingDelay: c.takeoff.delay, cancelledPuttingOn: Boolean(c.takeoff.cancelled_don),
             verb: c.takeoff.disrobing ?? '' },
-        meal: { object: w.objectRef(v.piece), usedTurns: v.usedtime, requiredTurns: v.reqtime,
+        meal: { object: w.objectRef(v.piece ?? leftBehind(w, 'o_id', v.o_id)), usedTurns: v.usedtime, requiredTurns: v.reqtime,
             nutritionPerTurnCode: v.nmod, couldChoke: Boolean(v.canchoke),
             fullWarningGiven: Boolean(v.fullwarn), eating: Boolean(v.eating),
             resetAtTurnEnd: Boolean(v.doreset) },
@@ -760,7 +761,8 @@ function commandContext(w) {
         warningTarget: { objectTraits: traits(c.warntype.obj),
             polymorphedTraits: traits(c.warntype.polyd),
             species: species(c.warntype.speciesidx) },
-        polearm: { lastTarget: w.monsterRef(c.polearm.hitmon) },
+        // A target on a level the hero left is known by its m_id alone.
+        polearm: { lastTarget: w.monsterRef(c.polearm.hitmon ?? leftBehind(w, 'm_id', c.polearm.m_id)) },
         splitObjects: { parent: historicalId('object', c.objsplit.parent_oid),
             child: historicalId('object', c.objsplit.child_oid) },
         tribute: { enabled: Boolean(c.tribute.enabled), bookStocked: Boolean(c.tribute.bookstock),
@@ -1327,6 +1329,17 @@ const alignment = (value) => key('alignment', value);
 
 // The part that owns an entity: its claimed part, or the part being written.
 const ownerOf = (w, entity) => w.owner.get(entity) ?? w.part;
+
+// save.c saveobjchn() and savemonchn() keep a context pointer to an entity
+// on a level the hero leaves by its id alone (victual, tin and spbook by
+// o_id, polearm by m_id), and restore.c points it back when that level is
+// read again: the entity with that id on such a level, or null.
+function leftBehind(w, key, id) {
+    if (!id) return null;
+    for (const [entity, part] of w.owner)
+        if (entity[key] === id && part !== w.currentLevel.id && part !== 'global') return entity;
+    return null;
+}
 
 // Lookups built once per export, kept on the writer (never on game state):
 // monsters by m_id, the shopkeeper whose bill names an o_id, and the timer
@@ -2416,11 +2429,10 @@ export function presentationDocument(w) {
             skipSimilarTerrain: Boolean(i.getloc_moveskip),
             petHighlightAttribute: ATTRS[i.wc2_petattr] ?? 'inverse',
         },
-        // Symbol, custom-glyph, status-highlight and menu-color overrides are
-        // left at their defaults: FIELDS 0 drops parts.presentation from the
-        // compared record, and an import reads them again from the record's
-        // own rc file (SYMBOLS, MENUCOLOR, HILITE_STATUS), so only a change
-        // made in play is lost.
+        // Symbol and custom-glyph overrides are left at their defaults: the
+        // options menu cannot change them, and an import reads them again
+        // from the record's own rc file (SYMBOLS). Status highlights and
+        // menu colours, which the menu can add and remove, are written.
         displayOptions: {
             useColor: Boolean(i.wc_color), useInverse: Boolean(i.wc_inverse),
             customColors: Boolean(i.customcolors), customSymbols: Boolean(i.customsymbols),
@@ -2438,6 +2450,8 @@ export function presentationDocument(w) {
             menuOverlay: menuOverlay(state),
             useMenuColor: Boolean(i.use_menu_color),
             topScoresWindow: Boolean(i.toptenwin),
+            statusHighlightRules: statusHighlightRules(state),
+            menuColorRules: menuColorRules(state),
         },
         drawnGlyphs: drawn,
         // The status line's time (status_vals[BL_TIME], state._statusTimeShown)
@@ -2446,6 +2460,29 @@ export function presentationDocument(w) {
             && Number(state._statusTimeShown) !== state.moves ? int64(state._statusTimeShown) : null,
         extensions: {},
     };
+}
+
+// FIELDS 14 statusHighlightRules: botl.c status_hilite_linestr_gather()'s
+// rule strings, which are in the order FIELDS names (fields in status-field
+// order, each field's rules in add order, then the condition rules grouped
+// by colour and attributes), as the options menu lists them.
+// The list is a scratch one that C frees after each use, as done() does.
+function statusHighlightRules(state) {
+    status_hilite_linestr_gather(state);
+    const rules = state.gb.status_hilite_str.map((row) => row.str);
+    status_hilite_linestr_done(state);
+    return rules;
+}
+
+// FIELDS 14 menuColorRules, in declaration order: coloratt.c
+// add_menu_coloring_parsed() prepends each rule to gm.menu_colorings.
+function menuColorRules(state) {
+    const rules = [];
+    for (let rule = state.gm?.menu_colorings; rule; rule = rule.next) {
+        rules.push({ pattern: rule.origstr,
+            colorSpec: MENU_COLORS[rule.color] + (rule.attr ? `&${ATTRS[rule.attr]}` : '') });
+    }
+    return rules.reverse();
 }
 
 // ── Global part (FIELDS 4.1) ──
