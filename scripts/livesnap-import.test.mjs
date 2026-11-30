@@ -404,3 +404,23 @@ test('an imported Priest keeps the gods of the record\'s pantheon', async () => 
     await imported.session.close();
     assert.equal(game.urole.lgod, '_Amaterasu Omikami');
 });
+
+test('a game on the Rogue level imports with the Rogue level\'s symbols', async () => {
+    // restore.c dorecover() and do.c goto_level() switch to the Rogue
+    // symbol set (assign_graphics(ROGUESET)) on that level; the rc file's
+    // set is the primary one. CONFIG's wizard level-teleports (^V) there,
+    // and the import must show the exporting game's screen.
+    const { session } = await createSession(CONFIG);
+    await play(session, [' ']);
+    const { dlevel } = game.rogue_level;
+    // The Enter after the arrival's --More-- ("You materialize on a
+    // different level!") returns to the command loop.
+    const shown = (await play(session, [...`\x16${dlevel}\r\r`])).at(-1);
+    assert.equal(shown.phase, 'command');
+    const record = await session.exportLivesnap();
+    await session.close();
+    const imported = await importLivesnap(record, CONFIG);
+    await imported.session.close();
+    assert.equal(observationDifference({ ...imported.observation, rng: [], animationFrames: [] },
+        { ...shown, rng: [], animationFrames: [] }), null);
+});

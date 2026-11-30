@@ -58,10 +58,10 @@ import { set_savefile_name } from './files.js';
 import { rcfile_only_this_option } from './cfgfiles.js';
 import { LUA_VERSION } from './version.js';
 import { maybe_shuffle_customizations } from './glyphs.js';
-import { load_symset } from './symbols.js';
+import { assign_graphics, load_symset } from './symbols.js';
 import { add_menu_coloring_parsed, match_str2attr, match_str2clr } from './coloratt.js';
 import { parse_status_hl1 } from './options.js';
-import { ALTAR, PRIMARYSET, ROGUESET } from './const.js';
+import { ALTAR, Is_rogue_level, PRIMARYSET, ROGUESET } from './const.js';
 import {
     FOUNTAIN, GRAVE, LFILE_EXISTS, LS_MONSTER, LS_OBJECT, NON_PM, OBJ_BURIED, OBJ_CONTAINED,
     OBJ_DELETED, OBJ_FLOOR, OBJ_FREE, OBJ_INVENT, OBJ_MIGRATING, OBJ_MINVENT, OBJ_ONBILL,
@@ -1537,6 +1537,10 @@ function deriveState(state) {
     } finally {
         state.program_state.restoring = restoring;
     }
+    // restore.c dorecover(): the symbol set in use is not saved, and the
+    // rc file's selects the primary one, so a game on the Rogue level takes
+    // its symbols, as goto_level() does on arrival.
+    if (Is_rogue_level(state.u.uz, state)) assign_graphics(ROGUESET, state);
     reset_glyphmap(state);
     // allmain.c moveloop_preamble() and dorecover(): the state every command
     // boundary has.
