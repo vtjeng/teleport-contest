@@ -273,6 +273,11 @@ export function rest_rooms(state = game) {
         level.rooms[i].resident = null;
     }
     level.rooms[level.nroom] = { hx: -1 }; /* restore ending flags */
+    // restore.c getlev():1185-1192, right after rest_rooms(): gd.doorindex
+    // is not saved but derived from the last room, so doors added after that
+    // room's (a vault's, a niche's) drop out of doors[] in use.
+    const last = level.rooms[level.nroom - 1];
+    level.doorindex = level.nroom ? last.fdoor + last.doorct : 0;
     // The ending flag goes into a zero slot. A second save keeps only the
     // innermost subroom, so this slot can be one the map still names.
     state.subrooms[state.nsubroom] = { ...zero_room(), hx: -1 };

@@ -1415,6 +1415,10 @@ async function restoreBonesLevel(bonesData, state) {
     restobjchn_ghostly(level.objlist, false, ghost, state);
 
     installLevel(level, state);
+    // restore.c getlev():1185-1192 derives gd.doorindex from the last room
+    // (fdoor + doorct) instead of reading it.
+    const lastRoom = mapseen_room(level.nroom - 1, state);
+    level.doorindex = level.nroom ? lastRoom.fdoor + lastRoom.doorct : 0;
     // getlev() reads the bones file's svl.lastseentyp[][].
     state.lastseentyp = copy_lastseentyp_grid(bonesData.lastseentyp);
     await find_lev_obj(state);
