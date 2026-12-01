@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "comment": "livesnap-rare-state terrain-loot: Archeologist seed 597827762.",
+  "segments": [
+    {
+      "seed": 597827762,
+      "datetime": "20260615120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/livesnap-rare-state-terrain-loot-002/.nethackrc",
+      "nethackrc": "OPTIONS=name:Probe,role:Archeologist,race:dwarf,gender:male,align:lawful\nOPTIONS=playmode:debug,!tutorial,!autopickup,pettype:none,!legacy,!splash_screen\n",
+      "moves": "\u001bh\u0017sink\rh\u0004l\u0004l\u0004l\u0004l\u0004l\u0004l\u0004l\u0004l\u0004l\u0004l\u0004l\r\r\rn\u0004l\r\r\rn\u0004l\r\u0004l\r\r\rn\u0004l\u0004l\u0004l\u0004l\r\u0004l\r\r\rn\u0004l\u0004lk\r\r\rn\u0017throne\r#sit\r#sit\r\r\u001b\r\r\rn#sit\r\r\r#sit\r\r\u001b#sit\r\r\u001b\r\r\rn#sit\r\r\r\r\rn#sit\r\r\u001b\r\r\rn#sit\r\r\u001b\r#sit\r\r\r\r\rn#sit\r\r\r#sit\r\r\r\r\rn#sit\r\r\u001b\r#sit\r\r\u001b\r\r\rn#sit\r\r\u001b#sit\r\r\r#sit\r\r\r\r\rn#sit\r\r\u001b\r#sit\r\r\u001b\r\r\rn#sit\r#sit\r\r\r#sit\r\r\u001b\r\r\rnj\r\u0017tree\ru\r\r\rn\u0004b\r\r\rn\u0004b\r\u0004b\r\u0004b\r\u0004b\r\u0004b\r\u0004b\r\u0004b\r\u0004b\r\u0004b\r\u0004b\r\u0004b\r\u0004b\r\u0004b\r\u0004b\r\u0004b\r\u0004b\r\u0004b\r\u0004b\r\u0004b\r\u0004b\r\u0004b\r\u0004b\r\u0004b\rsss"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "comment": "livesnap-rare-state terrain-loot: Samurai seed 918337894.",
+  "segments": [
+    {
+      "seed": 918337894,
+      "datetime": "20260615120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/livesnap-rare-state-terrain-loot-032/.nethackrc",
+      "nethackrc": "OPTIONS=name:Probe,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=playmode:debug,!tutorial,!autopickup,pettype:none,!legacy,!splash_screen\n",
+      "moves": "\u001bh\u0017tree\rh\u0004l\u0004l\u0017blessed potion of full healing\rqf\u0004l\u0004l\u0017blessed potion of full healing\rqg\u0004l\r\u0004l\r\u0004l\u0017blessed potion of full healing\rqh\u0004l\r\u0004l\u0017blessed potion of full healing\rqi\r\r\u0004l\r\u0004l\r\u0004l\r\u0004l\r\u0004l\r\u0004l\r\u0004l\rsss"
+    }
+  ]
+}

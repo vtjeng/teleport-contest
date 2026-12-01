@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "comment": "livesnap-rare-state terrain-loot: Knight seed 1327351366.",
+  "segments": [
+    {
+      "seed": 1327351366,
+      "datetime": "20260615120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/livesnap-rare-state-terrain-loot-014/.nethackrc",
+      "nethackrc": "OPTIONS=name:Probe,role:Knight,race:human,gender:female,align:lawful\nOPTIONS=playmode:debug,!tutorial,!autopickup,pettype:none,!legacy,!splash_screen\n",
+      "moves": "\u001bh\u0017fountain\rqy#dip\ray#dip\rby#dip\rayqyqy\r\u001b#dip\ray#dip\rbyqy\r\u001bqyqy#dip\rby#dip\rbyqyqyqy\r\u001b#dip\rbyqy\r\u001bqy\r\u001bqy\r\u001b\u001b\u001b\rqy\r\rqy\r\u001b\r\u001b\r\r\rn\rqy\r\r#dip\ray\r\u001b\r#dip\ray\r\r\r\rnqy\r\u001b\r#dip\ray\r\r\rn\r\r\r\r\rn\rqy\r\r\r\rn\r\r#dip\rby\r\r\rn\r\r\r\rn\r#dip\rby\r\u001b\r\r\rn\r\r\rn\r\rqy\r\rnqy\r\u001b\r\r\r\r\rn\rqy\r\r\rn\r\r\r\r\rn\rsss"
+    }
+  ]
+}

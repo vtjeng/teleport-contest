@@ -16341,6 +16341,150 @@
       "screens": 769,
       "rng": 55804
     },
+    "synthetic/livesnap-rare-state-artifact-naming-004.session.json": {
+      "screens": 33,
+      "rng": 2332
+    },
+    "synthetic/livesnap-rare-state-artifact-naming-010.session.json": {
+      "screens": 39,
+      "rng": 2491
+    },
+    "synthetic/livesnap-rare-state-artifact-naming-016.session.json": {
+      "screens": 33,
+      "rng": 2885
+    },
+    "synthetic/livesnap-rare-state-artifact-naming-022.session.json": {
+      "screens": 39,
+      "rng": 2369
+    },
+    "synthetic/livesnap-rare-state-artifact-naming-028.session.json": {
+      "screens": 39,
+      "rng": 2204
+    },
+    "synthetic/livesnap-rare-state-artifact-naming-034.session.json": {
+      "screens": 33,
+      "rng": 2733
+    },
+    "synthetic/livesnap-rare-state-lock-attempt-001.session.json": {
+      "screens": 83,
+      "rng": 3095
+    },
+    "synthetic/livesnap-rare-state-lock-attempt-007.session.json": {
+      "screens": 86,
+      "rng": 4923
+    },
+    "synthetic/livesnap-rare-state-lock-attempt-013.session.json": {
+      "screens": 92,
+      "rng": 3254
+    },
+    "synthetic/livesnap-rare-state-lock-attempt-019.session.json": {
+      "screens": 121,
+      "rng": 2424
+    },
+    "synthetic/livesnap-rare-state-lock-attempt-025.session.json": {
+      "screens": 86,
+      "rng": 3355
+    },
+    "synthetic/livesnap-rare-state-lock-attempt-031.session.json": {
+      "screens": 83,
+      "rng": 2562
+    },
+    "synthetic/livesnap-rare-state-monster-status-005.session.json": {
+      "screens": 71,
+      "rng": 2605
+    },
+    "synthetic/livesnap-rare-state-monster-status-011.session.json": {
+      "screens": 69,
+      "rng": 3071
+    },
+    "synthetic/livesnap-rare-state-monster-status-017.session.json": {
+      "screens": 68,
+      "rng": 2325
+    },
+    "synthetic/livesnap-rare-state-monster-status-023.session.json": {
+      "screens": 71,
+      "rng": 2633
+    },
+    "synthetic/livesnap-rare-state-monster-status-029.session.json": {
+      "screens": 71,
+      "rng": 2651
+    },
+    "synthetic/livesnap-rare-state-monster-status-035.session.json": {
+      "screens": 71,
+      "rng": 2959
+    },
+    "synthetic/livesnap-rare-state-oracle-003.session.json": {
+      "screens": 52,
+      "rng": 2923
+    },
+    "synthetic/livesnap-rare-state-oracle-009.session.json": {
+      "screens": 51,
+      "rng": 2772
+    },
+    "synthetic/livesnap-rare-state-oracle-015.session.json": {
+      "screens": 51,
+      "rng": 2776
+    },
+    "synthetic/livesnap-rare-state-oracle-021.session.json": {
+      "screens": 51,
+      "rng": 2653
+    },
+    "synthetic/livesnap-rare-state-oracle-027.session.json": {
+      "screens": 51,
+      "rng": 2307
+    },
+    "synthetic/livesnap-rare-state-oracle-033.session.json": {
+      "screens": 51,
+      "rng": 2844
+    },
+    "synthetic/livesnap-rare-state-quest-leader-000.session.json": {
+      "screens": 95,
+      "rng": 6271
+    },
+    "synthetic/livesnap-rare-state-quest-leader-006.session.json": {
+      "screens": 33,
+      "rng": 6144
+    },
+    "synthetic/livesnap-rare-state-quest-leader-012.session.json": {
+      "screens": 102,
+      "rng": 11398
+    },
+    "synthetic/livesnap-rare-state-quest-leader-018.session.json": {
+      "screens": 31,
+      "rng": 8066
+    },
+    "synthetic/livesnap-rare-state-quest-leader-024.session.json": {
+      "screens": 103,
+      "rng": 11255
+    },
+    "synthetic/livesnap-rare-state-quest-leader-030.session.json": {
+      "screens": 102,
+      "rng": 7108
+    },
+    "synthetic/livesnap-rare-state-terrain-loot-002.session.json": {
+      "screens": 356,
+      "rng": 3633
+    },
+    "synthetic/livesnap-rare-state-terrain-loot-008.session.json": {
+      "screens": 537,
+      "rng": 7213
+    },
+    "synthetic/livesnap-rare-state-terrain-loot-014.session.json": {
+      "screens": 249,
+      "rng": 3700
+    },
+    "synthetic/livesnap-rare-state-terrain-loot-020.session.json": {
+      "screens": 686,
+      "rng": 4733
+    },
+    "synthetic/livesnap-rare-state-terrain-loot-026.session.json": {
+      "screens": 508,
+      "rng": 4743
+    },
+    "synthetic/livesnap-rare-state-terrain-loot-032.session.json": {
+      "screens": 193,
+      "rng": 3088
+    },
     "synthetic/multi-segment-h4-00002.session.json": {
       "screens": 468,
       "rng": 19557

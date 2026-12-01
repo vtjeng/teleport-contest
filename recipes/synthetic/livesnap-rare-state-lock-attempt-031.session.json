@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "comment": "livesnap-rare-state lock-attempt: Archeologist seed 1121192698.",
+  "segments": [
+    {
+      "seed": 1121192698,
+      "datetime": "20260615120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/livesnap-rare-state-lock-attempt-031/.nethackrc",
+      "nethackrc": "OPTIONS=name:Probe,role:Archeologist,race:dwarf,gender:male,align:lawful\nOPTIONS=playmode:debug,!tutorial,!autopickup,pettype:none,!legacy,!splash_screen\n",
+      "moves": "\u001b\u0017locked chest\rdj\u0017credit card\r\u0007grid bug\rak.y\rFkFu\u0007jackal\rak.y\rFl\u0007newt\rak.y\rFkFksss"
+    }
+  ]
+}

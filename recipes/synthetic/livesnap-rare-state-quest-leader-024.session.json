@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "comment": "livesnap-rare-state quest-leader: Archeologist seed 374830145.",
+  "segments": [
+    {
+      "seed": 374830145,
+      "datetime": "20260615120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/livesnap-rare-state-quest-leader-024/.nethackrc",
+      "nethackrc": "OPTIONS=name:Probe,role:Archeologist,race:dwarf,gender:male,align:lawful\nOPTIONS=playmode:debug,!tutorial,!autopickup,pettype:none,!legacy,!splash_screen\n",
+      "moves": "\u001b\u001713 blessed potions of gain level\rqjqjqjqj\rqjqjqjqjqj\rqjqjqjqj\u0016?\r>y\r\u001b\u0014\r\u001b@hhhhhhkkkkkkk.#chat\rk\u001b\r\u001b\u001bsss"
+    }
+  ]
+}

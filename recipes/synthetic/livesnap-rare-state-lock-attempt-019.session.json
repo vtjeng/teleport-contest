@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "comment": "livesnap-rare-state lock-attempt: Valkyrie seed 1833957773.",
+  "segments": [
+    {
+      "seed": 1833957773,
+      "datetime": "20260615120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/livesnap-rare-state-lock-attempt-019/.nethackrc",
+      "nethackrc": "OPTIONS=name:Probe,role:Valkyrie,race:human,gender:female,align:lawful\nOPTIONS=playmode:debug,!tutorial,!autopickup,pettype:none,!legacy,!splash_screen\n",
+      "moves": "\r\u0017locked chest\rde\u0017club\rwf\u0007sewer rat\r#force\ry\rFlFlFlFl\u0007sewer rat\r#force\ry\rFuFu\r\rnFu\rFu\u0007jackal\r#force\ry\rFk\rFk\r\r\rnFk\rFk\rsss"
+    }
+  ]
+}

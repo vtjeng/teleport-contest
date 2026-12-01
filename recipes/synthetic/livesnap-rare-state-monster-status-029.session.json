@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "comment": "livesnap-rare-state monster-status: Valkyrie seed 887388151.",
+  "segments": [
+    {
+      "seed": 887388151,
+      "datetime": "20260615120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/livesnap-rare-state-monster-status-029/.nethackrc",
+      "nethackrc": "OPTIONS=name:Probe,role:Valkyrie,race:human,gender:female,align:lawful\nOPTIONS=playmode:debug,!tutorial,!autopickup,pettype:none,!legacy,!splash_screen\n",
+      "moves": "\r\u0007homunculus\r\u0017wand of cancellation\rzel\u0007jackal\r\u0017expensive camera\rafysss"
+    }
+  ]
+}

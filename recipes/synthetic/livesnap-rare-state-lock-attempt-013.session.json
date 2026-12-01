@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "comment": "livesnap-rare-state lock-attempt: Priest seed 871265580.",
+  "segments": [
+    {
+      "seed": 871265580,
+      "datetime": "20260615120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/livesnap-rare-state-lock-attempt-013/.nethackrc",
+      "nethackrc": "OPTIONS=name:Probe,role:Priest,race:elf,gender:female,align:chaotic\nOPTIONS=playmode:debug,!tutorial,!autopickup,pettype:none,!legacy,!splash_screen\n",
+      "moves": "\r\u0017locked chest\rdk\u0017credit card\r\u0007jackal\ral.yFyFy\u0007sewer rat\ral.yFjFjFjFj\u0007sewer rat\ral.yFjFjsss"
+    }
+  ]
+}

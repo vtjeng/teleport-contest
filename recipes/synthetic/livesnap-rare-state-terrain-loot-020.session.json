@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "comment": "livesnap-rare-state terrain-loot: Archeologist seed 1619317760.",
+  "segments": [
+    {
+      "seed": 1619317760,
+      "datetime": "20260615120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/livesnap-rare-state-terrain-loot-020/.nethackrc",
+      "nethackrc": "OPTIONS=name:Probe,role:Archeologist,race:dwarf,gender:male,align:lawful\nOPTIONS=playmode:debug,!tutorial,!autopickup,pettype:none,!legacy,!splash_screen\n",
+      "moves": "\u001bh\u0017fountain\rqy#dip\rby#dip\rby#dip\rayqyqy\r\u001b#dip\rby#dip\rby#dip\rby#dip\ray\r\u001bqy\r\rqy\r\u001bqyqy#dip\rayh\u0017sink\rh\u0004l\u0004l\u0004l\r\rn\u0004l\u0004l\r\rn\u0004l\u0004l\u0004l\r\rn\u0004l\r\rn\u0004l\u0004l\u0004l\u0004l\r\rn\u0004l\u0004l\u0004l\u0004l\u0004l\r\rn\u0004l\u0004l\r\rn\u0004l\u0004l\u0004l\u0004l\u0004l\u0004l\r\u0004lh\u0017throne\r#sit\r\r\u001b#sit\r#sit\r\r\u001b#sit\r\r\u001b#sit\r\r\u001b#sit\r#sit\r\r\u001b#sit\r#sit\r#sit\r#sit\r#sit\r\r\u001b#sit\r\r\u001b#sit\r\r\u001b#sit\r\r\u001b#sit\r\r\u001b#sit\r\r\u001b#sit\r\r\u001bh\u0017tree\rk\u0004j\u0017blessed potion of full healing\rqi\u0004j\u0017blessed potion of full healing\rqj\u0004j\u0017blessed potion of full healing\rqk\u0004j\u0017blessed potion of full healing\rql\u0004j\u0017blessed potion of full healing\rqm\u0004j\u0017blessed potion of full healing\rqn\u0004j\u0017blessed potion of full healing\rqo\u0004j\u0017blessed potion of full healing\rqp\u0004j\u0004j\r\u0004j\r\u0004j\r\u0004j\r\u0004j\r\u0004j\r\u0004j\r\u0004j\r\u0004j\r\u0004j\r\u0004j\r\u0004j\r\u0004j\r\u0004j\r\u0004j\r\u0004j\r\u0004j\r\u0004j\r\u0004j\r\u0004j\r\u0004j\r\u0004j\r\u0004j\r\u0004j\r\u0004j\r\u0004j\r\u0004j\r\u0004j\r\u0004j\rsss"
+    }
+  ]
+}

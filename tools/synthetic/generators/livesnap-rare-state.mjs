@@ -26,6 +26,8 @@
 //                    artifacts named
 //   monster-status   a cancelled monster and a photographed one: 6.1
 //                    statuses.cancelled, monsterVitality.photographed
+//   quest-leader     a chat with the quest leader, at experience level 1 or
+//                    14, and sometimes an attack on him: 11.3 questState
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -116,10 +118,74 @@ class Game {
         }
         return null;
     }
+    rows() { return this.o.screen.cells.map((r) => r.map((c) => c.ch).join('')); }
+    // Debug-mode ^V with its '?' menu (dungeon.c print_dungeon()): page
+    // through it to the level whose entry matches, and pick it.
+    async teleportTo(re) {
+        await this.press('\x16?\r');
+        for (let page = 0; page < 5; page++) {
+            for (const row of this.rows()) {
+                const m = /^ ?([a-zA-Z]) - +(.*)$/u.exec(row);
+                if (m && re.test(m[2])) { await this.press(m[1]); await this.settle(20); return true; }
+            }
+            if (!/\((\d+) of (\d+)\)/u.test(this.rows().join('\n'))) break;
+            await this.press('>');
+        }
+        await this.settle();
+        return false;
+    }
+    // Debug-mode ^T to a free floor square next to (x, y): getpos's '@'
+    // puts the cursor on the hero, and hjkl/HJKL (8 squares) move it.
+    async teleportNear(x, y) {
+        const occupied = new Set(this.monsters().map((m) => `${m.mx},${m.my}`));
+        const spot = Object.values(DIRS).map(([dx, dy]) => [x + dx, y + dy]).find(([tx, ty]) =>
+            this.g.level.locations[tx]?.[ty]?.typ === ROOM && !occupied.has(`${tx},${ty}`));
+        if (!spot) return false;
+        const [hx, hy] = this.hero();
+        // ^T's prompt waits at --More--, and a first getpos shows its tip
+        // (TIP_GETPOS) in a window first.
+        await this.press('\x14');
+        for (let i = 0; i < 6 && !/Move cursor/u.test(this.top()); i++)
+            await this.press(/--More--/u.test(this.top()) ? '\r' : '\x1b');
+        if (!/Move cursor/u.test(this.top())) { await this.settle(); return false; }
+        let keys = '@';
+        const moves = (d, big, small) => { let out = ''; for (let n = Math.abs(d); n > 0; n -= n >= 8 ? 8 : 1) out += n >= 8 ? big : small; return out; };
+        keys += moves(spot[0] - hx, spot[0] > hx ? 'L' : 'H', spot[0] > hx ? 'l' : 'h');
+        keys += moves(spot[1] - hy, spot[1] > hy ? 'J' : 'K', spot[1] > hy ? 'j' : 'k');
+        await this.cmd(`${keys}.`);
+        const [nx, ny] = this.hero();
+        return nx === spot[0] && ny === spot[1];
+    }
     async close() { await this.session.close(); }
 }
 
+// The quest leader of each role in CHARACTERS (quest.lua).
+const LEADERS = { Valkyrie: 'Norn', Samurai: 'Lord Sato', Barbarian: 'Pelias', Priest: 'Arch Priest',
+    Archeologist: 'Lord Carnarvon', Knight: 'King Arthur' };
+
 const FAMILIES = {
+    // quest.c leader_speaks()/chat_with_leader(): the quest leader turns away
+    // a hero below experience level 14 (not_ready) and assigns the quest
+    // otherwise (got_quest); attacking the leader angers him (pissed_off).
+    async 'quest-leader'(game, character) {
+        if (rng.next() < 0.6) {
+            const potions = await game.wish('13 blessed potions of gain level');
+            for (let i = 0; potions && i < 13; i++) await game.cmd(`q${potions}`);
+        }
+        if (!await game.teleportTo(new RegExp(`${character.role.slice(0, 3)}-strt`, 'u'))) return;
+        const name = LEADERS[character.role];
+        const leader = game.monsters().find((m) => m.data.pmnames.includes(name));
+        if (!leader || !await game.teleportNear(leader.mx, leader.my)) return;
+        const d = game.adjacent(new RegExp(name, 'u'));
+        if (!d) return;
+        await game.press(`#chat\r${d}`);
+        await game.settle(40);
+        if (rng.next() < 0.4) for (let i = 0; i < 3 && game.adjacent(new RegExp(name, 'u')); i++) {
+            await game.press(`F${game.adjacent(new RegExp(name, 'u'))}`);
+            if (/Really attack/u.test(game.top())) await game.press('y');
+            await game.settle(20);
+        }
+    },
     // lock.c pick_lock(): an attempt in progress keeps gx.xlock; a monster
     // arriving next to the hero interrupts it (interrupt_occupation).
     async 'lock-attempt'(game) {
@@ -224,7 +290,7 @@ for (let n = 0; n < COUNT; n++) {
     const config = { seed, datetime: '20260615120000', tzOffset: 240, nethackrc };
     const game = new Game(config);
     await game.start();
-    await FAMILIES[family](game);
+    await FAMILIES[family](game, character);
     // A few waits, so that the last boundaries follow the state a turn later.
     for (let i = 0; i < 3; i++) await game.cmd('s');
     await game.close();

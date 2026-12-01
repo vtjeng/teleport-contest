@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "comment": "livesnap-rare-state quest-leader: Valkyrie seed 2018054831.",
+  "segments": [
+    {
+      "seed": 2018054831,
+      "datetime": "20260615120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/livesnap-rare-state-quest-leader-000/.nethackrc",
+      "nethackrc": "OPTIONS=name:Probe,role:Valkyrie,race:human,gender:female,align:lawful\nOPTIONS=playmode:debug,!tutorial,!autopickup,pettype:none,!legacy,!splash_screen\n",
+      "moves": "\r\u001713 blessed potions of gain level\rqeqe\rqeqeqeqe\rqeqeqeqeqeqeqe\u0016?\r>y\r\u001b\u0014\r\u001b@hhhhj.#chat\rl\u001b\r\u001b\u001bsss"
+    }
+  ]
+}

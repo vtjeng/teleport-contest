@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "comment": "livesnap-rare-state oracle: Barbarian seed 1444312728.",
+  "segments": [
+    {
+      "seed": 1444312728,
+      "datetime": "20260615120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/livesnap-rare-state-oracle-021/.nethackrc",
+      "nethackrc": "OPTIONS=name:Probe,role:Barbarian,race:orc,gender:male,align:chaotic\nOPTIONS=playmode:debug,!tutorial,!autopickup,pettype:none,!legacy,!splash_screen\n",
+      "moves": "\u001b\u00171760 gold pieces\r\u0007Oracle\ry#chat\ryy\r#chat\ryny\u001bsss"
+    }
+  ]
+}

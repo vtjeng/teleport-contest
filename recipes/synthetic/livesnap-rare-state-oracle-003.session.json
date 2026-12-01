@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "comment": "livesnap-rare-state oracle: Archeologist seed 2140080721.",
+  "segments": [
+    {
+      "seed": 2140080721,
+      "datetime": "20260615120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/livesnap-rare-state-oracle-003/.nethackrc",
+      "nethackrc": "OPTIONS=name:Probe,role:Archeologist,race:dwarf,gender:male,align:lawful\nOPTIONS=playmode:debug,!tutorial,!autopickup,pettype:none,!legacy,!splash_screen\n",
+      "moves": "\u001b\u00171882 gold pieces\r\u0007Oracle\ry#chat\rhny\u001b#chat\rhy\r\u001bsss"
+    }
+  ]
+}
