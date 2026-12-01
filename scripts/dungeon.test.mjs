@@ -1366,7 +1366,7 @@ test('u_on_newpos keeps its live redraw default and accepts a caller see_nearby_
     assert.match(displaySource,
         /export function see_nearby_objects\(state = game, \{ redraw = null \} = \{\}\)/u);
     assert.match(displaySource,
-        /observe_object\(object, state\);\s*\/\/ operate on remembered glyph rather than current one\s*if \(glyph_is_generic_object\([\s\S]*?\)\) redrawCell\(ix, iy, state\);/u);
+        /observe_object\(object, state\);\s*\/\/ operate on remembered glyph rather than current one\s*if \(glyph_is_generic_object\([\s\S]*?\)\) \{[^}]*?redrawCell\(ix, iy, state\);/u);
     assert.match(displaySource,
         /if \(state !== game && typeof redraw !== 'function'\)\s*\{\s*throw new TypeError/u);
 

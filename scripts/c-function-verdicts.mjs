@@ -52,7 +52,7 @@ export const VERDICT_CATEGORIES = Object.freeze([
 // C_FUNCTION_RULE_OVERRIDES together. Change these in the same commit as the
 // entries; the test fails in either direction.
 export const VERDICT_TOTALS = Object.freeze({
-    otherName: 140,
+    otherName: 139,
     unreachable: 168,
     noVisibleEffect: 216,
     unportedVisible: 3,
@@ -246,8 +246,6 @@ export const C_FUNCTION_VERDICTS = Object.freeze({
     'display.c mon_overrides_region': ported('js/display.js newsym'),
     'display.c under_ground': unreachable('u.uburied set only by bury_you(), which is #if 0 '
         + '(dig.c:2191)'),
-    'display.c newsym_force': ported('js/display.js newsym',
-        'tty dirty marks dropped by design'),
     'display.c clear_glyph_buffer': ported('js/display.js cls',
         'ported in part: JS always sets gnew=0; C sets gnew=1 when the unexplored glyph '
         + 'is not blank (e.g. SYMBOLS=S_unexplored:x)'),
