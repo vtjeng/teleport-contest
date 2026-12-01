@@ -419,7 +419,7 @@ async function getbones() {
     // Wizard mode: ask whether to load the bones.
     if (state.wizard) {
         const answer = await yn_function(
-            'Get bones?', 'yn', 'n', false, state,
+            'Get bones?', 'yn', 'n', true, state,
         );
         if (answer === 'n') return false;
     }
@@ -438,7 +438,7 @@ async function getbones() {
         // bones file. If 'n', keep it for next time.
         if (state.wizard) {
             const answer = await yn_function(
-                'Unlink bones?', 'yn', 'n', false, state,
+                'Unlink bones?', 'yn', 'n', true, state,
             );
             if (answer === 'n') {
                 return ok;

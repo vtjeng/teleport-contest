@@ -2310,7 +2310,7 @@ export async function use_container(obj, held, more_containers, state) {
                 pbuf += '\x1b' + xbuf.join('');
 
             ch = await yn_function(
-                qbuf, pbuf, more_containers ? 'n' : 'q', false, state,
+                qbuf, pbuf, more_containers ? 'n' : 'q', true, state,
             );
         }
 
