@@ -1080,6 +1080,38 @@ sec_tutorial(void)
             cs_struct_spell(&gg.gmst_spl_book[i]);
         cs_arr_end();
     }
+    /* The entries left in nhlib.lua's local tutorial_events (the hunger
+       event removes itself once it fires), read as an upvalue of
+       tutorial_turn(); null without the core Lua state. */
+    cs_key("tutorial_events");
+    {
+        int n = -1, top;
+        const char *nm;
+
+        if (gl.luacore) {
+            lua_State *L = (lua_State *) gl.luacore;
+
+            top = lua_gettop(L);
+            lua_getglobal(L, "tutorial_turn");
+            for (i = 1; lua_isfunction(L, -1)
+                        && (nm = lua_getupvalue(L, -1, i)) != 0; i++) {
+                if (!strcmp(nm, "tutorial_events") && lua_istable(L, -1)) {
+                    n = 0;
+                    lua_pushnil(L);
+                    while (lua_next(L, -2)) {
+                        n++;
+                        lua_pop(L, 1);
+                    }
+                }
+                lua_pop(L, 1);
+            }
+            lua_settop(L, top);
+        }
+        if (n >= 0)
+            cs_int(n);
+        else
+            cs_null();
+    }
     cs_obj_end();
 }
 

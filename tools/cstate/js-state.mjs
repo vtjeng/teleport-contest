@@ -262,7 +262,11 @@ export function jsSections(game) {
         // js/nhlua.js nhl_gamestate()'s copies, under C's gg.gmst_* names.
         tutorial: { gmst_stored: s.gmst_stored ?? false, gmst_moves: s.gmst_moves ?? 0,
             gmst_ubak: s.gmst_ubak, gmst_invent: chain(s.gmst_invent, 'nobj'), gmst_disco: s.gmst_disco,
-            gmst_mvitals: s.gmst_mvitals, gmst_spl_book: s.gmst_spl_book },
+            gmst_mvitals: s.gmst_mvitals, gmst_spl_book: s.gmst_spl_book,
+            // nhlib.lua's tutorial_events: js/mklev.js l_nhcore_init() makes
+            // it with the hunger entry, which js/nhlua.js tutorial_turn()
+            // clears when the event fires.
+            tutorial_events: s.tutorial_events ? (s.tutorial_events.hunger ? 1 : 0) : null },
         // The option lists js/livesnap.js gameplayFlags() reads; the key
         // bindings are js/cmd.js's binding model.
         options: {

@@ -104,6 +104,9 @@ function tutorialVisit(id) {
     let moves = ` ${ESC}${ESC}${ESC}${play(rng.range(5, 40))}`;
     const notes = [];
     if (chance(0.3)) { moves += `S${ESC}${ESC}`; notes.push('refused save'); }
+    // A pending --More-- (an engraving's text, say) takes the count's
+    // digits, so these turns often do not pass and the hunger event seldom
+    // fires; tutorial-exit clears the message line first.
     if (chance(0.25)) { moves += `${'400s'.repeat(2)}${ESC}${ESC}${ESC}`; notes.push('hunger event'); }
     if (chance(0.8)) {
         // ^V, the level menu, one of the first entries (a main-dungeon level).
@@ -141,6 +144,13 @@ function tutorialExit(id) {
     const notes = [asked ? 'accepted at the menu' : 'tutorial option'];
     // The welcome message's --More-- comes first, then the menu.
     let moves = `${asked ? ' y' : ' '}${ESC}${ESC}${ESC}${play(rng.range(5, 30))}`;
+    if (chance(0.4)) {
+        // About 800 turns bring nutrition below 148, when nhlib.lua's
+        // tutorial_turn() hunger event places a food ration and removes
+        // itself from tutorial_events.
+        moves += `${ESC}${ESC}${ESC}800s${ESC}${ESC}${ESC}200s${ESC}${ESC}${ESC}20s${ESC}${ESC}${ESC}`;
+        notes.push('hunger event');
+    }
     if (chance(0.3)) { moves += `#quit\nnn${ESC}${play(rng.range(3, 10))}`; notes.push('switch declined'); }
     const exit = pick(['quit', 'quit', 'teleport']);
     moves += exit === 'quit' ? `#quit\ny${ESC}${ESC}${ESC}` : `\x16?\n${pick(['a', 'b'])}${ESC}${ESC}${ESC}`;
