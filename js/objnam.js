@@ -1531,8 +1531,10 @@ export function cxname_singular(obj, state = game) {
 
 // C ref: objnam.c killer_xname() (1942-2005). Death reasons identify the
 // object type but suppress BUC, erosion-proof, grease, poison, and
-// player-assigned names. All temporary identification is restored before
-// returning, so calculating a killer string does not teach the hero anything.
+// player-assigned names. The object's own fields and the type's name are
+// restored before returning; but, as in C, xname() still observes the
+// object (unless blind), so its type is marked encountered and enters the
+// discoveries list (kicking a boulder does it).
 export function killer_xname(obj, state = game) {
     if (obj.oartifact)
         return bare_artifactname(obj, state);
@@ -1542,8 +1544,6 @@ export function killer_xname(obj, state = game) {
     const savedExtra = obj.oextra;
     const savedNameKnown = type.oc_name_known;
     const savedUserName = type.oc_uname;
-    state.gd ??= {};
-    state.gd.distantname = (state.gd.distantname ?? 0) + 1;
     try {
         obj.known = true;
         obj.dknown = true;
@@ -1582,7 +1582,6 @@ export function killer_xname(obj, state = game) {
         obj.oextra = savedExtra;
         type.oc_name_known = savedNameKnown;
         type.oc_uname = savedUserName;
-        state.gd.distantname -= 1;
     }
 }
 

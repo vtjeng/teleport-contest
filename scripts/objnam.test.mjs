@@ -3350,6 +3350,23 @@ test('corpse_xname and cxname_singular preserve source flags and glob naming', (
     assert.equal(ration.quan, 4);
 });
 
+// objnam.c killer_xname() restores the object, but its xname() call still
+// runs xname_flags():627's observe_object() (gd.distantname is 0), so
+// naming an object for a death or a kick (dokick.c kick_object()) marks
+// its type encountered and puts it in the discoveries list. A large box
+// stands for any type: it has no description to hide, and its name is
+// known from the start.
+test('killer_xname marks the type encountered, as xname() does in C', () => {
+    const state = namingState();
+    const boxType = state.objects[LARGE_BOX];
+    boxType.oc_encountered = 0;
+    const box = objectOf(state, LARGE_BOX, { dknown: false });
+    assert.equal(killer_xname(box, state), 'a large box');
+    assert.equal(box.dknown, false);
+    assert.equal(boxType.oc_encountered, 1);
+    assert.ok(state.svd.disco.includes(LARGE_BOX));
+});
+
 // objnam.c killer_xname() (1942-2005). Death text temporarily exposes the
 // object's identifying name while suppressing incidental properties, then
 // restores both the object and its object-type discovery fields.
