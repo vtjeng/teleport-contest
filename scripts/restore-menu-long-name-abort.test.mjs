@@ -7,6 +7,10 @@ import { recorderHost } from '../js/recorder_host.js';
 // restore.c restore_menu() copies the picked "name-role-race-gend-algn" text
 // into the 32-byte svp.plname[] with Strcpy(). macOS's checked strcpy()
 // aborts when it does not fit; the judge's recordings come from macOS.
+// These tests pin that abort, so they select the macOS arm themselves
+// rather than rely on js/recorder_host.js's default; the last test switches
+// to the Linux arm for its own run.
+recorderHost.abort = 'macos';
 
 function sharedStorage() {
     const store = new Map();

@@ -13,15 +13,22 @@ import { dirname, join, resolve } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 
-import { DAT_LUA_FILES } from '../js/dat_files.js';
-import {
+import { recorderHost } from '../js/recorder_host.js';
+
+// These tests pin APFS's fold, so they select the macOS arm themselves
+// rather than rely on js/recorder_host.js's default. js/files.js folds its
+// tables of installed names when it loads, so the field is set before any
+// module that imports it is evaluated: the rest are imported dynamically
+// below. The Linux test switches the arm for its own run.
+recorderHost.filenames = 'macos';
+const { DAT_LUA_FILES } = await import('../js/dat_files.js');
+const {
     fileNameFold, playgroundCanCreate, playgroundDeleteFile, playgroundReadFile,
     playgroundWriteFile, resolvePlaygroundPath, resolveRecorderHomePath,
     savefile_creatable, set_savefile_name,
-} from '../js/files.js';
-import { game } from '../js/gstate.js';
-import { recorderHost } from '../js/recorder_host.js';
-import { InMemoryStorage, setStorageForTesting, vfsListFiles } from '../js/storage.js';
+} = await import('../js/files.js');
+const { game } = await import('../js/gstate.js');
+const { InMemoryStorage, setStorageForTesting, vfsListFiles } = await import('../js/storage.js');
 
 const JS_DIR = resolve(dirname(fileURLToPath(import.meta.url)), '..', 'js');
 
