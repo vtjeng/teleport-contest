@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "comment": "livesnap-rare-state town-fountain: Valkyrie seed 1762806526.",
+  "segments": [
+    {
+      "seed": 1762806526,
+      "datetime": "20260615120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/livesnap-rare-state-town-fountain-002/.nethackrc",
+      "nethackrc": "OPTIONS=name:Probe,role:Valkyrie,race:human,gender:female,align:lawful\nOPTIONS=playmode:debug,!tutorial,!autopickup,pettype:none,!legacy,!splash_screen\n",
+      "moves": "\r\u0016?\r>w\r\r\u0014\r\u001b@lllkkkk.qyqy\rqy\r\u001bqy\r\u001bqy\r\u001bqy\r\u001bqy\r\u001bqy\r\u001bqy\r\u001bqy\r\u001bqy\r\u001bqy\r\u001bqy\r\u001bqy\r\u001bqy\r\u001bqy\r\u001bqy\r\u001b\r\rqy\r\u001bqy\r\u001bqy\r\u001bqy\r\u001bqy\r\u001b\rqy\r\u001b\r\rqy\r\u001b\rqy\r\u001bqy\r\u001b\rqy\r\u001b\r\rn\r\rqy\r\u001b\rqy\r\u001b\r\rn\rqy\r\u001b\r\r\r\r\r\rn\r\rqy\r\u001bqy\r\u001b\rqy\r\u001b\r\rn\r\rqy\u001b\u001b\rqy\r\u001b\r\rn\r\rqy\r\u001b\r\r\r\r\r\r\r\r\rqy\r\rn\r\u001b\r\r\rqy\r\u001b\r\rn\rqy\r\u001bqy\r\u001bsss"
+    }
+  ]
+}

@@ -16389,6 +16389,18 @@
       "screens": 83,
       "rng": 2562
     },
+    "synthetic/livesnap-rare-state-master-key-001.session.json": {
+      "screens": 62,
+      "rng": 2830
+    },
+    "synthetic/livesnap-rare-state-master-key-005.session.json": {
+      "screens": 58,
+      "rng": 3122
+    },
+    "synthetic/livesnap-rare-state-master-key-009.session.json": {
+      "screens": 60,
+      "rng": 2232
+    },
     "synthetic/livesnap-rare-state-monster-status-005.session.json": {
       "screens": 71,
       "rng": 2605
@@ -16412,6 +16424,18 @@
     "synthetic/livesnap-rare-state-monster-status-035.session.json": {
       "screens": 71,
       "rng": 2959
+    },
+    "synthetic/livesnap-rare-state-option-flags-003.session.json": {
+      "screens": 13,
+      "rng": 2551
+    },
+    "synthetic/livesnap-rare-state-option-flags-007.session.json": {
+      "screens": 13,
+      "rng": 2929
+    },
+    "synthetic/livesnap-rare-state-option-flags-011.session.json": {
+      "screens": 13,
+      "rng": 2595
     },
     "synthetic/livesnap-rare-state-oracle-003.session.json": {
       "screens": 52,
@@ -16484,6 +16508,30 @@
     "synthetic/livesnap-rare-state-terrain-loot-032.session.json": {
       "screens": 193,
       "rng": 3088
+    },
+    "synthetic/livesnap-rare-state-throne-kick-000.session.json": {
+      "screens": 132,
+      "rng": 4885
+    },
+    "synthetic/livesnap-rare-state-throne-kick-004.session.json": {
+      "screens": 210,
+      "rng": 3259
+    },
+    "synthetic/livesnap-rare-state-throne-kick-008.session.json": {
+      "screens": 128,
+      "rng": 4658
+    },
+    "synthetic/livesnap-rare-state-town-fountain-002.session.json": {
+      "screens": 238,
+      "rng": 11438
+    },
+    "synthetic/livesnap-rare-state-town-fountain-006.session.json": {
+      "screens": 303,
+      "rng": 9266
+    },
+    "synthetic/livesnap-rare-state-town-fountain-010.session.json": {
+      "screens": 79,
+      "rng": 6579
     },
     "synthetic/multi-segment-h4-00002.session.json": {
       "screens": 468,

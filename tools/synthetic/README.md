@@ -584,16 +584,23 @@ step by step):
 On 1 December 2026 a count of Livesnap fields over the corpus
 (`tools/livesnap-coverage/coverage.mjs`, an export at every second command
 boundary) found fields that few records set. `generators/livesnap-rare-state.mjs`
-writes short debug-mode games aimed at them: interrupted lock attempts;
-fountain, sink, throne and tree results; Oracle consultations; artifact
-naming; cancelled and photographed monsters; and chats with the quest
-leader. Unlike the other generators, it plays the port to choose its keys
-(for example, the direction of the Oracle it created); the C recording is
-still the reference. The 36 games of `--count 36 --seed 20261201 --prefix
-livesnap-rare-state-` are `recipes/synthetic/livesnap-rare-state-*` and
-their recordings. Each was recorded twice with `scripts/record-many.mjs`,
-byte for byte the same, and the port matched all 36 fully on 1 December
-2026.
+writes short debug-mode games aimed at them: interrupted lock attempts,
+with a Rogue's Master Key of Thievery too; fountain, sink, throne and tree
+results, with a Minetown fountain and thrones kicked under a full moon;
+Oracle consultations; artifact naming; cancelled and photographed
+monsters; chats with the quest leader; and rc options no other game sets.
+Unlike the other generators, it plays the port to choose its keys (for
+example, the direction of the Oracle it created); the C recording is still
+the reference. `recipes/synthetic/livesnap-rare-state-*` holds 48 games
+and `recordings/synthetic/` their recordings:
+
+- 36 from `--count 36 --seed 20261201 --prefix livesnap-rare-state-
+  --families quest-leader,lock-attempt,terrain-loot,oracle,artifact-naming,monster-status`;
+- 12 from `--count 12 --seed 20261202 --prefix livesnap-rare-state-
+  --families throne-kick,master-key,town-fountain,option-flags`.
+
+Each was recorded twice with `scripts/record-many.mjs`, byte for byte the
+same, and the port matched all 48 fully on 1 December 2026.
 
 ## Cloud runs
 

@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "comment": "livesnap-rare-state throne-kick: Archeologist seed 2122838428.",
+  "segments": [
+    {
+      "seed": 2122838428,
+      "datetime": "20260629120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/livesnap-rare-state-throne-kick-008/.nethackrc",
+      "nethackrc": "OPTIONS=name:Probe,role:Archeologist,race:dwarf,gender:male,align:lawful\nOPTIONS=playmode:debug,!tutorial,!autopickup,pettype:none,!legacy,!splash_screen\n",
+      "moves": "\u001bh\u0017throne\rj\u0004k\u0017blessed potion of full healing\rqj\u0004k\r\u0004k\u0004k\r\u0004k\r\u0004k\r\u0004k\r\u0004k\r\u0004k\r\u0004k\r\u0004k\r\u0004k\r\u0004k\r\u0004k\r\u0004k\r\u0004k\r\u0004k\r\u0004k\r\u0004k\r\u0004k\r\u0004k\r\u0004k\r\u0004k\r\u0004k\r\u0004k\r\u0004k\r\u0004k\rsss"
+    }
+  ]
+}

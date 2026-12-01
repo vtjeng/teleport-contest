@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "comment": "livesnap-rare-state option-flags: Samurai seed 1216773006.",
+  "segments": [
+    {
+      "seed": 1216773006,
+      "datetime": "20260615120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/livesnap-rare-state-option-flags-003/.nethackrc",
+      "nethackrc": "OPTIONS=name:Probe,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=playmode:debug,!tutorial,!autopickup,pettype:none,!legacy,!splash_screen\nOPTIONS=ignintr,popup_dialog,!customcolors,boulder:0\n",
+      "moves": "\u001bsi\u001b\u001b:s\u0018\u001bsss"
+    }
+  ]
+}

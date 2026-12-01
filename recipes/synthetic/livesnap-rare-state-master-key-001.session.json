@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "comment": "livesnap-rare-state master-key: Rogue seed 584723876.",
+  "segments": [
+    {
+      "seed": 584723876,
+      "datetime": "20260615120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/livesnap-rare-state-master-key-001/.nethackrc",
+      "nethackrc": "OPTIONS=name:Probe,role:Rogue,race:human,gender:male,align:chaotic\nOPTIONS=playmode:debug,!tutorial,!autopickup,pettype:none,!legacy,!splash_screen\n",
+      "moves": "\r\u0017locked large box\rdg\u0017Master Key of Thievery\r\u001b\u0007newt\rah.y\r\rsss"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "comment": "livesnap-rare-state throne-kick: Valkyrie seed 1168153202.",
+  "segments": [
+    {
+      "seed": 1168153202,
+      "datetime": "20260629120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/livesnap-rare-state-throne-kick-004/.nethackrc",
+      "nethackrc": "OPTIONS=name:Probe,role:Valkyrie,race:human,gender:female,align:lawful\nOPTIONS=playmode:debug,!tutorial,!autopickup,pettype:none,!legacy,!splash_screen\n",
+      "moves": "\rj\u0017throne\rj\u0004k\u0017blessed potion of full healing\rqe\r\u0004k\u0017blessed potion of full healing\rqf\r\u0004k\u0017blessed potion of full healing\rqg\u0004k\r\u0004k\u0004k\u0004k\r\r\r\u0004k\u0004k\r\u0004k\r\r\r\u0004k\r\r\u0004k\u0004k\r\u0004k\r\u0004k\r\u0004k\r\u0004k\r\u0004k\r\u0004k\r\u0004k\r\u0004k\r\u0004k\r\u0004k\r\u0004k\r\u0004k\r\u0004k\r\u0004k\r\u0004k\r\u0004k\r\u0004k\r\u0004k\rsss"
+    }
+  ]
+}

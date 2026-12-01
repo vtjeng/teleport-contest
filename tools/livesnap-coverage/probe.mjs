@@ -5,7 +5,8 @@
 //
 // Plays each <session.json> to its <boundary>-th command boundary (counted
 // from 0 across the session's observations, as
-// scripts/livesnap-roundtrip.mjs numbers them) and exports a record. Then,
+// scripts/livesnap-roundtrip.mjs numbers them; -1 for its last one) and
+// exports a record. Then,
 // for each key listed under "defaulted keys never set" in a coverage.mjs
 // summary, it takes the first record holding an instance of that key, sets
 // the first instance to a valid non-default value (a
@@ -126,8 +127,10 @@ async function exportAt(sessionFile, boundary) {
                 record = await s.exportLivesnap();
             }
         }
+        // Boundary -1: the last command boundary of the session.
+        if (boundary === -1 && o.phase === 'command') record = await s.exportLivesnap();
         await s.close();
-        if (record) break;
+        if (record && boundary !== -1) break;
         index++;
     }
     if (!record) throw new Error(`${sessionFile}: boundary ${boundary} not reached`);

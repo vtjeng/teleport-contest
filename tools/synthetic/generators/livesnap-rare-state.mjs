@@ -18,8 +18,8 @@
 //                    lockAttempt (usedTurns, method, magicKey, box)
 //   terrain-loot     fountains, sinks, thrones and trees used until their
 //                    one-time results occur: 8.2 fountainLooted,
-//                    fountainWarned, sinkLooted*, throneLooted, treeLooted,
-//                    treeSwarmReleased
+//                    sinkLooted*, treeLooted, treeSwarmReleased (its
+//                    thrones are sat on, which never loots them)
 //   oracle           minor and major consultations: 5.1 events minorOracle
 //                    and majorOracle, 11.3 remainingOracles
 //   artifact-naming  #name gives an elven dagger the name Sting: 11.3
@@ -28,6 +28,18 @@
 //                    statuses.cancelled, monsterVitality.photographed
 //   quest-leader     a chat with the quest leader, at experience level 1 or
 //                    14, and sometimes an attack on him: 11.3 questState
+//   throne-kick      a throne kicked until its gold comes loose: 8.2
+//                    throneLooted
+//   master-key       a Rogue's Master Key of Thievery on a box: 12.1
+//                    lockAttempt.magicKey
+//   town-fountain    quaffing from a Minetown fountain until it would dry
+//                    up: 8.2 fountainWarned
+//   option-flags     rc options ignintr, popup_dialog, !customcolors and
+//                    boulder: 4.6 ignoreInterrupts, popupDialogs; 14
+//                    customColors, boulderCodePoint
+//
+// The batch committed on 1 December 2026 used the first six families,
+// --families quest-leader,lock-attempt,terrain-loot,oracle,artifact-naming,monster-status.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -93,6 +105,20 @@ class Game {
         await this.settle();
         return m?.[1] ?? null;
     }
+    // A wish whose "x - ..." line may follow other messages: the letter is
+    // read from every top line until the next command.
+    async wishThrough(what) {
+        await this.press(`\x17${what}\r`);
+        let letter = null;
+        for (let i = 0; i < 12; i++) {
+            letter ??= /^([a-zA-Z$]) - /u.exec(this.top())?.[1] ?? null;
+            if (this.o.phase === 'command' || this.o.phase === 'terminal') break;
+            const t = this.top();
+            await this.press(/Die\? \[yn\]/u.test(t) ? 'n' : /--More--/u.test(t) ? '\r' : '\x1b');
+        }
+        letter ??= /^([a-zA-Z$]) - /u.exec(this.top())?.[1] ?? null;
+        return letter;
+    }
     async create(what) {
         await this.press(`\x07${what}\r`);
         if (/force .*\? \[yn\]/u.test(this.top())) await this.press('y');
@@ -134,27 +160,41 @@ class Game {
         await this.settle();
         return false;
     }
-    // Debug-mode ^T to a free floor square next to (x, y): getpos's '@'
-    // puts the cursor on the hero, and hjkl/HJKL (8 squares) move it.
-    async teleportNear(x, y) {
-        const occupied = new Set(this.monsters().map((m) => `${m.mx},${m.my}`));
-        const spot = Object.values(DIRS).map(([dx, dy]) => [x + dx, y + dy]).find(([tx, ty]) =>
-            this.g.level.locations[tx]?.[ty]?.typ === ROOM && !occupied.has(`${tx},${ty}`));
-        if (!spot) return false;
+    // Debug-mode ^T to (x, y): getpos's '@' puts the cursor on the hero,
+    // and hjkl/HJKL (8 squares) move it. ^T's prompt waits at --More--, and
+    // a first getpos shows its tip (TIP_GETPOS) in a window first.
+    async teleportOnto(x, y) {
         const [hx, hy] = this.hero();
-        // ^T's prompt waits at --More--, and a first getpos shows its tip
-        // (TIP_GETPOS) in a window first.
         await this.press('\x14');
         for (let i = 0; i < 6 && !/Move cursor/u.test(this.top()); i++)
             await this.press(/--More--/u.test(this.top()) ? '\r' : '\x1b');
         if (!/Move cursor/u.test(this.top())) { await this.settle(); return false; }
         let keys = '@';
         const moves = (d, big, small) => { let out = ''; for (let n = Math.abs(d); n > 0; n -= n >= 8 ? 8 : 1) out += n >= 8 ? big : small; return out; };
-        keys += moves(spot[0] - hx, spot[0] > hx ? 'L' : 'H', spot[0] > hx ? 'l' : 'h');
-        keys += moves(spot[1] - hy, spot[1] > hy ? 'J' : 'K', spot[1] > hy ? 'j' : 'k');
+        keys += moves(x - hx, x > hx ? 'L' : 'H', x > hx ? 'l' : 'h');
+        keys += moves(y - hy, y > hy ? 'J' : 'K', y > hy ? 'j' : 'k');
         await this.cmd(`${keys}.`);
         const [nx, ny] = this.hero();
-        return nx === spot[0] && ny === spot[1];
+        return nx === x && ny === y;
+    }
+    // ^T to a free floor square next to (x, y).
+    async teleportNear(x, y) {
+        const occupied = new Set(this.monsters().map((m) => `${m.mx},${m.my}`));
+        const spot = Object.values(DIRS).map(([dx, dy]) => [x + dx, y + dy]).find(([tx, ty]) =>
+            this.g.level.locations[tx]?.[ty]?.typ === ROOM && !occupied.has(`${tx},${ty}`));
+        return spot ? this.teleportOnto(spot[0], spot[1]) : false;
+    }
+    // Kick (^D) toward the square in direction `dir` `tries` times,
+    // mending wounded legs (dokick.c refuses to kick on them) with a
+    // wished-for potion of full healing.
+    async kickRepeatedly(dir, tries) {
+        for (let i = 0; i < tries; i++) {
+            if (/legs? (is|are) in no shape|Ouch!  That hurts/u.test(this.top())) {
+                const potion = await this.wish('blessed potion of full healing');
+                if (potion) await this.cmd(`q${potion}`);
+            }
+            await this.cmd(`\x04${dir}`);
+        }
     }
     async close() { await this.session.close(); }
 }
@@ -273,7 +313,57 @@ const FAMILIES = {
         d = game.adjacent(/^gnome$|jackal|hobbit/u);
         if (camera && d) await game.cmd(`a${camera}${d}`);
     },
+    // dokick.c dokick(): kicking a throne loose of its coins and gems marks
+    // it looted (T_LOOTED); #sit (sit.c) never does.
+    async 'throne-kick'(game) {
+        const step = game.freeStep();
+        if (!step) return;
+        await game.cmd(step);
+        await game.wish('throne');
+        const away = game.freeStep();
+        if (!away) return;
+        await game.cmd(away);
+        const back = Object.keys(DIRS).find((k) => DIRS[k][0] === -DIRS[away][0] && DIRS[k][1] === -DIRS[away][1]);
+        await game.kickRepeatedly(back, rng.range(15, 40));
+    },
+    // artifact.c is_magic_key(): for a Rogue any non-cursed Master Key of
+    // Thievery sets gx.xlock.magic_key (lock.c pick_lock()); a monster next
+    // to the hero interrupts the attempt.
+    async 'master-key'(game) {
+        const box = await game.wish(rng.pick(['locked large box', 'locked chest']));
+        if (box) await game.cmd(`d${box}`);
+        const key = await game.wishThrough('Master Key of Thievery');
+        if (!key) return;
+        await game.create(rng.pick(['jackal', 'newt', 'sewer rat']));
+        await game.cmd(`a${key}.y`);
+    },
+    // fountain.c dryup(): in a town, the first time a fountain would dry up
+    // it is marked warned (F_WARNED) and a watchman yells instead.
+    async 'town-fountain'(game) {
+        if (!await game.teleportTo(/minetn/u)) return;
+        const fountains = [];
+        game.g.level.locations.forEach((col, x) => col.forEach((loc, y) => { if (loc.typ === FOUNTAIN) fountains.push([x, y]); }));
+        if (!fountains.length) return;
+        const [fx, fy] = rng.pick(fountains);
+        if (!await game.teleportOnto(fx, fy)) return;
+        for (let i = 0; i < 40 && game.g.level.locations[fx][fy].typ === FOUNTAIN; i++) await game.cmd('qy');
+    },
+    // Boolean options the corpus never sets in its rc files: ignintr
+    // (flags.ignintr), popup_dialog (iflags.wc_popup_dialog), customcolors
+    // off and a boulder symbol (FIELDS 4.6 and 14).
+    async 'option-flags'(game) {
+        for (const k of ['s', 'i', '\x1b', ':', 's', '\x18']) await game.cmd(k);
+    },
 };
+// Lines a family adds to the rc file.
+const FAMILY_OPTIONS = { 'option-flags': 'OPTIONS=ignintr,popup_dialog,!customcolors,boulder:0\n' };
+// The date a family needs: sit.c and dokick.c loot a throne only with
+// Luck > 0, which a full moon gives (calendar.c phase_of_the_moon() 4 on
+// 29 June 2026). Every other family plays on 15 June 2026, a new moon.
+const FAMILY_DATE = { 'throne-kick': '20260629120000' };
+// The character a family needs: the Master Key of Thievery is the Rogue
+// quest artifact, which blasts and evades any other role.
+const FAMILY_CHARACTER = { 'master-key': { role: 'Rogue', race: 'human', gender: 'male', align: 'chaotic' } };
 
 const names = Object.keys(FAMILIES);
 const wanted = arg('--families', names.join(',')).split(',');
@@ -282,12 +372,14 @@ const jsonl = path.resolve(arg('--jsonl', path.join(OUT, 'games.jsonl')));
 fs.writeFileSync(jsonl, '');
 for (let n = 0; n < COUNT; n++) {
     const family = wanted[n % wanted.length];
-    const character = rng.pick(CHARACTERS);
+    const character = FAMILY_CHARACTER[family] ?? rng.pick(CHARACTERS);
+    if (FAMILY_CHARACTER[family]) rng.pick(CHARACTERS); // the same draws as any other family
     const seed = 1 + rng.int(0x7fffffff);
     const name = `${PREFIX}${family}-${String(n).padStart(3, '0')}`;
     const nethackrc = `OPTIONS=name:Probe,role:${character.role},race:${character.race},gender:${character.gender},`
-        + `align:${character.align}\nOPTIONS=playmode:debug,!tutorial,!autopickup,pettype:none,!legacy,!splash_screen\n`;
-    const config = { seed, datetime: '20260615120000', tzOffset: 240, nethackrc };
+        + `align:${character.align}\nOPTIONS=playmode:debug,!tutorial,!autopickup,pettype:none,!legacy,!splash_screen\n`
+        + (FAMILY_OPTIONS[family] ?? '');
+    const config = { seed, datetime: FAMILY_DATE[family] ?? '20260615120000', tzOffset: 240, nethackrc };
     const game = new Game(config);
     await game.start();
     await FAMILIES[family](game, character);

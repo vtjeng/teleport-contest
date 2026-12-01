@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "comment": "livesnap-rare-state town-fountain: Barbarian seed 1268911456.",
+  "segments": [
+    {
+      "seed": 1268911456,
+      "datetime": "20260615120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/livesnap-rare-state-town-fountain-010/.nethackrc",
+      "nethackrc": "OPTIONS=name:Probe,role:Barbarian,race:orc,gender:male,align:chaotic\nOPTIONS=playmode:debug,!tutorial,!autopickup,pettype:none,!legacy,!splash_screen\n",
+      "moves": "\u001b\u0016?\r>w\u0014\r\u001b@LLLLlllljjjjj.qyqy\r\u001b\rqy\r\u001bqy\r\u001b\r\rn\rqy\r\u001b\rqy\r\u001bqy\r\u001b\r\rn\rqy\r\u001b\u001b\rn\r\r\r\r\r\r\rqy\u001b\u001b"
+    }
+  ]
+}
