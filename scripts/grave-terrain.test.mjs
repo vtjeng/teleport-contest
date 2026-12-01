@@ -156,7 +156,7 @@ test('set_levltyp applies live floor, buried, and melt-timer ice effects', () =>
     const floorCorpse = newObject({ otyp: CORPSE, age: 80 });
     start_timer(40, TIMER_OBJECT, ROT_CORPSE, floorCorpse, state);
     place_object(floorCorpse, x, y, { state });
-    assert.equal(floorCorpse.on_ice, true);
+    assert.equal(floorCorpse.on_ice, 1);
     assert.equal(floorCorpse.age, 60);
     assert.equal(peek_timer(ROT_CORPSE, floorCorpse, state), 180);
 
@@ -176,7 +176,7 @@ test('set_levltyp applies live floor, buried, and melt-timer ice effects', () =>
     assert.equal(set_levltyp(x, y, ROOM, { state }), true);
     assert.equal(location.typ, ROOM);
     for (const corpse of [floorCorpse, buriedCorpse]) {
-        assert.equal(corpse.on_ice, false);
+        assert.equal(corpse.on_ice, 0);
         assert.equal(corpse.age, 80);
         assert.equal(peek_timer(ROT_CORPSE, corpse, state), 140);
     }
@@ -195,14 +195,14 @@ test('remove_object applies the off-ice adjustment after unlinking', () => {
     const corpse = newObject({ otyp: CORPSE, age: 80 });
     start_timer(40, TIMER_OBJECT, ROT_CORPSE, corpse, state);
     place_object(corpse, x, y, { state });
-    assert.equal(corpse.on_ice, true);
+    assert.equal(corpse.on_ice, 1);
     assert.equal(corpse.age, 60);
     assert.equal(peek_timer(ROT_CORPSE, corpse, state), 180);
 
     remove_object(corpse, { state });
 
     assert.equal(corpse.where, OBJ_FREE);
-    assert.equal(corpse.on_ice, false);
+    assert.equal(corpse.on_ice, 0);
     assert.equal(corpse.age, 80);
     assert.equal(peek_timer(ROT_CORPSE, corpse, state), 140);
     assert.equal(state.level.objects[x][y], null);
@@ -229,7 +229,7 @@ test('place_object doubles a revival timer when a corpse enters ice', () => {
 
     place_object(corpse, x, y, { state });
 
-    assert.equal(corpse.on_ice, true);
+    assert.equal(corpse.on_ice, 1);
     assert.equal(corpse.age, 60);
     assert.equal(corpse.timed, 1);
     assert.equal(peek_timer(ROT_CORPSE, corpse, state), 0);
@@ -251,7 +251,7 @@ test('place_object recognizes ice under a raised drawbridge', () => {
 
     place_object(corpse, x, y, { state });
 
-    assert.equal(corpse.on_ice, true);
+    assert.equal(corpse.on_ice, 1);
     assert.equal(corpse.age, 60);
     assert.equal(peek_timer(ROT_CORPSE, corpse, state), 180);
 });

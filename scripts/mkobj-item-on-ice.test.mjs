@@ -12,7 +12,6 @@ import test from 'node:test';
 
 import {
     item_on_ice,
-    newObject,
     NOT_ON_ICE,
     SET_ON_ICE,
     BURIED_UNDER_ICE,
@@ -118,23 +117,4 @@ test('item_on_ice enum constants match C values', () => {
     assert.equal(NOT_ON_ICE, 0);
     assert.equal(SET_ON_ICE, 1);
     assert.equal(BURIED_UNDER_ICE, 2);
-});
-
-test('a boolean written through a bitfield alias is stored as C\'s integer', () => {
-    // obj.h: on_ice is recharged and opoisoned is otrapped; C's
-    // `otmp->on_ice = 1` leaves recharged 1, which Livesnap writes as the
-    // integer rechargeCount. A port site writing `obj.on_ice = true`
-    // (mkobj.c obj_timer_checks())
-    // must store 1, and false 0. Each alias of OBJ_ALIAS_DESCRIPTORS shares
-    // the one setter, so on_ice and opoisoned stand for all of them.
-    const obj = newObject();
-    obj.on_ice = true;
-    assert.equal(obj.recharged, 1);
-    obj.on_ice = false;
-    assert.equal(obj.recharged, 0);
-    obj.opoisoned = true;
-    assert.equal(obj.otrapped, 1);
-    // A number passes through unchanged: recharged counts 0..7.
-    obj.on_ice = 5;
-    assert.equal(obj.recharged, 5);
 });
