@@ -401,7 +401,7 @@ test('bury_an_obj applies the source off-ice corpse timer adjustment', async () 
 
     await bury_an_obj(corpse, { state, random: script.random });
 
-    assert.equal(corpse.on_ice, false);
+    assert.equal(corpse.on_ice, 0);
     assert.equal(corpse.age, 90);
     assert.equal(corpse.timed, 1);
     assert.equal(peek_timer(ROT_CORPSE, corpse, state), 140);
@@ -557,7 +557,7 @@ test('off-ice corpse adjustment falls back to a revival timer', async () => {
     await bury_an_obj(corpse, { state, random: script.random });
 
     assert.equal(corpse.where, OBJ_BURIED);
-    assert.equal(corpse.on_ice, false);
+    assert.equal(corpse.on_ice, 0);
     assert.equal(corpse.age, 90);
     assert.equal(corpse.timed, 1);
     assert.equal(peek_timer(ROT_CORPSE, corpse, state), 0);
