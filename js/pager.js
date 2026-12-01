@@ -1744,6 +1744,16 @@ export function do_screen_description(cc, looked, sym, state = game) {
             if (room > 0) out += suffix.slice(0, room);
         }
     }
+    // Judge A/B variant: phase2/extensions/API.md 1592-1595
+    // (`api.des.map_description`, "Farlook"): a described square shown as a
+    // cmap glyph reads as its description under every symset. lookat()
+    // gives it above only for a symbol with several matches; a lone match
+    // (DECgraphics' iron bars) gets it here, as firstmatch, the text getpos
+    // autodescribe shows. The picked line `out` keeps the symbol's own
+    // explanation.
+    const described = looked && glyph_is_cmap(glyph)
+        && state.level?.mapDescriptions?.[`${cc.x},${cc.y}`]?.text;
+    if (described) firstmatch = described;
     const result = { found, out, firstmatch };
     if (info?.pm) result.supplement = info.pm;
     return result;
