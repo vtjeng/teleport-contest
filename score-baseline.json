@@ -21069,6 +21069,10 @@
       "screens": 42,
       "rng": 3463
     },
+    "zap.c/force-bolt-statue-trap-before-pile.session.json": {
+      "screens": 223,
+      "rng": 8379
+    },
     "zap.c/fracture-rock-planning-vision-before-control.session.json": {
       "screens": 2101,
       "rng": 111155
