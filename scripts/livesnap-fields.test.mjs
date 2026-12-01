@@ -10,6 +10,7 @@ import { createSession, importLivesnap } from '../phase2-adapter.mjs';
 import { canonicalRecord, diffRecords, validateRecord } from './livesnap-schema.mjs';
 import { launchConfig, memoryStorage } from './phase2-replay.mjs';
 import { recordedInputCodes } from '../js/jsmain.js';
+import { game } from '../js/gstate.js';
 import { kitModule } from './quendor-play.mjs';
 import { readFileSync } from 'node:fs';
 
@@ -359,4 +360,18 @@ test('a room a des file adds after level creation has an originalType (FIELDS 8.
     assert.ok(rooms.length > before);
     for (const room of rooms.slice(before)) assert.equal(room.originalType, 'ordinary room');
     assert.deepEqual(validateRecord(record), []);
+});
+
+test('jingle is C\'s string, up to its NUL (FIELDS 12.1)', async () => {
+    // music.c improvised_notes() writes a new tune's notes and a NUL, and
+    // leaves a longer earlier tune's notes after it: "EBAB" followed by a
+    // three-note "EBA" holds E, B, A, NUL, B. The string is "EBA".
+    const config = rc('');
+    const { session, observation } = await createSession(config, { storage: memoryStorage() });
+    let o = observation;
+    while (o.phase !== 'command') o = await session.step('\x1b');
+    game.context.jingle = [...'EBA'].map((ch) => ch.charCodeAt(0)).concat([0, 'B'.charCodeAt(0), 0]);
+    const record = await session.exportLivesnap();
+    await session.close();
+    assert.equal(record.game.parts.global.commandContext.jingle, 'EBA');
 });
