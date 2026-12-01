@@ -369,10 +369,15 @@ same steps) measured every path:
 - The RNG log is the same on both hosts in every one of these recipes;
   the screens differ from the failing bind on.
 
-The port follows macOS: `handler_rebind_keys_add()` in `js/cmd.js`
-prints `Key binding failed?!` on the two `Strcat()` arms without calling
-`bind_key()`. Bindings from the config file (`BIND=`, read by
-`options.c` `parsebindings()`) do not use this buffer and are unchanged.
+Those runs used the Phase I (5.0.0) source. The Phase II reference
+includes curated fix 582c2955c (`phase2/BUGFIXES.md`, fix 29), which sets
+`cmdstr[0] = '\0'` and remembers the previous command before
+`bind_key()`, so every arm binds on both hosts and the menu prints
+`Bound key ...` or `Changed key ...`. `handler_rebind_keys_add()` in
+`js/cmd.js` follows the Phase II source, and
+`recipes/cmd.c/rebind-keys-menu-plain-and-nothing.session.json` records it.
+Bindings from the config file (`BIND=`, read by `options.c`
+`parsebindings()`) never used this buffer.
 The committed recordings of the options-menu rebind recipes,
 `recordings/cmd.c/*bind*-live`, are therefore macOS recordings, made by
 `macos-recorder.yml`, which records them into `cmd.c/` in its artifact.

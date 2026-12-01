@@ -3953,61 +3953,42 @@ export async function handler_rebind_keys_add(keyfirst = false, state = game) {
     });
     if (selected == null) return;
 
-    // The port follows the judge's macOS build here, not Linux. C line 2356
-    // declares `char cmdstr[BUFSZ];` without initializing it, and two arms
-    // append to it: Strcat(cmdstr, "nothing") to unbind (line 2363) and
-    // Strcat(cmdstr, ec->ef_txt) for a command without a parameter (line
-    // 2379). Strcat() appends after the buffer's first zero byte, wherever
-    // the stack left one. On macOS the buffer does not start with a zero,
-    // so bind_key() receives a garbled name, matches no command and returns
-    // FALSE having changed nothing and reported nothing, and line 2402 prints
-    // "Key binding failed?!". On Linux the first byte happens to be zero and
-    // the key is bound. macOS workflow runs 41286167639 (probes) and
-    // 44607258217 (the cmd.c *bind*-live recordings) show the failure on all
-    // four Strcat() paths, key first and command first, and on a Strcat()
-    // bind that follows a Snprintf() bind in the same visit to the menu; the
-    // RNG matches Linux in every case. A command with a parameter fills
-    // cmdstr whole with Snprintf() (line 2376) and binds on both hosts.
-    // `cmdstr` stays null for the two Strcat() arms (docs/testing.md, "The
-    // key-binding difference").
+    // C initializes cmdstr to "" (curated fix 582c2955c), so the "nothing"
+    // and plain-command arms bind on every host.
     let command = null;
-    let cmdstr = null;
-    if (selected !== -1) {
+    let cmdstr;
+    if (selected === -1) {
+        cmdstr = 'nothing';
+    } else {
         command = extcmds_getentry(selected - 1);
         if (!command) return;
         if (command.flags & CMD_PARAM) {
             const parameter = mungspaces(await getlin(
                 'Command ' + command.ef_txt + ' requires a parameter:', state,
             ));
-            cmdstr = command.ef_txt + '(' + parameter + ')';
+            cmdstr = (command.ef_txt + '(' + parameter + ')').slice(0, BUFSZ - 2);
+        } else {
+            cmdstr = command.ef_txt;
         }
     }
-    // A command-first bind still asks for the key (line 2384) before it
-    // fails, and ESC here still returns without a message.
     if (!key) {
         await ttyPline('Bind which key? ', state);
         key = await pgetchar(state);
         if (!key || key === ESC) return;
     }
+    // C remembers the command, not the binding: bind_key() either
+    // overwrites the binding in place or frees it.
     const previous = cmdbind_get(key, state);
+    const prevcmd = previous ? previous.cmd : null;
     const errors = [];
-    const bound = cmdstr !== null && bind_key(key, cmdstr, true, state, errors);
+    const bound = bind_key(key, cmdstr, true, state, errors);
     await plineConfigErrors(state, errors);
     if (!bound) {
         await ttyPline('Key binding failed?!', state);
-        return;
-    }
-    // cmdbind_add() overwrites an existing C Cmd_bind in place. `prevcmd`
-    // therefore sees the new command after bind_key() and the changed-key
-    // message is suppressed for a successful rebind. C's
-    // `else if (!prevcmd)` arm does not test the command. Only the
-    // parameter arm reaches this point on the judge's host, so `command` is
-    // never null here and the first arm, which C prints after unbinding a
-    // bound key, does not run; it stays to match C lines 2394-2400.
-    if (previous && !command) {
+    } else if (previous && prevcmd !== command) {
         await ttyPline(
             "Changed key '" + key2txt(key) + "' from \""
-            + previous.cmd.ef_txt + "\" to \"" + cmdstr + '".',
+            + prevcmd.ef_txt + "\" to \"" + cmdstr + '".',
             state,
         );
     } else if (!previous) {

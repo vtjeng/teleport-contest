@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "comment": "cmd.c handler_rebind_keys_add() through the full options menu (#optionsfull, bind keys), after curated fix 582c2955c initialized cmdstr: key first, an unbound key (~) bound to a command without a parameter (annotate) prints \"Bound key\"; key first, a bound key (v, chronicle) bound to \"nothing\" prints \"Changed key ... to \\\"nothing\\\"\" and unbinds it; command first, annotate bound to an unbound key (%). Each new binding is then used once. Seed, clock, character and keys were chosen before the JavaScript comparison.",
+  "segments": [
+    {
+      "seed": 27182,
+      "datetime": "20260715120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/rebind-keys-menu-plain-and-nothing/.nethackrc",
+      "nethackrc": "OPTIONS=name:Ada,role:Valkyrie,race:human,gender:female,align:neutral\nOPTIONS=!tutorial,!autopickup,pettype:none\n",
+      "moves": "\n\n#optionsfull\n>>>>>>k\na~e\u001b\u001b\u001b~\u001b#optionsfull\n>>>>>>k\nava\u001b\u001b\u001bv#optionsfull\n>>>>>>k\nbe%\u001b\u001b\u001b%\u001b"
+    }
+  ]
+}
