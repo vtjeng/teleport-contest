@@ -622,16 +622,11 @@ function restoreFlags(state, gf, player) {
     const f = state.flags;
     // The rc file's rest_on_space, which the live command table was bound with.
     const rcRestOnSpace = Boolean(f.rest_on_space);
-    // flags.tutorial is a config-only option, so the rc file's value is
-    // C's; the record's tutorialEnabled also folds in a declined tutorial
-    // (FIELDS 4.6), which C does not store in the flag.
-    const rcTutorial = f.tutorial;
     for (const [wire, path] of X.FLAG_BOOLEANS) {
         const invert = path.startsWith('!');
         const [group, name] = path.replace('!', '').split('.');
         state[group][name] = gf[wire] !== invert;
     }
-    f.tutorial = rcTutorial;
     const alert = gf.suppressAlertsBefore.split('.').map(Number);
     const disclose = flip(X.DISCLOSE);
     Object.assign(f, {
