@@ -225,7 +225,12 @@ const DOCUMENT = { 'nethack-livesnap-global-1': 'globalDocument',
 
 function expandParts(bundle) {
     const modules = bundle.parts.global?.extensions?.['ai.mazesofmenace.phase2.modules.v1'];
-    likeKeys = new Map([...(modules?.objectTypes ?? []), ...(modules?.monsterTypes ?? [])]
+    // A module artifact has no like key; any ruleset artifact stands in, so
+    // that an object naming it still matches its record shape and gets its
+    // defaults (FIELDS 4.1.1, "Added types").
+    const artifact = DEFS.enum_artifact.enum[0];
+    likeKeys = new Map([...(modules?.objectTypes ?? []), ...(modules?.monsterTypes ?? []),
+        ...(modules?.artifactTypes ?? []).map((t) => ({ key: t.key, like: artifact }))]
         .map((t) => [t.key, t.like]));
     try {
         return Object.fromEntries(Object.entries(bundle.parts).map(([id, part]) =>

@@ -156,6 +156,30 @@ test('a module artifact keeps its key and its name through export and import', a
     await session.close();
 });
 
+// The kit's saves leave schema defaults out (FIELDS 1). An object naming
+// a module artifact must still match its record shape, so that it gets
+// them: the egg kicked from the quarry's golden tree at (26, 17) is
+// empty, and its left-out `contents` is the default [].
+test('an object naming a module artifact gets its left-out defaults', async () => {
+    const g = await QuendorGame.start('quarry');
+    await g.place(26, 16);
+    await g.keys('\x04j');
+    await g.settle();
+    const record = await g.session.exportLivesnap();
+    await g.close();
+    // The `strip` transform keeps this object's defaults (it too finds no
+    // record shape for it), so its empty contents are left out by hand.
+    const stripped = transformRecord(record, ['strip']);
+    const egg = Object.values(stripped.game.parts[stripped.game.manifest.currentLevel].entities.objects)
+        .find((o) => o.artifact === 'mod:quendor:egg_artifact');
+    assert.deepEqual(egg.contents, []);
+    delete egg.contents;
+    const { session } = await importLivesnap(stripped, record.config);
+    const again = await session.exportLivesnap();
+    await session.close();
+    assert.deepEqual(diffRecords(canonicalRecord(again), canonicalRecord(record)), []);
+});
+
 // FIELDS.md 4.1.1: a module type's `mod:` key may stand wherever its like
 // key may, so a writer may name a remembered module object by it; API.md
 // draws a module type with its like type's glyph. In the colossal cave
