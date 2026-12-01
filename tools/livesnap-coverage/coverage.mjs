@@ -70,9 +70,30 @@ function fits(value, s) {
 // A union branch's label: its $ref name, or its constant member.
 function branchLabel(b, i) {
     if (b.$ref) return null;
-    for (const [k, p] of Object.entries(b.properties ?? {})) if ('const' in p) return `<${k}=${p.const}>`;
+    const props = Object.entries(b.properties ?? {});
+    // The discriminating member: `type` or `kind` when the branch has one.
+    props.sort(([a], [c]) => Number(!['type', 'kind'].includes(a)) - Number(!['type', 'kind'].includes(c)));
+    for (const [k, p] of props) {
+        const r = resolve(p).schema ?? {};
+        if ('const' in p) return `<${k}=${p.const}>`;
+        if (p.enum || r.enum) {
+            const vals = p.enum ?? r.enum;
+            const text = vals.slice(0, 3).join('|');
+            return `<${k}=${text}${vals.length > 3 ? `|+${vals.length - 3}` : ''}>`;
+        }
+    }
     return `<#${i}>`;
 }
+
+// The key a map member gets: one per member name when the names are an
+// enum (hero.properties{fast}), one for all members otherwise.
+// hero.properties is keyed by property name without saying so in the schema.
+const MAP_NAMES = { 'hero.properties': 'enum_property' };
+const mapNames = (schema, ctx) => MAP_NAMES[ctx] ?? (schema.propertyNames && resolve(schema.propertyNames).name);
+const mapKey = (schema, ctx, name) => {
+    const names = mapNames(schema, ctx);
+    return names?.startsWith('enum_') ? `${ctx}{${name}}` : `${ctx}{}`;
+};
 
 function defaultOf(propSchema) {
     if (propSchema && 'default' in propSchema) return { has: true, value: propSchema.default };
@@ -126,10 +147,13 @@ function walk(value, schema, ctx, hits, enums) {
     if (!schema || typeof schema !== 'object') return;
     for (const key of ['anyOf', 'oneOf']) {
         if (!schema[key]) continue;
+        // Branches repeat their shared members, so members are keyed under
+        // the union itself; `ctx<label>` counts the branch taken.
         schema[key].forEach((b, i) => {
             if (!fits(value, b)) return;
             const label = branchLabel(b, i);
-            walk(value, b, label ? `${ctx}${label}` : ctx, hits, enums);
+            if (label) note(hits, `${ctx}${label}`, true, { has: false });
+            walk(value, b, ctx, hits, enums);
         });
     }
     if (schema.allOf) for (const b of schema.allOf) walk(value, b, ctx, hits, enums);
@@ -147,8 +171,11 @@ function walk(value, schema, ctx, hits, enums) {
             if (!('x-livesnap-columnDefault' in p)) walk(v, p, key, hits, enums);
             else if (p.items) for (const c of v ?? []) walk(c, p.items, `${key}[]`, hits, enums);
         } else if (typeof schema.additionalProperties === 'object') {
-            note(hits, `${ctx}{}`, k, { has: false });
-            walk(v, schema.additionalProperties, `${ctx}{}`, hits, enums);
+            const mk = mapKey(schema, ctx, k);
+            note(hits, mk, k, { has: false });
+            // A per-name member keeps its name in the keys below it.
+            walk(v, mk.endsWith('{}') ? schema.additionalProperties : resolve(schema.additionalProperties).schema,
+                mk, hits, enums);
         }
     }
 }
@@ -289,16 +316,16 @@ async function run(outDir, jobs, every, listFile) {
 // Every property key the schema defines, with the same naming as walk().
 function schemaKeys() {
     const keys = new Map();
-    const seen = new Set();
+    const seen = new Map();
     const visit = (s, ctx) => {
         if (!s || typeof s !== 'object' || s.$ref) return;
-        const sig = `${ctx}`;
-        if (seen.has(sig)) return;
-        seen.add(sig);
+        if (!seen.has(ctx)) seen.set(ctx, new Set());
+        if (seen.get(ctx).has(s)) return;
+        seen.get(ctx).add(s);
         for (const key of ['anyOf', 'oneOf']) {
             (s[key] ?? []).forEach((b, i) => {
                 const label = branchLabel(b, i);
-                if (label) visit(b, `${ctx}${label}`);
+                if (label) { keys.set(`${ctx}${label}`, ''); visitMembers(b, ctx); }
             });
         }
         for (const b of s.allOf ?? []) visit(b, ctx);
@@ -311,8 +338,20 @@ function schemaKeys() {
             visit(p, key);
         }
         if (typeof s.additionalProperties === 'object') {
-            keys.set(`${ctx}{}`, '');
-            visit(s.additionalProperties, `${ctx}{}`);
+            const names = mapNames(s, ctx);
+            const members = names?.startsWith('enum_') ? DEFS[names].enum.map((n) => `${ctx}{${n}}`) : [`${ctx}{}`];
+            for (const m of members) {
+                keys.set(m, '');
+                visit(m.endsWith('{}') ? s.additionalProperties : resolve(s.additionalProperties).schema, m);
+            }
+        }
+    };
+    // A union branch's members, keyed under the union (walk() does the same).
+    const visitMembers = (b, ctx) => {
+        for (const [k, p] of Object.entries(b.properties ?? {})) {
+            const key = `${ctx}.${k}`;
+            if (!keys.has(key)) { const d = defaultOf(p); keys.set(key, d.has ? sampleText(d.value) : ''); }
+            if (!('x-livesnap-columnDefault' in p)) visit(p, key);
         }
     };
     for (const [name, def] of Object.entries(DEFS)) if (!name.startsWith('enum_')) visit(def, name);
@@ -363,6 +402,18 @@ function merge(outFile, files) {
         enumRows.push([n, seen.size, def.enum.length, def.enum.filter((v) => !seen.has(v)).join(' ')]);
     }
     fs.writeFileSync(outFile.replace(/\.tsv$/, '-enums.tsv'), `${enumRows.map((r) => r.join('\t')).join('\n')}\n`);
+    // The summary lists: defaulted keys never or rarely set, keys never
+    // present at all, and keys without a default that held one value.
+    const lines = [];
+    const list = (title, rows) => { lines.push(`## ${title} (${rows.length})`, ...rows, ''); };
+    const all = [...keys].sort((a, b) => (a[0] < b[0] ? -1 : 1));
+    list('defaulted keys never set', all.filter(([k, d]) => d !== '' && d !== '?' && !(total.get(k)?.set)).map(([k, d]) => `${k}\t${d}`));
+    list('defaulted keys set in 1-4 records', all.filter(([k, d]) => d !== '' && d !== '?' && total.get(k)?.set > 0 && total.get(k).set < 5)
+        .map(([k]) => `${k}\t${total.get(k).set}\t${[...total.get(k).samples].slice(0, 6).join(' | ')}`));
+    list('keys never present', all.filter(([k]) => !total.get(k)?.present).map(([k]) => k));
+    list('keys without a default holding one value', all.filter(([k, d]) => d === '' && total.get(k)?.present && total.get(k).samples.size <= 1)
+        .map(([k]) => `${k}\t${[...total.get(k).samples].join(' | ')}`));
+    fs.writeFileSync(outFile.replace(/\.tsv$/, '-summary.txt'), lines.join('\n'));
     const withDefault = [...keys].filter(([k, d]) => d !== '' && d !== '?');
     const count = (pred) => withDefault.filter(([k]) => pred(total.get(k)?.set ?? 0)).length;
     console.log(`${inputs} inputs, ${records} records, ${failures} failures; ${keys.size} keys, `
