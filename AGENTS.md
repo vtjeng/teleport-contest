@@ -13,6 +13,69 @@ Vincent set this arrangement on 2026-10-31 and revised it for Phase II on
   progress, and record each such use in the work log with its reason.
 - Keep a work log Vincent can read instead of the chat.
 
+## Standing decisions
+
+Vincent made these decisions between 2026-11-20 and 2026-11-30, and they
+hold until he changes them. The work log at
+https://claude.ai/artifact/G1KXkSFzwcJSi5qmFDtqug records each one, with
+its date, under Settled. It also holds the plan for the next judge cycles.
+
+### Priorities
+
+- Correctness comes before code size.
+- A correctness part that scores 24.5 of 25 or more is good enough for
+  now. Put new work on the parts below that. On 2026-11-30 only Livesnap
+  was below it.
+- Don't hold back a correctness change because of its size. Record each
+  candidate's added bytes from `score-diff` in the work log, so the size
+  work that follows Livesnap can find them.
+
+### Judge cycles
+
+The judge scores whatever `main` holds, about every eight hours. The
+specifications and the C source leave some behaviour open, and the only
+way to settle it is to publish one version and read the judge's score.
+This file calls such a publish a judge test.
+
+- When a change that should raise correctness is ready, publish it for
+  the next cycle.
+- A judge test can share that cycle only if it affects a different score
+  part (Base, Livesnap, Undo or Extension). Otherwise it waits for the
+  next cycle.
+- Run each judge test as soon as a cycle is free for it. Don't save judge
+  tests for the end of the month.
+- Put several judge tests in one cycle when the score can still tell
+  their effects apart, for example because each affects a different part.
+- Keep the work log's "Judge cycle plan" up to date, and say for each
+  step whether it depends on an earlier cycle's result.
+
+### Livesnap values
+
+- When `FIELDS.md`'s wording and the value C stores disagree, write C's
+  value. On 2026-11-30 the judge showed that the reference writer does
+  this.
+
+### Other decisions
+
+- Cloud spending up to $100 in total is pre-approved. Report each run's
+  cost, and keep a running total in the work log, taken from the
+  `docs/cloud.md` ledger. Ask before a run that would take the total
+  above $100.
+- Debug mode counts as legal play. Exclude behaviour as "not legal play"
+  only when it is an internal-error path, a state that no input can
+  reach, or input the recorder refuses. List each exclusion in the work
+  log's "Excluded as not legal play" section.
+- Record known gaps in `docs/testing.md` under "Deliberate gaps". Don't
+  report them to the organisers.
+- You may run a competitor's public fork as a black box. Before reading
+  or diffing a competitor's source, ask Vincent, and name the commit
+  range and the reason.
+- You may build a patched C that dumps game state for comparison, such
+  as `tools/cstate/`. Keep its changes out of `nethack-c/recorder/` and
+  `phase2/`.
+- Never commit or publish readability question banks or the reader's
+  answers, because the judge's reader could find them.
+
 ## Goal and authoritative sources
 
 Phase II extends our Phase I JavaScript port of NetHack in four parts, each
