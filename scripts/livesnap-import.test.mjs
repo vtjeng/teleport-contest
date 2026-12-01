@@ -789,3 +789,16 @@ test('a long pending message keeps whether update_topl() wrapped it', async () =
         assert.deepEqual(again, pending);
     }
 });
+
+// A blind, punished hero: the import's vision recalculation feels the
+// squares around him, and display.c feel_location() sets u.bc_felt's chain
+// bit there, which the exporting game had cleared (FIELDS 5.1 `feltMask`).
+// This synthetic game is blind and chained at boundary 628, where the
+// record's feltMask is 0 and an import used to export 2.
+test('an import keeps a blind punished hero\'s felt ball and chain', async () => {
+    const { checkSession } = await import('./livesnap-roundtrip.mjs');
+    const result = await checkSession(
+        new URL('../recordings/synthetic/level-loading-g01046.session.json', import.meta.url).pathname, '628',
+        { keys: 10, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
+    assert.deepEqual(result, { checked: 1, failed: 0 });
+});

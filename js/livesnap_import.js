@@ -1841,18 +1841,19 @@ async function redraw(state, p, glyphs) {
     // the map as it was); FIELDS 6.1 `everSeen` is what the record says.
     const everSeen = [];
     for (let m = state.level.monlist; m; m = m.nmon) everSeen.push([m, m.meverseen]);
+    const felt = state.u.bc_felt;
     await cliparound(state.u.ux, state.u.uy, state);
     await vision_recalc_async(0);
-    const felt = state.u.bc_felt;
     await docrt();
     for (const [m, flag] of everSeen) m.meverseen = flag;
     notice_mon_on(state);
     const grid = lastseentyp_grid(state);
     seen.forEach((col, x) => { grid[x] = col; });
     state.level.locations.forEach((col, x) => col.forEach((loc, y) => { [loc.waslit, loc.seenv] = memory[x][y]; }));
-    // For a blind hero, docrt() feels the squares around him, and
-    // display.c feel_location() clears u.bc_felt's bit for a ball or chain
-    // not on top there; the exporting game ran no such redraw.
+    // For a blind hero, the vision recalculation and docrt() feel the
+    // squares around him, and display.c feel_location() sets or clears
+    // u.bc_felt's bit for a ball or chain there; the exporting game ran no
+    // such redraw.
     state.u.bc_felt = felt;
     state.level.locations.forEach((col, x) => col.forEach((loc, y) => { loc.remembered_glyph = glyphs[x][y]; }));
     // FIELDS 14, "Drawn glyphs": a null list (the default) is a writer that
