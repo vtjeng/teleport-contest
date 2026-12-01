@@ -23,7 +23,7 @@
 // Each field is 'macos' or 'linux'. Callers read it when they run, except
 // that js/files.js folds its tables of installed names when it loads, so
 // set filenames before the modules load.
-const RECORDING_HOST = 'linux';
+const RECORDING_HOST = 'macos';
 export const recorderHost = {
     qsort: RECORDING_HOST, abort: RECORDING_HOST, filenames: RECORDING_HOST,
 };
