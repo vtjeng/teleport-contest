@@ -66,8 +66,24 @@ export function cSections(name, value) {
             nh_lua_variables: Object.fromEntries(Object.entries(value.nh_lua_variables)
                 .filter(([, v]) => !(v && typeof v === 'object' && !Object.keys(v).length))) };
     }
+    // cmdbind_get() finds a key wherever it sits in gc.Cmd.cmdbinds, and
+    // each key occurs once, so the bindings are compared by key, not by
+    // their place in the chain. cmdbind_add() with no command and no
+    // existing binding adds a node with a null command (cmd.c:2139-2161),
+    // as update_rest_on_space() does for <space> and reset_commands() for
+    // keys that a number_pad change frees. Every reader tests the command
+    // except handler_rebind_keys(), which dereferences it, and
+    // get_changed_key_binds(), whose mark matters only for a key that is
+    // some command's default, which these are not. The port keeps no such
+    // node, so they are dropped.
+    if (name === 'options' && value.cmdbinds) {
+        return { ...value, cmdbinds: byKey(value.cmdbinds.filter((b) => b.command !== null || b.userbind)) };
+    }
     return value;
 }
+
+const byKey = (binds) => Object.fromEntries([...binds].sort((a, b) => a.key - b.key)
+    .map(({ key, ...rest }) => [key, rest]));
 
 function locColumn(game, read) {
     const out = [];
@@ -253,8 +269,8 @@ export function jsSections(game) {
             apelist: chain(s.ga?.apelist, 'next'),
             plinemsg_types: chain(s.gp?.plinemsg_types, 'next'),
             menu_colorings: chain(s.gm?.menu_colorings, 'next'),
-            cmdbinds: (s.commandBindings?.bindings ?? []).map((b) => ({ key: b.key & 0xFF,
-                userbind: b.userbind, param: b.param ?? null, command: b.command })),
+            cmdbinds: byKey((s.commandBindings?.bindings ?? []).map((b) => ({ key: b.key & 0xFF,
+                userbind: b.userbind, param: b.param ?? null, command: b.command }))),
         },
         // js/nhlua.js keeps the tutorial's two callbacks as
         // state.tutorialCallbacks and the tutorial gates of
