@@ -134,3 +134,17 @@ test('stop_occupation() discards a canned sequence on its own',
         assert.equal(cmdq_peek(CQ_CANNED, state), null);
         assert.equal(state.multi, -1, 'nomul() ran after all');
     });
+
+test('cmdq_add_ec() queues the first extcmdlist row with the command\'s function', () => {
+    // cmd.c cmdq_add_ec() stores ext_func_tab_from_func(fn), the first
+    // extcmdlist row whose function is fn. "call" (C) and "name" (#name,
+    // M-n, N) share docallcmd, and "call" comes first, so a repeated #name
+    // is queued as "call". "call" is the only other command sharing a
+    // function with one before it, so it stands for that case; "kick"
+    // checks that a row with its own function is kept.
+    const state = makeState();
+    cmdq_add_ec(CQ_REPEAT, extcmdRow('name'), state);
+    cmdq_add_ec(CQ_REPEAT, extcmdRow('kick'), state);
+    const queued = state.command_queue[CQ_REPEAT].map((node) => node.ec_entry.ef_txt);
+    assert.deepEqual(queued, ['call', 'kick']);
+});

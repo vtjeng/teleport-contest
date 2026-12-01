@@ -2079,7 +2079,11 @@ export function cmdq_add_ec(q, entry, state = game) {
     if (!entry || typeof entry.ef_funct !== 'string') {
         throw new TypeError('cmdq_add_ec() requires an extcmdlist row');
     }
-    commandQueue(state)[q].push({ typ: CMDQ_EXTCMD, ec_entry: entry });
+    // C's cmdq_add_ec() takes the function and stores
+    // ext_func_tab_from_func(fn), the first row with it: #name (docallcmd)
+    // queues the "call" row, which Livesnap's repeatCommand names.
+    const first = extcmdlist.find((row) => row.ef_funct === entry.ef_funct);
+    commandQueue(state)[q].push({ typ: CMDQ_EXTCMD, ec_entry: first });
 }
 
 // C ref: cmd.c cmdq_add_key() (272-290). Pushes a single key onto the
