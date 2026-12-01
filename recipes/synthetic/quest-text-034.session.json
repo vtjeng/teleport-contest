@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "comment": "tools/synthetic/generators/script-and-option-state.mjs --seed 2026120102: quest text: legacy intro, portal level (the teleport menu's f was the Rogue level in this game, whose generation clears iflags.in_lua in mklev.c themerooms_post_level_generate())",
+  "segments": [
+    {
+      "seed": 1056915622,
+      "datetime": "20100109091234",
+      "nethackrc": "OPTIONS=name:Emrys,role:Priest,race:human,gender:female,align:neutral\nOPTIONS=playmode:debug,!tutorial,legacy,!tips,pettype:none\n",
+      "moves": " \u001b\u001b\u001b\u0016?\nf\u001b\u001b\u001b\u001by#chat\nh\u001b5s,nbk:\u001b#chat\nh5sh,kk,n20s,#chat\nhj",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/quest-text-034/.nethackrc"
+    }
+  ]
+}

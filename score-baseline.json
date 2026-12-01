@@ -16361,6 +16361,10 @@
       "screens": 532,
       "rng": 45792
     },
+    "synthetic/option-lists-035.session.json": {
+      "screens": 136,
+      "rng": 2773
+    },
     "synthetic/pilots-b13-t0-t0-00002.session.json": {
       "screens": 721,
       "rng": 10537
@@ -16548,6 +16552,10 @@
     "synthetic/pilots-b14-v4-p4-00013.session.json": {
       "screens": 818,
       "rng": 34447
+    },
+    "synthetic/quest-text-034.session.json": {
+      "screens": 57,
+      "rng": 3060
     },
     "synthetic/rare-commands-g00108.session.json": {
       "screens": 1226,

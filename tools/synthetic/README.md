@@ -322,6 +322,24 @@ Batches 17, 18 and 20 recorded a reduced subset of the 1,500-game design:
 `python3 subset.py <design.jsonl> <alloc.txt> <out.jsonl>` with the entry's
 `reducedAlloc` reproduces each recorded subset (`reducedSha256`).
 
+### `generators/script-and-option-state.mjs`: script, option and tutorial state
+
+Scripted debug-mode games that vary the state Livesnap writes in FIELDS
+4.6 (option lists), 11.5 (script state) and 11.6 (tutorial), for the C
+state oracle (`tools/cstate/`). It writes recipes directly, one per game,
+in three families: `option-lists` (MSGTYPE, MENUCOLOR,
+AUTOPICKUP_EXCEPTION and BIND lines), `tutorial-visit` (the tutorial
+taken, played and left by level teleport) and `quest-text` (the legacy
+introduction and level teleports to the quest levels, the portal level
+and the Astral Plane). `bash tools/cstate/scenarios.sh
+script-and-option-state.mjs <count> <seed> <jobs>` records each game
+twice and compares it with the oracle.
+
+The cloud run `cstate-scen-2` (`--count 1500 --seed 2026120102`) recorded
+1,500 games, each equal to its re-recording.
+`recipes/synthetic/option-lists-035` and `quest-text-034` are two of
+them, kept because the oracle found a difference in each.
+
 ## Pilot
 
 On 28 and 29 November 2026 (PST), 50 new games from six generators of four

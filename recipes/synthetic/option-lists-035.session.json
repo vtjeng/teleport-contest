@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "comment": "tools/synthetic/generators/script-and-option-state.mjs --seed 2026120102: option lists: msgtype, menucolor, autopickup-exception (a refused step onto a dart trap whose pile the autopickup exceptions name)",
+  "segments": [
+    {
+      "seed": 1732161030,
+      "datetime": "20101005191823",
+      "nethackrc": "OPTIONS=name:Fenna,role:Monk,race:human,gender:male,align:lawful\nOPTIONS=playmode:debug,!tutorial,!legacy,!tips,pettype:none,autopickup,pickup_types:$?!/=\"+\nMSGTYPE=stop \"There is .*here\"\nMSGTYPE=norep \"Unknown command.*\"\nOPTIONS=menucolors\nMENUCOLOR=\"cursed\"=red&bold\nAUTOPICKUP_EXCEPTION=\">.*rock\"\nAUTOPICKUP_EXCEPTION=\"<.*arrow\"\n",
+      "moves": " 5ski\u001b,jb5s5su\u001b5sbybl,b,k:5s:5s:sbs\u001bl5sj,i\u001bjns\u001bsujyi\u001bj:khnhku5s,:nl\u001bbhbb,njki\u001b5sji\u001bus5s,u5sjs,ylnb5sb,k,jk5sshsuy,i\u001bhsll:snukllhi\u001b\u001blkjk",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/option-lists-035/.nethackrc"
+    }
+  ]
+}
