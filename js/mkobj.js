@@ -512,7 +512,10 @@ const OBJ_ALIAS_DESCRIPTORS = Object.fromEntries(Object.entries({
     configurable: true,
     enumerable: false,
     get() { return this[source]; },
-    set(value) { this[source] = value; },
+    // C's bitfields hold integers: `obj.on_ice = true` stores 1, as C's
+    // `otmp->on_ice = 1` does, so the backing field (recharged, written to
+    // Livesnap as an integer) and stack comparisons see C's value.
+    set(value) { this[source] = typeof value === 'boolean' ? +value : value; },
 }]));
 
 // Installed by newObject() on every new object, and by restore.c restobj()'s
