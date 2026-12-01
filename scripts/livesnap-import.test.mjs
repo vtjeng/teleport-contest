@@ -715,3 +715,23 @@ test('an import rebuilds the worn-slot bits of the no-property entry', async () 
     assert.equal(game.u.uprops[0].extrinsic, expected);
     await imported.session.close();
 });
+
+// FIELDS 8.2: a remembered generic object (objects.h GENERIC(), drawn with
+// its class's glyph) may be written as `object class` or by its object key,
+// `generic gem` being a valid enum:object-key. The kit's base save
+// remembers an object (a scroll) at cell 330 of its 1,680; any
+// remembered cell would do); written either way, the import must give the
+// same glyph, which our writer writes back as `object class`.
+test('a remembered generic object may be named by its object key', async () => {
+    const record = kit('base.livesnap.json');
+    const exports = [];
+    for (const detail of [{ kind: 'object class', objectClass: 'gem' }, { kind: 'object', object: 'generic gem' }]) {
+        const copy = structuredClone(record);
+        copy.game.parts['level:1'].map.memory.rememberedGlyph[330] = { kind: 'object', detail };
+        const { session } = await importLivesnap(copy, withModules(record.config));
+        exports.push((await session.exportLivesnap()).game.parts['level:1'].map.memory.rememberedGlyph[330]);
+        await session.close();
+    }
+    assert.deepEqual(exports[1], exports[0]);
+    assert.deepEqual(exports[0].detail, { kind: 'object class', objectClass: 'gem' });
+});

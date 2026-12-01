@@ -290,6 +290,15 @@ const WRITTEN_GLYPHS = new Map();
 let GLYPH_LIKE = new Map();
 const asLike = (v) => (typeof v === 'string' ? GLYPH_LIKE.get(v) ?? v : v && typeof v === 'object'
     ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, asLike(x)])) : v);
+// display.h's generic objects (objects.h GENERIC(), otyp 1..16) have
+// class-only glyphs, which js/livesnap.js writes as `object class`; a
+// record may name one by its object key instead (`generic gem`, a valid
+// enum:object-key), which is the same glyph.
+function genericAsClass(record) {
+    const otyp = record.detail?.kind === 'object' ? KEYS.object.indexOf(record.detail.object) : -1;
+    return otyp > 0 && otyp < 17
+        ? { ...record, detail: { kind: 'object class', objectClass: KEYS.objectClass[otyp] } } : record;
+}
 function glyphNumber(record) {
     if (!GLYPHS) {
         GLYPHS = new Map();
@@ -297,7 +306,7 @@ function glyphNumber(record) {
     }
     const written = JSON.stringify(record);
     if (!WRITTEN_GLYPHS.has(written))
-        WRITTEN_GLYPHS.set(written, GLYPHS.get(glyphKey(asLike(record))) ?? G.GLYPH_UNEXPLORED_OFF);
+        WRITTEN_GLYPHS.set(written, GLYPHS.get(glyphKey(genericAsClass(asLike(record)))) ?? G.GLYPH_UNEXPLORED_OFF);
     return WRITTEN_GLYPHS.get(written);
 }
 function sortKeys(v) {
