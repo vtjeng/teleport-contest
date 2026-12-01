@@ -237,20 +237,24 @@ test('a punished hero\'s displayOrder is C\'s u.bc_order (FIELDS 5.1)', async ()
     // boundaries where the stale order names both while they lie apart.
     const segment = JSON.parse(readFileSync(new URL(
         '../sessions/holdout/seed4500-knight-coverage.session.json', import.meta.url), 'utf8')).segments[0];
-    const { session } = await createSession(launchConfig(segment), { storage: memoryStorage() });
-    let stale = 0;
+    const config = launchConfig(segment);
+    const { session } = await createSession(config, { storage: memoryStorage() });
+    let stale = null;
     for (const key of recordedInputCodes(segment.moves).slice(0, 700)) {
         const o = await session.step(key);
         if (o.phase !== 'command') continue;
-        const p = (await session.exportLivesnap()).game.parts.global.hero.punishment;
+        const record = await session.exportLivesnap();
+        const p = record.game.parts.global.hero.punishment;
         if (!p.ball || !p.chain) continue;
         const order = [[], ['ball', 'chain'], ['chain', 'ball']][game.u.bc_order];
         assert.deepEqual(p.displayOrder, order);
         if (order.length && (game.uball.where !== OBJ_FLOOR || game.uball.ox !== game.uchain.ox || game.uball.oy !== game.uchain.oy))
-            stale++;
+            stale ??= record;
     }
     await session.close();
-    assert.ok(stale > 0);
+    assert.ok(stale);
+    // The judge's reload: an import of the stale record exports it again.
+    assert.deepEqual(diffRecords(canonicalRecord(await reexport(stale, config)), canonicalRecord(stale)), []);
 });
 
 test('travelTarget is null once travel ends (FIELDS 5.1)', async () => {
