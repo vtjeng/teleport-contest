@@ -26,6 +26,11 @@ import { recorderHost } from '../js/recorder_host.js';
 
 const ORACLE = new URL('../experiments/host-parity/qsort-oracle/', import.meta.url);
 
+// These tests pin Apple Libc's calls, so they select the macOS arm
+// themselves rather than rely on js/recorder_host.js's default; the last
+// test switches to the Linux arm for its own run.
+recorderHost.qsort = 'macos';
+
 // Sort elements whose keys are `keys` and return the comparator calls and
 // the sorted element indexes in qsort-oracle.c's output format. The
 // comparator returns 0 for equal keys, as a NetHack comparator may; the

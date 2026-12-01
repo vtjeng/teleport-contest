@@ -11,13 +11,21 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { RECORDER_CONFIGFILE, RECORDER_HOME } from '../js/cfgfiles.js';
-import {
+import { recorderHost } from '../js/recorder_host.js';
+
+// The resolveHostRootPath tests pin the judge's case-folding volume, so this
+// file selects the macOS file-name arm itself rather than rely on
+// js/recorder_host.js's default. js/files.js folds its tables of host names
+// when it loads, so the field is set before any module that imports it is
+// evaluated: the rest are imported dynamically below.
+recorderHost.filenames = 'macos';
+const { RECORDER_CONFIGFILE, RECORDER_HOME } = await import('../js/cfgfiles.js');
+const {
     read_wizkit, resolveHostRootPath, resolveRecorderHomePath,
-} from '../js/files.js';
-import { GameDisplay } from '../js/game_display.js';
-import { game } from '../js/gstate.js';
-import { parseNethackrc } from '../js/options.js';
+} = await import('../js/files.js');
+const { GameDisplay } = await import('../js/game_display.js');
+const { game } = await import('../js/gstate.js');
+const { parseNethackrc } = await import('../js/options.js');
 
 test('WIZKIT keeps the last statement, munged, in at most 127 bytes', () => {
     // parse_config_line() runs mungspaces() over the line and skips one space
