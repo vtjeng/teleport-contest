@@ -1814,6 +1814,7 @@ function restoreDisplayOptions(state, p) {
         attr: Number(attr.get(d.menuHeadingAttribute) ?? 7) };
     // js/options.js parseNethackrc() makes status_conditions for every game.
     for (const c of X.CONDITIONS) i.status_conditions[lcase(c)] = d.statusConditions.includes(c);
+    state.gc.condmenu_sortorder = d.statusConditionSort === 'ranking' ? 1 : 0;
     // A symbol set chosen in play: the rc file's is installed already.
     // options.c doset() then runs reglyph_darkroom() (opt_need_redraw),
     // which gives S_darkroom the new set's S_room; the remembered glyphs it

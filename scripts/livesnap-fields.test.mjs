@@ -402,3 +402,22 @@ test('a left level\'s engraving text starts at its buffer, as savelev() leaves i
     assert.deepEqual(validateRecord(record), []);
     assert.deepEqual(diffRecords(canonicalRecord(await reexport(record, config)), canonicalRecord(record)), []);
 });
+
+test('statusConditionSort is the status-condition menu\'s sort order (FIELDS 14)', async () => {
+    // botl.c cond_menu()'s "change sort order" entry flips
+    // gc.condmenu_sortorder from 0 (alphabetically) to 1 (by ranking); it is
+    // set here by hand, as that menu would leave it.
+    const config = rc('');
+    const { session, observation } = await createSession(config, { storage: memoryStorage() });
+    let o = observation;
+    while (o.phase !== 'command') o = await session.step('\x1b');
+    game.gc.condmenu_sortorder = 1;
+    const record = await session.exportLivesnap();
+    await session.close();
+    assert.equal(record.game.parts.presentation.displayOptions.statusConditionSort, 'ranking');
+    const { session: resumed } = await importLivesnap(structuredClone(record), config, { storage: memoryStorage() });
+    assert.equal(game.gc.condmenu_sortorder, 1);
+    const again = await resumed.exportLivesnap();
+    await resumed.close();
+    assert.equal(again.game.parts.presentation.displayOptions.statusConditionSort, 'ranking');
+});

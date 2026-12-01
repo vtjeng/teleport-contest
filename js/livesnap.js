@@ -2563,6 +2563,8 @@ export function presentationDocument(w) {
             statusLines: i.wc2_statuslines === 3 ? 'three' : 'two',
             statusHighlightTurns: i.hilite_delta ?? 0,
             statusConditions: CONDITIONS.filter((c) => i.status_conditions?.[lcase(c)]),
+            // botl.c cond_menu() sorts by gc.condmenu_sortorder (FIELDS 14).
+            statusConditionSort: state.gc?.condmenu_sortorder ? 'ranking' : 'alphabetical',
             persistentInventory: Boolean(i.perm_invent),
             persistentInventoryMode: PERMINV[i.perminv_mode] ?? 'none',
             menuHeadingColor: MENU_COLORS[headings.color] ?? 'no color',
