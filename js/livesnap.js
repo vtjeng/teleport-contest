@@ -775,7 +775,10 @@ function commandContext(w) {
         'starved'][i];
     // makemon.c align_shift()'s statics oldmoves and lev (a special level).
     const align = s.align_shift_static;
-    const jingle = String.fromCharCode(...c.jingle.filter(Boolean));
+    // C's string ends at its NUL; music.c improvised_notes() leaves a longer
+    // earlier tune's notes after it.
+    const end = c.jingle.indexOf(0);
+    const jingle = String.fromCharCode(...(end < 0 ? c.jingle : c.jingle.slice(0, end)));
     const travelcc = s.iflags.travelcc;
     return {
         wizardCount: c.no_of_wizards,
