@@ -14061,6 +14061,10 @@
       "screens": 98,
       "rng": 4743
     },
+    "shk.c/menu-pick-pay-items-hallucinating-display-rng.session.json": {
+      "screens": 1007,
+      "rng": 21215
+    },
     "shk.c/multi-shopkeeper-death.session.json": {
       "screens": 57,
       "rng": 4427
