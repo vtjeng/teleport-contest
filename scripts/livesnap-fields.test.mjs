@@ -10,6 +10,8 @@ import { createSession, importLivesnap } from '../phase2-adapter.mjs';
 import { canonicalRecord, diffRecords, validateRecord } from './livesnap-schema.mjs';
 import { launchConfig, memoryStorage } from './phase2-replay.mjs';
 import { recordedInputCodes } from '../js/jsmain.js';
+import { game } from '../js/gstate.js';
+import { OBJ_FLOOR } from '../js/const.js';
 import { kitModule } from './quendor-play.mjs';
 import { readFileSync } from 'node:fs';
 
@@ -225,34 +227,30 @@ test('a corpse\'s embedded monster is a floor remnant, not a deleted node (FIELD
     assert.deepEqual(diffRecords(canonicalRecord(await reexport(record, config)), canonicalRecord(record)), []);
 });
 
-test('a punished hero\'s displayOrder says where the ball and chain lie (FIELDS 5.1)', async () => {
-    // sessions/holdout/seed4500-knight-coverage: the knight is punished
-    // from early on and drags the ball while sighted. displayOrder must be
-    // empty exactly when the two are not on one floor square. Before the
-    // fix it copied u.bc_order, which C refreshes only while blind, and the
-    // first 700 keys gave stale values at key 512 and later.
+test('a punished hero\'s displayOrder is C\'s u.bc_order (FIELDS 5.1)', async () => {
+    // ball.c refreshes u.bc_order only while the hero is blind, so a
+    // sighted hero who picks the ball up keeps the order placebc() last set
+    // (BCPOS_CHAIN, chain on top). The record copies C's u.bc_order, stale
+    // or not, as both other black-box engines do. sessions/holdout/
+    // seed4500-knight-coverage: the knight is punished from early on and
+    // drags or carries the ball while sighted; its first 700 keys hold
+    // boundaries where the stale order names both while they lie apart.
     const segment = JSON.parse(readFileSync(new URL(
         '../sessions/holdout/seed4500-knight-coverage.session.json', import.meta.url), 'utf8')).segments[0];
     const { session } = await createSession(launchConfig(segment), { storage: memoryStorage() });
-    const counts = { same: 0, apart: 0 };
+    let stale = 0;
     for (const key of recordedInputCodes(segment.moves).slice(0, 700)) {
         const o = await session.step(key);
         if (o.phase !== 'command') continue;
-        const record = await session.exportLivesnap();
-        const p = record.game.parts.global.hero.punishment;
+        const p = (await session.exportLivesnap()).game.parts.global.hero.punishment;
         if (!p.ball || !p.chain) continue;
-        const object = (ref) => {
-            const [part, path] = ref.$ref.split('#');
-            return record.game.parts[part || 'global'].entities.objects[path.split('/').pop()];
-        };
-        const [ball, chain] = [object(p.ball), object(p.chain)];
-        const same = ball.placement.kind === 'floor' && chain.placement.kind === 'floor'
-            && String(ball.position) === String(chain.position);
-        counts[same ? 'same' : 'apart']++;
-        assert.equal(p.displayOrder.length > 0, same);
+        const order = [[], ['ball', 'chain'], ['chain', 'ball']][game.u.bc_order];
+        assert.deepEqual(p.displayOrder, order);
+        if (order.length && (game.uball.where !== OBJ_FLOOR || game.uball.ox !== game.uchain.ox || game.uball.oy !== game.uchain.oy))
+            stale++;
     }
     await session.close();
-    assert.ok(counts.same > 0 && counts.apart > 0);
+    assert.ok(stale > 0);
 });
 
 test('travelTarget is null once travel ends (FIELDS 5.1)', async () => {
