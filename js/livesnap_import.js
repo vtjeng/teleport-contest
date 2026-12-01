@@ -1805,6 +1805,10 @@ function restoreDisplayOptions(state, p) {
         perminv_mode: Number(flip(X.PERMINV).get(d.persistentInventoryMode) ?? 0),
         menuobjsyms: at(X.MENU_OBJSYMS, d.menuObjectSymbols), menu_overlay: d.menuOverlay,
         use_menu_color: d.useMenuColor, toptenwin: d.topScoresWindow });
+    // options.c set_menuobjsyms_flags(): the two flags the menus read go with
+    // the mode, which a game may have changed in play from the rc file's.
+    i.menu_head_objsym = (i.menuobjsyms & 1) !== 0;
+    i.use_menu_glyphs = (i.menuobjsyms & (2 | 4)) !== 0;
     i.menu_headings = { ...i.menu_headings, color: at(X.MENU_COLORS, d.menuHeadingColor, 8),
         attr: Number(attr.get(d.menuHeadingAttribute) ?? 7) };
     // js/options.js parseNethackrc() makes status_conditions for every game.

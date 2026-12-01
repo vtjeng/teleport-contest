@@ -814,3 +814,18 @@ test('an imported Monk in a suit keeps the suit\'s to-hit penalty', async () => 
         { keys: 10, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
     assert.deepEqual(result, { checked: 1, failed: 0 });
 });
+
+// FIELDS 14 `menuObjectSymbols` is iflags.menuobjsyms; options.c
+// set_menuobjsyms_flags() derives the two flags menus read from it (bit 1:
+// class symbol in headers; bits 2 and 4: symbols on entries). The kit save
+// keeps the default, `entries without headers` (4); a record saying
+// `headers` (1) must turn entry symbols off and header symbols on.
+test('an import applies the menu object symbol mode to the flags menus read', async () => {
+    const record = kit('base.livesnap.json');
+    const copy = structuredClone(record);
+    copy.game.parts.presentation.displayOptions = { ...copy.game.parts.presentation.displayOptions, menuObjectSymbols: 'headers' };
+    const { session } = await importLivesnap(copy, withModules(record.config));
+    const { menuobjsyms, menu_head_objsym, use_menu_glyphs } = game.iflags;
+    await session.close();
+    assert.deepEqual({ menuobjsyms, menu_head_objsym, use_menu_glyphs }, { menuobjsyms: 1, menu_head_objsym: true, use_menu_glyphs: false });
+});
