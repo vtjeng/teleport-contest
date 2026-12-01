@@ -340,3 +340,23 @@ test('a migrating monster\'s believedHeroPosition and track are C\'s mux, muy an
     assert.deepEqual(validateRecord(record), []);
     assert.deepEqual(diffRecords(canonicalRecord(await reexport(record, config)), canonicalRecord(record)), []);
 });
+
+test('a room a des file adds after level creation has an originalType (FIELDS 8.3)', async () => {
+    // makelevel() sets orig_rtype for its own rooms; Minetown's file loaded
+    // by debug mode's #wizloadlua (any des file with rooms would do) adds
+    // rooms after that, through mklev.c add_room(), which must still give
+    // the REQUIRED originalType: 0, OROOM, as an unused C rooms slot holds.
+    const config = rc('OPTIONS=playmode:debug\n');
+    const { session, observation } = await createSession(config, { storage: memoryStorage() });
+    let o = observation;
+    while (o.phase !== 'command') o = await session.step('\x1b');
+    const before = Object.keys((await session.exportLivesnap()).game.parts['level:1'].rooms).length;
+    for (const key of '#wizloadlua\nminetn-5\n') o = await session.step(key);
+    while (o.phase !== 'command') o = await session.step('\x1b');
+    const record = await session.exportLivesnap();
+    await session.close();
+    const rooms = Object.values(record.game.parts['level:1'].rooms);
+    assert.ok(rooms.length > before);
+    for (const room of rooms.slice(before)) assert.equal(room.originalType, 'ordinary room');
+    assert.deepEqual(validateRecord(record), []);
+});

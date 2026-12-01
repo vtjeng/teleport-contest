@@ -2635,10 +2635,14 @@ function add_room(lowx, lowy, hix, hiy, lit, rtype, special) {
     // the slot add_room() gave it, stale after the sort, and Livesnap saves
     // that value (phase2/state/FIELDS.md 8.3 Room.roomNumberIndex), so the
     // port keeps it here; nothing else reads it.
+    // orig_rtype: C reuses the svr.rooms slot, and makelevel() sets
+    // orig_rtype only for the rooms it made; a room a des file adds later
+    // (#wizloadlua) keeps the slot's, 0 (OROOM) in a slot not yet used.
     const croom = {
         roomnoidx: g.level.nroom,
         created_roomnoidx: g.level.nroom,
         needfill: 0,
+        orig_rtype: 0,
     };
     do_room_or_subroom(croom, lowx, lowy, hix, hiy, lit, rtype, special, true);
     g.level.rooms[g.level.nroom] = croom;
@@ -2665,6 +2669,7 @@ export function add_subroom(proom, lowx, lowy, hix, hiy, lit, rtype, special) {
     const croom = {
         roomnoidx: MAXNROFROOMS + 1 + g.nsubroom,
         needfill: FILL_NONE,
+        orig_rtype: 0, // as add_room()'s
     };
     do_room_or_subroom(
         croom,
