@@ -603,13 +603,9 @@ function heroRecord(w) {
         position: [u.ux, u.uy],
         previousPosition: [u.ux0, u.uy0],
         direction: { dx: u.dx, dy: u.dy, dz: u.dz },
-        // (u.tx, u.ty) as C holds it: the last travel destination, kept
-        // after travel ends, or null while both are 0 (never set). FIELDS
-        // 5.1 says null once context.travel is clear, but the kit's example
-        // saves copy C's raw values elsewhere (savedHumanGender, the stale
-        // roomNumberIndex), and they leave this null for a hero who never
-        // travelled, whose u.tx and u.ty are 0.
-        travelTarget: u.tx || u.ty ? [u.tx, u.ty] : null,
+        // FIELDS 5.1: (u.tx, u.ty) only while context.travel is set; null
+        // once travel ends, although C keeps u.tx and u.ty.
+        travelTarget: s.context.travel ? [u.tx, u.ty] : null,
         level: lid(u.uz),
         previousLevel: lid(u.uz0),
         // u.utolev / u.utotype (UTOTYPE_* bits): a pending level change.
