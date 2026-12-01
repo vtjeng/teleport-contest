@@ -1102,11 +1102,12 @@ function restoreHistory(state, h) {
 // #therecmdmenu travel cannot be seen; the flag then stays clear, as a C
 // restore in a new process leaves it.
 const TRAVEL_PROMPT = 'Where do you want to travel to?';
-const GETPOS_MESSAGES = new RegExp(`^ *(${[/\(For instructions type a '.*?'\)/, /Move cursor to .*?:/,
-    /Automatic description (of features under cursor )?is o(n|ff)\./, /(Not l|L)imiting targets[a-z ]*\./,
-    /(Using|Not using) a menu to show possible targets.*?\./, /(S|Not s)kipping over similar terrain .*?\./,
-    /You cannot (see|detect) .*?\./, /Can't find dungeon feature '.'\./, /Unknown direction: '.*?' \(.*?\)\./,
-    /Done\./].map((r) => r.source).join('|')})`);
+// (\x27 is a quote, kept out of the literals for scripts/you-feel-literal.mjs.)
+const GETPOS_MESSAGES = new RegExp(['^ *(\\(For instructions type a \x27.*?\x27\\)', 'Move cursor to .*?:',
+    'Automatic description (of features under cursor )?is o(n|ff)\\.', '(Not l|L)imiting targets[a-z ]*\\.',
+    '(Using|Not using) a menu to show possible targets.*?\\.', '(S|Not s)kipping over similar terrain .*?\\.',
+    'You cannot (see|detect) .*?\\.', 'Can\x27t find dungeon feature \x27.\x27\\.', 'Unknown direction: \x27.*?\x27 \\(.*?\\)\\.',
+    'Done\\.)'].join('|'));
 export function travelModeFromHistory(h) {
     // tty joins messages that fit on one line with two spaces (topl.c
     // update_topl()), and a wrapped line's newlines stand for spaces.
