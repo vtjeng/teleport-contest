@@ -21,6 +21,9 @@
 //   com_pager_core()): the legacy introduction, and debug-mode level
 //   teleports to the quest portal level, the quest levels and the Astral
 //   Plane (angel_cuss), with turns spent there.
+// - tutorial-exit and quest-text-restore (only with --families): the
+//   tutorial accepted at its menu and left by #quit; quest text loaded
+//   again after a save and restore on a quest level. See each function.
 //
 // Every game runs in debug mode (playmode:debug) so that it can reach these
 // places in a few keys. Deterministic for --seed.
@@ -126,15 +129,57 @@ function questText(id) {
     return { id, comment: `quest text: ${notes.join(', ')}`, rc, moves };
 }
 
-const MAKERS = { 'option-lists': optionLists, 'tutorial-visit': tutorialVisit, 'quest-text': questText };
+// The tutorial's other entry and exits: accepted at ask_do_tutorial()'s
+// "Do you want a tutorial?" menu (no tutorial option in the file) or by
+// the option, then left by #quit, whose done2() asks "Switch from the
+// tutorial back to regular play?" (yes: abandon_tutorial, the end.c
+// rcfile_only_this_option() re-read and "Resuming regular play."; no: the
+// "Really quit without saving?" query, declined), or by level teleport.
+function tutorialExit(id) {
+    const asked = chance(0.5);
+    const rc = character() + `OPTIONS=playmode:debug,${asked ? '' : 'tutorial,'}!legacy,!tips,pettype:none\n`;
+    const notes = [asked ? 'accepted at the menu' : 'tutorial option'];
+    // The welcome message's --More-- comes first, then the menu.
+    let moves = `${asked ? ' y' : ' '}${ESC}${ESC}${ESC}${play(rng.range(5, 30))}`;
+    if (chance(0.3)) { moves += `#quit\nnn${ESC}${play(rng.range(3, 10))}`; notes.push('switch declined'); }
+    const exit = pick(['quit', 'quit', 'teleport']);
+    moves += exit === 'quit' ? `#quit\ny${ESC}${ESC}${ESC}` : `\x16?\n${pick(['a', 'b'])}${ESC}${ESC}${ESC}`;
+    notes.push(exit === 'quit' ? 'left by #quit' : 'left by level teleport');
+    moves += play(rng.range(5, 30));
+    return { id, comment: `tutorial exit: ${notes.join(', ')}`, rc, moves };
+}
+
+// The quest pager's Lua state is not saved (questpgr.c questlua is a
+// static), so after a save and restore on a quest level the next quest
+// message loads it again. The first segment teleports to a quest level and
+// saves; the second restores, chats in every direction (a guardian or the
+// leader may stand next to the hero), plays, and in most games leaves for
+// the main dungeon and teleports back, which on the home level gives
+// on_start()'s "nexttime" text.
+function questTextRestore(id) {
+    const rc = character() + 'OPTIONS=playmode:debug,!tutorial,!legacy,!tips,pettype:none\n';
+    const [dest, note] = pick([[`>y`, 'quest home'], [`>y`, 'quest home'], [`>A`, 'quest goal']]);
+    const first = ` ${ESC}${ESC}${ESC}\x16?\n${dest}${ESC}${ESC}${ESC}${ESC}${play(rng.range(2, 10))}Sy`;
+    const chats = ['h', 'j', 'k', 'l', 'y', 'u', 'b', 'n'].map((d) => `#chat\n${d}${ESC}${ESC}`).join('');
+    let second = ` ${ESC}${ESC}${chats}${play(rng.range(5, 20), ['#chat\nh', '#chat\nl', '20s'])}`;
+    const notes = [note];
+    if (chance(0.7)) {
+        second += `\x16?\na${ESC}${ESC}${ESC}${play(3)}\x16?\n${dest}${ESC}${ESC}${ESC}${ESC}${play(rng.range(5, 15))}`;
+        notes.push('left and returned');
+    }
+    return { id, comment: `quest text after restore: ${notes.join(', ')}`, rc, segments: [first, second] };
+}
+
+const MAKERS = { 'option-lists': optionLists, 'tutorial-visit': tutorialVisit, 'quest-text': questText,
+    'tutorial-exit': tutorialExit, 'quest-text-restore': questTextRestore };
 fs.mkdirSync(OUT, { recursive: true });
 for (let n = 0; n < COUNT; n++) {
     const family = FAMILIES[n % FAMILIES.length];
     const id = `${family}-${String(Math.floor(n / FAMILIES.length) + 1).padStart(3, '0')}`;
     const g = MAKERS[family](id);
     const recipe = { version: 5, comment: `tools/synthetic/generators/script-and-option-state.mjs --seed ${SEED}: ${g.comment}`,
-        segments: [{ seed: 1 + rng.int(0x7fffffff), datetime: date(), nethackrc: g.rc, moves: g.moves,
-            tzOffset: 240, configfile_path: `/tmp/nhrc/recipes/synthetic/${id}/.nethackrc` }] };
+        segments: (g.segments ?? [g.moves]).map((moves) => ({ seed: 1 + rng.int(0x7fffffff), datetime: date(), nethackrc: g.rc, moves,
+            tzOffset: 240, configfile_path: `/tmp/nhrc/recipes/synthetic/${id}/.nethackrc` })) };
     fs.writeFileSync(path.join(OUT, `${id}.session.json`), `${JSON.stringify(recipe, null, 2)}\n`);
 }
 console.log(`${COUNT} recipes in ${OUT}`);
