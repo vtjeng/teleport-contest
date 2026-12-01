@@ -829,3 +829,17 @@ test('an import applies the menu object symbol mode to the flags menus read', as
     await session.close();
     assert.deepEqual({ menuobjsyms, menu_head_objsym, use_menu_glyphs }, { menuobjsyms: 1, menu_head_objsym: true, use_menu_glyphs: false });
 });
+
+// display.c flush_screen() draws the status lines (bot()) before the map,
+// and FIELDS 14 "Drawn glyphs" has the reader flush the map after docrt().
+// With statuslines:3 the first status line shares screen row 21 with the
+// map's bottom row, so the exporter's screen shows the map there; a status
+// redraw after the flush covered it. This Barbarian's corridor runs along
+// that row at boundary 634.
+test('an import with three status lines draws the map over the first one, as flush_screen() does', async () => {
+    const { checkSession } = await import('./livesnap-roundtrip.mjs');
+    const result = await checkSession(
+        new URL('../recordings/synthetic/coverage-directed-late-game-g20-01033.session.json', import.meta.url).pathname, '634',
+        { keys: 10, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
+    assert.deepEqual(result, { checked: 1, failed: 0 });
+});

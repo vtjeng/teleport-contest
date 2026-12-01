@@ -133,7 +133,7 @@ import { notice_mon_off, notice_mon_on } from './hack.js';
 import { reset_glyphmap } from './display_glyphmap.js';
 import { init_vision_globals, vision_reset, vision_recalc_async } from './vision.js';
 import {
-    bot, docrt, flush_screen, installLevel, reglyph_darkroom, timebot_now, map_glyphinfo, remembered_glyph_from_presentation, show_glyph_cell,
+    docrt, flush_screen, installLevel, reglyph_darkroom, timebot_now, map_glyphinfo, remembered_glyph_from_presentation, show_glyph_cell,
 } from './display.js';
 import { cliparound } from './wintty.js';
 import { phase_of_the_moon, friday_13th, getnow } from './calendar.js';
@@ -1884,10 +1884,11 @@ async function redraw(state, p, glyphs) {
                 show_glyph_cell(x, y, map_glyphinfo(want, state));
         }
     }
+    // display.c flush_screen() draws the status lines (docrt() set
+    // disp.botlx) and then the map, so with statuslines:3 the map's bottom
+    // row covers the first status line, as on the exporter's screen.
     await flush_screen(1);
     if (reflections) runtime.reflections = reflections;
-    state.disp.botlx = true;
-    await bot();
     const display = state.nhDisplay;
     // FIELDS 14: "readers join the elements with \n".
     const shown = p?.messageWindow?.currentMessages?.join('\n');
