@@ -4140,10 +4140,9 @@ export function unmap_object(x, y, state = game) {
  * every same-level hero step, which is where a walk turns a remembered `!`
  * or `*` from its class colour into the object's own.
  *
- * C's newsym_force() is newsym() plus the glyph buffer's dirty bookkeeping.
- * js/display.js flush_screen() repaints from game.level rather than from a
- * dirty range, so newsym() alone carries the whole live effect here. A
- * caller with another state supplies its own redraw callback.
+ * C redraws each such spot with newsym_force(): newsym(), then the glyph
+ * buffer entry is marked new so the next flush prints it. A caller with
+ * another state supplies its own redraw callback.
  *
  * The default redraw below is newsym(), which takes no state and reads the
  * module-global `game`. Keep the foreign-state guard unless a caller supplies
@@ -4177,7 +4176,12 @@ export function see_nearby_objects(state = game, { redraw = null } = {}) {
             // operate on remembered glyph rather than current one
             if (glyph_is_generic_object(
                 state.level.at(ix, iy).remembered_glyph?.glyph,
-            )) redrawCell(ix, iy, state);
+            )) {
+                // newsym_force(): the redraw, then the entry is marked new.
+                redrawCell(ix, iy, state);
+                const entry = glyph_buffer_at(ix, iy, state);
+                if (entry) entry.gnew = 1;
+            }
         }
     }
 }
@@ -7752,6 +7756,15 @@ function _applyScreenOverlay(display) {
 
 // Each returns undefined off the map grid (x outside 0..COLNO-1, y outside
 // 0..ROWNO-1). js/gstate.js creates the grids with the game state.
+// C ref: display.c newsym_force() (1904-1912). newsym(), then the glyph
+// buffer entry is marked new, so the next flush_screen() prints it (and
+// leaves the tty cursor there) even when its glyph did not change.
+export async function newsym_force(x, y, state = game) {
+    await newsym_async(x, y);
+    const entry = glyph_buffer_at(x, y, state);
+    if (entry) entry.gnew = 1;
+}
+
 export function glyph_buffer_at(x, y, state = game) {
     return state.gg.gbuf[y]?.[x];
 }

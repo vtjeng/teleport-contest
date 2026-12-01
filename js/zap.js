@@ -782,7 +782,7 @@ import { waterbody_name } from './pager.js';
 import { fix_wall_spines } from './mklev.js';
 import { boxlock, doorlock, picking_at, reset_pick } from './lock.js';
 import { breaks, breakobj, hero_breaks, mhurtle } from './dothrow.js';
-import { canseemon, canspotmon } from './display.js';
+import { canseemon, canspotmon, glyph_buffer_at } from './display.js';
 import { setuwep } from './wield.js';
 import { door_line, magic_kind, monster_attack_allowed, ray_kind } from './extension_api.js';
 import {
@@ -3750,7 +3750,13 @@ export async function bhito(obj, wand, state = game,
                     ? await breaks(obj, ox, oy, breakEnv)
                     : await hero_breaks(obj, ox, oy, 0, breakEnv);
                 if (!broken) maybelearnit = false;
-                else await printQueued(redraw(ox, oy, state));
+                else {
+                    // C redraws with newsym_force() in case the top item here
+                    // is now a lone object.
+                    await printQueued(redraw(ox, oy, state));
+                    const entry = glyph_buffer_at(ox, oy, state);
+                    if (entry) entry.gnew = 1; // newsym_force()'s mark
+                }
                 res = 0;
             }
             if (maybelearnit) learn_it = true;

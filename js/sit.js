@@ -217,11 +217,9 @@ async function special_throne_effect(effect, state, rawEnv = {}) {
         const location = state.level.at(tx, ty);
         location.typ = ROOM;
         location.flags = 0;
-        const { map_background, newsym } = await import('./display.js');
+        const { map_background, newsym_force } = await import('./display.js');
         map_background(tx, ty, false, state);
-        // newsym_force() also sets tty dirty bounds; this renderer repaints
-        // the whole map, as in the ordinary throne caller below.
-        newsym(tx, ty, state);
+        await newsym_force(tx, ty, state);
         await message('The throne disintegrates, having spent its power.', state, env);
         break;
     }
@@ -603,9 +601,9 @@ async function throne_sit_effect(state, rawEnv = {}) {
                 location.typ = ROOM;
                 location.flags = 0;
             }
-            const { map_background, newsym } = await import('./display.js');
+            const { map_background, newsym_force } = await import('./display.js');
             map_background(tx, ty, false, state);
-            newsym(tx, ty); // newsym_force() differs only in tty dirty bookkeeping.
+            await newsym_force(tx, ty, state);
             const { cansee } = await import('./vision.js');
             await message(
                 `The throne ${cansee(tx, ty, state) ? 'vanishes' : 'has vanished'} in a puff of logic.`,

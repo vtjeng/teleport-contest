@@ -143,7 +143,7 @@ import {
     pick_lock,
     u_have_forceable_weapon,
 } from './lock.js';
-import { bot, flush_screen, newsym, newsym_async, obj_to_glyph } from './display.js';
+import { bot, flush_screen, newsym, newsym_force, obj_to_glyph } from './display.js';
 import { hliquid } from './do_name.js';
 import { ceiling, surface, surface_typ, lastseentyp_grid } from './dungeon.js';
 import { doaltarobj, dropCommandEnv, dropx, dropy, revive_corpse, trycall } from './do.js';
@@ -1737,9 +1737,8 @@ export async function pickup(what, state = game) {
     if (!swallowed && !skipFloorTail) {
         if (hides_under(state.youmonst?.data))
             await hideunder(state.youmonst, { state });
-        // newsym_force is newsym() plus dirty bookkeeping; the display owner
-        // treats the ordinary redraw as the complete effect here.
-        if (n_picked) await newsym_async(u.ux, u.uy);
+        /* position may need updating (invisible hero) */
+        if (n_picked) await newsym_force(u.ux, u.uy, state);
         if (autopickup) await check_here(n_picked > 0, state);
     }
     state.gp.pickup_encumbrance = 0;
