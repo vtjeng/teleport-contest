@@ -1,13 +1,14 @@
 #!/usr/bin/env node
 // probe.mjs -- does a Livesnap import keep a field the corpus never sets?
 //
-//   node tools/livesnap-coverage/probe.mjs <summary.txt> <session.json> <boundary>
+//   node tools/livesnap-coverage/probe.mjs <summary.txt> <session.json>:<boundary>...
 //
-// Plays <session.json> to its <boundary>-th command boundary (counted from
-// 0 across the session's observations, as scripts/livesnap-roundtrip.mjs
-// numbers them), exports a record, and then, for each key listed under
-// "defaulted keys never set" in a coverage.mjs summary, sets the first
-// instance of that key in the record to a valid non-default value (a
+// Plays each <session.json> to its <boundary>-th command boundary (counted
+// from 0 across the session's observations, as
+// scripts/livesnap-roundtrip.mjs numbers them) and exports a record. Then,
+// for each key listed under "defaulted keys never set" in a coverage.mjs
+// summary, it takes the first record holding an instance of that key, sets
+// the first instance to a valid non-default value (a
 // boolean flipped, an integer or counter raised, another enum member),
 // imports the copy, exports again and reports whether the value survived.
 // A lost value is a lead, not a defect: the import may rebuild a derived
@@ -26,7 +27,7 @@ const { launchConfig, memoryStorage } = await import(path.join(REPO, 'scripts/ph
 const { recordedInputCodes } = await import(path.join(REPO, 'js/jsmain.js'));
 const { validateRecord } = await import(path.join(REPO, 'scripts/livesnap-schema.mjs'));
 
-const [summaryFile, sessionFile, boundaryArg] = process.argv.slice(2);
+const [summaryFile, ...targets] = process.argv.slice(2);
 const wanted = new Set();
 let inList = false;
 for (const line of fs.readFileSync(summaryFile, 'utf8').split('\n')) {
@@ -107,16 +108,13 @@ function madeUp(p) {
     return undefined;
 }
 
-const session = JSON.parse(fs.readFileSync(sessionFile, 'utf8'));
-const boundary = Number(boundaryArg);
-let record = null;
-let config = null;
-{
+async function exportAt(sessionFile, boundary) {
+    const session = JSON.parse(fs.readFileSync(sessionFile, 'utf8'));
+    let record = null;
     const storage = memoryStorage();
     let index = 0;
     for (const segment of session.segments) {
-        config = launchConfig(segment);
-        const { session: s, observation } = await createSession(config, { storage });
+        const { session: s, observation } = await createSession(launchConfig(segment), { storage });
         let o = observation;
         if (index === boundary) record = await s.exportLivesnap();
         for (const key of recordedInputCodes(segment.moves ?? '')) {
@@ -124,7 +122,7 @@ let config = null;
             o = await s.step(key);
             index++;
             if (index === boundary) {
-                if (o.phase !== 'command') throw new Error(`boundary ${boundary} is not a command boundary`);
+                if (o.phase !== 'command') throw new Error(`${sessionFile}: boundary ${boundary} is not a command boundary`);
                 record = await s.exportLivesnap();
             }
         }
@@ -132,12 +130,17 @@ let config = null;
         if (record) break;
         index++;
     }
+    if (!record) throw new Error(`${sessionFile}: boundary ${boundary} not reached`);
+    return record;
 }
-if (!record) throw new Error('boundary not reached');
+const records = [];
+for (const t of targets) {
+    const at = t.lastIndexOf(':');
+    records.push(await exportAt(t.slice(0, at), Number(t.slice(at + 1))));
+}
 
 const PART_DEF = { 'nethack-livesnap-global-1': 'globalDocument', 'nethack-livesnap-level-1': 'levelDocument',
     'nethack-livesnap-presentation-1': 'presentationDocument' };
-const text = JSON.stringify(record);
 const results = { kept: [], lost: [], refused: [], invalid: [], skipped: [], absent: [] };
 const locate = (rec) => {
     const out = new Map();
@@ -146,12 +149,13 @@ const locate = (rec) => {
         slots(part, { $ref: `#/$defs/${PART_DEF[part.format]}` }, PART_DEF[part.format], out, `parts.${id}`);
     return out;
 };
-const base = locate(record);
+const bases = records.map((r) => ({ text: JSON.stringify(r), slots: locate(r) }));
 for (const key of [...wanted].sort()) {
-    if (!base.has(key)) { results.absent.push(key); continue; }
-    const value = madeUp(base.get(key).schema);
+    const base = bases.find((b) => b.slots.has(key));
+    if (!base) { results.absent.push(key); continue; }
+    const value = madeUp(base.slots.get(key).schema);
     if (value === undefined) { results.skipped.push(key); continue; }
-    const copy = JSON.parse(text);
+    const copy = JSON.parse(base.text);
     const slot = locate(copy).get(key);
     slot.holder[slot.name] = value;
     if (validateRecord(copy).length) { results.invalid.push(`${key} = ${JSON.stringify(value)}`); continue; }
