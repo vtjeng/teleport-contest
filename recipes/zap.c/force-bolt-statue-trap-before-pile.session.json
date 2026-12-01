@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "comment": "zap.c bhitpile() for force bolt and striking first activates a statue trap on the target square (activate_statue_trap()), and only then hits the objects there. A gnome Wizard in normal play is attacked by a gnome lady from a statue trap, kills her with force bolt, and the bolt reaches a square with a second statue trap: the statue comes to life before the bolt tests the objects there for breaking. Testing the gnome lady's corpse first would draw one more random number (obj_resists() in breaktest()), and the fights that follow differ; at step 218 C shows a --More-- for \"You hear some noises in the distance.\" The keys are the first 222 of the fourth segment of game ln-00111 (tools/synthetic/generators/bot-long-natural.mjs --count 120 --seed 2026120201 --prefix ln- --keys 3000:6000), a new game, recorded alone with the Phase II recorder on 1 December 2026; the game was generated before the JavaScript comparison.",
+  "segments": [
+    {
+      "seed": 1860778886,
+      "datetime": "20140415195054",
+      "tzOffset": 480,
+      "configfile_path": "/tmp/nhrc/recipes/zap.c/force-bolt-statue-trap-before-pile/.nethackrc",
+      "nethackrc": "OPTIONS=name:Arda,role:Wizard,race:gnome,gender:female,align:neutral\nOPTIONS=!tutorial,autopickup,pickup_types:$!/\"%*[,pickup_thrown,fruit:apricot,dogname:Fido,symset:DECgraphics,time,showexp,msg_window:full,hilite_pet\n",
+      "moves": "  i\u001brk y khqg \nynqf_ \u001bX.ri    Guh_@uull,kjam\u001bbykrj uuUhnb lnZan \nn \nh 30sbn_xxx.h kj hl\nhubl kj kbububl kj hZalubububububububububui\u001bnybubububububububukkbububububububuZabnyny,b Y  ui\u001byn:ynyu bn_o.ubhl  ubhlhlub hlhlhlub hlu"
+    }
+  ]
+}

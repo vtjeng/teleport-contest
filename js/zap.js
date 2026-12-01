@@ -4396,6 +4396,27 @@ export async function bhitpile(wand, tx, ty, state = game,
         && state.u?.uundetected
         && hides_under(state.youmonst?.data);
     let first = true;
+
+    if (wand.otyp === SPE_FORCE_BOLT || wand.otyp === WAN_STRIKING) {
+        const trap = t_at(tx, ty, state);
+        const topofpile = object;
+
+        /* We can't settle for the default calling sequence of
+           bhito(otmp) -> break_statue(otmp) -> activate_statue_trap(ox,oy)
+           because that last call might end up operating on our `next_obj'
+           (below), rather than on the current object, if it happens to
+           encounter a statue which mustn't become animated. */
+        if (trap && trap.ttyp === STATUE_TRAP
+            && await activate_statue_trap(trap, tx, ty, true, { ...rawEnv, state }))
+            learnwand(wand, state, { random });
+        /* assume zapping up or down while hiding under the top item can
+           still activate the trap even if it's below (when zapping up)
+           or above (when zapping down) */
+        object = state.level?.objects?.[tx]?.[ty] ?? null;
+        if (object !== topofpile)
+            first = false; /* top item was statue which activated */
+    }
+
     state.gp ??= {};
     state.gp.poly_zapped = -1;
     let hitanything = 0;
