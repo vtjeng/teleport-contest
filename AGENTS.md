@@ -15,7 +15,7 @@ Vincent set this arrangement on 2026-10-31 and revised it for Phase II on
 
 ## Standing decisions
 
-Vincent made these decisions between 2026-11-20 and 2026-11-30, and they
+Vincent made these decisions between 2026-11-20 and 2026-12-01, and they
 hold until he changes them. The work log at
 https://claude.ai/artifact/G1KXkSFzwcJSi5qmFDtqug records each one, with
 its date, under Settled. It also holds the plan for the next judge cycles.
@@ -23,9 +23,9 @@ its date, under Settled. It also holds the plan for the next judge cycles.
 ### Priorities
 
 - Correctness comes before code size.
-- A correctness part that scores 24.5 of 25 or more is good enough for
-  now. Put new work on the parts below that. On 2026-11-30 only Livesnap
-  was below it.
+- Put new work on Livesnap and Base. Extension and Undo score 25 of 25:
+  give them no comparisons or agent work while they stay there
+  (2026-12-01).
 - Don't hold back a correctness change because of its size. Record each
   candidate's added bytes from `score-diff` in the work log, so the size
   work that follows Livesnap can find them.
@@ -70,11 +70,61 @@ This file calls such a publish a judge test.
 - You may run a competitor's public fork as a black box. Before reading
   or diffing a competitor's source, ask Vincent, and name the commit
   range and the reason.
+- Compare against the two other teams that lead the score part you are
+  studying, at the commits the judge last scored. Run
+  `node .cache/lead/livesnap-bb/refs.mjs <livesnap|base|undo|extension>`
+  first: it reads the leaderboard, checks both out and writes the
+  `refs.json` that the comparison harness reads.
 - You may build a patched C that dumps game state for comparison, such
   as `tools/cstate/`. Keep its changes out of `nethack-c/recorder/` and
   `phase2/`.
 - Never commit or publish readability question banks or the reader's
   answers, because the judge's reader could find them.
+
+## Resuming on another machine
+
+The work's state lives in five places. Restore all five before you
+continue, and keep them current as you work.
+
+- **GitHub** (`vtjeng/teleport-contest`): `main`, each candidate under
+  `integration-checkpoint/*`, and the other work branches. Push a branch
+  as soon as it holds work worth keeping. Never push `p2-readability-2`,
+  which holds the readability question bank.
+- **The work log:** https://claude.ai/artifact/G1KXkSFzwcJSi5qmFDtqug,
+  published from `.cache/lead/worklog/phase2-work-log.html`. Its Now and
+  Judge cycle plan sections say what is running and what comes next.
+- **The lead cache** (`.cache/lead/`, ignored by Git): the work log's
+  source, the publish-gate scripts (`cloud/run-commit.sh`,
+  `cloud/waitrun.sh`, `source-checks.mjs`), the judge watcher
+  (`judge/scores.mjs --watch`), the comparison harnesses and their
+  results. `.cache/lead/mirror.sh push` copies it to
+  `gs://vtjeng-teleport-replays/lead-cache/`; run it after each work
+  session. On a new machine, download `mirror.sh` from that folder and
+  run `mirror.sh pull`.
+- **The private bucket** (`gs://vtjeng-teleport-replays/private/`): a Git
+  bundle of `p2-readability-2`. Restore it with
+  `git fetch <bundle> p2-readability-2:p2-readability-2`.
+  `archive/phase1-era-branches-2026-12-01/` holds the 285 Phase I-era
+  branches removed on 2026-12-01. Resuming doesn't need it, so leave it
+  alone. It exists only in case an old branch's commits are wanted again;
+  its README says how to restore one.
+- **Claude's memory**, which is kept per machine:
+  `.cache/lead/claude-memory/` holds a copy, and `mirror.sh push` updates
+  it. Copy it into the new machine's
+  `~/.claude/projects/<checkout path with / as ->/memory/`.
+
+The cloud scripts call `gcloud` with
+`CLOUDSDK_CONFIG=$HOME/.gcp/teleport-gcloud`, a configuration that acts as
+the `teleport-replay` service account in the `vtjeng-teleport` project.
+On a new machine, create that configuration: set
+`CLOUDSDK_CONFIG=$HOME/.gcp/teleport-gcloud`, run `gcloud auth login` (or
+`gcloud auth activate-service-account --key-file=<key>`) with an account
+that can use the project, then
+`gcloud config set project vtjeng-teleport`. The scripts read spot prices
+from `$HOME/development/vtjeng/pluribus-impl-5/scripts/cloud/place.py`.
+Without that checkout, `run-commit.sh` and `replay.sh` record the price as
+unknown and try zones in a fixed order, and the comparison harness assumes
+$0.52 an hour, so add each run's cost to the ledger by hand.
 
 ## Goal and authoritative sources
 
