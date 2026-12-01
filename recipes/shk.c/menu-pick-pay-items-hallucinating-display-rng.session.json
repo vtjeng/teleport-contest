@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "comment": "shk.c menu_pick_pay_items() passes each bill item through obj_to_glyph(otmp, rn2_on_display_rng), which draws on the display RNG while the hero hallucinates. A hallucinating Barbarian in debug mode picks up a potion in a general store, pays with p, and leaves the itemized \"Pay for which items?\" menu with ESC; the hallucinated object glyphs redrawn after it, and later farlook descriptions of the shop floor, depend on those draws. The keys are the first 1,006 of game b5-00198 (tools/synthetic/generators/bot-vault-castle.mjs --count 200 --seed 2026120115 --prefix b5-, family shopbill), recorded with the Phase II recorder on 1 December 2026; the game was generated before the JavaScript comparison.",
+  "segments": [
+    {
+      "seed": 585480130,
+      "datetime": "20090630204015",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/shk.c/menu-pick-pay-items-hallucinating-display-rng/.nethackrc",
+      "nethackrc": "OPTIONS=name:Viggo,role:Barbarian,race:human,gender:male,align:neutral\nOPTIONS=playmode:debug,!tutorial,symset:DECgraphics,!autopickup,color,!verbose,disclose:yi ya yv yg yc yo,accessiblemsg,whatis_coord:compass\n",
+      "moves": " #levelchange\n8\n       \u0017200 gold pieces\n\u0017crystal ball\n\u0017wand of digging\n\u0017unicorn horn\n\u0017emerald\n\u00163\n\u0006\u0017blessed potion of object detection\nqi  \u001b\u00164\n\u0006\u0017blessed potion of object detection\nqji _@nnnnnnlllll._@nnnnnllllll.\n_@nnnnlllllll.\n_@nnnL. _@nnnL.oj_@nnnL,oj_@nnnL.oj_@nnnL._@nnnL._@nnnL._@nnnL._@nnnL._@nnnL:_@nnnL._@nnnLl._@nnnLl._@nnnLl,_@nnnLl:_@nnnLl;_@nnnLl._@nnnLl._@nnnLl._@nnnLl:_@nnnLl,_@nnnLl:_@nnnLl._@nnnLl._@nnnLl._@nnnLll._@nnnLll._@nnnLll._@nnnLll._@nnnLll._@nnnLll._@nnnLll._@nnnLll:_@nnnLll._@nnnLll._@nnnLll.E-\u001bad aerarium\n_@nnnLll._@nnnLll,E-y\u001b\u001b_@nnnLll._@nnnLlll._@nnnLlll._@nnnLlll.E-y  \u001b\n_@nnnLlll._@nnnLlll.E-n\n Elbereth\n_@nnnLlll.E-n  Vlad was here\n _@nnnLlll;E-y \u001b_@nnnLlll:_@nnnLlll.E-n  Elbereth\n_@nnnLlll.\u001b_@nnnLlll.E-\nElbereth\n_@nnLllll._@nnLllll.#pray\ny n   E-n  Elbereth\n10s 20s10s20s   _@nnLllll.i\u001b137d$ ay ci\u001bdfyi\u001bh, i\u001bh, i\u001brl i\u001bdeyi\u001b\u0004hi\u001bb u, i\u001bae i\u001bb, i\u001brm hkg\ni\u001bi\u001b\u0017pick-axe\nan > i\u001byhlbjn, i\u001bu \u001bu lb E- Elbereth\n10s10s  n #wizkill\nl. \u001b#wizkill\nn.\u001bb, i\u001bh,\u001bi\u001b_@nll:y, p  \u001b_@bhhh"
+    }
+  ]
+}
