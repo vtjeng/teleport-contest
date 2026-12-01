@@ -362,3 +362,30 @@ test('jingle is C\'s string, up to its NUL (FIELDS 12.1)', async () => {
     await session.close();
     assert.equal(record.game.parts.global.commandContext.jingle, 'EBA');
 });
+
+test('a left level\'s engraving text starts at its buffer, as savelev() leaves it (FIELDS 9.2)', async () => {
+    // wipe_engr_at() moves engr_txt[actual_text] past leading spaces; when the
+    // hero leaves the level, savelev()'s save_engravings() moves it back, so
+    // the level file, and so the record of a level not current, holds the
+    // spaces. Here the dust Elbereth on level 1 is given a wiped first letter
+    // by hand (the port's form: text 'lbereth', one skipped space), and
+    // debug mode's ^V takes the hero to level 2 (any other level would do).
+    const config = rc('OPTIONS=playmode:debug\n');
+    const { session, observation } = await createSession(config, { storage: memoryStorage() });
+    let o = observation;
+    while (o.phase !== 'command') o = await session.step('\x1b');
+    for (const key of 'E- Elbereth\r') o = await session.step(key);
+    while (o.phase !== 'command') o = await session.step('\x1b');
+    Object.assign(game.head_engr, { engr_txt: ['lbereth', ...game.head_engr.engr_txt.slice(1)], actual_text_offset: 1 });
+    const here = (await session.exportLivesnap()).game.parts['level:1'].entities.engravings;
+    assert.deepEqual(Object.values(here).map((e) => [e.actualText, e.recoverableText]), [['lbereth', ' lbereth']]);
+    for (const key of '\x162\r') o = await session.step(key);
+    while (o.phase !== 'command') o = await session.step('\x1b');
+    const record = await session.exportLivesnap();
+    await session.close();
+    assert.equal(record.game.manifest.currentLevel, 'level:2');
+    const left = Object.values(record.game.parts['level:1'].entities.engravings);
+    assert.deepEqual(left.map((e) => [e.actualText, e.recoverableText]), [[' lbereth', undefined]]);
+    assert.deepEqual(validateRecord(record), []);
+    assert.deepEqual(diffRecords(canonicalRecord(await reexport(record, config)), canonicalRecord(record)), []);
+});
