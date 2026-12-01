@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "comment": "tools/synthetic/generators/script-and-option-state.mjs --seed 2026120109: tutorial exit: accepted at the menu, left by #quit",
+  "segments": [
+    {
+      "seed": 786553279,
+      "datetime": "20031123092330",
+      "nethackrc": "OPTIONS=name:Halvard,role:Healer,race:gnome,gender:male,align:neutral\nOPTIONS=playmode:debug,!legacy,!tips,pettype:none\n",
+      "moves": " y\u001b\u001b\u001b,,slnys5ss#quit\ny\u001b\u001b\u001bkyl,:",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/tutorial-exit-245/.nethackrc"
+    }
+  ]
+}

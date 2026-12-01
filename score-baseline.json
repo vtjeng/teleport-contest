@@ -16557,6 +16557,14 @@
       "screens": 57,
       "rng": 3060
     },
+    "synthetic/quest-text-restore-195.session.json": {
+      "screens": 130,
+      "rng": 5077
+    },
+    "synthetic/quest-text-restore-303.session.json": {
+      "screens": 129,
+      "rng": 13138
+    },
     "synthetic/rare-commands-g00108.session.json": {
       "screens": 1226,
       "rng": 38530
@@ -16696,6 +16704,18 @@
     "synthetic/strong-bot-short-s2-00004.session.json": {
       "screens": 2478,
       "rng": 94099
+    },
+    "synthetic/tutorial-exit-012.session.json": {
+      "screens": 53,
+      "rng": 3884
+    },
+    "synthetic/tutorial-exit-245.session.json": {
+      "screens": 24,
+      "rng": 3109
+    },
+    "synthetic/tutorial-exit-320.session.json": {
+      "screens": 71,
+      "rng": 8696
     },
     "synthetic/wizard-deep-dive-g00418.session.json": {
       "screens": 492,

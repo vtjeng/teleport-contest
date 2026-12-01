@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "comment": "tools/synthetic/generators/script-and-option-state.mjs --seed 2026120109: tutorial exit: accepted at the menu, hunger event, left by level teleport",
+  "segments": [
+    {
+      "seed": 600633193,
+      "datetime": "20041127105032",
+      "nethackrc": "OPTIONS=name:Ansel,role:Wizard,race:human,gender:female,align:chaotic\nOPTIONS=playmode:debug,!legacy,!tips,pettype:none\n",
+      "moves": " y\u001b\u001b\u001b\u001bk:jni\u001b:\u001b\u001b\u001b800s\u001b\u001b\u001b200s\u001b\u001b\u001b20s\u001b\u001b\u001b\u0016?\na\u001b\u001b\u001b5skl,b:nb",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/tutorial-exit-012/.nethackrc"
+    }
+  ]
+}

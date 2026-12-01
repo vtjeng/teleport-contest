@@ -1,0 +1,22 @@
+{
+  "version": 5,
+  "comment": "tools/synthetic/generators/script-and-option-state.mjs --seed 2026120109: quest text after restore: quest goal, left and returned",
+  "segments": [
+    {
+      "seed": 1175757601,
+      "datetime": "20220601162439",
+      "nethackrc": "OPTIONS=name:Halvard,role:Tourist,race:human,gender:female,align:neutral\nOPTIONS=playmode:debug,!tutorial,!legacy,!tips,pettype:none\n",
+      "moves": " \u001b\u001b\u001b\u0016?\n>A\u001b\u001b\u001b\u001bi\u001bn,Sy",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/quest-text-restore-303/.nethackrc"
+    },
+    {
+      "seed": 488965886,
+      "datetime": "20151020153112",
+      "nethackrc": "OPTIONS=name:Halvard,role:Tourist,race:human,gender:female,align:neutral\nOPTIONS=playmode:debug,!tutorial,!legacy,!tips,pettype:none\n",
+      "moves": " \u001b\u001b#chat\nh\u001b\u001b#chat\nj\u001b\u001b#chat\nk\u001b\u001b#chat\nl\u001b\u001b#chat\ny\u001b\u001b#chat\nu\u001b\u001b#chat\nb\u001b\u001b#chat\nn\u001b\u001bhnjbkj\u0016?\na\u001b\u001b\u001bsu\u001b\u0016?\n>A\u001b\u001b\u001b\u001b,,\u001bn::uk",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/quest-text-restore-303/.nethackrc"
+    }
+  ]
+}

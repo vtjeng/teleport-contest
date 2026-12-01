@@ -340,6 +340,18 @@ The cloud run `cstate-scen-2` (`--count 1500 --seed 2026120102`) recorded
 `recipes/synthetic/option-lists-035` and `quest-text-034` are two of
 them, kept because the oracle found a difference in each.
 
+The families `tutorial-exit` and `quest-text-restore` are chosen only with
+`--families`. Cloud run `cstate-scen-5` (`--count 800 --seed 2026120109
+--families tutorial-exit,quest-text-restore`) recorded 800 games, each
+equal to its re-recording; 130 fired the tutorial's hunger event and 183
+loaded the quest text again after the restore. The corpus keeps the
+shortest game of five variants: `tutorial-exit-245` (accepted at the
+menu, left by #quit), `tutorial-exit-320` (the option, hunger event,
+switch declined, left by #quit), `tutorial-exit-012` (accepted at the
+menu, hunger event, left by level teleport), and `quest-text-restore-303`
+and `quest-text-restore-195` (quest text reloaded on the goal and home
+levels after a restore).
+
 ## Pilot
 
 On 28 and 29 November 2026 (PST), 50 new games from six generators of four
