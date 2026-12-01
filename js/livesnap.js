@@ -1548,14 +1548,10 @@ export function monsterRecord(w, mon, part = ownerOf(w, mon), remnant = false) {
         originalShapechangerSpecies: species(mon.cham),
         placement,
         position: placement === 'floor' || mon.mx || mon.my ? [mon.mx, mon.my] : null,
-        // mux/muy and mtrack[] as C holds them. While migrating they hold
-        // migration data (dog.c migrate_to_level(); the migration fields
-        // below decode it), and FIELDS 6.1 says to write [0, 0] and [];
-        // but the kit's example saves copy C's raw values where FIELDS.md
-        // words a normalisation (savedHumanGender is u.mfemale's 0 for a
-        // female hero who never polymorphed), so these copy C's too.
-        believedHeroPosition: [mon.mux, mon.muy],
-        track: mon.mtrack.map(xy),
+        // mux/muy and mtrack[] hold migration data while migrating (dog.c
+        // migrate_to_level()).
+        believedHeroPosition: migrating ? [0, 0] : [mon.mux, mon.muy],
+        track: migrating ? [] : mon.mtrack.map(xy),
         goal: xy(mon.mgoal),
         hitPoints: mon.mhp,
         maximumHitPoints: mon.mhpmax,
