@@ -843,3 +843,15 @@ test('an import with three status lines draws the map over the first one, as flu
         { keys: 10, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
     assert.deepEqual(result, { checked: 1, failed: 0 });
 });
+
+// engrave.c doengrave() clears erevealed on an engraving a wand of
+// teleportation moves (1068), and the hero sees its new square before any
+// newsym() draws it. At boundary 59 the record says `revealed` false; the
+// import's redraw must not set it (display.c newsym() 973).
+test('an import keeps a teleported engraving unrevealed until it is drawn', async () => {
+    const { checkSession } = await import('./livesnap-roundtrip.mjs');
+    const result = await checkSession(
+        new URL('../recordings/engrave.c/relocate-dust-with-engraving-wand.session.json', import.meta.url).pathname, '59',
+        { keys: 10, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
+    assert.deepEqual(result, { checked: 1, failed: 0 });
+});

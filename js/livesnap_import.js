@@ -1850,11 +1850,18 @@ async function redraw(state, p, glyphs) {
     // the map as it was); FIELDS 6.1 `everSeen` is what the record says.
     const everSeen = [];
     for (let m = state.level.monlist; m; m = m.nmon) everSeen.push([m, m.meverseen]);
+    // display.c newsym() (973) and feel_location() (861) mark an engraving
+    // on a square they draw as revealed, but the exporter can see one it
+    // never drew: engrave.c doengrave() moves an engraving a wand teleports
+    // with erevealed 0 (1068). FIELDS 9.2 `revealed` is what the record says.
+    const revealed = [];
+    for (let e = state.head_engr; e; e = e.nxt_engr) revealed.push([e, e.erevealed]);
     const felt = state.u.bc_felt;
     await cliparound(state.u.ux, state.u.uy, state);
     await vision_recalc_async(0);
     await docrt();
     for (const [m, flag] of everSeen) m.meverseen = flag;
+    for (const [e, flag] of revealed) e.erevealed = flag;
     notice_mon_on(state);
     const grid = lastseentyp_grid(state);
     seen.forEach((col, x) => { grid[x] = col; });
