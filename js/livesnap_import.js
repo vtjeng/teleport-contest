@@ -133,7 +133,7 @@ import { notice_mon_off, notice_mon_on } from './hack.js';
 import { reset_glyphmap } from './display_glyphmap.js';
 import { init_vision_globals, vision_reset, vision_recalc_async } from './vision.js';
 import {
-    docrt, flush_screen, installLevel, reglyph_darkroom, timebot_now, map_glyphinfo, remembered_glyph_from_presentation, show_glyph_cell,
+    bot, docrt, flush_screen, installLevel, reglyph_darkroom, timebot_now, map_glyphinfo, remembered_glyph_from_presentation, show_glyph_cell,
 } from './display.js';
 import { cliparound } from './wintty.js';
 import { phase_of_the_moon, friday_13th, getnow } from './calendar.js';
@@ -1891,11 +1891,16 @@ async function redraw(state, p, glyphs) {
                 show_glyph_cell(x, y, map_glyphinfo(want, state));
         }
     }
-    // display.c flush_screen() draws the status lines (docrt() set
-    // disp.botlx) and then the map, so with statuslines:3 the map's bottom
-    // row covers the first status line, as on the exporter's screen.
     await flush_screen(1);
     if (reflections) runtime.reflections = reflections;
+    // The status lines go on last. With statuslines:3 the first one shares
+    // screen row 21 with the map's bottom row, and which of the two the
+    // exporter's screen shows there depends on which C drew last, which no
+    // record holds (docs/testing.md, "Deliberate gaps"). Drawing the map
+    // last instead, as a single flush_screen() does, matched 170 fewer of
+    // the 3,859 statuslines:3 reloads in the 12-01 reload sweep.
+    state.disp.botlx = true;
+    await bot();
     const display = state.nhDisplay;
     // FIELDS 14: "readers join the elements with \n".
     const shown = p?.messageWindow?.currentMessages?.join('\n');
