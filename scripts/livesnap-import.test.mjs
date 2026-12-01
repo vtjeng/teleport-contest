@@ -802,3 +802,15 @@ test('an import keeps a blind punished hero\'s felt ball and chain', async () =>
         { keys: 10, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
     assert.deepEqual(result, { checked: 1, failed: 0 });
 });
+
+// FIELDS 10.4 derives iflags.tux_penalty from the role and the suit, as
+// worn.c setworn() sets it. This Monk wears body armor at boundary 53, and
+// the enlightenment two keys later lists the to-hit penalty "due to your
+// suit" only while the flag is set.
+test('an imported Monk in a suit keeps the suit\'s to-hit penalty', async () => {
+    const { checkSession } = await import('./livesnap-roundtrip.mjs');
+    const result = await checkSession(
+        new URL('../recordings/insight.c/monk-suit-penalty-overcome.session.json', import.meta.url).pathname, '53',
+        { keys: 10, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
+    assert.deepEqual(result, { checked: 1, failed: 0 });
+});

@@ -1741,6 +1741,10 @@ function deriveState(state) {
     // the worn slots.
     state.u.uprops[0].extrinsic = WORN_SLOTS.reduce((mask, { mask: m, field }) => (m & (W_SWAPWEP | W_QUIVER)
         || !state[field] || state.objects[state[field].otyp].oc_oprop ? mask : mask | m), 0);
+    // FIELDS 10.4, "Monk body-armor penalty": worn.c setworn(),
+    // which restore.c calls for each worn object, sets iflags.tux_penalty
+    // from the suit and the role.
+    state.iflags.tux_penalty = Boolean(state.uarm && state.urole?.filecode === 'Mon' && state.urole.spelarmr);
     // restore.c dorecover(): the symbol set in use is not saved, and the
     // rc file's selects the primary one, so a game on the Rogue level takes
     // its symbols, as goto_level() does on arrival.
