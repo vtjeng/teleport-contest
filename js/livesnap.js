@@ -2285,10 +2285,19 @@ function roomRecord(w, id, r, ids) {
 
 const ENGRAVING_TYPES = [null, 'dust', 'engraving', 'burn', 'mark', 'blood', 'headstone'];
 
-function engravingRecord(e) {
+function engravingRecord(e, current) {
     // engr_txt[actual_text, remembered_text, pristine_text]; wipe_engr_at()
     // skips leading spaces of the actual text, kept as actual_text_offset.
-    const [actual, remembered, pristine] = e.engr_txt;
+    // A level the hero has left is C's level file: savelev()'s
+    // save_engravings() moved each pointer back to the start of its buffer,
+    // spaces included. The port keeps that level in memory unchanged, so
+    // the spaces are put back here (and stripped again on import).
+    let [actual, remembered, pristine] = e.engr_txt;
+    if (!current) {
+        actual = ' '.repeat(e.actual_text_offset ?? 0) + (actual ?? '');
+        remembered = ' '.repeat(e.remembered_text_offset ?? 0) + (remembered ?? '');
+        e = { ...e, actual_text_offset: 0 };
+    }
     const out = { id: `engraving:${e.engr_x}:${e.engr_y}`, position: [e.engr_x, e.engr_y],
         type: ENGRAVING_TYPES[e.engr_type], completionMove: int64(e.engr_time),
         actualText: actual ?? '', rememberedText: remembered ?? '', pristineText: pristine ?? '',
@@ -2389,7 +2398,7 @@ export function levelDocument(w, lev) {
     const rooms = roomList(state, lev);
     const roomIds = new Map(rooms.map(([id, r]) => [r, id]));
     const traps = level.traps ?? [];
-    const engravings = chain(lev.head_engr, 'nxt_engr').map(engravingRecord);
+    const engravings = chain(lev.head_engr, 'nxt_engr').map((e) => engravingRecord(e, lev.current));
     const stairs = chain(lev.stairs, 'next').map((s) => stairRecord(state, s));
     const regions = (level.regions ?? []).map((r, i) => regionRecord(w, lev, r, i + 1, byId));
     // light_base entries whose target this level owns, in chain order.

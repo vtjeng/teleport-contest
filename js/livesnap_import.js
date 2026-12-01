@@ -1353,12 +1353,18 @@ function buildLevel(r, doc, current) {
         // FIELDS 9.2: the recoverable text ends with the visible one, and
         // its extra prefix is what wipe_engr_at() skipped; without one,
         // nothing was skipped, though the visible text may start with blanks.
-        const offset = (g.recoverableText ?? g.actualText).length - g.actualText.length;
+        // On a level the hero has left, the texts are C's level file's, from
+        // the start of each buffer; the port keeps the level as getlev()'s
+        // rest_engravings() leaves it on return: leading spaces skipped.
+        const strip = (t) => (current ? t : t.replace(/^ +/u, ''));
+        const actual = strip(g.actualText), remembered = strip(g.rememberedText);
+        const offset = (g.recoverableText ?? g.actualText).length - actual.length;
         const eng = { engr_x: g.position[0], engr_y: g.position[1],
-            engr_txt: [g.actualText, g.rememberedText, g.pristineText], engr_time: num(g.completionMove),
+            engr_txt: [actual, remembered, g.pristineText], engr_time: num(g.completionMove),
             engr_type: X.ENGRAVING_TYPES.indexOf(g.type),
             guardobjects: g.guardsObjects, nowipeout: g.wipeproof, eread: g.read, erevealed: g.revealed };
         if (offset) eng.actual_text_offset = offset;
+        if (remembered !== g.rememberedText) eng.remembered_text_offset = g.rememberedText.length - remembered.length;
         // engrave.c make_engr_at()'s allocation, which #stats reports: three
         // texts the size of the longer one.
         eng.engr_szeach = Math.max(...eng.engr_txt.map((t) => utf8Text(t).length)) + 1;
