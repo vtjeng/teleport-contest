@@ -110,7 +110,7 @@ import { isok } from './cmd_isok.js';
 import { acurr, adjalign, exercise } from './attrib.js';
 import { arti_cost } from './artifact.js';
 import { y_n, yn_function } from './cmd.js';
-import { bot, map_invisible_async, newsym, newsym_async } from './display.js';
+import { bot, map_invisible_async, newsym, newsym_async, obj_to_glyph } from './display.js';
 import { assign_level, depth, ledger_no, mapseen_room, on_level } from './dungeon.js';
 import { migrate_to_level } from './dog.js';
 import { um_dist, unleash_all } from './apply.js';
@@ -1995,8 +1995,10 @@ async function menu_pick_pay_items(ibillct, ibill, state, env) {
         let name;
         try { name = paydoname(obj, state); }
         finally { obj.quan = quantity; }
+        // C passes each item's obj_to_glyph(otmp, rn2_on_display_rng), which
+        // draws on the display RNG while hallucinating.
         items.push({ label: `${String(ibill[i].cost).padStart(width)} Zm, ${name}`,
-            value: i + 1 });
+            value: i + 1, glyphInfo: obj_to_glyph(obj, state) });
     }
     const selected = await (env.selectMenu ?? select_menu)(state, {
         title: 'Pay for which items?', items, how: PICK_ANY, cancelValue: null,
