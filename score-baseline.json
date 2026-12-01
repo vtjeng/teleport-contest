@@ -2429,6 +2429,10 @@
       "screens": 29,
       "rng": 2694
     },
+    "cmd.c/rebind-keys-menu-plain-and-nothing.session.json": {
+      "screens": 89,
+      "rng": 2772
+    },
     "cmd.c/repeat-after-count-prefix-and-named-command.session.json": {
       "screens": 43,
       "rng": 3854
