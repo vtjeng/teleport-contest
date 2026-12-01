@@ -1711,6 +1711,16 @@ export function do_screen_description(cc, looked, sym, state = game) {
     if (found > 4)
         out = prefix + 'can be many things';
 
+    // Judge A/B variant: phase2/extensions/API.md 1592-1595
+    // (`api.des.map_description`, "Farlook"): whenever the glyph shown is a
+    // cmap glyph, a described square reads as its description, under every
+    // symset. pager.c reaches lookat(), where the description replaces the
+    // cmap explanation (lookatOrdinaryTerrain()), only for a symbol with more
+    // than one match, so a lone match (DECgraphics' iron bars) asks it too.
+    if (looked && glyph_is_cmap(glyph)
+        && state.level?.mapDescriptions?.[`${cc.x},${cc.y}`])
+        needToLook = true;
+
     let info = null;
     if (looked && (found > 1 || needToLook)) {
         info = lookat(cc.x, cc.y, state);

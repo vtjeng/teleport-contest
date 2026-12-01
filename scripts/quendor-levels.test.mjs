@@ -1004,3 +1004,42 @@ test('farlook: the mailbox is named as a mailbox, with no random draw', () => pl
     assert.equal(g.top, '(        a useful item (pick-axe, key, lamp...) (a mailbox)');
     assert.deepEqual(g.last.rng, []);
 }));
+
+// Judge A/B variant (js/pager.js do_screen_description()): API.md 1592-1595
+// gives a described square's text in place of its map symbol's explanation
+// whenever a cmap glyph is shown, under every symset. The west window at
+// (28, 8) (white_house.mjs `windows`) is iron bars described as "a window,
+// freshly barred"; the hero stands one square east, at (29, 8), and the
+// getpos cursor moves one square west onto it. DECgraphics (the worked
+// example's symset) draws it as `≠`, iron bars' only match; plain ASCII
+// draws `#`, which also matches corridor, tree, sink and more.
+for (const [symset, extraOptions, picked] of [
+    // The picked line keeps the lone match and adds lookat()'s description,
+    // as ASCII's does. jon-bell's engine (.cache/lead/oracle/p2x) keeps
+    // "≠        iron bars" here, though it describes the square on the
+    // autodescribe line.
+    ['DECgraphics', '', '≠        iron bars (a window, freshly barred)'],
+    // Unchanged by the variant: several matches already reach lookat().
+    ['plain', 'OPTIONS=symset:plain\n', '#        can be many things (a window, freshly barred)'],
+]) {
+    test(`farlook: a barred window reads as its description under ${symset}`, async () => {
+        const g = await QuendorGame.start('white-house', extraOptions);
+        try {
+            await g.place(29, 8);
+            await g.keys('s');
+            await g.settle();
+            await g.keys(';');
+            // The prompt's --More-- and the first farlook's tip window.
+            for (let i = 0; i < 4 && /--More--|\(end\)/.test(g.screenText()); i++) await g.keys('\r');
+            await g.keys('h');
+            assert.equal(g.top, 'a window, freshly barred');
+            assert.deepEqual(g.last.rng, []);
+            await g.keys('.');
+            assert.equal(g.top, picked);
+            assert.deepEqual(g.last.rng, []);
+            assert.equal(g.error, null, g.error?.stack);
+        } finally {
+            await g.close();
+        }
+    });
+}
