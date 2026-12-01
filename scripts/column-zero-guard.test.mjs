@@ -45,10 +45,6 @@ const REVIEWED = new Map([
 const REVIEWED_UNPORTED = new Map([
     ['display.c under_ground', 'its callers test u.uburied, which only bury_you() in the '
         + 'same `#if 0` block sets, so no game reaches it and js/ has no counterpart'],
-    ['display.c newsym_force', 'newsym() plus dirty bookkeeping; its six callers\' JS '
-        + 'counterparts (see_nearby_objects(), pickup(), the two sit.c throne arms, '
-        + 'zap.c bhito()\'s breaks() arm and getpos_sethilite()) call newsym() at the same '
-        + 'square under the same tests'],
     ['engrave.c see_engraving', 'nothing in the C source calls it'],
     ['engrave.c feel_engraving', 'nothing in the C source calls it'],
     ['mail.c md_rush', 'js/ holds no mail daemon'],

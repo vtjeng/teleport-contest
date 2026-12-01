@@ -4177,10 +4177,11 @@ export function see_nearby_objects(state = game, { redraw = null } = {}) {
             if (glyph_is_generic_object(
                 state.level.at(ix, iy).remembered_glyph?.glyph,
             )) {
-                // newsym_force(): the redraw, then the entry is marked new.
+                // C newsym_force(): the redraw, then the entry is marked new
+                // (a caller's foreign state may have no glyph buffer).
                 redrawCell(ix, iy, state);
-                const entry = glyph_buffer_at(ix, iy, state);
-                if (entry) entry.gnew = 1;
+                const entry = state.gg ? glyph_buffer_at(ix, iy, state) : null;
+                if (entry) entry.gnew = 1; // newsym_force()'s mark
             }
         }
     }
