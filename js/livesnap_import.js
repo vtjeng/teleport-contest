@@ -1080,6 +1080,36 @@ function restoreHistory(state, h) {
         state.wish_history = Array.from({ length: Math.max(h.wishHistory.length, 20) }, (_, i) => h.wishHistory[i] ?? null);
         state.wish_history_idx = h.wishHistory.length % state.wish_history.length;
     }
+    state.iflags.getloc_travelmode = !state.iflags.travelcc.x && travelModeFromHistory(h);
+}
+
+// cmd.c dotravel() sets iflags.getloc_travelmode, prints "Where do you want
+// to travel to?" (unless a menu picks the spot) and calls getpos();
+// dotravel_target() then clears the flag before travelling, but returns
+// first with "You are already here." (zeroing iflags.travelcc) or "No
+// travel destination set.", and getpos.c auto_describe() goes on adding
+// "(no travel path)" until a later travel clears it. FIELDS.md has no field
+// for the flag, so it is derived from the message history (FIELDS 12.2):
+// set when the newest travel prompt is followed, past getpos()'s own
+// messages, by one of those two lines, and travelcc is unset (both lines
+// leave it so). A prompt that has left the ring, a menu travel, or a later
+// #therecmdmenu travel cannot be seen; the flag then stays clear, as a C
+// restore in a new process leaves it.
+const TRAVEL_PROMPT = 'Where do you want to travel to?';
+const GETPOS_MESSAGES = new RegExp(`^ *(${[/\(For instructions type a '.*?'\)/, /Move cursor to .*?:/,
+    /Automatic description (of features under cursor )?is o(n|ff)\./, /(Not l|L)imiting targets[a-z ]*\./,
+    /(Using|Not using) a menu to show possible targets.*?\./, /(S|Not s)kipping over similar terrain .*?\./,
+    /You cannot (see|detect) .*?\./, /Can't find dungeon feature '.'\./, /Unknown direction: '.*?' \(.*?\)\./,
+    /Done\./].map((r) => r.source).join('|')})`);
+export function travelModeFromHistory(h) {
+    // tty joins messages that fit on one line with two spaces (topl.c
+    // update_topl()), and a wrapped line's newlines stand for spaces.
+    const text = [...h.messages, h.pendingMessage ?? { text: '' }].map((m) => m.text).join('  ').replaceAll('\n', ' ');
+    const at = text.lastIndexOf(TRAVEL_PROMPT);
+    if (at < 0) return false;
+    let rest = text.slice(at + TRAVEL_PROMPT.length);
+    for (let m; (m = GETPOS_MESSAGES.exec(rest));) rest = rest.slice(m[0].length);
+    return /^ *(You are already here\.|No travel destination set\.)/.test(rest);
 }
 
 // DungeonState (FIELDS 11.1), over the dungeon init_dungeons() built: every

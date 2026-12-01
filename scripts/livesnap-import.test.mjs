@@ -735,3 +735,39 @@ test('a remembered generic object may be named by its object key', async () => {
     assert.deepEqual(exports[1], exports[0]);
     assert.deepEqual(exports[0].detail, { kind: 'object class', objectClass: 'gem' });
 });
+
+// cmd.c dotravel() leaves iflags.getloc_travelmode set when travel picks the
+// hero's own square ("You are already here."), so every later getpos()
+// autodescribe adds "(no travel path)"; FIELDS.md has no field for the flag
+// and the import derives it from the message history
+// (js/livesnap_import.js travelModeFromHistory()). `_` then `.` picks the
+// hero's square; `;` and `K` move the farlook cursor eight rows up, onto
+// unexplored stone that travel cannot reach.
+test('an import after travel to the hero\'s own square keeps getpos() in travel mode', async () => {
+    const config = { ...CONFIG, nethackrc: `${CONFIG.nethackrc}OPTIONS=!tips\n` };
+    const { session } = await createSession(config);
+    await play(session, [' ', '_', '.']);
+    const record = await session.exportLivesnap();
+    const original = await play(session, [';', 'K']);
+    await session.close();
+    assert.match(rows(original[1].screen)[0], /\(no travel path\)/);
+    const imported = await importLivesnap(JSON.parse(JSON.stringify(record)), config);
+    const resumed = await play(imported.session, [';', 'K']);
+    await imported.session.close();
+    resumed.forEach((o, i) => assert.equal(observationDifference(o, original[i]), null));
+});
+
+// The history patterns travelModeFromHistory() reads, from cmd.c
+// dotravel()/dotravel_target() and the getpos.c plines between them.
+test('travel mode is read from the newest travel prompt in the history', async () => {
+    const { travelModeFromHistory } = await import('../js/livesnap_import.js');
+    const history = (texts, pending) => ({ messages: texts.map((text) => ({ text })), pendingMessage: { text: pending } });
+    const prompt = 'Where do you want to travel to?  (For instructions type a \'?\')';
+    assert.equal(travelModeFromHistory(history([prompt], 'You are already here.')), true);
+    // getpos()'s own toggles may come between; a wrapped line's newline is a space.
+    assert.equal(travelModeFromHistory(history(['Where do you want to travel\nto?', 'Limiting targets to those in sight.',
+        'Automatic description of features under cursor is off.'], 'No travel destination set.')), true);
+    // Anything else after the prompt means travel went ahead or was cancelled.
+    assert.equal(travelModeFromHistory(history([prompt, 'You see here a dagger.'], 'You are already here.')), false);
+    assert.equal(travelModeFromHistory(history([], 'You are already here.')), false);
+});
