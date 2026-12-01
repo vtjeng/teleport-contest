@@ -11505,6 +11505,10 @@
       "screens": 10,
       "rng": 2683
     },
+    "pickup.c/pickup-then-unseen-missile-frame-cursor.session.json": {
+      "screens": 881,
+      "rng": 44946
+    },
     "pickup.c/query-objlist-pick-none-heading-objsym.session.json": {
       "screens": 36,
       "rng": 2308
