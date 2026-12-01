@@ -97,10 +97,12 @@
 // Known gaps, each listed with its evidence in docs/testing.md, "Deliberate
 // gaps". C state that FIELDS.md has no field for starts as a C restore in a
 // new process starts it: the shops already reported untended (shk.c
-// empty_shops[]), iflags.getloc_travelmode, gc.clicklook_cc, the debug-mode
+// empty_shops[]), gc.clicklook_cc, the debug-mode
 // options debug_mongen and debug_hunger, the vision table #wizloadlua leaves
 // (deriveState()) and the monster-generation order makemon.c sorts once per
-// process. The message ring's next write slot is set to 1
+// process. iflags.getloc_travelmode is read from the message history,
+// and stays clear when the history no longer shows it
+// (travelModeFromHistory()). The message ring's next write slot is set to 1
 // (restoreHistory()). The status line, including which fields are still
 // highlighted, and screen row 21, where map row 20 and a third status line
 // overlap, are drawn again from the game's state.
@@ -119,7 +121,7 @@ import {
 } from './extensions.js';
 import { GameMap } from './game.js';
 import { messageWindow } from './tty_message.js';
-import { setToplinesViaUpdateTopl } from './topl.js';
+import { setToplinesDirectly, setToplinesViaUpdateTopl } from './topl.js';
 import { dungeon_at } from './dungeon_table.js';
 import { lcase, utf8Text } from './hacklib.js';
 import { init_mapseen, lastseentyp_grid, ledger_to_dlev, ledger_to_dnum, level_info } from './dungeon.js';
@@ -1055,7 +1057,11 @@ function restoreHistory(state, h) {
     cw.maxcol = (cw.maxrow - h.messageRecallOffset + rows) % rows;
     // gt.toplines as topl.c update_topl() left it (FIELDS 12.2).
     const pm = h.pendingMessage;
-    setToplinesViaUpdateTopl(pm ? pm.text.replaceAll('\n', ' ') : '', state, !pm ? state._ttyToplinesMove : pm.move == null ? null : num(pm.move));
+    // A line placed directly (a prompt's answer appended, a quest summary)
+    // has no move and holds no wrap newlines, as in the ring above; it is put
+    // back as topl.c left it, so ^P and the next export see it unsplit.
+    if (pm && pm.move == null) setToplinesDirectly(pm.text, state);
+    else setToplinesViaUpdateTopl(pm ? pm.text.replaceAll('\n', ' ') : '', state, !pm ? state._ttyToplinesMove : num(pm.move));
     state._ttyPreviousMessage = h.repeatSuppressionMessage;
     state.iflags.last_msg = at(X.MESSAGE_KIND, h.lastMessageKind);
     state.gl.last_hider = idNumber(h.lastHidingMonster);
