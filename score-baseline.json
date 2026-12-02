@@ -15165,6 +15165,10 @@
       "screens": 1262,
       "rng": 37127
     },
+    "synthetic/bot-late-game-lg-00134.session.json": {
+      "screens": 1070,
+      "rng": 61764
+    },
     "synthetic/bot-long-natural-short-s22-00001.session.json": {
       "screens": 1946,
       "rng": 85836
@@ -15228,6 +15232,10 @@
     "synthetic/bot-save-restore-g02613.session.json": {
       "screens": 1203,
       "rng": 132102
+    },
+    "synthetic/bot-save-restore-sr-00022.session.json": {
+      "screens": 1214,
+      "rng": 42284
     },
     "synthetic/bot-vault-castle-g00392.session.json": {
       "screens": 1907,
