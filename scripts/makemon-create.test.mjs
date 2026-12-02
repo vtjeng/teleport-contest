@@ -8225,3 +8225,19 @@ test('msummon runtime shape completes horned-devil creation outside the initial 
     assert.equal(state.mvitals[PM_HORNED_DEVIL].born, 1);
     assert.ok(random.calls.length > 0);
 });
+
+// zap.c bhitm() (SPE_HEALING on a mimic disguised as a strange object) and
+// mklev.c dosdoor() call set_mimic_sym() with no random source of their own.
+// C draws from the core RNG for every caller, so the port's default must too:
+// a shop-square mimic takes the rn2(10) depth test (makemon.c:2467) and must
+// not throw for want of an injected source.
+test('set_mimic_sym draws from the core RNG when the caller passes only the state', async () => {
+    const { initRng, enableRngLog, getRngLog } = await import('../js/rng.js');
+    // Seed 7 is arbitrary; the test checks only that one rn2(10) is logged.
+    initRng(7);
+    enableRngLog();
+    const state = shopLevelState(0);
+    const monster = newMonster({ data: state.mons[PM_SMALL_MIMIC], mx: MON_X, my: MON_Y });
+    assert.doesNotThrow(() => set_mimic_sym(monster, { state }));
+    assert.match(String(getRngLog()[0]), /^rn2\(10\)/u);
+});

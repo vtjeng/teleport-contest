@@ -699,7 +699,10 @@ function runtimeAppearanceMessage(monster, mmflags, normalized) {
 // mappearance only. All RNG, temporary-object allocation, fruit state, and any
 // mcorpsenm overlay established here remain intact.
 export function set_mimic_sym(monster, normalized) {
-    const { random, state } = normalized;
+    // Two callers (zap.c bhitm(), mklev.c dosdoor()) pass
+    // only the state; C draws from the core RNG for every caller.
+    const { state } = normalized;
+    const random = normalized.random ?? coreRandom;
     if (!monster || Protection_from_shape_changers(state.u)) return;
     const x = monster.mx;
     const y = monster.my;
