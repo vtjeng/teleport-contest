@@ -1,6 +1,6 @@
 {
   "version": 5,
-  "comment": "Generated game cd-00236 of base round two's batch r2c (tools/synthetic/generators/coverage-directed.mjs, seed 2026120223, prefix cd-, family mon20c), recorded with the Phase II recorder on Linux; segment 2 is cut after 63 keys. It shows botl.c keeping BL_TERRAIN in both gb.blstats[] banks: after a restore the hero walks into solid rock with pass-through-walls, and the bank that never held another type shows no terrain (segment 2, steps 60 and 63).",
+  "comment": "Generated game cd-00236 of base round two's batch r2c (tools/synthetic/generators/coverage-directed.mjs, seed 2026120223, prefix cd-, family mon20c), recorded with the Phase II recorder on Linux; segment 2 is cut after 68 keys. It shows botl.c keeping BL_TERRAIN in both gb.blstats[] banks: after a restore the hero walks into solid rock with pass-through-walls, and the bank that never held another type shows no terrain (segment 2, steps 60 and 63). The full redraw after the inventory menu shows the terrain text the tty was last sent, which is empty, because compare_blstats() compares terrain by type alone (segment 2, step 65).",
   "segments": [
     {
       "seed": 13498865,
@@ -14,7 +14,7 @@
       "seed": 1890960448,
       "datetime": "20091006073219",
       "nethackrc": "OPTIONS=name:Katla,role:Healer,race:human,gender:male,align:neutral\nOPTIONS=playmode:debug,!tutorial,symset:DECgraphics,!autopickup,showexp,time,pushweapon,disclose:+i +a -v -g -c -o,pettype:none,terrainstatus,menustyle:full\n",
-      "moves": " n\u0010\u0010\u0018\u001bk kZak#wizkill\nm.m.\u001b\u001b#wizintrinsic\n>f\n k\u0017locked door\njksj",
+      "moves": " n\u0010\u0010\u0018\u001bk kZak#wizkill\nm.m.\u001b\u001b#wizintrinsic\n>f\n k\u0017locked door\njksji\u001b_oo",
       "tzOffset": 240,
       "configfile_path": "/tmp/nhrc/recipes/synthetic/coverage-directed-cd-00236/.nethackrc"
     }
