@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync, realpathSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import test from 'node:test';
@@ -42,7 +42,7 @@ test('runScorer() names a crash, a termination violation, an argument misuse and
     // the misusing one argumentMisuses. The stray one also reports a draw
     // made while a line was queued (js/rng.js, "Queued output"), so only it
     // gains queuedOutput.
-    const root = mkdtempSync(join(tmpdir(), 'scoring-workspace-crash-'));
+    const root = realpathSync(mkdtempSync(join(tmpdir(), 'scoring-workspace-crash-')));
     t.after(() => rmSync(root, { recursive: true, force: true }));
     const files = {
         'js/jsmain.js': `let reporter = null;

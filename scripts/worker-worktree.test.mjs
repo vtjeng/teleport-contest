@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync,
-    symlinkSync, writeFileSync } from 'node:fs';
+    symlinkSync, writeFileSync,
+    realpathSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -11,7 +13,7 @@ import { prepareWorkerWorktree } from './worker-worktree.mjs';
 const SCRIPT = fileURLToPath(new URL('./worker-worktree.mjs', import.meta.url));
 
 function fixture(t) {
-    const parent = mkdtempSync(join(tmpdir(), 'worker-worktree-test-'));
+    const parent = realpathSync(mkdtempSync(join(tmpdir(), 'worker-worktree-test-')));
     t.after(() => rmSync(parent, { recursive: true, force: true }));
     const root = join(parent, 'origin');
     const upstream = join(parent, 'upstream');

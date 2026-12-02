@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync, realpathSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -18,7 +18,7 @@ test('acceptance requires a task and ledger and rejects unknown options', () => 
 });
 
 test('acceptance imports reviewed measurements, closes once, and returns the existing worker handle', t => {
-    const root = mkdtempSync(join(tmpdir(), 'accept-task-'));
+    const root = realpathSync(mkdtempSync(join(tmpdir(), 'accept-task-')));
     t.after(() => rmSync(root, { recursive: true, force: true }));
     const scripts = dirname(fileURLToPath(import.meta.url));
     mkdirSync(join(root, 'scripts'));

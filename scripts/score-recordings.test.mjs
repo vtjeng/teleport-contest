@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync, realpathSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
@@ -9,7 +9,7 @@ import {
 } from './score-recordings.mjs';
 
 test('listRecordings walks recordings/<c-file>/ and flattens the names', () => {
-    const root = mkdtempSync(join(tmpdir(), 'recordings-'));
+    const root = realpathSync(mkdtempSync(join(tmpdir(), 'recordings-')));
     mkdirSync(join(root, 'attrib.c'));
     mkdirSync(join(root, 'eat.c'));
     writeFileSync(join(root, 'eat.c', 'poison.session.json'), '{}');
@@ -27,7 +27,7 @@ test('listRecordings walks recordings/<c-file>/ and flattens the names', () => {
 });
 
 test('recordings batches cover every file once and spread large recordings across jobs', (t) => {
-    const root = mkdtempSync(join(tmpdir(), 'recordings-batches-'));
+    const root = realpathSync(mkdtempSync(join(tmpdir(), 'recordings-batches-')));
     t.after(() => rmSync(root, { recursive: true, force: true }));
     // Unequal sizes exercise balancing; two batches should each receive 9 bytes.
     const files = [8, 6, 3, 1].map((size, index) => {

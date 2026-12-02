@@ -4,7 +4,7 @@
 
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync }
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync, realpathSync }
     from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
@@ -46,7 +46,7 @@ const LUA_SOURCE = 'des.level_init({});\nfunction helper()\nend\nhelper();\ndes.
 // sessions. The preload also refuses state I/O and subprocesses so accidentally
 // swallowed failures cannot make a help request look harmless.
 function helpFixture(t) {
-    const root = mkdtempSync(join(tmpdir(), 'goal-log-help-'));
+    const root = realpathSync(mkdtempSync(join(tmpdir(), 'goal-log-help-')));
     t.after(() => rmSync(root, { recursive: true, force: true }));
     mkdirSync(join(root, 'scripts'));
     writeFileSync(join(root, 'package.json'), '{"type":"module"}\n');
@@ -149,7 +149,7 @@ test('invalid CLI invocations fail and point to relevant help before accessing s
 });
 
 function fixture(t) {
-    const root = mkdtempSync(join(tmpdir(), 'goal-log-cli-'));
+    const root = realpathSync(mkdtempSync(join(tmpdir(), 'goal-log-cli-')));
     t.after(() => rmSync(root, { recursive: true, force: true }));
     const write = (path, contents) => {
         mkdirSync(dirname(join(root, path)), { recursive: true });

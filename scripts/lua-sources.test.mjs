@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync, realpathSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
@@ -7,7 +7,7 @@ import test from 'node:test';
 import { listLuaFiles, luaFilePath, luaProgram } from './lua-sources.mjs';
 
 function fixture(t) {
-    const root = mkdtempSync(join(tmpdir(), 'lua-sources-'));
+    const root = realpathSync(mkdtempSync(join(tmpdir(), 'lua-sources-')));
     t.after(() => rmSync(root, { recursive: true, force: true }));
     mkdirSync(join(root, 'dat'));
     return root;

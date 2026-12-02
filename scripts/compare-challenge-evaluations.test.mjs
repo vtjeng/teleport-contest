@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, writeFileSync, rmSync, realpathSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { compareChallengeBatches, loadEvaluationDirectory } from './compare-challenge-evaluations.mjs';
@@ -95,7 +95,7 @@ test('batch identity isolates repeated case IDs and missing or extra batches fai
 });
 
 test('directory loading verifies explicit SHAs, schemas and unique batch identity, not filenames', t => {
-    const directory = mkdtempSync(join(tmpdir(), 'compare-challenges-'));
+    const directory = realpathSync(mkdtempSync(join(tmpdir(), 'compare-challenges-')));
     t.after(() => rmSync(directory, { recursive: true, force: true }));
     const value = evaluation([measured('case', 1)]);
     const file = join(directory, 'not-a-batch-name.json');

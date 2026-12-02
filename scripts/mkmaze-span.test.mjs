@@ -10,6 +10,7 @@ import {
     readFileSync,
     readdirSync,
     writeFileSync,
+    realpathSync,
 } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -223,8 +224,8 @@ test('mkmaze.c mv_bubble awaits runtime stacking before releasing Water contents
     assert.equal(createHash('sha256').update(fixtureBytes).digest('hex'),
         '042a5f4c24866d969b895d770f560ac8daf97df6c84e35ba86a1bcbcfa02386a');
 
-    const evidenceDir = mkdtempSync(join(process.cwd(),
-        '.cache/glob-water-bubble-stack-runtime-source-parity-20261019/run-'));
+    const evidenceDir = realpathSync(mkdtempSync(join(process.cwd(),
+        '.cache/glob-water-bubble-stack-runtime-source-parity-20261019/run-')));
     const childStartedAt = new Date().toISOString();
     const child = spawnSync(process.execPath, [fixture], {
         cwd: process.cwd(),

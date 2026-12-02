@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
-import {cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync} from 'node:fs';
+import {cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync, realpathSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -21,7 +21,7 @@ function git(root, ...args) {
     return r.stdout.trim();
 }
 function fixture(t) {
-    const parent = mkdtempSync(join(tmpdir(), 'source-trial-cli-'));
+    const parent = realpathSync(mkdtempSync(join(tmpdir(), 'source-trial-cli-')));
     t.after(() => rmSync(parent, {recursive: true, force: true}));
     const root = join(parent, 'Main'), worker = join(parent, 'Worker'), prep = join(parent, 'Prep');
     mkdirSync(root); git(root, 'init', '-qb', 'main');
