@@ -413,6 +413,40 @@ fails with "Livesnap export is not implemented in this adapter yet").
 
 **Source.** Our own idea, from the Phase II kit's specifications.
 
+### Undo against a straight replay
+
+**Detects.** State that undo or redo puts back wrongly, wherever it is
+kept: in the game, in a module-level variable, in storage, or in the
+adapter. `scripts/undo-exactness.mjs` compares a restored game with the
+snapshot's own records, so it cannot see state that no snapshot covers.
+
+**How.** `node scripts/undo-differential.mjs <session-file-or-dir>...` plays
+each segment twice through `phase2-adapter.mjs`. The reference run types the
+recorded keys. The probed run types the same keys and, at command
+boundaries chosen by a seeded generator, undoes some moves and either types
+their keys again or redoes them. After an undo or redo, the observation
+must be the reference's at that boundary, with no PRNG calls and no frames,
+and storage must hold what it held there. Each key typed again must give
+the reference's observation, PRNG calls and frames included. At the end
+both runs export a Livesnap record, and the two may differ only in the undo
+conduct and the export counters. `--import-at=B` starts the compared part
+from the port's own save of the segment's Bth command boundary, `--example`
+adds the kit example's four segments (Quendor and both reference saves),
+and `--limit=L` sets `config.historyLimit`. The script's header lists the
+other options.
+
+**Status.** Run by hand. On 2026-12-02 the 44 fixed sessions gave no
+difference in four sweeps (two from new games, two from imports), and
+neither did the kit example with a 400-key random walk after each segment.
+A screen that shows the undo conduct (`#conduct`, the end-of-game
+disclosure) rightly differs, and the script stops comparing that segment
+there.
+
+**Phase II.** New in Phase II.
+
+**Source.** Our own, from `phase2/README.md`, "Undo and redo": undoing and
+playing on must give the same game as never having played the undone moves.
+
 ### Live-game access during a dry run
 
 **Detects.** A screen write, message or random-number draw made on the live
