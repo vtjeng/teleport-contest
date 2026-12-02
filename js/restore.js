@@ -823,9 +823,8 @@ export function loadfruitchn(saved) {
 // runs set_residency() for each shopkeeper first, so an object the hero
 // left in a tended shop keeps it. Contained and buried objects are not
 // placed and keep theirs. The snapshot keeps the level.objects grid, so the
-// rest of find_lev_obj()'s rebuild has no work. A level that dorecover()
-// copies (`heroLevel` null) is not state.level, and its shop tests cannot
-// run here; its objects keep no_charge, as they do in a tended shop.
+// rest of find_lev_obj()'s rebuild has no work. For a level that
+// dorecover() copies, `state` is a view whose level is that level.
 // On the hero's level (`heroLevel`; restore.c:101 tests u.uz.dlevel, which
 // is 0 while dorecover() reads the other levels), a ball or chain on the
 // floor gets its uball or uchain pointer back through setworn() (102-104).
@@ -841,7 +840,7 @@ function rearm_terrain_effects(state) {
 function find_lev_obj(objlist, state, heroLevel) {
     for (let otmp = objlist; otmp; otmp = otmp.nobj) {
         const { ox: x, oy: y } = otmp;
-        if (heroLevel != null && otmp.no_charge && !costly_spot(x, y, state)
+        if (otmp.no_charge && !costly_spot(x, y, state)
             && !costly_adjacent(find_objowner(otmp, x, y, state), x, y, state))
             otmp.no_charge = 0;
         if (heroLevel && (otmp.owornmask & (W_BALL | W_CHAIN)))
@@ -870,7 +869,22 @@ function rest_other_levels(levels, state) {
         restoreLevelAt(level);
         level.monlist = restmonchn(level.monlist, state);
         level.objlist = restobjchn(level.objlist, state);
-        find_lev_obj(level.objlist, state, null);
+        // getlev() under REST_LEVELS reads this level into the level
+        // globals: rest_rooms() leaves every room without a resident, and
+        // set_residency() gives one back only to a shop on the hero's own
+        // level (u.uz). find_lev_obj() then runs its shop tests against
+        // this level, so a shop here is untended (inhishop() also wants
+        // u.uz) and every floor object loses no_charge, among them what
+        // the hero left unsold in a shop here.
+        const view = Object.create(state);
+        view.level = level;
+        for (const room of level.rooms ?? []) {
+            room.resident = null;
+            for (const sub of room.sbrooms ?? []) if (sub) sub.resident = null;
+        }
+        for (let mtmp = level.monlist; mtmp; mtmp = mtmp.nmon)
+            if (mtmp.isshk) set_residency(mtmp, false, view);
+        find_lev_obj(level.objlist, view, false);
         level.buriedobjlist = restobjchn(level.buriedobjlist, state);
         saved.billobjs = restobjchn(saved.billobjs ?? null, state);
         savemonchn(level.monlist, state);
