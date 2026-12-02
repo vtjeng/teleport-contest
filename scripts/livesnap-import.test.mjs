@@ -17,8 +17,8 @@ import { observationDifference } from './livesnap-roundtrip.mjs';
 import { TRANSFORMS, transformRecord } from './livesnap-transform.mjs';
 import { QuendorGame } from './quendor-play.mjs';
 import { game } from '../js/gstate.js';
-import { ALTAR, DOOR, HWALL, STONE, VWALL } from '../js/const.js';
-import { BOULDER } from '../js/objects.js';
+import { ALTAR, DOOR, HWALL, NON_PM, STONE, VWALL } from '../js/const.js';
+import { BOULDER, SPBOOK_CLASS } from '../js/objects.js';
 import { hands_obj } from '../js/mkobj.js';
 
 const kit = (name) => JSON.parse(readFileSync(new URL(`../phase2/example/${name}`, import.meta.url), 'utf8'));
@@ -389,6 +389,21 @@ test('a boulder imports with next_boulder clear', async () => {
     await session.close();
     const imported = await importLivesnap(record, CONFIG);
     assert.equal(boulder().next_boulder, 0);
+    await imported.session.close();
+});
+
+test('a spellbook imports with corpsenm NON_PM', async () => {
+    // mkobj.c mksobj() starts every object at NON_PM, and its
+    // SPBOOK_CLASS case sets only spestudied (FIELDS 7.1 `studyCount`).
+    // CONFIG's Valkyrie wishes (^W, debug mode) for a spellbook.
+    const { session } = await createSession(CONFIG);
+    await play(session, [' ', ...'\x17spellbook of light\r']);
+    const book = () => { for (let o = game.invent; o; o = o.nobj) if (o.oclass === SPBOOK_CLASS) return o; return null; };
+    assert.equal(book().corpsenm, NON_PM);
+    const record = await session.exportLivesnap();
+    await session.close();
+    const imported = await importLivesnap(record, CONFIG);
+    assert.equal(book().corpsenm, NON_PM);
     await imported.session.close();
 });
 
