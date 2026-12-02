@@ -491,7 +491,7 @@ function typeFields(r, obj, rec) {
         break;
     case 'leash': obj.corpsenm = rec.leashedMonster ? idNumber(rec.leashedMonster.$ref.split('/').at(-1)) : 0; break;
     case 'potion origin': obj.corpsenm = rec.fromSink ? 1 : 0; break;
-    case 'spellbook study': obj.usecount = rec.studyCount; obj.corpsenm = 0; break;
+    case 'spellbook study': obj.usecount = rec.studyCount; break;
     case 'novel': obj.corpsenm = rec.novelIndex; obj.usecount = rec.studyCount; break;
     case 'scare monster scroll': obj.spe = rec.pickupState === 'picked up' ? 1 : 0; break;
     case 'mail scroll': obj.spe = at(['normal', 'bones or wish', 'written'], rec.provenance); break;
