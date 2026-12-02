@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { readFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync, realpathSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import test from 'node:test';
@@ -9,7 +9,7 @@ import { PROJECT_ROOT } from './scoring-workspace.mjs';
 import { verifySyntheticRanges } from './synthetic-range-evidence.mjs';
 
 function fixture(t) {
-    const root = mkdtempSync(join(tmpdir(), 'synthetic-range-'));
+    const root = realpathSync(mkdtempSync(join(tmpdir(), 'synthetic-range-')));
     t.after(() => rmSync(root, { recursive: true, force: true }));
     // Any recorded segment serves: replaySegment below simulates the replay,
     // so only the shape of the first four steps matters, not the game.

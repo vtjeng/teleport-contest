@@ -10,7 +10,7 @@
 // starts from a Livesnap record. This test copies js/ and package.json, with
 // no phase2/, and imports the entry points a browser game uses.
 import assert from 'node:assert/strict';
-import { cpSync, mkdtempSync, rmSync } from 'node:fs';
+import { cpSync, mkdtempSync, rmSync, realpathSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
@@ -19,7 +19,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 
 test('js/jsmain.js and js/allmain.js load without phase2/', async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'js-without-phase2-'));
+    const dir = realpathSync(mkdtempSync(join(tmpdir(), 'js-without-phase2-')));
     try {
         cpSync(join(ROOT, 'js'), join(dir, 'js'), { recursive: true });
         cpSync(join(ROOT, 'package.json'), join(dir, 'package.json'));

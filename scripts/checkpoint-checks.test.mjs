@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, realpathSync } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
 import { tmpdir } from 'node:os';
 
@@ -350,7 +350,7 @@ test('checkpoint runs keep distinct failure logs with their complete output', (t
 });
 
 test('hosted failure artifacts retain assertions outside the displayed tail', (t) => {
-    const artifact = mkdtempSync(join(tmpdir(), 'teleport-hosted-log-test-'));
+    const artifact = realpathSync(mkdtempSync(join(tmpdir(), 'teleport-hosted-log-test-')));
     t.after(() => rmSync(artifact, { recursive: true, force: true }));
     const directory = join(artifact, 'tests-1'); // Match one uploaded stage directory.
     // Put the diagnostic before more than the runner's twenty displayed tail lines.

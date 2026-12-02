@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
-import {mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
+import {mkdtempSync, readFileSync, rmSync, writeFileSync, realpathSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import test from 'node:test';
@@ -113,7 +113,7 @@ test('a shared thread moves from parked implementation to Prep and back', () => 
 });
 
 test('actual CLI allows the Prep lead and assigned lane but rejects sibling worktrees and fake ownership', t => {
-  const root = mkdtempSync(join(tmpdir(), 'prep-probe-cli-'));
+  const root = realpathSync(mkdtempSync(join(tmpdir(), 'prep-probe-cli-')));
   t.after(() => rmSync(root, {recursive: true, force: true}));
   const git = (...args) => {
     const result = spawnSync('git', ['-C', root, '-c', 'core.hooksPath=/dev/null', ...args], {encoding: 'utf8'});

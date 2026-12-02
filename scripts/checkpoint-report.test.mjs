@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, rmSync, writeFileSync, realpathSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -135,7 +135,7 @@ test('a listed case that no evaluation contains is flagged', () => {
 });
 
 test('a malformed or duplicate invalid-reference entry is rejected', () => {
-    const directory = mkdtempSync(join(tmpdir(), 'invalid-references-'));
+    const directory = realpathSync(mkdtempSync(join(tmpdir(), 'invalid-references-')));
     try {
         const path = join(directory, 'list.json');
         // The same batch and id twice.
