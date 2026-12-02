@@ -77,6 +77,9 @@ const RESTORED = Object.freeze({
     // when `?` was typed (phase2/extensions/API.md, "The selector is a page
     // of its own").
     'extensions.js:extension_selector': 1,
+    // The message window's rows, from the exporting game's screen as the
+    // Livesnap record holds them (FIELDS 14 currentMessages).
+    'livesnap_import.js:redraw': 1,
 });
 
 const FUNCTION_TYPES = new Set([
