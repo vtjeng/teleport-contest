@@ -113,18 +113,52 @@ continue, and keep them current as you work.
   it. Copy it into the new machine's
   `~/.claude/projects/<checkout path with / as ->/memory/`.
 
-The cloud scripts call `gcloud` with
-`CLOUDSDK_CONFIG=$HOME/.gcp/teleport-gcloud`, a configuration that acts as
-the `teleport-replay` service account in the `vtjeng-teleport` project.
-On a new machine, create that configuration: set
-`CLOUDSDK_CONFIG=$HOME/.gcp/teleport-gcloud`, run `gcloud auth login` (or
-`gcloud auth activate-service-account --key-file=<key>`) with an account
-that can use the project, then
-`gcloud config set project vtjeng-teleport`. The scripts read spot prices
-from `$HOME/development/vtjeng/pluribus-impl-5/scripts/cloud/place.py`.
-Without that checkout, `run-commit.sh` and `replay.sh` record the price as
-unknown and try zones in a fixed order, and the comparison harness assumes
-$0.52 an hour, so add each run's cost to the ledger by hand.
+### Setting up a new machine
+
+Do these steps in order. The checkout can live at any path.
+
+1. Clone the repository, run
+   `git submodule update --init nethack-c/upstream`, confirm that
+   `git -C nethack-c/upstream rev-parse --short HEAD` prints `f08b2abe3`,
+   and run `npm ci`.
+2. Create the `gcloud` configuration that the cloud scripts use. It runs
+   every call as the `teleport-replay` service account, which your own
+   account may impersonate:
+
+   ```
+   export CLOUDSDK_CONFIG=$HOME/.gcp/teleport-gcloud
+   gcloud auth login
+   gcloud config set project vtjeng-teleport
+   gcloud config set auth/impersonate_service_account teleport-replay@vtjeng-teleport.iam.gserviceaccount.com
+   ```
+
+   To check, run `gcloud storage ls gs://vtjeng-teleport-replays/`.
+3. Download `gs://vtjeng-teleport-replays/lead-cache/mirror.sh` to
+   `.cache/lead/` and run `mirror.sh pull` (about 32 GB). If the previous
+   machine's last `mirror.sh push` was still running, run `pull` again
+   after it ends, because a pull doesn't see files uploaded after it starts.
+4. Copy `.cache/lead/claude-memory/*.md` into this machine's memory folder.
+5. Put Node 25.6.0, the judge's version, in `.cache/lead/node25/`, which
+   `mirror.sh` doesn't copy. Use `node-v25.6.0-linux-x64` for the cloud VMs
+   and the build for the local platform. Check each archive against
+   `SHASUMS256.txt` from nodejs.org.
+6. On macOS, install `bash`, `coreutils`, `gnu-sed`, `findutils` and
+   `flock` with Homebrew. Put the `gnubin` folders of the three GNU
+   packages first in `PATH`. The scripts call `mapfile` (bash 4 or later),
+   `sed -i`, `find -printf` and `xargs -r`.
+7. Start the judge watcher in the background:
+   `node .cache/lead/judge/scores.mjs --watch`.
+
+Record C games only on the Linux cloud VMs, because the judge's recorder
+runs on Linux. A recorder built on macOS links a different C library and
+gives different output. `livesnap-bb/cloud/launch.sh`, `vm.sh`,
+`cloud/publish.sh` and `oracle/p2x/lib.mjs` take their paths from where
+they are stored. Older scripts under `.cache/lead/` still use
+`/home/vtjeng/...`; when you use one of those, change it the same way.
+
+The cloud scripts price each run with `tools/cloud/spot-rate.py`, which
+reads the spot rate from the Cloud Billing Catalog. When it fails, the
+run's ledger row says "unknown"; fill in the cost by hand.
 
 ## Goal and authoritative sources
 
