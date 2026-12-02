@@ -43,7 +43,7 @@ function liveVl(ttyp, vl) {
     return {};
 }
 // dungeon.h LFILE_EXISTS: C's own level-file bookkeeping, which the port has
-// no files for; the export reads only VISITED (js/livesnap.js dungeonState()).
+// no files for; the export reads only VISITED (js/livesnap.js DungeonState()).
 const LFILE_EXISTS = 0x04;
 
 const withoutFileBit = (info) => info?.map((li) => (li ? { ...li, flags: li.flags & ~LFILE_EXISTS } : li));
@@ -233,7 +233,7 @@ export function jsSections(game) {
         mapseen: list(s.svm?.mapseenchn, 'next'),
         mvitals: first(s.svm?.mvitals, s.mvitals),
         objknow: { disco: first(s.svd?.disco, s.disco), objects: s.objects },
-        // Homes as js/livesnap.js commandContext() reads them.
+        // Homes as js/livesnap.js CommandContextState() reads them.
         cmdctx: {
             bldrpush_oid: s.gb?.bldrpush_oid, bldrpushtime: s.gb?.bldrpushtime,
             noisetime: s.gn?.noisetime, far_noise: s.gf?.far_noise, wailmsg: s.wailmsg,
@@ -267,7 +267,7 @@ export function jsSections(game) {
             // it with the hunger entry, which js/nhlua.js tutorial_turn()
             // clears when the event fires.
             tutorial_events: s.tutorial_events ? (s.tutorial_events.hunger ? 1 : 0) : null },
-        // The option lists js/livesnap.js gameplayFlags() reads; the key
+        // The option lists js/livesnap.js GameplayFlags() reads; the key
         // bindings are js/cmd.js's binding model.
         options: {
             apelist: chain(s.ga?.apelist, 'next'),

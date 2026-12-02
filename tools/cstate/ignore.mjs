@@ -21,7 +21,7 @@ export const IGNORE = [
     { pattern: /^(departed\.)?objects\.lua_ref_cnt$/u,
         reason: 'C\'s count of Lua handles to the object, which its garbage collector keeps; FIELDS 7 derives it from ScriptState and the export does not write it' },
     { pattern: /^(departed\.)?extras\.regions\[\]\.glyph$/u,
-        reason: 'the display glyph of a visible region, which region.c derives from arg (cloud or poison cloud); js/livesnap.js regionRecord() writes displaySymbol from arg' },
+        reason: 'the display glyph of a visible region, which region.c derives from arg (cloud or poison cloud); js/livesnap.js RegionRecord() writes displaySymbol from arg' },
     { pattern: /^(departed\.)?monsters\.mextra\.mcorpsenm$/u,
         when: (c, js) => c === '-1' && js === 'undefined',
         reason: 'NON_PM; js/livesnap.js reads mextra.mcorpsenm ?? NON_PM' },
