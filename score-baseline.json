@@ -15441,6 +15441,14 @@
       "screens": 99,
       "rng": 3275
     },
+    "synthetic/coverage-directed-cd-00236.session.json": {
+      "screens": 485,
+      "rng": 9859
+    },
+    "synthetic/coverage-directed-cd-00978.session.json": {
+      "screens": 731,
+      "rng": 29359
+    },
     "synthetic/coverage-directed-commands-g17-00052.session.json": {
       "screens": 727,
       "rng": 19956
