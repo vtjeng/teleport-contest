@@ -93,7 +93,7 @@ import { status_hilite_linestr_done, status_hilite_linestr_gather } from './disp
 import { isaac64_init } from './isaac64.js';
 import { messageWindow } from './tty_message.js';
 import { game } from './gstate.js';
-import { enabled_extension_records, extension_save_identity } from './extensions.js';
+import { enabled_extension_records, extension_level_solved, extension_save_identity } from './extensions.js';
 import { init_oracles } from './rumors.js';
 import { RANDOM_TEXT_FILES } from './random_text_data.js';
 import { lcase } from './hacklib.js';
@@ -1190,6 +1190,7 @@ export const CemeteryEntry = (c) => ({
 // LevelMemory (FIELDS 11.2) of one mapseen record.
 function levelMemory(state, m) {
     const f = m.feat;
+    const solved = extension_level_solved(m.lev, state); // null off the branch
     return {
         level: levelId(state, m.lev),
         features: {
@@ -1199,7 +1200,14 @@ function levelMemory(state, m) {
             shopType: !f.shoptype ? null
                 : f.shoptype === SHOPBASE - 1 ? 'untended' : key('roomType', f.shoptype),
         },
-        flags: bools(m.flags, MAPSEEN_FLAG_ROWS),
+        // On a level of a module that replaces Sokoban, sokobanSolved is the
+        // solved status #overview shows for it: API.md "definition.displayName
+        // and level.completionState" reads api.state of the level's
+        // completionState there, not C's mapseen flag, which is set on every
+        // branch level without the "sokoban" level flag (FIELDS 4.1.1,
+        // "Replacing Sokoban", keeps the branch's native fields).
+        flags: { ...bools(m.flags, MAPSEEN_FLAG_ROWS),
+            ...(solved !== null && { sokobanSolved: solved }) },
         customName: m.custom ?? null,
         // msrooms[] by unbiased room-number slot, only seen/untended ones.
         rooms: (m.msrooms ?? []).flatMap((r, i) => (r.seen || r.untended

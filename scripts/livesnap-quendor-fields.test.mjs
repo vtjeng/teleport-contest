@@ -7,13 +7,14 @@
 // pirate migrating with the marked prize, the prize achievement, and a
 // game with the module installed but disabled.
 //
-// Left unpinned here. Neither the text nor the kit example settles a
-// Quendor level's levelOverview sokobanSolved (js/livesnap.js writes C's
+// Neither the text nor the kit example settles a Quendor level's
+// levelOverview sokobanSolved. js/livesnap.js writes the level's
+// completionState, as #overview shows it; the other reading is C's
 // mapseen flag, true on a branch level without the "sokoban" level flag,
-// which only the quarry sets; the other reading is the level's
-// completionState). A map description's color given by an alias such as
-// "purple" is written as its canonical name, "magenta" (the last test; the
-// other reading was the alias as the module gave it). The migrating pirate's
+// which only the quarry sets. A map description's color given by an alias
+// such as "purple" is written as its canonical name, "magenta"; the other
+// reading was the alias as the module gave it. The last two tests pin
+// both. The migrating pirate's
 // believedHeroPosition and track are written as C holds them, although
 // FIELDS 4.1.1 and 6.1 give [0, 0] and an empty track (79040bdb23;
 // scripts/livesnap-fields.test.mjs pins C's values).
@@ -281,4 +282,29 @@ test('a map description\'s color alias is saved as its canonical name (FIELDS 4.
         { position: [10, 3], text: 'a purple gate', color: 'magenta' },
         { position: [11, 3], text: 'a grey stone', color: 'gray' },
         { position: [12, 3], text: 'a plain square' }]);
+});
+
+test('a branch level\'s sokobanSolved is its completionState (FIELDS 4.1.1, API.md)', async () => {
+    // C sets mapseen sokosolved on leaving any branch level without the
+    // "sokoban" level flag, and the colossal cave lacks it. The writer
+    // gives what #overview shows instead (API.md "definition.displayName
+    // and level.completionState"): the cave's mirror_complete.
+    const g = await QuendorGame.start('colossal-cave');
+    try {
+        await g.keys('\x16?\n>E'); // ^V to the quarry, leaving the cave
+        await g.settle();
+        const solved = async () => {
+            const overview = (await exportOf(g)).game.parts.global.knowledge.levelOverview;
+            return Object.fromEntries(Object.values(overview).map((m) => [m.level, m.flags.sokobanSolved]));
+        };
+        // The worked example's seed 2026 starts Sokoban at ledger 67, so the
+        // cave (definition.levels[0]) is level:72 and the quarry level:71.
+        const cave = game.svm.mapseenchn.find((m) => m.lev.dnum === game.sokoban_dnum && m.lev.dlevel === 5);
+        assert.equal(cave.flags.sokosolved, 1);
+        assert.deepEqual(await solved(), { 'level:1': false, 'level:72': false, 'level:71': false });
+        g.state.mirror_complete = true;
+        assert.deepEqual(await solved(), { 'level:1': false, 'level:72': true, 'level:71': false });
+    } finally {
+        await g.close();
+    }
 });
