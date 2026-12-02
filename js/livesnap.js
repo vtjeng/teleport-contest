@@ -503,11 +503,14 @@ function gameplayFlags(w) {
         // returns the first match from the head, FIELDS 4.6's first-match order.
         messageRules: chain(s.gp?.plinemsg_types, 'next').map((rule) => ({
             pattern: rule.pattern, action: MSGTYPE_ACTIONS[Math.abs(rule.msgtype)] })),
-        // The non-default bindings exactly as cmd.c get_changed_key_binds()
-        // lists them for #saveoptions: the player's BINDs off their
-        // compiled-in key, then `nothing` for each unbound default key. The
+        // The non-default bindings cmd.c get_changed_key_binds() lists for
+        // #saveoptions: the player's BINDs off their compiled-in key, and
+        // `nothing` for each unbound default key. FIELDS 4.6 gives this array
+        // no order and lets no two bindings share a key byte, so they are
+        // written by ascending key byte, not in C's cmdbinds list order. The
         // key is cmd.c key2txt()'s spelling, which is FIELDS 4.6's.
-        commandBindings: changed_key_binds(s).map(([k, command]) => ({ key: key2txt(k), command })),
+        commandBindings: changed_key_binds(s).sort(([a], [b]) => a - b)
+            .map(([k, command]) => ({ key: key2txt(k), command })),
         // cmd.c all_options_autocomplete(): every extcmdlist[] row whose
         // autocompletion the player changed (AUTOCOMP_ADJ), in table order.
         commandAutocompletions: (s.extcmdFlags ?? []).flatMap((fl, i) => (fl & AUTOCOMP_ADJ
