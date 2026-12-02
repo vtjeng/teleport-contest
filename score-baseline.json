@@ -10445,6 +10445,10 @@
       "screens": 22,
       "rng": 2564
     },
+    "options.c/fruit-option-singular-empty-candied.session.json": {
+      "screens": 27,
+      "rng": 2789
+    },
     "options.c/fruit-option-startup-silent.session.json": {
       "screens": 17,
       "rng": 2620
