@@ -1,0 +1,22 @@
+{
+  "version": 5,
+  "comment": "Generated game cd-00236 of base round two's batch r2c (tools/synthetic/generators/coverage-directed.mjs, seed 2026120223, prefix cd-, family mon20c), recorded with the Phase II recorder on Linux; segment 2 is cut after 63 keys. It shows botl.c keeping BL_TERRAIN in both gb.blstats[] banks: after a restore the hero walks into solid rock with pass-through-walls, and the bank that never held another type shows no terrain (segment 2, steps 60 and 63).",
+  "segments": [
+    {
+      "seed": 13498865,
+      "datetime": "20090921163305",
+      "nethackrc": "OPTIONS=name:Katla,role:Healer,race:human,gender:male,align:neutral\nOPTIONS=playmode:debug,!tutorial,symset:DECgraphics,!autopickup,showexp,time,pushweapon,disclose:+i +a -v -g -c -o,pettype:none,terrainstatus,menustyle:full\n",
+      "moves": "  #levelchange\n12\n     \n    \u0017blessed +2 dwarvish mithril-coat\nWm\u00163\n\u0006\u0010Li\u001bu_\u001b\u001bo._@uukk.kuh_xxx,khb#wizkill\nm.m.\u001b\u001b#wizintrinsic\n>f\n b\u0017locked door\nubsu_x.ylyH  Llh2h_@BbbbbHHHhh.#wizkill\nm.m.\u001b\u001bkk\u0017corpse of Wizard of Yendor\nj\u0017boulder\njkkmsms_@BbbHHHHhhhh. _@bbbbbbbHHHHH.#wizkill\nm.m.\u001b\u001b\u0017uncursed 4 arrows\nwpl\u0017web\nh\u0005FlFli\u001b_@bbHHHHH._@bbHHHhhhhhh.l#wizkill\nm.m.\u001b\u001b#wizintrinsic\n>f\n k\u0017locked door\njksj_@bHHH;Fy yyyZb_@HHH.ZakZbSy",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/coverage-directed-cd-00236/.nethackrc"
+    },
+    {
+      "seed": 1890960448,
+      "datetime": "20091006073219",
+      "nethackrc": "OPTIONS=name:Katla,role:Healer,race:human,gender:male,align:neutral\nOPTIONS=playmode:debug,!tutorial,symset:DECgraphics,!autopickup,showexp,time,pushweapon,disclose:+i +a -v -g -c -o,pettype:none,terrainstatus,menustyle:full\n",
+      "moves": " n\u0010\u0010\u0018\u001bk kZak#wizkill\nm.m.\u001b\u001b#wizintrinsic\n>f\n k\u0017locked door\njksj",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/coverage-directed-cd-00236/.nethackrc"
+    }
+  ]
+}
