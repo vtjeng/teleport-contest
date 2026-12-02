@@ -7,13 +7,13 @@
 // pirate migrating with the marked prize, the prize achievement, and a
 // game with the module installed but disabled.
 //
-// Left unpinned here. Neither the text nor the kit example settles two
-// values: a Quendor level's levelOverview sokobanSolved (js/livesnap.js
-// writes C's mapseen flag, true on a branch level without the "sokoban"
-// level flag, which only the quarry sets; the other reading is the
-// level's completionState) and a map description's color given by an
-// alias such as "purple" (written as the module gave it; the other
-// reading is the canonical name, "magenta"). The migrating pirate's
+// Left unpinned here. Neither the text nor the kit example settles a
+// Quendor level's levelOverview sokobanSolved (js/livesnap.js writes C's
+// mapseen flag, true on a branch level without the "sokoban" level flag,
+// which only the quarry sets; the other reading is the level's
+// completionState). A map description's color given by an alias such as
+// "purple" is written as its canonical name, "magenta" (the last test; the
+// other reading was the alias as the module gave it). The migrating pirate's
 // believedHeroPosition and track are written as C holds them, although
 // FIELDS 4.1.1 and 6.1 give [0, 0] and an empty track (79040bdb23;
 // scripts/livesnap-fields.test.mjs pins C's values).
@@ -257,4 +257,28 @@ test('a module installed but disabled leaves an ordinary record (FIELDS 0, 4.1.1
     assert.deepEqual(record.game.manifest.requirements, []);
     const text = JSON.stringify(record.game);
     assert.equal(/mod:|quendor/i.test(text), false);
+});
+
+test('a map description\'s color alias is saved as its canonical name (FIELDS 4.1.1)', async () => {
+    // FIELDS 4.1.1: `color` is "a color name of the game's color options".
+    // The writer names the color number as coloratt.c clr2colorname() does,
+    // the first colornames[] entry, so an alias a module gives comes back
+    // canonical. Quendor's reservoir and boards give "purple" (CLR_MAGENTA);
+    // "grey" is the other alias of a basic color, CLR_GRAY's "gray".
+    const config = { ...example.segments[2].config, jsModules: [kitModule('quendor')] };
+    const { session } = await createSession(config, { storage: memoryStorage() });
+    let o;
+    for (const key of '?\nnny ') o = await session.step(key);
+    assert.equal(o.phase, 'command');
+    // Squares (10, 3), (11, 3) and (12, 3): arbitrary on-map positions.
+    game.level.mapDescriptions = { '10,3': { text: 'a purple gate', color: 'purple' },
+        '11,3': { text: 'a grey stone', color: 'grey' }, '12,3': { text: 'a plain square' } };
+    const record = await session.exportLivesnap();
+    await session.close();
+    assert.deepEqual(validateRecord(record), []);
+    const part = Object.values(record.game.parts).find((p) => p.extensions?.[DESCRIPTIONS]);
+    assert.deepEqual(part.extensions[DESCRIPTIONS].descriptions, [
+        { position: [10, 3], text: 'a purple gate', color: 'magenta' },
+        { position: [11, 3], text: 'a grey stone', color: 'gray' },
+        { position: [12, 3], text: 'a plain square' }]);
 });

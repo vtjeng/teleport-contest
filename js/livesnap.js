@@ -97,6 +97,7 @@ import { enabled_extension_records, extension_save_identity } from './extensions
 import { init_oracles } from './rumors.js';
 import { RANDOM_TEXT_FILES } from './random_text_data.js';
 import { lcase } from './hacklib.js';
+import { clr2colorname, match_str2clr } from './coloratt.js';
 import { changed_key_binds, key2txt } from './cmd.js';
 import { AUTOCOMP_ADJ, AUTOCOMPLETE, extcmdlist } from './extcmdlist_data.js';
 import {
@@ -2468,10 +2469,14 @@ export function LevelDocument(w, lev) {
 // ai.mazesofmenace.phase2.map-descriptions.v1 (FIELDS 4.1.1): the farlook
 // texts a module gave squares, which js/extension_api.js keeps on the level
 // as level.mapDescriptions { "x,y": { text, glyph?, color? } }; sorted by
-// y, then x, and left out when the level has none.
+// y, then x, and left out when the level has none. FIELDS 4.1.1's `color` is
+// "a color name of the game's color options", so an alias the module gave
+// ("purple", "grey") is written as coloratt.c clr2colorname() names its
+// color number: the canonical name ("magenta", "gray").
 function mapDescriptions(level) {
     const entries = Object.entries(level.mapDescriptions ?? {}).map(([at, d]) =>
-        ({ position: at.split(',').map(Number), ...d }));
+        ({ position: at.split(',').map(Number), ...d,
+            ...(d.color != null && { color: clr2colorname(match_str2clr(d.color, true)) }) }));
     if (!entries.length) return {};
     entries.sort((a, b) => a.position[1] - b.position[1] || a.position[0] - b.position[0]);
     return { 'ai.mazesofmenace.phase2.map-descriptions.v1': { descriptions: entries } };
