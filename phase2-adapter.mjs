@@ -299,6 +299,7 @@ class Phase2Session {
         this.#display.onEmptyQueue = () => {
             if (this.#importing) throw new Error('the Livesnap import waited for a key');
             if (this.#boundary?.phase === 'command') this.#history.reached();
+            else this.#history.waiting(game);
             this.#settle();
             return null;
         };
