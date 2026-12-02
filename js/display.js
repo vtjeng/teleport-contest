@@ -5342,7 +5342,9 @@ function _optionalStatusEntries() {
         fields.push({ field: 'armor', text: armor_status(game) });
     }
     if (game.flags?.terrainstatus) {
-        fields.push({ field: 'terrain', text: _terrainStatus(game) });
+        // The tty draws the text it was last sent (_deliverStatusTerrain()).
+        const text = _terrainStatus(game);
+        fields.push({ field: 'terrain', text: game._statusTerrainShown ?? text });
     } else {
         // botl.c:1270-1272: clear the text and mark "none of the above".
         Object.assign(_terrainStatusBank(game), { a_int: MAX_TYPE, val: '' });
@@ -6764,7 +6766,8 @@ function _statusFieldData(field, valueSnapshot = null) {
     case 'weapon': return { text: weapon_status(game) };
     case 'armor': return { text: armor_status(game) };
     // compare_blstats() compares BL_TERRAIN by its a_int, terrain_typ.
-    case 'terrain': return { text: _terrainStatus(game), compareValue: _terrainStatusBank(game).a_int };
+    case 'terrain': return { text: _terrainStatus(game), compareValue: _terrainStatusBank(game).a_int,
+        compareByValue: true };
     default: return { text: '' };
     }
 }
@@ -7026,7 +7029,8 @@ function _statusFieldNotice(gb, fld, data, updateAll) {
     const compareValue = data.compareValue ?? value;
     const changed = gb.status_hilite_compare_value[1][fld] !== compareValue
         || Boolean(data.percentChange)
-        || gb.status_hilite_text[1][fld] !== (data.text ?? null);
+        || (!data.compareByValue
+            && gb.status_hilite_text[1][fld] !== (data.text ?? null));
     const until = gb.status_hilite_times?.[0]?.[fld] ?? 0;
     const expired = !updateAll && !changed && !game.multi && until > 0
         && until < (gb.bl_hilite_moves ?? 0)
@@ -7074,6 +7078,25 @@ function _deliverStatusGold() {
         _statusFieldData('gold'), updateAll);
     if (updateAll || changed || expired)
         game._statusGoldShown = _currentStatusGoldSymbol();
+}
+
+// C ref: botl.c eval_notify_windowport_field() for BL_TERRAIN, and the
+// status_vals[BL_TERRAIN] string wintty.c keeps for it. compare_blstats()
+// compares terrain by a_int alone, so a bank that took the new type's text
+// while the other bank holds the same a_int with older text (each bank
+// starts as STONE with no text) is not sent, and the tty keeps the text it
+// was last sent: a full redraw after a menu shows no "Stone" if the field
+// was last sent empty. Call this after _beginStatusHilitePass() and before
+// laying out the status rows.
+function _deliverStatusTerrain() {
+    const field = STATUS_FIELDS.find(row => row.key === 'terrain');
+    if (!_statusFieldEnabled(field, game)) return;
+    const updateAll = Boolean(game._statusHiliteUpdateAll
+        || game._statusGoldUpdateAll);
+    const data = _statusFieldData('terrain');
+    const { changed, expired } = _statusFieldNotice(game.gb, field.fld, data,
+        updateAll);
+    if (updateAll || changed || expired) game._statusTerrainShown = data.text;
 }
 
 // C ref: botl.c evaluate_and_notify_windowport() for BL_HD, and the
@@ -8259,6 +8282,7 @@ export function bot_now() {
     _deliverStatusGold();
     _deliverStatusTime();
     _deliverStatusHD();
+    _deliverStatusTerrain();
     game._statusDeliveredConditions = new Set(
         _statusConditionEntries(game.u).map(({ option }) => option),
     );
