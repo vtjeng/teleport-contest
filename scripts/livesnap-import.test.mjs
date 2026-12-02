@@ -237,6 +237,23 @@ test('a message window character outside ASCII shows as the record has it', asyn
     await session.close();
 });
 
+// role.c plnamesuffix() checks sysopt.genericusers only against the name it
+// starts with, so a generic name typed at "Who are you?" (here `player`,
+// one of the recorder's genericusers) stays for the whole game. The import
+// continues that game, so it keeps the name and asks nothing, where a C
+// restore would ask again (restore.c restgamestate()).
+test('a generic player name imports without asking for a name', async () => {
+    const { session } = await createSession(CONFIG);
+    await play(session, [' ']);
+    const record = await session.exportLivesnap();
+    await session.close();
+    record.game.parts.global.player.name = 'player';
+    const imported = await importLivesnap(record, CONFIG);
+    assert.equal(imported.observation.phase, 'command');
+    assert.equal(game.plname, 'player');
+    await imported.session.close();
+});
+
 test('export, import and export again give the same record, and play goes on alike', async () => {
     // A few moves, a search and a redraw: enough for the record to hold a
     // turn count, messages and a moved hero.
