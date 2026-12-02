@@ -2370,7 +2370,9 @@ export async function drop_boulder_on_monster(
         && !noncorporeal(species) && !unsolid(species)) {
         const helmet = which_armor(monster, W_ARMH, state);
         let damage;
-        if (cansee(x, y, state)) {
+        // C tests the monster's own square, which for a long worm's tail
+        // segment is the head's, not (x, y).
+        if (cansee(monster.mx, monster.my, state)) {
             await message(
                 `${Monnam(monster, state)} is hit by `
                     + `${donameFresh(rock, state)}!`,
