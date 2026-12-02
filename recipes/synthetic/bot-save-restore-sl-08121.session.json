@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "comment": "batch r3a game sl-08121: a hallucinating Wizard casts force bolt and breaks a statue. zap.c bhito() writes pline_The(\"%s shatters.\", rndmonnam(NULL)), so the random monster name always follows a literal \"The \".",
+  "segments": [
+    {
+      "seed": 769017943,
+      "datetime": "20000728195054",
+      "nethackrc": "OPTIONS=name:Talia,role:Wizard,race:gnome,gender:female,align:neutral\nOPTIONS=playmode:debug,!tutorial,!legacy,!autopickup,time,pushweapon,autodescribe,!dark_room,showscore,whatis_menu,autounlock:none\n",
+      "moves": " #levelchange\n18\n   \n      \u001b\u0017blessed +2 dwarvish mithril-coat\nWo\u0016?\nc\u0006\u0017potion of see invisible\n qfjh\u0017lit brass lantern\ndpjn\u00172 lit tallow candles\naqdqnh\u00172 lit tallow candles\nardr\u0007black light\n\u0017potion of oil\nasds  \u0007long worm\n4sj\u0017wand of striking\nEt HELP\nluE- Vlad was here\nb\u0017wand of digging\nEu HELP\nl\u0017wand of polymorph\nEv\nx\ny\u0017wand of striking\nEw HELP\n\u0017wand of digging\nEx\u001bElbereth\n Zal _ \u001b",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/bot-save-restore-sl-08121/.nethackrc"
+    }
+  ]
+}
