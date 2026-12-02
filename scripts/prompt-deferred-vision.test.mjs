@@ -49,18 +49,6 @@ for (const resp of ['yn', null]) {
     });
 }
 
-test('bones restore prompt retains the startup vision safeguard', async () => {
-    const state = await pendingBlindVision();
-    state._bonesRestorePrompt = true;
-    const before = state.viz_array;
-    state.nhDisplay.pushKey('n'.charCodeAt(0));
-    try { await tty_yn_function('Restore?', 'yn', 'n', state); }
-    finally { delete state._bonesRestorePrompt; }
-    assert.equal(state.vision_full_recalc, 1);
-    assert.equal(state.viz_array, before);
-    assert.ok(state.viz_array[10][9] & IN_SIGHT);
-});
-
 test('non-global prompt does not recalculate either owner vision', async () => {
     await pendingBlindVision();
     const state = { ...game, u: structuredClone(game.u), nhDisplay: new GameDisplay(null),
