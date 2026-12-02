@@ -202,7 +202,9 @@ function kindOf(obj) {
 // objects the record refers to.
 const HOST = Symbol('host field');
 const KEY_LISTS = new Map();
-function makeRecord(obj, kind) {
+// `prev`, the object's previous record when it has one, lends its key list
+// when the keys are the same, which spares joining them to look the list up.
+function makeRecord(obj, kind, prev = null) {
     switch (kind) {
     case ARRAY:
     case TYPED: return { kind, keys: null, vals: obj.slice(), kids: null };
@@ -216,11 +218,15 @@ function makeRecord(obj, kind) {
         const skip = hostKeys(obj);
         const keys = [];
         const vals = [];
+        const old = prev?.keys;
+        let same = !!old;
         for (const k in obj) {
             if (!Object.hasOwn(obj, k)) continue;
+            if (same && old[keys.length] !== k) same = false;
             keys.push(k);
             vals.push(skip?.has(k) ? HOST : obj[k]);
         }
+        if (same && keys.length === old.length) return { kind, keys: old, vals, kids: null };
         const id = keys.join('\0');
         let shared = KEY_LISTS.get(id);
         if (!shared) KEY_LISTS.set(id, shared = keys);
@@ -353,11 +359,13 @@ class Holder {
         this.frozen = frozen;
         // The copy of the tree at this object (copyChanges()) and the
         // capture serial it is good for, 0 when it is not; the record at
-        // which no copy could be taken; the holder whose copy holds this
+        // which no copy could be taken, and whether one never can be because
+        // the tree outgrew COPY_LIMIT; the holder whose copy holds this
         // object; and whether an array holds it.
         this.copy = null;
         this.copyAt = 0;
         this.noCopy = null;
+        this.tooBig = false;
         this.owner = null;
         this.inArray = false;
     }
@@ -384,6 +392,13 @@ const NO_KIDS = Object.freeze([]);
 // The size of a copy, past which no more objects join it, so that a change
 // re-walks a bounded tree and a failed copy costs little.
 const COPY_LIMIT = 2048;
+
+// The slots one capture may spend taking copies. A level change makes
+// thousands of objects that stay unchanged one capture later, and copying
+// them all at once would double that capture's cost; past this budget the
+// rest wait for the next capture. A copy only saves time, so taking it
+// later changes nothing else.
+const COPY_BUDGET = 16384;
 
 // A copy lists, per object of its tree, depth first, a tag, the object's
 // holder, and its slots: an object's key count and then each key and value, or an
@@ -467,6 +482,10 @@ export class Snapshots {
         // Counts captures, for the copies; 1 before the first, so that no
         // copy is good for the capture before it.
         this.serial = 1;
+        // The slots this capture may still spend on copies (COPY_BUDGET), and
+        // whether the last pushTree() stopped at COPY_LIMIT.
+        this.copyBudget = 0;
+        this.overLimit = false;
     }
 
     get lastId() { return this.firstId + this.changed.length - 1; }
@@ -490,8 +509,23 @@ export class Snapshots {
     // record: while an object matches its record, a walk follows these. A
     // frozen object with no object children can never change or lead to one
     // that can, so no walk needs to visit it (js/display.js shares many).
-    kidsOf(rec) {
+    // `prev`, the object's previous record, lends its list when every slot
+    // that holds an object in either record holds the same one in both:
+    // most changes are to numbers and strings.
+    kidsOf(rec, prev = null) {
         if (rec.kind === TYPED) return NO_KIDS;
+        if (prev && prev.vals.length === rec.vals.length) {
+            const a = prev.vals;
+            const b = rec.vals;
+            let same = true;
+            for (let i = 0; i < b.length; i++) {
+                const v = b[i];
+                if ((v !== null && typeof v === 'object') || (a[i] !== null && typeof a[i] === 'object')) {
+                    if (v !== a[i]) { same = false; break; }
+                }
+            }
+            if (same) return prev.kids;
+        }
         let kids = NO_KIDS;
         for (const v of rec.vals) {
             if (v !== null && typeof v === 'object') {
@@ -514,7 +548,11 @@ export class Snapshots {
     // the tree's holders. False when it is not such a tree.
     pushTree(h, obj, serial, members, c, inArray) {
         const kind = kindOf(obj);
-        if (kind > ARRAY || (kind === OBJECT && hostKeys(obj)) || c.length >= COPY_LIMIT) return false;
+        if (c.length >= COPY_LIMIT) {
+            this.overLimit = true;
+            return false;
+        }
+        if (kind > ARRAY || (kind === OBJECT && hostKeys(obj))) return false;
         const k = this.holderOf(obj);
         if (k.frozen || (k.owner && k.owner !== h && k.owner.copyAt === serial)) return false;
         members.push(k);
@@ -550,10 +588,17 @@ export class Snapshots {
 
     // Copy the tree rooted at h, whose latest record is `rec`, good for
     // capture `serial`, taking its objects from the copies that held them.
+    // A tree that outgrew COPY_LIMIT (a chain of objects through nobj, of
+    // monsters through nmon) is not tried again; it would fail at the same
+    // cost each time.
     copy(h, rec, serial) {
+        if (this.copyBudget <= 0) return;
         const members = [];
         const c = [];
-        if (this.pushTree(h, h.obj, serial, members, c, h.inArray)) {
+        this.overLimit = false;
+        const ok = this.pushTree(h, h.obj, serial, members, c, h.inArray);
+        this.copyBudget -= c.length;
+        if (ok) {
             for (const m of members) {
                 if (m.owner !== h) {
                     if (m.owner) m.owner.copyAt = 0;
@@ -566,6 +611,7 @@ export class Snapshots {
             h.copy = null;
             h.copyAt = 0;
             h.noCopy = rec;
+            h.tooBig = this.overLimit;
         }
     }
 
@@ -694,6 +740,7 @@ export class Snapshots {
         const parked = [];
         const patches = [];
         const serial = ++this.serial;
+        this.copyBudget = COPY_BUDGET;
         this.walk((h, parking) => {
             if (h.frozen) return h.frozen.kids;
             const recs = h.recs;
@@ -703,10 +750,10 @@ export class Snapshots {
                 if (parking) {
                     h.copy = null;
                     h.copyAt = 0;
-                } else if (h.noCopy !== rec) this.copy(h, rec, serial);
+                } else if (h.noCopy !== rec && !h.tooBig) this.copy(h, rec, serial);
             } else {
-                rec = makeRecord(h.obj, kindOf(h.obj));
-                rec.kids = this.kidsOf(rec);
+                rec = makeRecord(h.obj, kindOf(h.obj), rec);
+                rec.kids = this.kidsOf(rec, recs[recs.length - 1]);
                 h.ids.push(id);
                 recs.push(rec);
                 changed.push(h);

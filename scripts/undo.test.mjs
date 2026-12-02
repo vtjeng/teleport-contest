@@ -688,6 +688,39 @@ test('a copy whose members change is patched in place, or dropped when its shape
     await g.close();
 });
 
+// js/undo.js makeRecord() and kidsOf(): a new record borrows the previous
+// record's key list and children when they still fit. A value change keeps
+// them; a key added, or an object slot pointed elsewhere (or at a number),
+// must not, or a walk would follow the old children and miss the new.
+test('a record borrows its predecessor\'s keys and children only when they still fit', async () => {
+    const { g, s, point } = await leafCacheGame();
+    const a = { x: 1 };
+    const b = { x: 2 };
+    const holder = { n: 0, child: a };
+    const p1 = point(() => { game.undoTest = new Map([['h', holder]]); });
+    const p2 = point(() => { holder.n = 1; });
+    const h = s.holderOf(holder);
+    assert.equal(h.recs.at(-1).kids, h.recs.at(-2).kids);
+    assert.equal(h.recs.at(-1).keys, h.recs.at(-2).keys);
+    const p3 = point(() => { holder.child = b; });
+    assert.deepEqual(h.recs.at(-1).kids.map((k) => k.obj), [b]);
+    // b changes while only the new record reaches it.
+    const p4 = point(() => { b.x = 3; });
+    const p5 = point(() => { holder.child = 7; holder.extra = a; });
+    assert.notEqual(h.recs.at(-1).keys, h.recs.at(-2).keys);
+    assert.deepEqual(h.recs.at(-1).kids.map((k) => k.obj), [a]);
+    const p6 = point(() => { a.x = 5; });
+    // b is checked only where the game reaches it (p3, p4): an object a
+    // point does not reach is left as it is.
+    for (const [id, n, child, ax, bx] of [[p1, 0, a, 1, null], [p6, 1, 7, 5, null], [p2, 1, a, 1, null],
+        [p4, 1, b, 1, 3], [p3, 1, b, 1, 2], [p5, 1, 7, 1, null]]) {
+        s.restore(id);
+        assert.deepEqual([holder.n, holder.child, a.x, 'extra' in holder], [n, child, ax, id >= p5], `point ${id}`);
+        if (bx !== null) assert.equal(b.x, bx, `point ${id}`);
+    }
+    await g.close();
+});
+
 test('a copied object that changes and is let go in the same move is written back', async () => {
     const { g, s, point, settle } = await leafCacheGame();
     const a = { v: 1 };
