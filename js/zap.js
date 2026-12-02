@@ -3727,10 +3727,11 @@ export async function bhito(obj, wand, state = game,
                 if (await break_statue(obj, state, random, rawEnv)) {
                     if (cansee(obj.ox, obj.oy, state)) {
                         const text = Hallucination(state.u)
-                            ? `${The(rndmonnam({
+                            // pline_The() writes "The " before the name.
+                            ? `The ${rndmonnam({
                                 state,
                                 displayRandom: rawEnv.displayRandom,
-                            }), state)} shatters.`
+                            })} shatters.`
                             : 'The statue shatters.';
                         await message(text, state, rawEnv);
                     } else {
