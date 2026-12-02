@@ -3816,9 +3816,15 @@ async function m_respond_shrieker(monster, rawEnv = {}) {
     const message = rawEnv.message ?? ttyPline;
     if (!Deaf(state.u)) {
         await message(`${Monnam(monster, state)} shrieks.`, state, rawEnv);
-        const stopOccupation = rawEnv.stopOccupation;
-        if (typeof stopOccupation === 'function')
-            await stopOccupation({ ...rawEnv, state });
+        // mon.c:4110. stop_occupation() runs on every shriek the hero hears,
+        // even with no occupation: its nomul(0) ends a finished travel's
+        // context.run, so the next turn refreshes T: on the status line.
+        // allmain.js imports this file, so its stop_occupation() is loaded
+        // when a caller supplies none.
+        const stopOccupation = rawEnv.stopOccupation
+            ?? (async (env) => (await import('./allmain.js'))
+                .stop_occupation(env.state, env));
+        await stopOccupation({ ...rawEnv, state, message });
     }
     if (!random.rn2(10)) {
         // mon.c:4098-4101. The conditional draws rn2(13) first, and only
