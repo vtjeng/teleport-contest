@@ -4,15 +4,13 @@ One row per Google Cloud VM job run for this project, appended by
 `.cache/lead/cloud/replay.sh` when the job's VM is deleted. The VMs run in the
 `vtjeng-teleport` project as the `teleport-replay` service account, carry the
 label `purpose=teleport-replay`, and keep their data in
-`gs://vtjeng-teleport-replays`. The project is separate from
-`pluribus-impl-5`'s `hunl-training`, so that project's stray and budget checks
-never see these VMs. Prices come from `pluribus-impl-5`'s tables, as
-does the speed estimate for any machine family other than C3D.
+`gs://vtjeng-teleport-replays`.
 
 - **Hours** is the VM's elapsed time, from creation to deletion.
-- **Est. $** is the hours times the spot rate that `pluribus-impl-5`'s
-  `scripts/cloud/place.py --rate` gave for the machine and zone at launch. It
-  is an estimate until the bill posts.
+- **Est. $** is the hours times the spot rate that `tools/cloud/spot-rate.py`
+  gave for the machine and zone at launch (rows before 2026-12-02 used another
+  project's price tables). It is an estimate until the bill posts, and reads
+  "unknown" when the script could not price the machine.
 - **Use** is the mean 1-minute load as a share of the vCPUs, and the peak
   memory in use, sampled every two minutes. Load below 70% of the vCPUs or
   peak memory under a quarter of the machine's suggests that the next job of
