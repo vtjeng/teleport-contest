@@ -23,10 +23,16 @@ import {
     regex_init,
     regex_match,
 } from '../js/posixregex.js';
+import { recorderHost } from '../js/recorder_host.js';
 import { regcomp } from '../js/regcomp.js';
 import { regerror } from '../js/regerror.js';
 import { regexec } from '../js/regexec.js';
 import { MAX_POSITIONS, MAX_WORK } from '../js/tre_compile.js';
+
+// These cases pin Apple Libc's regex answers, so they select the macOS arm
+// of js/recorder_host.js's regex field themselves rather than rely on its
+// default. Callers read the field when they run.
+recorderHost.regex = 'macos';
 
 const ORACLE = new URL('../experiments/host-parity/regex-oracle/', import.meta.url);
 const [HEADER, ...CASES] = readFileSync(new URL('cases.jsonl', ORACLE), 'utf8')
