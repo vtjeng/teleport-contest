@@ -29,6 +29,9 @@
 // --judge-config the import gets the config the judge passes (FIELDS.md
 // section 0, "The config of an import"): the record's own, plus
 // historyLimit, plus the session's modules when the record enables none.
+// With --empty-storage the import gets an empty store instead, as the
+// judge's does (phase2/README.md, "Launch config": "an imported game begins
+// with empty storage").
 // With --modules every game that configures no module is launched with
 // the kit's Quendor module installed (and, unless its options enable it,
 // disabled), as the judge's sessions may be.
@@ -64,7 +67,7 @@ import { TRANSFORMS, transformRecord } from './livesnap-transform.mjs';
 
 function parseArgs(argv) {
     const options = { keys: 20, every: 50, paths: 40, strip: false, deep: false, example: false, kit: false,
-        transforms: [[]], judgeConfig: false, modules: false, targets: [] };
+        transforms: [[]], judgeConfig: false, modules: false, emptyStorage: false, targets: [] };
     for (const arg of argv) {
         const m = /^--([\w-]+)(?:=(.*))?$/.exec(arg);
         if (!m) options.targets.push(arg);
@@ -78,6 +81,7 @@ function parseArgs(argv) {
                 : m[2].split(',');
             options.transforms = names.map((n) => (n === 'none' ? [] : n.split('+')));
         } else if (m[1] === 'judge-config') options.judgeConfig = true;
+        else if (m[1] === 'empty-storage') options.emptyStorage = true;
         else if (m[1] in options) options[m[1]] = true;
         else throw new Error(`unknown option ${arg}`);
     }
@@ -233,7 +237,7 @@ async function checkSave(input, save, observations, options, transform = []) {
     let opened;
     try {
         const storage = memoryStorage();
-        for (const [name, value] of save.files) storage.setItem(name, value);
+        if (!options.emptyStorage) for (const [name, value] of save.files) storage.setItem(name, value);
         const started = performance.now();
         opened = await importLivesnap(imported, options.judgeConfig ? judgeConfig(record, segment.config)
             : segment.config, { storage });

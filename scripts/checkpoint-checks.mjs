@@ -233,7 +233,8 @@ export function checkpointCommands() {
     });
     // Livesnap export, import and continuation at every command boundary of
     // the worked example's two games, and at sampled boundaries of
-    // PHASE2_SAMPLE_SESSIONS.
+    // PHASE2_SAMPLE_SESSIONS, whose imports get the config and the empty
+    // storage the judge gives an import (phase2/README.md, "Launch config").
     commands.push({
         label: 'Livesnap round trips (worked example)',
         group: 'score',
@@ -246,8 +247,8 @@ export function checkpointCommands() {
         label: 'Livesnap round trips (sample sessions)',
         group: 'score',
         command: process.execPath,
-        args: ['scripts/livesnap-roundtrip.mjs', '--strip', '--every=25', '--keys=25',
-            ...PHASE2_SAMPLE_SESSIONS],
+        args: ['scripts/livesnap-roundtrip.mjs', '--strip', '--judge-config', '--empty-storage',
+            '--every=25', '--keys=25', ...PHASE2_SAMPLE_SESSIONS],
         capture: true,
         summarize: summarizeLastLine,
     });

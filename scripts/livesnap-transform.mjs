@@ -37,6 +37,9 @@
 //              left out, which writers may omit (FIELDS 14).
 //   split      a multi-row currentMessages written as one element per row,
 //              which readers join with "\n" (FIELDS 14).
+//   recover    each engraving's recoverableText and
+//              recoverableRememberedText written equal to its visible
+//              text where left out, its stated default (FIELDS 9.2).
 //   undrawn    drawnGlyphs null: a writer that did not record the drawn
 //              map, so the reader redraws (FIELDS 14, "Drawn glyphs").
 //   spec       the values FIELDS.md's wording gives where our writer,
@@ -194,6 +197,17 @@ function spec(record) {
     return out;
 }
 
+function recover(record) {
+    const out = structuredClone(record);
+    for (const part of levelParts(out)) {
+        for (const e of Object.values(part.entities?.engravings ?? {})) {
+            e.recoverableText ??= e.actualText;
+            e.recoverableRememberedText ??= e.rememberedText;
+        }
+    }
+    return out;
+}
+
 function undrawn(record) {
     const out = structuredClone(record);
     if (out.game.parts.presentation) out.game.parts.presentation.drawnGlyphs = null;
@@ -213,6 +227,7 @@ export const TRANSFORMS = {
     eggs,
     blanks,
     split,
+    recover,
     undrawn,
     spec,
 };

@@ -929,3 +929,18 @@ test('an import keeps a teleported engraving unrevealed until it is drawn', asyn
         { keys: 10, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
     assert.deepEqual(result, { checked: 1, failed: 0 });
 });
+
+// FIELDS 9.2: an engraving's recoverableText and recoverableRememberedText
+// default to its visible texts, so a writer may leave them out (as ours
+// does when nothing was wiped) or write them equal to the visible ones.
+// Both dust engravings here have no wiped prefix at boundaries 7 and 21;
+// the `recover` encoding writes the texts out, and the import must resume
+// as with them left out.
+test('an engraving\'s recoverable texts written out at their defaults import the same', async () => {
+    const { checkSession } = await import('./livesnap-roundtrip.mjs');
+    const result = await checkSession(
+        new URL('../recordings/engrave.c/decline-add-to-dust-engraving.session.json', import.meta.url).pathname, '7,21',
+        { keys: 10, every: 50, paths: 40, strip: false, deep: false, transforms: [['recover'], ['canonical', 'recover']],
+            judgeConfig: true, modules: false });
+    assert.deepEqual(result, { checked: 4, failed: 0 });
+});
