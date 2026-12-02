@@ -424,28 +424,20 @@ async function getbones() {
         if (answer === 'n') return false;
     }
 
-    // getlev() suppresses map output while it rebuilds the level. The C TTY
-    // still has the departing level's map when custompline() prints the
-    // following Unlink prompt; the restored level is first painted by the
-    // arrival redraw after this prompt. JS's full-screen flush would
-    // otherwise rebuild the terminal from the restored level too early.
-    if (state.wizard) state._bonesRestorePrompt = true;
-    let ok;
-    try {
-        ok = await loadBones(state);
+    const ok = await loadBones(state);
 
-        // C ref: bones.c:739-744. Wizard mode: ask whether to delete the
-        // bones file. If 'n', keep it for next time.
-        if (state.wizard) {
-            const answer = await yn_function(
-                'Unlink bones?', 'yn', 'n', true, state,
-            );
-            if (answer === 'n') {
-                return ok;
-            }
+    // C ref: bones.c:739-744. Wizard mode: ask whether to delete the
+    // bones file. If 'n', keep it for next time. The prompt's vpline()
+    // spends a vision recalculation that getlev() raised (a boulder
+    // placed on a square the departing level's light left TEMP_LIT), and
+    // that draws the bones level around the hero's old position.
+    if (state.wizard) {
+        const answer = await yn_function(
+            'Unlink bones?', 'yn', 'n', true, state,
+        );
+        if (answer === 'n') {
+            return ok;
         }
-    } finally {
-        delete state._bonesRestorePrompt;
     }
 
     return delete_bonesfile(state.u.uz, state) ? ok : false;
