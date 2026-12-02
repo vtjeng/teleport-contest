@@ -256,12 +256,18 @@ async function probe(config, keys, startEntries, ref, options, rand, report, sav
         if (!failed && !isDeepStrictEqual(storageEntries(storage), ref.stores[i]))
             fail(where, 'storage differs after the replay');
     }
+    // A capture that throws stops history for the rest of the game.
+    if (session.history.error)
+        report(`history stopped: ${session.history.error?.stack ?? session.history.error}`);
     if (conductShown) {
         await session.close();
-        return { ops, failed: false };
+        return { ops, end: 'conduct' };
     }
-    if (session.history.error)
-        fail('history', `stopped: ${session.history.error?.stack ?? session.history.error}`);
+    // How the segment's comparison ended: 'export' when both runs' final
+    // records were compared, 'conduct' when a screen showed the undo
+    // conduct, 'no export' when the segment did not end at a command
+    // boundary (the game ended or a prompt was open), 'failed' otherwise.
+    let end = failed ? 'failed' : 'no export';
     if (!failed && got.phase === 'command') {
         let record = null;
         try {
@@ -272,6 +278,7 @@ async function probe(config, keys, startEntries, ref, options, rand, report, sav
         if (record && ref.record) {
             const diffs = jsonDiff(record, ref.record).filter((d) => !expectedExportDifference(d));
             if (diffs.length) fail('export', diffs.join('\n    '));
+            else end = 'export';
         }
     }
     if (!failed && !isDeepStrictEqual(storageEntries(storage), ref.endEntries)) {
@@ -288,7 +295,7 @@ async function probe(config, keys, startEntries, ref, options, rand, report, sav
         if (detail.length) fail('end', `storage differs at the end of the segment: ${detail.join(' | ')}`);
     }
     await session.close();
-    return { ops, failed };
+    return { ops, end: failed ? 'failed' : end };
 }
 
 function sessionFiles(targets) {
@@ -375,6 +382,7 @@ async function main() {
     }
     let failures = 0;
     let totalOps = 0;
+    const ends = { export: 0, conduct: 0, 'no export': 0, failed: 0 };
     for (const game of games) {
         const rand = random(options.seed);
         let entries = {};
@@ -400,6 +408,7 @@ async function main() {
             const result = await probe(config, keys, start, ref, options, rand,
                 (problem) => problems.push(`segment ${index}: ${problem}`), record);
             ops += result.ops;
+            ends[result.end]++;
             entries = whole.endEntries;
         }
         totalOps += ops;
@@ -408,6 +417,8 @@ async function main() {
         for (const problem of problems) console.log(`    ${problem}`);
     }
     console.log(`${failures} failing games, ${totalOps} undo or redo operations`);
+    console.log(`segments: ${ends.export} compared a final export, ${ends['no export']} did not end at a command `
+        + `boundary, ${ends.conduct} stopped at a screen showing the undo conduct, ${ends.failed} failed`);
     process.exitCode = failures ? 1 : 0;
 }
 

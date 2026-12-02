@@ -435,12 +435,16 @@ adds the kit example's four segments (Quendor and both reference saves),
 and `--limit=L` sets `config.historyLimit`. The script's header lists the
 other options.
 
-**Status.** Run by hand. On 2026-12-02 the 44 fixed sessions gave no
-difference in four sweeps (two from new games, two from imports), and
-neither did the kit example with a 400-key random walk after each segment.
-A screen that shows the undo conduct (`#conduct`, the end-of-game
-disclosure) rightly differs, and the script stops comparing that segment
-there.
+**Status.** Run by hand. On 2026-12-02 it found no difference in the 44
+fixed sessions (from new games and from imports), in the kit example with
+a 400-key random walk after each segment, or in 1,078 recordings: all 474
+under `recordings/synthetic/` and every eighth of the others. That last
+sweep made 42,253 undo or redo operations over 1,259 segments. A screen
+that shows the undo conduct (`#conduct`, the end-of-game disclosure)
+rightly differs, and the script stops comparing that segment there. Its
+last line counts the segments that ended that way, those that compared a
+final export, and those that did not end at a command boundary (890, 46
+and 323 in the recordings sweep).
 
 **Phase II.** New in Phase II.
 
