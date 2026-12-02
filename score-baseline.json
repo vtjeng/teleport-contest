@@ -5862,12 +5862,12 @@
       "rng": 2793
     },
     "files.c/save-restore-name-accent-case.session.json": {
-      "screens": 4,
-      "rng": 2695
+      "screens": 7,
+      "rng": 5530
     },
     "files.c/save-restore-name-case.session.json": {
-      "screens": 6,
-      "rng": 2789
+      "screens": 9,
+      "rng": 4657
     },
     "files.c/savef-keeps-first-name-after-generic-rename.session.json": {
       "screens": 42,
@@ -5934,8 +5934,8 @@
       "rng": 2681
     },
     "files.c/wizkit-home-config-upper-case.session.json": {
-      "screens": 4,
-      "rng": 2513
+      "screens": 5,
+      "rng": 2515
     },
     "files.c/wizkit-home-config-wishes.session.json": {
       "screens": 12,
@@ -5966,19 +5966,19 @@
       "rng": 2219
     },
     "files.c/wizloaddes-case-variant-names.session.json": {
-      "screens": 18,
-      "rng": 2830
+      "screens": 72,
+      "rng": 3628
     },
     "files.c/wizloaddes-unicode-fold-names.session.json": {
-      "screens": 21,
-      "rng": 3135
+      "screens": 91,
+      "rng": 4736
     },
     "files.c/wizloaddes-unicode-full-fold-names.session.json": {
-      "screens": 19,
-      "rng": 2365
+      "screens": 117,
+      "rng": 5469
     },
     "files.c/wizloadlua-case-variant-files.session.json": {
-      "screens": 53,
+      "screens": 56,
       "rng": 2769
     },
     "fountain.c/altar-wrath-vomit-drinkfountain-independent-b24.session.json": {
@@ -7322,7 +7322,7 @@
       "rng": 2954
     },
     "invent.c/sortloot-blind-wishes-classify-order.session.json": {
-      "screens": 75,
+      "screens": 76,
       "rng": 2555
     },
     "invent.c/sortloot-default-class-order-unsorted-pack.session.json": {
@@ -7330,35 +7330,35 @@
       "rng": 2352
     },
     "invent.c/sortloot-order-chest-contents-knight.session.json": {
-      "screens": 24,
+      "screens": 25,
       "rng": 2490
     },
     "invent.c/sortloot-order-drop-menu-armor-amulets-valkyrie.session.json": {
-      "screens": 128,
+      "screens": 130,
       "rng": 2313
     },
     "invent.c/sortloot-order-inventory-amulets-barbarian.session.json": {
-      "screens": 72,
+      "screens": 73,
       "rng": 4528
     },
     "invent.c/sortloot-order-inventory-armor-amulets-tourist.session.json": {
-      "screens": 184,
+      "screens": 185,
       "rng": 2801
     },
     "invent.c/sortloot-order-inventory-armor-caveman.session.json": {
-      "screens": 120,
+      "screens": 121,
       "rng": 5174
     },
     "invent.c/sortloot-order-inventory-armor-valkyrie.session.json": {
-      "screens": 101,
+      "screens": 102,
       "rng": 2211
     },
     "invent.c/sortloot-order-inventory-mixed-monk.session.json": {
-      "screens": 127,
+      "screens": 128,
       "rng": 2705
     },
     "invent.c/sortloot-order-inventory-thirty-amulets-wizard.session.json": {
-      "screens": 248,
+      "screens": 249,
       "rng": 3170
     },
     "invent.c/sortloot-order-inventory-wands-samurai.session.json": {
@@ -7370,27 +7370,27 @@
       "rng": 2678
     },
     "invent.c/sortloot-order-pile-forty-two-rings-barbarian.session.json": {
-      "screens": 282,
+      "screens": 283,
       "rng": 2947
     },
     "invent.c/sortloot-order-pile-potions-healer.session.json": {
-      "screens": 227,
+      "screens": 228,
       "rng": 3956
     },
     "invent.c/sortloot-order-pile-rings-priest.session.json": {
-      "screens": 127,
+      "screens": 128,
       "rng": 2606
     },
     "invent.c/sortloot-order-pile-three-scrolls-samurai.session.json": {
-      "screens": 88,
+      "screens": 89,
       "rng": 3024
     },
     "invent.c/sortloot-order-pile-wands-wizard.session.json": {
-      "screens": 110,
+      "screens": 111,
       "rng": 2731
     },
     "invent.c/sortloot-order-sack-scrolls-rogue.session.json": {
-      "screens": 107,
+      "screens": 108,
       "rng": 4599
     },
     "invent.c/typed-inventory-bucx-title-menucolor.session.json": {
@@ -13662,8 +13662,8 @@
       "rng": 3122
     },
     "restore.c/restore_menu-long-name-pick-aborts.session.json": {
-      "screens": 25,
-      "rng": 2310
+      "screens": 28,
+      "rng": 2312
     },
     "restore.c/restored-save-deleted-then-new-game.session.json": {
       "screens": 27,
@@ -13922,15 +13922,15 @@
       "rng": 5637
     },
     "save.c/save-name-cut-mid-utf8-play-on.session.json": {
-      "screens": 6,
+      "screens": 7,
       "rng": 2768
     },
     "save.c/save-name-cut-mid-utf8-restore.session.json": {
-      "screens": 6,
-      "rng": 4134
+      "screens": 12,
+      "rng": 4145
     },
     "save.c/save-name-cut-mid-utf8-save-last.session.json": {
-      "screens": 6,
+      "screens": 7,
       "rng": 4510
     },
     "save.c/save-name-valid-utf8-restore.session.json": {
@@ -16786,8 +16786,8 @@
       "rng": 22953
     },
     "synthetic/pilots-b14-v3-p3-00010.session.json": {
-      "screens": 489,
-      "rng": 36665
+      "screens": 1296,
+      "rng": 138222
     },
     "synthetic/pilots-b14-v3-p3-00019.session.json": {
       "screens": 708,

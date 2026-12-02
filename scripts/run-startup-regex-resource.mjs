@@ -16,11 +16,17 @@ import {
     regex_init,
     regex_match,
 } from '../js/posixregex.js';
+import { recorderHost } from '../js/recorder_host.js';
 import {
     FIXED_POINT_REGEX_RESOURCE_CASE,
     REGEX_EXACT_BOUNDARY_BYTES,
     REGEX_RESOURCE_CASES,
 } from './startup-regex-fixtures.mjs';
+
+// These cases pin Apple Libc's regex answers, so they select the macOS arm
+// of js/recorder_host.js's regex field themselves rather than rely on its
+// default. Callers read the field when they run.
+recorderHost.regex = 'macos';
 
 const SCRIPT_PATH = fileURLToPath(import.meta.url);
 
