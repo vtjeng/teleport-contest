@@ -1580,7 +1580,16 @@ export async function import_livesnap(record, state = game) {
     const ids = (list) => JSON.stringify(list.map((m) => [m.id, m.version, m.namespace]));
     if (ids(identity) !== ids(mod?.modules ?? []))
         throw new TypeError('the record\'s module identities differ from the configured modules\'');
+    // Its role_init() runs role.c plnamesuffix(), which asks for a name when
+    // the name is in sysopt.genericusers. The exporting game had already
+    // accepted its name: plnamesuffix() checks only the name it starts
+    // with, so a generic name typed at "Who are you?" stays for the rest of
+    // the game (js/role_init.js). The import continues that game (FIELDS 0)
+    // and does not ask, so the check is off while role_init() runs.
+    const { genericusers } = state.sysopt;
+    state.sysopt.genericusers = '';
     await newgame_pre_mklev(state);
+    state.sysopt.genericusers = genericusers;
     // Its role_init() and u_init_misc() start a new game's pantheon,
     // beginner flag and gender over the record's (FIELDS 4.5, 4.6).
     Object.assign(state.flags, { pantheon: ix('pantheon', global.gameplayFlags.selectedPantheon),
