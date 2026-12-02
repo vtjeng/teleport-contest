@@ -1129,8 +1129,12 @@ function rebuildEquipmentPointers(state, bcObjs) {
 
     // C ref: restore.c restgamestate():662-669, setworn() for the dangling
     // ball and chain, before the inventory's. Neither confers a property.
+    // Each setworn() call outside uskin also sets iflags.tux_penalty, which
+    // is not saved, from uarm as it stands after the call (worn.c:138);
+    // `worn` records whether any call did.
+    let worn = false;
     for (const obj of bcObjs) {
-        if (obj.owornmask) setWornPointers(obj, state);
+        if (obj.owornmask && !setWornPointers(obj, state)) worn = true;
     }
 
     // C ref: restore.c restgamestate():685-687, setworn() for each worn
@@ -1143,6 +1147,7 @@ function rebuildEquipmentPointers(state, bcObjs) {
     for (let obj = state.invent; obj; obj = obj.nobj) {
         if (!obj.owornmask) continue;
         if (setWornPointers(obj, state)) continue;
+        worn = true;
         for (const { mask } of WORN_SLOTS) {
             if ((obj.owornmask & mask) && !(mask & (W_SWAPWEP | W_QUIVER)))
                 add_worn_property(obj, mask, obj.owornmask, state);
@@ -1153,7 +1158,13 @@ function rebuildEquipmentPointers(state, bcObjs) {
     // the hero's level: a ball or chain on the floor gets its uball or
     // uchain pointer back through setworn().
     for (let obj = state.level?.objlist; obj; obj = obj.nobj) {
-        if (obj.owornmask & (W_BALL | W_CHAIN)) setWornPointers(obj, state);
+        if ((obj.owornmask & (W_BALL | W_CHAIN)) && !setWornPointers(obj, state))
+            worn = true;
+    }
+    if (worn) {
+        state.iflags ??= {};
+        state.iflags.tux_penalty = Boolean(state.uarm
+            && state.urole?.filecode === 'Mon' && state.urole.spelarmr);
     }
 }
 
