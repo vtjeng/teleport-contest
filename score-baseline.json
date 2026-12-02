@@ -13705,6 +13705,10 @@
       "screens": 55,
       "rng": 5551
     },
+    "restore.c/unsold-shop-goods-priced-after-restore.session.json": {
+      "screens": 46,
+      "rng": 5320
+    },
     "restore.c/winter-birthday-shifts-on-restore.session.json": {
       "screens": 27,
       "rng": 2182
@@ -15237,6 +15241,14 @@
       "screens": 1214,
       "rng": 42284
     },
+    "synthetic/bot-save-restore-sr-00375.session.json": {
+      "screens": 1329,
+      "rng": 31349
+    },
+    "synthetic/bot-save-restore-sr-00472.session.json": {
+      "screens": 405,
+      "rng": 42829
+    },
     "synthetic/bot-vault-castle-g00392.session.json": {
       "screens": 1907,
       "rng": 122717
@@ -15442,8 +15454,12 @@
       "rng": 3275
     },
     "synthetic/coverage-directed-cd-00236.session.json": {
-      "screens": 485,
-      "rng": 9859
+      "screens": 490,
+      "rng": 9860
+    },
+    "synthetic/coverage-directed-cd-00930.session.json": {
+      "screens": 689,
+      "rng": 11541
     },
     "synthetic/coverage-directed-cd-00978.session.json": {
       "screens": 731,
