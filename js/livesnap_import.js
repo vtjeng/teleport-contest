@@ -144,6 +144,7 @@ import { maybe_shuffle_customizations } from './glyphs.js';
 import { assign_graphics, load_symset } from './symbols.js';
 import { add_menu_coloring_parsed, match_str2attr, match_str2clr } from './coloratt.js';
 import { parse_status_hl1 } from './options.js';
+import { NO_COLOR } from './terminal.js';
 import { ALTAR, Is_rogue_level, PRIMARYSET, ROGUESET, W_QUIVER, W_SWAPWEP } from './const.js';
 import { WORN_SLOTS } from './worn.js';
 import {
@@ -1918,8 +1919,12 @@ async function redraw(state, p, glyphs) {
     const shown = p?.messageWindow?.currentMessages?.join('\n');
     if (shown) {
         const rows = shown.split('\n');
+        // Each character goes on the screen as the record shows it. A DEC
+        // line-drawing character in a farlook line (`│`) is one that C's
+        // byte (0xf8) left on the screen, which putch() would not print
+        // (termcap.js nomux_putch_byte()) and the repaint below keeps.
         rows.forEach((row, y) => {
-            for (let x = 0; x < row.length; x++) display.putch(x, y, row[x]);
+            for (let x = 0; x < row.length; x++) display.setCell(x, y, row[x], NO_COLOR, 0);
         });
         // js/display.js _buildScreenOutput() repaints row 0 from it.
         state._pending_message = rows.length > 1 ? rows.join('') : shown;

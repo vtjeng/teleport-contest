@@ -223,6 +223,20 @@ test('a message window written as several elements shows one row each', async ()
     await session.close();
 });
 
+// FIELDS 14: currentMessages is the text the message window shows, and the
+// import's screen equals the exporting game's. A farlook line under
+// DECgraphics starts with the square's line-drawing character, which C's
+// 0xf8 byte left on the screen; the record holds it decoded (`│`, from the
+// line the reload sweep found in
+// recordings/synthetic/coverage-directed-traps-shops-g18-00510.session.json).
+test('a message window character outside ASCII shows as the record has it', async () => {
+    const record = kit('base.livesnap.json');
+    record.game.parts.presentation.messageWindow.currentMessages = ['│        a wall'];
+    const { session, observation } = await importLivesnap(record, record.config);
+    assert.match(rows(observation.screen)[0], /^│ {8}a wall *$/);
+    await session.close();
+});
+
 test('export, import and export again give the same record, and play goes on alike', async () => {
     // A few moves, a search and a redraw: enough for the record to hold a
     // turn count, messages and a moved hero.
