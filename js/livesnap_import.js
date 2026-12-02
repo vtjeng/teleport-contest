@@ -153,7 +153,7 @@ import {
     VISITED,
     I_SPECIAL, MV_KNOWS_EGG, NHCORE_ENTER_TUTORIAL, NHCORE_LEAVE_TUTORIAL, NUM_NHCORE_CALLS, G_GENOD, G_EXTINCT, MAX_TYPE, SHOPBASE,
 } from './const.js';
-import { GEM_CLASS, GLOB_OF_BLACK_PUDDING, GLOB_OF_GRAY_OOZE, SPBOOK_CLASS, WAND_CLASS } from './objects.js';
+import { BOULDER, GEM_CLASS, GLOB_OF_BLACK_PUDDING, GLOB_OF_GRAY_OOZE, SPBOOK_CLASS, WAND_CLASS } from './objects.js';
 import { PM_GRAY_OOZE } from './monsters.js';
 import { S_cloud, S_poisoncloud } from './symbols.js';
 import { regex_compile, regex_init } from './posixregex.js';
@@ -463,7 +463,9 @@ function typeFields(r, obj, rec) {
     const gender = () => at(X.CORPSE_GENDERS, rec.gender);
     // mkobj.c mksobj() starts every object at NON_PM, a gem at 0 and a
     // glob at its type's species (mksobj_init()), which no field carries.
-    obj.corpsenm = obj.oclass === GEM_CLASS ? 0 : NON_PM;
+    // A boulder's corpsenm is next_boulder, which mksobj() sets to 0 and
+    // FIELDS 7.1 makes neutral at a checkpoint.
+    obj.corpsenm = obj.oclass === GEM_CLASS || obj.otyp === BOULDER ? 0 : NON_PM;
     if (shape >= GLOB_OF_GRAY_OOZE && shape <= GLOB_OF_BLACK_PUDDING) obj.corpsenm = PM_GRAY_OOZE + shape - GLOB_OF_GRAY_OOZE;
     switch (OBJECT_STATE[shape]) {
     case 'enchantment': obj.spe = rec.enchantment; break;

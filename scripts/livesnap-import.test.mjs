@@ -18,6 +18,7 @@ import { TRANSFORMS, transformRecord } from './livesnap-transform.mjs';
 import { QuendorGame } from './quendor-play.mjs';
 import { game } from '../js/gstate.js';
 import { ALTAR, DOOR, HWALL, VWALL } from '../js/const.js';
+import { BOULDER } from '../js/objects.js';
 import { hands_obj } from '../js/mkobj.js';
 
 const kit = (name) => JSON.parse(readFileSync(new URL(`../phase2/example/${name}`, import.meta.url), 'utf8'));
@@ -367,6 +368,27 @@ test('a glob imports with the species of its type', async () => {
     await session.close();
     const imported = await importLivesnap(record, CONFIG);
     assert.equal(glob().corpsenm, species);
+    await imported.session.close();
+});
+
+test('a boulder imports with next_boulder clear', async () => {
+    // mkobj.c mksobj() sets a boulder's next_boulder, which overloads
+    // corpsenm, to 0 rather than NON_PM, and FIELDS 7.1 makes the value
+    // neutral at a checkpoint with no wire field. Nonzero, mkobj.c
+    // insane_obj_bits() reports the boulder ("flagged nxtbldr") at the next
+    // sanity check. CONFIG's Valkyrie wishes (^W, debug mode) for a
+    // boulder, which lands at her feet.
+    const { session } = await createSession(CONFIG);
+    await play(session, [' ', ...'\x17boulder\r']);
+    const boulder = () => {
+        for (let o = game.level.objlist; o; o = o.nobj) if (o.otyp === BOULDER) return o;
+        return null;
+    };
+    assert.equal(boulder().next_boulder, 0);
+    const record = await session.exportLivesnap();
+    await session.close();
+    const imported = await importLivesnap(record, CONFIG);
+    assert.equal(boulder().next_boulder, 0);
     await imported.session.close();
 });
 
