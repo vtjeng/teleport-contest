@@ -188,15 +188,15 @@ const SITES = [
     // Livesnap export (phase2/state/FIELDS.md 8.2 and 14), which C has no
     // function for: the map memory saves rm.glyph, and the presentation
     // part lists each square whose drawn glyph differs from it.
-    ['livesnap.js', 'mapRecord', 'remembered', 1, [],
+    ['livesnap.js', 'MapRecord', 'remembered', 1, [],
         'Livesnap CellMemoryColumns.rememberedGlyph, from rm.glyph'],
-    ['livesnap.js', 'presentationDocument', 'drawn', 1, [],
+    ['livesnap.js', 'PresentationDocument', 'drawn', 1, [],
         'Livesnap PresentationDocument.drawnGlyphs, from gg.gbuf'],
-    ['livesnap.js', 'presentationDocument', 'remembered', 1, [],
+    ['livesnap.js', 'PresentationDocument', 'remembered', 1, [],
         'Livesnap drawnGlyphs compares each drawn glyph with rm.glyph'],
     // Livesnap import, the reverse of the export: C restores rm.glyph with
     // the whole struct rm and saves no drawn glyph.
-    ['livesnap_import.js', 'buildLevel', 'remembered', 2, [],
+    ['livesnap_import.js', 'buildLevelDocument', 'remembered', 2, [],
         'Livesnap CellMemoryColumns.rememberedGlyph into rm.glyph, and the '
         + 'copy redraw() puts back after its newsym() calls'],
     ['livesnap_import.js', 'redraw', 'drawn', 1, [],

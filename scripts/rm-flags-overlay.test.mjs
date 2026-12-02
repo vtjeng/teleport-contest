@@ -36,7 +36,7 @@ function fieldPattern(field) {
 // and initializes in the descriptor literal. A Livesnap stair record
 // (phase2/state/FIELDS.md 9.3, Stairway) has a `ladder` field, which
 // js/livesnap.js fills from the stairway's isladder and
-// js/livesnap_import.js buildLevel() reads back into it.
+// js/livesnap_import.js buildLevelDocument() reads back into it.
 const ALLOWED = {
     looted: [
         { file: 'objnam_readobjnam.js', line: /\bd\.looted\b/u },
