@@ -5308,6 +5308,16 @@ export function classify_terrain(state = game) {
 // type and switch_terrain() reclassifies it. C keeps two alternating blstats
 // copies; their texts can differ only when terrain_typ returns to 0 before
 // both copies were refreshed, so one cache serves here.
+// C's gb.blstats[2][BL_TERRAIN]: bot() fills the bank that
+// gn.now_or_before_idx selects, and each bank keeps the a_int and text it
+// last stored. Both start zeroed (STONE, ""), so a restored game whose
+// terrain_typ stays STONE shows no terrain until a bank has held another
+// type.
+function _terrainStatusBank(state = game) {
+    state.bl_terrain ??= [{ a_int: STONE, val: '' }, { a_int: STONE, val: '' }];
+    return state.bl_terrain[state.gb?.now_or_before_idx ?? 0];
+}
+
 function _terrainStatus(state = game) {
     state.iflags ??= {};
     // botl.c:1262. A new game's level arrival sets MAX_TYPE; a restored
@@ -5315,7 +5325,7 @@ function _terrainStatus(state = game) {
     if (state.iflags.terrain_typ === MAX_TYPE)
         classify_terrain(state);
     const typ = state.iflags.terrain_typ;
-    const cache = state.bl_terrain ??= { a_int: STONE, val: '' };
+    const cache = _terrainStatusBank(state);
     if (cache.a_int !== typ) {
         cache.val = TERRAIN_DESCRIPTIONS[typ] ?? '';
         cache.a_int = typ;
@@ -5335,7 +5345,7 @@ function _optionalStatusEntries() {
         fields.push({ field: 'terrain', text: _terrainStatus(game) });
     } else {
         // botl.c:1270-1272: clear the text and mark "none of the above".
-        game.bl_terrain = { a_int: MAX_TYPE, val: '' };
+        Object.assign(_terrainStatusBank(game), { a_int: MAX_TYPE, val: '' });
     }
     return fields;
 }
@@ -6754,7 +6764,7 @@ function _statusFieldData(field, valueSnapshot = null) {
     case 'weapon': return { text: weapon_status(game) };
     case 'armor': return { text: armor_status(game) };
     // compare_blstats() compares BL_TERRAIN by its a_int, terrain_typ.
-    case 'terrain': return { text: _terrainStatus(game), compareValue: game.bl_terrain.a_int };
+    case 'terrain': return { text: _terrainStatus(game), compareValue: _terrainStatusBank(game).a_int };
     default: return { text: '' };
     }
 }
