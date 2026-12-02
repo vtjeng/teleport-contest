@@ -665,6 +665,31 @@ test('a copied object that changes and is let go in the same move is written bac
     await g.close();
 });
 
+// js/undo.js differ(): the port's arithmetic can turn a 0 into -0 (the
+// spellbook delay -oc_delay * n, a sign of 0), which `!==` takes for no
+// change. A restore must put back the zero the point held, in a walked
+// object, an array, a Map, and a member of a copied tree alike.
+test('a zero that becomes -0, or -0 that becomes 0, is recorded and restored', async () => {
+    const { g, s, point, settle } = await leafCacheGame();
+    const obj = { v: 0 };
+    const arr = [0];
+    const map = new Map([['v', 0]]);
+    // `cell` sits in a tree whose root, `row`, keeps a copy once settled.
+    const cell = { v: 0 };
+    const row = [cell];
+    const p1 = point(() => { game.undoTest = { obj, arr, map, row: new Map([['row', row]]) }; });
+    settle();
+    assert.equal(s.holderOf(row).copyAt, s.serial);
+    const p2 = point(() => { obj.v = -0; arr[0] = -0; map.set('v', -0); cell.v = -0; });
+    const p3 = point(() => { obj.v = 0; arr[0] = 0; map.set('v', 0); cell.v = 0; });
+    const zeros = () => [obj.v, arr[0], map.get('v'), cell.v];
+    for (const [id, z] of [[p1, 0], [p2, -0], [p3, 0], [p2, -0], [p1, 0]]) {
+        s.restore(id);
+        for (const v of zeros()) assert.ok(Object.is(v, z), `point ${id}: ${zeros().map((x) => (Object.is(x, -0) ? '-0' : x))}`);
+    }
+    await g.close();
+});
+
 // UNDO.md: undo rolls back all gameplay, storage included (js/undo.js
 // UndoHistory.journal()). The bones recipe's first game dies on D:3 and
 // leaves the bones file bonD0.3; its second game, in the same storage,

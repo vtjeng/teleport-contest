@@ -226,9 +226,13 @@ function makeRecord(obj, kind) {
     }
 }
 
-// Different values, counting NaN equal to itself.
+// Different values by SameValue: NaN equals itself, and -0 differs from 0.
+// The port's integer arithmetic yields -0 where C has 0 (-0 * n, a sign
+// taken of 0), and a restore must put back the zero the point held, since
+// 1 / x and Object.is tell them apart (phase2/README.md, "Undo rolls the
+// whole game back": the same screens, PRNG calls and state).
 function differ(a, b) {
-    return a !== b && (a === a || b === b);
+    return !Object.is(a, b);
 }
 
 // True when `obj` still holds what `rec` recorded.
