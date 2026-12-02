@@ -6984,7 +6984,15 @@ export function maybe_unhide_at(x, y, state = game, rawEnv = {}) {
         return;
     }
     if (!u_at(x, y, state)) return;
-    if (state.u?.uundetected) {
+    // The hero takes the same test with u.uundetected and u.utrap: a hero
+    // hiding under a pile that still has a cover object stays hidden.
+    const object = state.level?.objects?.[x]?.[y] ?? null;
+    if (state.u?.uundetected
+        && ((hides_under(state.youmonst.data)
+            && (!OBJ_AT(x, y, state)
+                || state.u.utrap
+                || !can_hide_under_obj(object, state)))
+            || (state.youmonst.data?.mlet === S_EEL && !is_pool(x, y, state)))) {
         hideunder(state.youmonst, { ...rawEnv, state });
     }
 }
