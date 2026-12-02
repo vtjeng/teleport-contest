@@ -116,11 +116,8 @@ export function menuTitleStyle(state = game) {
     };
 }
 
-// record-session.mjs compresses every maximal run of at least five literal
-// spaces into cursor-forward movement. A compressed run was never written into
-// the recorder shadow grid, so it retains terminal defaults even when the
-// bytes around it were highlighted. js/display.js writes the status line under
-// the same rule.
+// Every byte, spaces included, takes the line's colour and attribute, as the
+// recorder's shadow grid (patch 006 nomux_putch()) stores it.
 //
 // The draw loops this stands for -- process_menu_window():1456-1490 and
 // process_text_window():1808-1833 -- walk curr->str one byte at a time and
@@ -148,33 +145,24 @@ function writeStyledText(
     gPutch = undefined,
 ) {
     const bytes = textBytes(text);
-    for (let index = 0;
-        index < bytes.length && column + index < maxColumn;) {
-        const spaces = bytes[index] === 0x20;
-        let end = index + 1;
-        while (end < bytes.length && (bytes[end] === 0x20) === spaces) ++end;
-        const compressed = spaces && end - index >= 5;
-        for (; index < end && column + index < maxColumn; ++index) {
-            const byte = bytes[index];
-            const cellColumn = column + index;
-            const cellColor = compressed ? NO_COLOR : color;
-            const cellAttr = compressed ? 0 : attr;
-            if (index === 0 && gPutch !== undefined
-                && (gPutch.handling === H_UTF8 || byte >= 0x80)) {
-                // g_putch()'s hook, at the pre-incremented curx.
-                const stored = nomux_g_putch_byte(byte);
-                if (stored !== null) {
-                    const ch = String.fromCharCode(stored);
-                    const graphics = g_putch_graphics(
-                        byte, gPutch.handling, gPutch.eightBit);
-                    display.putCaptured(cellColumn + 1, row,
-                        graphics ? SCORER_DEC_MAP[ch] ?? ch : ch,
-                        cellColor, cellAttr);
-                }
-            } else {
-                display.putch(cellColumn, row, String.fromCharCode(byte),
-                    cellColor, cellAttr);
+    for (let index = 0; index < bytes.length && column + index < maxColumn;
+        ++index) {
+        const byte = bytes[index];
+        const cellColumn = column + index;
+        if (index === 0 && gPutch !== undefined
+            && (gPutch.handling === H_UTF8 || byte >= 0x80)) {
+            // g_putch()'s hook, at the pre-incremented curx.
+            const stored = nomux_g_putch_byte(byte);
+            if (stored !== null) {
+                const ch = String.fromCharCode(stored);
+                const graphics = g_putch_graphics(
+                    byte, gPutch.handling, gPutch.eightBit);
+                display.putCaptured(cellColumn + 1, row,
+                    graphics ? SCORER_DEC_MAP[ch] ?? ch : ch, color, attr);
             }
+        } else {
+            display.putch(cellColumn, row, String.fromCharCode(byte),
+                color, attr);
         }
     }
 }
