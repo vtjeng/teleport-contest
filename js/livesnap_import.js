@@ -1771,6 +1771,15 @@ function deriveState(state) {
     state.vision_full_recalc = 1;
     // u_on_newpos() leaves MAX_TYPE, "classify on the next status".
     state.iflags.terrain_typ = MAX_TYPE;
+    // FIELDS 0: the import shows the exporting game's screen. botl.c's two
+    // gb.blstats banks of BL_TERRAIN, which no field holds, change their
+    // text only when their a_int changes (js/display.js _terrainStatus()),
+    // and start zeroed (STONE, no text) in a new process. The exporting
+    // game's banks have held another terrain since its first level arrival
+    // unless it has stood on STONE ever since its process started, so they
+    // start at MAX_TYPE ("none of the above", as botl.c:1270-1272 leaves
+    // them) and the next status shows "Stone" for a hero on STONE.
+    state.bl_terrain = [{ a_int: MAX_TYPE, val: '' }, { a_int: MAX_TYPE, val: '' }];
 }
 
 // The display options of the presentation part (FIELDS 14), which the
