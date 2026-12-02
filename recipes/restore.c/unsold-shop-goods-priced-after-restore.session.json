@@ -1,0 +1,22 @@
+{
+  "version": 5,
+  "comment": "restore.c dorecover() with getlev() under REST_LEVELS: rest_rooms() leaves every room without a resident and set_residency() gives one back only on the hero's own level, so find_lev_obj()'s place_object() finds each shop on another level untended and clears no_charge on its floor objects. Segment 1: a debug Healer level-teleports into the D:5 general store of seed 8510310, drops her potions of extra healing, declines the offer (no_charge set), level-teleports to D:1 and saves. Segment 2: she restores, returns to D:5, teleports onto the potions with ^T and looks: C prices them for sale.",
+  "segments": [
+    {
+      "seed": 8510310,
+      "datetime": "20350108141619",
+      "nethackrc": "OPTIONS=name:ReturnStock,role:Healer,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug,!autopickup,!debug_mongen\n",
+      "moves": "  \u00165\n  de n\u00161\n  Sy",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/unsold-shop-goods-priced-after-restore/.nethackrc"
+    },
+    {
+      "seed": 8510310,
+      "datetime": "20350108141619",
+      "nethackrc": "OPTIONS=name:ReturnStock,role:Healer,race:human,gender:male,align:neutral\nOPTIONS=!legacy,!tutorial,!splash_screen\nOPTIONS=pettype:none,!acoustics,playmode:debug,!autopickup,!debug_mongen\n",
+      "moves": "  \u00165\n\u0014  HHHHHHHHk.   ,    ",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/restore.c/unsold-shop-goods-priced-after-restore/.nethackrc"
+    }
+  ]
+}
