@@ -172,7 +172,7 @@ import {
 import { canseemon, canspotmon } from './display.js';
 import { extension_hook, has_extension_listeners } from './extensions.js';
 import {
-    door_line, extension_artifact_of, is_module_object, object_hook, object_view,
+    door_line, extension_artifact_of, is_module_object, object_hook, ObjectView,
 } from './extension_api.js';
 import {
     BBlinded, Blind, Confusion, Deaf, HBlinded, Levitation, Passes_walls,
@@ -723,8 +723,8 @@ export const PICKLOCK_DID_SOMETHING = 1;
 async function pick_lock_hook(pick, dummypick, target, cc, box, state) {
     if (!has_extension_listeners('pick_lock', state)) return undefined;
     return extension_hook('pick_lock', {
-        tool: pick === dummypick ? null : object_view(pick, state), target, x: cc.x, y: cc.y,
-        ...(box && { object: object_view(box, state) }),
+        tool: pick === dummypick ? null : ObjectView(pick, state), target, x: cc.x, y: cc.y,
+        ...(box && { object: ObjectView(box, state) }),
     }, state);
 }
 

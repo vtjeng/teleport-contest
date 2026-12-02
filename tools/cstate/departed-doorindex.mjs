@@ -2,7 +2,7 @@
 // the given sessions, whether a level the hero has left (game._savedLevels)
 // keeps a doorindex other than its last room's fdoor + doorct, the value
 // restore.c getlev() would give it on return and the one a level file
-// implies (C saves no doorindex). js/livesnap.js levelDocument() writes
+// implies (C saves no doorindex). js/livesnap.js LevelDocument() writes
 // doors[0..doorindex) for such a level.
 //
 //   node tools/cstate/departed-doorindex.mjs <file.session.json>...

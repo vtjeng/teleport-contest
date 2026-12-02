@@ -27,7 +27,7 @@
 //   ruleset-static-tables    step 2: newgame_pre_mklev() builds the object,
 //                            monster and artifact tables (with the modules'
 //                            types, js/extensions.js build_extension_types());
-//                            restoreOverlays() lays StaticOverlays over them;
+//                            restoreStaticOverlays() lays StaticOverlays over them;
 //   semantic-projections     in each restore*() / fill*() function: counts,
 //                            presence flags and C bit fields are computed
 //                            from the closed records, and restoreRules()
@@ -45,12 +45,12 @@
 //                            chains, linked in the record's order;
 //   object-class-from-type   fillObject(): oclass from objects[otyp];
 //   monster-template-from-species  fillMonster(): data = mons[mnum];
-//   level-occupancy-indexes  buildLevel(): level.objects[x][y] from `piles`,
+//   level-occupancy-indexes  buildLevelDocument(): level.objects[x][y] from `piles`,
 //                            level.monsters[][] from floor monsters and worm
 //                            segments, leaving out the steed;
-//   room-links               buildLevel(): sbrooms, nsubrooms, resident;
+//   room-links               buildLevelDocument(): sbrooms, nsubrooms, resident;
 //   timer-and-light-target-links  restoreTimers(), restoreLights();
-//   dungeon-level-anchors    restoreDungeon(): levelAnchors into the
+//   dungeon-level-anchors    restoreDungeonState(): levelAnchors into the
 //                            d_oracle_level-style aliases (ANCHORS);
 //   vision-and-lighting      deriveState(): vision_reset() rebuilds the
 //                            clear and could-see tables from the terrain,
@@ -103,7 +103,7 @@
 // process. iflags.getloc_travelmode is read from the message history,
 // and stays clear when the history no longer shows it
 // (travelModeFromHistory()). The message ring's next write slot is set to 1
-// (restoreHistory()). The status line, including which fields are still
+// (restoreHistoryState()). The status line, including which fields are still
 // highlighted, and screen row 21, where map row 20 and a third status line
 // overlap, are drawn again from the game's state.
 
@@ -533,7 +533,7 @@ function fillMonster(r, mon, rec, levels) {
     if (rec.placement === 'detached' || (rec.placement === 'deleted' && !mon.isgd)) mstate |= 0x02;
     mon.mstate = rec.unmodeledState?.mstate ?? mstate;
     if (rec.speciesLeftovers) mon.migflags |= 8192;
-    appearanceFields(mon, rec.appearance);
+    restoreMonsterAppearance(mon, rec.appearance);
     mon.minvent = r.chain(rec.inventory, 'nobj');
     for (let o = mon.minvent; o; o = o.nobj) o.v = mon;
     mon.mw = r.ref(rec.wielded);
@@ -550,10 +550,10 @@ function fillMonster(r, mon, rec, levels) {
         mon.mtrack[2] = { x: ledger_to_dnum(rec.originLevel.ledger, state),
             y: ledger_to_dlev(rec.originLevel.ledger, state) };
     }
-    monsterExtra(r, mon, rec.extra, levels.get(r.owner.get(mon)));
+    restoreMonsterExtra(r, mon, rec.extra, levels.get(r.owner.get(mon)));
 }
 
-function appearanceFields(mon, a) {
+function restoreMonsterAppearance(mon, a) {
     const corpse = (value) => { (mon.mextra ??= {}).mcorpsenm = value; };
     mon.m_ap_type = (a.descriptionKnown ? 8 : 0)
         | ({ self: 0, 'map feature': 1, object: 2, monster: 3 }[a.kind] ?? 0);
@@ -570,7 +570,7 @@ function appearanceFields(mon, a) {
     }
 }
 
-function monsterExtra(r, mon, x, away) {
+function restoreMonsterExtra(r, mon, x, away) {
     const state = r.state;
     const extra = () => (mon.mextra ??= {});
     const back = away ?? 0;
@@ -637,7 +637,7 @@ function monsterExtra(r, mon, x, away) {
 // ── Global part (FIELDS 4) ──
 
 // GameplayFlags (FIELDS 4.6), over the flags the rc file gave.
-function restoreFlags(state, gf, player) {
+function restoreGameplayFlags(state, gf, player) {
     const f = state.flags;
     // The rc file's rest_on_space, which the live command table was bound with.
     const rcRestOnSpace = Boolean(f.rest_on_space);
@@ -684,7 +684,7 @@ function restoreFlags(state, gf, player) {
 // The rule chains and key bindings (FIELDS 4.6 "Ordered continuous rules"),
 // over the ones the rc file gave: they are authoritative under the
 // continuous policy, so an exception, rule or binding changed in play comes
-// back. Each list is in head-first order (js/livesnap.js gameplayFlags()).
+// back. Each list is in head-first order (js/livesnap.js GameplayFlags()).
 function restoreRules(state, saved, rcRestOnSpace) {
     // FIELDS 4.6: a reader compiles every pattern and rejects an invalid one.
     const rules = (list, fields) => list.reduceRight((next, rule) => {
@@ -747,7 +747,7 @@ const alignIndex = (k) => ['lawful', 'neutral', 'chaotic'].indexOf(k);
 function hexWord(s) {
     return BigInt.asUintN(64, BigInt(`0x${s}`));
 }
-function rngStream(ctx, rec) {
+function restoreRngStream(ctx, rec) {
     Object.assign(ctx, { a: hexWord(rec.accumulator), b: hexWord(rec.lastResult),
         c: hexWord(rec.counter), n: rec.remaining, m: rec.memory.map(hexWord), r: rec.results.map(hexWord) });
 }
@@ -791,7 +791,7 @@ function restoreHero(r, h) {
         u.macurr.a[i] = p.savedHumanCurrentAttributes[name];
         u.mamax.a[i] = p.savedHumanMaximumAttributes[name];
     });
-    if (p.appearance.kind !== 'self') appearanceFields(s.youmonst, p.appearance);
+    if (p.appearance.kind !== 'self') restoreMonsterAppearance(s.youmonst, p.appearance);
     KEYS.property.forEach((name, i) => {
         if (!name) return;
         const prop = h.properties[name];
@@ -889,7 +889,7 @@ function held(r, ref, key) {
     return part && part !== r.current && part !== 'global' ? [null, entity[key]] : [entity, 0];
 }
 
-function restoreContext(r, cc, moves) {
+function restoreCommandContextState(r, cc, moves) {
     const s = r.state;
     const c = s.context;
     const historical = (id) => idNumber(id);
@@ -971,7 +971,7 @@ function restoreContext(r, cc, moves) {
     s.wailmsg = num(cc.lastWarningWailMove);
     s.gf.followmsg = num(cc.lastShopkeeperFollowMessageMove);
     s.shk_pickmovetime = num(cc.lastShopkeeperPickComplaintMove);
-    // do.c cmd_safety_prevention()'s counters (js/livesnap.js commandContext()).
+    // do.c cmd_safety_prevention()'s counters (js/livesnap.js CommandContextState()).
     s.did_nothing_flag = cc.unsafeWaitWarningCount;
     s.already_found_flag = cc.unsafeSearchWarningCount;
     s.iflags.defer_decor = cc.deferredDecorPending;
@@ -1016,7 +1016,7 @@ const EXTCMDS = () => extcmds;
 
 // HistoryState (FIELDS 12.2): the tty message window's ring and the
 // statics beside it.
-function restoreHistory(state, h) {
+function restoreHistoryState(state, h) {
     // The export lists the ring from its next write slot, cw.maxrow, so the
     // oldest comes first; a ring that never wrapped holds them from slot 0.
     // A wrapped ring's rotation shows nowhere (FIELDS 12.2: "A runtime ring
@@ -1038,7 +1038,7 @@ function restoreHistory(state, h) {
     // entries", which end just before it; a full ring has no empty slots.
     const gap = h.oldestAtNextWrite ? rows - h.messages.length : 0;
     // A wrapped line's newlines replaced spaces (js/livesnap.js
-    // historyState()); the port keeps the text unwrapped.
+    // HistoryState()); the port keeps the text unwrapped.
     const unwrap = (m) => (m.move == null ? m.text : m.text.replaceAll('\n', ' '));
     h.messages.forEach((m, n) => {
         const i = (base + n + (n > 0 ? gap : 0)) % rows;
@@ -1125,9 +1125,9 @@ export function travelModeFromHistory(h) {
 // DungeonState (FIELDS 11.1), over the dungeon init_dungeons() built: every
 // field comes from the record, matched by dungeon name, branch id and
 // special-level key.
-function restoreDungeon(state, d, levelIds) {
+function restoreDungeonState(state, d, levelIds) {
     const amask = flip(X.AMASK);
-    const levelFlags = (dst, src) => {
+    const restoreLevelFlags = (dst, src) => {
         dst.align = Number(amask.get(src.alignment) ?? 0);
         for (const [wire, c] of X.LEVEL_FLAG_ROWS) dst[c] = src[wire];
     };
@@ -1138,7 +1138,7 @@ function restoreDungeon(state, d, levelIds) {
             fill_lvl: rec.fillLevel, themerms: rec.themedRooms, entry_lev: rec.entryLevelNumber,
             dunlev_ureached: rec.reachedLevelNumber, num_dunlevs: rec.levelCount,
             ledger_start: rec.ledgerStart, depth_start: rec.depthStart });
-        levelFlags(dg.flags, { ...rec, alignment: rec.alignment });
+        restoreLevelFlags(dg.flags, { ...rec, alignment: rec.alignment });
         if (rec.themedRoomsAlignmentOrder) {
             const lua = flip(X.LUA_ALIGN);
             (state._luathemes_loaded ??= {})[dnum.get(name)] = true;
@@ -1163,7 +1163,7 @@ function restoreDungeon(state, d, levelIds) {
         const sp = specials.get(rec.key) ?? { proto: rec.key, flags: {} };
         Object.assign(sp, { proto: rec.key, dlevel: dlevelOf(state, rec.level), boneid: rec.bonesKey,
             rndlevs: rec.variantCount });
-        levelFlags(sp.flags, { ...rec.flags, alignment: rec.alignment });
+        restoreLevelFlags(sp.flags, { ...rec.flags, alignment: rec.alignment });
         sp.flags.town = rec.flags.town;
         return sp;
     });
@@ -1188,7 +1188,7 @@ function restoreDungeon(state, d, levelIds) {
 }
 
 // KnowledgeState (FIELDS 11.2).
-function restoreKnowledge(state, k, generated) {
+function restoreKnowledgeState(state, k, generated) {
     for (const [name, rec] of Object.entries(k.objectTypeKnowledge)) {
         const o = state.objects[ix('object', name)];
         const bound = (v, unseen) => (v === null ? unseen : num(v));
@@ -1215,7 +1215,7 @@ function restoreKnowledge(state, k, generated) {
         const custom = m.customName ?? generated[m.level]?.annotation ?? null;
         if (custom) Object.assign(entry, { custom, custom_lth: custom.length });
         for (const room of m.rooms) entry.msrooms[unroom(room.room)] = { seen: room.seen ? 1 : 0, untended: room.untended ? 1 : 0 };
-        entry.final_resting_place = linked(m.finalRestingPlaces.map(cemetery));
+        entry.final_resting_place = linked(m.finalRestingPlaces.map(restoreCemeteryEntry));
     }
 }
 
@@ -1236,7 +1236,7 @@ function eggs(mvitals, known) {
 }
 
 // MonsterVitality (FIELDS 11.3) into an svm.mvitals[] array.
-function vitality(mvitals, records) {
+function restoreMonsterVitality(mvitals, records) {
     for (const [name, v] of Object.entries(records)) {
         const mv = mvitals[unspecies(name)];
         if (!mv) continue;
@@ -1254,11 +1254,11 @@ function linked(nodes, link = 'next') {
 
 // A C `struct cemetery` record of a CemeteryEntry (FIELDS 9.8), for a
 // mapseen's final_resting_place and a level's bonesinfo chain.
-const cemetery = (c) => ({ who: c.who, how: c.deathReason, when: c.deathDatetime,
+const restoreCemeteryEntry = (c) => ({ who: c.who, how: c.deathReason, when: c.deathDatetime,
     frpx: c.position[0], frpy: c.position[1], bonesknown: c.known });
 
 // ProgressState (FIELDS 11.3).
-function restoreProgress(state, p) {
+function restoreProgressState(state, p) {
     const q = state.svq.quest_status;
     for (const [wire, c] of X.QUEST_ROWS) if (p.quest[wire]) q[c] = 1;
     const gender = (g) => at(['male', 'female', 'neuter'], g);
@@ -1273,7 +1273,7 @@ function restoreProgress(state, p) {
     }
     state.artidisco.fill(0);
     p.artifactDiscoveryOrder.forEach((name, i) => { state.artidisco[i] = ix('artifact', name); });
-    vitality(state.mvitals, p.monsterVitality);
+    restoreMonsterVitality(state.mvitals, p.monsterVitality);
     if (p.remainingOracles.length) {
         const offsets = new Map([...X.oracleKeys()].map(([off, k]) => [k, off]));
         state.svo ??= {};
@@ -1289,7 +1289,7 @@ function restoreProgress(state, p) {
 
 // StaticOverlays (FIELDS 11.4): the per-game object table, over
 // init_objects()'s shuffle.
-function restoreOverlays(state, o) {
+function restoreStaticOverlays(state, o) {
     const descr = (rec, i) => {
         const obj = state.objects[i];
         obj.oc_descr_idx = rec.descriptionSource ? ix('object', rec.descriptionSource) : i;
@@ -1315,7 +1315,7 @@ function restoreOverlays(state, o) {
 // level part. A level the hero has left keeps its turn stamps relative to
 // the move it was left (`omoves`), as savelev() stores them.
 const MAX_ROOMS = 40; // MAXNROFROOMS; subroom ids start after it
-function buildLevel(r, doc, current) {
+function buildLevelDocument(r, doc, current) {
     const state = r.state;
     const omoves = num(doc.lastActiveMove);
     const ledger = doc.identity.ledger;
@@ -1456,7 +1456,7 @@ function buildLevel(r, doc, current) {
     level.objlist = r.chain(o.floorObjects, 'nobj');
     level.buriedobjlist = r.chain(o.buriedObjects, 'nobj');
     for (const pile of o.piles) level.objects[pile.at[0]][pile.at[1]] = r.chain(pile.objects, 'v');
-    if (e.cemetery.length) level.bonesinfo = linked(e.cemetery.map(cemetery));
+    if (e.cemetery.length) level.bonesinfo = linked(e.cemetery.map(restoreCemeteryEntry));
     if (e.shopDamage.length) level.damagelist = linked(e.shopDamage.map((d) => {
         const [typ, flags] = terrainBits(d.originalTerrain);
         return { when: num(d.createdMove), cost: num(d.repairCost), place: pt(d.position), typ, flags };
@@ -1563,7 +1563,7 @@ export async function import_livesnap(record, state = game) {
     state.plname = global.player.name;
     // allmain.c moveloop() ran it once, before the boundary.
     await rcfile_only_this_option(state, false);
-    restoreFlags(state, global.gameplayFlags, global.player);
+    restoreGameplayFlags(state, global.gameplayFlags, global.player);
     // The `undo` option (FIELDS 0 settings), which phase2/README.md says an
     // import carries over.
     state.iflags.undo = record.settings.historyEnabled;
@@ -1605,7 +1605,7 @@ export async function import_livesnap(record, state = game) {
     state.svp.pl_fruit = global.player.fruitName;
     // Step 3: the dungeon first, since every level id names a ledger of it;
     // then entities and the rest of the global part.
-    restoreDungeon(state, global.dungeon, { current: (lid) => lid === currentId });
+    restoreDungeonState(state, global.dungeon, { current: (lid) => lid === currentId });
     const r = new Reader(state, parts);
     r.current = currentId;
     const levels = new Map(Object.entries(parts).filter(([, p]) => p.format === 'nethack-livesnap-level-1')
@@ -1625,12 +1625,12 @@ export async function import_livesnap(record, state = game) {
     state.svt.timer_id = num(id.nextTimer);
     state.hero_seq = num(id.heroSequence);
     restoreHero(r, global.hero);
-    restoreKnowledge(state, global.knowledge, global.dungeon.generatedLevels);
-    restoreProgress(state, global.progress);
-    restoreOverlays(state, global.staticOverlays);
+    restoreKnowledgeState(state, global.knowledge, global.dungeon.generatedLevels);
+    restoreProgressState(state, global.progress);
+    restoreStaticOverlays(state, global.staticOverlays);
     extcmds = (await import('./extcmdlist_data.js')).extcmdlist;
-    restoreContext(r, global.commandContext, state.moves);
-    restoreHistory(state, global.history);
+    restoreCommandContextState(r, global.commandContext, state.moves);
+    restoreHistoryState(state, global.history);
     // questpgr.c's static Lua state: once made, the pager draws nothing.
     if (global.scriptState.data.questTextLoaded) state.questlua = ['law', 'neutral', 'chaos'];
     // nhlua.c tutorial()'s two gates change together (FIELDS 11.5).
@@ -1645,7 +1645,7 @@ export async function import_livesnap(record, state = game) {
         state.tutorialCallbacks = { cmd_before: cb.commandBefore.length > 0, end_turn: cb.endTurn.length > 0 };
     }
     if (global.tutorial.hungerWarningCompleted) state.tutorial_events = { ...state.tutorial_events, hunger: false };
-    if (global.tutorial.suspension) restoreSuspension(r, global.tutorial.suspension);
+    if (global.tutorial.suspension) restoreTutorialSuspension(r, global.tutorial.suspension);
     const go = global.ordering;
     state.gm.migrating_mons = r.chain(go.migratingMonsters, 'nmon', (m) => r.mon(m));
     state.gm.migrating_objs = r.chain(go.migratingObjects, 'nobj');
@@ -1653,7 +1653,7 @@ export async function import_livesnap(record, state = game) {
     // Step 4: levels.
     const snaps = new Map();
     for (const [lid, part] of Object.entries(parts)) {
-        if (part.format === 'nethack-livesnap-level-1') snaps.set(lid, buildLevel(r, part, lid === currentId));
+        if (part.format === 'nethack-livesnap-level-1') snaps.set(lid, buildLevelDocument(r, part, lid === currentId));
     }
     // gb.billobjs, by the level of the shopkeeper whose bill holds each.
     const bills = new Map();
@@ -1701,15 +1701,15 @@ export async function import_livesnap(record, state = game) {
     await redraw(state, parts.presentation, current.glyphs);
     delete current.glyphs;
     const rng = global.rng;
-    rngStream(state.coreCtx, rng.core);
-    rngStream(state.displayCtx, rng.display);
+    restoreRngStream(state.coreCtx, rng.core);
+    restoreRngStream(state.displayCtx, rng.display);
     return true;
 }
 
 // TutorialSuspension (FIELDS 11.6): what js/nhlua.js nhl_gamestate() put
 // aside. The suspended hero is read by restoreHero() into a view of the
 // game whose u, spells and slots are its own, so the live ones stay.
-function restoreSuspension(r, susp) {
+function restoreTutorialSuspension(r, susp) {
     const state = r.state;
     const view = Object.create(state, { u: { value: structuredClone(state.u), writable: true },
         svs: { value: { spl_book: structuredClone(state.svs.spl_book) } },
@@ -1721,7 +1721,7 @@ function restoreSuspension(r, susp) {
     discoveries(state, state.gmst_disco, susp.objectDiscoveries);
     for (const mv of state.gmst_mvitals) mv.mvflags &= ~MV_KNOWS_EGG;
     eggs(state.gmst_mvitals, susp.eggKnowledge);
-    vitality(state.gmst_mvitals, susp.monsterVitality);
+    restoreMonsterVitality(state.gmst_mvitals, susp.monsterVitality);
 }
 
 // derivations.json after the tables: class and template aliases are set as

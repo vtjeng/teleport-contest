@@ -253,7 +253,7 @@ function make_state_api(state, id) {
 // ── Semantic views (API.md, "Semantic Entity Views") ──
 
 
-export function object_view(obj, state = game) {
+export function ObjectView(obj, state = game) {
     const type = state.objects[obj.otyp];
     const name = state.obj_descr[type.oc_name_idx]?.oc_name
         ?? state.obj_descr[obj.otyp]?.oc_name;
@@ -381,7 +381,7 @@ async function make_artifact(state, obj, id) {
     return true;
 }
 
-export function monster_view(mon, state = game) {
+export function MonsterView(mon, state = game) {
     const data = mon.data ?? state.mons[mon.mnum];
     // pmnames[MALE] (index 0) for a gendered species, else the neutral
     // name (index 2).
@@ -407,12 +407,12 @@ export function monster_view(mon, state = game) {
 
 export async function monster_hook(event, mon, extra = {}, state = game) {
     if (!has_extension_listeners(event, state)) return undefined;
-    return extension_hook(event, { ...monster_view(mon, state), ...extra }, state);
+    return extension_hook(event, { ...MonsterView(mon, state), ...extra }, state);
 }
 
 export async function object_hook(event, obj, extra = {}, state = game) {
     if (!has_extension_listeners(event, state)) return undefined;
-    return extension_hook(event, { ...object_view(obj, state), ...extra }, state);
+    return extension_hook(event, { ...ObjectView(obj, state), ...extra }, state);
 }
 
 // API.md, `door_message`: the door line NetHack is about to print at
@@ -484,7 +484,7 @@ function hero_view(state, oid) {
                         : null,
     };
     for (let obj = state.invent; obj; obj = obj.nobj)
-        view.inventory.push({ ...object_view(obj, state), lit: Boolean(obj.lamplit) });
+        view.inventory.push({ ...ObjectView(obj, state), lit: Boolean(obj.lamplit) });
     if (oid !== undefined && oid !== null) {
         const carried = (list) => {
             for (let obj = list; obj; obj = obj.nobj)
@@ -611,11 +611,11 @@ function make_des_api(state) {
         'teleport_region', 'terrain', 'trap']) api[name] = pass(name);
     api.object = async (spec) => {
         const obj = await call('object', resolved_spec(state, spec, 'object'));
-        return obj ? object_view(obj, state) : null;
+        return obj ? ObjectView(obj, state) : null;
     };
     api.monster = async (spec) => {
         const mon = await call('monster', resolved_spec(state, spec, 'monster'));
-        return mon ? monster_view(mon, state) : null;
+        return mon ? MonsterView(mon, state) : null;
     };
     api.map_description = ({ x, y, text, glyph, color }) => {
         check_description(text, glyph, color);
@@ -930,11 +930,11 @@ async function create_object(state, spec, x, y) {
         check_square('api.createObject', x, y);
         await place_object(obj, x, y, { state });
         await newsym_async(x, y, { state });
-        return object_view(obj, state);
+        return ObjectView(obj, state);
     }
     const held = await hold_another_object(obj, 'Oops!  %s out of your grasp!',
         The(aobjnam(obj, 'slip', state), state), null, { state });
-    return held && held.where === OBJ_INVENT ? object_view(held, state) : null;
+    return held && held.where === OBJ_INVENT ? ObjectView(held, state) : null;
 }
 
 // API.md, `api.setLock`.
@@ -1186,7 +1186,7 @@ async function create_monster(state, installed, { id, peaceful, tame, inventory 
         }
     }
     for (const item of inventory) mpickobj(mon, await make_object(state, item), { state });
-    return monster_view(mon, state);
+    return MonsterView(mon, state);
 }
 
 // API.md, `api.monster.stow`.
@@ -1343,7 +1343,7 @@ export function make_extension_api(state, installed) {
         },
         inventory: (mid) => {
             const items = [];
-            for (let obj = mine(mid)?.minvent; obj; obj = obj.nobj) items.push(object_view(obj, state));
+            for (let obj = mine(mid)?.minvent; obj; obj = obj.nobj) items.push(ObjectView(obj, state));
             return items;
         },
         stow: async (mid, oid, containerOid) => Boolean(mine(mid))
@@ -1372,15 +1372,15 @@ export function make_extension_api(state, installed) {
     api.monsters = () => {
         const seen = [];
         for (let mon = state.level.monlist; mon; mon = mon.nmon)
-            if (!DEADMONSTER(mon) && canspotmon(mon, state)) seen.push(monster_view(mon, state));
+            if (!DEADMONSTER(mon) && canspotmon(mon, state)) seen.push(MonsterView(mon, state));
         return seen;
     };
     api.objects_at = (x, y) => (Number.isInteger(x) && Number.isInteger(y) && x >= 1
         && x < COLNO && y >= 0 && y < ROWNO
-        ? floor_objects(state, x, y).map((obj) => object_view(obj, state)) : []);
+        ? floor_objects(state, x, y).map((obj) => ObjectView(obj, state)) : []);
     api.monsterAt = (x, y) => {
         const mon = Number.isInteger(x) && Number.isInteger(y) ? m_at(x, y, state) : null;
-        return mon && !DEADMONSTER(mon) ? monster_view(mon, state) : null;
+        return mon && !DEADMONSTER(mon) ? MonsterView(mon, state) : null;
     };
     api.step = async (mid, x, y) => {
         const mon = live_monster(state, mid);
@@ -1438,7 +1438,7 @@ export function make_extension_api(state, installed) {
     };
     api.monster.current = (mid) => {
         const mon = own_monster(state, installed, mid);
-        return mon ? { ...monster_view(mon, state), hp: mon.mhp, max_hp: mon.mhpmax } : null;
+        return mon ? { ...MonsterView(mon, state), hp: mon.mhp, max_hp: mon.mhpmax } : null;
     };
     Object.assign(api.map, {
         getmap: (x, y) => { check_square('api.map.getmap', x, y); return getmap(state, x, y); },
