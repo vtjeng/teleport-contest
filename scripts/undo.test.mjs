@@ -152,6 +152,43 @@ test('a counted ^Z undoes that many moves, and its keys leave nothing behind', a
     await g.close();
 });
 
+// js/undo.js UndoHistory.waiting(): the digits of a counted ^Z are found
+// changed while the game waits for the next key, so the ^Z writes them back
+// without walking the game. Once another key reaches the game, the list is
+// stale and a travel walks the whole game again.
+test('a counted ^Z writes back what its digits changed without a walk of the game', async () => {
+    const g = await Game.start();
+    await g.type('s');
+    const afterS = g.last;
+    // Twelve moves to undo, steps north and south.
+    await g.type('jk'.repeat(6));
+    const state = fingerprint();
+    const s = g.session.history.snapshots;
+    const walk = s.walk;
+    let walks = 0;
+    s.walk = function (...args) {
+        walks++;
+        return walk.apply(this, args);
+    };
+    // Twelve shows "Count: 12": the screen and the message window change.
+    await g.type('12');
+    assert.match(g.top, /Count: 12/);
+    const walksBeforeUndo = walks;
+    assert.ok(walksBeforeUndo > 0);
+    assertShows(await g.type(CTRL_Z), afterS);
+    assert.equal(walks, walksBeforeUndo, 'the ^Z walked the game');
+    await g.type('#redo 12\n');
+    assert.equal(differs(fingerprint(), state), null);
+    // A count and then '#undo': the '#' and its line reach the game, so
+    // the travel cannot use the list found after the digit.
+    await g.type('2');
+    walks = 0;
+    await g.type('#undo\n');
+    assert.ok(walks > 0, 'a travel after other keys must walk the game');
+    s.walk = walk;
+    await g.close();
+});
+
 test('an all-zero count, or one edited with Backspace, sends ^Z to the game', async () => {
     const g = await Game.start();
     await g.type('s');
