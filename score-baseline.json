@@ -15237,6 +15237,14 @@
       "screens": 1203,
       "rng": 132102
     },
+    "synthetic/bot-save-restore-sl-08121.session.json": {
+      "screens": 385,
+      "rng": 9473
+    },
+    "synthetic/bot-save-restore-sl-10466.session.json": {
+      "screens": 1153,
+      "rng": 24720
+    },
     "synthetic/bot-save-restore-sr-00022.session.json": {
       "screens": 1214,
       "rng": 42284
