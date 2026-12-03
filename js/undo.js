@@ -452,10 +452,6 @@ export class Snapshots {
         // whose record changed at it or that it no longer reached (see
         // "dropped" in capture()).
         this.changed = [];
-        // Per kept point, beside each holder in `changed`, the point of its
-        // first record, so that an undo passes over the objects made after
-        // its target without reading their holders.
-        this.births = [];
         this.firstId = 0;
         // The point the game now matches, or firstId - 1 before the first.
         this.current = -1;
@@ -740,7 +736,6 @@ export class Snapshots {
             if (rec) for (const k of rec.kids) drop(k);
         }
         this.changed.push(changed);
-        this.births.push(Int32Array.from(changed, (h) => h.ids[0]));
         this.parkedAt.push(parked);
         this.current = id;
     }
@@ -794,15 +789,11 @@ export class Snapshots {
         const hi = Math.max(this.current, target);
         const mark = ++this.epoch;
         for (let id = lo + 1; id <= hi; id++) {
-            const changed = this.changed[id - this.firstId];
-            const births = this.births[id - this.firstId];
-            for (let i = 0; i < changed.length; i++) {
-                // An object made after `target` is unreachable once every
-                // object reachable there is restored, so it is left alone.
-                if (births[i] > target) continue;
-                const h = changed[i];
+            for (const h of this.changed[id - this.firstId]) {
                 if (h.mark === mark) continue;
                 h.mark = mark;
+                // An object made after `target` is unreachable once every
+                // object reachable there is restored, so it is left alone.
                 const rec = h.at(target);
                 if (rec) {
                     writeRecord(h.obj, rec);
@@ -821,7 +812,6 @@ export class Snapshots {
             // A parked level first walked at a dropped point loses the
             // records that walk made, so it is walked again when next seen.
             for (const entry of this.parkedAt.pop()) this.parkedSeen.delete(entry);
-            this.births.pop();
             for (const h of this.changed.pop()) {
                 while (h.ids.length && h.ids[h.ids.length - 1] === id) {
                     h.ids.pop();
@@ -848,7 +838,6 @@ export class Snapshots {
     prune(first) {
         while (this.firstId < first) {
             this.changed.shift();
-            this.births.shift();
             this.parkedAt.shift();
             this.firstId++;
             for (const h of this.changed[0]) {
