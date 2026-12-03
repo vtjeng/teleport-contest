@@ -203,7 +203,7 @@ function kindOf(obj) {
 const HOST = Symbol('host field');
 const KEY_LISTS = new Map();
 // `prev`, the object's previous record when it has one, lends its key list
-// when the keys are the same, which spares joining them to look the list up.
+// when the keys are the same, which spares building and joining them.
 function makeRecord(obj, kind, prev = null) {
     switch (kind) {
     case ARRAY:
@@ -216,21 +216,33 @@ function makeRecord(obj, kind, prev = null) {
     case SET: return { kind, keys: null, vals: [...obj], kids: null };
     default: {
         const skip = hostKeys(obj);
+        // With the same keys as `prev`, in order, the values go into an
+        // array of exactly that length and the record shares prev's key
+        // list.
+        const old = prev?.keys;
+        if (old) {
+            const n = old.length;
+            const vals = new Array(n);
+            let i = 0;
+            for (const k in obj) {
+                if (!Object.hasOwn(obj, k)) continue;
+                if (i >= n || old[i] !== k) { i = -1; break; }
+                vals[i++] = skip?.has(k) ? HOST : obj[k];
+            }
+            if (i === n) return { kind, keys: old, vals, kids: null };
+        }
         const keys = [];
         const vals = [];
-        const old = prev?.keys;
-        let same = !!old;
         for (const k in obj) {
             if (!Object.hasOwn(obj, k)) continue;
-            if (same && old[keys.length] !== k) same = false;
             keys.push(k);
             vals.push(skip?.has(k) ? HOST : obj[k]);
         }
-        if (same && keys.length === old.length) return { kind, keys: old, vals, kids: null };
         const id = keys.join('\0');
         let shared = KEY_LISTS.get(id);
         if (!shared) KEY_LISTS.set(id, shared = keys);
-        return { kind, keys: shared, vals, kids: null };
+        // push() leaves room for 16 more; a kept record holds just its own.
+        return { kind, keys: shared, vals: vals.slice(), kids: null };
     }
     }
 }
@@ -754,8 +766,16 @@ export class Snapshots {
             } else {
                 rec = makeRecord(h.obj, kindOf(h.obj), rec);
                 rec.kids = this.kidsOf(rec, recs[recs.length - 1]);
-                h.ids.push(id);
-                recs.push(rec);
+                // Most objects keep one or two versions: push() would leave
+                // room for 16 more in each list, so short lists are copied
+                // to their exact length instead.
+                if (recs.length >= 8) {
+                    h.ids.push(id);
+                    recs.push(rec);
+                } else {
+                    h.ids = h.ids.concat(id);
+                    h.recs = recs.concat(rec);
+                }
                 changed.push(h);
             }
             return rec.kids;
