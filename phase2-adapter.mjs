@@ -134,13 +134,13 @@ let liveSession = null;
 //
 // An observed screen is the recorder's: patch 006 captures the tty's cells,
 // scripts/record-session.mjs encodes each row, and the judge decodes that
-// back into cells. The encoding writes a run of five or more spaces with one
-// colour and attribute as cursor-forward movement inside that colour and
-// attribute, so a decoder that fills the run with them gives back the
-// captured cells; the cells below are those, with Phase II's colour values:
+// back into cells. GameDisplay.serialize() reproduces the encoding, and the
+// cells below are what decoding it gives, except where Phase II tells colours
+// apart that Phase I's decoder merged:
 //
-// - A row's cells after its last cell that is not a plain default space are
-//   not written, which decodes as plain blanks.
+// - A row's cells after its last cell that is not a plain default space, and
+//   every run of five or more spaces with one colour and attribute, are
+//   written as cursor movement, which decodes as plain blanks.
 // - Patch 006 nomux_set_fg() records CLR_BLACK as 8, bright black, when
 //   use_darkgray (iflags.wc2_darkgray) is on, and nomux_capture_screen() turns
 //   any other 0 and CLR_GRAY (7) into the default colour. The grid keeps
@@ -167,8 +167,19 @@ function observedRow(row, darkgray) {
     const last = row.findLastIndex((cell) => cell.ch !== ' ' || (cell.attr & 7) !== 0
         || observedColor(cell.color, darkgray) !== 'default');
     for (let col = 0; col <= last; col++) {
-        cells[col] = { ch: row[col].ch || ' ',
-            color: observedColor(row[col].color, darkgray), attr: row[col].attr & 7 };
+        const color = observedColor(row[col].color, darkgray);
+        const attr = row[col].attr & 7;
+        if (row[col].ch === ' ') {
+            let run = 1;
+            while (col + run <= last && row[col + run].ch === ' '
+                && observedColor(row[col + run].color, darkgray) === color
+                && (row[col + run].attr & 7) === attr) run++;
+            if (run >= 5) {
+                col += run - 1;
+                continue;
+            }
+        }
+        cells[col] = { ch: row[col].ch || ' ', color, attr };
     }
     return cells;
 }

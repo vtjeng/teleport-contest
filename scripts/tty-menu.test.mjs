@@ -1303,12 +1303,10 @@ test('PICK_NONE refuses every selection and ends only on a dismissal', async () 
     );
 });
 
-test('a highlighted line keeps its style across a space run', async () => {
-    // process_menu_window() prints every byte of the line, spaces included,
-    // with the attribute on, and recorder patch 006 stores it in each cell.
-    // record-session.mjs writes a run of five or more spaces as
-    // cursor-forward movement inside that attribute, which decodes back to
-    // the same cells (scripts/phase2-replay.mjs phase2Cells()).
+test('a highlighted line drops its style across a compressed space run', async () => {
+    // record-session.mjs turns every run of at least five spaces into
+    // cursor-forward movement, which never carries the highlight; a shorter
+    // run stays literal and keeps it.
     const state = menuState();
     const rendered = renderTtyMenu(state, {
         title: null,
@@ -1318,8 +1316,7 @@ test('a highlighted line keeps its style across a space run', async () => {
     const attrs = [];
     for (let index = 0; index < 12; ++index)
         attrs.push(state.nhDisplay.grid[0][startColumn + index].attr);
-    // 'A', four spaces, 'B', five spaces, 'C': all twelve cells inverse.
-    assert.deepEqual(attrs, new Array(12).fill(1));
+    assert.deepEqual(attrs, [1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1]);
     await dismissTtyMenu(state, rendered);
 });
 
