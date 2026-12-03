@@ -3211,12 +3211,6 @@ export function save_currentstate(state = game) {
         // forget its temple entry.
         savemonchn(state.level?.monlist, state, { releasing: false });
         save_engravings(state);
-        // light.c save_light_sources():431, reached from savelev_core():589
-        // and savegamestate():332, clears gv.vision_full_recalc. A pending
-        // vision recalculation is dropped: after dorecover() an underwater
-        // hero, whose docrt() skips vision, keeps the empty could-see
-        // arrays that vision_reset() left until something else asks.
-        state.vision_full_recalc = 0;
         savemonchn(state.gm?.migrating_mons, state, { releasing: false });
         save_msghistory(state);
     } finally {

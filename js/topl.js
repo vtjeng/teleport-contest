@@ -780,13 +780,14 @@ export async function tty_yn_function(query, resp, def, state = game, selector =
     // vpline() raw_print()s the prompt instead when the windows are not
     // initialized (vplineRawPrint()); the rest of the custompline() follows.
     if (!vplineRawPrint(prompt, state)) {
-        // C custompline() enters vpline(): deferred vision (pline.c:266)
-        // precedes the map flush (pline.c:272, only once the hero is
-        // placed) even for a restricted or unrestricted input prompt.
-        await vplineVisionRecalc(
-            OVERRIDE_MSGTYPE | SUPPRESS_HISTORY, state,
-        );
-        if (state.u?.ux) {
+        if (state.u?.ux && !state._bonesRestorePrompt) {
+            // C custompline() enters vpline(): deferred vision precedes the
+            // map flush even for a restricted or unrestricted input prompt.
+            // Keep the same live owner as ttyPlineCore and the existing
+            // restore safeguard.
+            await vplineVisionRecalc(
+                OVERRIDE_MSGTYPE | SUPPRESS_HISTORY, state,
+            );
             const { flush_screen } = await import('./display.js');
             await flush_screen(1);
         }

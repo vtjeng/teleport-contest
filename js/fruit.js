@@ -630,9 +630,7 @@ function collidesWithFood(name, state) {
 
 function ambiguousObjectName(name, state, env) {
     const { found, globpfx } = collidesWithFood(name, state);
-    // C skips leading digits, then counts the name as numeric when the
-    // rest is empty or starts with isspace(): zero digits qualify.
-    if (found || /^[0-9]*(?:$|[ \t\n\v\f\r])/u.test(name)) return true;
+    if (found || /^\d+(?:$| )/u.test(name)) return true;
     if (name.startsWith('cursed ')
         || name.startsWith('uncursed ')
         || name.startsWith('blessed ')
@@ -672,9 +670,8 @@ export function fruitadd(str, replace_fruit = null, env = {}) {
 
     if (userSpecified) {
         name = str == null ? state.svp.pl_fruit : String(str);
-        // A name that is all 's', such as "s", singularizes to "": C keeps
-        // it, and the numeric test below turns it into "candied ".
         name = nmcpy(makesingular(name));
+        if (!name) name = DEFAULT_FRUIT;
         state.svp.pl_fruit = name;
         if (ambiguousObjectName(name, state, env)) {
             name = candied(name);

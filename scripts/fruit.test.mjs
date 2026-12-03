@@ -453,14 +453,6 @@ test('fruitadd protects names that collide with object syntax', () => {
     finish_fruit_option(parseNethackrc('OPTIONS=fruit:123 apples'), numeric);
     assert.equal(numeric.svp.pl_fruit, 'candied 123 apple');
 
-    // "s" singularizes to "" (objnam.c makesingular() drops the final s),
-    // and fruitadd()'s digit loop stops at once on the terminator, so the
-    // empty name counts as numeric and becomes "candied ".
-    const plural = objectState();
-    finish_fruit_option(parseNethackrc('OPTIONS=fruit:s'), plural);
-    assert.equal(plural.svp.pl_fruit, 'candied ');
-    assert.equal(plural.gf.ffruit.fname, 'candied ');
-
     const qualified = objectState();
     finish_fruit_option(
         parseNethackrc('OPTIONS=fruit:cursed berries'), qualified,

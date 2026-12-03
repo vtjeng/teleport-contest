@@ -823,8 +823,9 @@ export function loadfruitchn(saved) {
 // runs set_residency() for each shopkeeper first, so an object the hero
 // left in a tended shop keeps it. Contained and buried objects are not
 // placed and keep theirs. The snapshot keeps the level.objects grid, so the
-// rest of find_lev_obj()'s rebuild has no work. For a level that
-// dorecover() copies, `state` is a view whose level is that level.
+// rest of find_lev_obj()'s rebuild has no work. A level that dorecover()
+// copies (`heroLevel` null) is not state.level, and its shop tests cannot
+// run here; its objects keep no_charge, as they do in a tended shop.
 // On the hero's level (`heroLevel`; restore.c:101 tests u.uz.dlevel, which
 // is 0 while dorecover() reads the other levels), a ball or chain on the
 // floor gets its uball or uchain pointer back through setworn() (102-104).
@@ -840,7 +841,7 @@ function rearm_terrain_effects(state) {
 function find_lev_obj(objlist, state, heroLevel) {
     for (let otmp = objlist; otmp; otmp = otmp.nobj) {
         const { ox: x, oy: y } = otmp;
-        if (otmp.no_charge && !costly_spot(x, y, state)
+        if (heroLevel != null && otmp.no_charge && !costly_spot(x, y, state)
             && !costly_adjacent(find_objowner(otmp, x, y, state), x, y, state))
             otmp.no_charge = 0;
         if (heroLevel && (otmp.owornmask & (W_BALL | W_CHAIN)))
@@ -869,22 +870,7 @@ function rest_other_levels(levels, state) {
         restoreLevelAt(level);
         level.monlist = restmonchn(level.monlist, state);
         level.objlist = restobjchn(level.objlist, state);
-        // getlev() under REST_LEVELS reads this level into the level
-        // globals: rest_rooms() leaves every room without a resident, and
-        // set_residency() gives one back only to a shop on the hero's own
-        // level (u.uz). find_lev_obj() then runs its shop tests against
-        // this level, so a shop here is untended (inhishop() also wants
-        // u.uz) and every floor object loses no_charge, among them what
-        // the hero left unsold in a shop here.
-        const view = Object.create(state);
-        view.level = level;
-        for (const room of level.rooms ?? []) {
-            room.resident = null;
-            for (const sub of room.sbrooms ?? []) if (sub) sub.resident = null;
-        }
-        for (let mtmp = level.monlist; mtmp; mtmp = mtmp.nmon)
-            if (mtmp.isshk) set_residency(mtmp, false, view);
-        find_lev_obj(level.objlist, view, false);
+        find_lev_obj(level.objlist, state, null);
         level.buriedobjlist = restobjchn(level.buriedobjlist, state);
         saved.billobjs = restobjchn(saved.billobjs ?? null, state);
         savemonchn(level.monlist, state);
@@ -1129,12 +1115,8 @@ function rebuildEquipmentPointers(state, bcObjs) {
 
     // C ref: restore.c restgamestate():662-669, setworn() for the dangling
     // ball and chain, before the inventory's. Neither confers a property.
-    // Each setworn() call outside uskin also sets iflags.tux_penalty, which
-    // is not saved, from uarm as it stands after the call (worn.c:138);
-    // `worn` records whether any call did.
-    let worn = false;
     for (const obj of bcObjs) {
-        if (obj.owornmask && !setWornPointers(obj, state)) worn = true;
+        if (obj.owornmask) setWornPointers(obj, state);
     }
 
     // C ref: restore.c restgamestate():685-687, setworn() for each worn
@@ -1147,7 +1129,6 @@ function rebuildEquipmentPointers(state, bcObjs) {
     for (let obj = state.invent; obj; obj = obj.nobj) {
         if (!obj.owornmask) continue;
         if (setWornPointers(obj, state)) continue;
-        worn = true;
         for (const { mask } of WORN_SLOTS) {
             if ((obj.owornmask & mask) && !(mask & (W_SWAPWEP | W_QUIVER)))
                 add_worn_property(obj, mask, obj.owornmask, state);
@@ -1158,13 +1139,7 @@ function rebuildEquipmentPointers(state, bcObjs) {
     // the hero's level: a ball or chain on the floor gets its uball or
     // uchain pointer back through setworn().
     for (let obj = state.level?.objlist; obj; obj = obj.nobj) {
-        if ((obj.owornmask & (W_BALL | W_CHAIN)) && !setWornPointers(obj, state))
-            worn = true;
-    }
-    if (worn) {
-        state.iflags ??= {};
-        state.iflags.tux_penalty = Boolean(state.uarm
-            && state.urole?.filecode === 'Mon' && state.urole.spelarmr);
+        if (obj.owornmask & (W_BALL | W_CHAIN)) setWornPointers(obj, state);
     }
 }
 

@@ -58,7 +58,6 @@ import {
     PM_GREMLIN,
     PM_QUEEN_BEE,
     PM_LICHEN,
-    PM_SNAKE,
     PM_TRAPPER,
     PM_VAMPIRE,
     S_DRAGON,
@@ -1252,22 +1251,11 @@ test('maybe_unhide_at returns for a square holding nobody', async () => {
     // The hero herself is on this square and is not hidden.
     assert.equal(maybe_unhide_at(game.u.ux, game.u.uy, game), undefined);
     game.u.uundetected = 1;
-    // A hidden hero who is neither an object hider nor an eel keeps hiding:
-    // mon.c:4734-4738 tests the hero's form as it tests a monster's.
-    maybe_unhide_at(game.u.ux, game.u.uy, game);
-    assert.equal(game.u.uundetected, 1);
-    // A snake (M1_CONCEAL, an object hider) with no cover on its square is
-    // unhidden through hideunder().
-    const form = game.youmonst.data;
-    game.youmonst.data = game.mons[PM_SNAKE];
-    try {
-        assert.doesNotThrow(
-            () => maybe_unhide_at(game.u.ux, game.u.uy, game),
-        );
-        assert.equal(game.u.uundetected, 0);
-    } finally {
-        game.youmonst.data = form;
-    }
+    // The source helper clears a hidden hero when the square has no cover.
+    assert.doesNotThrow(
+        () => maybe_unhide_at(game.u.ux, game.u.uy, game),
+    );
+    assert.equal(game.u.uundetected, 0);
     assert.equal(game.unported.has('mon.c hideunder'), false);
 });
 

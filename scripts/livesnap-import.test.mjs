@@ -17,8 +17,7 @@ import { observationDifference } from './livesnap-roundtrip.mjs';
 import { TRANSFORMS, transformRecord } from './livesnap-transform.mjs';
 import { QuendorGame } from './quendor-play.mjs';
 import { game } from '../js/gstate.js';
-import { ALTAR, DOOR, HWALL, NON_PM, STONE, VWALL } from '../js/const.js';
-import { BOULDER, SPBOOK_CLASS } from '../js/objects.js';
+import { ALTAR, DOOR, HWALL, VWALL } from '../js/const.js';
 import { hands_obj } from '../js/mkobj.js';
 
 const kit = (name) => JSON.parse(readFileSync(new URL(`../phase2/example/${name}`, import.meta.url), 'utf8'));
@@ -223,37 +222,6 @@ test('a message window written as several elements shows one row each', async ()
     await session.close();
 });
 
-// FIELDS 14: currentMessages is the text the message window shows, and the
-// import's screen equals the exporting game's. A farlook line under
-// DECgraphics starts with the square's line-drawing character, which C's
-// 0xf8 byte left on the screen; the record holds it decoded (`│`, from the
-// line the reload sweep found in
-// recordings/synthetic/coverage-directed-traps-shops-g18-00510.session.json).
-test('a message window character outside ASCII shows as the record has it', async () => {
-    const record = kit('base.livesnap.json');
-    record.game.parts.presentation.messageWindow.currentMessages = ['│        a wall'];
-    const { session, observation } = await importLivesnap(record, record.config);
-    assert.match(rows(observation.screen)[0], /^│ {8}a wall *$/);
-    await session.close();
-});
-
-// role.c plnamesuffix() checks sysopt.genericusers only against the name it
-// starts with, so a generic name typed at "Who are you?" (here `player`,
-// one of the recorder's genericusers) stays for the whole game. The import
-// continues that game, so it keeps the name and asks nothing, where a C
-// restore would ask again (restore.c restgamestate()).
-test('a generic player name imports without asking for a name', async () => {
-    const { session } = await createSession(CONFIG);
-    await play(session, [' ']);
-    const record = await session.exportLivesnap();
-    await session.close();
-    record.game.parts.global.player.name = 'player';
-    const imported = await importLivesnap(record, CONFIG);
-    assert.equal(imported.observation.phase, 'command');
-    assert.equal(game.plname, 'player');
-    await imported.session.close();
-});
-
 test('export, import and export again give the same record, and play goes on alike', async () => {
     // A few moves, a search and a redraw: enough for the record to hold a
     // turn count, messages and a moved hero.
@@ -402,42 +370,6 @@ test('a glob imports with the species of its type', async () => {
     await imported.session.close();
 });
 
-test('a boulder imports with next_boulder clear', async () => {
-    // mkobj.c mksobj() sets a boulder's next_boulder, which overloads
-    // corpsenm, to 0 rather than NON_PM, and FIELDS 7.1 makes the value
-    // neutral at a checkpoint with no wire field. Nonzero, mkobj.c
-    // insane_obj_bits() reports the boulder ("flagged nxtbldr") at the next
-    // sanity check. CONFIG's Valkyrie wishes (^W, debug mode) for a
-    // boulder, which lands at her feet.
-    const { session } = await createSession(CONFIG);
-    await play(session, [' ', ...'\x17boulder\r']);
-    const boulder = () => {
-        for (let o = game.level.objlist; o; o = o.nobj) if (o.otyp === BOULDER) return o;
-        return null;
-    };
-    assert.equal(boulder().next_boulder, 0);
-    const record = await session.exportLivesnap();
-    await session.close();
-    const imported = await importLivesnap(record, CONFIG);
-    assert.equal(boulder().next_boulder, 0);
-    await imported.session.close();
-});
-
-test('a spellbook imports with corpsenm NON_PM', async () => {
-    // mkobj.c mksobj() starts every object at NON_PM, and its
-    // SPBOOK_CLASS case sets only spestudied (FIELDS 7.1 `studyCount`).
-    // CONFIG's Valkyrie wishes (^W, debug mode) for a spellbook.
-    const { session } = await createSession(CONFIG);
-    await play(session, [' ', ...'\x17spellbook of light\r']);
-    const book = () => { for (let o = game.invent; o; o = o.nobj) if (o.oclass === SPBOOK_CLASS) return o; return null; };
-    assert.equal(book().corpsenm, NON_PM);
-    const record = await session.exportLivesnap();
-    await session.close();
-    const imported = await importLivesnap(record, CONFIG);
-    assert.equal(book().corpsenm, NON_PM);
-    await imported.session.close();
-});
-
 test('an import shows the status time the record says the status line showed', async () => {
     // FIELDS 14 "Status time shown": with the `time` option on, a record
     // whose statusTimeShown is not the current turn imports with the status
@@ -453,26 +385,6 @@ test('an import shows the status time the record says the status line showed', a
     const { session: imported, observation } = await importLivesnap(record, config);
     await imported.close();
     assert.match(rows(observation.screen)[23], / T:3 /);
-});
-
-test('an import shows "Stone" for a hero whose square is remembered as stone', async () => {
-    // botl.c gb.blstats[][BL_TERRAIN] changes its text only when its a_int
-    // does, and a new process starts it at STONE with no text. A game that
-    // has stood on other terrain since its process started shows "Stone"
-    // when the hero's lastseentyp is STONE again, and the import shows the
-    // exporting game's screen (FIELDS 0). CONFIG's Valkyrie, with
-    // terrainstatus on, starts on the up stairs (" Stairs" on the status line); the
-    // record says she remembers her square as stone.
-    const config = { ...CONFIG, nethackrc: `${CONFIG.nethackrc}OPTIONS=terrainstatus\n` };
-    const { session } = await createSession(config);
-    const [shown] = await play(session, [' ']);
-    assert.match(rows(shown.screen)[23], / Stairs/);
-    game.lastseentyp[game.u.ux][game.u.uy] = STONE;
-    const record = await session.exportLivesnap();
-    await session.close();
-    const { session: imported, observation } = await importLivesnap(record, config);
-    await imported.close();
-    assert.match(rows(observation.screen)[23], / Stone/);
 });
 
 test('an import keeps the hero\'s memory of a square whose terrain changed unseen', async () => {

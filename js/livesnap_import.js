@@ -144,7 +144,6 @@ import { maybe_shuffle_customizations } from './glyphs.js';
 import { assign_graphics, load_symset } from './symbols.js';
 import { add_menu_coloring_parsed, match_str2attr, match_str2clr } from './coloratt.js';
 import { parse_status_hl1 } from './options.js';
-import { NO_COLOR } from './terminal.js';
 import { ALTAR, Is_rogue_level, PRIMARYSET, ROGUESET, W_QUIVER, W_SWAPWEP } from './const.js';
 import { WORN_SLOTS } from './worn.js';
 import {
@@ -154,7 +153,7 @@ import {
     VISITED,
     I_SPECIAL, MV_KNOWS_EGG, NHCORE_ENTER_TUTORIAL, NHCORE_LEAVE_TUTORIAL, NUM_NHCORE_CALLS, G_GENOD, G_EXTINCT, MAX_TYPE, SHOPBASE,
 } from './const.js';
-import { BOULDER, GEM_CLASS, GLOB_OF_BLACK_PUDDING, GLOB_OF_GRAY_OOZE, SPBOOK_CLASS, WAND_CLASS } from './objects.js';
+import { GEM_CLASS, GLOB_OF_BLACK_PUDDING, GLOB_OF_GRAY_OOZE, SPBOOK_CLASS, WAND_CLASS } from './objects.js';
 import { PM_GRAY_OOZE } from './monsters.js';
 import { S_cloud, S_poisoncloud } from './symbols.js';
 import { regex_compile, regex_init } from './posixregex.js';
@@ -464,9 +463,7 @@ function typeFields(r, obj, rec) {
     const gender = () => at(X.CORPSE_GENDERS, rec.gender);
     // mkobj.c mksobj() starts every object at NON_PM, a gem at 0 and a
     // glob at its type's species (mksobj_init()), which no field carries.
-    // A boulder's corpsenm is next_boulder, which mksobj() sets to 0 and
-    // FIELDS 7.1 makes neutral at a checkpoint.
-    obj.corpsenm = obj.oclass === GEM_CLASS || obj.otyp === BOULDER ? 0 : NON_PM;
+    obj.corpsenm = obj.oclass === GEM_CLASS ? 0 : NON_PM;
     if (shape >= GLOB_OF_GRAY_OOZE && shape <= GLOB_OF_BLACK_PUDDING) obj.corpsenm = PM_GRAY_OOZE + shape - GLOB_OF_GRAY_OOZE;
     switch (OBJECT_STATE[shape]) {
     case 'enchantment': obj.spe = rec.enchantment; break;
@@ -492,7 +489,7 @@ function typeFields(r, obj, rec) {
         break;
     case 'leash': obj.corpsenm = rec.leashedMonster ? idNumber(rec.leashedMonster.$ref.split('/').at(-1)) : 0; break;
     case 'potion origin': obj.corpsenm = rec.fromSink ? 1 : 0; break;
-    case 'spellbook study': obj.usecount = rec.studyCount; break;
+    case 'spellbook study': obj.usecount = rec.studyCount; obj.corpsenm = 0; break;
     case 'novel': obj.corpsenm = rec.novelIndex; obj.usecount = rec.studyCount; break;
     case 'scare monster scroll': obj.spe = rec.pickupState === 'picked up' ? 1 : 0; break;
     case 'mail scroll': obj.spe = at(['normal', 'bones or wish', 'written'], rec.provenance); break;
@@ -1580,16 +1577,7 @@ export async function import_livesnap(record, state = game) {
     const ids = (list) => JSON.stringify(list.map((m) => [m.id, m.version, m.namespace]));
     if (ids(identity) !== ids(mod?.modules ?? []))
         throw new TypeError('the record\'s module identities differ from the configured modules\'');
-    // Its role_init() runs role.c plnamesuffix(), which asks for a name when
-    // the name is in sysopt.genericusers. The exporting game had already
-    // accepted its name: plnamesuffix() checks only the name it starts
-    // with, so a generic name typed at "Who are you?" stays for the rest of
-    // the game (js/role_init.js). The import continues that game (FIELDS 0)
-    // and does not ask, so the check is off while role_init() runs.
-    const { genericusers } = state.sysopt;
-    state.sysopt.genericusers = '';
     await newgame_pre_mklev(state);
-    state.sysopt.genericusers = genericusers;
     // Its role_init() and u_init_misc() start a new game's pantheon,
     // beginner flag and gender over the record's (FIELDS 4.5, 4.6).
     Object.assign(state.flags, { pantheon: ix('pantheon', global.gameplayFlags.selectedPantheon),
@@ -1781,15 +1769,6 @@ function deriveState(state) {
     state.vision_full_recalc = 1;
     // u_on_newpos() leaves MAX_TYPE, "classify on the next status".
     state.iflags.terrain_typ = MAX_TYPE;
-    // FIELDS 0: the import shows the exporting game's screen. botl.c's two
-    // gb.blstats banks of BL_TERRAIN, which no field holds, change their
-    // text only when their a_int changes (js/display.js _terrainStatus()),
-    // and start zeroed (STONE, no text) in a new process. The exporting
-    // game's banks have held another terrain since its first level arrival
-    // unless it has stood on STONE ever since its process started, so they
-    // start at MAX_TYPE ("none of the above", as botl.c:1270-1272 leaves
-    // them) and the next status shows "Stone" for a hero on STONE.
-    state.bl_terrain = [{ a_int: MAX_TYPE, val: '' }, { a_int: MAX_TYPE, val: '' }];
 }
 
 // The display options of the presentation part (FIELDS 14), which the
@@ -1928,13 +1907,8 @@ async function redraw(state, p, glyphs) {
     const shown = p?.messageWindow?.currentMessages?.join('\n');
     if (shown) {
         const rows = shown.split('\n');
-        // The record holds the exporting game's screen cells, so each is put
-        // back as it was. A DEC line-drawing character in a farlook line
-        // (`│`) is one an earlier g_putch() left where C's 0xf8 byte, which
-        // the capture skips, was later printed; putch() would not print it
-        // (termcap.js nomux_putch_byte()), and the repaint below keeps it.
         rows.forEach((row, y) => {
-            for (let x = 0; x < row.length; x++) display.restoreCell(x, y, { ch: row[x], color: NO_COLOR, attr: 0 });
+            for (let x = 0; x < row.length; x++) display.putch(x, y, row[x]);
         });
         // js/display.js _buildScreenOutput() repaints row 0 from it.
         state._pending_message = rows.length > 1 ? rows.join('') : shown;

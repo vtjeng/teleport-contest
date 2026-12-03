@@ -325,8 +325,7 @@ const PORT_ONLY_MEMBERS = {
     // build does not define (js/coloratt.js alternative_palette()).
     'ga.altpalette': 3,
     'gb.incapacitated_conditions': 30,
-    // 6th: js/display.js _terrainStatusBank() selects BL_TERRAIN's bank.
-    'gb.now_or_before_idx': 6,
+    'gb.now_or_before_idx': 5,
     'gb.status_hilite_chg': 1,
     'gb.status_hilite_chg_banks': 3,
     'gb.status_hilite_compare_value': 4,

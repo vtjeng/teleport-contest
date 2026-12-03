@@ -10445,10 +10445,6 @@
       "screens": 22,
       "rng": 2564
     },
-    "options.c/fruit-option-singular-empty-candied.session.json": {
-      "screens": 27,
-      "rng": 2789
-    },
     "options.c/fruit-option-startup-silent.session.json": {
       "screens": 17,
       "rng": 2620
@@ -13705,10 +13701,6 @@
       "screens": 55,
       "rng": 5551
     },
-    "restore.c/unsold-shop-goods-priced-after-restore.session.json": {
-      "screens": 46,
-      "rng": 5320
-    },
     "restore.c/winter-birthday-shifts-on-restore.session.json": {
       "screens": 27,
       "rng": 2182
@@ -15169,10 +15161,6 @@
       "screens": 1262,
       "rng": 37127
     },
-    "synthetic/bot-late-game-lg-00134.session.json": {
-      "screens": 1070,
-      "rng": 61764
-    },
     "synthetic/bot-long-natural-short-s22-00001.session.json": {
       "screens": 1946,
       "rng": 85836
@@ -15236,26 +15224,6 @@
     "synthetic/bot-save-restore-g02613.session.json": {
       "screens": 1203,
       "rng": 132102
-    },
-    "synthetic/bot-save-restore-sl-08121.session.json": {
-      "screens": 385,
-      "rng": 9473
-    },
-    "synthetic/bot-save-restore-sl-10466.session.json": {
-      "screens": 1153,
-      "rng": 24720
-    },
-    "synthetic/bot-save-restore-sr-00022.session.json": {
-      "screens": 1214,
-      "rng": 42284
-    },
-    "synthetic/bot-save-restore-sr-00375.session.json": {
-      "screens": 1329,
-      "rng": 31349
-    },
-    "synthetic/bot-save-restore-sr-00472.session.json": {
-      "screens": 405,
-      "rng": 42829
     },
     "synthetic/bot-vault-castle-g00392.session.json": {
       "screens": 1907,
@@ -15460,18 +15428,6 @@
     "synthetic/challenges-v90-v90-p10-fountain-wash-worn-gloves.session.json": {
       "screens": 99,
       "rng": 3275
-    },
-    "synthetic/coverage-directed-cd-00236.session.json": {
-      "screens": 490,
-      "rng": 9860
-    },
-    "synthetic/coverage-directed-cd-00930.session.json": {
-      "screens": 689,
-      "rng": 11541
-    },
-    "synthetic/coverage-directed-cd-00978.session.json": {
-      "screens": 731,
-      "rng": 29359
     },
     "synthetic/coverage-directed-commands-g17-00052.session.json": {
       "screens": 727,

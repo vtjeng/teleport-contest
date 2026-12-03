@@ -3816,15 +3816,9 @@ async function m_respond_shrieker(monster, rawEnv = {}) {
     const message = rawEnv.message ?? ttyPline;
     if (!Deaf(state.u)) {
         await message(`${Monnam(monster, state)} shrieks.`, state, rawEnv);
-        // mon.c:4110. stop_occupation() runs on every shriek the hero hears,
-        // even with no occupation: its nomul(0) ends a finished travel's
-        // context.run, so the next turn refreshes T: on the status line.
-        // allmain.js imports this file, so its stop_occupation() is loaded
-        // when a caller supplies none.
-        const stopOccupation = rawEnv.stopOccupation
-            ?? (async (env) => (await import('./allmain.js'))
-                .stop_occupation(env.state, env));
-        await stopOccupation({ ...rawEnv, state, message });
+        const stopOccupation = rawEnv.stopOccupation;
+        if (typeof stopOccupation === 'function')
+            await stopOccupation({ ...rawEnv, state });
     }
     if (!random.rn2(10)) {
         // mon.c:4098-4101. The conditional draws rn2(13) first, and only
@@ -6990,15 +6984,7 @@ export function maybe_unhide_at(x, y, state = game, rawEnv = {}) {
         return;
     }
     if (!u_at(x, y, state)) return;
-    // The hero takes the same test with u.uundetected and u.utrap: a hero
-    // hiding under a pile that still has a cover object stays hidden.
-    const object = state.level?.objects?.[x]?.[y] ?? null;
-    if (state.u?.uundetected
-        && ((hides_under(state.youmonst.data)
-            && (!OBJ_AT(x, y, state)
-                || state.u.utrap
-                || !can_hide_under_obj(object, state)))
-            || (state.youmonst.data?.mlet === S_EEL && !is_pool(x, y, state)))) {
+    if (state.u?.uundetected) {
         hideunder(state.youmonst, { ...rawEnv, state });
     }
 }
