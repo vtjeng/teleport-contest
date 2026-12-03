@@ -5763,6 +5763,19 @@ function _statusLevelDescription(u, short = false) {
     return `${label}:${depth(u.uz)}`;
 }
 
+// The level description the tty shows. wintty.c shrink_dlvl(1) rewrites
+// status_vals[BL_LEVELDESC] as "Dl" plus the text from its colon, and the
+// next make_things_fit() undoes it with shrink_dlvl(0), which writes "Dlvl"
+// whatever label the core sent ("Tutorial:1" comes back as "Dlvl:1"). The
+// tty keeps that text until the core sends BL_LEVELDESC again
+// (_deliverStatusLevel()); game._statusDlvlRewritten marks it.
+function _statusLevelShown(u, short = false) {
+    const text = _statusLevelDescription(u, short);
+    const colon = text.indexOf(':');
+    return !short && game._statusDlvlRewritten && colon >= 0
+        ? `Dlvl${text.slice(colon)}` : text;
+}
+
 // C ref: botl.c describe_level() (441-477). dflgs bit 1 appends the
 // trailing space used by status fields; bit 2 expands an ordinary dungeon
 // level to the source's livelog form and appends its branch name. The result
@@ -5935,7 +5948,7 @@ function _statusLine2Configuration(capacity) {
     let shortLevel = false;
     const build = () => {
         const capacityText = _capacityStatus(capacity, capacityLevel);
-        return `${_statusLevelDescription(u, shortLevel)} ${_statusVitals(u)}${time}${_hungerStatus(u)}${capacityText
+        return `${_statusLevelShown(u, shortLevel)} ${_statusVitals(u)}${time}${_hungerStatus(u)}${capacityText
             ? ` ${capacityText}` : ''}${capacityPadding}${_statusConditions(u, conditionLevel)}${optional}`;
     };
     let status = build();
@@ -5968,6 +5981,8 @@ function _statusLine2Configuration(capacity) {
         shortLevel = true;
         status = build();
     }
+    if (shortLevel && _statusLevelDescription(u).includes(':'))
+        game._statusDlvlRewritten = true;
     // make_things_fit() begins the next flush with shrink_enc(0), which
     // writes the same blank back; only tty_status_update(BL_CAP) removes it.
     if (capacityPadding) game._statusCapacityBlank = true;
@@ -5990,7 +6005,7 @@ function _statusLine3DetailsConfiguration() {
     const versionFieldLength = version ? version.length + 1 : 0;
     let conditionLevel = 0;
     let shortLevel = false;
-    const prefix = () => `${_statusLevelDescription(u, shortLevel)}${time}`;
+    const prefix = () => `${_statusLevelShown(u, shortLevel)}${time}`;
     let conditions = _statusConditions(u, conditionLevel);
     const nominalLength = () => prefix().length + conditions.length
         + optional.length + versionFieldLength;
@@ -5999,6 +6014,8 @@ function _statusLine3DetailsConfiguration() {
         conditions = _statusConditions(u, conditionLevel);
     }
     if (nominalLength() > TTY_STATUS_WIDTH) shortLevel = true;
+    if (shortLevel && _statusLevelDescription(u).includes(':'))
+        game._statusDlvlRewritten = true;
 
     return { conditionLevel, shortLevel, time, version };
 }
@@ -6297,7 +6314,7 @@ function _statusLine2Fields(capacityValue) {
     } = configuration;
     const fields = [
         _statusField(
-            _statusLevelDescription(u, shortLevel),
+            _statusLevelShown(u, shortLevel),
             _fieldOwner('dungeon-level'),
         ),
         _statusField(' '),
@@ -6378,7 +6395,7 @@ function _statusLine3DetailsFields() {
     const { conditionLevel, shortLevel, time, version } = configuration;
     const fields = [
         _statusField(
-            _statusLevelDescription(u, shortLevel),
+            _statusLevelShown(u, shortLevel),
             _fieldOwner('dungeon-level'),
         ),
     ];
@@ -7097,6 +7114,20 @@ function _deliverStatusTerrain() {
     const { changed, expired } = _statusFieldNotice(game.gb, field.fld, data,
         updateAll);
     if (updateAll || changed || expired) game._statusTerrainShown = data.text;
+}
+
+// C ref: botl.c eval_notify_windowport_field() for BL_LEVELDESC. When the
+// core sends the field, wintty.c tty_status_update() stores the full text and
+// resets dlvl_shrinklvl, which ends a shrink_dlvl() rewrite
+// (_statusLevelShown()). Call this after _beginStatusHilitePass() and before
+// laying out the status rows.
+function _deliverStatusLevel() {
+    const field = STATUS_FIELDS.find(row => row.key === 'dungeon-level');
+    const updateAll = Boolean(game._statusHiliteUpdateAll
+        || game._statusGoldUpdateAll);
+    const { changed, expired } = _statusFieldNotice(game.gb, field.fld,
+        _statusFieldData('dungeon-level'), updateAll);
+    if (updateAll || changed || expired) game._statusDlvlRewritten = false;
 }
 
 // C ref: botl.c evaluate_and_notify_windowport() for BL_HD, and the
@@ -8283,6 +8314,7 @@ export function bot_now() {
     _deliverStatusTime();
     _deliverStatusHD();
     _deliverStatusTerrain();
+    _deliverStatusLevel();
     game._statusDeliveredConditions = new Set(
         _statusConditionEntries(game.u).map(({ option }) => option),
     );
@@ -8417,6 +8449,12 @@ function _stat_update_time() {
                 // stat_update_time() updates only BL_TIME. Keep the rest of
                 // the last supplied status values unless the wider counter
                 // makes this row overflow and invokes make_things_fit().
+                if (key === 'dungeon-level' && field.text?.startsWith('Dl:')
+                    && !freshByOwner.get(key)?.text?.startsWith('Dl:')) {
+                    // make_things_fit() first undoes the last flush's
+                    // shrink_dlvl(1) with shrink_dlvl(0) (_statusLevelShown()).
+                    return { ...field, text: `Dlvl${field.text.slice(2)}` };
+                }
                 return key === 'time' ? (timeField ?? field) : field;
             });
             const nominalWidth = (list) => list.reduce(
