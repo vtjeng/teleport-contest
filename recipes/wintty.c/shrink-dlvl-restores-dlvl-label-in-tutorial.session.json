@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "_comment": "wintty.c make_things_fit(): on the tutorial level, a two-line status with experience, time, weapon, armor, terrain and version fields overflows at T:10, so shrink_dlvl(1) shows Dl:1; at the next flush shrink_dlvl(0) writes Dlvl:1, not Tutorial:1, and the tty keeps that text until the core sends BL_LEVELDESC again.",
+  "segments": [
+    {
+      "seed": 95920770,
+      "datetime": "20200211150429",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/wintty.c/shrink-dlvl-restores-dlvl-label-in-tutorial/.nethackrc",
+      "nethackrc": "OPTIONS=name:Tetra,role:Archeologist,race:human,gender:male,align:neutral\nOPTIONS=tutorial,showexp,time,showvers,weaponstatus,armorstatus,terrainstatus,!legacy,pettype:none\n",
+      "moves": "y\n\n\n\nssssssssssssssssi\u001b"
+    }
+  ]
+}
