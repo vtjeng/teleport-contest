@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "_comment": "cmd.c extcmd_via_menu() lists the commands whose AUTOCOMPLETE flag is set now: AUTOCOMPLETE=engrave adds engrave beside enhance and AUTOCOMPLETE=!pray removes pray, so the extmenu's e row reads 'engrave or enhance' and pray leaves the p row.",
+  "segments": [
+    {
+      "seed": 31337,
+      "datetime": "20260502101500",
+      "tzOffset": 300,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/extmenu-lists-configured-autocompletions/.nethackrc",
+      "nethackrc": "OPTIONS=name:Menus,role:Priest,race:human,gender:female,align:neutral\nOPTIONS=extmenu,!legacy,!tutorial\nAUTOCOMPLETE=engrave\nAUTOCOMPLETE=!pray\n",
+      "moves": "\n#>\u001b#e\u001b\u001b#p\u001bi\u001b"
+    }
+  ]
+}

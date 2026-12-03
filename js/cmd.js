@@ -2400,10 +2400,13 @@ export async function extcmd_via_menu(state = game) {
     let matchLevel = 0;
     // C keeps the largest description width across successive prefix menus.
     let biggest = 0;
+    // The game's own copy of extcmdlist[].flags, which the AUTOCOMPLETE
+    // option and the options menu change (cmd_autocomplete.js).
+    const flags = state.extcmdFlags ?? initialExtcmdFlags();
     for (;;) {
-        const choices = extcmdlist.filter((entry) => {
+        const choices = extcmdlist.filter((entry, index) => {
             if (entry.flags & (CMD_NOT_AVAILABLE | INTERNALCMD)) return false;
-            if (!(entry.flags & AUTOCOMPLETE)) return false;
+            if (!(flags[index] & AUTOCOMPLETE)) return false;
             if (!state.wizard && (entry.flags & WIZMODECMD)) return false;
             if (matchLevel && !entry.ef_txt.startsWith(cbuf.slice(0, matchLevel))) return false;
             biggest = Math.max(biggest, entry.ef_desc.length);
