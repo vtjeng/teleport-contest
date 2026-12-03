@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdirSync, mkdtempSync, readFileSync, writeFileSync, realpathSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import test from 'node:test';
 import { compareSessionOutputs } from './diff-fresh.mjs';
@@ -305,7 +305,7 @@ test('doorganize awaits the canonical glob merge and preserves the survivor', ()
 
     const captureRoot = '.cache/fix-glob-organizer-runtime-source-parity-20261019/regression-captures';
     mkdirSync(captureRoot, { recursive: true });
-    const captureDir = realpathSync(mkdtempSync(join(captureRoot, 'run-')));
+    const captureDir = mkdtempSync(join(captureRoot, 'run-'));
     const child = spawnSync(process.execPath, [fixturePath], {
         cwd: process.cwd(), encoding: 'utf8', maxBuffer: 32 * 1024 * 1024,
     });

@@ -8,7 +8,7 @@
 
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync, realpathSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import test from 'node:test';
@@ -209,7 +209,7 @@ test('coverage reaches a module only a spawned child imports', () => {
     // The regression this file exists for. The parent below never imports
     // js/mod.js, so any coverage for it can only have come from the child,
     // exactly as js/jsmain.js can only come from a ps_test_runner worker.
-    const root = realpathSync(mkdtempSync(join(tmpdir(), 'teleport-score-')));
+    const root = mkdtempSync(join(tmpdir(), 'teleport-score-'));
     try {
         mkdirSync(join(root, 'js'));
         const source = [

@@ -2,7 +2,7 @@ import { spawnSync } from 'node:child_process';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { dirname, join } from 'node:path';
-import { copyFileSync, mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync, realpathSync } from 'node:fs';
+import { copyFileSync, mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 
@@ -105,7 +105,7 @@ test('an unknown argument fails before scoring', () => {
 
 
 test('the CLI scores a disposable corpus without a goal or permission records', (t) => {
-    const root = realpathSync(mkdtempSync(join(tmpdir(), 'holdout-cli-fixture-')));
+    const root = mkdtempSync(join(tmpdir(), 'holdout-cli-fixture-'));
     t.after(() => rmSync(root, { recursive: true, force: true }));
     for (const path of ['scripts', 'js', 'frozen', 'sessions/holdout', 'tmp'])
         mkdirSync(join(root, path), { recursive: true });

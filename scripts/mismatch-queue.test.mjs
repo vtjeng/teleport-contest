@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync, realpathSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -12,7 +12,7 @@ import {
 } from './mismatch-queue.mjs';
 
 function diagnosticFixture(t) {
-    const root = realpathSync(mkdtempSync(join(tmpdir(), 'queue-diagnostic-scope-')));
+    const root = mkdtempSync(join(tmpdir(), 'queue-diagnostic-scope-'));
     t.after(() => rmSync(root, { recursive: true, force: true }));
     for (const path of ['scripts', '.cache', 'challenges/cases', 'investigations/synthetic/v1'])
         mkdirSync(join(root, path), { recursive: true });
@@ -346,7 +346,7 @@ test('selection refuses a C file that is not ported by design in every queue mod
 });
 
 test('CLI preserves unresolved mismatches in a saved scan and rejects a missing path', () => {
-    const scratch = realpathSync(mkdtempSync(join(tmpdir(), 'mismatch-queue-test-')));
+    const scratch = mkdtempSync(join(tmpdir(), 'mismatch-queue-test-'));
     const script = fileURLToPath(new URL('./mismatch-queue.mjs', import.meta.url));
     try {
         const scanPath = join(scratch, 'development-scan.json');
@@ -367,7 +367,7 @@ test('CLI preserves unresolved mismatches in a saved scan and rejects a missing 
 });
 
 test('synthetic queue keeps exact screen debt and cursor/RNG losses visible', () => {
-    const root = realpathSync(mkdtempSync(join(tmpdir(), 'synthetic-queue-test-')));
+    const root = mkdtempSync(join(tmpdir(), 'synthetic-queue-test-'));
     try {
         mkdirSync(join(root, 'challenges/cases'), { recursive: true });
         const recording = {
@@ -563,7 +563,7 @@ test('combined work mode never enables roadmap fallback', () => {
 });
 
 test('synthetic diagnostics require replay/tool identity and recover source owners', () => {
-    const root = realpathSync(mkdtempSync(join(tmpdir(), 'synthetic-diagnostic-identity-')));
+    const root = mkdtempSync(join(tmpdir(), 'synthetic-diagnostic-identity-'));
     try {
         mkdirSync(join(root, 'challenges/cases'), { recursive: true });
         mkdirSync(join(root, '.cache/synthetic-scans/v1'), { recursive: true });

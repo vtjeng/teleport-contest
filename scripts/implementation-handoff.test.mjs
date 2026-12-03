@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
-import {chmodSync, copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, unlinkSync, writeFileSync, realpathSync} from 'node:fs';
+import {chmodSync, copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, unlinkSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -15,7 +15,7 @@ import {COLUMNS, readRows} from './score-log.mjs';
 import {acceptedMain} from './worker-backlog.mjs';
 
 function fixture(t, {dependent = true} = {}) {
-    const parent = realpathSync(mkdtempSync(join(tmpdir(), 'implementation-group-'))), root = join(parent, 'main');
+    const parent = mkdtempSync(join(tmpdir(), 'implementation-group-')), root = join(parent, 'main');
     t.after(() => rmSync(parent, {recursive: true, force: true}));
     const gitAt = (cwd, ...args) => execFileSync('git', ['-c', 'core.hooksPath=/dev/null', ...args],
         {cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe']}).trim();

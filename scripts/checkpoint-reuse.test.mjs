@@ -1,13 +1,13 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync, realpathSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import test from 'node:test';
 import { BOOKKEEPING_FILES, executionTree } from './checkpoint-reuse.mjs';
 
 test('only the four regular bookkeeping files are excluded from execution inputs', (t) => {
-    const root = realpathSync(mkdtempSync(join(tmpdir(), 'checkpoint-inputs-test-')));
+    const root = mkdtempSync(join(tmpdir(), 'checkpoint-inputs-test-'));
     t.after(() => rmSync(root, { recursive: true, force: true }));
     const git = (...args) => execFileSync('git', ['-c', 'core.hooksPath=/dev/null',
         '-c', 'user.name=Reuse fixture', '-c', 'user.email=reuse@example.invalid',

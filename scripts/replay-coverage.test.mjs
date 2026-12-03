@@ -2,9 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync,
-    rmSync, symlinkSync, writeFileSync,
-    realpathSync,
-} from 'node:fs';
+    rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -97,7 +95,7 @@ test('instrumentation may change elapsed time only', () => {
 });
 
 function fixture(t) {
-    const root = realpathSync(mkdtempSync(join(tmpdir(), 'teleport-replay-coverage-test-')));
+    const root = mkdtempSync(join(tmpdir(), 'teleport-replay-coverage-test-'));
     t.after(() => rmSync(root, { recursive: true, force: true }));
     const repo = join(root, 'repo');
     const artifacts = join(root, 'artifacts');

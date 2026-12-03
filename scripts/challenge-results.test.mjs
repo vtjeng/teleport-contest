@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { copyFileSync, mkdtempSync, mkdirSync, readFileSync, rmSync, symlinkSync, writeFileSync, realpathSync } from 'node:fs';
+import { copyFileSync, mkdtempSync, mkdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
@@ -18,7 +18,7 @@ const FIRST_TIME = '2026-09-01T00:00:00.000Z';
 const NEXT_TIME = '2026-09-02T00:00:00.000Z';
 
 function fixture(t) {
-    const root = realpathSync(mkdtempSync(join(tmpdir(), 'teleport-challenge-test-')));
+    const root = mkdtempSync(join(tmpdir(), 'teleport-challenge-test-'));
     t.after(() => rmSync(root, { recursive: true, force: true }));
     mkdirSync(join(root, 'challenges/cases'), { recursive: true });
     mkdirSync(join(root, 'challenges/evaluations'));

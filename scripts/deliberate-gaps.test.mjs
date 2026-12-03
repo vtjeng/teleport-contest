@@ -5,7 +5,7 @@
 // builds the count statements.
 
 import assert from 'node:assert/strict';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync, realpathSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
@@ -49,7 +49,7 @@ test('the section names every pin file and hand-named list, and states every cou
 // and a non-fixture JSON file are pin files; a fixture, a module that names
 // the helper only in a comment, and a module that does not name it are not.
 test('findPinFiles() finds callers of assertExceptionCount() and non-fixture JSON', () => {
-    const dir = realpathSync(mkdtempSync(join(tmpdir(), 'deliberate-gaps-')));
+    const dir = mkdtempSync(join(tmpdir(), 'deliberate-gaps-'));
     try {
         writeFileSync(join(dir, 'a.test.mjs'), 'assertExceptionCount(1, 1, {});\n');
         writeFileSync(join(dir, 'b.test.mjs'), '// calls assertExceptionCount(1, 1)\n');

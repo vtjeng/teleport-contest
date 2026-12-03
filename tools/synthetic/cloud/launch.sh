@@ -41,12 +41,9 @@ if ! gcloud storage ls "$P/bundle.tar.gz" > /dev/null 2>&1; then
   gcloud storage cp "$T/bundle.tar.gz" "$P/bundle.tar.gz"
   rm -rf "$T"
 fi
-# Spot rates for every candidate zone in one catalog read: "<rate> <zone>" lines
-# (tools/cloud/spot-rate.py). A zone it cannot price sorts last and logs "unknown".
-ZONE_LIST=${ZONES:-us-central1-a us-central1-b us-central1-c us-central1-f us-east1-b us-east1-c us-east1-d us-east4-a us-east4-b us-east4-c us-west1-a us-west1-b us-west1-c}
-rates=$(python3 "$REPO/tools/cloud/spot-rate.py" "$MACHINE" $ZONE_LIST 2>/dev/null || true)
-rate_of() { awk -v z="$1" '$2 == z { print $1 }' <<< "$rates"; }
-ordered=$(for z in $ZONE_LIST; do r=$(rate_of "$z"); echo "${r:-9999} $z"; done | sort -k1,1g | awk '{print $2}')
+RATE_HELPER=$HOME/development/vtjeng/pluribus-impl-5/scripts/cloud/place.py
+ordered=$(for z in ${ZONES:-us-central1-a us-central1-b us-central1-c us-central1-f us-east1-b us-east1-c us-east1-d us-east4-a us-east4-b us-east4-c us-west1-a us-west1-b us-west1-c}; do
+  r=$(python3 "$RATE_HELPER" --rate "$MACHINE" "$z" 2>/dev/null || true); echo "${r:-9999} $z"; done | sort -k1,1g | awk '{print $2}')
 vcpus=$(echo "$MACHINE" | grep -o "[0-9]*$")
 loads=0; nloads=0; peak=0; rate=""; start=""; start_pt=""; ZONE=""; TRYING=""
 cleanup() {
@@ -55,7 +52,7 @@ cleanup() {
   [ -n "$zone" ] || return 0
   gcloud compute instances delete "$NAME" --zone="$zone" --quiet > /dev/null 2>&1 || true
   [ -n "$ZONE" ] || return 0
-  [ -n "$rate" ] || rate=$(rate_of "$zone")
+  [ -n "$rate" ] || rate=$(python3 "$RATE_HELPER" --rate "$MACHINE" "$zone" 2>/dev/null || true)
   hours=$(awk -v s="$start" -v e="$(date +%s)" 'BEGIN{printf "%.3f", (e-s)/3600}')
   cost=$(awk -v h="$hours" -v r="${rate:-}" 'BEGIN{ if (r=="") print "unknown"; else printf "%.3f", h*r }')
   use=$(awk -v t="$loads" -v n="$nloads" -v v="$vcpus" -v p="$peak" 'BEGIN{ if (n==0) print "not sampled"; else printf "load %.1f of %d mean, peak %.1f GB", t/n, v, p/1024 }')
@@ -88,7 +85,7 @@ sleep 300 & wait $!
 done
 TRYING=""
 [ -n "$ZONE" ] || { echo "no zone had capacity"; exit 1; }
-rate=$(rate_of "$ZONE")
+rate=$(python3 "$RATE_HELPER" --rate "$MACHINE" "$ZONE" 2>/dev/null || true)
 echo "VM $NAME in $ZONE (spot rate ${rate:-unknown} \$/h)"
 while ! gcloud storage ls "$P/DONE" > /dev/null 2>&1; do
   sleep 120 & wait $!

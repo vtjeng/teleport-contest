@@ -15,18 +15,12 @@ import {
     regex_init,
     regex_match,
 } from '../js/posixregex.js';
-import { recorderHost } from '../js/recorder_host.js';
 import {
     loadStartupAutopickupExceptionRecipe,
     STARTUP_AUTOPICKUP_EXCEPTION_CASES,
     verifyStartupAutopickupExceptionSegment,
 } from './run-startup-autopickup-exception.mjs';
 import { withSerializedGrids } from './terminal-grid-capture.mjs';
-
-// These cases pin Apple Libc's regex answers, so they select the macOS arm
-// of js/recorder_host.js's regex field themselves rather than rely on its
-// default. Callers read the field when they run.
-recorderHost.regex = 'macos';
 
 const AUTOPICKUP_EXCEPTIONS = allopt.find(
     ({ name }) => name === 'autopickup exceptions',

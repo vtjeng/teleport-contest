@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {execFileSync, spawn} from 'node:child_process';
 import {createHash} from 'node:crypto';
-import {mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync, realpathSync} from 'node:fs';
+import {mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -13,7 +13,7 @@ import {COLUMNS} from './score-log.mjs';
 const ARTIFACT = 'challenges/cases/v2/evidence.txt';
 
 function fixture(t) {
-    const root = realpathSync(mkdtempSync(join(tmpdir(), 'shared-queue-cli-')));
+    const root = mkdtempSync(join(tmpdir(), 'shared-queue-cli-'));
     t.after(() => rmSync(root, {recursive: true, force: true}));
     const git = (cwd, ...args) => execFileSync('git', ['-C', cwd, '-c', 'core.hooksPath=/dev/null',
         '-c', 'user.name=Queue fixture', '-c', 'user.email=fixture@example.invalid',

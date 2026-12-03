@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdtempSync, rmSync, writeFileSync, realpathSync } from 'node:fs';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
@@ -97,7 +97,7 @@ test('figures compare screens and PRNG calls, and every existing recording needs
 });
 
 test('the baseline file round-trips with sorted names and needs every section', (t) => {
-    const dir = realpathSync(mkdtempSync(join(tmpdir(), 'score-baseline-')));
+    const dir = mkdtempSync(join(tmpdir(), 'score-baseline-'));
     t.after(() => rmSync(dir, { recursive: true, force: true }));
     const path = join(dir, 'score-baseline.json');
     writeBaseline({ example: { adapter: 'missing', segments: 0, passed: false },

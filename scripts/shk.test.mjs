@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdtempSync, readFileSync, writeFileSync, realpathSync } from 'node:fs';
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
@@ -1633,7 +1633,7 @@ test('shkcatch waits for mnearto before source speech and catch effects', () => 
 
 test('pay_for_damage outside first-slot buffer relocates keeper to its owned door', async () => {
     const runRoot = process.env.PAY_DAMAGE_RUN_ROOT || tmpdir();
-    const runDir = realpathSync(mkdtempSync(join(runRoot, 'attempt-')));
+    const runDir = mkdtempSync(join(runRoot, 'attempt-'));
     const input = {
         seed: 2026101801,
         datetime: '20261018120000',
@@ -1836,7 +1836,7 @@ test('pay_for_damage outside first-slot buffer relocates keeper to its owned doo
 });
 
 test('pay_for_damage default near-door getcad completes the source pursuit', async () => {
-    const runDir = realpathSync(mkdtempSync(join(process.cwd(), '.cache', 'getcad-default-')));
+    const runDir = mkdtempSync(join(process.cwd(), '.cache', 'getcad-default-'));
     const input = {
         seed: 2026101801,
         datetime: '20261018120000',

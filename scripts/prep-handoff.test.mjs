@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
-import {existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync, realpathSync} from 'node:fs';
+import {existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -12,7 +12,7 @@ import {digest} from './challenge-results.mjs';
 import {COLUMNS} from './score-log.mjs';
 
 function fixture(t) {
-    const root = realpathSync(mkdtempSync(join(tmpdir(), 'prep-group-')));
+    const root = mkdtempSync(join(tmpdir(), 'prep-group-'));
     t.after(() => rmSync(root, {recursive: true, force: true}));
     const git = (...args) => execFileSync('git', ['-c', 'core.hooksPath=/dev/null', ...args],
         {cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe']}).trim();

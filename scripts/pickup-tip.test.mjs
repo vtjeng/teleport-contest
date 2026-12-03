@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { createHash, randomUUID } from 'node:crypto';
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync, realpathSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import test from 'node:test';
@@ -297,8 +297,8 @@ test('public dotip transfers a contained glob through the runtime container writ
     const evidenceRoot = resolve('.cache/glob-public-tip-runtime-source-parity-20261019');
     mkdirSync(evidenceRoot, { recursive: true });
     const testRunId = randomUUID();
-    const evidenceDir = realpathSync(mkdtempSync(join(evidenceRoot, `${testRunId}-`)));
-    const tempParent = realpathSync(mkdtempSync(join(tmpdir(), 'tip-sack-runtime-')));
+    const evidenceDir = mkdtempSync(join(evidenceRoot, `${testRunId}-`));
+    const tempParent = mkdtempSync(join(tmpdir(), 'tip-sack-runtime-'));
     const childOutput = join(tempParent, 'run'); // deliberately absent: fixture mkdirSync uses recursive:false
     const child = spawnSync(process.execPath, [fixture], {
         cwd: process.cwd(),

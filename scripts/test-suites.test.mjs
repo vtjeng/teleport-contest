@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { mkdtempSync, mkdirSync, rmSync, writeFileSync, realpathSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -98,7 +98,7 @@ test('the stray-test scan reports test files outside the discovered roots',
     () => {
         // A tree with one discovered root, one stray directory, one skipped
         // directory, and one dot-directory: only the stray file is reported.
-        const root = realpathSync(mkdtempSync(join(tmpdir(), 'stray-tests-')));
+        const root = mkdtempSync(join(tmpdir(), 'stray-tests-'));
         try {
             for (const dir of ['scripts', 'test', 'node_modules/dep', '.git']) {
                 mkdirSync(join(root, dir), { recursive: true });

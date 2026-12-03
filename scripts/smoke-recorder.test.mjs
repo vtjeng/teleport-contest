@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync, realpathSync } from 'node:fs';
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 
 function fixture(t, output) {
-    const root = realpathSync(mkdtempSync(join(tmpdir(), 'smoke-recorder-test-')));
+    const root = mkdtempSync(join(tmpdir(), 'smoke-recorder-test-'));
     t.after(() => rmSync(root, { recursive: true, force: true }));
     copyFileSync(new URL('./smoke-recorder.mjs', import.meta.url), join(root, 'smoke.mjs'));
     const install = join(root, 'install');

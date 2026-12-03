@@ -7,7 +7,6 @@ import {
     readFileSync,
     rmSync,
     writeFileSync,
-    realpathSync,
 } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -47,7 +46,7 @@ function commit(repositoryRoot, message) {
 }
 
 function makeFixture(t) {
-    const fixtureRoot = realpathSync(mkdtempSync(join(tmpdir(), 'audit-worktree-test-')));
+    const fixtureRoot = mkdtempSync(join(tmpdir(), 'audit-worktree-test-'));
     t.after(() => rmSync(fixtureRoot, { recursive: true, force: true }));
     const repositoryRoot = join(fixtureRoot, 'repository');
     const temporaryRoot = join(fixtureRoot, 'temporary');

@@ -1,1 +1,0 @@
-host: ldd (Ubuntu GLIBC 2.39-0ubuntu8.12) 2.39; Linux 6.18.58.1-microsoft-standard-WSL2 x86_64; run locally 2026-11-29 at dd4ea2a322 with node experiments/host-parity/regex-oracle/run-oracle.mjs

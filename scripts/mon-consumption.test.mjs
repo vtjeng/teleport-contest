@@ -7,7 +7,6 @@ import {
     readFileSync,
     readdirSync,
     writeFileSync,
-    realpathSync,
 } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
@@ -325,7 +324,7 @@ test('meatbox and meatobj await the real monster-inventory glob merge', () => {
     const requestedCapture = process.env.MON_CONSUMPTION_CAPTURE_DIR;
     const captureDir = requestedCapture
         ? resolve(requestedCapture)
-        : realpathSync(mkdtempSync(join(tmpdir(), 'mon-consumption-glob-')));
+        : mkdtempSync(join(tmpdir(), 'mon-consumption-glob-'));
     if (requestedCapture) {
         assert.equal(existsSync(captureDir), false, 'capture directory must be unique and absent');
         mkdirSync(captureDir, { recursive: false });

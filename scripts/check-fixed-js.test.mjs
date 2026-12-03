@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { cpSync, mkdtempSync, rmSync, writeFileSync, realpathSync } from 'node:fs';
+import { cpSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
@@ -11,7 +11,7 @@ test('the committed fixed js files equal their pinned digests', () => {
 });
 
 test('a copied frozen/ file over js/ is reported', (t) => {
-    const root = realpathSync(mkdtempSync(join(tmpdir(), 'fixed-js-')));
+    const root = mkdtempSync(join(tmpdir(), 'fixed-js-'));
     t.after(() => rmSync(root, { recursive: true, force: true }));
     for (const path of Object.keys(PINNED))
         cpSync(new URL(`../${path}`, import.meta.url), join(root, path), { recursive: true });

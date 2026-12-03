@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { appendFileSync, mkdtempSync, readFileSync, writeFileSync, realpathSync } from 'node:fs';
+import { appendFileSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
@@ -15,7 +15,7 @@ import {
     standing,
 } from './score-log.mjs';
 
-const dir = realpathSync(mkdtempSync(join(tmpdir(), 'score-log-')));
+const dir = mkdtempSync(join(tmpdir(), 'score-log-'));
 
 // Three rows in the current SCORE.tsv shape. The
 // first goal row carries holdout figures because its own event ran an

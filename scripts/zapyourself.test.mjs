@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync, realpathSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import test from 'node:test';
 import { tmpdir } from 'node:os';
@@ -366,7 +366,7 @@ test('Stone to Flesh animates a statue through the canonical runtime owner', asy
 });
 
 test('stone-to-flesh charges a successful floor figurine before deletion', async () => {
-    const projectionDir = realpathSync(mkdtempSync(join(tmpdir(), 'stone-flesh-floor-figurine-billing-')));
+    const projectionDir = mkdtempSync(join(tmpdir(), 'stone-flesh-floor-figurine-billing-'));
     process.stderr.write(`figurine billing projection directory: ${projectionDir}\n`);
     const fixedInput = {
         seed: 2026101801,
@@ -685,7 +685,7 @@ test('animate_statue awaits runtime pickup for each contained glob before deleti
     const runRoot = join(testDir,
         '../.cache/fix-glob-animate-statue-contents-runtime-source-parity-20261019/runs');
     mkdirSync(runRoot, { recursive: true });
-    const runDir = realpathSync(mkdtempSync(join(runRoot, 'attempt-')));
+    const runDir = mkdtempSync(join(runRoot, 'attempt-'));
     const outputDir = join(runDir, 'target-output');
     assert.equal(existsSync(outputDir), false,
         'the fixture owns creation of its absent final capture directory');

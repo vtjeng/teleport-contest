@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdirSync, mkdtempSync, readFileSync, writeFileSync, realpathSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -3753,7 +3753,7 @@ test('regular pickup merges a canonical glob pair through its live default owner
     const runRoot = join(repoRoot,
         '.cache/glob-regular-pickup-main-reviewed-qualification-20261018/test-runs');
     mkdirSync(runRoot, { recursive: true });
-    const captureDir = realpathSync(mkdtempSync(join(runRoot, 'primary-')));
+    const captureDir = mkdtempSync(join(runRoot, 'primary-'));
     const child = spawnSync(process.execPath,
         ['--enable-source-maps', fixturePath], {
             cwd: repoRoot,

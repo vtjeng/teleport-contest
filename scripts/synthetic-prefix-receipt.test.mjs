@@ -1,13 +1,13 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync, realpathSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 import { verifyWithPrefixReceipt } from './synthetic-prefix-receipt.mjs';
 
 test('prefix receipts reuse only successful unchanged inputs and the exact boundary', async t => {
-    const root = realpathSync(mkdtempSync(join(tmpdir(), 'prefix-receipt-')));
+    const root = mkdtempSync(join(tmpdir(), 'prefix-receipt-'));
     t.after(() => rmSync(root, { recursive: true, force: true }));
     const git = (...args) => execFileSync('git', ['-C', root, '-c', 'core.hooksPath=/dev/null',
         '-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid',

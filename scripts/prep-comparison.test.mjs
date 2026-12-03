@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {execFileSync, spawnSync} from 'node:child_process';
-import {cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync, realpathSync} from 'node:fs';
+import {cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -9,7 +9,7 @@ import {verifyComparisonWorkspace} from './prep-comparison.mjs';
 import {digest} from './challenge-results.mjs';
 
 function fixture(t) {
-    const root = realpathSync(mkdtempSync(join(tmpdir(), 'prep-comparison-')));
+    const root = mkdtempSync(join(tmpdir(), 'prep-comparison-'));
     t.after(() => rmSync(root, {recursive: true, force: true}));
     const git = (...args) => execFileSync('git', ['-c', 'core.hooksPath=/dev/null', ...args], {cwd: root, encoding: 'utf8'}).trim();
     git('init', '-qb', 'main'); git('config', 'user.name', 'Comparison fixture');

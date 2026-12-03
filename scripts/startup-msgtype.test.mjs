@@ -40,7 +40,6 @@ import {
     ttyUrgentPline,
     UnsupportedCustomPlineFlagsError,
 } from '../js/tty_message.js';
-import { recorderHost } from '../js/recorder_host.js';
 import { NO_COLOR } from '../js/terminal.js';
 import { encglyph } from '../js/windows.js';
 import {
@@ -49,11 +48,6 @@ import {
 } from './run-startup-msgtype.mjs';
 import { setWinStop, winStop } from './test-fixtures/win-stop.mjs';
 import { windowsUp } from './test-fixtures/windows-up.mjs';
-
-// These cases pin Apple Libc's regex answers, so they select the macOS arm
-// of js/recorder_host.js's regex field themselves rather than rely on its
-// default. Callers read the field when they run.
-recorderHost.regex = 'macos';
 
 const MESSAGE_TYPES = allopt.find(({ name }) => name === 'message types');
 
