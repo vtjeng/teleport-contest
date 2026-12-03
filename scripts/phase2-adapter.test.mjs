@@ -7,7 +7,6 @@ import test from 'node:test';
 
 import { createSession } from '../phase2-adapter.mjs';
 import { game } from '../js/gstate.js';
-import { getRngLog } from '../js/rng.js';
 
 // A wizard-mode Valkyrie with every character choice set, so the game starts
 // with no selection prompts: the first observation is the opening story's
@@ -82,25 +81,4 @@ test('only the first key of a new command is a command boundary', async () => {
     await numberPad.session.close();
     assert.deepEqual(numberPad.observations.map((o) => o.phase),
         ['prompt', 'command', 'prompt', 'prompt', 'command']);
-});
-
-test('the PRNG log holds only the calls no observation has reported yet', async () => {
-    // phase2/UNDO.md, "The 10 performance points", bounds a workload's
-    // resident-memory growth, and a workload plays the same moves forward
-    // many times. The log of js/rng.js would otherwise grow with every call
-    // for as long as the session lasts, so each observation takes its calls
-    // out. `s` searches for one turn, which draws random numbers (monster
-    // movement, the search itself); the ^Z after it (js/undo.js) takes the
-    // search back.
-    const { session, observations } = await play([' ', 's']);
-    assert.equal(observations.at(-1).phase, 'command');
-    assert.ok(observations.at(-1).rng.length > 0, 'the search drew random numbers');
-    assert.equal(getRngLog().length, 0);
-    const undone = await session.step('\x1a');
-    assert.deepEqual(undone.rng, []);
-    assert.equal(getRngLog().length, 0);
-    // The same search again reports the same calls as the first time.
-    assert.deepEqual((await session.step('s')).rng, observations.at(-1).rng);
-    assert.equal(getRngLog().length, 0);
-    await session.close();
 });

@@ -252,6 +252,8 @@ class Phase2Session {
     #boundary = null;
     // Animation frames drawn since the last observation.
     #frames = [];
+    // How much of js/rng.js's log earlier observations reported.
+    #rngReported = 0;
     // The caller waiting for the next observation.
     #resolve = null;
     // moveloop_core() passes since the last key, for the runaway guard.
@@ -288,7 +290,6 @@ class Phase2Session {
         this.#display.onEmptyQueue = () => {
             if (this.#importing) throw new Error('the Livesnap import waited for a key');
             if (this.#boundary?.phase === 'command') this.#history.reached();
-            else this.#history.waiting(game);
             this.#settle();
             return null;
         };
@@ -395,7 +396,7 @@ class Phase2Session {
             this.#settle();
             return;
         }
-        getRngLog().length = 0;
+        this.#rngReported = getRngLog().length;
         this.#frames = [];
         this.#passes = 0;
         this.#drive(true);
@@ -430,11 +431,9 @@ class Phase2Session {
         const resolve = this.#resolve;
         if (!resolve) return;
         this.#resolve = null;
-        // The calls are taken out of js/rng.js's log, which then holds only
-        // those no observation has reported: a session's memory must not
-        // grow with the moves it plays (phase2/UNDO.md, "The 10 performance
-        // points": resident memory growth).
-        const rng = getRngLog().splice(0).filter((e) => RNG_CALL.test(e));
+        const log = getRngLog();
+        const rng = log.slice(this.#rngReported).filter((e) => RNG_CALL.test(e));
+        this.#rngReported = log.length;
         const animationFrames = this.#frames;
         this.#frames = [];
         // A game that ended in startup before any boundary shows a blank
@@ -530,7 +529,7 @@ class Phase2Session {
         } finally {
             this.#importing = false;
         }
-        getRngLog().length = 0;
+        this.#rngReported = getRngLog().length;
         this.#frames = [];
         const first = this.#next();
         this.#drive(true);

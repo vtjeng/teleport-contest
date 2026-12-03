@@ -39,9 +39,6 @@
 //   game reads the key (UndoHistory.beforeKey()).
 // - With the undo option off, bare #undo and #redo do nothing but restore
 //   the screen from before '#'; ^Z goes to the game.
-// - A counted ^Z's digits reach the game, which echoes them ("Count: 87").
-//   What they changed is found while the game waits for the next key
-//   (UndoHistory.waiting()), so the ^Z itself writes back just that.
 // - Storage writes (save files in context.storage) are journalled and
 //   reversed by a travel; game.extensions (module state) is restored with
 //   the game; game.extensionRuntime is left out, and the reflection
@@ -229,13 +226,9 @@ function makeRecord(obj, kind) {
     }
 }
 
-// Different values by SameValue: NaN equals itself, and -0 differs from 0.
-// The port's integer arithmetic yields -0 where C has 0 (-0 * n, a sign
-// taken of 0), and a restore must put back the zero the point held, since
-// 1 / x and Object.is tell them apart (phase2/README.md, "Undo rolls the
-// whole game back": the same screens, PRNG calls and state).
+// Different values, counting NaN equal to itself.
 function differ(a, b) {
-    return !Object.is(a, b);
+    return a !== b && (a === a || b === b);
 }
 
 // True when `obj` still holds what `rec` recorded.
@@ -746,38 +739,18 @@ export class Snapshots {
     // the graph as the point recorded it, following each record's children
     // rather than the live ones, so that an object a key let go of is put
     // back too. Parked levels are skipped: no key short of a whole move
-    // changes them. `differing`, when given, is what differing() found with
-    // the game as it still is: only those objects are written back.
-    revert(differing = null) {
+    // changes them.
+    revert() {
         const id = this.current;
-        const put = (h, rec) => {
-            writeRecord(h.obj, rec);
-            invalidate(h);
-        };
-        if (differing) {
-            for (const h of differing) put(h, h.at(id));
-            return;
-        }
         this.walk((h) => {
             if (h.frozen) return h.frozen.kids;
             const rec = h.at(id);
-            if (!matches(h.obj, rec)) put(h, rec);
+            if (!matches(h.obj, rec)) {
+                writeRecord(h.obj, rec);
+                invalidate(h);
+            }
             return rec.kids;
         }, null, this.serial, this.serial);
-    }
-
-    // The holders that revert() would write, found by the same walk
-    // without writing: the objects that no longer match the current point.
-    differing() {
-        const id = this.current;
-        const found = [];
-        this.walk((h) => {
-            if (h.frozen) return h.frozen.kids;
-            const rec = h.at(id);
-            if (!matches(h.obj, rec)) found.push(h);
-            return rec.kids;
-        }, null, this.serial, this.serial);
-        return found;
     }
 
     // Make the game match point `target`, from the current point: write
@@ -906,15 +879,6 @@ export class UndoHistory {
     #storage = null;
     #writes = new Map();
     #pending = [];
-    // What the next travel's revert() must write: the objects that differ
-    // from the current point, as Snapshots.differing() found them once the
-    // game had read the last key that reached it, or null when not known.
-    // A counted undo's digits are keys the game reads and echoes ("Count:
-    // 87"); finding what they changed while the game waits for the next
-    // key leaves the ^Z itself only those objects to write back, rather
-    // than a walk of the whole game. Any key that reaches the game, a
-    // capture and a travel make it stale.
-    #differing = null;
 
     // `limit` is config.historyLimit, the moves kept behind the current
     // point (phase2/README.md: 1 to 250, default 100).
@@ -933,7 +897,6 @@ export class UndoHistory {
     // and "Retention" (prune() keeps config.historyLimit moves).
     reached() {
         this.#prefix = '';
-        this.#differing = null;
         if (this.#traveling) {
             this.#traveling = false;
             return;
@@ -1008,7 +971,6 @@ export class UndoHistory {
             const request = undoRequest(this.#prefix);
             if (request) return request;
         }
-        this.#differing = null;
         if (this.#prefix === '' && this.#canRedo) state.u.uconduct.reserved1++;
         this.#prefix = extendCount(this.#prefix, code, iflags.num_pad);
         return null;
@@ -1035,20 +997,6 @@ export class UndoHistory {
         return to < s.firstId ? s.firstId : to > s.lastId ? s.lastId : to;
     }
 
-    // The game waits for a key away from a command boundary. While the keys
-    // typed since the boundary can still be an undo count, find what they
-    // changed (#differing), for the travel an undo key would make.
-    waiting(state) {
-        this.#differing = null;
-        const s = this.#snapshots;
-        if (!this.#prefix || !state.iflags.undo || this.error || s.current < s.firstId) return;
-        try {
-            this.#differing = s.differing();
-        } catch (error) {
-            this.error = error;
-        }
-    }
-
     // Put the game back at point `id`: first take back whatever happened
     // since the current point was reached, then write the differences. The
     // host then restarts the command chain, and the boundary that chain
@@ -1056,8 +1004,7 @@ export class UndoHistory {
     travel(id) {
         this.#traveling = true;
         const from = this.#snapshots.current;
-        this.#snapshots.revert(this.#differing);
-        this.#differing = null;
+        this.#snapshots.revert();
         this.#snapshots.restore(id);
         if (this.#storage) this.#travelStorage(from, id);
         // A restore rebuilds the reflection overlays from the module state
