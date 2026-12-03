@@ -2225,6 +2225,10 @@
       "screens": 4,
       "rng": 2713
     },
+    "cmd.c/extmenu-lists-configured-autocompletions.session.json": {
+      "screens": 14,
+      "rng": 2570
+    },
     "cmd.c/fight-prefix-refusal-enters-history.session.json": {
       "screens": 5,
       "rng": 2797
@@ -20008,6 +20012,10 @@
     "wintty.c/rgb-customcolor-map-glyph-default-foreground.session.json": {
       "screens": 3,
       "rng": 2608
+    },
+    "wintty.c/shrink-dlvl-restores-dlvl-label-in-tutorial.session.json": {
+      "screens": 24,
+      "rng": 3170
     },
     "wintty.c/startup-name-filter.session.json": {
       "screens": 10,
