@@ -381,7 +381,7 @@ async function make_artifact(state, obj, id) {
     return true;
 }
 
-export function MonsterView(mon, state = game) {
+function MonsterView(mon, state = game) {
     const data = mon.data ?? state.mons[mon.mnum];
     // pmnames[MALE] (index 0) for a gendered species, else the neutral
     // name (index 2).
@@ -533,7 +533,7 @@ function set_description(state, x, y, text, glyph, color, replace) {
     level.mapDescriptions[key] = entry;
 }
 
-export function map_description_at(x, y, state = game) {
+function map_description_at(x, y, state = game) {
     return state.level?.mapDescriptions?.[`${x},${y}`] ?? null;
 }
 
@@ -795,9 +795,8 @@ function reflected_glyph(state, sx, sy) {
     return null;
 }
 
-export function reflected_presentation(x, y, presentation, state = game) {
-    const source = extension_runtime(state)?.reflections?.get(`${x},${y}`);
-    if (!source) return presentation;
+function reflected_presentation(x, y, presentation, state) {
+    const source = extension_runtime(state).reflections.get(`${x},${y}`);
     return reflected_glyph(state, ...source) ?? presentation;
 }
 
@@ -1529,7 +1528,7 @@ function ranged_int(module, spec, field, low, high) {
 const PLAIN_NAME = /^[\x20-\x7e]{1,40}$/;
 const default_name = (id) => id.slice(id.indexOf(':') + 1).replaceAll('_', ' ');
 
-function build_object_type(state, module, namespace, spec) {
+function build_object_type(state, module, spec) {
     const refuse = (rule) => { throw new ExtensionModuleError(module.id, `${spec.id}: ${rule}`); };
     const like = native_object_index(state, spec.like);
     if (like < 0) refuse(`like ${JSON.stringify(spec.like)} is no NetHack object type`);
@@ -1657,7 +1656,7 @@ function build_monster_type(state, module, spec) {
 // each module's objects, then its monsters, then its artifacts. A type
 // with one id and identical text in several modules is one type; the same
 // id with other text refuses the later module.
-export function register_extension_content(state = game, installed = []) {
+export function register_extension_content(state, installed) {
     const runtime = extension_runtime(state);
     const types = runtime.types = { objects: new Map(), monsters: new Map(),
         artifacts: new Map(), specs: new Map() };
@@ -1680,7 +1679,7 @@ export function register_extension_content(state = game, installed = []) {
             types[kind].set(spec.id, build());
         };
         for (const spec of content.objects ?? [])
-            declare('objects', spec, () => build_object_type(state, module, namespace, spec));
+            declare('objects', spec, () => build_object_type(state, module, spec));
         for (const spec of content.monsters ?? [])
             declare('monsters', spec, () => build_monster_type(state, module, spec));
         for (const spec of content.artifacts ?? []) {
@@ -1702,10 +1701,10 @@ export function register_extension_content(state = game, installed = []) {
 
 // The index of a module object or monster type by its content id, or
 // undefined.
-export function extension_object_type(state, id) {
+function extension_object_type(state, id) {
     return extension_runtime(state)?.types?.objects.get(id);
 }
 
-export function extension_monster_type(state, id) {
+function extension_monster_type(state, id) {
     return extension_runtime(state)?.types?.monsters.get(id);
 }

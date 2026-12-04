@@ -3996,23 +3996,11 @@
       "c": null,
       "reason": "phase2/extensions/API.md, \"On import\": a saved schema_version that differs from the installed module's version refuses the restore."
     },
-    "js/undo.js | capture | 'Snapshots.capture() with points ahead of the current one'": {
-      "count": 1,
-      "class": "invariant",
-      "c": null,
-      "reason": "An undo-history invariant with no C counterpart: only the tip of the history is extended, and a move after an undo truncates first."
-    },
     "js/undo.js | kindOf | `undo cannot capture a ${obj.constructor?.name}`": {
       "count": 1,
       "class": "invariant",
       "c": null,
       "reason": "Undo snapshots only values it can copy; a Promise, weak collection or generator reachable from game is a port defect, not a game state."
-    },
-    "js/undo.js | restore | `no point ${target}`": {
-      "count": 1,
-      "class": "invariant",
-      "c": null,
-      "reason": "An undo-history invariant with no C counterpart: target() picks only kept points."
     },
     "js/livesnap_import.js | import_livesnap | 'the record\\'s module identities differ from the configured ": {
       "count": 1,

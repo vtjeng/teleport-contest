@@ -27,7 +27,6 @@ import { fileURLToPath } from 'node:url';
 
 import { COLNO, ROWNO, SELL_NORMAL, WIN_ERR } from '../js/const.js';
 import {
-    INSTANCE_GLOBALS,
     initial_instance_globals,
     initial_state_held_globals,
 } from '../js/decl.js';
@@ -55,7 +54,11 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const JS_DIR = join(ROOT, 'js');
 const GROUPS = GROUP_LETTERS.map((letter) => `g${letter}`);
 
-// Every use js/ makes of a group, with the member's row from
+// Each group's members in declaration order, as collectGroups() reads them
+// from decl.h and decl.c: { name, ctype, kind, initializer, value, held }.
+const INSTANCE_GLOBALS = collectGroups(...readSources());
+
+// Every use js/ makes of a group, with the member's record from
 // INSTANCE_GLOBALS (or undefined for a name decl.h does not declare).
 // js/decl.js itself is the generated table, not a use.
 let cachedUses = null;
@@ -64,9 +67,9 @@ function groupUses() {
     const files = jsFiles(JS_DIR).filter(([name]) => name !== 'decl.js');
     cachedUses = GROUPS.flatMap((group) => scanFiles(files, group).map((use) => {
         const member = use.path.split('.')[0];
-        const row = INSTANCE_GLOBALS[group].find(([name]) => name === member);
+        const row = INSTANCE_GLOBALS[group].find(({ name }) => name === member);
         return {
-            ...use, group, member, held: row?.[3], declared: Boolean(row),
+            ...use, group, member, held: row?.held, declared: Boolean(row),
             beyond: use.path.includes('.'),
         };
     }));
@@ -74,7 +77,7 @@ function groupUses() {
 }
 
 const generatedNames = (group) => INSTANCE_GLOBALS[group]
-    .filter(([, , , held]) => held === 'group').map(([name]) => name);
+    .filter(({ held }) => held === 'group').map(({ name }) => name);
 
 test('js/decl.js is what decl.h and decl.c generate', () => {
     assert.equal(readFileSync(join(JS_DIR, 'decl.js'), 'utf8'),

@@ -85,7 +85,7 @@ function byteSet(test, negate = false) {
 // build_charclass(): REG_ECTYPE for a name that is not a C class.
 function charClass(name) {
     if (!Object.hasOwn(CLASSES, name)) fail(4);
-    return (b) => b < 128 && CLASSES[name].test(String.fromCharCode(b));
+    return (b) => CLASSES[name].test(String.fromCharCode(b));
 }
 
 // The parse tree: null matches the empty string; otherwise an array whose
@@ -266,7 +266,7 @@ function parser(pattern) {
             name += ch;
         }
         pos++;
-        return { kind: delim, name: name.split('\0')[0] };
+        return { kind: delim, name };
     }
 
     // parse_bracket_element(): a '-' that does not start a range must come

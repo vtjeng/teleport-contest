@@ -281,6 +281,7 @@ import {
     unmap_invisible,
     unmap_object,
     zapdir_to_glyph,
+    glyph_buffer_at,
 } from './display.js';
 import {
     christen_monst, free_oname, hliquid, a_monnam, noit_Monnam, Monnam, mon_nam, mon_pmname, noit_mon_nam, YMonnam, rndmonnam, } from './do_name.js';
@@ -782,7 +783,7 @@ import { waterbody_name } from './pager.js';
 import { fix_wall_spines } from './mklev.js';
 import { boxlock, doorlock, picking_at, reset_pick } from './lock.js';
 import { breaks, breakobj, hero_breaks, mhurtle } from './dothrow.js';
-import { canseemon, canspotmon, glyph_buffer_at } from './display.js';
+import { canseemon, canspotmon } from './display.js';
 import { setuwep } from './wield.js';
 import { door_line, magic_kind, monster_attack_allowed, ray_kind } from './extension_api.js';
 import {

@@ -34,13 +34,16 @@ import {
     RUN_LEAP,
     VANQ_MLVL_MNDX,
 } from '../js/const.js';
-import { FLAG_STRUCTS, zero_flag } from '../js/flag.js';
+import { zero_flag } from '../js/flag.js';
 import { game, resetGame } from '../js/gstate.js';
 import { runSegmentStrict } from '../js/jsmain.js';
 import { GEM_CLASS } from '../js/objects.js';
 import { allopt } from '../js/optlist_data.js';
 import { parseNethackrc } from '../js/options.js';
+import { structTable } from './generate-zero-structs.mjs';
 import { jsFiles, resolvePath, scanFiles, scanSource } from './state-field-uses.mjs';
+
+const FLAG_STRUCTS = structTable('flag');
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const JS_DIR = join(ROOT, 'js');

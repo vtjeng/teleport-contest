@@ -397,10 +397,11 @@ export function scanFiles(files, holder = 'context') {
     return files.flatMap(([name, source]) => scanSource(name, source, holder));
 }
 
-// Resolve a use's path against a generated struct table such as
-// js/context.js CONTEXT_STRUCTS. Returns the C field the path names
-// (`digging.pos.x`), its C type, and whether the path continues past a
-// pointer or array (`victual.piece.otyp` names victual.piece).
+// Resolve a use's path against a struct table such as
+// scripts/generate-zero-structs.mjs structTable('context_info') returns.
+// Returns the C field the path names (`digging.pos.x`), its C type, and
+// whether the path continues past a pointer or array (`victual.piece.otyp`
+// names victual.piece).
 export function resolvePath(path, structs, root) {
     const parts = path ? path.split('.') : [];
     let struct = root;

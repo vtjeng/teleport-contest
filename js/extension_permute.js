@@ -10,7 +10,6 @@
 // the moving rectangles show; it draws no random number and spends no
 // turn. The Mirror Box's six-slot groove is a row of such rectangles.
 
-import { game } from './gstate.js';
 import {
     COLNO, MELT_ICE_AWAY, ROLLING_BOULDER_TRAP, ROWNO, STONE, TIMER_LEVEL,
 } from './const.js';
@@ -269,7 +268,7 @@ function commit(state, moves) {
 
 // API.md, `permuteRectangles`: { ok: true }, or { ok: false, reason }
 // without change when the permutation would split a structure.
-export async function permute_rectangles(state = game, rectangles, order, options = {}) {
+export async function permute_rectangles(state, rectangles, order, options = {}) {
     const animation = check_arguments(rectangles, order, options);
     const moves = rectangles.map((from, i) => {
         const to = rectangles[order[i] - 1];

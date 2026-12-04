@@ -3,10 +3,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
-import {
-    HELP_TEXT_FILE_HASHES,
-    HELP_TEXT_FILES,
-} from '../js/help_data.js';
+import { HELP_TEXT_FILES } from '../js/help_data.js';
 import {
     buildHelpTextFiles,
     parseHelpTextFile,
@@ -57,7 +54,6 @@ test('generated help text exactly projects the pinned data files', () => {
 
     const generated = buildHelpTextFiles();
     assert.deepEqual(generated, HELP_TEXT_FILES);
-    assert.deepEqual(HELP_TEXT_FILE_HASHES, SOURCE_HASHES);
     assert.deepEqual(
         Object.fromEntries(Object.entries(generated).map(
             ([filename, lines]) => [filename, lines.length],

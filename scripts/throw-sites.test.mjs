@@ -50,8 +50,10 @@ const CLASSES = new Set(['panic', 'lua-error', 'guard', 'invariant', 'unported']
 // bindings, autocompletions or rule patterns this build cannot hold
 // (FIELDS 4.6).
 // js/livesnap_import.js restoreDisplayOptions() added one invariant (FIELDS 14
-// menu-colour patterns).
-const LIST_PINS = { entries: 674, sites: 678 };
+// menu-colour patterns). Two js/undo.js invariants went on 5 December 2026
+// (track A2): Snapshots.capture()'s and restore()'s, which their callers
+// guarantee; scripts/undo.test.mjs now checks the first.
+const LIST_PINS = { entries: 672, sites: 676 };
 
 test('every throw in js/ is on the list with a class and a reason', () => {
     const current = scanThrowSites(readJsSources());

@@ -168,7 +168,8 @@ import { stuck_in_wall } from './pray.js';
 import { region_danger } from './region.js';
 import { an, donameFresh, simpleonames, the, vtense, xname, Yname2 } from './objnam.js';
 import {
-    candle_light_range, arti_light_radius, del_light_source, get_obj_location, new_light_source,
+    candle_light_range, arti_light_radius, del_light_source,
+    get_obj_location, new_light_source,
 } from './light.js';
 import {
     big_to_little, cantvomit, is_rider, is_silent,
