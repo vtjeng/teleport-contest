@@ -13,7 +13,7 @@ import { dirname, join, resolve } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 
-import { CONTEXT_STRUCTS, zero_context_info } from '../js/context.js';
+import { zero_context_info } from '../js/context.js';
 import { game } from '../js/gstate.js';
 import { runSegmentStrict } from '../js/jsmain.js';
 import { parseSnapshot, serializeSnapshot } from '../js/snapshot.js';
@@ -23,6 +23,9 @@ import {
     scanFiles,
     scanSource,
 } from './state-field-uses.mjs';
+import { structTable } from './generate-zero-structs.mjs';
+
+const CONTEXT_STRUCTS = structTable('context_info');
 
 const JS_DIR = resolve(dirname(fileURLToPath(import.meta.url)), '..', 'js');
 

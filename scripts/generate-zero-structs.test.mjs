@@ -11,8 +11,9 @@ import {
     MACROS,
     collectStructs,
     preprocessBody,
+    structTable,
 } from './generate-zero-structs.mjs';
-import { FLAG_STRUCTS, zero_flag, zero_instance_flags } from '../js/flag.js';
+import { zero_flag, zero_instance_flags } from '../js/flag.js';
 import { MAXOCLASSES } from '../js/objects.js';
 import { zero_sinfo } from '../js/program_state.js';
 
@@ -110,13 +111,13 @@ test('struct flag holds its char arrays as the port does', () => {
     // configuration.
     const flags = zero_flag();
     assert.equal(Object.keys(flags).length, 85);
-    assert.deepEqual(Object.keys(flags), FLAG_STRUCTS.flag.map(([name]) => name));
+    assert.deepEqual(Object.keys(flags), structTable('flag').flag.map(([name]) => name));
     // The class lists are held without C's terminating NUL, so the zero, an
     // empty C string, is an empty list; their C size is MAXOCLASSES, which
     // js/objects.js also holds.
     assert.deepEqual(flags.inv_order, []);
     assert.deepEqual(flags.pickup_types, []);
-    assert.deepEqual(FLAG_STRUCTS.flag.find(([name]) => name === 'inv_order'),
+    assert.deepEqual(structTable('flag').flag.find(([name]) => name === 'inv_order'),
         ['inv_order', `char[${MAXOCLASSES}]`]);
     // end_disclose[NUM_DISCLOSURE_OPTIONS + 1] holds one option letter per
     // category before its NUL; flag.h:109 defines NUM_DISCLOSURE_OPTIONS.

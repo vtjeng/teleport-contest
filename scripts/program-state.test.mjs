@@ -18,8 +18,11 @@ import { fileURLToPath } from 'node:url';
 
 import { game, resetGame } from '../js/gstate.js';
 import { runSegmentStrict } from '../js/jsmain.js';
-import { SINFO_STRUCTS, zero_sinfo } from '../js/program_state.js';
+import { zero_sinfo } from '../js/program_state.js';
+import { structTable } from './generate-zero-structs.mjs';
 import { jsFiles, resolvePath, scanFiles } from './state-field-uses.mjs';
+
+const SINFO_STRUCTS = structTable('sinfo');
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const JS_DIR = join(ROOT, 'js');

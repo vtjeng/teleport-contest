@@ -20,12 +20,15 @@ import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 
 import { ALIGN_BOTTOM, ALIGN_TOP, GPCOORDS_NONE } from '../js/const.js';
-import { INSTANCE_FLAGS_STRUCTS, zero_instance_flags } from '../js/flag.js';
+import { zero_instance_flags } from '../js/flag.js';
 import { game, resetGame } from '../js/gstate.js';
 import { runSegmentStrict } from '../js/jsmain.js';
 import { parseNethackrc } from '../js/options.js';
 import { NO_COLOR } from '../js/terminal.js';
+import { structTable } from './generate-zero-structs.mjs';
 import { jsFiles, resolvePath, scanFiles } from './state-field-uses.mjs';
+
+const INSTANCE_FLAGS_STRUCTS = structTable('instance_flags');
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const JS_DIR = join(ROOT, 'js');
