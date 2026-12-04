@@ -2550,9 +2550,10 @@ export async function test_move(
                 } else if (passesWalls && !may_passwall(x, y, state)
                     && In_sokoban(state.u?.uz, state)) {
                     // phase2/extensions/API.md, "Branch name in game text".
-                    await message(extension_branch_definition(state)
-                        ? `The ${branch_text_name(true, state)} walls resist your ability.`
-                        : 'The Sokoban walls resist your ability.', state);
+                    if (extension_branch_definition(state))
+                        await message(`The ${branch_text_name(true, state)} walls resist your ability.`, state);
+                    else
+                        await message('The Sokoban walls resist your ability.', state);
                 } else if (state.flags?.mention_walls) {
                     const glyph = await finish_steps(
                         back_to_glyph_steps(x, y, state),

@@ -3868,7 +3868,8 @@ export function changed_key_binds(state = game) {
         out.push([key, command.ef_txt + parameter]);
     }
     for (const command of extcmdlist) {
-        if (command.key && !used[command.key]) out.push([command.key, 'nothing']);
+        if (command.key && !used[command.key])
+            out.push([command.key, 'nothing']);
     }
     return out;
 }

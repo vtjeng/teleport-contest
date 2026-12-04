@@ -1216,7 +1216,8 @@ export async function polymon(mntmp, state = game, rawEnv = {}) {
     const unsafeUnderwater = u.uinwater && !Swimming(u);
     if ((inPoolHazard || unsafeUnderwater) && !wasExpelled)
         await spoteffects(true, state, env);
-    if (state.program_state?.gameover || state.uasmon_generation !== my_generation) return 1;
+    if (state.program_state?.gameover) return 1;
+    if (state.uasmon_generation !== my_generation) return 1;
 
     if (Passes_walls(u) && u.utrap
         && (u.utraptype === TT_INFLOOR
@@ -1919,6 +1920,7 @@ export async function polyself(psflags, state = game, env = {}) {
 // C ref: polyself.c uasmon_light(). Match the hero's light source to the
 // form set_uasmon() just installed; old_light is emits_light() of the old one.
 async function uasmon_light(old_light, state) {
+    const u = state.u;
     let new_light = emits_light(state.youmonst.data);
     if (old_light !== new_light) {
         if (old_light)
@@ -1926,7 +1928,7 @@ async function uasmon_light(old_light, state) {
         if (new_light === 1)
             ++new_light; /* otherwise it's undetectable */
         if (new_light)
-            new_light_source(state.u.ux, state.u.uy, new_light, LS_MONSTER,
+            new_light_source(u.ux, u.uy, new_light, LS_MONSTER,
                 state.youmonst, state);
     }
 }

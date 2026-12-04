@@ -28,7 +28,8 @@ import {
     cmdq_add_key,
     extcmdRow,
 } from './cmd.js';
-import { name_ok, call_ok, some_mon_nam } from './do_name.js';
+import { name_ok, call_ok } from './do_name.js';
+import { some_mon_nam } from './do_name.js';
 import { panic } from './end.js';
 import { find_mid } from './light.js';
 import { is_edible } from './eat.js';

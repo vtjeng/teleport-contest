@@ -3,7 +3,8 @@
 // bannerc_string(), build_savebones_compat_string(), opt_out_words(),
 // build_options(), runtime_info_init(), and do_runtime_info().
 
-import { EDITLEVEL, PATCHLEVEL, VERSION_MAJOR, VERSION_MINOR } from './const.js';
+import { PATCHLEVEL, VERSION_MAJOR, VERSION_MINOR } from './const.js';
+import { EDITLEVEL } from './const.js';
 
 // C ref: include/global.h PORT_ID, which recorder patch 009 pins to
 // "Teleport" on every build host.

@@ -2654,8 +2654,8 @@ async function use_stethoscope(obj, state = game) {
         // afterwards, with a different article and no disguise left.
         // the stethoscope reveals the true form
         const mnm = x_monnam(mtmp, ARTICLE_A, null,
-                             SUPPRESS_IT | SUPPRESS_INVISIBLE
-                             | SUPPRESS_MAPPEARANCE, false, state);
+                             SUPPRESS_MAPPEARANCE |
+                             SUPPRESS_IT | SUPPRESS_INVISIBLE, false, state);
 
         /* gb.bhitpos needed by mstatusline() iff mtmp is a long worm */
         state.gb.bhitpos.x = rx;
