@@ -97,10 +97,13 @@ continue, and keep them current as you work.
   source, the publish-gate scripts (`cloud/run-commit.sh`,
   `cloud/waitrun.sh`, `source-checks.mjs`), the judge watcher
   (`judge/scores.mjs --watch`), the comparison harnesses and their
-  results. `.cache/lead/mirror.sh push` copies it to
-  `gs://vtjeng-teleport-replays/lead-cache/`; run it after each work
-  session. On a new machine, download `mirror.sh` from that folder and
-  run `mirror.sh pull`.
+  results. `.cache/lead/mirror.sh push` packs the files changed since
+  the last push into one archive in
+  `gs://vtjeng-teleport-replays/lead-cache-archive/`; run it after each
+  work session. On a new machine, download `mirror.sh` from
+  `gs://vtjeng-teleport-replays/lead-cache/` and run `mirror.sh pull`,
+  which downloads the per-file copy there and unpacks the archives over
+  it, oldest first.
 - **The private bucket** (`gs://vtjeng-teleport-replays/private/`): a Git
   bundle of `p2-readability-2`. Restore it with
   `git fetch <bundle> p2-readability-2:p2-readability-2`.
