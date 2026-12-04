@@ -97,13 +97,13 @@ continue, and keep them current as you work.
   source, the publish-gate scripts (`cloud/run-commit.sh`,
   `cloud/waitrun.sh`, `source-checks.mjs`), the judge watcher
   (`judge/scores.mjs --watch`), the comparison harnesses and their
-  results. `.cache/lead/mirror.sh push` packs the files changed since
-  the last push into one archive in
-  `gs://vtjeng-teleport-replays/lead-cache-archive/`; run it after each
-  work session. On a new machine, download `mirror.sh` from
-  `gs://vtjeng-teleport-replays/lead-cache/` and run `mirror.sh pull`,
-  which downloads the per-file copy there and unpacks the archives over
-  it, oldest first.
+  results. At the end of each work session, run
+  `bash .cache/lead/mirror.sh push` from the repository root. It packs
+  every file changed since the previous push into one compressed archive
+  in `gs://vtjeng-teleport-replays/lead-cache-archive/`, and copies
+  `mirror.sh` itself to `gs://vtjeng-teleport-replays/lead-cache/`.
+  Archives only add files, so a file deleted locally comes back on the
+  next pull. Step 3 of "Setting up a new machine" restores the cache.
 - **The private bucket** (`gs://vtjeng-teleport-replays/private/`): a Git
   bundle of `p2-readability-2`. Restore it with
   `git fetch <bundle> p2-readability-2:p2-readability-2`.
@@ -136,10 +136,24 @@ Do these steps in order. The checkout can live at any path.
    ```
 
    To check, run `gcloud storage ls gs://vtjeng-teleport-replays/`.
-3. Download `gs://vtjeng-teleport-replays/lead-cache/mirror.sh` to
-   `.cache/lead/` and run `mirror.sh pull` (about 32 GB). If the previous
-   machine's last `mirror.sh push` was still running, run `pull` again
-   after it ends, because a pull doesn't see files uploaded after it starts.
+3. Restore the lead cache. Install `zstd` first (on macOS,
+   `brew install zstd`), then run these commands from the repository root:
+
+   ```
+   export CLOUDSDK_CONFIG=$HOME/.gcp/teleport-gcloud
+   mkdir -p .cache/lead
+   gcloud storage cp gs://vtjeng-teleport-replays/lead-cache/mirror.sh .cache/lead/
+   bash .cache/lead/mirror.sh pull
+   ```
+
+   `pull` downloads every archive in
+   `gs://vtjeng-teleport-replays/lead-cache-archive/` and unpacks each
+   one into `.cache/lead/`, oldest first, so a newer copy of a file
+   replaces an older one. The archives hold 3.9 GB, which unpacks to
+   about 19 GB. If `pull` stops with an error, run it again: it
+   overwrites what the failed run unpacked. If the previous machine's
+   last push was still running, run `pull` again after that push ends,
+   because a pull doesn't see archives uploaded after it starts.
 4. Copy `.cache/lead/claude-memory/*.md` into this machine's memory folder.
 5. Put Node 25.6.0, the judge's version, in `.cache/lead/node25/`, which
    `mirror.sh` doesn't copy. Use `node-v25.6.0-linux-x64` for the cloud VMs
