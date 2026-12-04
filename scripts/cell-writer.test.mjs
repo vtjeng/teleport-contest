@@ -69,6 +69,10 @@ const RESTORED = Object.freeze({
     'display.js:_buildScreenOutput': 2,
     // _screenOverlay() cells, each recorded as C's shadow screen got it.
     'display.js:_applyScreenOverlay': 1,
+    // A Livesnap import of our own record puts back each cell below the
+    // message line where the exporting game's tty screen differs from the
+    // rebuilt one (js/livesnap.js ttyScreen()).
+    'display.js:restoreScreenCells': 1,
     // The screen under the legacy introduction, from snapshotDisplay().
     'legacy_startup.js:restoreDisplay': 1,
     // The rows a menu covered, from copyRegion().
