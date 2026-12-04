@@ -303,8 +303,18 @@ test('#redo replays undone moves until a new move discards them', async () => {
     // Nothing left to redo: the screen is the one before '#'.
     assertShows(await g.type('#redo\n'), afterJ);
     await g.type(CTRL_Z);
+    const s = g.session.history.snapshots;
+    // The move undone here is the one point ahead of the current one.
+    const tip = s.lastId;
+    assert.equal(s.current, tip - 1);
     await g.type('k');
     const afterK = g.last;
+    // The new move dropped that point before its capture (js/undo.js
+    // Snapshots.capture() extends only the tip), so its own point takes
+    // the same id, and history is still on.
+    assert.equal(g.session.history.error, null);
+    assert.equal(s.lastId, tip);
+    assert.equal(s.current, tip);
     assertShows(await g.type('#redo 9\n'), afterK);
     await g.close();
 });

@@ -137,7 +137,7 @@ import { liveVisionBufferViews, transparencyIndexViews } from './vision.js';
 // Module state that undo must restore beyond `game`: the vision.c file buffers.
 // Every other module-level binding in js/ is registered as a session value or a
 // constant in scripts/game-state-inventory.mjs, which fails on a new one.
-export function snapshotRoots() {
+function snapshotRoots() {
     return [game, ...liveVisionBufferViews(), ...transparencyIndexViews()];
 }
 
@@ -743,10 +743,9 @@ export class Snapshots {
     }
 
     // Record the game as the point after the current one. Only the tip can
-    // be extended: a move made after an undo calls truncate() first.
+    // be extended: a move made after an undo calls truncate() first
+    // (reached(), recapture()); scripts/undo.test.mjs checks it.
     capture() {
-        if (this.current !== this.lastId)
-            throw new Error('Snapshots.capture() with points ahead of the current one');
         const id = this.lastId + 1;
         const changed = [];
         const parked = [];
@@ -854,9 +853,8 @@ export class Snapshots {
 
     // Make the game match point `target`, from the current point: write
     // into each object that changed between the two its record at `target`.
+    // `target` is a kept point: UndoHistory.target() clamps it to one.
     restore(target) {
-        if (target < this.firstId || target > this.lastId)
-            throw new RangeError(`no point ${target}`);
         const lo = Math.min(this.current, target);
         const hi = Math.max(this.current, target);
         const mark = ++this.epoch;
@@ -942,7 +940,7 @@ export function undoKey(iflags) {
 // count of an undo: decimal digits, after a literal 'n' with number_pad on.
 // Returns the longer prefix, or null once `code` cannot extend it. Raw keys
 // only: a Backspace ends the count, so 5<BS>^Z reaches the game as ^Z.
-export function extendCount(prefix, code, numPad) {
+function extendCount(prefix, code, numPad) {
     if (prefix === null) return null;
     const ch = String.fromCharCode(code);
     if (numPad && prefix === '') return ch === 'n' ? 'n' : null;
@@ -952,7 +950,7 @@ export function extendCount(prefix, code, numPad) {
 // What an undo key typed after `prefix` asks for: { kind: 'undo', count },
 // or null when the key belongs to the game. No digits (a bare ^Z, or n^Z)
 // mean 1; an all-zero count (0^Z, n0^Z) is not an undo.
-export function undoRequest(prefix) {
+function undoRequest(prefix) {
     if (prefix === null) return null;
     const digits = prefix.replace(/^n/, '');
     if (/^0+$/.test(digits)) return null;
@@ -995,8 +993,9 @@ export class UndoHistory {
     #differing = null;
 
     // `limit` is config.historyLimit, the moves kept behind the current
-    // point (phase2/README.md: 1 to 250, default 100).
-    constructor(limit = 100) {
+    // point (phase2/README.md: 1 to 250, default 100, which the adapter
+    // supplies).
+    constructor(limit) {
         this.#limit = limit;
     }
 
@@ -1021,7 +1020,7 @@ export class UndoHistory {
         try {
             let writes = this.#pending;
             this.#pending = [];
-            if (this.#amend && s.current >= s.firstId) {
+            if (this.#amend) {
                 s.recapture();
                 // The amended point keeps its earlier writes ahead of these.
                 writes = [...this.#writes.get(s.current) ?? [], ...writes];
@@ -1119,7 +1118,7 @@ export class UndoHistory {
     waiting(state) {
         this.#differing = null;
         const s = this.#snapshots;
-        if (!this.#prefix || !state.iflags.undo || this.error || s.current < s.firstId) return;
+        if (!this.#prefix || !state.iflags.undo || this.error) return;
         try {
             this.#differing = s.differing();
         } catch (error) {
