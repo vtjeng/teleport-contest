@@ -98,7 +98,8 @@
 // gaps". C state that FIELDS.md has no field for starts as a C restore in a
 // new process starts it: the shops already reported untended (shk.c
 // empty_shops[]), gc.clicklook_cc, the debug-mode
-// options debug_mongen and debug_hunger, the vision table #wizloadlua leaves
+// options debug_mongen and debug_hunger (which our own records carry in an
+// extension), the vision table #wizloadlua leaves
 // (deriveState()) and the monster-generation order makemon.c sorts once per
 // process. iflags.getloc_travelmode is read from the message history,
 // and stays clear when the history no longer shows it
@@ -719,7 +720,8 @@ function restoreRules(state, saved, rcRestOnSpace) {
     // binding, which the same record cannot tell apart (docs/testing.md,
     // "Deliberate gaps").
     // FIELDS 4.6 has no field for the debug-mode options debug_mongen and
-    // debug_hunger, so an import does not restore them.
+    // debug_hunger; only our own records carry them (js/livesnap.js
+    // wizardOptions()).
     const keyText = (b) => `${b.key}\0${b.command}`;
     const model = state.commandBindings;
     const { num_pad: pad, num_pad_mode: mode } = state.iflags;
@@ -1567,6 +1569,11 @@ export async function import_livesnap(record, state = game) {
     // The `undo` option (FIELDS 0 settings), which phase2/README.md says an
     // import carries over.
     state.iflags.undo = record.settings.historyEnabled;
+    // Our own records' debug_hunger and debug_mongen (js/livesnap.js
+    // wizardOptions()); with another writer's record both stay off, as a
+    // configuration file cannot set them.
+    const wizard = global.extensions[X.WIZARD_OPTIONS];
+    if (wizard) Object.assign(state.iflags, { debug_hunger: wizard.debugHunger, debug_mongen: wizard.debugMonsterGeneration });
     state.pl_character = global.player.characterCode;
     state.catname = global.player.catName;
     state.dogname = global.player.dogName;

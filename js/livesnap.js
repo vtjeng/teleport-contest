@@ -2624,8 +2624,24 @@ function GlobalDocument(w, launch, counters) {
         staticOverlays: StaticOverlays(w),
         scriptState: ScriptState(w),
         tutorial: TutorialState(w),
-        extensions: moduleExtensions(w),
+        extensions: { ...moduleExtensions(w), ...wizardOptions(w) },
     };
+}
+
+// The debug-mode options debug_hunger and debug_mongen (iflags, settable in
+// play only in debug mode: optlist.h set_wiznofuz). FIELDS has no field for
+// them, and a reader treats a port's own global extension as opaque (FIELDS
+// 4.1.1), so our records carry them here for our own import to set again:
+// after the judge's reload check (FIELDS, "How reloads are scored") play
+// goes on as the exporting game did, with hunger and monster generation
+// still off when they were. A configuration file cannot set either, so an
+// import starts with both off, and the extension is written only while
+// either is on; other records stay ordinary.
+export const WIZARD_OPTIONS = 'io.github.vtjeng.teleport.wizard-options.v1';
+function wizardOptions(w) {
+    const { debug_hunger: hunger, debug_mongen: mongen } = w.state.iflags;
+    return hunger || mongen ? { [WIZARD_OPTIONS]: {
+        debugHunger: Boolean(hunger), debugMonsterGeneration: Boolean(mongen) } } : {};
 }
 
 // ai.mazesofmenace.phase2.modules.v1 (FIELDS 4.1.1): the enabled extension
@@ -2692,7 +2708,7 @@ export function exportLivesnap(state, launch, counters) {
     // map-descriptions.v1 id when any part, current level or not, carries
     // map descriptions; sorted.
     const requirements = [];
-    if (Object.keys(global.extensions).length)
+    if (global.extensions['ai.mazesofmenace.phase2.modules.v1'])
         requirements.push('ai.mazesofmenace.phase2.modules.v1');
     if (Object.values(parts).some((p) => p.extensions?.['ai.mazesofmenace.phase2.map-descriptions.v1']))
         requirements.push('ai.mazesofmenace.phase2.map-descriptions.v1');

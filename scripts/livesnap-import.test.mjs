@@ -365,6 +365,31 @@ test('an import keeps the record\'s pantheon, beginner flag and current gender',
     assert.equal(again.player.gender, 'male');
 });
 
+test('our own record keeps debug_hunger and debug_mongen through an import', async () => {
+    // Both are set in play only in debug mode (optlist.h set_wiznofuz) and
+    // FIELDS has no field for them; js/livesnap.js wizardOptions() writes
+    // them in our own global extension. CONFIG's rc file leaves both off, so
+    // turning each on stands for setting it in the options menu.
+    const { session } = await createSession(CONFIG);
+    await play(session, [' ']);
+    Object.assign(game.iflags, { debug_hunger: true, debug_mongen: true });
+    const record = await session.exportLivesnap();
+    await session.close();
+    const ext = record.game.parts.global.extensions['io.github.vtjeng.teleport.wizard-options.v1'];
+    assert.deepEqual(ext, { debugHunger: true, debugMonsterGeneration: true });
+    // A port's own global extension is opaque to other readers (FIELDS
+    // 4.1.1), so it adds no requirement.
+    assert.deepEqual(record.game.manifest.requirements, []);
+    const imported = await importLivesnap(structuredClone(record), CONFIG);
+    assert.deepEqual([game.iflags.debug_hunger, game.iflags.debug_mongen], [true, true]);
+    await imported.session.close();
+    // Another writer's record, without the extension, leaves both off.
+    delete record.game.parts.global.extensions['io.github.vtjeng.teleport.wizard-options.v1'];
+    const other = await importLivesnap(record, CONFIG);
+    assert.deepEqual([game.iflags.debug_hunger, game.iflags.debug_mongen], [false, false]);
+    await other.session.close();
+});
+
 test('a monster dead at the boundary is purged after an import as in the exporting game', async () => {
     // FIELDS 6.1: a `deleted` monster is a dead node awaiting dmonsfree(),
     // and a reader rebuilds the cleanup counter (iflags.purge_monsters)
