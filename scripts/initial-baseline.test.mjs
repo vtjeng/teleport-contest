@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
-import {chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync} from 'node:fs';
+import {chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync, realpathSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -18,7 +18,7 @@ const STATE = fileURLToPath(new URL('./worker-state.mjs', import.meta.url));
 const QUEUE = fileURLToPath(new URL('./work-queue.mjs', import.meta.url));
 
 function fixture(t, {tooling = true} = {}) {
-    const parent = mkdtempSync(join(tmpdir(), 'initial-baseline-')), root = join(parent, 'main');
+    const parent = realpathSync(mkdtempSync(join(tmpdir(), 'initial-baseline-'))), root = join(parent, 'main');
     t.after(() => rmSync(parent, {recursive: true, force: true}));
     mkdirSync(root);
     const git = (cwd, ...args) => execFileSync('git', ['-C', cwd, '-c', 'core.hooksPath=/dev/null',

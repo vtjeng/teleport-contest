@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync }
+import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync, realpathSync }
     from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
@@ -8,7 +8,7 @@ import test from 'node:test';
 import { completedFunctionNames, validatePortEvidence } from './port-evidence.mjs';
 
 function fixture(t) {
-    const root = mkdtempSync(join(tmpdir(), 'port-evidence-'));
+    const root = realpathSync(mkdtempSync(join(tmpdir(), 'port-evidence-')));
     t.after(() => rmSync(root, { recursive: true, force: true }));
     const write = (path, text) => {
         mkdirSync(dirname(join(root, path)), { recursive: true });

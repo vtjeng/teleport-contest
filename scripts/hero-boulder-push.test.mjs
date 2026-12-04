@@ -5,6 +5,7 @@ import {
     mkdtempSync,
     readFileSync,
     writeFileSync,
+    realpathSync,
 } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import test from 'node:test';
@@ -752,7 +753,7 @@ test('dopush settles a billed boulder immediately after its owner shop exit',
             root,
             '.cache/billed-boulder-frozen-provider-default-qualification-20261018/qualification.mjs',
         );
-        const runDir = mkdtempSync(resolve(root, '.cache/billed-boulder-door-exit-run-'));
+        const runDir = realpathSync(mkdtempSync(resolve(root, '.cache/billed-boulder-door-exit-run-')));
         const runFixture = join(runDir, 'qualification.mjs');
         copyFileSync(fixture, runFixture);
 

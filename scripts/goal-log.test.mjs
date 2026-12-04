@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync }
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync, realpathSync }
     from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
@@ -18,7 +18,7 @@ import {
     assertPortComplete, recordEvidence, luaRoadmapRows, goalFromWorkerContext,
 } from './goal-log.mjs';
 
-const dir = mkdtempSync(join(tmpdir(), 'goal-log-'));
+const dir = realpathSync(mkdtempSync(join(tmpdir(), 'goal-log-')));
 
 test('submitted source scope registers without selecting its session again', () => {
     // backfire is the complete small zap.c function in the received v52 fix.
@@ -576,7 +576,7 @@ function scoreRow(sha, screens, rng) {
  * tree, which the throwaway repository does not hold.
  */
 function closeGoalFixture(standingSha, checkpoint = {}) {
-    const root = mkdtempSync(join(tmpdir(), 'goal-log-close-'));
+    const root = realpathSync(mkdtempSync(join(tmpdir(), 'goal-log-close-')));
     mkdirSync(join(root, 'scripts'));
     for (const name of ['goal-log.mjs', 'score-log.mjs', 'c-functions.mjs',
         'lua-sources.mjs', 'port-evidence.mjs', 'source-parity.mjs', 'check-namespace-members.mjs',

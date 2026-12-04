@@ -2,7 +2,7 @@
 // with real Git. A small committed check replaces the expensive game suite.
 import assert from 'node:assert/strict';
 import { spawn, spawnSync } from 'node:child_process';
-import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync, realpathSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { REUSE_VERSION } from './checkpoint-reuse.mjs';
@@ -51,7 +51,7 @@ process.exitCode = passed ? 0 : 1;
 `;
 
 function fixture(t) {
-    const parent = mkdtempSync(join(tmpdir(), 'checkpoint-worktree-test-'));
+    const parent = realpathSync(mkdtempSync(join(tmpdir(), 'checkpoint-worktree-test-')));
     let verifyCleanup = () => {};
     t.after(() => {
         try { verifyCleanup(); }

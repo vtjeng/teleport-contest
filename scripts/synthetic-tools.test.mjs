@@ -8,7 +8,7 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import crypto from 'node:crypto';
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, realpathSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import test from 'node:test';
@@ -25,7 +25,7 @@ const TOOLS = join(ROOT, 'tools', 'synthetic');
 const BATCHES = JSON.parse(readFileSync(join(TOOLS, 'batches.json'), 'utf8'));
 
 function generate(script, args) {
-    const dir = mkdtempSync(join(tmpdir(), 'synthetic-test-'));
+    const dir = realpathSync(mkdtempSync(join(tmpdir(), 'synthetic-test-')));
     try {
         const out = join(dir, 'games.jsonl');
         const r = spawnSync(process.execPath, [join(TOOLS, script), ...args, '--out', out], { encoding: 'utf8', cwd: dir });

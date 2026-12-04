@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { execFileSync } from 'node:child_process';
-import { chmodSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { chmodSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync, realpathSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { archiveHostedCheckpoint, fetchHostedCheckpoint, requireReportOnlyImportTree, verifyHostedRun } from './fetch-hosted-checkpoint.mjs';
@@ -9,7 +9,7 @@ import { readCheckpointResult } from './checkpoint-results.mjs';
 import {evidenceApi} from './test-fixtures/hosted-evidence.mjs';
 
 test('hosted import tolerates closure reports but rejects uncommitted execution inputs', t => {
-    const root = mkdtempSync(join(tmpdir(), 'hosted-import-tree-'));
+    const root = realpathSync(mkdtempSync(join(tmpdir(), 'hosted-import-tree-')));
     t.after(() => rmSync(root, { recursive: true, force: true }));
     execFileSync('git', ['init', '--quiet', root]);
     for (const directory of ['challenges/evaluations', 'investigations/synthetic/v1', 'js'])
@@ -61,7 +61,7 @@ test('fetch accepts only the successful workflow for this repository and candida
 });
 
 test('hosted evidence reaches the existing closure archive without losing remote provenance', t => {
-    const root = mkdtempSync(join(tmpdir(), 'hosted-checkpoint-'));
+    const root = realpathSync(mkdtempSync(join(tmpdir(), 'hosted-checkpoint-')));
     t.after(() => rmSync(root, { recursive: true, force: true }));
     execFileSync('git', ['init', '--quiet', root]);
     const output = join(root, 'download');
@@ -86,7 +86,7 @@ test('hosted evidence reaches the existing closure archive without losing remote
 });
 
 test('fetch imports the exact candidate with dirty closure reports and rechecks changes after download', t => {
-    const root = mkdtempSync(join(tmpdir(), 'hosted-fetch-'));
+    const root = realpathSync(mkdtempSync(join(tmpdir(), 'hosted-fetch-')));
     t.after(() => rmSync(root, { recursive: true, force: true }));
     const git = args => execFileSync('git', ['-C', root, '-c', 'core.hooksPath=/dev/null', ...args],
         { encoding: 'utf8' }).trim();
@@ -135,7 +135,7 @@ test('fetch imports the exact candidate with dirty closure reports and rechecks 
 });
 
 test('explicit public mode imports through anonymous reads only and rejects private, changed or failed metadata', t => {
-    const root = mkdtempSync(join(tmpdir(), 'public-hosted-fetch-'));
+    const root = realpathSync(mkdtempSync(join(tmpdir(), 'public-hosted-fetch-')));
     t.after(() => rmSync(root, {recursive: true, force: true}));
     const git = args => execFileSync('git', ['-C', root, '-c', 'core.hooksPath=/dev/null', ...args], {encoding: 'utf8'}).trim();
     git(['init', '--quiet']);

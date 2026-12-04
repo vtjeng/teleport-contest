@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync, realpathSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -9,7 +9,7 @@ import test from 'node:test';
 const SCRIPT = fileURLToPath(new URL('./worker-state.mjs', import.meta.url));
 
 test('CLI preserves events and limits worker writes to owned task transitions', (t) => {
-    const root = mkdtempSync(join(tmpdir(), 'worker-state-cli-'));
+    const root = realpathSync(mkdtempSync(join(tmpdir(), 'worker-state-cli-')));
     t.after(() => rmSync(root, { recursive: true, force: true }));
     const git = (...args) => {
         const result = spawnSync('git', ['-C', root, '-c', 'core.hooksPath=/dev/null', ...args], { encoding: 'utf8' });

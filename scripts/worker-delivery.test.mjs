@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawn, spawnSync } from 'node:child_process';
-import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync, realpathSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -21,7 +21,7 @@ function git(cwd, ...args) {
 }
 
 function fixture(t) {
-    const parent = mkdtempSync(join(tmpdir(), 'worker-delivery-test-'));
+    const parent = realpathSync(mkdtempSync(join(tmpdir(), 'worker-delivery-test-')));
     t.after(() => rmSync(parent, { recursive: true, force: true }));
     const root = join(parent, 'main'); const cRoot = join(parent, 'source');
     for (const path of [root, cRoot]) {
@@ -872,7 +872,7 @@ function reportPublication(t, withSavedReports = false, batch = 'v1') {
 // below keeps CLI cases for malformed reports and changed game inputs; its
 // other cases reach the same guard directly without a delivery lifecycle.
 function rejectedPublication(t) {
-    const root = mkdtempSync(join(tmpdir(), 'publication-policy-test-'));
+    const root = realpathSync(mkdtempSync(join(tmpdir(), 'publication-policy-test-')));
     t.after(() => rmSync(root, { recursive: true, force: true }));
     git(root, 'init', '-qb', 'main');
     git(root, 'config', 'user.name', 'Publication fixture');

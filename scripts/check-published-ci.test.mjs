@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, readFileSync, writeFileSync, existsSync, rmSync } from 'node:fs';
+import { mkdtempSync, readFileSync, writeFileSync, existsSync, rmSync, realpathSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { checkPublishedCI, publicationStatus, PUBLICATION_WORKFLOWS } from './check-published-ci.mjs';
@@ -12,7 +12,7 @@ const passing = sha => PUBLICATION_WORKFLOWS.map((path, index) => ({ id: index +
     path, head_sha: sha, event: 'push', head_branch: 'main', status: 'completed', conclusion: 'success',
     repository: { full_name: repository }, head_repository: { full_name: repository } }));
 function fixture(t) {
-    const directory = mkdtempSync(join(tmpdir(), 'published-ci-'));
+    const directory = realpathSync(mkdtempSync(join(tmpdir(), 'published-ci-')));
     t.after(() => rmSync(directory, { force: true, recursive: true }));
     return join(directory, 'pending.json');
 }

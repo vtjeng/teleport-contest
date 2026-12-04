@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, writeFileSync, realpathSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
@@ -106,7 +106,7 @@ test('canonical goblin floor glob pickup completes through mpickstuff', async ()
     assert.equal(fixtureBytes.byteLength, 19193);
     assert.equal(createHash('sha256').update(fixtureBytes).digest('hex'),
         '77e8c2319b05df3fde7e915368708c2f69022e8d947d204382d0cbcdb1ade23a');
-    const outputDir = mkdtempSync(join(dirname(fixture), 'regression-'));
+    const outputDir = realpathSync(mkdtempSync(join(dirname(fixture), 'regression-')));
     const oldOutputDir = process.env.QUALIFICATION_OUTPUT_DIR;
     const oldLog = console.log;
     const fixtureOutput = [];

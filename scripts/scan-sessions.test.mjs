@@ -3,6 +3,7 @@ import { execFileSync } from 'node:child_process';
 import {
     existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync,
     writeFileSync,
+    realpathSync,
 } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -29,7 +30,7 @@ import {
 } from './scan-sessions.mjs';
 
 function scanCacheFixture(t) {
-    const root = mkdtempSync(join(tmpdir(), 'teleport-scan-cache-'));
+    const root = realpathSync(mkdtempSync(join(tmpdir(), 'teleport-scan-cache-')));
     t.after(() => rmSync(root, { recursive: true, force: true }));
     const git = (...args) => execFileSync('git', [
         '-c', 'core.hooksPath=/dev/null', '-c', 'commit.gpgsign=false',
@@ -196,7 +197,7 @@ test('the default scan uses the development directory', () => {
 });
 
 test('synthetic scan cache is qualified and never copies a recording into sessions', async t => {
-    const root = mkdtempSync(join(tmpdir(), 'teleport-synthetic-scan-'));
+    const root = realpathSync(mkdtempSync(join(tmpdir(), 'teleport-synthetic-scan-')));
     t.after(() => rmSync(root, { recursive: true, force: true }));
     const recording = { version: 5, segments: [{ seed: 1,
         datetime: '20260918090000', nethackrc: '', moves: '', steps: [] }] };

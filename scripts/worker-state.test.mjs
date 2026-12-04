@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdtempSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, readFileSync, writeFileSync, rmSync, realpathSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
@@ -286,7 +286,7 @@ test('restart retains coordinator and worker process handles until explicitly re
 });
 
 test('atomic updates preserve old data on failure, refuse concurrent writers and foreign owners', (t) => {
-    const root = mkdtempSync(join(tmpdir(), 'worker-state-test-'));
+    const root = realpathSync(mkdtempSync(join(tmpdir(), 'worker-state-test-')));
     t.after(() => rmSync(root, { recursive: true, force: true }));
     const file = join(root, 'state.json');
     updateLedger(file, root, () => createLedger('test-run', root));
@@ -300,7 +300,7 @@ test('atomic updates preserve old data on failure, refuse concurrent writers and
 });
 
 test('legacy pilot records are rejected without being overwritten', (t) => {
-    const root = mkdtempSync(join(tmpdir(), 'worker-state-legacy-'));
+    const root = realpathSync(mkdtempSync(join(tmpdir(), 'worker-state-legacy-')));
     t.after(() => rmSync(root, { recursive: true, force: true }));
     const file = join(root, 'state.json');
     const legacy = '{"phase":"finished","preservedWip":["js/hack.js"]}\n';
@@ -555,7 +555,7 @@ test('parked continuation requires Work lead authority and names every deferred 
     f.send({type: 'park', task: 'prep-v3', reason: 'Stopped.'});
     assert.throws(() => assign('v4', {afterParked: ['prep-v3'], continuationReason: 'Incomplete disposition.'}),
         /prep-v2.*still pending/);
-    const root = mkdtempSync(join(tmpdir(), 'worker-state-parked-authority-'));
+    const root = realpathSync(mkdtempSync(join(tmpdir(), 'worker-state-parked-authority-')));
     t.after(() => rmSync(root, {recursive: true, force: true}));
     const file = join(root, 'state.json');
     const before = JSON.stringify(f.ledger());

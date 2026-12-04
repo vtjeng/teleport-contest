@@ -2,13 +2,13 @@
 // expensive checks are replaced; they mutate the checkout while reporting PASS.
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync, realpathSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 
 function fixture(t) {
-    const root = mkdtempSync(join(tmpdir(), 'checkpoint-cli-'));
+    const root = realpathSync(mkdtempSync(join(tmpdir(), 'checkpoint-cli-')));
     t.after(() => rmSync(root, { recursive: true, force: true }));
     mkdirSync(join(root, 'scripts'));
     // These modules are loaded by the CLI; the fixture has no game or sessions.

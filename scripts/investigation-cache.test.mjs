@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync, realpathSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import test from 'node:test';
@@ -18,7 +18,7 @@ const record = {
 };
 
 function fixture(t) {
-    const root = mkdtempSync(join(tmpdir(), 'investigations-'));
+    const root = realpathSync(mkdtempSync(join(tmpdir(), 'investigations-')));
     t.after(() => rmSync(root, { recursive: true, force: true }));
     const put = (value, path = `investigations/${entry.session}.json`) => {
         const target = join(root, path);

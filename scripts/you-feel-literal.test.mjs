@@ -6,7 +6,7 @@
 // what the scan finds in sources written for the test.
 
 import assert from 'node:assert/strict';
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync, realpathSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
@@ -82,7 +82,7 @@ test('the scan ignores comments, regular expressions and youFeel() text', () => 
 });
 
 test('a bypass and a stale entry each fail the check', () => {
-    const root = mkdtempSync(join(tmpdir(), 'you-feel-literal-'));
+    const root = realpathSync(mkdtempSync(join(tmpdir(), 'you-feel-literal-')));
     try {
         mkdirSync(join(root, 'js'));
         writeFileSync(join(root, 'js', 'bypass.js'),
