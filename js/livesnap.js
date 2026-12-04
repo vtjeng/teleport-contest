@@ -2585,15 +2585,19 @@ export function PresentationDocument(w) {
 // extension never decides an export's score; FIELDS 1 puts fields of our own
 // only under `extensions`. A record from another writer has none, and its
 // import draws the screen from the game state alone.
-// Each row is a list of runs [text, color, attr] of cells that share both.
+// Each row is a list of runs [cells, color, attr] of cells that share both:
+// `cells` is a string of one code point per cell, or, for a cell holding
+// some other string (a symbol with a variation selector, say), a one-element
+// array, so that iterating `cells` yields one cell each time either way.
 export const TTY_SCREEN = 'io.github.vtjeng.teleport.tty-screen.v1';
 function ttyScreen(grid) {
     return { rows: grid.map((row) => {
         const runs = [];
         for (const { ch, color, attr } of row) {
             const last = runs.at(-1);
-            if (last && last[1] === color && last[2] === attr) last[0] += ch;
-            else runs.push([ch, color, attr]);
+            const single = [...ch].length === 1;
+            if (single && typeof last?.[0] === 'string' && last[1] === color && last[2] === attr) last[0] += ch;
+            else runs.push([single ? ch : [ch], color, attr]);
         }
         return runs;
     }) };
