@@ -7783,6 +7783,27 @@ export function recordRawShadowCells(cells, state = game) {
     }
 }
 
+// A Livesnap import of our own record (js/livesnap.js ttyScreen()): every
+// cell below the message line where the exporting game's screen differs from
+// the one this game's state rebuilds is one tty left there, as an overlay
+// cell is, and stays until wintty.c writes or erases it. Row 0 is left to
+// the message window the import restores.
+export function restoreScreenCells(rows, state = game) {
+    _buildScreenOutput(false);
+    const grid = state.nhDisplay.grid;
+    rows.forEach((runs, row) => {
+        let column = 0;
+        for (const [text, color, attr] of runs) for (const ch of text) {
+            const cell = grid[row][column];
+            if (row && (cell.ch !== ch || cell.color !== color || cell.attr !== attr)) {
+                recordScreenOverlay(column, row, ch, color, attr);
+                state.nhDisplay.restoreCell(column, row, { ch, color, attr });
+            }
+            column++;
+        }
+    });
+}
+
 function _applyScreenOverlay(display) {
     const overlay = game._screenOverlay;
     if (!overlay?.size) return;

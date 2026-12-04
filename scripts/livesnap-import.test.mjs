@@ -476,6 +476,8 @@ test('an import shows the status time the record says the status line showed', a
     await session.close();
     assert.equal(record.game.manifest.checkpoint.moves, '5');
     record.game.parts.presentation.statusTimeShown = '3';
+    // As another writer's record: without our screen (js/livesnap.js ttyScreen()).
+    record.game.parts.presentation.extensions = {};
     const { session: imported, observation } = await importLivesnap(record, config);
     await imported.close();
     assert.match(rows(observation.screen)[23], / T:3 /);
@@ -495,6 +497,8 @@ test('an import shows "Stone" for a hero whose square is remembered as stone', a
     assert.match(rows(shown.screen)[23], / Stairs/);
     game.lastseentyp[game.u.ux][game.u.uy] = STONE;
     const record = await session.exportLivesnap();
+    // As another writer's record: without our screen (js/livesnap.js ttyScreen()).
+    record.game.parts.presentation.extensions = {};
     await session.close();
     const { session: imported, observation } = await importLivesnap(record, config);
     await imported.close();

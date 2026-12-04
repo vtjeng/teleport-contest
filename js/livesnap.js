@@ -2570,8 +2570,34 @@ export function PresentationDocument(w) {
         // when the `time` option shows one other than svm.moves.
         statusTimeShown: state.flags.time && state._statusTimeShown != null
             && Number(state._statusTimeShown) !== state.moves ? int64(state._statusTimeShown) : null,
-        extensions: wizardOptions(w),
+        extensions: { ...wizardOptions(w),
+            ...display?.grid ? { [TTY_SCREEN]: ttyScreen(display.grid) } : {} },
     };
+}
+
+// A presentation extension of this port's own: the terminal's cells as the
+// exporting game shows them. The judge's reload check compares the screen an
+// import returns with the screen the exporting game showed (FIELDS.md, "How
+// reloads are scored"), and some of what tty shows is not game state that
+// FIELDS 14 records: a status field still highlighted for a change, text C
+// marked erased but left on screen, map row 20 drawn over the first of three
+// status lines, a symbol the recorder's capture skipped (docs/testing.md,
+// "Deliberate gaps"). The comparison drops parts.presentation, so the
+// extension never decides an export's score; FIELDS 1 puts fields of our own
+// only under `extensions`. A record from another writer has none, and its
+// import draws the screen from the game state alone.
+// Each row is a list of runs [text, color, attr] of cells that share both.
+export const TTY_SCREEN = 'io.github.vtjeng.teleport.tty-screen.v1';
+function ttyScreen(grid) {
+    return { rows: grid.map((row) => {
+        const runs = [];
+        for (const { ch, color, attr } of row) {
+            const last = runs.at(-1);
+            if (last && last[1] === color && last[2] === attr) last[0] += ch;
+            else runs.push([ch, color, attr]);
+        }
+        return runs;
+    }) };
 }
 
 // FIELDS 14 statusHighlightRules: botl.c status_hilite_linestr_gather()'s

@@ -134,7 +134,7 @@ import { notice_mon_off, notice_mon_on } from './hack.js';
 import { reset_glyphmap } from './display_glyphmap.js';
 import { init_vision_globals, vision_reset, vision_recalc_async } from './vision.js';
 import {
-    bot, docrt, flush_screen, installLevel, reglyph_darkroom, timebot_now, map_glyphinfo, remembered_glyph_from_presentation, show_glyph_cell,
+    bot, docrt, flush_screen, installLevel, reglyph_darkroom, timebot_now, map_glyphinfo, remembered_glyph_from_presentation, show_glyph_cell, restoreScreenCells,
 } from './display.js';
 import { cliparound } from './wintty.js';
 import { phase_of_the_moon, friday_13th, getnow } from './calendar.js';
@@ -1962,4 +1962,8 @@ async function redraw(state, p, glyphs) {
         timebot_now();
         state.moves = moves;
     }
+    // Our own record also holds the exporting game's cells (js/livesnap.js
+    // ttyScreen()), so the import shows what that game showed.
+    const screen = p?.extensions?.[X.TTY_SCREEN];
+    if (screen) restoreScreenCells(screen.rows, state);
 }
