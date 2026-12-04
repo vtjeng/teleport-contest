@@ -2598,12 +2598,18 @@ export function PresentationDocument(w) {
 // `staleTopLine` is the text row 0 still shows while the message window is
 // empty (ttyDisplay->toplin TOPLINE_EMPTY): tty_clear_nhwindow() erases row 0
 // only when toplin is set, so the text stays until a message replaces it.
+// `clip` [clipx, clipy, clipxmax, clipymax] is wintty.c's map clipping while
+// it is on: a `statuslines` change made in play can turn it on (wintty.c
+// tty_preference_update() newclipping()), which a restore, reading the rc
+// file, does not.
 export const TTY_SCREEN = 'io.github.vtjeng.teleport.tty-screen.v1';
 function ttyScreen(display, state) {
     const raw = display.nomuxRaw;
     const stale = display.toplin === TOPLINE_EMPTY && state._pending_message
         && display.grid[0].map((c) => c.ch).join('').trimEnd() === state._pending_message.trimEnd() && state._pending_message;
+    const wt = state.wintty;
     return { ...raw?.active ? { rawCursor: [raw.row, raw.col] } : {}, ...stale ? { staleTopLine: stale } : {},
+        ...wt?.clipping ? { clip: [wt.clipx, wt.clipy, wt.clipxmax, wt.clipymax] } : {},
         rows: display.grid.map((row) => {
         const runs = [];
         for (const { ch, color, attr } of row) {

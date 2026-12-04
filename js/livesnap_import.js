@@ -1968,6 +1968,10 @@ async function redraw(state, p, glyphs) {
     // The exporting game's row 0 left showing after its message window was
     // emptied (ttyScreen()), which the screen rebuild draws from here.
     if (screen?.staleTopLine) state._pending_message = screen.staleTopLine;
+    if (screen?.clip) {
+        const [clipx, clipy, clipxmax, clipymax] = screen.clip;
+        Object.assign(state.wintty, { clipping: true, clipx, clipy, clipxmax, clipymax });
+    }
     if (screen) restoreScreenCells(screen.rows, state);
     // The recorder's sticky raw mode, and its cursor (ttyScreen()).
     if (screen?.rawCursor) Object.assign(state.nhDisplay.nomuxRaw, { active: true, row: screen.rawCursor[0], col: screen.rawCursor[1] });

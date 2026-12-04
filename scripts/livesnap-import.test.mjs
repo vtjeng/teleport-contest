@@ -999,3 +999,16 @@ test('a reload of our own record keeps a top line left showing after its window 
         assert.deepEqual(result, { checked: 1, failed: 0 }, name);
     }
 });
+
+// A `statuslines` change made in play turns wintty.c's map clipping on
+// (tty_preference_update() newclipping()) on a 24-row terminal; a restore,
+// reading the rc file, would not clip. Our own record keeps the clipping
+// (js/livesnap.js ttyScreen() `clip`), so the reload's map rows and cursor
+// are the exporting game's (boundary 15, after the change).
+test('a reload of our own record keeps the map clipping a statuslines change turned on', async () => {
+    const { checkSession } = await import('./livesnap-roundtrip.mjs');
+    const result = await checkSession(
+        new URL('../recordings/wintty.c/statuslines-in-game-clips-map.session.json', import.meta.url).pathname, '15',
+        { keys: 10, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
+    assert.deepEqual(result, { checked: 1, failed: 0 });
+});
