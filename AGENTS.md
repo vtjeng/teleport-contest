@@ -212,8 +212,14 @@ Deletions cost nothing.
 - The diff is computed per file, so code moved to another file counts in
   full. Change code in place, and don't refactor beyond what a task needs.
 - The other half is an LLM reader answering questions about how the
-  Livesnap, Undo and Extension changes work. Comments cost no bytes, so
-  explain new code where a reader would need it.
+  Livesnap, Undo and Extension changes work. The judge shows it the diff
+  with comments removed (`conditions: ["comments-removed"]` in the
+  leaderboard's `benchmark`), so only names and structure help it. Never
+  shorten names or compress code to save bytes. Comments cost no bytes;
+  keep writing them for human readers.
+- The judge measures readability about once a week, on whatever `main`
+  holds then. Check a change to the Livesnap, Undo or Extension code
+  against the local readability bank before publishing it.
 
 ## Recorded test sessions
 
