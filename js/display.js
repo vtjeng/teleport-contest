@@ -7793,7 +7793,7 @@ export function restoreScreenCells(rows, state = game) {
     const grid = state.nhDisplay.grid;
     rows.forEach((runs, row) => {
         let column = 0;
-        for (const [text, color, attr] of runs) for (const ch of text) {
+        for (const [cells, color, attr] of runs) for (const ch of cells) {
             const cell = grid[row][column];
             if (row && (cell.ch !== ch || cell.color !== color || cell.attr !== attr)) {
                 recordScreenOverlay(column, row, ch, color, attr);
