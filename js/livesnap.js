@@ -118,7 +118,7 @@ import * as G from './glyph_offsets.js';
 // ── Wire helpers (FIELDS 1) ──
 
 // int64: a canonical decimal string.
-export function int64(value) {
+function int64(value) {
     return String(Math.trunc(Number(value ?? 0)));
 }
 
@@ -133,7 +133,7 @@ const moduleArtifact = (index) => {
     for (const [id, a] of game.extensionRuntime?.types?.artifacts ?? []) if (a.index === index) return { mod_id: id };
     return null;
 };
-export function key(table, index) {
+function key(table, index) {
     const keys = KEYS[table] ?? VALUES[table];
     const added = table === 'object' ? game.objects?.[index]
         : table === 'monster' ? game.mons?.[index] : table === 'artifact' ? moduleArtifact(index) : null;
@@ -145,25 +145,25 @@ export function key(table, index) {
 const keyed = (table, list) => list.map((_, i) => i).filter((i) => key(table, i));
 
 // A monster species key; C's NON_PM (-1) is null.
-export function species(index) {
+function species(index) {
     return index >= 0 ? key('monster', index) : null;
 }
 
-export const xy = (p) => [p.x, p.y];
+const xy = (p) => [p.x, p.y];
 
 // Canonical identifiers (FIELDS 0 table).
-export const monsterId = (mon) => `monster:${mon.m_id}`;
-export const objectId = (obj) => `object:${obj.o_id}`;
+const monsterId = (mon) => `monster:${mon.m_id}`;
+const objectId = (obj) => `object:${obj.o_id}`;
 
 // level:<ledger> of a C d_level { dnum, dlevel }; null for C's "no level"
 // (dlevel 0, or a dnum outside the dungeon table).
-export function levelId(state, dlev) {
+function levelId(state, dlev) {
     if (!dlev || dlev.dlevel <= 0 || !(dlev.dnum >= 0 && dlev.dnum < state.n_dgns)) return null;
     return `level:${ledger_no(dlev, state)}`;
 }
 
 // LevelAddress (FIELDS 3.1) of a d_level.
-export function LevelAddress(state, dlev) {
+function LevelAddress(state, dlev) {
     return {
         levelId: levelId(state, dlev),
         dungeon: dungeon_at(dlev.dnum, state).dname,
@@ -173,7 +173,7 @@ export function LevelAddress(state, dlev) {
 }
 
 // Walk a C linked list: `next` names the link member (nobj, nmon, ...).
-export function chain(first, next) {
+function chain(first, next) {
     const out = [];
     for (let node = first; node; node = node[next]) out.push(node);
     return out;
@@ -188,7 +188,7 @@ export function chain(first, next) {
 // `<partId>#/entities/<kind>/<id>` from another part (FIELDS 0). Writer
 // records each entity's owner once, before any part is written, so every
 // reference can be scoped.
-export class Writer {
+class Writer {
     constructor(state) {
         this.state = state;
         this.owner = new Map();   // monster or object -> part id
@@ -241,7 +241,7 @@ export class Writer {
 // pieces in the snapshot js/save.js savelev() stored, whose turn stamps
 // (level flags' stasis_until, pets' edog times) savelev() made relative to
 // `omoves`, the move the hero left it (C's saved level timestamp).
-export function retainedLevels(state) {
+function retainedLevels(state) {
     const here = ledger_no(state.u.uz, state);
     const levels = [{
         ledger: here,
@@ -274,7 +274,7 @@ export function retainedLevels(state) {
 // gm.migrating_mons, gm.mydogs), each level's used-up bill objects (gb.billobjs, which
 // FIELDS 10.2 makes global), a free ball and chain, and the tutorial's
 // sequestered inventory (gmst_invent).
-export function prepareWriter(state) {
+function prepareWriter(state) {
     const w = new Writer(state);
     w.levels = retainedLevels(state);
     w.currentLevel = w.levels[0];
@@ -1076,7 +1076,7 @@ const ANCHORS = [['oracle', 'oracle_level'], ['medusa', 'medusa_level'],
 const LUA_ALIGN = { law: 'lawful', neutral: 'neutral', chaos: 'chaotic' };
 
 // DungeonState (FIELDS 11.1).
-export function DungeonState(w) {
+function DungeonState(w) {
     const state = w.state;
     const records = {};
     state.dungeons.slice(0, state.n_dgns).forEach((d, dnum) => {
@@ -1182,7 +1182,7 @@ const MAPSEEN_FLAG_ROWS = [['notReachable', 'notreachable'], ['forgotten', 'forg
     ['questing', 'questing'], ['vibratingSquare', 'vibrating_square']];
 
 // CemeteryEntry (FIELDS 9.8) of a C `struct cemetery` (bonesinfo) record.
-export const CemeteryEntry = (c) => ({
+const CemeteryEntry = (c) => ({
     who: c.who, deathReason: c.how, deathDatetime: c.when,
     position: [c.frpx, c.frpy], known: Boolean(c.bonesknown),
 });
@@ -1215,7 +1215,7 @@ function priceBounds(min, max) {
 }
 
 // KnowledgeState (FIELDS 11.2).
-export function KnowledgeState(w) {
+function KnowledgeState(w) {
     const state = w.state;
     const objectTypeKnowledge = {};
     for (const i of objectSlots(state).objects) {
@@ -1293,7 +1293,7 @@ function eggs(state, mvitals) {
 }
 
 // ProgressState (FIELDS 11.3).
-export function ProgressState(w) {
+function ProgressState(w) {
     const state = w.state;
     const q = state.svq?.quest_status ?? {};
     // ldrgend etc.: 0 male, 1 female, 2 neuter (quest.h).
@@ -1362,7 +1362,7 @@ function appearance(state, i) {
 }
 
 // StaticOverlays (FIELDS 11.4).
-export function StaticOverlays(w) {
+function StaticOverlays(w) {
     const state = w.state;
     const slots = objectSlots(state);
     const objectDefinitions = {};
@@ -1497,7 +1497,7 @@ function monsterPlacement(w, mon, remnant) {
 // MonsterAppearance (FIELDS 6.1) from m_ap_type (M_AP_TYPMASK 7, flag
 // M_AP_F_DKNOWN 8), mappearance and mextra.mcorpsenm. Also the polymorphed
 // hero's disguise (youmonst).
-export function MonsterAppearance(w, mon) {
+function MonsterAppearance(w, mon) {
     const value = mon.mappearance;
     const corpsenm = mon.mextra?.mcorpsenm ?? NON_PM;
     const out = { kind: 'self', value: null, descriptionKnown: hasBits(mon.m_ap_type, 8) };
@@ -1527,7 +1527,7 @@ export function MonsterAppearance(w, mon) {
 
 // `part` is the part whose chains hold the monster; an embedded remnant
 // (OMONST) takes its object's part.
-export function MonsterRecord(w, mon, part = ownerOf(w, mon), remnant = false) {
+function MonsterRecord(w, mon, part = ownerOf(w, mon), remnant = false) {
     const placement = monsterPlacement(w, mon, remnant);
     const migrating = placement === 'migrating' || placement === 'limbo';
     // A level the hero left keeps pet times relative to the move it was left
@@ -1821,7 +1821,7 @@ function typeFields(w, obj, kind, out, raw) {
     }
 }
 
-export function ObjectRecord(w, obj) {
+function ObjectRecord(w, obj) {
     // A module's added type takes the record shape of the base type it is
     // like (FIELDS 4.1.1; js/extension_api.js record.mod.like).
     const shape = w.state.objects[obj.otyp]?.mod?.like ?? obj.otyp;
@@ -1919,7 +1919,7 @@ function lightTarget(w, ls) {
     return { id, hero, owner: hero ? 'global' : ownerOf(w, ls.id) };
 }
 
-export function LightSourceRecord(w, ls) {
+function LightSourceRecord(w, ls) {
     const { id, hero } = lightTarget(w, ls);
     return {
         id,
@@ -1944,7 +1944,7 @@ function allTimers(w) {
 // struct timer: timeout is the absolute move it fires, tid its id,
 // func_index its timeout_funcs[] row, arg the object (TIMER_OBJECT) or, for
 // melt_ice_away (TIMER_LEVEL), the square packed as (x << 16) | y.
-export function TimerRecord(w, timer, level = w.currentLevel.id) {
+function TimerRecord(w, timer, level = w.currentLevel.id) {
     const isLevel = timer.kind === TIMER_LEVEL;
     return {
         id: `timer:${timer.tid}`,
@@ -1970,7 +1970,7 @@ const registry = (w, list, write) => Object.fromEntries(list.map((entity) => {
     return [record.id, record];
 }));
 
-export function GlobalEntities(w) {
+function GlobalEntities(w) {
     return {
         monsters: registry(w, w.monsters.get('global') ?? [], MonsterRecord),
         objects: registry(w, w.objects.get('global') ?? [], ObjectRecord),
@@ -1981,7 +1981,7 @@ export function GlobalEntities(w) {
     };
 }
 
-export function GlobalOrdering(w) {
+function GlobalOrdering(w) {
     const ids = (first, link, id) => chain(first, link).map(id);
     return {
         migratingMonsters: ids(w.state.gm?.migrating_mons, 'nmon', monsterId),
@@ -1997,7 +1997,7 @@ export function GlobalOrdering(w) {
 }
 
 // timerQueue: the live queue first, then each left level's saved batch.
-export function Scheduler(w) {
+function Scheduler(w) {
     return { timerQueue: allTimers(w).map(({ timer }) => `timer:${timer.tid}`), extensions: {} };
 }
 
@@ -2132,7 +2132,7 @@ export function drawnGlyph(glyph) {
 }
 
 // C's NO_GLYPH (-1) is "unexplored" (FIELDS 5.1 PunishmentState).
-export function rememberedGlyph(glyph) {
+function rememberedGlyph(glyph) {
     return glyph < 0 || glyph >= G.MAX_GLYPH ? { kind: 'unexplored' } : drawnGlyph(glyph);
 }
 
@@ -2371,7 +2371,7 @@ const EXCLUSION_TYPES = ['down stair', 'up stair', 'portal', 'branch', 'teleport
 const byKey = (records) => Object.fromEntries(records.map((r) => [r.id, r]));
 
 // ── LevelDocument (FIELDS 8.1) ──
-export function LevelDocument(w, lev) {
+function LevelDocument(w, lev) {
     const { state } = w;
     const saved = w.part;
     w.part = lev.id;
@@ -2498,7 +2498,7 @@ const CONDITIONS = ['barehanded', 'blind', 'busy', 'conf', 'deaf', 'iron', 'fly'
     'sleep', 'slime', 'slip', 'stone', 'strngl', 'stun', 'submerged', 'termIll', 'tethered',
     'trap', 'unconscious', 'woundedlegs', 'holding'];
 
-export function PresentationDocument(w) {
+function PresentationDocument(w) {
     const { state } = w;
     const i = state.iflags;
     const display = state.nhDisplay;
