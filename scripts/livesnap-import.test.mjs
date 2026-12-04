@@ -1012,3 +1012,17 @@ test('a reload of our own record keeps the map clipping a statuslines change tur
         { keys: 10, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
     assert.deepEqual(result, { checked: 1, failed: 0 });
 });
+
+// cmd.c dotravel() leaves iflags.getloc_travelmode set when travel ends at
+// once ("You are already here."), and a later getpos() autodescribe then adds
+// " (no travel path)". FIELDS has no field for it; our own record keeps it
+// (js/livesnap.js ttyScreen() `getlocTravelMode`) where the message history
+// no longer shows the travel. This synthetic game is in that state at
+// boundary 442, and its next `_` describes "unaligned altar (no travel path)".
+test('a reload of our own record keeps getpos in travel mode', async () => {
+    const { checkSession } = await import('./livesnap-roundtrip.mjs');
+    const result = await checkSession(
+        new URL('../recordings/synthetic/coverage-directed-commands-g17-01001.session.json', import.meta.url).pathname, '442',
+        { keys: 60, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
+    assert.deepEqual(result, { checked: 1, failed: 0 });
+});

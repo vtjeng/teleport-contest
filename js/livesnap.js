@@ -2602,6 +2602,11 @@ export function PresentationDocument(w) {
 // it is on: a `statuslines` change made in play can turn it on (wintty.c
 // tty_preference_update() newclipping()), which a restore, reading the rc
 // file, does not.
+// `getlocTravelMode` is iflags.getloc_travelmode, which cmd.c dotravel()
+// leaves set when travel ends at once ("You are already here."), so that a
+// later getpos() autodescribe adds " (no travel path)"; FIELDS has no field
+// for it, and another writer's record is read from the message history
+// (js/livesnap_import.js travelModeFromHistory()).
 export const TTY_SCREEN = 'io.github.vtjeng.teleport.tty-screen.v1';
 function ttyScreen(display, state) {
     const raw = display.nomuxRaw;
@@ -2610,6 +2615,7 @@ function ttyScreen(display, state) {
     const wt = state.wintty;
     return { ...raw?.active ? { rawCursor: [raw.row, raw.col] } : {}, ...stale ? { staleTopLine: stale } : {},
         ...wt?.clipping ? { clip: [wt.clipx, wt.clipy, wt.clipxmax, wt.clipymax] } : {},
+        ...state.iflags.getloc_travelmode ? { getlocTravelMode: true } : {},
         rows: display.grid.map((row) => {
         const runs = [];
         for (const { ch, color, attr } of row) {

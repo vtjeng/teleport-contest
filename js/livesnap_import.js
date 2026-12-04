@@ -101,9 +101,9 @@
 // options debug_mongen and debug_hunger (which our own records carry in an
 // extension), the vision table #wizloadlua leaves
 // (deriveState()) and the monster-generation order makemon.c sorts once per
-// process. iflags.getloc_travelmode is read from the message history,
-// and stays clear when the history no longer shows it
-// (travelModeFromHistory()). The message ring's next write slot is set to 1
+// process. iflags.getloc_travelmode is read from our own records' screen
+// extension, and from another writer's message history, staying clear when
+// the history no longer shows it (travelModeFromHistory()). The message ring's next write slot is set to 1
 // (restoreHistoryState()). The status line, including which fields are still
 // highlighted, and screen row 21, where map row 20 and a third status line
 // overlap, are drawn again from the game's state.
@@ -1968,6 +1968,8 @@ async function redraw(state, p, glyphs) {
     // The exporting game's row 0 left showing after its message window was
     // emptied (ttyScreen()), which the screen rebuild draws from here.
     if (screen?.staleTopLine) state._pending_message = screen.staleTopLine;
+    // Our own record says whether getpos() is still in travel mode.
+    if (screen) state.iflags.getloc_travelmode = Boolean(screen.getlocTravelMode);
     if (screen?.clip) {
         const [clipx, clipy, clipxmax, clipymax] = screen.clip;
         Object.assign(state.wintty, { clipping: true, clipx, clipy, clipxmax, clipymax });
