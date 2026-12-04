@@ -2570,7 +2570,7 @@ export function PresentationDocument(w) {
         // when the `time` option shows one other than svm.moves.
         statusTimeShown: state.flags.time && state._statusTimeShown != null
             && Number(state._statusTimeShown) !== state.moves ? int64(state._statusTimeShown) : null,
-        extensions: {},
+        extensions: wizardOptions(w),
     };
 }
 
@@ -2624,17 +2624,17 @@ function GlobalDocument(w, launch, counters) {
         staticOverlays: StaticOverlays(w),
         scriptState: ScriptState(w),
         tutorial: TutorialState(w),
-        extensions: { ...moduleExtensions(w), ...wizardOptions(w) },
+        extensions: moduleExtensions(w),
     };
 }
 
 // The debug-mode options debug_hunger and debug_mongen (iflags, settable in
 // play only in debug mode: optlist.h set_wiznofuz). FIELDS has no field for
-// them, and a reader treats a port's own global extension as opaque (FIELDS
-// 4.1.1), so our records carry them here for our own import to set again:
-// after the judge's reload check (FIELDS, "How reloads are scored") play
-// goes on as the exporting game did, with hunger and monster generation
-// still off when they were. A configuration file cannot set either, so an
+// them, so our records carry them in the presentation part, which the
+// semantic comparison leaves out (FIELDS, "Semantic comparison"), for our
+// own import to set again: after the judge's reload check (FIELDS, "How
+// reloads are scored") play goes on as the exporting game did, with hunger
+// and monster generation still off when they were. A configuration file cannot set either, so an
 // import starts with both off, and the extension is written only while
 // either is on; other records stay ordinary.
 export const WIZARD_OPTIONS = 'io.github.vtjeng.teleport.wizard-options.v1';
@@ -2708,7 +2708,7 @@ export function exportLivesnap(state, launch, counters) {
     // map-descriptions.v1 id when any part, current level or not, carries
     // map descriptions; sorted.
     const requirements = [];
-    if (global.extensions['ai.mazesofmenace.phase2.modules.v1'])
+    if (Object.keys(global.extensions).length)
         requirements.push('ai.mazesofmenace.phase2.modules.v1');
     if (Object.values(parts).some((p) => p.extensions?.['ai.mazesofmenace.phase2.map-descriptions.v1']))
         requirements.push('ai.mazesofmenace.phase2.map-descriptions.v1');

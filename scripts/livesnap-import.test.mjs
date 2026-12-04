@@ -375,16 +375,17 @@ test('our own record keeps debug_hunger and debug_mongen through an import', asy
     Object.assign(game.iflags, { debug_hunger: true, debug_mongen: true });
     const record = await session.exportLivesnap();
     await session.close();
-    const ext = record.game.parts.global.extensions['io.github.vtjeng.teleport.wizard-options.v1'];
+    const ext = record.game.parts.presentation.extensions['io.github.vtjeng.teleport.wizard-options.v1'];
     assert.deepEqual(ext, { debugHunger: true, debugMonsterGeneration: true });
-    // A port's own global extension is opaque to other readers (FIELDS
-    // 4.1.1), so it adds no requirement.
+    // The presentation part, which the semantic comparison leaves out, holds
+    // it, so the rest of the record is what it would be without it.
+    assert.deepEqual(record.game.parts.global.extensions, {});
     assert.deepEqual(record.game.manifest.requirements, []);
     const imported = await importLivesnap(structuredClone(record), CONFIG);
     assert.deepEqual([game.iflags.debug_hunger, game.iflags.debug_mongen], [true, true]);
     await imported.session.close();
     // Another writer's record, without the extension, leaves both off.
-    delete record.game.parts.global.extensions['io.github.vtjeng.teleport.wizard-options.v1'];
+    delete record.game.parts.presentation.extensions['io.github.vtjeng.teleport.wizard-options.v1'];
     const other = await importLivesnap(record, CONFIG);
     assert.deepEqual([game.iflags.debug_hunger, game.iflags.debug_mongen], [false, false]);
     await other.session.close();

@@ -1572,7 +1572,7 @@ export async function import_livesnap(record, state = game) {
     // Our own records' debug_hunger and debug_mongen (js/livesnap.js
     // wizardOptions()); with another writer's record both stay off, as a
     // configuration file cannot set them.
-    const wizard = global.extensions[X.WIZARD_OPTIONS];
+    const wizard = record.game.parts.presentation?.extensions?.[X.WIZARD_OPTIONS];
     if (wizard) Object.assign(state.iflags, { debug_hunger: wizard.debugHunger, debug_mongen: wizard.debugMonsterGeneration });
     state.pl_character = global.player.characterCode;
     state.catname = global.player.catName;
