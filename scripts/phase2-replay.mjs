@@ -202,6 +202,7 @@ function translateDecSpans(text) {
 
 // A recorded screen string as Phase II cells: SGR 39 is 'default', 30..37
 // and 90..97 are palette 0..15, and attr is 1 inverse, 2 bold, 4 underline.
+// Cursor-forward runs take the colour and attribute in force (see below).
 function phase2Cells(text) {
     const cells = Array.from({ length: ROWS }, () => Array.from(
         { length: COLS }, () => ({ ch: ' ', color: 'default', attr: 0 })));
@@ -219,7 +220,15 @@ function phase2Cells(text) {
             let j = i + 2;
             while (j < s.length && /[0-9;?]/.test(s[j])) j++;
             const params = s.slice(i + 2, j).join('');
-            if (s[j] === 'C') col += parseInt(params, 10) || 1;
+            if (s[j] === 'C') {
+                // record-session.mjs compressAnsiLine() wrote a run of five or
+                // more spaces with no SGR change inside it as cursor-forward
+                // movement; filling it with the current colour and attribute
+                // gives back the recorder's captured cells.
+                for (let n = parseInt(params, 10) || 1; n > 0; n--, col++) {
+                    if (row < ROWS && col < COLS) cells[row][col] = { ch: ' ', color, attr };
+                }
+            }
             else if (s[j] === 'm') {
                 for (const token of (params || '0').split(';')) {
                     const n = parseInt(token || '0', 10);
