@@ -154,7 +154,7 @@ export class ExtensionModuleError extends Error {
 // A module-tree path: letters, digits, '.', '_', '-' and '/', ending in
 // .mjs, not starting with '/' and with no '..' component. An empty or '.'
 // component is refused too, so that every file has one spelling.
-export function is_module_tree_path(path) {
+function is_module_tree_path(path) {
     return typeof path === 'string' && /^[A-Za-z0-9._/-]+\.mjs$/.test(path)
         && path.split('/').every((part) => part !== '' && part !== '.'
             && part !== '..');
@@ -507,14 +507,6 @@ export function parse_mods_option(value, negated, listing) {
         errors };
 }
 
-// The `mods` option's reported value (API.md, "Reported value"), or null
-// when no module is installed, which leaves the option unreported.
-export function mods_option_value(state = game) {
-    if (!extension_listing(state).length) return null;
-    return state.extensions.enabled.length ? state.extensions.enabled.join(' ')
-        : 'none';
-}
-
 // ── The game's extension state ──
 
 // The non-enumerable runtime part (see the header). Its listing is set by
@@ -557,7 +549,6 @@ export function begin_extension_game(state, listing) {
 // Apply a parsed `mods` option (js/options.js keeps the last one, as for
 // every string option).
 export function apply_mods_option(state, enabled) {
-    if (!state.extensions) return;
     state.extensions.enabled = enabled ?? default_enabled_ids(extension_listing(state));
 }
 
@@ -875,8 +866,7 @@ export async function extension_hook(event, payload, state = game) {
         && (payload.how === 'loot' || payload.how === 'broken') ? 'every'
         : HOOK_RULES[event];
     for (const listener of [...listeners]) {
-        const copy = payload === undefined ? undefined : structuredClone(payload);
-        const answer = await listener(copy);
+        const answer = await listener(structuredClone(payload));
         if (rule === 'first-false' && (answer === false
             || (event === 'cmd_before' && answer === 'handled'))) return answer;
         if (rule === 'first-true' && (answer === true
