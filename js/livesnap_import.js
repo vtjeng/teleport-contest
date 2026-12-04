@@ -754,34 +754,48 @@ function restoreRngStream(ctx, rec) {
         c: hexWord(rec.counter), n: rec.remaining, m: rec.memory.map(hexWord), r: rec.results.map(hexWord) });
 }
 
+// A field table's conversions back to C values (js/livesnap.js WRITE_FIELD
+// names the forward direction). 'bool' keeps the record's boolean; 'flag'
+// stores it as 0 or 1.
+const READ_FIELD = {
+    bool: (v) => v, flag: Number, int64: num, species: unspecies, rooms: roomString,
+    glyph: (g) => glyphNumber(g), copy: (v) => [...v], hunger: (k) => at(X.HUNGER, k),
+    alignment: (k) => ix('alignment', k), level: (id, r) => dlevelOf(r.state, id),
+    monster: (ref, r) => r.ref(ref), object: (ref, r) => r.ref(ref),
+};
+// Stores each table field of `record` at its C path (js/livesnap.js field
+// tables); 0 rows are restored by hand.
+function readFields(r, table, record) {
+    for (const [name, row] of Object.entries(table)) {
+        if (!row) continue;
+        if (typeof row === 'object') {
+            readFields(r, row, record[name]);
+            continue;
+        }
+        const [conversion, path] = X.fieldPath(row);
+        const paths = path.split(',');
+        paths.forEach((p, i) => {
+            const v = paths.length > 1 ? record[name][i] : record[name];
+            const keys = p.split('.');
+            const last = keys.pop();
+            keys.reduce((o, k) => o[k], r.state)[last] = conversion ? READ_FIELD[conversion](v, r) : v;
+        });
+    }
+}
+
 // Hero (FIELDS 5.1), into the u that u_init_misc() made.
 function restoreHero(r, h) {
     const s = r.state;
     const u = s.u;
-    [u.ux, u.uy] = h.position;
-    [u.ux0, u.uy0] = h.previousPosition;
-    Object.assign(u, { dx: h.direction.dx, dy: h.direction.dy, dz: h.direction.dz });
+    readFields(r, X.HERO_FIELDS, h);
     if (h.travelTarget) [u.tx, u.ty] = h.travelTarget;
-    u.uz = dlevelOf(s, h.level);
-    u.uz0 = dlevelOf(s, h.previousLevel);
     if (h.destinationLevel) u.utolev = dlevelOf(s, h.destinationLevel);
     const t = h.destinationType;
     u.utotype = !h.destinationLevel ? 0 : ({ portal: 4, falling: 2, stairs: 1 }[t.mechanism] ?? 0)
         | (t.removePortal ? 0x10 : 0) | (t.deferred ? 0x20 : 0);
-    u.ucamefrom = dlevelOf(s, h.cameFromLevel);
-    u.umoved = h.moved;
-    u.last_str_turn = h.corridorTurnBias;
-    u.umovement = h.movementPoints;
-    const e = h.experience;
-    Object.assign(u, { ulevel: e.currentLevel, ulevelmax: e.highestRecoverableLevel,
-        ulevelpeak: e.highestLevelEver, uexp: num(e.experiencePoints), urexp: num(e.scoreExperience),
-        uhpinc: [...e.levelHpGains], ueninc: [...e.levelEnergyGains],
-        uhp: h.health.current, uhpmax: h.health.maximum, uhppeak: h.health.peakMaximum,
-        uen: h.energy.current, uenmax: h.energy.maximum, uenpeak: h.energy.peakMaximum });
     const p = h.polymorph;
-    Object.assign(u, { umonster: unspecies(p.baseSpecies), umonnum: unspecies(p.currentSpecies),
-        mcham: p.chameleonBaseSpecies ? unspecies(p.chameleonBaseSpecies) : 0, mh: p.currentHp,
-        mhmax: p.maximumHp, mtimedone: p.remainingTurns, mfemale: p.savedHumanGender === 'female' });
+    u.mcham = p.chameleonBaseSpecies ? unspecies(p.chameleonBaseSpecies) : 0;
+    u.mfemale = p.savedHumanGender === 'female';
     X.ATTRIBUTES.forEach((name, i) => {
         const a = h.attributes[name];
         u.acurr.a[i] = a.current;
@@ -800,77 +814,35 @@ function restoreHero(r, h) {
         Object.assign(u.uprops[i], { intrinsic: num(prop.intrinsic), extrinsic: num(prop.extrinsic),
             blocked: num(prop.blocked) });
     });
-    Object.assign(u, { nv_range: h.visionRanges.night, xray_range: h.visionRanges.xray,
-        unblind_telepat_range: h.visionRanges.unblindTelepathy, uhunger: h.hunger.nutrition,
-        uhs: at(X.HUNGER, h.hunger.category) });
-    const al = h.alignment;
-    u.ualign = { type: ix('alignment', al.type), record: al.record, abuse: al.abuse };
-    u.ualignbase = [ix('alignment', al.baseCurrent), ix('alignment', al.baseOriginal)];
-    Object.assign(u, { uluck: h.luck.base, moreluck: h.luck.carriedBonus });
-    const cb = h.combatBonuses;
-    Object.assign(u, { uhitinc: cb.toHit, udaminc: cb.damage, uac: cb.armorClass,
-        uspellprot: cb.spellProtection, usptime: cb.spellProtectionRemaining,
-        uspmtime: cb.spellProtectionInterval });
-    const pr = h.prayer;
-    Object.assign(u, { ugangr: pr.godAnger, ugifts: pr.artifactGifts, ublessed: pr.blessing,
-        ublesscnt: pr.blessingCooldown, uinvulnerable: pr.invulnerable, udg_cnt: pr.demigodTurns });
-    Object.assign(u, { urooms: roomString(h.rooms.currentRooms), urooms0: roomString(h.rooms.previousRooms),
-        uentered: roomString(h.rooms.enteredRooms), ushops: roomString(h.rooms.currentShops),
-        ushops0: roomString(h.rooms.previousShops), ushops_entered: roomString(h.rooms.enteredShops),
-        ushops_left: roomString(h.rooms.leftShops) });
-    u.utrap = h.trap.remainingTurns;
     u.utraptype = at(X.HERO_TRAP, h.trap.kind);
-    Object.assign(u, { uswallow: h.swallowing.active, uswldtim: h.swallowing.swallowedTurns,
-        ustuck: r.ref(h.swallowing.stuckTo), usteed: r.ref(h.riding.steed),
-        ugallop: h.riding.gallopTurns, urideturns: num(h.riding.totalRidingTurns) });
     u.ustuck_mid = u.ustuck?.m_id ?? 0;
     u.usteed_mid = u.usteed?.m_id ?? 0;
-    const pu = h.punishment;
-    s.uball = r.ref(pu.ball);
-    s.uchain = r.ref(pu.chain);
-    u.bc_felt = pu.feltMask;
-    u.bc_order = pu.displayOrder[0] === 'ball' ? 1 : pu.displayOrder[0] === 'chain' ? 2 : 0;
-    u.bglyph = glyphNumber(pu.ballUnderlyingGlyph);
-    u.cglyph = glyphNumber(pu.chainUnderlyingGlyph);
+    u.bc_order = h.punishment.displayOrder[0] === 'ball' ? 1 : h.punishment.displayOrder[0] === 'chain' ? 2 : 0;
     s.invent = r.chain(h.inventory, 'nobj');
     for (const [slot, g] of X.EQUIPMENT) s[g] = r.ref(h.equipment[slot]);
     s.unweapon = h.equipment.showBashingReminder;
     const sk = h.skills;
-    u.weapon_slots = sk.slots;
-    u.skills_advanced = sk.advances;
     sk.advancementHistory.forEach((k, i) => { u.skill_record[i] = ix('skill', k); });
     KEYS.skill.forEach((name, i) => {
         if (!name) return;
         const e = sk.skills[name];
         Object.assign(u.weapon_skills[i], { skill: e.current, max_skill: e.maximum, advance: e.advance });
     });
-    u.twoweap = sk.twoWeaponing;
     h.spells.forEach((sp, i) => {
         Object.assign(s.svs.spl_book[i], { sp_id: ix('object', sp.spell), sp_lev: sp.level, sp_know: sp.knowledge });
     });
     for (const [wire, c] of X.CONDUCT) u.uconduct[c] = h.conduct[wire];
-    const rp = h.roleplay;
-    Object.assign(u.uroleplay, { blind: rp.blind, nudist: rp.nudist, deaf: rp.deaf, pauper: rp.pauper,
-        reroll: rp.rerollEnabled, numbones: rp.bonesFilesLoaded, numrerolls: rp.rerollsUsed });
     for (const [wire, c] of X.EVENTS) {
         const v = h.events[wire];
         u.uevent[c] = typeof v === 'boolean' ? (v ? 1 : 0) : v;
     }
-    const po = h.possessions;
-    Object.assign(u.uhave, { amulet: po.amulet ? 1 : 0, bell: po.bell ? 1 : 0, book: po.book ? 1 : 0,
-        menorah: po.candelabrum ? 1 : 0, questart: po.questArtifact ? 1 : 0 });
     u.uachieved.fill(0);
     h.achievements.forEach((a, i) => {
         const n = ix('achievement', a.achievement);
         u.uachieved[i] = a.gender === 'female' ? -n : n;
     });
-    Object.assign(u, { umortality: h.mortality, ugrave_arise: unspecies(h.graveAriseSpecies),
-        umoney0: num(h.moneyAtStart), uinvault: h.vaultTurns, usleep: num(h.sleepStartMove),
-        ulycn: unspecies(h.lycanthropeSpecies),
-        usick_type: (h.sicknessKinds.includes('food poisoning') ? 1 : 0) | (h.sicknessKinds.includes('illness') ? 2 : 0),
-        umconf: h.confuseMonsterCharges, ucreamed: h.creamBlindnessTurns, uinwater: h.inWater,
-        uedibility: h.canSenseUnsafeFood, ucleansed: num(h.lastCleansedMove), uburied: h.buried,
-        uundetected: h.undetected, uhandedness: h.handedness === 'left-handed' ? 1 : 0 });
+    u.usick_type = (h.sicknessKinds.includes('food poisoning') ? 1 : 0) | (h.sicknessKinds.includes('illness') ? 2 : 0);
+    u.uhandedness = h.handedness === 'left-handed' ? 1 : 0;
 }
 
 // Object.assign() that keeps a C bit field the engine holds as a number

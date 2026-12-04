@@ -559,6 +559,101 @@ function roomSlots(chars) {
     return out;
 }
 
+// ── Field tables: one row per record field that holds one C value ──
+//
+// A table mirrors a record's shape, in record order. Each leaf maps a record
+// field to 'conversion:path', where path is the C value's place under the
+// game state (u.uexp is state.u.uexp) and conversion names an entry of
+// WRITE_FIELD here and of READ_FIELD in livesnap_import.js; a leaf without a
+// conversion holds the C value unchanged, and a path 'a,b' makes an [a, b]
+// pair. A 0 leaf is a field its record writes and reads by hand.
+// writeFields() fills a record from a table; livesnap_import.js readFields()
+// stores the record's values back, so both directions share one row.
+const WRITE_FIELD = {
+    bool: Boolean, flag: Boolean, int64, species, rooms: roomSlots,
+    glyph: (g) => rememberedGlyph(g), copy: (v) => [...v], hunger: (v) => HUNGER[v],
+    alignment: (v) => key('alignment', v), level: (d, w) => levelId(w.state, d),
+    monster: (mon, w) => w.monsterRef(mon), object: (obj, w) => w.objectRef(obj),
+};
+export const fieldPath = (row) => (row.includes(':') ? row.split(':') : [null, row]);
+function writeFields(w, table) {
+    return Object.fromEntries(Object.entries(table).map(([name, row]) => {
+        if (!row) return [name, undefined];
+        if (typeof row === 'object') return [name, writeFields(w, row)];
+        const [conversion, path] = fieldPath(row);
+        const values = path.split(',').map((p) => {
+            const v = p.split('.').reduce((o, k) => o[k], w.state);
+            return conversion ? WRITE_FIELD[conversion](v, w) : v;
+        });
+        return [name, values.length > 1 ? values : values[0]];
+    }));
+}
+
+// Hero (FIELDS 5.1) fields that hold one value of C's struct you each.
+const HERO_FIELDS = {
+    position: 'u.ux,u.uy', previousPosition: 'u.ux0,u.uy0',
+    direction: { dx: 'u.dx', dy: 'u.dy', dz: 'u.dz' },
+    travelTarget: 0, level: 'level:u.uz', previousLevel: 'level:u.uz0',
+    destinationLevel: 0, destinationType: 0, cameFromLevel: 'level:u.ucamefrom',
+    moved: 'bool:u.umoved', corridorTurnBias: 'u.last_str_turn', movementPoints: 'u.umovement',
+    experience: { currentLevel: 'u.ulevel', highestRecoverableLevel: 'u.ulevelmax',
+        highestLevelEver: 'u.ulevelpeak', experiencePoints: 'int64:u.uexp',
+        scoreExperience: 'int64:u.urexp', levelHpGains: 'copy:u.uhpinc',
+        levelEnergyGains: 'copy:u.ueninc' },
+    health: { current: 'u.uhp', maximum: 'u.uhpmax', peakMaximum: 'u.uhppeak' },
+    energy: { current: 'u.uen', maximum: 'u.uenmax', peakMaximum: 'u.uenpeak' },
+    polymorph: { baseSpecies: 'species:u.umonster', currentSpecies: 'species:u.umonnum',
+        chameleonBaseSpecies: 0, currentHp: 'u.mh', maximumHp: 'u.mhmax',
+        remainingTurns: 'u.mtimedone', savedHumanCurrentAttributes: 0,
+        savedHumanMaximumAttributes: 0, savedHumanGender: 0, appearance: 0 },
+    attributes: 0, properties: 0,
+    visionRanges: { night: 'u.nv_range', xray: 'u.xray_range',
+        unblindTelepathy: 'u.unblind_telepat_range' },
+    hunger: { nutrition: 'u.uhunger', category: 'hunger:u.uhs' },
+    // u.ualignbase[A_CURRENT 0] and [A_ORIGINAL 1].
+    alignment: { type: 'alignment:u.ualign.type', record: 'u.ualign.record',
+        abuse: 'u.ualign.abuse', baseOriginal: 'alignment:u.ualignbase.1',
+        baseCurrent: 'alignment:u.ualignbase.0' },
+    luck: { base: 'u.uluck', carriedBonus: 'u.moreluck' },
+    combatBonuses: { toHit: 'u.uhitinc', damage: 'u.udaminc', armorClass: 'u.uac',
+        spellProtection: 'u.uspellprot', spellProtectionRemaining: 'u.usptime',
+        spellProtectionInterval: 'u.uspmtime' },
+    prayer: { godAnger: 'u.ugangr', artifactGifts: 'u.ugifts', blessing: 'u.ublessed',
+        blessingCooldown: 'u.ublesscnt', invulnerable: 'bool:u.uinvulnerable',
+        demigodTurns: 'u.udg_cnt' },
+    rooms: { currentRooms: 'rooms:u.urooms', previousRooms: 'rooms:u.urooms0',
+        enteredRooms: 'rooms:u.uentered', currentShops: 'rooms:u.ushops',
+        previousShops: 'rooms:u.ushops0', enteredShops: 'rooms:u.ushops_entered',
+        leftShops: 'rooms:u.ushops_left' },
+    trap: { kind: 0, remainingTurns: 'u.utrap' },
+    swallowing: { active: 'bool:u.uswallow', swallowedTurns: 'u.uswldtim',
+        stuckTo: 'monster:u.ustuck' },
+    riding: { steed: 'monster:u.usteed', gallopTurns: 'u.ugallop',
+        totalRidingTurns: 'int64:u.urideturns' },
+    punishment: { ball: 'object:uball', chain: 'object:uchain', feltMask: 'u.bc_felt',
+        displayOrder: 0, ballUnderlyingGlyph: 'glyph:u.bglyph',
+        chainUnderlyingGlyph: 'glyph:u.cglyph' },
+    equipment: 0, inventory: 0,
+    skills: { slots: 'u.weapon_slots', advances: 'u.skills_advanced',
+        advancementHistory: 0, skills: 0, twoWeaponing: 'bool:u.twoweap' },
+    spells: 0, conduct: 0,
+    roleplay: { blind: 'u.uroleplay.blind', nudist: 'u.uroleplay.nudist',
+        deaf: 'u.uroleplay.deaf', pauper: 'u.uroleplay.pauper',
+        rerollEnabled: 'u.uroleplay.reroll', bonesFilesLoaded: 'u.uroleplay.numbones',
+        rerollsUsed: 'u.uroleplay.numrerolls' },
+    events: 0,
+    possessions: { amulet: 'flag:u.uhave.amulet', bell: 'flag:u.uhave.bell',
+        book: 'flag:u.uhave.book', candelabrum: 'flag:u.uhave.menorah',
+        questArtifact: 'flag:u.uhave.questart' },
+    achievements: 0, mortality: 'u.umortality', graveAriseSpecies: 'species:u.ugrave_arise',
+    moneyAtStart: 'int64:u.umoney0', vaultTurns: 'u.uinvault', sleepStartMove: 'int64:u.usleep',
+    lycanthropeSpecies: 'species:u.ulycn', sicknessKinds: 0,
+    confuseMonsterCharges: 'u.umconf', creamBlindnessTurns: 'u.ucreamed',
+    inWater: 'bool:u.uinwater', canSenseUnsafeFood: 'bool:u.uedibility',
+    lastCleansedMove: 'int64:u.ucleansed', buried: 'bool:u.uburied',
+    undetected: 'bool:u.uundetected', handedness: 0, extensions: 0,
+};
+
 function HeroRecord(w) {
     const s = w.state;
     const u = s.u;
@@ -595,15 +690,23 @@ function HeroRecord(w) {
     // BCPOS_DIFFER 0, BCPOS_CHAIN 1 (chain on top), BCPOS_BALL 2 (ball on top).
     const displayOrder = [[], ['ball', 'chain'], ['chain', 'ball']][u.bc_order] ?? [];
     const self = { kind: 'self', value: null };
-    return {
-        position: [u.ux, u.uy],
-        previousPosition: [u.ux0, u.uy0],
-        direction: { dx: u.dx, dy: u.dy, dz: u.dz },
+    const h = writeFields(w, HERO_FIELDS);
+    Object.assign(h.polymorph, {
+        chameleonBaseSpecies: u.mcham > 0 ? species(u.mcham) : null,
+        savedHumanCurrentAttributes: attributeSet(u.macurr),
+        savedHumanMaximumAttributes: attributeSet(u.mamax),
+        savedHumanGender: u.mfemale ? 'female' : 'male',
+        // youmonst's m_ap_type / mappearance: the hero's disguise.
+        appearance: s.youmonst?.m_ap_type ? MonsterAppearance(w, s.youmonst) : self,
+    });
+    h.trap.kind = u.utrap ? HERO_TRAP[u.utraptype] : 'none';
+    h.punishment.displayOrder = s.uball && s.uchain ? displayOrder : [];
+    h.skills.advancementHistory = u.skill_record.slice(0, u.skills_advanced).map((sk) => key('skill', sk));
+    h.skills.skills = skills;
+    return Object.assign(h, {
         // FIELDS 5.1: (u.tx, u.ty) only while context.travel is set; null
         // once travel ends, although C keeps u.tx and u.ty.
         travelTarget: s.context.travel ? [u.tx, u.ty] : null,
-        level: lid(u.uz),
-        previousLevel: lid(u.uz0),
         // u.utolev / u.utotype (UTOTYPE_* bits): a pending level change.
         destinationLevel: totype ? lid(u.utolev) : null,
         destinationType: {
@@ -612,109 +715,29 @@ function HeroRecord(w) {
             removePortal: Boolean(totype & 0x10),
             deferred: Boolean(totype & 0x20),
         },
-        cameFromLevel: lid(u.ucamefrom),
-        moved: Boolean(u.umoved),
-        corridorTurnBias: u.last_str_turn,
-        movementPoints: u.umovement,
-        experience: {
-            currentLevel: u.ulevel, highestRecoverableLevel: u.ulevelmax,
-            highestLevelEver: u.ulevelpeak, experiencePoints: int64(u.uexp),
-            scoreExperience: int64(u.urexp), levelHpGains: [...u.uhpinc],
-            levelEnergyGains: [...u.ueninc],
-        },
-        health: { current: u.uhp, maximum: u.uhpmax, peakMaximum: u.uhppeak },
-        energy: { current: u.uen, maximum: u.uenmax, peakMaximum: u.uenpeak },
-        polymorph: {
-            baseSpecies: species(u.umonster), currentSpecies: species(u.umonnum),
-            chameleonBaseSpecies: u.mcham > 0 ? species(u.mcham) : null,
-            currentHp: u.mh, maximumHp: u.mhmax, remainingTurns: u.mtimedone,
-            savedHumanCurrentAttributes: attributeSet(u.macurr),
-            savedHumanMaximumAttributes: attributeSet(u.mamax),
-            savedHumanGender: u.mfemale ? 'female' : 'male',
-            // youmonst's m_ap_type / mappearance: the hero's disguise.
-            appearance: s.youmonst?.m_ap_type
-                ? MonsterAppearance(w, s.youmonst) : self,
-        },
         attributes,
         properties,
-        visionRanges: { night: u.nv_range, xray: u.xray_range,
-            unblindTelepathy: u.unblind_telepat_range },
-        hunger: { nutrition: u.uhunger, category: HUNGER[u.uhs] },
-        // u.ualignbase[A_CURRENT 0] and [A_ORIGINAL 1].
-        alignment: { type: key('alignment', u.ualign.type), record: u.ualign.record,
-            abuse: u.ualign.abuse, baseOriginal: key('alignment', u.ualignbase[1]),
-            baseCurrent: key('alignment', u.ualignbase[0]) },
-        luck: { base: u.uluck, carriedBonus: u.moreluck },
-        combatBonuses: { toHit: u.uhitinc, damage: u.udaminc, armorClass: u.uac,
-            spellProtection: u.uspellprot, spellProtectionRemaining: u.usptime,
-            spellProtectionInterval: u.uspmtime },
-        prayer: { godAnger: u.ugangr, artifactGifts: u.ugifts, blessing: u.ublessed,
-            blessingCooldown: u.ublesscnt, invulnerable: Boolean(u.uinvulnerable),
-            demigodTurns: u.udg_cnt },
-        rooms: {
-            currentRooms: roomSlots(u.urooms), previousRooms: roomSlots(u.urooms0),
-            enteredRooms: roomSlots(u.uentered), currentShops: roomSlots(u.ushops),
-            previousShops: roomSlots(u.ushops0), enteredShops: roomSlots(u.ushops_entered),
-            leftShops: roomSlots(u.ushops_left),
-        },
-        trap: { kind: u.utrap ? HERO_TRAP[u.utraptype] : 'none', remainingTurns: u.utrap },
-        swallowing: { active: Boolean(u.uswallow), swallowedTurns: u.uswldtim,
-            stuckTo: w.monsterRef(u.ustuck) },
-        riding: { steed: w.monsterRef(u.usteed), gallopTurns: u.ugallop,
-            totalRidingTurns: int64(u.urideturns) },
-        punishment: {
-            ball: ent(s.uball), chain: ent(s.uchain), feltMask: u.bc_felt,
-            displayOrder: s.uball && s.uchain ? displayOrder : [],
-            ballUnderlyingGlyph: rememberedGlyph(u.bglyph),
-            chainUnderlyingGlyph: rememberedGlyph(u.cglyph),
-        },
         equipment: {
             ...Object.fromEntries(EQUIPMENT.map(([slot, g]) => [slot, ent(s[g])])),
             // gu.unweapon: the next attack announces bashing.
             showBashingReminder: Boolean(s.unweapon),
         },
         inventory: chain(s.invent, 'nobj').map(objectId),
-        skills: {
-            slots: u.weapon_slots, advances: u.skills_advanced,
-            advancementHistory: u.skill_record.slice(0, u.skills_advanced)
-                .map((sk) => key('skill', sk)),
-            skills, twoWeaponing: Boolean(u.twoweap),
-        },
         // svs.spl_book[]: learned slots up to the first NO_SPELL (0).
         spells: (s.svs?.spl_book ?? []).filter((sp) => sp?.sp_id > 0).map((sp) => ({
             spell: key('object', sp.sp_id), level: sp.sp_lev, knowledge: sp.sp_know })),
         conduct: Object.fromEntries(CONDUCT.map(([wire, c]) => [wire, u.uconduct[c]])),
-        roleplay: { blind: u.uroleplay.blind, nudist: u.uroleplay.nudist,
-            deaf: u.uroleplay.deaf, pauper: u.uroleplay.pauper,
-            rerollEnabled: u.uroleplay.reroll, bonesFilesLoaded: u.uroleplay.numbones,
-            rerollsUsed: u.uroleplay.numrerolls },
         // uheard_tune and uhand_of_elbereth are 0..3; the rest are booleans.
         events: Object.fromEntries(EVENTS.map(([wire, c]) => [wire,
             wire === 'castleTuneKnowledge' || wire === 'handOfElbereth'
                 ? u.uevent[c] : Boolean(u.uevent[c])])),
-        possessions: { amulet: Boolean(u.uhave.amulet), bell: Boolean(u.uhave.bell),
-            book: Boolean(u.uhave.book), candelabrum: Boolean(u.uhave.menorah),
-            questArtifact: Boolean(u.uhave.questart) },
         achievements,
-        mortality: u.umortality,
-        graveAriseSpecies: species(u.ugrave_arise),
-        moneyAtStart: int64(u.umoney0),
-        vaultTurns: u.uinvault,
-        sleepStartMove: int64(u.usleep),
-        lycanthropeSpecies: species(u.ulycn),
         // u.usick_type: SICK_VOMITABLE 1, SICK_NONVOMITABLE 2.
         sicknessKinds: [[1, 'food poisoning'], [2, 'illness']]
             .filter(([bit]) => u.usick_type & bit).map(([, k]) => k),
-        confuseMonsterCharges: u.umconf,
-        creamBlindnessTurns: u.ucreamed,
-        inWater: Boolean(u.uinwater),
-        canSenseUnsafeFood: Boolean(u.uedibility),
-        lastCleansedMove: int64(u.ucleansed),
-        buried: Boolean(u.uburied),
-        undetected: Boolean(u.uundetected),
         handedness: u.uhandedness ? 'left-handed' : 'right-handed', // LEFT_HANDED 1
         extensions: {},
-    };
+    });
 }
 
 // ── Command context (FIELDS 12.1): C's svc.context, state.context, and the
@@ -2785,7 +2808,7 @@ export function exportLivesnap(state, launch, counters) {
 // each of them backwards.
 export {
     FLAG_BOOLEANS, DISCLOSE, DISCO_SORT, LOOT_SORT, VANQUISHED_SORT, MENU_INVERT, PREVMSG,
-    PREFERRED_PET, ATTRIBUTES, HUNGER, HERO_TRAP, EQUIPMENT, CONDUCT, EVENTS, ENGRAVING_TYPE,
+    PREFERRED_PET, ATTRIBUTES, HUNGER, HERO_FIELDS, HERO_TRAP, EQUIPMENT, CONDUCT, EVENTS, ENGRAVING_TYPE,
     MESSAGE_KIND, LEVEL_FLAG_ROWS, BRANCH_TYPES, ANCHORS, LUA_ALIGN, AMASK, FEATURE_ROWS,
     MSALIGN, MAPSEEN_FLAG_ROWS, QUEST_ROWS, ARTIFACT_ROWS, KILLER_FORMATS, RAY_DIRS, STRIKE_DIRS,
     MONSTER_STATUSES, TRANSIT_BITS, SPEEDS, OBJECT_FLAGS, LOSS_REASONS, CORPSE_GENDERS, COLUMNS,
