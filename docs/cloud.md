@@ -2931,3 +2931,4 @@ label `purpose=teleport-replay`, and keep their data in
 | 2026-12-01 15:25 PST | spec2ag-checks | c3d-highcpu-60 | us-west1-c | 0.096 | 0.052 | exit 0 | load 47.1 of 60 mean, peak 23.0 GB | run-commit at f256e819: `node .cache/lead/source-checks.mjs .`; setup 110 s, command 128 s |
 | 2026-12-01 16:17 PST | base-r1-checks | c3d-highcpu-60 | us-central1-a | 0.094 | 0.051 | exit 0 | load 50.2 of 60 mean, peak 25.5 GB | run-commit at 55ee7c53: `node .cache/lead/source-checks.mjs .`; setup 101 s, command 140 s |
 | 2026-12-01 17:04 PST | linux-checks | c3d-highcpu-60 | us-central1-a | 0.094 | 0.051 | exit 0 | load 50.3 of 60 mean, peak 25.0 GB | run-commit at c68e16de: `node .cache/lead/source-checks.mjs .`; setup 89 s, command 138 s |
+| 2026-12-03 18:20 PST | p2-cycle4-lite-bench1 | c3d-highcpu-8 | us-central1-f | 2.614 | 0.188 | exit 0 | load 1.4 of 8 mean, peak 1.3 GB | run-commit at b9192cbb: `bash .cache/c4/vm-cycle4.sh`; setup 100 s, command 2297 s |
