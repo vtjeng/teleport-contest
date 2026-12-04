@@ -984,3 +984,18 @@ test('an import keeps a teleported engraving unrevealed until it is drawn', asyn
         { keys: 10, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
     assert.deepEqual(result, { checked: 1, failed: 0 });
 });
+
+// tty_clear_nhwindow() erases row 0 only while ttyDisplay->toplin is set, so
+// a message window emptied without a clear leaves its text showing: here a
+// getpos error after a corner menu (boundary 10) and an answered prompt
+// after an escape (boundary 63). Our own record keeps that row
+// (js/livesnap.js ttyScreen() `staleTopLine`), and the reload shows it.
+test('a reload of our own record keeps a top line left showing after its window was emptied', async () => {
+    const { checkSession } = await import('./livesnap-roundtrip.mjs');
+    for (const [name, at] of [['corner-menu-dismissal-keeps-short-message', '10'], ['retired-prompt-survives-escape', '63']]) {
+        const result = await checkSession(
+            new URL(`../recordings/wintty.c/${name}.session.json`, import.meta.url).pathname, at,
+            { keys: 10, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
+        assert.deepEqual(result, { checked: 1, failed: 0 }, name);
+    }
+});

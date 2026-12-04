@@ -2571,7 +2571,7 @@ export function PresentationDocument(w) {
         statusTimeShown: state.flags.time && state._statusTimeShown != null
             && Number(state._statusTimeShown) !== state.moves ? int64(state._statusTimeShown) : null,
         extensions: { ...wizardOptions(w),
-            ...display?.grid ? { [TTY_SCREEN]: ttyScreen(display) } : {} },
+            ...display?.grid ? { [TTY_SCREEN]: ttyScreen(display, state) } : {} },
     };
 }
 
@@ -2595,10 +2595,16 @@ export function PresentationDocument(w) {
 // startup message, such as a WIZKIT or options-file error, went out through
 // tty_raw_print(), and the reported cursor is then its raw cursor for the
 // rest of the game.
+// `staleTopLine` is the text row 0 still shows while the message window is
+// empty (ttyDisplay->toplin TOPLINE_EMPTY): tty_clear_nhwindow() erases row 0
+// only when toplin is set, so the text stays until a message replaces it.
 export const TTY_SCREEN = 'io.github.vtjeng.teleport.tty-screen.v1';
-function ttyScreen(display) {
+function ttyScreen(display, state) {
     const raw = display.nomuxRaw;
-    return { ...raw?.active ? { rawCursor: [raw.row, raw.col] } : {}, rows: display.grid.map((row) => {
+    const stale = display.toplin === TOPLINE_EMPTY && state._pending_message
+        && display.grid[0].map((c) => c.ch).join('').trimEnd() === state._pending_message.trimEnd() && state._pending_message;
+    return { ...raw?.active ? { rawCursor: [raw.row, raw.col] } : {}, ...stale ? { staleTopLine: stale } : {},
+        rows: display.grid.map((row) => {
         const runs = [];
         for (const { ch, color, attr } of row) {
             const last = runs.at(-1);
