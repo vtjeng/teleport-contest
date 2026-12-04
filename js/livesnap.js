@@ -2571,7 +2571,7 @@ export function PresentationDocument(w) {
         statusTimeShown: state.flags.time && state._statusTimeShown != null
             && Number(state._statusTimeShown) !== state.moves ? int64(state._statusTimeShown) : null,
         extensions: { ...wizardOptions(w),
-            ...display?.grid ? { [TTY_SCREEN]: ttyScreen(display.grid) } : {} },
+            ...display?.grid ? { [TTY_SCREEN]: ttyScreen(display) } : {} },
     };
 }
 
@@ -2590,9 +2590,15 @@ export function PresentationDocument(w) {
 // `cells` is a string of one code point per cell, or, for a cell holding
 // some other string (a symbol with a variation selector, say), a one-element
 // array, so that iterating `cells` yields one cell each time either way.
+// `rawCursor` [row, col] is present while recorder patch 006's raw mode is on
+// (js/tty_rawprint.js nomux_enter_raw_mode()): the mode is sticky once a
+// startup message, such as a WIZKIT or options-file error, went out through
+// tty_raw_print(), and the reported cursor is then its raw cursor for the
+// rest of the game.
 export const TTY_SCREEN = 'io.github.vtjeng.teleport.tty-screen.v1';
-function ttyScreen(grid) {
-    return { rows: grid.map((row) => {
+function ttyScreen(display) {
+    const raw = display.nomuxRaw;
+    return { ...raw?.active ? { rawCursor: [raw.row, raw.col] } : {}, rows: display.grid.map((row) => {
         const runs = [];
         for (const { ch, color, attr } of row) {
             const last = runs.at(-1);

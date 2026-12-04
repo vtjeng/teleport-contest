@@ -391,6 +391,31 @@ test('our own record keeps debug_hunger and debug_mongen through an import', asy
     await other.session.close();
 });
 
+test('our own record keeps the recorder\'s raw-mode cursor through an import', async () => {
+    // A WIZKIT file that cannot be read is reported through tty_raw_print()
+    // at startup (files.c read_wizkit()), which turns on recorder patch 006's
+    // sticky raw mode: the reported cursor stays at the raw cursor, row 1
+    // column 0 after the one-line report, for the rest of the game.
+    // /nonexistent is a path no sandbox has; the keys pass the report, the
+    // legacy text and the welcome message, then search once.
+    const config = { ...CONFIG, nethackrc: `${CONFIG.nethackrc}WIZKIT=/nonexistent\n` };
+    const { session } = await createSession(config);
+    const played = await play(session, ['\n', ' ', ' ', 's']);
+    assert.deepEqual(played.at(-1).screen.cursor, { row: 1, col: 0, visible: true });
+    const record = await session.exportLivesnap();
+    await session.close();
+    const imported = await importLivesnap(structuredClone(record), config);
+    assert.deepEqual(imported.observation.screen.cursor, { row: 1, col: 0, visible: true });
+    assert.deepEqual((await imported.session.step('s')).screen.cursor, { row: 1, col: 0, visible: true });
+    await imported.session.close();
+    // Another writer's record, without our screen extension, imports as a
+    // restore in a new process does, with raw mode off.
+    delete record.game.parts.presentation.extensions['io.github.vtjeng.teleport.tty-screen.v1'];
+    const other = await importLivesnap(record, config);
+    assert.notDeepEqual(other.observation.screen.cursor, { row: 1, col: 0, visible: true });
+    await other.session.close();
+});
+
 test('a monster dead at the boundary is purged after an import as in the exporting game', async () => {
     // FIELDS 6.1: a `deleted` monster is a dead node awaiting dmonsfree(),
     // and a reader rebuilds the cleanup counter (iflags.purge_monsters)

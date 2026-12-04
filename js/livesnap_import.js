@@ -1966,4 +1966,6 @@ async function redraw(state, p, glyphs) {
     // ttyScreen()), so the import shows what that game showed.
     const screen = p?.extensions?.[X.TTY_SCREEN];
     if (screen) restoreScreenCells(screen.rows, state);
+    // The recorder's sticky raw mode, and its cursor (ttyScreen()).
+    if (screen?.rawCursor) Object.assign(state.nhDisplay.nomuxRaw, { active: true, row: screen.rawCursor[0], col: screen.rawCursor[1] });
 }
