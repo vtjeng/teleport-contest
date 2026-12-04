@@ -15,6 +15,7 @@ import { test } from 'node:test';
 import { regex_compile, regex_error_desc, regex_init, regex_match } from '../js/posixregex.js';
 import { glibc_regcomp, glibc_regexec } from '../js/glibc_regex.js';
 import { recorderHost } from '../js/recorder_host.js';
+import { Snapshots } from '../js/undo.js';
 
 const ORACLE = new URL('../experiments/host-parity/regex-oracle/', import.meta.url);
 
@@ -85,4 +86,21 @@ test('a back-reference search gives up with REG_ESPACE past its budget', () => {
     const { preg } = glibc_regcomp('(.*)\\1(.*)\\2(.*)\\3x');
     assert.equal(glibc_regexec(preg, 'a'.repeat(255)), 12);
     assert.equal(glibc_regexec(glibc_regcomp('(.*)\\1x').preg, 'a'.repeat(255)), 1);
+});
+
+test('js/undo.js never walks a compiled pattern', () => {
+    // A compiled pattern stays in game state for the rest of the game (each
+    // MENUCOLOR, MSGTYPE and AUTOPICKUP_EXCEPTION rule holds one), and
+    // js/undo.js's capture compares every object it can reach at every move.
+    // It skips an object that is frozen and holds no objects
+    // (Snapshots.kidsOf()), so the automaton must be built that way. When
+    // each byte set was a Uint8Array, 40 short rules put 668 byte arrays
+    // (171,008 bytes) in every capture. The pattern has a bracket, a class
+    // operator, an anchor, a repetition, a group and a back-reference, so
+    // every kind of state appears.
+    const { err, preg } = glibc_regcomp('^(a[b-d]\\w*)x{2,3}\\1');
+    assert.equal(err, 0);
+    const holder = new Snapshots().holderOf(preg);
+    assert.ok(holder.frozen, 'the compiled pattern is frozen');
+    assert.equal(holder.frozen.kids.length, 0, 'the walk reaches nothing below it');
 });

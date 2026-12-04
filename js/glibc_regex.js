@@ -66,11 +66,20 @@ const ANCHOR_TESTS = {
 };
 const wordAt = (t, p) => p >= 0 && p < t.length && isWord(t.charCodeAt(p));
 
+// A set of bytes as a 256-character string: character b is \x01 when byte b
+// is in the set and \0 when it is not. A string, not a Uint8Array, because
+// the compiled pattern sits in game state (the rules of options.c and
+// pickup.c), which js/undo.js compares at every move: a string is one
+// value it compares by reference, while each byte array would be read in
+// full at every capture (see glibc_regcomp()).
+const setText = (bytes) => String.fromCharCode(...bytes);
+const inSet = (set, b) => set.charCodeAt(b) === 1;
+
 // A set of the bytes `test` accepts, complemented when `negate` is set.
 function byteSet(test, negate = false) {
     const set = new Uint8Array(256);
     for (let b = 0; b < 256; b++) set[b] = Number(Boolean(test(b)) !== negate);
-    return set;
+    return setText(set);
 }
 
 // build_charclass(): REG_ECTYPE for a name that is not a C class.
@@ -80,7 +89,7 @@ function charClass(name) {
 }
 
 // The parse tree: null matches the empty string; otherwise an array whose
-// first element is its kind: ['set', bytes], ['cat', a, b], ['alt', a, b],
+// first element is its kind: ['set', set string], ['cat', a, b], ['alt', a, b],
 // ['rep', a, min, max] (max -1 for no bound), ['group', index, a],
 // ['ref', index] and ['anchor', test].
 function parser(pattern) {
@@ -331,7 +340,7 @@ function parser(pattern) {
             if (tok.type === ']') break;
         }
         pos += tok.len;
-        return ['set', negate ? set.map((b) => 1 - b) : set];
+        return ['set', setText(negate ? set.map((b) => 1 - b) : set)];
     }
 
     next();
@@ -388,7 +397,13 @@ function buildNfa(tree) {
 export function glibc_regcomp(pattern) {
     try {
         const { tree, backrefs } = parser(pattern.split('\0')[0]);
-        return { err: 0, preg: { ...buildNfa(tree), backrefs } };
+        const { states, start } = buildNfa(tree);
+        // Frozen, so that js/undo.js never walks the automaton: it skips a
+        // frozen object whose slots hold no objects (Snapshots.kidsOf()), and
+        // the states hold only numbers, set strings and the ANCHOR_TESTS
+        // functions. regexec() only reads it.
+        for (const state of states) Object.freeze(state);
+        return { err: 0, preg: Object.freeze({ states: Object.freeze(states), start, backrefs }) };
     } catch (e) {
         if (e instanceof RegcompFailure) return { err: e.err, preg: null };
         throw e;
@@ -412,7 +427,7 @@ export function glibc_regexec({ states, start, backrefs }, text) {
             const [kind, out, arg] = states[s];
             if (kind === S_MATCH) return 0;
             if (kind === S_SET) {
-                if (p < text.length && arg[text.charCodeAt(p)]) following.push(out);
+                if (p < text.length && inSet(arg, text.charCodeAt(p))) following.push(out);
             } else if (kind === S_SPLIT) {
                 current.push(arg, out);
             } else if (kind !== S_ANCHOR || arg(text, p)) {
@@ -440,7 +455,7 @@ function searchWithCaptures(states, start, backrefs, text) {
         const [kind, out, arg] = states[s];
         if (kind === S_MATCH) return 0;
         if (kind === S_SET) {
-            if (p < text.length && arg[text.charCodeAt(p)]) stack.push([out, p + 1, caps]);
+            if (p < text.length && inSet(arg, text.charCodeAt(p))) stack.push([out, p + 1, caps]);
         } else if (kind === S_SPLIT) {
             stack.push([arg, p, caps], [out, p, caps]);
         } else if (kind === S_ANCHOR) {
