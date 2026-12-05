@@ -422,11 +422,19 @@ const FAMILIES = {
         for (let round = 0; round < rng.range(2, 4); round++) {
             const d = game.adjacent(/priest/u);
             if (!d) break;
-            const amount = rng.pick([0, rng.range(1, 199), rng.range(200, 399), rng.range(400, 799), rng.range(800, 2400)]);
             await game.press(`#chat\r${d}`);
-            // The request for a contribution waits for a key first.
+            // The request for a contribution waits for a key first. The
+            // offer is chosen around the priest's two suggestions (A or 2A),
+            // which priest_talk() compares it with.
             for (let i = 0; i < 4 && game.o.phase !== 'command'; i++) {
-                if (/How much will you offer/u.test(game.top())) { await game.press(`${amount}\r`); break; }
+                const m = /How much will you offer \(suggested: (\d+) or (\d+)\)/u.exec(game.top());
+                if (m) {
+                    const a = Number(m[1]);
+                    const amount = rng.pick([0, rng.range(1, Math.max(1, a >> 1)), rng.range(a >> 1, a - 1),
+                        rng.range(a, 2 * a - 1), rng.range(2 * a, 3 * a - 1), rng.range(3 * a, 4 * a)]);
+                    await game.press(`${amount}\r`);
+                    break;
+                }
                 await game.press('\r');
             }
             await game.settle(20);
@@ -477,6 +485,11 @@ const FAMILIES = {
         game.g.level.locations.forEach((col, x) => col.forEach((loc, y) => {
             if ([FOUNTAIN, TREE, DOOR].includes(loc.typ) || (IS_WALL(loc.typ) && loc.roomno)) targets.push([x, y]);
         }));
+        // watch_dig() warns only when a watchman sees the hero: dig next to
+        // one where the town has one.
+        const watch = game.monsters().filter((m) => /watch/u.test(m.data.pmnames.filter(Boolean).join('/')));
+        const near = (t) => watch.some((m) => Math.abs(m.mx - t[0]) <= 4 && Math.abs(m.my - t[1]) <= 4);
+        if (targets.some(near)) targets.splice(0, targets.length, ...targets.filter(near));
         for (let round = 0; round < 2 && targets.length; round++) {
             const [tx, ty] = rng.pick(targets);
             const spot = Object.values(DIRS).map(([dx, dy]) => [tx + dx, ty + dy])
