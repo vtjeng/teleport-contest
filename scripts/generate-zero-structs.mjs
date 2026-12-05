@@ -6,6 +6,7 @@
 //   js/flag.js           iflags         struct instance_flags (flag.h)
 //                        flags          struct flag           (flag.h)
 //   js/program_state.js  program_state  struct sinfo          (hack.h)
+//                        level_status   struct levelstatus    (hack.h)
 //
 // Each output holds one function per struct that returns a new object with
 // every member of that struct at C's zero value. structTable() gives the
@@ -149,12 +150,15 @@ export const TARGETS = [
     {
         output: 'js/program_state.js',
         headers: ['hack.h'],
-        roots: ['sinfo'],
+        roots: ['sinfo', 'levelstatus'],
         source: 'include/hack.h',
         about: [
-            'C zero-initializes program_state (struct sinfo). zero_sinfo()',
-            'returns a new object holding every member at C\'s zero value, and',
-            'js/gstate.js creates state.program_state from it at process start.',
+            'C zero-initializes program_state (struct sinfo) and level_status',
+            '(struct levelstatus). Each zero_<struct>() returns a new object',
+            'holding every member at C\'s zero value. js/gstate.js creates',
+            'state.program_state and state.level_status from them at process',
+            'start, and decl.c level_status_init()\'s callers replace',
+            'state.level_status with a fresh zero_levelstatus().',
         ],
     },
 ];

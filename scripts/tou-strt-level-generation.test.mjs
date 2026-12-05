@@ -28,9 +28,11 @@ test('special room filling belongs to makelevel or post-topology direct finaliza
     assert.match(cMake, /Fill all special rooms now, regardless[\s\S]*fill_special_room\(&svr\.rooms\[i\]\);/u); // mklev.c1414–1418 common tail.
     const jsMake = js.slice(js.indexOf('async function makelevel('), js.indexOf('// C ref: mklev.c mk_knox_portal()'));
     // Five special-generation returns and the ordinary common tail all use
-    // the shared fill-then-theme helper.
+    // the shared fill-then-theme helper, which sets level_status.shkready
+    // between the two (mklev.c:1423) and marks the level ready after them
+    // (mklev.c:1433).
     assert.match(jsMake,
-        /const finishLevelGeneration = async \(\) => \{\s*await fillSpecialRooms\(\);\s*(?:\/\/[^\n]*\n\s*)?themerooms_post_level_generate\(g\);\s*\};/u);
+        /const finishLevelGeneration = async \(\) => \{\s*await fillSpecialRooms\(\);\s*(?:\/\/[^\n]*\n\s*)?g\.level_status\.shkready = 1;\s*(?:\/\/[^\n]*\n\s*)?themerooms_post_level_generate\(g\);\s*(?:\/\/[^\n]*\n\s*)?g\.level_status\.making = 0, g\.level_status\.ready = 1;\s*\};/u);
     assert.equal((jsMake.match(/await fillSpecialRooms\(\);/gu) ?? []).length, 1);
     // The below-Medusa procedural maze is another makemaz() branch which
     // needs the same post-generation filling as named special levels.

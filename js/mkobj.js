@@ -2957,6 +2957,14 @@ export function place_object(obj, x, y, env = {}) {
         obj.ox = x;
         obj.oy = y;
         obj.where = OBJ_FLOOR;
+        // mkobj.c:2374-2377: placed outside a shop, no_charge no longer
+        // applies. level_status.shkready keeps the shop tests from running
+        // before the level's shopkeepers are known. A test's hand-built
+        // state without level_status reads it as C's zero.
+        if (state.level_status?.shkready && obj.no_charge
+            && !costly_spot(x, y, state)
+            && !costly_adjacent(find_objowner(obj, x, y, state), x, y, state))
+            obj.no_charge = 0;
         obj.nobj = state.level.objlist ?? null;
         state.level.objlist = obj;
         // block_point rebuilds from the floor grid, so run it after insertion.

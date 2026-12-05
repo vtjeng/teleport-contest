@@ -6,6 +6,7 @@
 // Uses the real game PRNG (not a separate layout PRNG) for bit-exact parity.
 
 import { game } from './gstate.js';
+import { zero_levelstatus } from './program_state.js';
 import { panic } from './end.js';
 import { isok } from './cmd_isok.js';
 import { GameMap } from './game.js';
@@ -616,8 +617,12 @@ async function makelevel(specialLevelLoader = null) {
     };
     const finishLevelGeneration = async () => {
         await fillSpecialRooms();
+        // mklev.c:1423: every shop has its keeper now.
+        g.level_status.shkready = 1;
         // mklev.c:1414-1420 fills every special room before the themed hook.
         themerooms_post_level_generate(g);
+        // mklev.c:1433.
+        g.level_status.making = 0, g.level_status.ready = 1;
     };
     // C tests wiz1_level.dlevel == 0; before init_dungeons() the JS
     // state has no wiz1_level at all.
@@ -625,6 +630,9 @@ async function makelevel(specialLevelLoader = null) {
         await impossible('makelevel() called when dungeon not yet initialized.', g);
         init_dungeons(g);
     }
+    // mklev.c:1264-1265 level_status_init() (decl.c), then making.
+    g.level_status = zero_levelstatus();
+    g.level_status.making = 1;
     oinit();
     clear_level_structures();
 
