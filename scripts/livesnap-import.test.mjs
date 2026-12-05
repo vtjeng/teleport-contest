@@ -901,18 +901,33 @@ test('an import after travel to the hero\'s own square keeps getpos() in travel 
 });
 
 // The history patterns travelModeFromHistory() reads, from cmd.c
-// dotravel()/dotravel_target() and the getpos.c plines between them.
+// dotravel()/dotravel_target() and the getpos.c plines between them. The
+// kit's base save carries no screen extension of ours, so the imported
+// game's flag comes from its message history alone; its travel target is
+// cleared, since a remembered target keeps the flag off.
 test('travel mode is read from the newest travel prompt in the history', async () => {
-    const { travelModeFromHistory } = await import('../js/livesnap_import.js');
-    const history = (texts, pending) => ({ messages: texts.map((text) => ({ text })), pendingMessage: { text: pending } });
+    const record = kit('base.livesnap.json');
+    async function travelMode(texts, pending) {
+        const copy = structuredClone(record);
+        const { history, commandContext } = copy.game.parts.global;
+        // Ring lines without a move and a pending line with one, as the
+        // export writes a line placed directly and one update_topl() wrote.
+        history.messages = texts.map((text) => ({ text }));
+        history.pendingMessage = { text: pending, move: '1' };
+        commandContext.rememberedTravelTarget = null;
+        const { session } = await importLivesnap(copy, record.config);
+        const mode = game.iflags.getloc_travelmode;
+        await session.close();
+        return mode;
+    }
     const prompt = 'Where do you want to travel to?  (For instructions type a \'?\')';
-    assert.equal(travelModeFromHistory(history([prompt], 'You are already here.')), true);
+    assert.equal(await travelMode([prompt], 'You are already here.'), true);
     // getpos()'s own toggles may come between; a wrapped line's newline is a space.
-    assert.equal(travelModeFromHistory(history(['Where do you want to travel\nto?', 'Limiting targets to those in sight.',
-        'Automatic description of features under cursor is off.'], 'No travel destination set.')), true);
+    assert.equal(await travelMode(['Where do you want to travel\nto?', 'Limiting targets to those in sight.',
+        'Automatic description of features under cursor is off.'], 'No travel destination set.'), true);
     // Anything else after the prompt means travel went ahead or was cancelled.
-    assert.equal(travelModeFromHistory(history([prompt, 'You see here a dagger.'], 'You are already here.')), false);
-    assert.equal(travelModeFromHistory(history([], 'You are already here.')), false);
+    assert.equal(await travelMode([prompt, 'You see here a dagger.'], 'You are already here.'), false);
+    assert.equal(await travelMode([], 'You are already here.'), false);
 });
 
 // FIELDS 12.2: a pending message with no move was placed in gt.toplines

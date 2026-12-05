@@ -1113,7 +1113,7 @@ const GETPOS_MESSAGES = new RegExp(['^ *(\\(For instructions type a \x27.*?\x27\
     '(Using|Not using) a menu to show possible targets.*?\\.', '(S|Not s)kipping over similar terrain .*?\\.',
     'You cannot (see|detect) .*?\\.', 'Can\x27t find dungeon feature \x27.\x27\\.', 'Unknown direction: \x27.*?\x27 \\(.*?\\)\\.',
     'Done\\.)'].join('|'));
-export function travelModeFromHistory(h) {
+function travelModeFromHistory(h) {
     // tty joins messages that fit on one line with two spaces (topl.c
     // update_topl()), and a wrapped line's newlines stand for spaces.
     const text = [...h.messages, h.pendingMessage ?? { text: '' }].map((m) => m.text).join('  ').replaceAll('\n', ' ');
