@@ -43,7 +43,11 @@ for(const row of cases) test(`C lighting ${row.kind}: ${row.fg} ${JSON.stringify
         assert.equal(cells.length,row.cells);
         assert.ok(cells.every(cell=>JSON.stringify(cell)===JSON.stringify(row.expectedCell)));
         assert.equal(createHash('sha256').update(JSON.stringify(cells)).digest('hex'),row.expectedGridSha256);
-        const native=provenance.nativeCases.find(c=>c.fg===row.fg && c.lit===row.lit);
+        // The native grids were recorded by the 5.0.0 build, where a string
+        // read as its boolstr[] index; f08b2abe (442755653) maps it through
+        // boolstr2i[], so only the boolean native case still applies.
+        const native=typeof row.lit==='string'?null
+            :provenance.nativeCases.find(c=>c.fg===row.fg && c.lit===row.lit);
         if(native) assert.equal(cells.filter(cell=>cell[1]===1).length,native.expectedLitCount,'actual native Lua/getmap grid count');
     });
 });

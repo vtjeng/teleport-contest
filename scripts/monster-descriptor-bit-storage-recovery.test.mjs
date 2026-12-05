@@ -1,6 +1,7 @@
 // Pinned C sp_lev.c assigns three fields directly into unsigned one-bit
-// struct monst members. nhlua.c returns string-option indices, not normalized
-// truth values. Existing recorder DWARF independently confirms these widths.
+// struct monst members. nhlua.c get_table_boolean() maps a string through
+// boolstr2i[] to TRUE or FALSE (f08b2abe, 442755653). Existing recorder
+// DWARF independently confirms these widths.
 // This is initialized-game JS API coverage with source/profile-derived C
 // expectations, not a newly executed C constructor or gameplay recording.
 import assert from 'node:assert/strict';
@@ -28,7 +29,7 @@ async function flagValue(field,value,stored){
 }
 for(const [field,stored] of [['female','female'],['peaceful','mpeaceful'],['asleep','msleeping']]){
   for(const [value,expected] of [
-    ['yes',false],['true',false],['false',true],['no',true],
+    ['yes',true],['true',true],['false',false],['no',false],
     [false,false],[true,true],[0,false],[1,true],
   ]){
     test(`${field} ${JSON.stringify(value)} obeys C direct one-bit storage`,async()=>{

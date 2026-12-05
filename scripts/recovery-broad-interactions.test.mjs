@@ -9,7 +9,8 @@ import {ICE, M_AP_NOTHING} from '../js/const.js';
 import {PM_JACKAL, PM_CHAMELEON} from '../js/monsters.js';
 
 for (const [label, lit, asleep, expectedLit, expectedSleep] of [
-  ['C option strings and one-bit storage', 'yes', 'yes', false, false],
+  // nhlua.c get_table_boolean() maps "yes" through boolstr2i[] to TRUE.
+  ['C option strings and one-bit storage', 'yes', 'yes', true, true],
   ['boolean control', true, true, true, true],
 ]) test(`combined map normalization/metadata/native descriptor: ${label}`, async () => {
   await runSegment({seed:0x5eed,datetime:'20400314015926',recorderIsDst:false,

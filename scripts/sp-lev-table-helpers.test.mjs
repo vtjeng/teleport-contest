@@ -118,17 +118,20 @@ test('nhlua.c lcheck_param_table answers the first table or an empty one', () =>
     assert.throws(() => lcheck_param_table(['str']), /table expected, got string/u);
 });
 
-test('nhlua.c get_table_boolean accepts booleans, 0/1, and the option quirk', () => {
+test('nhlua.c get_table_boolean accepts booleans, 0/1, and boolstr[] strings', () => {
     assert.equal(get_table_boolean({ v: true }, 'v'), 1);
     assert.equal(get_table_boolean({ v: false }, 'v'), 0);
     assert.equal(get_table_boolean({ v: 1 }, 'v'), 1);
     assert.equal(get_table_boolean({ v: 0 }, 'v'), 0);
     // C: an integer outside 0..1 becomes -1, which is an error.
     assert.throws(() => get_table_boolean({ v: 2 }, 'v'), /Expected a boolean/u);
-    // C: a string answers its index in {"true","false","yes","no"}, so
-    // "true" reads as 0 and "no" as 3 (the boolstr2i[] mapping is disabled).
-    assert.equal(get_table_boolean({ v: 'true' }, 'v'), 0);
-    assert.equal(get_table_boolean({ v: 'no' }, 'v'), 3);
+    // nhlua.c:1076-1079 at f08b2abe (442755653): boolstr[] is { "true",
+    // "false", "yes", "no" } and boolstr2i[] is { TRUE, FALSE, TRUE, FALSE,
+    // -1 }, so each string reads as its truth value, not its index.
+    assert.equal(get_table_boolean({ v: 'true' }, 'v'), 1);
+    assert.equal(get_table_boolean({ v: 'false' }, 'v'), 0);
+    assert.equal(get_table_boolean({ v: 'yes' }, 'v'), 1);
+    assert.equal(get_table_boolean({ v: 'no' }, 'v'), 0);
     assert.throws(() => get_table_boolean({ v: 'maybe' }, 'v'), /invalid option/u);
     assert.throws(() => get_table_boolean({}, 'v'), /Expected a boolean/u);
     // get_table_boolean_opt: nil takes the default, anything else is read.
