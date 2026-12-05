@@ -76,6 +76,14 @@
 //   polymorph-forms  #polyself into several forms, each used for a few
 //                    commands, sometimes back to the hero's own race: 5.1
 //                    polymorph, appearance
+//   tutorial-entered-later  a game played for a while (wishes for cursed,
+//                    greased, eroded or artifact gear worn or carried,
+//                    levels gained, a polymorph, a punishment, food eaten,
+//                    a scroll read) and then taken into the tutorial by
+//                    debug-mode ^V (do.c goto_level() calls tutorial(TRUE)
+//                    for any arrival), played and left as tutorial-play
+//                    does: 11.6 TutorialSuspension (hero, inventory,
+//                    monsterVitality) of a hero who has played
 //   satiated-meal    food eaten past satiation, stopping or going on at
 //                    eat.c's "Stop eating?": 12.1 meal.fullWarningGiven
 //   terrain-levels   ^V to levels with water, ice or lava, mapped with ^F
@@ -614,6 +622,39 @@ const FAMILIES = {
             await game.settle(20);
         }
         for (let i = 0; i < rng.range(2, 8); i++) await game.cmd(rng.pick([...moves, 's', 's']));
+    },
+    // do.c goto_level(): a debug-mode ^V into the tutorial dungeon runs
+    // tutorial(TRUE), which saves the hero as he is (nhlua.c
+    // nhl_gamestate()); tutorial-play then plays and leaves it.
+    async 'tutorial-entered-later'(game, character) {
+        const steps = {
+            gear: async () => {
+                const item = await game.wish(rng.pick(['cursed greased +2 elven mithril-coat', 'rusty cursed -1 long sword',
+                    'blessed rustproof +3 speed boots', 'cursed -2 ring of protection', 'blessed luckstone',
+                    'uncursed oilskin cloak', 'cursed fumble boots', 'blessed greased +1 dwarvish iron helm']));
+                if (item && rng.next() < 0.7) await game.cmd(rng.pick([`W${item}`, `P${item}`, `w${item}`]));
+            },
+            artifact: async () => { await game.wishThrough(rng.pick(['Excalibur', 'Magicbane', 'Grayswandir', 'Snickersnee', 'Cleaver'])); },
+            levels: async () => {
+                const n = rng.range(1, 5);
+                const potions = await game.wish(`${n} blessed potions of gain level`);
+                for (let i = 0; potions && i < n; i++) await game.cmd(`q${potions}`);
+            },
+            polymorph: async () => {
+                await game.press('#polyself\r');
+                if (/Become what kind of monster/u.test(game.top())) await game.press(`${rng.pick(['dwarf', 'gnome lord', 'hill orc', 'wood nymph', 'xorn', 'vampire'])}\r`);
+                await game.settle(20);
+            },
+            punishment: async () => { const sc = await game.wish('scroll of punishment'); if (sc) await game.cmd(`r${sc}`); },
+            meal: async () => { const f = await game.wish(rng.pick(['tin of spinach', 'egg', 'apple', 'meatball'])); if (f) await game.cmd(`e${f}`); },
+            scroll: async () => { const sc = await game.wish(rng.pick(['scroll of light', 'scroll of enchant armor', 'scroll of identify'])); if (sc) await game.cmd(`r${sc}`); },
+            walk: async () => { for (let i = 0; i < rng.range(3, 12); i++) await game.cmd(rng.pick(['h', 'j', 'k', 'l', 'y', 'u', 'b', 'n', 's'])); },
+        };
+        const names = Object.keys(steps).filter(() => rng.next() < 0.45);
+        for (const name of names) await steps[name]();
+        await game.cmd('s');
+        if (!await game.teleportTo(/tut-1/u)) return;
+        await FAMILIES['tutorial-play'](game, character);
     },
     // polyself.c polyself() in debug mode asks for the form; naming the
     // hero's own race makes a new hero of it (newman()).
