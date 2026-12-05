@@ -329,13 +329,17 @@ const PORT_ONLY_MEMBERS = {
     'ga.altpalette': 3,
     'gb.incapacitated_conditions': 30,
     // 6th: js/display.js _terrainStatusBank() selects BL_TERRAIN's bank.
-    'gb.now_or_before_idx': 6,
-    'gb.status_hilite_chg': 1,
-    'gb.status_hilite_chg_banks': 3,
+    // The 7th and 8th, and the 2nd status_hilite_chg, 4th
+    // status_hilite_chg_banks and 11th and 12th status_hilite_rule: the
+    // Livesnap status-highlights extension's write (js/livesnap.js
+    // statusHighlights()) and read (js/livesnap_import.js).
+    'gb.now_or_before_idx': 8,
+    'gb.status_hilite_chg': 2,
+    'gb.status_hilite_chg_banks': 4,
     'gb.status_hilite_compare_value': 4,
     'gb.status_hilite_enabled': 6,
     'gb.status_hilite_percent': 2,
-    'gb.status_hilite_rule': 10,
+    'gb.status_hilite_rule': 12,
     'gb.status_hilite_str': 9, // 9th: js/livesnap.js statusHighlightRules()
     'gb.status_hilite_text': 4,
     'gb.status_hilite_times': 21,
