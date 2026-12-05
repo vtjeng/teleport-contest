@@ -39,6 +39,17 @@ async function play(session, keys) {
     return out;
 }
 
+// The importer reads the exporter's tables and helpers through a namespace
+// import (`import * as X`), where a name js/livesnap.js stops exporting is
+// undefined, not a load error. Every X.<name> it reads must be an export.
+test('every name the importer reads from js/livesnap.js is exported', async () => {
+    const exporter = await import('../js/livesnap.js');
+    const importer = readFileSync(new URL('../js/livesnap_import.js', import.meta.url), 'utf8');
+    const names = new Set([...importer.matchAll(/\bX\.([A-Za-z_]\w*)/gu)].map((m) => m[1]));
+    assert.ok(names.size > 0, 'the importer reads js/livesnap.js through X');
+    assert.deepEqual([...names].filter((name) => !(name in exporter)), []);
+});
+
 test('a record whose launch settings differ from the config is refused', async () => {
     const record = kit('base.livesnap.json');
     // One differing setting each: the seed, the clock, the options file
