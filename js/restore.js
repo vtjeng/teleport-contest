@@ -18,6 +18,7 @@ import { cliparound, tty_clear_base_window, tty_putstr_base } from './wintty.js'
 import { rest_regions, rest_saved_level_regions } from './region.js';
 import { installLevel, newsym } from './display.js';
 import { reset_glyphmap } from './display_glyphmap.js';
+import { zero_levelstatus } from './program_state.js';
 import { cansee, does_block, unblock_point } from './vision.js';
 import { mon_catchup_elapsed_time } from './dog.js';
 import { restore_timers } from './timeout.js';
@@ -715,6 +716,11 @@ export async function dorestore(state = game) {
     // file by restlevelfile(), before getlev() reads the hero's level again.
     rest_other_levels(snapshot.otherLevels, state);
 
+    // restore.c:1113-1114: the hero's level's getlev() starts with
+    // level_status_init() (decl.c), then loading.
+    state.level_status = zero_levelstatus();
+    state.level_status.loading = 1;
+
     // C ref: restore.c getlev():1137 fmon = restmonchn(nhfp). The snapshot
     // keeps the chain in C's order, including a steed that is on the chain
     // but off the map (getlev():1183-1186), so walk it rather than deriving
@@ -732,6 +738,8 @@ export async function dorestore(state = game) {
     // left.
     for (let mtmp = state.level.monlist; mtmp; mtmp = mtmp.nmon)
         if (mtmp.isshk) set_residency(mtmp, false, state);
+    // restore.c:1251.
+    state.level_status.shkready = 1;
     find_lev_obj(state.level.objlist, state, false);
     rearm_terrain_effects(state);
 
@@ -761,6 +769,8 @@ export async function dorestore(state = game) {
     if (snapshot.waterlevel) restore_waterlevel(snapshot.waterlevel, state);
     // C ref: restore.c getlev():1227 load_exclusions(), after rest_bubbles().
     load_exclusions(snapshot.exclusion_zones, state);
+    // restore.c:1385, the end of the hero's level's getlev().
+    state.level_status.loading = 0, state.level_status.ready = 1;
 
     // C ref: restore.c:684 defers monster repaint until allmain.c:92-94.
     state.gd ??= {};
@@ -820,8 +830,9 @@ export function loadfruitchn(saved) {
 // C ref: restore.c find_lev_obj(): the no_charge part of its place_object()
 // call for each floor object (mkobj.c): an object keeps no_charge only on a
 // costly spot or one costly_adjacent() to its owner. f08b2abe's getlev()
-// runs set_residency() for each shopkeeper first, so an object the hero
-// left in a tended shop keeps it. Contained and buried objects are not
+// runs set_residency() for each shopkeeper and sets level_status.shkready
+// first (restore.c:1248-1251), so place_object()'s shkready guard holds and
+// an object the hero left in a tended shop keeps it. Contained and buried objects are not
 // placed and keep theirs. The snapshot keeps the level.objects grid, so the
 // rest of find_lev_obj()'s rebuild has no work. For a level that
 // dorecover() copies, `state` is a view whose level is that level.
@@ -876,6 +887,9 @@ function rest_other_levels(levels, state) {
         // this level, so a shop here is untended (inhishop() also wants
         // u.uz) and every floor object loses no_charge, among them what
         // the hero left unsold in a shop here.
+        // Each of these getlev() calls also resets level_status and sets
+        // its shkready before find_lev_obj(); the hero's level's getlev()
+        // resets it again afterwards, so nothing here keeps it.
         const view = Object.create(state);
         view.level = level;
         for (const room of level.rooms ?? []) {
@@ -1198,6 +1212,9 @@ export async function getlev(ledger, state = game) {
     if (!snapshot) {
         throw new Error(`getlev: no saved level for ledger ${ledger}`);
     }
+    // restore.c:1113-1114 level_status_init() (decl.c), then loading.
+    state.level_status = zero_levelstatus();
+    state.level_status.loading = 1;
 
     // Restore the level, stairs, engravings, updest, dndest.
     installLevel(snapshot.level, state);
@@ -1271,6 +1288,8 @@ export async function getlev(ledger, state = game) {
     // find_lev_obj(), so shop_keeper() answers its shop tests.
     for (let mtmp = state.level.monlist; mtmp; mtmp = mtmp.nmon)
         if (mtmp.isshk) set_residency(mtmp, false, state);
+    // restore.c:1251.
+    state.level_status.shkready = 1;
     find_lev_obj(state.level.objlist, state, true);
     rearm_terrain_effects(state);
 
@@ -1329,6 +1348,8 @@ export async function getlev(ledger, state = game) {
     // Drop the snapshot from the store; it's been restored. A future savelev()
     // will re-capture it.
     delete state._savedLevels[ledger];
+    // restore.c:1385.
+    state.level_status.loading = 0, state.level_status.ready = 1;
 }
 
 // ── hide_monst ──

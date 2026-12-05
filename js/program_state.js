@@ -2,9 +2,12 @@
 // Source: NetHack 5.0 include/hack.h at
 // f08b2abe387955a52602b0e2e9495f402bd9b703.
 //
-// C zero-initializes program_state (struct sinfo). zero_sinfo()
-// returns a new object holding every member at C's zero value, and
-// js/gstate.js creates state.program_state from it at process start.
+// C zero-initializes program_state (struct sinfo) and level_status
+// (struct levelstatus). Each zero_<struct>() returns a new object
+// holding every member at C's zero value. js/gstate.js creates
+// state.program_state and state.level_status from them at process
+// start, and decl.c level_status_init()'s callers replace
+// state.level_status with a fresh zero_levelstatus().
 
 export function zero_sinfo() {
     return {
@@ -39,5 +42,14 @@ export function zero_sinfo() {
         early_options: 0, // int
         resize_pending: 0, // int
         getting_char: 0, // int
+    };
+}
+
+export function zero_levelstatus() {
+    return {
+        making: 0, // int
+        loading: 0, // int
+        shkready: 0, // int
+        ready: 0, // int
     };
 }

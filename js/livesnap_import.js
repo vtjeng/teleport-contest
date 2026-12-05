@@ -113,6 +113,7 @@ import { KEYS, OBJECT_STATE, VALUES } from './livesnap_registry.js';
 import * as X from './livesnap.js';
 import { hands_obj, newObject, newoextra } from './mkobj.js';
 import { zero_room } from './mkroom.js';
+import { zero_levelstatus } from './program_state.js';
 import { newMonster } from './monst.js';
 import { newgame_pre_mklev } from './allmain.js';
 import {
@@ -1765,6 +1766,12 @@ function deriveState(state) {
     // allmain.c moveloop_preamble() and dorecover(): the state every command
     // boundary has.
     Object.assign(state.program_state, { beyond_savefile_load: 1, something_worth_saving: 1, in_moveloop: 1 });
+    // level_status (hack.h) has no FIELDS.md field; C never saves it. A
+    // restore's getlev() of the hero's level resets it (restore.c:1113),
+    // sets shkready (1251) and leaves it ready (1385), as every level the
+    // hero plays on is once mklev.c makelevel() or getlev() has finished.
+    state.level_status = zero_levelstatus();
+    state.level_status.shkready = state.level_status.ready = 1;
     state.flags.moonphase = phase_of_the_moon(state);
     state.flags.friday13 = friday_13th(state);
     state.urealtime.start_timing = getnow(state);

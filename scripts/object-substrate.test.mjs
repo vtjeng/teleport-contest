@@ -228,6 +228,27 @@ test('place_object degrades an ordinary crysknife without an RNG draw', () => {
     random.done();
 });
 
+test('place_object clears no_charge outside a shop only once shkready is set', () => {
+    // mkobj.c:2374-2377. The level has no shop, so costly_spot() and
+    // costly_adjacent(find_objowner()) are both false at every square, and
+    // only level_status.shkready decides whether no_charge is cleared.
+    for (const [shkready, expected] of [
+        // Mid-makelevel or mid-getlev, before mklev.c:1423 / restore.c:1251.
+        [0, 1],
+        // A finished level: the clear applies.
+        [1, 0],
+    ]) {
+        const state = initializedFloorState();
+        state.level_status = { making: 0, loading: 0, shkready, ready: 0 };
+        // PICK_AXE: any non-boulder, non-crysknife object keeps
+        // place_object() on its plain path with no RNG draw.
+        const obj = plainObject(PICK_AXE, state, { no_charge: 1 });
+        // An arbitrary interior square away from any room.
+        place_object(obj, 20, 10, { state });
+        assert.equal(obj.no_charge, expected, `shkready ${shkready}`);
+    }
+});
+
 test('fresh mksobj placement stays synchronous on its unpaid=false path', () => {
     const { obj, state } = generateWithScript(PICK_AXE, [], (target) => {
         target.level = new GameMap();

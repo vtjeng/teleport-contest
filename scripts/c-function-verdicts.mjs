@@ -52,10 +52,10 @@ export const VERDICT_CATEGORIES = Object.freeze([
 // C_FUNCTION_RULE_OVERRIDES together. Change these in the same commit as the
 // entries; the test fails in either direction.
 export const VERDICT_TOTALS = Object.freeze({
-    otherName: 139,
+    otherName: 140,
     unreachable: 168,
     noVisibleEffect: 216,
-    unportedVisible: 3,
+    unportedVisible: 2,
 });
 
 const ported = (js, reason = 'ported under another name or inside a caller') =>
@@ -236,10 +236,9 @@ export const C_FUNCTION_VERDICTS = Object.freeze({
         'initialGameState() and _startGame() build each game\'s globals from decl.c\'s '
         + 'initial values'),
     'decl.c sa_victual': noEffect('empty function for a static analyser'),
-    'decl.c level_status_init': visible('resets level_status, which the port does not keep: '
-        + 'mklev.c makelevel() and restore.c getlev() call it, and level_status.shkready gates '
-        + 'mkobj.c place_object()\'s no_charge clear (mkobj.c:2374-2376), which '
-        + 'js/mkobj.js place_object() lacks'),
+    'decl.c level_status_init': ported('js/mklev.js makelevel',
+        'inlined as `state.level_status = zero_levelstatus()` there and at the start of each '
+        + 'getlev() port (js/restore.js getlev and dorestore, js/bones.js getbones)'),
 
     // display.c
     'display.c mon_warning': ported('js/display.js monsterWarnsHero'),

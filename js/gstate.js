@@ -3,7 +3,7 @@
 
 import { initial_instance_globals, initial_state_held_globals } from './decl.js';
 import { zero_flag, zero_instance_flags } from './flag.js';
-import { zero_sinfo } from './program_state.js';
+import { zero_levelstatus, zero_sinfo } from './program_state.js';
 import { NO_COLOR } from './terminal.js';
 
 function initialGameState() {
@@ -86,6 +86,14 @@ function initialGameState() {
         // object, tests whether a member exists, defaults a missing one to
         // something other than 0, or names a member hack.h does not declare.
         program_state: zero_sinfo(),
+        // C's level_status (hack.h struct levelstatus, decl.c): the current
+        // level's progress, never saved. decl.c level_status_init() zeroes
+        // it when mklev.c makelevel() or restore.c getlev() starts a level;
+        // each then sets making or loading, then shkready once the shops
+        // have their keepers (mklev.c:1423, restore.c:1251), then ready.
+        // shkready gates mkobj.c place_object()'s no_charge clear. A
+        // Livesnap import sets it as a finished getlev() leaves it.
+        level_status: zero_levelstatus(),
         // C zero-initializes iflags (flag.h struct instance_flags, decl.c)
         // once per process and saves none of it. options.c
         // initoptions_init() then sets a few members; js/jsmain.js installs

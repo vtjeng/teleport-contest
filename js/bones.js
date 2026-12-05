@@ -68,6 +68,7 @@ import {
 } from './dungeon.js';
 import { DTHSZ, formatkiller } from './topten.js';
 import { game } from './gstate.js';
+import { zero_levelstatus } from './program_state.js';
 import { yyyymmddhhmmss } from './calendar.js';
 import {
     obj_extract_self,
@@ -1111,10 +1112,11 @@ function restobjchn_ghostly(ochain, frozen, ghost, state) {
 // C ref: restore.c find_lev_obj() (71-107). The restored fobj chain is
 // reversed and every object freed, then each is put back with
 // place_object(), so the head of the saved chain ends on top of its pile and
-// boulders stay above other objects. Rooms have no resident yet (set_residency()
-// comes later in getlev()), so place_object() clears every no_charge and
-// costly_alteration() finds no shopkeeper. The ball and chain fixup applies
-// only to the hero's own level in a saved game, never to bones.
+// boulders stay above other objects. f08b2abe's getlev() calls it after
+// set_residency() and with level_status.shkready set, so place_object()'s
+// shop tests see the level's shopkeepers; savebones() cleared every
+// no_charge, so none is set here. The ball and chain fixup applies only to
+// the hero's own level in a saved game, never to bones.
 // Copies: restore.c find_lev_obj() is also ported as restore.js
 // find_lev_obj(). A change to it must reach every copy.
 async function find_lev_obj(state) {
@@ -1208,7 +1210,10 @@ export async function getbones(state = game) {
         return false;
     }
 
-    // Restore the level from the bones snapshot.
+    // Restore the level from the bones snapshot. restore.c:1113-1114:
+    // getlev() starts with level_status_init() (decl.c), then loading.
+    state.level_status = zero_levelstatus();
+    state.level_status.loading = 1;
     const idMap = await restoreBonesLevel(bonesData, state);
 
     // C ref: restore.c getlev() resets peaceful/malign relative to the new
@@ -1224,6 +1229,8 @@ export async function getbones(state = game) {
         relink_light_sources(idMap, state);
         reset_oattached_mids(idMap, state);
     }
+    // restore.c:1385, the end of getlev().
+    state.level_status.loading = 0, state.level_status.ready = 1;
 
     // Process defunct monsters and surviving inventories for the restore path.
     await purgeDefunctBonesMonsters(state);
@@ -1406,9 +1413,10 @@ async function restoreBonesLevel(bonesData, state) {
     load_exclusions(bonesData.exclusion_zones, state);
 
     // C ref: restore.c getlev() (1158-1163): fobj = restobjchn(), which
-    // gives each floor object a fresh identity on a ghostly level, then
-    // find_lev_obj() builds the pile grid; the buried chain is read after.
-    // place_object() works on state.level, so the level is installed first.
+    // gives each floor object a fresh identity on a ghostly level; the
+    // buried chain is read after. find_lev_obj() builds the pile grid once
+    // the shopkeepers have their rooms back, below. place_object() works on
+    // state.level, so the level is installed first.
     const objGrid = [];
     for (let x = 0; x < COLNO; x++) objGrid.push(new Array(ROWNO).fill(null));
     level.objects = objGrid;
@@ -1422,7 +1430,6 @@ async function restoreBonesLevel(bonesData, state) {
     rest_rooms(state);
     // getlev() reads the bones file's svl.lastseentyp[][].
     state.lastseentyp = copy_lastseentyp_grid(bonesData.lastseentyp);
-    await find_lev_obj(state);
 
     // Buried objects
     level.buriedobjlist = rebuildObjChain(bonesData.buriedObjects ?? []);
@@ -1446,12 +1453,16 @@ async function restoreBonesLevel(bonesData, state) {
     // once the monster chain has filled the id mapping table.
     rest_ghostly_regions(level, idMap);
 
-    // C restore.c getlev() (1177-1195), the placement half of its monster
-    // loop: rest_rooms() cleared every room's resident pointer, so each
-    // shopkeeper on the restored chain reclaims its room; then each monster
-    // goes onto the map and a worm's tail with it, in chain order.
-    for (let mtmp = level.monlist; mtmp; mtmp = mtmp.nmon) {
+    // C restore.c getlev() (1244-1252): rest_rooms() cleared every room's
+    // resident pointer, so each shopkeeper on the restored chain reclaims
+    // its room; level_status.shkready is set and find_lev_obj() places the
+    // floor objects. Then the placement half of its monster loop puts each
+    // monster onto the map and a worm's tail with it, in chain order.
+    for (let mtmp = level.monlist; mtmp; mtmp = mtmp.nmon)
         if (mtmp.isshk) set_residency(mtmp, false, state);
+    state.level_status.shkready = 1;
+    await find_lev_obj(state);
+    for (let mtmp = level.monlist; mtmp; mtmp = mtmp.nmon) {
         if (isok(mtmp.mx, mtmp.my)) level.monsters[mtmp.mx][mtmp.my] = mtmp;
         if (mtmp.wormno) await place_wsegs(mtmp, null, { state });
     }
