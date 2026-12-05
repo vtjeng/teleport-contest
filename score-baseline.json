@@ -13662,8 +13662,8 @@
       "rng": 3122
     },
     "restore.c/restore_menu-long-name-pick-aborts.session.json": {
-      "screens": 28,
-      "rng": 2312
+      "screens": 25,
+      "rng": 2310
     },
     "restore.c/restored-save-deleted-then-new-game.session.json": {
       "screens": 27,
