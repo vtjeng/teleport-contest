@@ -84,6 +84,12 @@
 //                    for any arrival), played and left as tutorial-play
 //                    does: 11.6 TutorialSuspension (hero, inventory,
 //                    monsterVitality) of a hero who has played
+//   tutorial-entered-from-depth  as tutorial-entered-later, with more of
+//                    the hero changed first: a deeper level, the Amulet and
+//                    invocation items, a lit lamp, part-eaten food, a locked
+//                    or trapped box, corroded armour, a cream pie, two
+//                    weapons, a prayer: 11.6 hero levels, events, carried
+//                    items and inventory object flags
 //   satiated-meal    food eaten past satiation, stopping or going on at
 //                    eat.c's "Stop eating?": 12.1 meal.fullWarningGiven
 //   terrain-levels   ^V to levels with water, ice or lava, mapped with ^F
@@ -626,35 +632,29 @@ const FAMILIES = {
     // do.c goto_level(): a debug-mode ^V into the tutorial dungeon runs
     // tutorial(TRUE), which saves the hero as he is (nhlua.c
     // nhl_gamestate()); tutorial-play then plays and leaves it.
-    async 'tutorial-entered-later'(game, character) {
-        const steps = {
-            gear: async () => {
-                const item = await game.wish(rng.pick(['cursed greased +2 elven mithril-coat', 'rusty cursed -1 long sword',
-                    'blessed rustproof +3 speed boots', 'cursed -2 ring of protection', 'blessed luckstone',
-                    'uncursed oilskin cloak', 'cursed fumble boots', 'blessed greased +1 dwarvish iron helm']));
-                if (item && rng.next() < 0.7) await game.cmd(rng.pick([`W${item}`, `P${item}`, `w${item}`]));
+    async 'tutorial-entered-later'(game, character) { await playThenEnterTutorial(game, character); },
+    // As tutorial-entered-later, with more of u and the inventory changed
+    // before ^V: a deeper level (u.uz, uz0), the invocation items and the
+    // Amulet (uhave), a lit lamp, part-eaten food, a locked trapped box,
+    // corroded armour, a cream pie in the face, two weapons, a prayer.
+    async 'tutorial-entered-from-depth'(game, character) {
+        await playThenEnterTutorial(game, character, {
+            depth: async () => { await game.cmd(`\x16${rng.range(2, 9)}\r`); },
+            invocation: async () => {
+                for (const item of ['Amulet of Yendor', 'Bell of Opening', 'Candelabrum of Invocation', 'Book of the Dead'])
+                    if (rng.next() < 0.5) await game.wishThrough(item);
             },
-            artifact: async () => { await game.wishThrough(rng.pick(['Excalibur', 'Magicbane', 'Grayswandir', 'Snickersnee', 'Cleaver'])); },
-            levels: async () => {
-                const n = rng.range(1, 5);
-                const potions = await game.wish(`${n} blessed potions of gain level`);
-                for (let i = 0; potions && i < n; i++) await game.cmd(`q${potions}`);
+            lamp: async () => { const lamp = await game.wish('oil lamp'); if (lamp) await game.cmd(`a${lamp}`); },
+            eaten: async () => { await game.wish(rng.pick(['partly eaten food ration', 'partly eaten apple'])); },
+            box: async () => { await game.wish(rng.pick(['locked trapped chest', 'locked large box', 'broken trapped large box'])); },
+            corroded: async () => { await game.wish('very corroded thoroughly rusty +1 dwarvish iron helm'); },
+            cream: async () => { const pie = await game.wish('cream pie'); if (pie) await game.cmd(`a${pie}`); },
+            twoweapon: async () => {
+                const second = await game.wish('dagger');
+                if (second) { await game.cmd(`w${second}`); await game.cmd('X'); }
             },
-            polymorph: async () => {
-                await game.press('#polyself\r');
-                if (/Become what kind of monster/u.test(game.top())) await game.press(`${rng.pick(['dwarf', 'gnome lord', 'hill orc', 'wood nymph', 'xorn', 'vampire'])}\r`);
-                await game.settle(20);
-            },
-            punishment: async () => { const sc = await game.wish('scroll of punishment'); if (sc) await game.cmd(`r${sc}`); },
-            meal: async () => { const f = await game.wish(rng.pick(['tin of spinach', 'egg', 'apple', 'meatball'])); if (f) await game.cmd(`e${f}`); },
-            scroll: async () => { const sc = await game.wish(rng.pick(['scroll of light', 'scroll of enchant armor', 'scroll of identify'])); if (sc) await game.cmd(`r${sc}`); },
-            walk: async () => { for (let i = 0; i < rng.range(3, 12); i++) await game.cmd(rng.pick(['h', 'j', 'k', 'l', 'y', 'u', 'b', 'n', 's'])); },
-        };
-        const names = Object.keys(steps).filter(() => rng.next() < 0.45);
-        for (const name of names) await steps[name]();
-        await game.cmd('s');
-        if (!await game.teleportTo(/tut-1/u)) return;
-        await FAMILIES['tutorial-play'](game, character);
+            pray: async () => { await game.press('#pray\r'); if (/\[yn\]/u.test(game.top())) await game.press('y'); await game.settle(20); },
+        });
     },
     // polyself.c polyself() in debug mode asks for the form; naming the
     // hero's own race makes a new hero of it (newman()).
@@ -708,6 +708,40 @@ const FAMILIES = {
         await game.teleportTo(/oracle/u);
     },
 };
+// The play before ^V for the tutorial-entered families: a random choice of
+// steps, then ^V to tut-1 and tutorial-play. `more` holds steps after the
+// first eight, so tutorial-entered-later draws as it did without them.
+async function playThenEnterTutorial(game, character, more = {}) {
+    const steps = {
+        gear: async () => {
+            const item = await game.wish(rng.pick(['cursed greased +2 elven mithril-coat', 'rusty cursed -1 long sword',
+                'blessed rustproof +3 speed boots', 'cursed -2 ring of protection', 'blessed luckstone',
+                'uncursed oilskin cloak', 'cursed fumble boots', 'blessed greased +1 dwarvish iron helm']));
+            if (item && rng.next() < 0.7) await game.cmd(rng.pick([`W${item}`, `P${item}`, `w${item}`]));
+        },
+        artifact: async () => { await game.wishThrough(rng.pick(['Excalibur', 'Magicbane', 'Grayswandir', 'Snickersnee', 'Cleaver'])); },
+        levels: async () => {
+            const n = rng.range(1, 5);
+            const potions = await game.wish(`${n} blessed potions of gain level`);
+            for (let i = 0; potions && i < n; i++) await game.cmd(`q${potions}`);
+        },
+        polymorph: async () => {
+            await game.press('#polyself\r');
+            if (/Become what kind of monster/u.test(game.top())) await game.press(`${rng.pick(['dwarf', 'gnome lord', 'hill orc', 'wood nymph', 'xorn', 'vampire'])}\r`);
+            await game.settle(20);
+        },
+        punishment: async () => { const sc = await game.wish('scroll of punishment'); if (sc) await game.cmd(`r${sc}`); },
+        meal: async () => { const f = await game.wish(rng.pick(['tin of spinach', 'egg', 'apple', 'meatball'])); if (f) await game.cmd(`e${f}`); },
+        scroll: async () => { const sc = await game.wish(rng.pick(['scroll of light', 'scroll of enchant armor', 'scroll of identify'])); if (sc) await game.cmd(`r${sc}`); },
+        walk: async () => { for (let i = 0; i < rng.range(3, 12); i++) await game.cmd(rng.pick(['h', 'j', 'k', 'l', 'y', 'u', 'b', 'n', 's'])); },
+        ...more,
+    };
+    const names = Object.keys(steps).filter(() => rng.next() < 0.45);
+    for (const name of names) await steps[name]();
+    await game.cmd('s');
+    if (!await game.teleportTo(/tut-1/u)) return;
+    await FAMILIES['tutorial-play'](game, character);
+}
 // Lines a family adds to the rc file.
 const FAMILY_OPTIONS = { 'option-flags': 'OPTIONS=ignintr,popup_dialog,!customcolors,boulder:0\n',
     'town-digging': 'OPTIONS=autodig\n' };
