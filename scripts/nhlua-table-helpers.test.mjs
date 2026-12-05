@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 
 import {
+    get_table_boolean,
     nhl_add_table_entry_bool,
     nhl_add_table_entry_char,
     nhl_add_table_entry_int,
@@ -53,4 +54,21 @@ test('nhlua.c table-entry helpers mutate the represented Lua table', () => {
     // lua_rawset with a nil value removes an existing field.
     nhl_add_table_entry_str(table, 'name', null);
     assert.equal('name' in table, false);
+});
+
+test('nhlua.c get_table_boolean maps boolstr[] through boolstr2i[]', () => {
+    // nhlua.c:1076-1079: boolstr[] is { "true", "false", "yes", "no" } and
+    // boolstr2i[] is { TRUE, FALSE, TRUE, FALSE, -1 }, so each string reads
+    // as its truth value rather than as its index in boolstr[].
+    assert.equal(get_table_boolean({ lit: 'true' }, 'lit'), 1);
+    assert.equal(get_table_boolean({ lit: 'false' }, 'lit'), 0);
+    assert.equal(get_table_boolean({ lit: 'yes' }, 'lit'), 1);
+    assert.equal(get_table_boolean({ lit: 'no' }, 'lit'), 0);
+    // A Lua boolean reads through lua_toboolean(); a number must be 0 or 1
+    // (1088-1092), so 2 falls through to nhl_error("Expected a boolean").
+    assert.equal(get_table_boolean({ lit: true }, 'lit'), 1);
+    assert.equal(get_table_boolean({ lit: 0 }, 'lit'), 0);
+    assert.throws(() => get_table_boolean({ lit: 2 }, 'lit'), /Expected a boolean/u);
+    // A string outside boolstr[] is luaL_checkoption()'s error.
+    assert.throws(() => get_table_boolean({ lit: 'on' }, 'lit'), /invalid option 'on'/u);
 });
