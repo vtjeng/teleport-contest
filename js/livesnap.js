@@ -2568,9 +2568,43 @@ function PresentationDocument(w) {
         // when the `time` option shows one other than svm.moves.
         statusTimeShown: state.flags.time && state._statusTimeShown != null
             && Number(state._statusTimeShown) !== state.moves ? int64(state._statusTimeShown) : null,
-        extensions: { ...wizardOptions(w),
+        extensions: { ...wizardOptions(w), ...statusHighlights(state),
             ...display?.grid ? { [TTY_SCREEN]: ttyScreen(display, state) } : {} },
     };
+}
+
+// A presentation extension of this port's own: the status-highlight state
+// botl.c keeps from one bot() to the next, which FIELDS 14 leaves out (it has
+// the rules and statusHighlightTurns only). Without it a field still
+// highlighted for a change comes back plain after a reload, and the
+// up/down comparisons that follow differ. Both banks of gb.blstats[2][] are
+// written, each an array indexed by field (BL_*):
+// - `rules`: .hilite_rule (gb.status_hilite_rule), as the rule's position
+//   among its field's rules, which is its place in C's .thresholds list;
+// - STATUS_BANKS: .time (gb.status_hilite_times), .chg
+//   (gb.status_hilite_chg_banks), .percent_value (gb.status_percent_value),
+//   and .a and .val as the port splits them (gb.status_hilite_value,
+//   _compare_value, _percent, _text);
+// - `index`: gn.now_or_before_idx, the bank the last bot() filled;
+// - `moves`: gb.bl_hilite_moves, the turn status_eval_next_unhilite() last ran;
+// - `titleBar`: whether the BL_TITLE or the BL_HP update last set
+//   tty_status[NOW][BL_TITLE]'s colour, which the hitpointbar is drawn in
+//   (js/display.js game._statusTitleBarSource).
+// The import restores them after its own status redraw
+// (js/livesnap_import.js). A game with no field rule has no highlight to
+// carry, and an import rebuilds what matters of it, so the extension is
+// written only while a rule for a field exists; other records stay as they were.
+export const STATUS_HIGHLIGHTS = 'io.github.vtjeng.teleport.status-highlights.v1';
+export const STATUS_BANKS = ['status_hilite_times', 'status_hilite_chg_banks', 'status_percent_value',
+    'status_hilite_value', 'status_hilite_compare_value', 'status_hilite_percent', 'status_hilite_text'];
+function statusHighlights(state) {
+    const { gb, iflags } = state;
+    const rules = (iflags.status_hilites ?? []).filter((r) => r.field !== 'condition');
+    if (!rules.length) return {};
+    return { [STATUS_HIGHLIGHTS]: { index: gb.now_or_before_idx, moves: gb.bl_hilite_moves,
+        titleBar: state._statusTitleBarSource ?? null,
+        rules: gb.status_hilite_rule.map((bank) => bank.map((r) => (r ? rules.filter((o) => o.field === r.field).indexOf(r) : null))),
+        ...Object.fromEntries(STATUS_BANKS.map((name) => [name, gb[name]])) } };
 }
 
 // A presentation extension of this port's own: the terminal's cells as the

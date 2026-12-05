@@ -6561,6 +6561,16 @@ function _recordRenderedStatus(layouts) {
     game._renderedStatusStyles = styles;
 }
 
+// wintty.c's status fields drawn again from the botl.c highlight state an
+// import put back after its own status redraw (js/livesnap_import.js), so
+// tty_status[] holds the colours the exporting game's last render left. It
+// runs no bot() pass: the banks stay as restored.
+export function status_redraw_restored() {
+    const layouts = statusLayouts();
+    _statusFlush(layouts, true);
+    _recordRenderedStatus(layouts);
+}
+
 // C ref: win/tty/wintty.c tty_create_nhwindow()'s NHW_STATUS arm (896-914),
 // which clamps iflags.wc2_statuslines into 2..3 and sizes wins[WIN_STATUS] at
 // that many rows, pinned to the bottom of the terminal.  Every reader of the
