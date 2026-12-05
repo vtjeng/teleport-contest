@@ -3764,6 +3764,12 @@ export function obfree(obj, merge = null, rawEnv = {}) {
             );
         }
         shopDisposition = disposition;
+    } else {
+        // shk.c obfree() looks up shop_keeper(*u.ushops) for every object
+        // freed while the hero is in a shop, and shop_keeper() riles an angry
+        // keeper (rile_shk() adds the surcharge). An object on no bill leaves
+        // the bills as they are.
+        shop_keeper(Math.trunc(env.state.u?.ushops?.[0] ?? 0), env.state);
     }
     if (merge
         && shopDisposition !== 'billed'
