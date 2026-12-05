@@ -1085,8 +1085,6 @@ export const ANY_ULPTR = (ANY_LPTR + 1);
 export const ANY_STR = (ANY_ULPTR + 1);
 export const ANY_NFUNC = (ANY_STR + 1);
 export const ANY_MASK32 = (ANY_NFUNC + 1);
-export const ANY_INT16 = (ANY_MASK32 + 1);
-export const ANY_INVALID = (ANY_INT16 + 1);
 export const NHW_LAST_TYPE = NHW_PERMINVENT;
 export const ATR_DIM = 2;
 export const ATR_ITALIC = 3;
@@ -1414,8 +1412,6 @@ export const TERRAIN_FALLOUT_MASK = 0x70000000;
 export const MON_OFF_MAP_BITS = MON_OFFMAP | MON_DETACH | MON_LIMBO
     | MON_MIGRATING | MON_ENDGAME_FREE | MON_ENDGAME_MIGR | MON_BUBBLEMOVE
     | MON_PARKED;
-// hack.h: sizeof YYYYMMDDHHMMSS.
-export const NHDATELEN = 14;
 export const M_AP_TYPMASK = 0x7;
 export const M_AP_F_DKNOWN = 0x8;
 export const MAX_NUM_WORMS = 32;
