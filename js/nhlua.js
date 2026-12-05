@@ -671,14 +671,15 @@ export function lcheck_param_table(args) {
     return table;
 }
 
-// C ref: nhlua.c get_table_boolean(). A Lua boolean or a 0/1 number, or one
-// of "true", "false", "yes", "no", whose value is the option's index (the
-// source's boolstr2i[] mapping is commented out, so "true" reads as 0).
+// C ref: nhlua.c get_table_boolean() (1073-1098). A Lua boolean or a 0/1
+// number, or one of the strings in boolstr[], which boolstr2i[] maps to
+// TRUE or FALSE: "true" and "yes" read as 1, "false" and "no" as 0.
 export function get_table_boolean(table, name) {
     const value = table[name];
     let ret = -1;
     if (typeof value === 'string') {
-        ret = luaL_checkoption(value, null, ['true', 'false', 'yes', 'no']);
+        const boolstr2i = [1, 0, 1, 0];
+        ret = boolstr2i[luaL_checkoption(value, null, ['true', 'false', 'yes', 'no'])];
     } else if (typeof value === 'boolean') {
         ret = value ? 1 : 0;
     } else if (typeof value === 'number') {
