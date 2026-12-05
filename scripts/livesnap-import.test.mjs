@@ -1042,6 +1042,26 @@ test('a reload of our own record keeps the map clipping a statuslines change tur
     assert.deepEqual(result, { checked: 1, failed: 0 });
 });
 
+// botl.c keeps each field's highlight rule, timer, change flag and previous
+// values between bot() calls, and FIELDS 14 records none of them. Our own
+// record carries them (js/livesnap.js statusHighlights()). Each boundary is
+// one whose reload, without them, drew the status differently within the
+// next 60 keys: terrain-wall-change 19 has a temporary highlight on the
+// terrain field still running; hitpointbar-title-update-after-hp 39 and
+// hitpointbar-title-highlight-expires 50 have the hitpointbar drawn in the
+// title's rule, not HP's; unhilite-skipped-xp-while-polymorphed 38 has BL_XP's
+// timer left from before the hero polymorphed.
+test('a reload of our own record keeps the status highlights botl.c is timing', async () => {
+    const { checkSession } = await import('./livesnap-roundtrip.mjs');
+    for (const [name, at] of [['botl.c/terrain-wall-change', '19'], ['wintty.c/hitpointbar-title-update-after-hp', '39'],
+        ['wintty.c/hitpointbar-title-highlight-expires', '50'], ['botl.c/unhilite-skipped-xp-while-polymorphed', '38']]) {
+        const result = await checkSession(
+            new URL(`../recordings/${name}.session.json`, import.meta.url).pathname, at,
+            { keys: 60, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
+        assert.deepEqual(result, { checked: 1, failed: 0 }, name);
+    }
+});
+
 // cmd.c dotravel() leaves iflags.getloc_travelmode set when travel ends at
 // once ("You are already here."), and a later getpos() autodescribe then adds
 // " (no travel path)". FIELDS has no field for it; our own record keeps it
