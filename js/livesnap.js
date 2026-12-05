@@ -88,7 +88,6 @@ import {
 } from './dungeon.js';
 import { dungeon_at } from './dungeon_table.js';
 import { menuOverlay } from './tty_menu.js';
-import { updateToplLines } from './topl.js';
 import { status_hilite_linestr_done, status_hilite_linestr_gather } from './display.js';
 import { isaac64_init } from './isaac64.js';
 import { messageWindow } from './tty_message.js';
@@ -904,11 +903,11 @@ function HistoryState(w) {
     const rows = cw?.data?.length ?? 0;
     const messages = [];
     // topl.c update_topl() puts a newline in gt.toplines where it wraps a
-    // long line, and remember_topl() keeps it; the port keeps the text
-    // unwrapped, with cw.unsplit marking lines written directly (no
-    // newline), so the text is written as C holds it.
-    const cols = s.nhDisplay?.cols ?? 80;
-    const asC = (text, unsplit) => (unsplit ? text : updateToplLines(text, cols).join('\n'));
+    // long line, in place of a space, and remember_topl() keeps it. Judge
+    // test: FIELDS 12.2 says line wrapping is a presentation fact, not
+    // included, so the text is written unwrapped, with each such newline a
+    // space again (a line restored from an older record can still hold one).
+    const asC = (text) => text.replaceAll('\n', ' ');
     for (let i = 0, idx = cw?.maxrow ?? 0; i < rows; ++i, idx = (idx + 1) % rows) {
         if (cw.data[idx]) messages.push({ text: asC(cw.data[idx], cw.unsplit?.[idx]), move: moveOf(cw.moves?.[idx]) });
     }

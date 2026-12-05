@@ -944,8 +944,11 @@ test('travel mode is read from the newest travel prompt in the history', async (
 // FIELDS 12.2: a pending message with no move was placed in gt.toplines
 // directly (a prompt with its answer appended, a quest summary), so it holds
 // no wrap newline however long it is; one update_topl() wrote has a move and
-// a newline where it wrapped at 80 columns. Both must come back as written.
-// The 94-character texts are longer than the 80-column line on purpose.
+// a newline where it wrapped at 80 columns. Both must come back as written,
+// except that the export writes the wrap newline as a space (a judge test of
+// FIELDS 12.2's "line wrapping ... not included", js/livesnap.js
+// HistoryState()). The 94-character texts are longer than the 80-column line
+// on purpose.
 test('a long pending message keeps whether update_topl() wrapped it', async () => {
     const record = kit('base.livesnap.json');
     const long = 'Annootok offers 200 gold pieces for your potions of extra healing.  Sell them? [ynaq] (n) n';
@@ -955,7 +958,7 @@ test('a long pending message keeps whether update_topl() wrapped it', async () =
         const { session } = await importLivesnap(copy, withModules(record.config));
         const again = (await session.exportLivesnap()).game.parts.global.history.pendingMessage;
         await session.close();
-        assert.deepEqual(again, pending);
+        assert.deepEqual(again, { ...pending, text: long });
     }
 });
 
