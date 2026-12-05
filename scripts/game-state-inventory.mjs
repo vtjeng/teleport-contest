@@ -414,7 +414,6 @@ export const REGISTRY = {
     'livesnap_registry.js:OBJECT_CONDITION': ['constant', 'As livesnap_registry.js:KEYS.'],
     'livesnap_import.js:GLYPHS': ['constant', 'Every glyph number by its Livesnap record, built once from fixed tables.'],
     'livesnap_import.js:TERRAIN': ['constant', 'Every (typ, flags) pair by its Livesnap record, built once from fixed tables.'],
-    'livesnap_import.js:extcmds': ['constant', 'The fixed extended-command table, loaded on the first import.'],
     'livesnap_import.js:INDEX': ['session', 'Registry keys to C indexes for the import in progress; import_livesnap() rebuilds it at its start, since module types extend the tables.'],
     'livesnap_import.js:WRITTEN_GLYPHS': ['session', 'Glyph numbers by record as written, for the import in progress; import_livesnap() clears it at its start.'],
     'livesnap_import.js:WRITTEN_TERRAIN': ['session', 'Terrain bits by cell as written, for the import in progress; import_livesnap() clears it at its start.'],
