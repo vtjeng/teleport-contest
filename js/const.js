@@ -1412,6 +1412,9 @@ export const TERRAIN_FALLOUT_MASK = 0x70000000;
 export const MON_OFF_MAP_BITS = MON_OFFMAP | MON_DETACH | MON_LIMBO
     | MON_MIGRATING | MON_ENDGAME_FREE | MON_ENDGAME_MIGR | MON_BUBBLEMOVE
     | MON_PARKED;
+// monst.h PARKEDMONSTER(): a vault guard parked at <0,0> by vault.c parkguard()
+// while it waits off the map.
+export const PARKEDMONSTER = (mon) => mon.isgd && mon.mx === 0;
 export const M_AP_TYPMASK = 0x7;
 export const M_AP_F_DKNOWN = 0x8;
 export const MAX_NUM_WORMS = 32;

@@ -392,7 +392,7 @@ export async function explode(
     const shopdamage = { value: false };
     let generic = false;
     let doHallu = false;
-    let unmorphed = null;
+    let unmorphed_str = null;
     // C compares str with its hallu_buf by address; this marks that str
     // holds the hallucinatory text rather than the killer-name copy.
     let strIsHallu = false;
@@ -459,7 +459,7 @@ export async function explode(
         // mon_explodes() names a shape changer "explosion of <form>
         // morphed into <other form>"; messages name the original form
         const morphed = str.match(/morphed into an? (.*)$/u);
-        unmorphed = morphed ? `${s_suffix(morphed[1])} explosion` : null;
+        unmorphed_str = morphed?.[1] ?? null;
         doHallu = Hallucination(state.u)
             && (str.includes("'s explosion") || str.includes("s' explosion")
                 || str.includes('explosion of a'));
@@ -608,7 +608,7 @@ export async function explode(
                     await engulfer_explosion_msg(adtyp, olet, state, env);
                 } else if (cansee(xx, yy, state)) {
                     if (monster.m_ap_type) await seemimic_async(monster, state);
-                    await messageLine(`${Monnam(monster, state, env)} is caught in the ${unmorphed ?? str}!`,
+                    await messageLine(`${Monnam(monster, state, env)} is caught in the ${unmorphed_str ? `${s_suffix(unmorphed_str)} explosion` : str}!`,
                         state, env);
                 }
 
@@ -626,7 +626,7 @@ export async function explode(
                     let mdam = dam;
                     if (await resist(monster, olet, 0, false, state, random)) {
                         if (cansee(xx, yy, state) || insideEngulfer)
-                            await messageLine(`${Monnam(monster, state, env)} resists the ${unmorphed ?? str}!`,
+                            await messageLine(`${Monnam(monster, state, env)} resists the ${unmorphed_str ? `${s_suffix(unmorphed_str)} explosion` : str}!`,
                                 state, env);
                         mdam = Math.trunc((dam + 1) / 2);
                     }
@@ -688,7 +688,7 @@ export async function explode(
                 str = hallucinatoryExplosion(state, env);
                 strIsHallu = true;
             }
-            await messageLine(`You are caught in the ${unmorphed ?? str}!`, state, env);
+            await messageLine(`You are caught in the ${unmorphed_str ? `${s_suffix(unmorphed_str)} explosion` : str}!`, state, env);
             state.iflags ??= {};
             state.iflags.last_msg = PLNMSG_CAUGHT_IN_EXPLOSION;
         }

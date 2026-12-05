@@ -2752,7 +2752,7 @@ export async function throwit(obj, wep_mask, twoweap, oldslot, state = game) {
                     await newsym_async(state.gb.bhitpos.x, state.gb.bhitpos.y);
             } else {
                 const damageRoll = rn2(2);
-                let tetherReleased = false;
+                let tether_released_msg = false;
                 if (tetheredWeapon) {
                     // tethered, so it usually returns to the pack anyway
                     obj = await addinv_before(obj, oldslot, { state });
@@ -2763,7 +2763,7 @@ export async function throwit(obj, wep_mask, twoweap, oldslot, state = game) {
                 }
                 if (!damageRoll && tetheredWeapon) {
                     await ttyPline(`Your tethered ${simpleonames(obj, state)} snaps back but the tether slips from your ${body_part(ARM, state.youmonst)}.`, state);
-                    tetherReleased = true;
+                    tether_released_msg = true;
                 } else if (!damageRoll) {
                     await ttyPline(
                         Blind(state.u)
@@ -2804,7 +2804,7 @@ export async function throwit(obj, wep_mask, twoweap, oldslot, state = game) {
                     }
                     if (!await ship_object(obj, u.ux, u.uy, false, { state }))
                         await dropy(obj, { state });
-                } else if (!tetherReleased) {
+                } else if (!tether_released_msg) {
                     await ttyPline(`The ${s_suffix(simpleonames(obj, state))} tether comes off your ${body_part(ARM, state.youmonst)}.`, state);
                 }
             }

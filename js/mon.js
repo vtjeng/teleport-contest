@@ -167,6 +167,7 @@ import {
     XKILL_NOCONDUCT,
     XKILL_NOCORPSE,
     XKILL_NOMSG,
+    PARKEDMONSTER,
     helpless,
     u_at,
     Upolyd,
@@ -1427,8 +1428,7 @@ export async function movemon_singlemon(monster, env = {}) {
         ...operations,
     };
 
-    const parkedGuard = monster.isgd
-        && !monster.mx
+    const parkedGuard = PARKEDMONSTER(monster)
         && !((monster.mstate ?? MON_FLOOR) & MON_MIGRATING);
     if (parkedGuard) {
         if ((state.moves ?? 0) > (monster.mlstmv ?? 0)) {
@@ -3228,21 +3228,23 @@ function* apply_newcham_steps(
 // resolves the flags in the next monster-moving phase.
 export function maybe_set_terrain_effects(mtmp, oldmdat, state = game) {
     const mdat = mtmp.data;
-    const cantDrown = (p) => is_swimmer(p) || amphibious(p) || breathless(p);
+    const cant_drown = (p) => is_swimmer(p) || amphibious(p) || breathless(p);
     const above = (p) => (is_flyer(p) || is_floater(p))
         && !(mtmp === state.u.usteed && (Flying(state.u) || Levitation(state.u)));
     let changed = false;
     const { mx, my } = mtmp;
     if (is_pool(mx, my, state) || Is_waterlevel(state.u.uz, state)
         || is_lava(mx, my, state) || IS_FOUNTAIN(state.level.at(mx, my)?.typ)) {
-        if (!above(mdat)) {
-            changed = !oldmdat || above(oldmdat);
+        const above_water = above(mdat);
+        const was_above_water = Boolean(oldmdat) && above(oldmdat);
+        if (!above_water) {
+            changed = !oldmdat || above_water !== was_above_water;
             state.gp.pending_terrain_effects |= nonflyer_vs_liquid;
             mtmp.mstate |= nonflyer_vs_liquid;
         }
-        if (!cantDrown(mdat)) {
+        if (!cant_drown(mdat)) {
             if (!changed)
-                changed = !oldmdat || cantDrown(oldmdat) !== cantDrown(mdat);
+                changed = !oldmdat || cant_drown(oldmdat) !== cant_drown(mdat);
             state.gp.pending_terrain_effects |= candrown_vs_liquid;
             mtmp.mstate |= candrown_vs_liquid;
         }

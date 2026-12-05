@@ -1092,7 +1092,7 @@ export async function revive(corpse, byHero = false, rawEnv = {}) {
     const env = revivalEnv(rawEnv);
     const { state } = env;
     const message = env.message ?? ttyPline;
-    let useCorpseName = true;
+    let use_corpse_name = true;
     if (!corpse) return null;
     if (corpse.otyp !== CORPSE) {
         await impossible(`Attempting to revive ${xname(corpse, state)}?`,
@@ -1270,7 +1270,7 @@ export async function revive(corpse, byHero = false, rawEnv = {}) {
             // not a name given to the corpse
             if (ghost.mextra?.mgivenname) {
                 monster = christen_monst(monster, ghost.mextra.mgivenname, { state });
-                useCorpseName = false;
+                use_corpse_name = false;
             }
             copy_mextra(monster, ghost);
             monster.mconf = true;
@@ -1280,7 +1280,7 @@ export async function revive(corpse, byHero = false, rawEnv = {}) {
         free_omid(corpse);
     }
 
-    if (useCorpseName && corpse.oextra?.oname && !unique_corpstat(monster.data)) {
+    if (use_corpse_name && corpse.oextra?.oname && !unique_corpstat(monster.data)) {
         monster = christen_monst(monster, corpse.oextra.oname, {
             state,
         });

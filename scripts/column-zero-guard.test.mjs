@@ -15,10 +15,6 @@ import {
 const REVIEWED = new Map([
     ['display.c newsym', 'C\'s !isok() report and its `x < 0` choice of panic() are '
         + 'newsymReportsOffMap() and newsymOffMapImpossible()'],
-    // Added 29 November 2026, when f08b2abe made see_monsters() skip a
-    // parked vault guard.
-    ['display.c see_monsters', 'C\'s PARKEDMONSTER(mon) macro is '
-        + '`mon->isgd && mon->mx == 0` (monst.h:224), which the JS spells out'],
     ['dokick.c kick_ouch', 'the extra isok() chooses whether to read the map location; '
         + 'feel_location() sits under the same isok() as in C'],
     ['explode.c scatter', 'C\'s two isok(bhitpos) tests at 871 and 875 are one `!isok() || '

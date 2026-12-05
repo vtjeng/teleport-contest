@@ -2185,7 +2185,7 @@ async function gulpmu(mtmp, mattk, rawEnv = {}) {
     const trap = t_at(u.ux, u.uy, state);
     let tmp = random.d(mattk.damn, mattk.damd);
     let timTmp;
-    let physicalDamage = false, totalDigestion = false;
+    let physicalDamage = false, total_digestion = false;
 
     if (!u.uswallow) {
         const omx = mtmp.mx;
@@ -2333,7 +2333,7 @@ async function gulpmu(mtmp, mattk, rawEnv = {}) {
             u.uswldtim = 0;
             tmp = 0;
         } else if (u.uswldtim === 0) {
-            totalDigestion = true;
+            total_digestion = true;
             await message(`${Monnam(mtmp, state, rawEnv)} totally digests you!`, state, rawEnv);
             tmp = u.uhp;
             if (Half_physical_damage(u)) tmp *= 2;
@@ -2465,7 +2465,7 @@ async function gulpmu(mtmp, mattk, rawEnv = {}) {
     }
 
     if (physicalDamage) {
-        if (u.uac < 0 && !totalDigestion) tmp -= random.rnd(-u.uac);
+        if (u.uac < 0 && !total_digestion) tmp -= random.rnd(-u.uac);
         if (tmp < 0) tmp = 1;
         tmp = Maybe_Half_Phys(tmp, u);
     }
