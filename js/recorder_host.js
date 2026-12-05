@@ -29,5 +29,5 @@
 const RECORDING_HOST = 'linux';
 export const recorderHost = {
     regex: RECORDING_HOST, qsort: RECORDING_HOST,
-    abort: RECORDING_HOST, filenames: RECORDING_HOST,
+    abort: 'macos', filenames: RECORDING_HOST,
 };
