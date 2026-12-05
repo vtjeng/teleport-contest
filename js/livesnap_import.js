@@ -1446,6 +1446,15 @@ function buildLevelDocument(r, doc, current) {
     level.monlist = r.chain(o.monsters, 'nmon', (id) => r.mon(id));
     const steed = r.state.u?.usteed;
     for (let m = level.monlist; m; m = m.nmon) {
+        // A level the hero left is written with every room's resident null
+        // (FIELDS 8.3, as rest_rooms() reads it); the port keeps that level
+        // as getlev() leaves it on return, after restore.c:1250's
+        // set_residency(): each shopkeeper of a shop here is its resident.
+        const eshk = m.isshk ? m.mextra?.eshk : null;
+        if (!current && eshk?.shoplevel.dnum === here.dnum && eshk.shoplevel.dlevel === here.dlevel) {
+            const shop = rooms.get(`room:${eshk.shoproom - ROOMOFFSET}`);
+            if (shop) shop.resident = m;
+        }
         if (e.monsters[`monster:${m.m_id}`]?.placement !== 'floor' || m === steed) continue;
         level.monsters[m.mx][m.my] = m;
         if (m.wormno) for (const seg of level.worms[m.wormno]?.segments ?? []) level.monsters[seg.x][seg.y] = m;
