@@ -633,7 +633,7 @@ function HeroRecord(w) {
             savedHumanGender: u.mfemale ? 'female' : 'male',
             // youmonst's m_ap_type / mappearance: the hero's disguise.
             appearance: s.youmonst?.m_ap_type
-                ? MonsterAppearance(w, s.youmonst) : self,
+                ? MonsterAppearance(s.youmonst) : self,
         },
         attributes,
         properties,
@@ -1497,7 +1497,7 @@ function monsterPlacement(w, mon, remnant) {
 // MonsterAppearance (FIELDS 6.1) from m_ap_type (M_AP_TYPMASK 7, flag
 // M_AP_F_DKNOWN 8), mappearance and mextra.mcorpsenm. Also the polymorphed
 // hero's disguise (youmonst).
-function MonsterAppearance(w, mon) {
+function MonsterAppearance(mon) {
     const value = mon.mappearance;
     const corpsenm = mon.mextra?.mcorpsenm ?? NON_PM;
     const out = { kind: 'self', value: null, descriptionKnown: hasBits(mon.m_ap_type, 8) };
@@ -1567,7 +1567,7 @@ function MonsterRecord(w, mon, part = ownerOf(w, mon), remnant = false) {
         extrinsicResistances: int64(mon.mextrinsics),
         observedHeroResistances: int64(mon.seen_resistance),
         statuses: Object.fromEntries(MONSTER_STATUSES.map(([f, m]) => [f, Boolean(mon[m])])),
-        appearance: MonsterAppearance(w, mon),
+        appearance: MonsterAppearance(mon),
         inventory: chain(mon.minvent, 'nobj').map(objectId),
         wielded: w.objectRef(mon.mw),
         // misc_worn_check, without I_SPECIAL, which asks for a later
@@ -2234,7 +2234,7 @@ const arrival = (d = {}) => ({ area: rect(d.lx, d.ly, d.hx, d.hy),
 // rooms[] slot, a subroom's from MAXNROFROOMS + 1, which the port keeps in
 // roomnoidx (js/dungeon.js ROOM_INDEX()). Every level's subrooms are
 // gathered from its rooms' sbrooms: a saved level keeps no subroom array.
-function roomList(state, lev) {
+function roomList(lev) {
     const main = lev.level.rooms.slice(0, lev.level.nroom);
     // A subroom can hold subrooms of its own, so gather them all.
     const nested = (r) => (r.sbrooms ?? []).slice(0, r.nsubrooms).flatMap((sub) => [sub, ...nested(sub)]);
@@ -2379,7 +2379,7 @@ function LevelDocument(w, lev) {
         : { dnum: ledger_to_dnum(lev.ledger, state), dlevel: ledger_to_dlev(lev.ledger, state) };
     const monsters = w.monsters.get(lev.id) ?? [];
     const byId = new Map(monsters.map((m) => [m.m_id, m]));
-    const rooms = roomList(state, lev);
+    const rooms = roomList(lev);
     const roomIds = new Map(rooms.map(([id, r]) => [r, id]));
     const traps = level.traps ?? [];
     const engravings = chain(lev.head_engr, 'nxt_engr').map((e) => EngravingRecord(e, lev.current));
