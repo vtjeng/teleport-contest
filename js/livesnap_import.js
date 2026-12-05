@@ -1037,11 +1037,8 @@ function restoreHistoryState(state, h) {
     // entries", which end just before it; a full ring has no empty slots.
     const gap = h.oldestAtNextWrite ? rows - h.messages.length : 0;
     // A wrapped line's newlines replaced spaces (js/livesnap.js
-    // HistoryState()); the port keeps the text unwrapped. A line placed
-    // directly holds none, so only a line update_topl() started has them,
-    // whatever its move (tty_message_menu()'s line has none, js/tty_message.js).
-    const direct = (m) => m.move == null && !m.text.includes('\n');
-    const unwrap = (m) => m.text.replaceAll('\n', ' ');
+    // HistoryState()); the port keeps the text unwrapped.
+    const unwrap = (m) => (m.move == null ? m.text : m.text.replaceAll('\n', ' '));
     h.messages.forEach((m, n) => {
         const i = (base + n + (n > 0 ? gap : 0)) % rows;
         cw.data[i] = unwrap(m);
@@ -1052,8 +1049,9 @@ function restoreHistoryState(state, h) {
         // topl.c: a line update_topl() started keeps the newlines where it
         // wrapped, and ^P redraws it at those breaks; one placed directly (a
         // prompt's answer, putmsghistory() on restore) holds none and wraps
-        // at the screen edge (js/topl.js cw.unsplit).
-        cw.unsplit[i] = direct(m);
+        // at the screen edge (js/topl.js cw.unsplit). FIELDS 12.2 gives
+        // exactly the first kind a move, so a null move marks the second.
+        cw.unsplit[i] = m.move == null;
     });
     // A ring whose next write slot holds a message has wrapped; that slot
     // is then the oldest message's.
@@ -1064,8 +1062,8 @@ function restoreHistoryState(state, h) {
     // A line placed directly (a prompt's answer appended, a quest summary)
     // has no move and holds no wrap newlines, as in the ring above; it is put
     // back as topl.c left it, so ^P and the next export see it unsplit.
-    if (pm && direct(pm)) setToplinesDirectly(pm.text, state);
-    else setToplinesViaUpdateTopl(pm ? unwrap(pm) : '', state, !pm ? state._ttyToplinesMove : pm.move == null ? null : num(pm.move));
+    if (pm && pm.move == null) setToplinesDirectly(pm.text, state);
+    else setToplinesViaUpdateTopl(pm ? pm.text.replaceAll('\n', ' ') : '', state, !pm ? state._ttyToplinesMove : num(pm.move));
     state._ttyPreviousMessage = h.repeatSuppressionMessage;
     state.iflags.last_msg = at(X.MESSAGE_KIND, h.lastMessageKind);
     state.gl.last_hider = idNumber(h.lastHidingMonster);
