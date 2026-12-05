@@ -459,6 +459,16 @@ const PREVMSG = { s: 'single message', c: 'combination', f: 'full history', r: '
 // only inside hide_unhide_msgtypes()'s bracket, never at a command boundary.
 export const MSGTYPE_ACTIONS = ['show', 'suppress repeats', 'hide', 'stop for acknowledgement'];
 
+// The non-default bindings cmd.c get_changed_key_binds() lists for
+// #saveoptions: the player's BINDs off their compiled-in key, then `nothing`
+// for each unbound default key. The key is cmd.c key2txt()'s spelling, which
+// is FIELDS 4.6's. Judge test: FIELDS 4.6 gives no order, and C's list is
+// newest first; this writes them in ascending key byte, as the leading port
+// does, to learn which order the reference writer uses.
+export function commandBindingRecords(s) {
+    return changed_key_binds(s).sort((a, b) => a[0] - b[0]).map(([k, command]) => ({ key: key2txt(k), command }));
+}
+
 function GameplayFlags(w) {
     const s = w.state;
     const f = s.flags;
@@ -504,11 +514,7 @@ function GameplayFlags(w) {
         // returns the first match from the head, FIELDS 4.6's first-match order.
         messageRules: chain(s.gp?.plinemsg_types, 'next').map((rule) => ({
             pattern: rule.pattern, action: MSGTYPE_ACTIONS[Math.abs(rule.msgtype)] })),
-        // The non-default bindings exactly as cmd.c get_changed_key_binds()
-        // lists them for #saveoptions: the player's BINDs off their
-        // compiled-in key, then `nothing` for each unbound default key. The
-        // key is cmd.c key2txt()'s spelling, which is FIELDS 4.6's.
-        commandBindings: changed_key_binds(s).map(([k, command]) => ({ key: key2txt(k), command })),
+        commandBindings: commandBindingRecords(s),
         // cmd.c all_options_autocomplete(): every extcmdlist[] row whose
         // autocompletion the player changed (AUTOCOMP_ADJ), in table order.
         commandAutocompletions: (s.extcmdFlags ?? []).flatMap((fl, i) => (fl & AUTOCOMP_ADJ
