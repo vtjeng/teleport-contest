@@ -67,6 +67,26 @@ function readDump(file) {
     return byStep;
 }
 
+// The values C's dump gives each member at the compared boundaries, by
+// generalised path (array indices as []): up to VALUE_CAP distinct values,
+// and the number of boundaries where it is not 0, null or empty. A member
+// that never takes two values is not tested by the comparison, however
+// often it agrees. The grid, PRNG, message and pile sections are left out.
+const VALUE_CAP = 12;
+const UNTALLIED = /^(loc\.|rng$|history$|mongrid$|piles$)/u;
+const cValues = new Map(); // path -> { values: Set, nonZero }
+function tallyC(prefix, v) {
+    if (Array.isArray(v)) { for (const x of v) tallyC(`${prefix}[]`, x); return; }
+    if (v && typeof v === 'object') {
+        for (const [k, x] of Object.entries(v)) tallyC(k === '_' ? prefix : `${prefix}.${k}`, x);
+        return;
+    }
+    let t = cValues.get(prefix);
+    if (!t) cValues.set(prefix, t = { values: new Set(), nonZero: 0 });
+    if (t.values.size < VALUE_CAP) t.values.add(v);
+    if (v !== 0 && v !== null && v !== '' && v !== undefined) t.nonZero++;
+}
+
 // CSTATE_DETAIL=<regex>: also print every difference whose path matches.
 const DETAIL = process.env.CSTATE_DETAIL ? new RegExp(process.env.CSTATE_DETAIL) : null;
 
@@ -157,6 +177,7 @@ async function replay(file) {
                         const js = jsSections(game);
                         const diffs = [];
                         for (const sec of Object.keys(c)) {
+                            if (!UNTALLIED.test(sec)) tallyC(sec, c[sec]);
                             const cv = cSections(sec, c[sec]);
                             compareValue(cv, js[sec], sec, diffs, js._ctx);
                         }
@@ -216,6 +237,7 @@ const out = {
     totals: { sessions: sessions.length, boundaries: sessions.reduce((a, s) => a + s.compared, 0) },
     paths: [...paths.values()].map(({ _last, sessions: ss, ...rest }) => ({ ...rest, sessions: ss.size, sessionNames: [...ss] }))
         .sort((a, b) => b.boundaries - a.boundaries || a.path.localeCompare(b.path)),
+    cValues: Object.fromEntries([...cValues].map(([p, t]) => [p, { values: [...t.values], nonZero: t.nonZero }])),
 };
 fs.writeFileSync(outFile, `${JSON.stringify(out, null, 1)}\n`);
 console.error(`${out.paths.length} differing paths over ${out.totals.boundaries} boundaries; wrote ${outFile}`);

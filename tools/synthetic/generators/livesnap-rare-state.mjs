@@ -38,6 +38,28 @@
 //                    boulder: 4.6 ignoreInterrupts, popupDialogs; 14
 //                    customColors, boulderCodePoint
 //
+// Families for C state that ordinary play reaches but that the corpus
+// never gave two values (round seven, 4 December 2026). They run only when
+// named in --families:
+//   shop-visit       a Minetown shop entered with or without a pick-axe,
+//                    an item picked up, then paid for, carried out or
+//                    taken off the level: 12.1
+//                    lastShopkeeperPickComplaintMove and
+//                    lastShopkeeperFollowMessageMove, 6.1 shopkeeper
+//                    extra (bill, following, robbed, surcharge)
+//   temple-donation  gold offered to Minetown's temple priest: 5.1
+//                    divine protection, 6.1 priest extra
+//   armor-theft      a nymph next to a hero putting on slow armor:
+//                    12.1 takeoff cancelledPuttingOn (do_wear.c
+//                    cancel_don() through steal.c stop_donning())
+//   punishment-cycle a scroll of punishment read, the ball dragged and
+//                    lifted, then removed by a scroll of remove curse:
+//                    5.1 punishment after it ends
+//   town-digging     a pick-axe applied to Minetown walls, trees, doors
+//                    and fountains, and autodig tunnelling through rock:
+//                    12.1 digging warned and quiet (dig.c watch_dig(),
+//                    dig_check())
+//
 // The batch committed on 1 December 2026 used the first six families,
 // --families quest-leader,lock-attempt,terrain-loot,oracle,artifact-naming,monster-status.
 import fs from 'node:fs';
@@ -49,13 +71,14 @@ const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '.
 const { createSession } = await import(path.join(REPO, 'phase2-adapter.mjs'));
 const { memoryStorage } = await import(path.join(REPO, 'scripts/phase2-replay.mjs'));
 const G = await import(path.join(REPO, 'js/gstate.js'));
-const { ROOM, FOUNTAIN, THRONE } = await import(path.join(REPO, 'js/const.js'));
+const { ROOM, FOUNTAIN, THRONE, TREE, DOOR, IS_WALL } = await import(path.join(REPO, 'js/const.js'));
 
 const args = process.argv.slice(2);
 const arg = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
 const COUNT = Number(arg('--count', '10'));
 const SEED = Number(arg('--seed', '20261201'));
-const OUT = path.resolve(arg('--out-dir', 'livesnap-rare-state'));
+// --out is the name tools/cstate/scenarios.sh passes.
+const OUT = path.resolve(arg('--out', arg('--out-dir', 'livesnap-rare-state')));
 const PREFIX = arg('--prefix', 'lrs-');
 const rng = makeRng(SEED);
 
@@ -166,9 +189,9 @@ class Game {
     async teleportOnto(x, y) {
         const [hx, hy] = this.hero();
         await this.press('\x14');
-        for (let i = 0; i < 6 && !/Move cursor/u.test(this.top()); i++)
+        for (let i = 0; i < 6 && !/Move cursor|For instructions type/u.test(this.top()); i++)
             await this.press(/--More--/u.test(this.top()) ? '\r' : '\x1b');
-        if (!/Move cursor/u.test(this.top())) { await this.settle(); return false; }
+        if (!/Move cursor|For instructions type/u.test(this.top())) { await this.settle(); return false; }
         let keys = '@';
         const moves = (d, big, small) => { let out = ''; for (let n = Math.abs(d); n > 0; n -= n >= 8 ? 8 : 1) out += n >= 8 ? big : small; return out; };
         keys += moves(x - hx, x > hx ? 'L' : 'H', x > hx ? 'l' : 'h');
@@ -354,18 +377,141 @@ const FAMILIES = {
     async 'option-flags'(game) {
         for (const k of ['s', 'i', '\x1b', ':', 's', '\x18']) await game.cmd(k);
     },
+    // shk.c u_entered_shop() and pick_pick() (a pick-axe at the door);
+    // u_left_shop() and shk_move()'s "Didn't you forget to pay?"
+    // (gf.followmsg) after the hero leaves with unpaid goods; dopay().
+    async 'shop-visit'(game) {
+        if (!await game.teleportTo(/minetn/u)) return;
+        const shk = game.monsters().find((m) => m.isshk && m.mextra?.eshk);
+        if (!shk) return;
+        const e = shk.mextra.eshk;
+        if (rng.next() < 0.6) await game.wish(rng.pick(['pick-axe', 'dwarvish mattock']));
+        // The square outside the door, on the far side from the keeper's post.
+        const out = [2 * e.shd.x - e.shk.x, 2 * e.shd.y - e.shk.y];
+        if (!await game.teleportOnto(out[0], out[1])) return;
+        await game.cmd(dirTo(e.shd.x - out[0], e.shd.y - out[1]));
+        await game.cmd(dirTo(e.shk.x - e.shd.x, e.shk.y - e.shd.y));
+        // An object in the shop on a square no monster holds: teleport
+        // onto it and pick it up.
+        const inShop = [];
+        const occupied = new Set(game.monsters().map((m) => `${m.mx},${m.my}`));
+        for (let o = game.g.level.objlist; o; o = o.nobj)
+            if (game.g.level.locations[o.ox]?.[o.oy]?.roomno === e.shoproom && !occupied.has(`${o.ox},${o.oy}`)) inShop.push(o);
+        const item = inShop.length ? rng.pick(inShop) : null;
+        if (item && await game.teleportOnto(item.ox, item.oy)) {
+            await game.press(',');
+            // A pile asks with a menu: take its first entry.
+            if (game.o.phase !== 'command' && /Pick up what/u.test(game.rows().join('\n'))) await game.press('a\r');
+            await game.settle();
+        }
+        const ending = rng.pick(['pay', 'teleport', 'walk', 'level-teleport']);
+        if (ending === 'pay') await game.cmd('py');
+        else if (ending === 'teleport') await game.teleportOnto(out[0], out[1]);
+        else if (ending === 'walk') {
+            for (let i = 0; i < 6; i++) await game.cmd(dirTo(out[0] - game.g.u.ux, out[1] - game.g.u.uy) ?? 's');
+        } else await game.teleportTo(/oracle/u);
+        for (let i = 0; i < rng.range(6, 16); i++) await game.cmd(rng.next() < 0.7 ? 's' : 'py');
+    },
+    // priest.c priest_talk(): gold offered at the levels it tells apart
+    // (none, under 200 or 400 times the hero's level, more, twice more).
+    async 'temple-donation'(game) {
+        if (!await game.teleportTo(/minetn/u)) return;
+        const priest = game.monsters().find((m) => m.ispriest && m.mpeaceful);
+        if (!priest || !await game.teleportNear(priest.mx, priest.my)) return;
+        await game.wish(`${rng.range(2000, 6000)} gold pieces`);
+        for (let round = 0; round < rng.range(2, 4); round++) {
+            const d = game.adjacent(/priest/u);
+            if (!d) break;
+            const amount = rng.pick([0, rng.range(1, 199), rng.range(200, 399), rng.range(400, 799), rng.range(800, 2400)]);
+            await game.press(`#chat\r${d}`);
+            // The request for a contribution waits for a key first.
+            for (let i = 0; i < 4 && game.o.phase !== 'command'; i++) {
+                if (/How much will you offer/u.test(game.top())) { await game.press(`${amount}\r`); break; }
+                await game.press('\r');
+            }
+            await game.settle(20);
+        }
+    },
+    // steal.c steal() -> stop_donning() -> do_wear.c cancel_don(): a nymph
+    // robs a hero who is putting on armor that takes several turns.
+    async 'armor-theft'(game) {
+        for (let round = 0; round < 3; round++) {
+            const armor = await game.wish(rng.pick(['plate mail', 'crystal plate mail', 'bronze plate mail',
+                'splint mail', 'banded mail', 'dwarvish mithril-coat']));
+            if (!armor) continue;
+            await game.create(rng.pick(['water nymph', 'wood nymph', 'mountain nymph']));
+            await game.cmd(`W${armor}`);
+            for (let i = 0; i < 4; i++) await game.cmd('s');
+            if (game.g.uarm) await game.cmd('T');
+        }
+    },
+    // read.c punish() and unpunish(): the ball and chain, dragged (ball.c
+    // drag_ball()) and lifted, then taken off by a scroll of remove curse.
+    async 'punishment-cycle'(game) {
+        const scroll = await game.wish(rng.pick(['scroll of punishment', '2 scrolls of punishment']));
+        if (!scroll) return;
+        await game.cmd(`r${scroll}`);
+        if (rng.next() < 0.3) await game.cmd(`r${scroll}`);
+        for (let i = 0; i < rng.range(4, 12); i++) await game.cmd(rng.pick(['h', 'j', 'k', 'l', 'y', 'u', 'b', 'n', 's']));
+        if (rng.next() < 0.4) await game.cmd(',');
+        const curse = await game.wish(rng.pick(['scroll of remove curse', 'blessed scroll of remove curse']));
+        if (curse) await game.cmd(`r${curse}`);
+        for (let i = 0; i < rng.range(2, 6); i++) await game.cmd(rng.pick(['h', 'j', 'k', 'l', 's']));
+    },
+    // dig.c dig() and watch_dig(): a watchman's warning (digging.warned)
+    // over a town wall, tree, door or fountain; and autodig tunnelling
+    // through rock (digging.quiet).
+    async 'town-digging'(game) {
+        const pick = await game.wish(rng.pick(['pick-axe', 'dwarvish mattock']));
+        if (!pick) return;
+        if (rng.next() < 0.5) {
+            // Autodig (set in the rc file below): wield the pick and walk
+            // into rock square after square.
+            await game.cmd(`w${pick}`);
+            const d = rng.pick(['h', 'l', 'j', 'k']);
+            for (let i = 0; i < rng.range(15, 40); i++) await game.cmd(d);
+            return;
+        }
+        if (!await game.teleportTo(/minetn/u)) return;
+        const targets = [];
+        game.g.level.locations.forEach((col, x) => col.forEach((loc, y) => {
+            if ([FOUNTAIN, TREE, DOOR].includes(loc.typ) || (IS_WALL(loc.typ) && loc.roomno)) targets.push([x, y]);
+        }));
+        for (let round = 0; round < 2 && targets.length; round++) {
+            const [tx, ty] = rng.pick(targets);
+            const spot = Object.values(DIRS).map(([dx, dy]) => [tx + dx, ty + dy])
+                .find(([x, y]) => game.g.level.locations[x]?.[y]?.typ === ROOM);
+            if (!spot || !await game.teleportOnto(spot[0], spot[1])) continue;
+            const d = dirTo(tx - spot[0], ty - spot[1]);
+            for (let i = 0; i < rng.range(1, 4); i++) {
+                // The first apply wields the pick and says so first.
+                await game.press(`a${pick}`);
+                for (let i = 0; i < 3 && game.o.phase !== 'command'; i++) {
+                    if (/In what direction/u.test(game.top())) { await game.press(d); break; }
+                    await game.press(/--More--/u.test(game.top()) ? '\r' : '\x1b');
+                }
+                await game.settle(20);
+            }
+        }
+    },
 };
 // Lines a family adds to the rc file.
-const FAMILY_OPTIONS = { 'option-flags': 'OPTIONS=ignintr,popup_dialog,!customcolors,boulder:0\n' };
+const FAMILY_OPTIONS = { 'option-flags': 'OPTIONS=ignintr,popup_dialog,!customcolors,boulder:0\n',
+    'town-digging': 'OPTIONS=autodig\n' };
 // The date a family needs: sit.c and dokick.c loot a throne only with
 // Luck > 0, which a full moon gives (calendar.c phase_of_the_moon() 4 on
 // 29 June 2026). Every other family plays on 15 June 2026, a new moon.
 const FAMILY_DATE = { 'throne-kick': '20260629120000' };
 // The character a family needs: the Master Key of Thievery is the Rogue
 // quest artifact, which blasts and evades any other role.
-const FAMILY_CHARACTER = { 'master-key': { role: 'Rogue', race: 'human', gender: 'male', align: 'chaotic' } };
+// A Tourist starts with no body armor or cloak, so armor-theft can put
+// body armor on at once.
+const FAMILY_CHARACTER = { 'master-key': { role: 'Rogue', race: 'human', gender: 'male', align: 'chaotic' },
+    'armor-theft': { role: 'Tourist', race: 'human', gender: 'female', align: 'neutral' } };
 
-const names = Object.keys(FAMILIES);
+// The default: the families before round seven, so that the batches
+// already committed regenerate unchanged.
+const names = Object.keys(FAMILIES).slice(0, Object.keys(FAMILIES).indexOf('shop-visit'));
 const wanted = arg('--families', names.join(',')).split(',');
 fs.mkdirSync(OUT, { recursive: true });
 const jsonl = path.resolve(arg('--jsonl', path.join(OUT, 'games.jsonl')));

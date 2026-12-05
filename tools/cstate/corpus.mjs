@@ -9,7 +9,9 @@
 // the dumps, and leaves <out-dir>/chunks/<n>.json and its logs.
 // <out-dir>/merged.json then holds every chunk's sessions and the paths
 // merged: boundaries and sessions summed, the earliest chunk's first
-// occurrence and example kept. Recordings the oracle does not reproduce
+// occurrence and example kept; and `cValues`, the values C's dump gave each
+// member (compare.mjs), so that a member that never took two values shows
+// as untested. Recordings the oracle does not reproduce
 // (record.mjs prints DIFFERS) are listed in merged.json `notReproduced` and
 // their comparisons are left out.
 import { spawn } from 'node:child_process';
@@ -83,7 +85,7 @@ async function worker() {
 await Promise.all(Array.from({ length: Number(jobsArg) }, worker));
 
 // Merge.
-const merged = { sessions: [], notReproduced: [], paths: new Map(), norm: new Map(), normTotal: 0 };
+const merged = { sessions: [], notReproduced: [], paths: new Map(), norm: new Map(), normTotal: 0, cValues: new Map() };
 for (let n = 0; n < chunks.length; n++) {
     const file = path.join(chunkDir, `${n}.json`);
     if (!fs.existsSync(file)) { merged.notReproduced.push(...chunks[n].map((f) => `${f} (chunk ${n} failed)`)); continue; }
@@ -98,6 +100,13 @@ for (let n = 0; n < chunks.length; n++) {
             m.sessions += r.sessions;
             merged.norm.set(r.name, m);
         }
+    }
+    // compare.mjs cValues: distinct values (at most 12) and non-zero counts.
+    for (const [p, t] of Object.entries(c.cValues ?? {})) {
+        const m = merged.cValues.get(p) ?? { values: [], nonZero: 0 };
+        for (const v of t.values) if (m.values.length < 12 && !m.values.includes(v)) m.values.push(v);
+        m.nonZero += t.nonZero;
+        merged.cValues.set(p, m);
     }
     for (const p of c.paths) {
         const m = merged.paths.get(p.path);
@@ -123,6 +132,7 @@ const out = {
         .map((r) => ({ ...r, share: r.boundaries / merged.normTotal })).sort((a, b) => b.share - a.share) },
     sessions: merged.sessions,
     paths: [...merged.paths.values()].sort((a, b) => b.boundaries - a.boundaries || a.path.localeCompare(b.path)),
+    cValues: Object.fromEntries([...merged.cValues].sort(([a], [b]) => a.localeCompare(b))),
 };
 fs.writeFileSync(path.join(outDir, 'merged.json'), JSON.stringify(out));
 console.log(JSON.stringify(out.totals));
