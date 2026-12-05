@@ -1506,7 +1506,7 @@ export async function lava_effects(state = game) {
     let survives = fireResistant || (waterWalking && damage < u.uhp);
     // items a caller still expects to hold: the scroll being read and the
     // boots it destroys can both be in use
-    const protectedIds = [];
+    const protect_oid = [];
     const random = coreRandom;
 
     // C marks vulnerable inventory before the first message, so a save or
@@ -1516,13 +1516,13 @@ export async function lava_effects(state = game) {
         for (let obj = state.invent; obj;) {
             const next = obj.nobj;
             if (obj.in_use) {
-                if (protectedIds.length < 4) {
-                    protectedIds.push(obj.o_id);
+                if (protect_oid.length < 4) {
+                    protect_oid.push(obj.o_id);
                     obj.in_use = false;
                 } else {
                     await impossible(
                         `lava_effects: '${simpleonames(obj, state)}' (#${obj.o_id}) `
-                        + `is in use; so are ${protectedIds.length} others.`, state);
+                        + `is in use; so are ${protect_oid.length} others.`, state);
                 }
                 obj = next;
                 continue;
@@ -1549,7 +1549,7 @@ export async function lava_effects(state = game) {
         state.iflags.in_lava_effects++;
         const { Boots_off } = await import('./do_wear.js');
         await Boots_off(state);
-        if (!is_in_usignarr(obj.o_id, protectedIds, protectedIds.length))
+        if (!is_in_usignarr(obj.o_id, protect_oid, protect_oid.length))
             await useup(obj, { state });
         state.iflags.in_lava_effects--;
         burncount++;
@@ -1595,7 +1595,7 @@ export async function lava_effects(state = game) {
 
         for (let obj = state.invent; obj;) {
             let next = obj.nobj;
-            if (is_in_usignarr(obj.o_id, protectedIds, protectedIds.length)) {
+            if (is_in_usignarr(obj.o_id, protect_oid, protect_oid.length)) {
                 obj.in_use = true;
             } else if (obj.otyp === SPE_BOOK_OF_THE_DEAD) {
                 if (survives && !Blind(state.u)) {

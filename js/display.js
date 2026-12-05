@@ -98,6 +98,7 @@ import {
     WM_X_TL, WM_X_TR, WM_X_BL, WM_X_BR, WM_X_TLBR, WM_X_BLTR,
     HI_DOMESTIC, M_AP_NOTHING, M_AP_FURNITURE, M_AP_OBJECT, M_AP_MONSTER,
     M_AP_TYPMASK, MON_STILL_ARRIVING,
+    PARKEDMONSTER,
     SYM_BOULDER, SYM_INVISIBLE, SYM_NOTHING, SYM_UNEXPLORED,
     SYM_PET_OVERRIDE, SYM_HERO_OVERRIDE, WARNCOUNT, WIN_CANCELLED,
     def_warnsyms,
@@ -4659,8 +4660,8 @@ export function see_monsters(state = game, env = {}) {
     });
     const scan = (first) => {
         for (let mon = first; mon; mon = mon.nmon) {
-            /* DEADMONSTER() || PARKEDMONSTER(), a vault guard parked at 0,0 */
-            if (mon.mhp < 1 || (mon.isgd && mon.mx === 0)) continue;
+            /* DEADMONSTER() || PARKEDMONSTER() */
+            if (mon.mhp < 1 || PARKEDMONSTER(mon)) continue;
             if ((mon.mstate & MON_STILL_ARRIVING) !== 0) continue;
             if (newsymReportsOffMap(mon.mx, mon.my)) {
                 // A vault guard parked at <0,0> by vault.c parkguard() stays
@@ -5058,12 +5059,12 @@ export async function tmp_at(x, y, state = game) {
                 for (let i = tglyph.saved.length - 1; i > 0; i--) {
                     const current = tglyph.saved[i];
                     const previous = tglyph.saved[i - 1];
-                    if (current.shown) {
+                    if (current.shown_on_map) {
                         await newsym_async(current.x, current.y);
-                        current.shown = false;
+                        current.shown_on_map = false;
                     }
                     if (cansee(previous.x, previous.y, state)) {
-                        previous.shown = true;
+                        previous.shown_on_map = true;
                         await printQueued(show_glyph_cell(
                             previous.x, previous.y, tglyph.glyph,
                         ));
@@ -5074,7 +5075,7 @@ export async function tmp_at(x, y, state = game) {
                 tglyph.saved.length = 1;
             }
             for (const spot of tglyph.saved)
-                if (spot.shown) await newsym_async(spot.x, spot.y);
+                if (spot.shown_on_map) await newsym_async(spot.x, spot.y);
         } else { /* DISP_FLASH or DISP_ALWAYS */
             if (tglyph.saved.length) /* been called at least once */
                 await newsym_async(tglyph.saved[0].x, tglyph.saved[0].y);
@@ -5095,8 +5096,8 @@ export async function tmp_at(x, y, state = game) {
                 break; /* too many locations */
             if (tglyph.saved.length) {
                 const prev = tglyph.saved[tglyph.saved.length - 1];
-                prev.shown = cansee(prev.x, prev.y, state);
-                if (prev.shown) {
+                prev.shown_on_map = cansee(prev.x, prev.y, state);
+                if (prev.shown_on_map) {
                     await printQueued(show_glyph_cell(
                         prev.x, prev.y, tether_glyph(prev.x, prev.y, state),
                     ));
@@ -5105,9 +5106,9 @@ export async function tmp_at(x, y, state = game) {
                 }
             }
             /* save pos for later use or erasure */
-            const shown = cansee(x, y, state);
-            if (!shown) suppress_show = true;
-            tglyph.saved.push({ x, y, shown });
+            const shown_on_map = cansee(x, y, state);
+            if (!shown_on_map) suppress_show = true;
+            tglyph.saved.push({ x, y, shown_on_map });
         } else { /* DISP_FLASH/ALWAYS */
             if (tglyph.saved.length) {
                 /* not first call, so reset previous pos */

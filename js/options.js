@@ -3218,7 +3218,7 @@ function firstEscapedByte(text) {
 // halves apply to the text it reads; only the trailing half is visible to a
 // caller that keeps the buffer it passed in.  txt2key() reads bytes, so
 // `value` holds one character per byte: "é" is two and no simple character.
-function textToKey(text) {
+function txt2key(text) {
     let value = String.fromCharCode(
         ...textBytes(trimspaces(text)),
     );
@@ -3308,7 +3308,7 @@ function spcfn_misc_menu_cmd(result, midx, request, negated, opts, op) {
         }
         const value = string_for_opt(opts, false, result);
         if (value !== '') {
-            const key = textToKey(value);
+            const key = txt2key(value);
             if (illegalMenuCommandKey(result, key)) return optn_err;
             add_menu_cmd_alias(
                 result, key, MENU_COMMAND_OPTIONS[midx].command,
@@ -3435,7 +3435,7 @@ function applyMenuBinding(result, binding) {
     // buffer parsebindings() holds, so the message below reports the key text
     // without the blanks and with whatever leading ones it had.
     const keyText = trimspacesTrailing(rawKeyText);
-    const key = textToKey(keyText);
+    const key = txt2key(keyText);
     if (!key) {
         configErrorAdd(result, `Unknown key binding key '${keyText}'`);
         return;
@@ -6071,6 +6071,11 @@ function optfn_disclose(result, statement, negated) {
     }
 }
 
+// C's opt_mention_decor is the allopt[] index of the one option that
+// rcfile_only_this_option() heeds once play has begun; this port identifies
+// an allopt[] row by its name.
+const opt_mention_decor = 'mention_decor';
+
 function applyOption(result, optionState, element, lineNumber, aliasState) {
     // options.c:538-542 strips the negation prefixes off the whole element,
     // before length_without_val() looks for a value, so `statement` is what
@@ -6102,7 +6107,7 @@ function applyOption(result, optionState, element, lineNumber, aliasState) {
     const matchedRow = name ? matchedOptionRow(name) : null;
     // The re-read heeds mention_decor and, as parseoptions() reaches it only
     // for an unmatched name, an S_ assignment; anything else returns quietly.
-    if (result.reread && (matchedRow ? matchedRow.name !== 'mention_decor'
+    if (result.reread && (matchedRow ? matchedRow.name !== opt_mention_decor
         : !isSymbolAssignment)) return;
     if (!name && isSymbolAssignment) name = parsedName;
     const prefixRow = !name

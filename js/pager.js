@@ -1728,14 +1728,14 @@ export function do_screen_description(cc, looked, sym, state = game) {
             // pager.c 1611-1624 builds this in the BUFSZ-byte temp_buf. A
             // long engraving can fill it; it is cut to leave room for ')'
             // within what out_str can still take.
-            let tempBuf = ` (${firstmatch}`.slice(0, BUFSZ - 1);
-            tempBuf = add_quoted_engraving(
-                cc.x, cc.y, tempBuf, false, state,
+            let temp_buf = ` (${firstmatch}`.slice(0, BUFSZ - 1);
+            temp_buf = add_quoted_engraving(
+                cc.x, cc.y, temp_buf, false, state,
             );
             const room = BUFSZ - 2 - out.length;
-            if (tempBuf.length > room) tempBuf = tempBuf.slice(0, Math.max(room, 0));
-            tempBuf += ')';
-            out += tempBuf.slice(0, Math.max(BUFSZ - out.length - 1, 0));
+            if (temp_buf.length > room) temp_buf = temp_buf.slice(0, Math.max(room, 0));
+            temp_buf += ')';
+            out += temp_buf.slice(0, Math.max(BUFSZ - out.length - 1, 0));
             found = 1;
         }
         if (info.monbuf) {

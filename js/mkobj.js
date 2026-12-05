@@ -2232,9 +2232,9 @@ export async function shrink_glob(obj, expire_time, env = {}) {
             obj.owt -= delta;
             // reduce remaining nutrition by the same percentage
             if (old_owt && obj.oeaten) {
-                const pct = 100 - Math.trunc((obj.owt * 100) / old_owt);
-                const reduction = Math.trunc((pct * obj.oeaten + 50) / 100);
-                if (reduction <= obj.oeaten) obj.oeaten -= reduction;
+                const percent_reduction = 100 - Math.trunc((obj.owt * 100) / old_owt);
+                const oeaten_reduction = Math.trunc((percent_reduction * obj.oeaten + 50) / 100);
+                if (oeaten_reduction <= obj.oeaten) obj.oeaten -= oeaten_reduction;
             }
             if (contnr)
                 container_weight(contnr, env);

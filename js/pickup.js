@@ -3932,17 +3932,17 @@ const FLOOR_TARGET = Symbol('tipcontainer_floor');
 // where to tip the container contents: on the floor (preselected) or into
 // a carried container. Pass 0 counts the eligible carried targets; with
 // none, no menu is shown and the contents go on the floor. With
-// `onlyCount`, it returns that count without a menu.
+// `only_count_targets`, it returns that count without a menu.
 //
 // Returns { target, cancelled }. target is null for "on the floor" or an
 // object for a carried container; cancelled is true when the user pressed
 // Escape.
-async function tipcontainer_gettarget(box, state, onlyCount = false) {
+async function tipcontainer_gettarget(box, state, only_count_targets = false) {
     let items = [];
     let count_tiptargets = 0;
     for (let looppass = 0; looppass < 2; looppass++) {
         if (looppass === 1) {
-            if (onlyCount) return count_tiptargets;
+            if (only_count_targets) return count_tiptargets;
             // Nothing but the floor.
             if (count_tiptargets === 0) return { target: null, cancelled: false };
             items = [{
@@ -4359,11 +4359,11 @@ export async function dotip(state = game) {
                     else {
                         // With no carried target the prompt names the
                         // surface the contents will land on.
-                        const targets = await tipcontainer_gettarget(
+                        const target_count = await tipcontainer_gettarget(
                             cobj, state, true,
                         );
                         const qbuf = safe_qbuf(
-                            'There is ', ` here, tip it${targets
+                            'There is ', ` here, tip it${target_count
                                 ? '' : ` onto the ${surface(cobj.ox, cobj.oy, state)}`}?`, cobj,
                             (o, s) => donameFresh(o, s), null, 'container',
                             state,

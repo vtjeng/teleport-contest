@@ -200,6 +200,7 @@ import {
 import {
     obj_extract_self,
     obfree,
+    o_on,
     prinv,
     stackobj,
     update_inventory,
@@ -3627,8 +3628,7 @@ export async function trapeffect_landmine(mtmp, trap, trflags, rawEnv = {}) {
         ? Math.trunc((damageBase + 3) / 4) : damageBase;
 
     if (mtmp === state.youmonst) {
-        let steedMid = 0;
-        let saddle = null;
+        let steedMid = 0, saddle_oid = 0;
         const alreadySeen = Boolean(trap.tseen);
         const forcetrap = (trflags & FORCETRAP) !== 0
             || (trflags & FAILEDUNTRAP) !== 0;
@@ -3679,7 +3679,7 @@ export async function trapeffect_landmine(mtmp, trap, trflags, rawEnv = {}) {
             }
             // C performs this lookup after steedintrap(), then keeps the
             // saddle only if that call killed the mounted steed.
-            saddle = sobj_at(SADDLE, state.u.ux, state.u.uy, state);
+            saddle_oid = sobj_at(SADDLE, state.u.ux, state.u.uy, state)?.o_id ?? 0;
             await set_wounded_legs(LEFT_SIDE, random.rn1(35, 41), state);
             await set_wounded_legs(RIGHT_SIDE, random.rn1(35, 41), state);
             await exercise(A_DEX, false, state, random, {
@@ -3701,11 +3701,8 @@ export async function trapeffect_landmine(mtmp, trap, trflags, rawEnv = {}) {
         if (state.program_state?.gameover) return Trap_Effect_Finished;
         await blow_up_landmine(trap, env);
         // the blast can throw the saddle into lava, where it burns up, so
-        // find it again by o_id (o_on(saddle_oid, fobj))
-        let floorSaddle = state.level.objlist;
-        while (saddle && floorSaddle && floorSaddle.o_id !== saddle.o_id)
-            floorSaddle = floorSaddle.nobj;
-        saddle = saddle && floorSaddle;
+        // C remembers it by o_id and finds it again with o_on()
+        const saddle = saddle_oid && o_on(saddle_oid, state.level.objlist);
         if (steedMid && saddle && !state.u.usteed)
             keep_saddle_with_steedcorpse(
                 steedMid,
