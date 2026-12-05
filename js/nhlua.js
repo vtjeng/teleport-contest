@@ -77,6 +77,16 @@ function free_tutorial(state) {
     state.gmst_mvitals = null;
 }
 
+// memcpy() of struct you: a copy of every member, except that the
+// struct monst pointers u.ustuck and u.usteed (you.h:492-493) still point
+// at the same monsters.
+function copyHero(u) {
+    const copy = structuredClone({ ...u, ustuck: null, usteed: null });
+    copy.ustuck = u.ustuck;
+    copy.usteed = u.usteed;
+    return copy;
+}
+
 function tutorialInventoryHooks({ objectGenerationHooks }) {
     return objectGenerationHooks({
         // A tutorial transition has no active doff operation. The old
@@ -122,7 +132,7 @@ async function restore_gamestate(state, modules) {
     }
     // memcpy(&u, gmst_ubak, sizeof u)
     for (const key of Object.keys(state.u)) delete state.u[key];
-    Object.assign(state.u, structuredClone(state.gmst_ubak));
+    Object.assign(state.u, copyHero(state.gmst_ubak));
     copyInto(state.svd?.disco, state.gmst_disco);
     copyInto(state.svm?.mvitals ?? state.mvitals, state.gmst_mvitals);
     // Clear user-given object type names.
@@ -175,7 +185,7 @@ export async function nhl_gamestate(reststate, state = game) {
         state.gmst_invent = obj;
     }
     state.lastinvnr = INVLET_BASIC - 1;
-    state.gmst_ubak = structuredClone(state.u);
+    state.gmst_ubak = copyHero(state.u);
     state.gmst_disco = structuredClone(state.svd?.disco ?? []);
     state.gmst_mvitals = structuredClone(
         state.svm?.mvitals ?? state.mvitals ?? [],
