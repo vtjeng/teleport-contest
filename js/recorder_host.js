@@ -28,6 +28,6 @@
 // set filenames before the modules load.
 const RECORDING_HOST = 'linux';
 export const recorderHost = {
-    regex: RECORDING_HOST, qsort: RECORDING_HOST,
+    regex: RECORDING_HOST, qsort: 'macos',
     abort: RECORDING_HOST, filenames: RECORDING_HOST,
 };
