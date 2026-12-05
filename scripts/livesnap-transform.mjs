@@ -39,6 +39,12 @@
 //              which readers join with "\n" (FIELDS 14).
 //   undrawn    drawnGlyphs null: a writer that did not record the drawn
 //              map, so the reader redraws (FIELDS 14, "Drawn glyphs").
+//   bare       every extension our own writer adds (the
+//              io.github.vtjeng.teleport.* keys of parts.presentation:
+//              the terminal screen and the debug options) left out, as a
+//              reference save, which carries only FIELDS.md data, has it.
+//              Its import's re-export cannot equal the original where an
+//              extension held what FIELDS.md does not.
 //   spec       the values FIELDS.md's wording gives where our writer,
 //              like the kit's saves, copies C's: a polymorphed hero's
 //              gender the human form's, savedHumanGender (FIELDS 4.5).
@@ -184,6 +190,15 @@ function spec(record) {
     return out;
 }
 
+const OWN_EXTENSION = /^io\.github\.vtjeng\.teleport\./u;
+
+function bare(record) {
+    const out = structuredClone(record);
+    const extensions = out.game.parts.presentation?.extensions;
+    if (extensions) for (const key of Object.keys(extensions)) if (OWN_EXTENSION.test(key)) delete extensions[key];
+    return out;
+}
+
 function undrawn(record) {
     const out = structuredClone(record);
     if (out.game.parts.presentation) out.game.parts.presentation.drawnGlyphs = null;
@@ -205,6 +220,7 @@ export const TRANSFORMS = {
     split,
     undrawn,
     spec,
+    bare,
 };
 
 export function transformRecord(record, names) {
