@@ -2590,16 +2590,18 @@ function PresentationDocument(w) {
 //   tty_status[NOW][BL_TITLE]'s colour, which the hitpointbar is drawn in
 //   (js/display.js game._statusTitleBarSource).
 // The import restores them after its own status redraw
-// (js/livesnap_import.js). A game with no field rule has no highlight to
-// carry, and an import rebuilds what matters of it, so the extension is
-// written only while a rule for a field exists; other records stay as they were.
+// (js/livesnap_import.js). Only a field rule, or 'hitpointbar', which makes
+// eval_notify_windowport_field() compare BL_HP's percentage with the other
+// bank's, lets this state change what is drawn; without either an import
+// rebuilds what matters of it. So the extension is written only while a
+// field rule exists or 'hitpointbar' is on, and other records stay as they were.
 export const STATUS_HIGHLIGHTS = 'io.github.vtjeng.teleport.status-highlights.v1';
 export const STATUS_BANKS = ['status_hilite_times', 'status_hilite_chg_banks', 'status_percent_value',
     'status_hilite_value', 'status_hilite_compare_value', 'status_hilite_percent', 'status_hilite_text'];
 function statusHighlights(state) {
     const { gb, iflags } = state;
     const rules = (iflags.status_hilites ?? []).filter((r) => r.field !== 'condition');
-    if (!rules.length) return {};
+    if (!rules.length && !iflags.wc2_hitpointbar) return {};
     return { [STATUS_HIGHLIGHTS]: { index: gb.now_or_before_idx, moves: gb.bl_hilite_moves,
         titleBar: state._statusTitleBarSource ?? null,
         rules: gb.status_hilite_rule.map((bank) => bank.map((r) => (r ? rules.filter((o) => o.field === r.field).indexOf(r) : null))),
