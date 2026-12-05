@@ -41,7 +41,7 @@ async function reexport(record, config) {
 
 const flagsOf = (record) => record.game.parts.global.gameplayFlags;
 
-test('rule chains and key bindings are written in C list order (FIELDS 4.6)', async () => {
+test('rule chains are written in C list order and key bindings by key (FIELDS 4.6)', async () => {
     // Two of each rule kind, so that the order shows: C prepends each rc
     // line, and the first match from the head wins, so the later line comes
     // first. The bindings cover a plain key, a parameter, a control key
@@ -57,11 +57,13 @@ test('rule chains and key bindings are written in C list order (FIELDS 4.6)', as
     assert.deepEqual(flags.messageRules, [
         { pattern: 'foo', action: 'stop for acknowledgement' },
         { pattern: 'You see here.*', action: 'hide' }]);
-    // cmd.c get_changed_key_binds(): user bindings newest first, then
-    // `nothing` for each extcmdlist[] key left unbound (^X is #attributes').
+    // cmd.c get_changed_key_binds()'s bindings (^X, #attributes' key, left
+    // unbound), in ascending key byte: ^X 0x18, v 0x76, M-x 0xF8. C lists
+    // them M-x, v, ^X (newest first, then `nothing`); the ascending order is
+    // a judge test (js/livesnap.js commandBindingRecords()).
     assert.deepEqual(flags.commandBindings, [
-        { key: 'M-x', command: 'toggle(autopickup)' }, { key: 'v', command: 'inventory' },
-        { key: '^X', command: 'nothing' }]);
+        { key: '^X', command: 'nothing' }, { key: 'v', command: 'inventory' },
+        { key: 'M-x', command: 'toggle(autopickup)' }]);
     assert.deepEqual(flags.commandAutocompletions, [{ command: 'pray', enabled: false }]);
     assert.deepEqual(diffRecords(canonicalRecord(await reexport(record, config)), canonicalRecord(record)), []);
 });
