@@ -60,6 +60,27 @@
 //                    12.1 digging warned and quiet (dig.c watch_dig(),
 //                    dig_check())
 //
+// Families for C members the corpus never gave a second value (round
+// eight, 5 December 2026; .cache/lead/livesnap-coverage/r8 maps each to its
+// FIELDS.md field). They also run only when named in --families:
+//   option-changes   boolean options set in the rc file and toggled in
+//                    play through #optionsfull, with m-prefixed moves and
+//                    travel between: 4.6 mailEnabled, timedDelay,
+//                    pickupStolen, showScore, silentBell, fireAssist;
+//                    12.1 suppressPickup, firstTravelStep
+//   tutorial-play    a game that starts in the tutorial, its character
+//                    rerolled or a nudist or pauper, played for a while and
+//                    left through a portal, the stairs or #quit: 11.6
+//                    TutorialSuspension (hero.roleplay, inventory), 11.5
+//                    the tutorial callbacks removed on exit
+//   polymorph-forms  #polyself into several forms, each used for a few
+//                    commands, sometimes back to the hero's own race: 5.1
+//                    polymorph, appearance
+//   satiated-meal    food eaten past satiation, stopping or going on at
+//                    eat.c's "Stop eating?": 12.1 meal.fullWarningGiven
+//   terrain-levels   ^V to levels with water, ice or lava, mapped with ^F
+//                    and left again: 11.2 levelMemory features
+//
 // The batch committed on 1 December 2026 used the first six families,
 // --families quest-leader,lock-attempt,terrain-loot,oracle,artifact-naming,monster-status.
 import fs from 'node:fs';
@@ -71,7 +92,7 @@ const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '.
 const { createSession } = await import(path.join(REPO, 'phase2-adapter.mjs'));
 const { memoryStorage } = await import(path.join(REPO, 'scripts/phase2-replay.mjs'));
 const G = await import(path.join(REPO, 'js/gstate.js'));
-const { ROOM, FOUNTAIN, THRONE, TREE, DOOR, IS_WALL } = await import(path.join(REPO, 'js/const.js'));
+const { ROOM, FOUNTAIN, THRONE, TREE, DOOR, IS_WALL, MAGIC_PORTAL } = await import(path.join(REPO, 'js/const.js'));
 
 const args = process.argv.slice(2);
 const arg = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
@@ -97,10 +118,14 @@ const dirTo = (dx, dy) => Object.keys(DIRS).find((k) => DIRS[k][0] === Math.sign
 // One game: a session of our adapter and the keys sent to it.
 class Game {
     constructor(config) { this.config = config; this.keys = []; }
-    async start() {
+    async start(rerolls = 0) {
         const { session, observation } = await createSession(this.config, { storage: memoryStorage() });
         this.session = session;
         this.o = observation;
+        // invent.c reroll_menu(), a pick-one menu before the game starts:
+        // 'r' rerolls the character, 'p' keeps it.
+        for (let i = 0; i <= rerolls && /Reroll this character\?/u.test(this.rows().join('\n')); i++)
+            await this.press(i < rerolls ? 'r' : 'p');
         await this.settle();
     }
     get g() { return G.game; }
@@ -218,6 +243,25 @@ class Game {
             }
             await this.cmd(`\x04${dir}`);
         }
+    }
+    // #optionsfull: select each named boolean on whichever page lists it
+    // (options.c doset() toggles a selected boolean), then accept.
+    async toggleOptions(names) {
+        await this.press('#optionsfull\r');
+        for (let page = 0; page < 12 && this.o.phase !== 'command'; page++) {
+            const rows = this.rows();
+            for (const name of names) {
+                for (const row of rows) {
+                    const m = new RegExp(`^ ?([a-zA-Z]) - ${name} +\\[`, 'u').exec(row);
+                    if (m) await this.press(m[1]);
+                }
+            }
+            const more = /\((\d+) of (\d+)\)/u.exec(rows.join('\n'));
+            if (!more || more[1] === more[2]) break;
+            await this.press('>');
+        }
+        await this.press('\r');
+        await this.settle();
     }
     async close() { await this.session.close(); }
 }
@@ -507,10 +551,136 @@ const FAMILIES = {
             }
         }
     },
+    // options.c doset(): booleans toggled in play; cmd.c the m prefix
+    // (context.nopick) and dotravel() (context.travel1), with ordinary
+    // moves and waits between.
+    async 'option-changes'(game) {
+        const booleans = ['mail', 'timed_delay', 'pickup_stolen', 'showscore', 'silent', 'fireassist',
+            'autodig', 'rest_on_space', 'verbose', 'safe_wait'];
+        for (let round = 0; round < rng.range(2, 4); round++) {
+            await game.toggleOptions(booleans.filter(() => rng.next() < 0.4));
+            for (let i = 0; i < rng.range(2, 6); i++) {
+                const k = rng.pick(['h', 'j', 'k', 'l', 'y', 'u', 'b', 'n']);
+                const kind = rng.pick(['m', 'm', 'plain', 'travel', 'wait']);
+                if (kind === 'm') await game.cmd(`m${k}`);
+                else if (kind === 'travel') await game.cmd(`_${rng.pick(['<', '>', '_'])}.`);
+                else if (kind === 'wait') await game.cmd('s');
+                else await game.cmd(k);
+            }
+        }
+    },
+    // nhlib.lua tutorial_enter()/tutorial_leave() and nhlua.c
+    // nhl_gamestate(): the tutorial keeps the hero it was entered with and
+    // gives it back on leaving through a magic portal, here or on tut-2
+    // below the stairs; end.c done2() offers to switch back to regular
+    // play from #quit.
+    async 'tutorial-play'(game) {
+        if (game.g.u.uz.dnum === 0) return;
+        const moves = 'hjklyubn';
+        const portals = () => {
+            const out = [];
+            for (const t of game.g.level.traps ?? []) if (t.ttyp === MAGIC_PORTAL) out.push([t.tx, t.ty]);
+            return out;
+        };
+        const intoPortal = async (list) => {
+            if (!list.length) return;
+            const [px, py] = rng.pick(list);
+            if (!await game.teleportNear(px, py)) return;
+            await game.press(dirTo(px - game.g.u.ux, py - game.g.u.uy));
+            // hack.c test_move(): a known portal asks first.
+            if (/Really step/u.test(game.top())) await game.press('y');
+            await game.settle(20);
+        };
+        for (let i = 0; i < rng.range(3, 25); i++) {
+            const kind = rng.pick(['move', 'move', 'move', 'search', 'look', 'pickup', 'inventory']);
+            if (kind === 'move') await game.cmd(moves[rng.int(8)]);
+            else if (kind === 'search') await game.cmd('s');
+            else if (kind === 'look') await game.cmd(':');
+            else if (kind === 'pickup') await game.cmd(',');
+            else await game.cmd('i\x1b');
+        }
+        const ending = rng.pick(['portal', 'portal', 'stairs', 'quit', 'stay']);
+        if (ending === 'portal') await intoPortal(portals());
+        else if (ending === 'stairs') {
+            // tut-1.lua: the stairs down are at (58, 10).
+            if (await game.teleportOnto(58, 10)) {
+                await game.cmd('>');
+                for (let i = 0; i < rng.range(1, 6); i++) await game.cmd(moves[rng.int(8)]);
+                await intoPortal(portals());
+            }
+        } else if (ending === 'quit') {
+            await game.press('#quit\r');
+            if (/Switch from the tutorial/u.test(game.top())) await game.press('y');
+            await game.settle(20);
+        }
+        for (let i = 0; i < rng.range(2, 8); i++) await game.cmd(rng.pick([...moves, 's', 's']));
+    },
+    // polyself.c polyself() in debug mode asks for the form; naming the
+    // hero's own race makes a new hero of it (newman()).
+    async 'polymorph-forms'(game, character) {
+        const forms = ['vampire lord', 'werewolf', 'xorn', 'purple worm', 'gold golem', 'mind flayer', 'water nymph',
+            'giant mimic', 'hill giant', 'iron golem', 'ettin', 'lich', 'quantum mechanic', 'jackal', 'black dragon',
+            'umber hulk', 'cockatrice', 'vampire bat', 'piranha', 'earth elemental', 'succubus', 'dwarf', 'gnome lord'];
+        for (let round = 0; round < rng.range(2, 4); round++) {
+            const form = rng.next() < 0.2 ? character.race : rng.pick(forms);
+            await game.press('#polyself\r');
+            if (/Become what kind of monster/u.test(game.top())) await game.press(`${form}\r`);
+            await game.settle(20);
+            for (let i = 0; i < rng.range(2, 6); i++)
+                await game.cmd(rng.pick(['h', 'j', 'k', 'l', 's', 's', '#monster\r', ':']));
+        }
+    },
+    // eat.c bite() and lesshungry(): eating past satiation asks "Stop
+    // eating?" once a meal (victual.fullwarn); declining goes on eating.
+    async 'satiated-meal'(game) {
+        const food = await game.wish(rng.pick(['6 food rations', '8 cram rations', '5 lembas wafers', '10 tins of spinach']));
+        if (!food) return;
+        for (let i = 0; i < rng.range(3, 7); i++) {
+            // A monster a few squares off interrupts the meal when it comes
+            // near (allmain.c interrupt_occupation), so the meal and its
+            // warning can stay unfinished at a command boundary.
+            if (rng.next() < 0.5) {
+                await game.create(rng.pick(['jackal', 'newt', 'sewer rat', 'grid bug']));
+                const away = rng.pick(['h', 'j', 'k', 'l']);
+                for (let j = 0; j < rng.range(2, 4); j++) await game.cmd(`m${away}`);
+            }
+            await game.press(`e${food}`);
+            for (let j = 0; j < 30 && game.o.phase !== 'command' && game.o.phase !== 'terminal'; j++) {
+                const t = game.top();
+                if (/Stop eating\?|Continue eating\?/u.test(t)) await game.press(rng.pick(['y', 'n']));
+                else if (/Die\? \[yn\]/u.test(t)) await game.press('n');
+                else if (/open it|Eat it\?/u.test(t)) await game.press('y');
+                else await game.press(/--More--/u.test(t) ? '\r' : '\x1b');
+            }
+            await game.cmd('s');
+        }
+    },
+    // dungeon.c recalc_mapseen(): the water, lava and ice a level shows are
+    // counted when the hero leaves it.
+    async 'terrain-levels'(game) {
+        const levels = [/medusa/u, /juiblex/u, /valley/u, /-strt/u, /-goal/u, /bigrm/u, /castle/u];
+        for (let round = 0; round < rng.range(2, 3); round++) {
+            if (!await game.teleportTo(rng.pick(levels))) continue;
+            await game.cmd('\x06');
+            for (let i = 0; i < rng.range(1, 4); i++) await game.cmd('s');
+        }
+        await game.teleportTo(/oracle/u);
+    },
 };
 // Lines a family adds to the rc file.
 const FAMILY_OPTIONS = { 'option-flags': 'OPTIONS=ignintr,popup_dialog,!customcolors,boulder:0\n',
     'town-digging': 'OPTIONS=autodig\n' };
+// Lines a round-eight family draws for each game: the booleans whose
+// defaults the corpus never changed, and the roleplay options a tutorial
+// game starts with.
+const FAMILY_RC = {
+    'option-changes': () => `OPTIONS=${['!mail', 'timed_delay', '!pickup_stolen', 'showscore', '!silent', '!fireassist']
+        .filter(() => rng.next() < 0.5).join(',') || 'showscore'}\n`,
+    'tutorial-play': () => {
+        const roleplay = ['nudist', 'pauper', 'reroll', 'blind', 'deaf'].filter(() => rng.next() < 0.35);
+        return roleplay.length ? `OPTIONS=${roleplay.join(',')}\n` : '';
+    },
+};
 // The date a family needs: sit.c and dokick.c loot a throne only with
 // Luck > 0, which a full moon gives (calendar.c phase_of_the_moon() 4 on
 // 29 June 2026). Every other family plays on 15 June 2026, a new moon.
@@ -536,11 +706,12 @@ for (let n = 0; n < COUNT; n++) {
     const seed = 1 + rng.int(0x7fffffff);
     const name = `${PREFIX}${family}-${String(n).padStart(3, '0')}`;
     const nethackrc = `OPTIONS=name:Probe,role:${character.role},race:${character.race},gender:${character.gender},`
-        + `align:${character.align}\nOPTIONS=playmode:debug,!tutorial,!autopickup,pettype:none,!legacy,!splash_screen\n`
-        + (FAMILY_OPTIONS[family] ?? '');
+        + `align:${character.align}\nOPTIONS=playmode:debug,${family === 'tutorial-play' ? 'tutorial' : '!tutorial'},`
+        + '!autopickup,pettype:none,!legacy,!splash_screen\n'
+        + (FAMILY_OPTIONS[family] ?? '') + (FAMILY_RC[family]?.() ?? '');
     const config = { seed, datetime: FAMILY_DATE[family] ?? '20260615120000', tzOffset: 240, nethackrc };
     const game = new Game(config);
-    await game.start();
+    await game.start(/reroll/u.test(FAMILY_RC[family] ? nethackrc : '') ? rng.range(0, 3) : 0);
     await FAMILIES[family](game, character);
     // A few waits, so that the last boundaries follow the state a turn later.
     for (let i = 0; i < 3; i++) await game.cmd('s');

@@ -123,6 +123,16 @@ function relativeTimes(sections, omoves) {
     for (const o of sections.objects ?? []) edog(o._.oextra?.omonst);
 }
 
+// Whether a value as compare-value.mjs shows it (a string, possibly JSON)
+// is C's zero state: 0, null, empty, or an object or array of those.
+function zeroShown(v) {
+    let x;
+    try { x = JSON.parse(v); } catch { return v === '' || v === 'undefined'; }
+    const zero = (y) => (Array.isArray(y) ? y.every(zero) : y && typeof y === 'object' ? Object.values(y).every(zero)
+        : y === 0 || y === null || y === '' || y === false);
+    return zero(x);
+}
+
 function note(where, diffs, boundaryKey) {
     for (const d of diffs) {
         if (ignored(d.path, d.c, d.js)) continue;
@@ -130,8 +140,16 @@ function note(where, diffs, boundaryKey) {
         let agg = paths.get(d.path);
         if (!agg) {
             agg = { path: d.path, kind: d.kind, boundaries: 0, sessions: new Set(), first: where,
-                example: { at: d.at, c: d.c, js: d.js }, kinds: {}, _last: null };
+                example: { at: d.at, c: d.c, js: d.js }, kinds: {}, _last: null, cNonZero: 0 };
             paths.set(d.path, agg);
+        }
+        // A path the port does not keep differs at every boundary, and its
+        // example is the first, where C is usually still zero; count the
+        // differences where C is not, and keep the first, so that play
+        // which gives the member a value shows.
+        if (!zeroShown(d.c)) {
+            if (!agg.cNonZero) agg.nonZeroExample = { ...where, at: d.at, c: d.c, js: d.js };
+            agg.cNonZero++;
         }
         agg.kinds[d.kind] = (agg.kinds[d.kind] ?? 0) + 1;
         if (agg._last !== boundaryKey) { agg.boundaries++; agg._last = boundaryKey; }

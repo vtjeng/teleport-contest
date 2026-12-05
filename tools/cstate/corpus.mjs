@@ -112,6 +112,8 @@ for (let n = 0; n < chunks.length; n++) {
         const m = merged.paths.get(p.path);
         if (!m) { merged.paths.set(p.path, { ...p }); continue; }
         m.boundaries += p.boundaries;
+        if (!m.cNonZero && p.cNonZero) m.nonZeroExample = p.nonZeroExample;
+        m.cNonZero = (m.cNonZero ?? 0) + (p.cNonZero ?? 0);
         m.sessions += p.sessions;
         m.sessionNames = [...m.sessionNames, ...p.sessionNames];
         for (const [k, v] of Object.entries(p.kinds)) m.kinds[k] = (m.kinds[k] ?? 0) + v;
