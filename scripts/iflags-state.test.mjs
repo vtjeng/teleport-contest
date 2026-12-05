@@ -41,12 +41,15 @@ const JS_DIR = join(ROOT, 'js');
 // export's read (js/livesnap.js PresentationDocument(), 29 November 2026),
 // 20 with the import's write (js/livesnap_import.js restoreDisplayOptions()).
 // status_hilites, botl.c's status highlight rule list, 17 since the Livesnap
-// import reads a game's rules back (js/livesnap_import.js, 29 November 2026).
+// import reads a game's rules back (js/livesnap_import.js, 29 November 2026),
+// 19 since our status-highlights extension names each field's selected rule
+// by its place among the field's rules (js/livesnap.js statusHighlights(),
+// js/livesnap_import.js, 5 December 2026).
 const PORT_ONLY_MEMBERS = {
     mapped_menu_cmds: 7,
     mapped_menu_op: 6,
     status_conditions: 20,
-    status_hilites: 17,
+    status_hilites: 19,
 };
 
 function iflagsUses() {
