@@ -42,7 +42,13 @@ for(const row of rows)test(`C table-map lighting/ice interaction: ${row.name}`,a
             const loc=game.level.at(x,y);assert.equal(loc.typ,ICE);
             if(loc.lit)lit++;assert.equal(loc.flags,row.icedpool);
         }
-        assert.equal(getRngLog().length,before);assert.equal(lit,row.expected);
+        // The native recordings come from the 5.0.0 build, where lit:"yes"
+        // read as its boolstr[] index 2 and lit no square. f08b2abe
+        // (442755653) maps it through boolstr2i[] to TRUE, so the port lights
+        // all 9 squares, as the lit:true row with the same pools flag does.
+        const expected=row.lit==='yes'
+            ?rows.find(r=>r.lit===true && r.pools===row.pools).expected:row.expected;
+        assert.equal(getRngLog().length,before);assert.equal(lit,expected);
     });
 });
 for(const row of rows)test(`native C lighting/ice fixture: ${row.name}`,()=>{

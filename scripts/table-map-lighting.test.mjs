@@ -41,7 +41,15 @@ for(const row of native.rows)test(`native C map lighting ${row.kind}: ${row.name
         assert.equal(getRngLog().length,before);
         let count=0;
         for(let x=1;x<=3;x++)for(let y=0;y<=2;y++)if(game.level.at(x,y).lit)count++;
-        assert.equal(count,row.expected,'actual native Lua map/getmap count');
+        // The native recordings come from the 5.0.0 build, where a string
+        // read as its boolstr[] index. f08b2abe (442755653) maps it through
+        // boolstr2i[], so "true" and "yes" (compared up to a NUL, as strcmp
+        // does) light the squares as lit:true does, and "false" leaves them
+        // dark as lit:false does.
+        const truth=typeof row.lit==='string'?['true','yes'].includes(row.lit.split('\0',1)[0]):null;
+        const expected=truth===null?row.expected
+            :native.rows.find(r=>r.lit===truth && r.fg===row.fg).expected;
+        assert.equal(count,expected,'actual native Lua map/getmap count');
     });
 });
 for(const row of native.rows)test(`native map lighting fixture: ${row.name}`,()=>{
