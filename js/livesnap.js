@@ -2247,7 +2247,7 @@ function roomList(lev) {
         ...subs.map((r) => [`room:${ROOM_INDEX(r)}`, r])];
 }
 
-function RoomRecord(w, id, r, ids) {
+function RoomRecord(w, id, r, ids, current) {
     return {
         id,
         bounds: rect(r.lx, r.ly, r.hx, r.hy),
@@ -2265,7 +2265,12 @@ function RoomRecord(w, id, r, ids) {
         // subroom's never moves.
         roomNumberIndex: r.created_roomnoidx ?? ROOM_INDEX(r),
         subrooms: (r.sbrooms ?? []).slice(0, r.nsubrooms).map((s) => ids.get(s)),
-        resident: w.monsterRef(r.resident ?? null),
+        // FIELDS 8.1 writes a level the hero left as C's restore reads its
+        // level file (regionAllocationCapacity, doors): mkroom.c rest_room()
+        // and rest_rooms() null every resident (mkroom.c:908, 928), and only
+        // getlev()'s set_residency() puts a shopkeeper back once the level
+        // is current again (restore.c:1250, shk.c set_residency()).
+        resident: current ? w.monsterRef(r.resident ?? null) : null,
     };
 }
 
@@ -2425,7 +2430,7 @@ function LevelDocument(w, lev) {
         // room (fdoor + doorct), as js/mkroom.js rest_rooms() does on return.
         doors: level.doors.slice(0, lev.current ? level.doorindex : level.nroom
             ? rooms[level.nroom - 1][1].fdoor + rooms[level.nroom - 1][1].doorct : 0).map(xy),
-        rooms: Object.fromEntries(rooms.map(([id, r]) => [id, RoomRecord(w, id, r, roomIds)])),
+        rooms: Object.fromEntries(rooms.map(([id, r]) => [id, RoomRecord(w, id, r, roomIds, lev.current)])),
         roomOrder: rooms.map(([id]) => id),
         entities: {
             monsters: byKey(monsters.map((m) => MonsterRecord(w, m))),
