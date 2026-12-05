@@ -310,7 +310,7 @@ function IdentityState(w, gameId) {
         nextEntity: int64(s.context.ident),
         nextTimer: int64(s.svt.timer_id),
         nextLightSource: int64(s.context.ident),
-        nextDungeonBranch: int64(chain(s.branches?.[0] ?? s.branches, 'next').length),
+        nextDungeonBranch: int64(chain(s.branches?.[0], 'next').length),
         heroSequence: int64(s.hero_seq),
     };
 }
@@ -1944,7 +1944,7 @@ function allTimers(w) {
 // struct timer: timeout is the absolute move it fires, tid its id,
 // func_index its timeout_funcs[] row, arg the object (TIMER_OBJECT) or, for
 // melt_ice_away (TIMER_LEVEL), the square packed as (x << 16) | y.
-function TimerRecord(w, timer, level = w.currentLevel.id) {
+function TimerRecord(w, timer, level) {
     const isLevel = timer.kind === TIMER_LEVEL;
     return {
         id: `timer:${timer.tid}`,
@@ -2373,7 +2373,6 @@ const byKey = (records) => Object.fromEntries(records.map((r) => [r.id, r]));
 // ── LevelDocument (FIELDS 8.1) ──
 function LevelDocument(w, lev) {
     const { state } = w;
-    const saved = w.part;
     w.part = lev.id;
     const level = lev.level;
     const dlev = lev.current ? state.u.uz
@@ -2388,7 +2387,7 @@ function LevelDocument(w, lev) {
     const regions = (level.regions ?? []).map((r, i) => RegionRecord(w, lev, r, i + 1, byId));
     // light_base entries whose target this level owns, in chain order.
     const lights = lev.lights.filter((ls) => w.owner.get(ls.id) === lev.id)
-        .map((ls, i) => LightSourceRecord(w, ls, i + 1));
+        .map((ls) => LightSourceRecord(w, ls));
     // LongWorm (FIELDS 9.6): worm.c wtails..wheads per wormno
     // (level.worms[n].segments) and wgrowtime.
     const worms = [];
@@ -2462,7 +2461,6 @@ function LevelDocument(w, lev) {
         specialState: { kind: 'none', data: {} },
         extensions: mapDescriptions(level),
     };
-    w.part = saved;
     return doc;
 }
 
