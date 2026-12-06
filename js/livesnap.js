@@ -2570,7 +2570,7 @@ function PresentationDocument(w) {
         // when the `time` option shows one other than svm.moves.
         statusTimeShown: state.flags.time && state._statusTimeShown != null
             && Number(state._statusTimeShown) !== state.moves ? int64(state._statusTimeShown) : null,
-        extensions: { ...wizardOptions(w), ...statusHighlights(state), ...sharedTimerIds(w), ...mongenOrder(w), ...emptyShops(w), ...statusGold(state), ...visionIndex(state), ...terrainStatus(state), ...regionStamps(state), ...jingleBytes(state),
+        extensions: { ...wizardOptions(w), ...statusHighlights(state), ...sharedTimerIds(w), ...mongenOrder(w), ...emptyShops(w), ...statusGold(state), ...visionIndex(state), ...terrainStatus(state), ...regionStamps(state), ...jingleBytes(state), ...levelRegions(state),
             ...display?.grid ? { [TTY_SCREEN]: ttyScreen(display, state) } : {} },
     };
 }
@@ -2856,6 +2856,19 @@ function jingleBytes(state) {
     const j = state.context.jingle;
     const end = j.indexOf(0);
     return end >= 0 && j.slice(end).some(Boolean) ? { [JINGLE_BYTES]: [...j] } : {};
+}
+
+// A presentation extension of this port's own: sp_lev.c's gl.lregions
+// (state.lregions), the level regions (stairs, portals, branch and
+// teleport areas) a level script declared. mkmaze.c fixup_special()
+// places and empties them at the end of making a level, but #wizloadlua
+// runs a script on a made level and leaves them, so the next level made
+// places them ("Couldn't place lregion type 6!"). FIELDS has no field for
+// them, and a restore starts with none (js/gstate.js); written only while
+// some are left, and the import puts them back (js/livesnap_import.js).
+export const LEVEL_REGIONS = 'io.github.vtjeng.teleport.level-regions.v1';
+function levelRegions(state) {
+    return state.lregions?.length ? { [LEVEL_REGIONS]: structuredClone(state.lregions) } : {};
 }
 
 // ai.mazesofmenace.phase2.modules.v1 (FIELDS 4.1.1): the enabled extension
