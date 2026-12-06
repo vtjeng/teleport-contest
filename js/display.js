@@ -5921,7 +5921,7 @@ function _statusGoldSymbol() {
     return game._statusGoldShown ?? _currentStatusGoldSymbol();
 }
 
-function _currentStatusGoldSymbol() {
+export function _currentStatusGoldSymbol() {
     if (game.iflags?.invis_goldsym) return '$';
     return String.fromCharCode(symbol_at(SYM_OFF_O + COIN_CLASS, game).ttychar);
 }

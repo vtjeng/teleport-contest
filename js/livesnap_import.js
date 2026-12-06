@@ -1631,6 +1631,9 @@ export async function import_livesnap(record, state) {
     restoreKnowledgeState(state, global.knowledge, global.dungeon.generatedLevels);
     restoreProgressState(state, global.progress);
     restoreStaticOverlays(state, global.staticOverlays);
+    // Our own records' iflags.invis_goldsym (js/livesnap.js statusGold()),
+    // before the redraw draws the status line with it.
+    state.iflags.invis_goldsym = Boolean(parts.presentation?.extensions?.[X.STATUS_GOLD]?.invisible);
     restoreCommandContextState(r, global.commandContext);
     restoreHistoryState(state, global.history);
     // questpgr.c's static Lua state: once made, the pager draws nothing.
@@ -1963,6 +1966,10 @@ async function redraw(state, p, glyphs) {
         timebot_now();
         state.moves = moves;
     }
+    // The coin prefix the exporting game's tty kept (js/livesnap.js
+    // statusGold()), which the redraw above may have sent afresh.
+    const gold = p?.extensions?.[X.STATUS_GOLD];
+    if (gold) state._statusGoldShown = gold.shown;
     // Our own record holds botl.c's status-highlight state (js/livesnap.js
     // statusHighlights()). It goes on after the status passes above, whose
     // gu.update_all clears every timer and change flag and toggles the
