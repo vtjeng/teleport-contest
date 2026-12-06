@@ -114,6 +114,17 @@ function historyView(s) {
         flags: cw.flags, data: cw.data });
     return out;
 }
+// gx.xlock.door, which the port keeps as the location object itself:
+// its coordinate (js/livesnap.js squareOf()).
+function xlockDoor(s) {
+    const door = s.xlock?.door;
+    if (!door) return null;
+    for (const [x, col] of s.level.locations.entries()) {
+        const y = col.indexOf(door);
+        if (y >= 0) return { x, y };
+    }
+    return { x: -1, y: -1 };
+}
 const roomView = (r) => (r.created_roomnoidx === undefined ? r : { ...r, roomnoidx: r.created_roomnoidx });
 
 export function jsSections(game) {
@@ -288,6 +299,25 @@ export function jsSections(game) {
             } : {},
             nhcore_call_available: [5, 6].map((i) => s.gl?.nhcore_call_available?.[i] ?? true),
             questlua: Boolean(s.questlua),
+        },
+        // cstate_rt.c sec_statics(): the globals and statics js/livesnap.js
+        // exports that no other section holds, under the homes it reads.
+        statics: {
+            do_not_annoy: s._returnDoNotAnnoy ?? 0, ate_brains: s.ate_brains ?? 0,
+            msgmv: s.elemental_clog_msgmv ?? 0, clockwise: Boolean(s.cleaverClockwise),
+            whatdoes_once: Boolean(s._dowhatdoesAsked), mvl_change: s.mvl_change ?? 0,
+            // zap.c wish_history[MAX_WISH_HISTORY], NULL in unused slots.
+            wish_history: Array.from({ length: 20 }, (_, i) => s.wish_history?.[i] ?? null),
+            wish_history_idx: s.wish_history_idx ?? 0,
+            A_first_hint: s.ga?.A_first_hint ?? 0, A_second_hint: s.ga?.A_second_hint ?? 0,
+            lua_ver_set: Boolean(s.gl?.lua_ver), mkot_trap_warn_count: s.mkot_trap_warn_count,
+            oracle_flg: s.go?.oracle_flg, simple_options_help: s.gs?.simple_options_help,
+            warn_obj_cnt: s.warn_obj_cnt, max_regions: s.level.max_regions ?? 0,
+            catname: s.catname, dogname: s.dogname, horsename: s.horsename,
+            preferred_pet: s.gp?.preferred_pet, ubirthday: s.ubirthday, uskin: s.uskin,
+            a11y: s.a11y,
+            // gx.xlock.door, a pointer into levl[][]: the square's coordinate.
+            xlock_door: xlockDoor(s),
         },
         // The ISAAC64 contexts as the oracle writes them (hex words).
         rng: { core: isaacView(s.coreCtx), display: isaacView(s.displayCtx) },

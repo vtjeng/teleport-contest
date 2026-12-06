@@ -685,6 +685,69 @@ sec_cmdctx(void)
     cs_key("pickmovetime"); cs_int(cstate_pickmovetime ? *cstate_pickmovetime : 0);
     cs_obj_end();
 }
+
+/* Globals and statics js/livesnap.js exports that no other section holds,
+ * found by export-reads.mjs. The statics come through the pointers and
+ * accessors hook.sh adds, as for sec_cmdctx(). */
+long *cstate_do_not_annoy;        /* mthrowu.c m_throw() do_not_annoy */
+long *cstate_ate_brains;          /* eat.c maybe_cannibal() ate_brains */
+long *cstate_msgmv;               /* mon.c elemental_clog() msgmv */
+boolean *cstate_clockwise;        /* uhitm.c hitum_cleave() clockwise */
+boolean *cstate_whatdoes_once;    /* pager.c dowhatdoes() once */
+int cstate_mvl_change(void);      /* allmain.c mvl_change */
+const char *cstate_wish_history(int); /* zap.c wish_history[] */
+int cstate_wish_history_idx(void);
+static void
+sec_statics(void)
+{
+    int i;
+
+    cs_obj_begin();
+    cs_key("do_not_annoy"); cs_int(cstate_do_not_annoy ? *cstate_do_not_annoy : 0);
+    cs_key("ate_brains"); cs_int(cstate_ate_brains ? *cstate_ate_brains : 0);
+    cs_key("msgmv"); cs_int(cstate_msgmv ? *cstate_msgmv : 0);
+    cs_key("clockwise"); cs_int(cstate_clockwise ? *cstate_clockwise : 0);
+    cs_key("whatdoes_once"); cs_int(cstate_whatdoes_once ? *cstate_whatdoes_once : 0);
+    cs_key("mvl_change"); cs_int(cstate_mvl_change());
+    cs_key("wish_history");
+    cs_arr_begin();
+    for (i = 0; cstate_wish_history(i) != (const char *) -1; i++)
+        cs_str(cstate_wish_history(i));
+    cs_arr_end();
+    cs_key("wish_history_idx"); cs_int(cstate_wish_history_idx());
+    cs_key("A_first_hint"); cs_int(ga.A_first_hint);
+    cs_key("A_second_hint"); cs_int(ga.A_second_hint);
+    cs_key("lua_ver_set"); cs_int(gl.lua_ver[0] != '\0');
+    cs_key("mkot_trap_warn_count"); cs_int(gm.mkot_trap_warn_count);
+    cs_key("oracle_flg"); cs_int(go.oracle_flg);
+    cs_key("simple_options_help"); cs_int(gs.simple_options_help);
+    cs_key("warn_obj_cnt"); cs_int(gw.warn_obj_cnt);
+    cs_key("max_regions"); cs_int(gm.max_regions);
+    cs_key("catname"); cs_str(gc.catname);
+    cs_key("dogname"); cs_str(gd.dogname);
+    cs_key("horsename"); cs_str(gh.horsename);
+    cs_key("preferred_pet"); cs_int(gp.preferred_pet);
+    cs_key("ubirthday"); cs_int((long long) ubirthday);
+    cs_key("uskin"); cs_objref(uskin);
+    cs_key("a11y");
+    cs_obj_begin();
+    cs_key("accessiblemsg"); cs_int(a11y.accessiblemsg);
+    cs_key("mon_notices"); cs_int(a11y.mon_notices);
+    cs_key("mon_movement"); cs_int(a11y.mon_movement);
+    cs_key("glyph_updates"); cs_int(a11y.glyph_updates);
+    cs_obj_end();
+    /* gx.xlock.door points into levl[][] (COLNO columns of ROWNO). */
+    cs_key("xlock_door");
+    if (gx.xlock.door) {
+        long d = (long) (gx.xlock.door - &levl[0][0]);
+        cs_obj_begin();
+        cs_key("x"); cs_int(d / ROWNO);
+        cs_key("y"); cs_int(d % ROWNO);
+        cs_obj_end();
+    } else
+        cs_null();
+    cs_obj_end();
+}
 /* artiexist[] (bit-fields per artifact) and artidisco[]; svk.killer's
  * chain, the immediate killer first, then the delayed ones; gg.gamelog. */
 static void
@@ -1145,6 +1208,7 @@ static struct cs_section cs_sections[] = {
     { "extras", sec_extras, 0 }, { "rng", sec_rng, 0 },
     { "history", sec_history, 0 }, { "script", sec_script, 0 },
     { "options", sec_options, 0 }, { "tutorial", sec_tutorial, 0 },
+    { "statics", sec_statics, 0 },
 };
 
 /* The level the hero is leaving, dumped when goto_level() hands it to
