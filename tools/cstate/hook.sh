@@ -45,6 +45,22 @@ edit('eat.c', '    static boolean saved_hs = FALSE;\n    int h = u.uhunger;\n',
     + ' cstate_save_hs = &save_hs, cstate_saved_hs = &saved_hs;\n');
 edit('shk.c', '        static NEARDATA long pickmovetime = 0L;\n',
     '        static NEARDATA long pickmovetime = 0L; extern long *cstate_pickmovetime; cstate_pickmovetime = &pickmovetime;\n');
+// The statics sec_statics() reads (export-reads.mjs found the export
+// reading them): each pointer is set at the end of its declarations.
+edit('mthrowu.c', '            static long do_not_annoy = 0;\n',
+    '            static long do_not_annoy = 0; { extern long *cstate_do_not_annoy; cstate_do_not_annoy = &do_not_annoy; }\n');
+edit('eat.c', '    struct permonst *fptr = &mons[pm]; /* food type */\n',
+    '    struct permonst *fptr = &mons[pm]; /* food type */ { extern long *cstate_ate_brains; cstate_ate_brains = &ate_brains; }\n');
+edit('mon.c', '    struct monst *mtmp, *m1, *m2, *m3, *m4, *m5, *zm;\n',
+    '    struct monst *mtmp, *m1, *m2, *m3, *m4, *m5, *zm; { extern long *cstate_msgmv; cstate_msgmv = &msgmv; }\n');
+edit('uhitm.c', '    int count, umort, x = u.ux, y = u.uy;\n',
+    '    int count, umort, x = u.ux, y = u.uy; { extern boolean *cstate_clockwise; cstate_clockwise = &clockwise; }\n');
+edit('pager.c', '    char q, *reslt;\n',
+    '    char q, *reslt; { extern boolean *cstate_whatdoes_once; cstate_whatdoes_once = &once; }\n');
+fs.appendFileSync('allmain.c', '\nint cstate_mvl_change(void);\nint cstate_mvl_change(void) { return mvl_change; }\n');
+fs.appendFileSync('zap.c', '\nconst char *cstate_wish_history(int);\nint cstate_wish_history_idx(void);\n'
+    + 'const char *cstate_wish_history(int i) { return i < MAX_WISH_HISTORY ? wish_history[i] : (const char *) -1; }\n'
+    + 'int cstate_wish_history_idx(void) { return wish_history_idx; }\n');
 fs.appendFileSync('artifact.c', '\nconst struct arti_info *cstate_artiexist(void);\nconst xint16 *cstate_artidisco(void);\n'
     + 'const struct arti_info *cstate_artiexist(void) { return artiexist; }\nconst xint16 *cstate_artidisco(void) { return artidisco; }\n');
 fs.appendFileSync('worm.c', '\nstruct wseg **cstate_wtails(void);\nlong *cstate_wgrowtime(void);\n'
