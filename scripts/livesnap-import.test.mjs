@@ -1183,3 +1183,17 @@ test('a reload of our own record ages a left level\'s regions from their own sta
         { keys: 15, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
     assert.deepEqual(result, { checked: 1, failed: 0 });
 });
+
+// music.c do_improvisation() ends a shorter tune with a NUL over a longer
+// one's notes and leaves the bytes after it, which FIELDS 12's `jingle`
+// string stops before. The dungeon -1 a wished magic portal reaches reads
+// its depth_start from jingle[4..5], so after the portal (key 3 after
+// boundary 58) the status line shows "Dlvl:67" in C; the reload showed
+// "Dlvl:-2". Our own record keeps the bytes (js/livesnap.js jingleBytes()).
+test('a reload of our own record keeps the stale bytes after the jingle', async () => {
+    const { checkSession } = await import('./livesnap-roundtrip.mjs');
+    const result = await checkSession(
+        new URL('../recordings/music.c/improvised-notes-stale-byte-portal-depth.session.json', import.meta.url).pathname, '58',
+        { keys: 10, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
+    assert.deepEqual(result, { checked: 1, failed: 0 });
+});

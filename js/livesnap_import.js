@@ -1654,6 +1654,8 @@ export async function import_livesnap(record, state) {
     // Our own records' shk.c empty_shops[] (js/livesnap.js emptyShops()).
     parts.presentation?.extensions?.[X.EMPTY_SHOPS]?.forEach((room, i) => { state.shk_empty_shops[i] = room; });
     restoreCommandContextState(r, global.commandContext);
+    // Our own records' bytes after the jingle's NUL (js/livesnap.js jingleBytes()).
+    state.context.jingle = parts.presentation?.extensions?.[X.JINGLE_BYTES] ?? state.context.jingle;
     restoreHistoryState(state, global.history);
     // questpgr.c's static Lua state: once made, the pager draws nothing.
     if (global.scriptState.data.questTextLoaded) state.questlua = ['law', 'neutral', 'chaos'];
