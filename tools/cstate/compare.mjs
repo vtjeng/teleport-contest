@@ -16,6 +16,9 @@
 //
 // Also reported per session: boundaries where only one side is at a command
 // boundary, engine errors the adapter contained, and game.unported.
+//
+// CSTATE_WIRE=1 also exports a Livesnap record at every compared boundary
+// and checks the fields wire.mjs lists against C's dump (paths `wire.*`).
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -28,6 +31,7 @@ import { normalizeSession } from '../../frozen/session_loader.mjs';
 import { jsSections, cSections, savedLevelState } from './js-state.mjs';
 import { compareValue } from './compare-value.mjs';
 import { ignored } from './ignore.mjs';
+import { wireDiffs } from './wire.mjs';
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 
@@ -87,6 +91,7 @@ function tallyC(prefix, v) {
     if (v !== 0 && v !== null && v !== '' && v !== undefined) t.nonZero++;
 }
 
+const WIRE = Boolean(process.env.CSTATE_WIRE);
 // CSTATE_DETAIL=<regex>: also print every difference whose path matches.
 const DETAIL = process.env.CSTATE_DETAIL ? new RegExp(process.env.CSTATE_DETAIL) : null;
 
@@ -200,6 +205,15 @@ async function replay(file) {
                             compareValue(cv, js[sec], sec, diffs, js._ctx);
                         }
                         discoOrder(c.objknow?.disco, js.objknow?.disco, diffs);
+                        // CSTATE_WIRE=1: also the export's fields whose port
+                        // state has another form than C's (wire.mjs).
+                        if (WIRE) {
+                            try {
+                                diffs.push(...wireDiffs(c, await session.exportLivesnap()));
+                            } catch (err) {
+                                diffs.push({ path: 'wire.export', at: 'wire.export', kind: 'value', c: 'a record', js: String(err.message) });
+                            }
+                        }
                         // Each level the hero has left since the last
                         // boundary, against the port's saved copy of it.
                         while (dump.savelevs.length && dump.savelevs[0].step <= k) {
