@@ -1025,6 +1025,20 @@ test('an import does not print a wall_angle() report the exporting game printed'
     assert.deepEqual(result, { checked: 1, failed: 0 });
 });
 
+// botl.c check_gold_symbol() sets iflags.invis_goldsym on a level change,
+// so this game, whose SYMBOLS line makes the coin symbol a control
+// character, shows `$` on the status line from then on. FIELDS has no field
+// for the flag; our own record keeps it (js/livesnap.js statusGold()), and
+// without it the reload's status line showed the control character once
+// the gold amount changed (key 16 after boundary 6).
+test('a reload of our own record keeps the status line\'s coin prefix', async () => {
+    const { checkSession } = await import('./livesnap-roundtrip.mjs');
+    const result = await checkSession(
+        new URL('../recordings/botl.c/gold-prefix-kept-until-amount-changes.session.json', import.meta.url).pathname, '6',
+        { keys: 20, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
+    assert.deepEqual(result, { checked: 1, failed: 0 });
+});
+
 // FIELDS 10.4 derives iflags.tux_penalty from the role and the suit, as
 // worn.c setworn() sets it. This Monk wears body armor at boundary 53, and
 // the enlightenment two keys later lists the to-hit penalty "due to your

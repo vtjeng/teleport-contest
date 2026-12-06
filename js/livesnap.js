@@ -89,7 +89,7 @@ import {
 import { dungeon_at } from './dungeon_table.js';
 import { menuOverlay } from './tty_menu.js';
 import { updateToplLines } from './topl.js';
-import { status_hilite_linestr_done, status_hilite_linestr_gather } from './display.js';
+import { _currentStatusGoldSymbol, status_hilite_linestr_done, status_hilite_linestr_gather } from './display.js';
 import { isaac64_init } from './isaac64.js';
 import { messageWindow } from './tty_message.js';
 import { game } from './gstate.js';
@@ -2575,7 +2575,7 @@ function PresentationDocument(w) {
         // when the `time` option shows one other than svm.moves.
         statusTimeShown: state.flags.time && state._statusTimeShown != null
             && Number(state._statusTimeShown) !== state.moves ? int64(state._statusTimeShown) : null,
-        extensions: { ...wizardOptions(w), ...statusHighlights(state), ...sharedTimerIds(w), ...mongenOrder(w), ...emptyShops(w),
+        extensions: { ...wizardOptions(w), ...statusHighlights(state), ...sharedTimerIds(w), ...mongenOrder(w), ...emptyShops(w), ...statusGold(state),
             ...display?.grid ? { [TTY_SCREEN]: ttyScreen(display, state) } : {} },
     };
 }
@@ -2782,6 +2782,23 @@ export const EMPTY_SHOPS = 'io.github.vtjeng.teleport.empty-shops.v1';
 function emptyShops(w) {
     const rooms = (w.state.shk_empty_shops ?? []).filter(Boolean);
     return rooms.length ? { [EMPTY_SHOPS]: rooms } : {};
+}
+
+// A presentation extension of this port's own: the status line's coin
+// prefix. botl.c check_gold_symbol() sets iflags.invis_goldsym, which shows
+// `$` for a coin symbol that is a space or a control character; do.c
+// goto_level(), an OPTIONS S_ line and the options menu call it, a SYMBOLS
+// line does not, so the flag is not a function of the symbol, and FIELDS has
+// no field for it. `shown` is the prefix the tty was last sent
+// (game._statusGoldShown, wintty.c's status_vals[BL_GOLD]), which a changed
+// flag alone does not resend (js/display.js _deliverStatusGold()). A restore
+// starts the flag clear and sends the current prefix, so this is written
+// only while the flag is set or the shown prefix is another.
+export const STATUS_GOLD = 'io.github.vtjeng.teleport.status-gold.v1';
+function statusGold(state) {
+    const shown = state._statusGoldShown ?? null;
+    return state.iflags.invis_goldsym || (shown !== null && shown !== _currentStatusGoldSymbol())
+        ? { [STATUS_GOLD]: { invisible: Boolean(state.iflags.invis_goldsym), shown } } : {};
 }
 
 // ai.mazesofmenace.phase2.modules.v1 (FIELDS 4.1.1): the enabled extension
