@@ -1657,6 +1657,8 @@ export async function import_livesnap(record, state) {
     restoreCommandContextState(r, global.commandContext);
     // Our own records' bytes after the jingle's NUL (js/livesnap.js jingleBytes()).
     state.context.jingle = parts.presentation?.extensions?.[X.JINGLE_BYTES] ?? state.context.jingle;
+    // Our own records' leftover level regions (js/livesnap.js levelRegions()).
+    state.lregions = structuredClone(parts.presentation?.extensions?.[X.LEVEL_REGIONS] ?? []);
     restoreHistoryState(state, global.history);
     // questpgr.c's static Lua state: once made, the pager draws nothing.
     if (global.scriptState.data.questTextLoaded) state.questlua = ['law', 'neutral', 'chaos'];

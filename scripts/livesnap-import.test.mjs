@@ -1197,3 +1197,18 @@ test('a reload of our own record keeps the stale bytes after the jingle', async 
         { keys: 10, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
     assert.deepEqual(result, { checked: 1, failed: 0 });
 });
+
+// #wizloadlua runs a level script on a made level, and the level regions it
+// declares stay in sp_lev.c's gl.lregions, which only mkmaze.c
+// fixup_special() at the end of making a level empties. The next level
+// made places them: after boundary 54, C reports "Couldn't place lregion
+// type 6!" on key 23, where the reload, with no regions left, reported
+// "mon_arrive: no corresponding portal?" for a monster arriving through a
+// portal the level lacks. Our own record keeps them (js/livesnap.js levelRegions()).
+test('a reload of our own record keeps the level regions #wizloadlua left', async () => {
+    const { checkSession } = await import('./livesnap-roundtrip.mjs');
+    const result = await checkSession(
+        new URL('../recordings/dog.c/portal-nowhere-jingle-monster-arrival.session.json', import.meta.url).pathname, '54',
+        { keys: 25, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
+    assert.deepEqual(result, { checked: 1, failed: 0 });
+});
