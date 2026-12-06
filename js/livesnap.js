@@ -2574,7 +2574,7 @@ function PresentationDocument(w) {
         // when the `time` option shows one other than svm.moves.
         statusTimeShown: state.flags.time && state._statusTimeShown != null
             && Number(state._statusTimeShown) !== state.moves ? int64(state._statusTimeShown) : null,
-        extensions: { ...wizardOptions(w), ...statusHighlights(state),
+        extensions: { ...wizardOptions(w), ...statusHighlights(state), ...emptyShops(w),
             ...display?.grid ? { [TTY_SCREEN]: ttyScreen(display, state) } : {} },
     };
 }
@@ -2736,6 +2736,18 @@ function wizardOptions(w) {
     const { debug_hunger: hunger, debug_mongen: mongen } = w.state.iflags;
     return hunger || mongen ? { [WIZARD_OPTIONS]: {
         debugHunger: Boolean(hunger), debugMonsterGeneration: Boolean(mongen) } } : {};
+}
+
+// A presentation extension of this port's own: shk.c u_entered_shop()'s
+// function-static empty_shops[] (state.shk_empty_shops), the room numbers
+// of the shops last found without their keeper, whose "This shop seems to
+// be untended." C does not repeat on entering them again. FIELDS has no
+// field for it, and a restore starts it empty, as a new process does (shk.js
+// shk_globals_init()); so it is written only while it holds a room.
+export const EMPTY_SHOPS = 'io.github.vtjeng.teleport.empty-shops.v1';
+function emptyShops(w) {
+    const rooms = (w.state.shk_empty_shops ?? []).filter(Boolean);
+    return rooms.length ? { [EMPTY_SHOPS]: rooms } : {};
 }
 
 // ai.mazesofmenace.phase2.modules.v1 (FIELDS 4.1.1): the enabled extension
