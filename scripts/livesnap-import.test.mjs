@@ -1312,3 +1312,29 @@ test('a reload of our own record keeps a pit\'s view after the pit is replaced',
         { keys: 5, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
     assert.deepEqual(result, { checked: 1, failed: 0 });
 });
+
+// rect.c's free rectangles outlive the level that made them, and a
+// #wizloadlua room placed at random picks among them (rnd_rect()). At
+// boundary 0 the first level's leftovers are there; the reload, with none,
+// failed to place minetn-7's first random room at key 21 and drew other
+// numbers. Our own record keeps them (js/livesnap.js freeRects()).
+test('a reload of our own record keeps the free rectangles a level left', async () => {
+    const { checkSession } = await import('./livesnap-roundtrip.mjs');
+    const result = await checkSession(
+        new URL('../recordings/sp_lev.c/wizloadlua-random-corridors-smeq.session.json', import.meta.url).pathname, '0',
+        { keys: 25, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
+    assert.deepEqual(result, { checked: 1, failed: 0 });
+});
+
+// The #wizloadlua soko4-1 leaves sp_lev.c gc.coder with its premapped,
+// solidify and noflip flags, and the #wizloaddes minefill after boundary 24
+// reuses it. The reload, with no coder, made a fresh one and drew the
+// level's flip at key 24. Our own record keeps the coder
+// (js/livesnap.js desCoder()).
+test('a reload of our own record keeps the level coder a #wizloadlua left', async () => {
+    const { checkSession } = await import('./livesnap-roundtrip.mjs');
+    const result = await checkSession(
+        new URL('../recordings/nhlua.c/wizloadlua-leftover-coder.session.json', import.meta.url).pathname, '24',
+        { keys: 30, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
+    assert.deepEqual(result, { checked: 1, failed: 0 });
+});

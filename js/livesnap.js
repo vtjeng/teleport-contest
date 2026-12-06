@@ -2572,7 +2572,7 @@ function PresentationDocument(w) {
         // when the `time` option shows one other than svm.moves.
         statusTimeShown: state.flags.time && state._statusTimeShown != null
             && Number(state._statusTimeShown) !== state.moves ? int64(state._statusTimeShown) : null,
-        extensions: { ...wizardOptions(w), ...statusHighlights(state), ...sharedTimerIds(w), ...mongenOrder(w), ...emptyShops(w), ...statusGold(state), ...statusForm(state), ...statusUpdateAll(state), ...statusData(state), ...visionIndex(state), ...pitView(state), ...terrainStatus(state), ...regionStamps(state), ...jingleBytes(state), ...levelRegions(state), ...clickPosition(state),
+        extensions: { ...wizardOptions(w), ...statusHighlights(state), ...sharedTimerIds(w), ...mongenOrder(w), ...emptyShops(w), ...statusGold(state), ...statusForm(state), ...statusUpdateAll(state), ...statusData(state), ...visionIndex(state), ...pitView(state), ...terrainStatus(state), ...regionStamps(state), ...jingleBytes(state), ...levelRegions(state), ...freeRects(state), ...desCoder(state), ...roomJoins(state), ...clickPosition(state),
             ...display?.grid ? { [TTY_SCREEN]: ttyScreen(display, state) } : {} },
     };
 }
@@ -2937,6 +2937,54 @@ function jingleBytes(state) {
 export const LEVEL_REGIONS = 'io.github.vtjeng.teleport.level-regions.v1';
 function levelRegions(state) {
     return state.lregions?.length ? { [LEVEL_REGIONS]: structuredClone(state.lregions) } : {};
+}
+
+// A presentation extension of this port's own: rect.c's free rectangles
+// (state.nhrect, the first state.rect_cnt), [lx, ly, hx, hy] each. Making
+// a level leaves the ones its rooms did not take, and a #wizloadlua room
+// that sp_lev.c create_room() places at random picks among them
+// (rnd_rect()), since nothing calls init_rect() first. FIELDS has no field
+// for them, and a restore starts with none (js/gstate.js); written only
+// while some are left, and the import puts them back
+// (js/livesnap_import.js).
+export const FREE_RECTS = 'io.github.vtjeng.teleport.free-rects.v1';
+function freeRects(state) {
+    return state.rect_cnt > 0
+        ? { [FREE_RECTS]: state.nhrect.slice(0, state.rect_cnt).map((r) => [r.lx, r.ly, r.hx, r.hy]) } : {};
+}
+
+// A presentation extension of this port's own: sp_lev.c gc.coder and the
+// file statics beside it (js/sp_lev.js sp_lev_frame()), which a #wizloadlua
+// program (nhlua.c load_lua()) creates on its first des.* call and leaves.
+// The next special level loaded reuses them (create_des_coder() does not
+// initialize a coder it finds), so the program's flags apply to it: a
+// premapped, solidified or unflipped level. FIELDS has no field for them,
+// and a restore starts with none; written only while the coder exists:
+// `coder` its scalar fields and failed_room[], `frame` the frame's, and
+// `map` the squares SpLev_Map marks. A program ends outside its rooms, so
+// croom and tmproomlist[] are empty and are not written.
+export const DES_CODER = 'io.github.vtjeng.teleport.des-coder.v1';
+const CODER_FIELDS = ['premapped', 'solidify', 'check_inaccessibles', 'allow_flips', 'lvl_is_joined', 'n_subroom', 'room_stack', 'failed_room'];
+const FRAME_FIELDS = ['xstart', 'ystart', 'xsize', 'ysize', 'splev_init_present', 'icedpools'];
+function desCoder(state) {
+    const coder = state.gc?.coder;
+    if (!coder) return {};
+    const frame = state.sp_lev_frame;
+    const map = frame.splevMap.flatMap((column, x) => [...column.keys()].filter((y) => column[y]).map((y) => [x, y]));
+    return { [DES_CODER]: { coder: Object.fromEntries(CODER_FIELDS.map((k) => [k, coder[k]])),
+        frame: Object.fromEntries(FRAME_FIELDS.map((k) => [k, frame[k]])), map } };
+}
+
+// A presentation extension of this port's own: gs.smeq[] (state.smeq), the
+// group mklev.c join() last merged each room into. Nothing resets it, so a
+// #wizloadlua program's fixed des.room() rooms keep the values the level's
+// own makecorridors() left, and its random_corridors() joins rooms by them
+// (js/gstate.js). FIELDS has no field for it, and a restore starts it at
+// zeros; written up to its last nonzero entry while it has one.
+export const ROOM_JOINS = 'io.github.vtjeng.teleport.room-joins.v1';
+function roomJoins(state) {
+    const end = state.smeq.findLastIndex(Boolean) + 1;
+    return end ? { [ROOM_JOINS]: state.smeq.slice(0, end) } : {};
 }
 
 // A presentation extension of this port's own: cmd.c gc.clicklook_cc

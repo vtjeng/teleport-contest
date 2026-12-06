@@ -124,6 +124,8 @@ import { GameMap } from './game.js';
 import { STATUS_FIELDS } from './status_field_data.js';
 import { messageWindow } from './tty_message.js';
 import { setToplinesDirectly, setToplinesViaUpdateTopl } from './topl.js';
+import { init_rect } from './rect.js';
+import { restore_des_coder } from './sp_lev.js';
 import { tty_status_restore_data } from './wintty.js';
 import { dungeon_at } from './dungeon_table.js';
 import { lcase, utf8Text } from './hacklib.js';
@@ -1659,6 +1661,18 @@ export async function import_livesnap(record, state) {
     state.context.jingle = parts.presentation?.extensions?.[X.JINGLE_BYTES] ?? state.context.jingle;
     // Our own records' leftover level regions (js/livesnap.js levelRegions()).
     state.lregions = structuredClone(parts.presentation?.extensions?.[X.LEVEL_REGIONS] ?? []);
+    // Our own records' free rectangles (js/livesnap.js freeRects()).
+    const rects = parts.presentation?.extensions?.[X.FREE_RECTS];
+    if (rects) {
+        init_rect();
+        state.rect_cnt = rects.length;
+        rects.forEach(([lx, ly, hx, hy], i) => Object.assign(state.nhrect[i], { lx, ly, hx, hy }));
+    }
+    // Our own records' leftover level coder (js/livesnap.js desCoder()).
+    const coder = parts.presentation?.extensions?.[X.DES_CODER];
+    if (coder) restore_des_coder(state, coder);
+    // Our own records' gs.smeq[] (js/livesnap.js roomJoins()).
+    parts.presentation?.extensions?.[X.ROOM_JOINS]?.forEach((v, i) => { state.smeq[i] = v; });
     // Our own records' cmd.c gc.clicklook_cc (js/livesnap.js clickPosition()).
     const click = parts.presentation?.extensions?.[X.CLICK_POSITION];
     if (click) state.clicklook_cc = { x: click[0], y: click[1] };
