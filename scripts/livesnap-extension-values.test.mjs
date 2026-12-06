@@ -23,10 +23,10 @@ const OBJECT_VALUES = new Map([['TTY_SCREEN', 'ttyScreen(display, state) }'], ['
 
 test('every extension value js/livesnap.js writes is an object', () => {
     const writes = [...source.matchAll(/\{ \[([A-Z_]+)\]: ([^\n]*)/gu)];
-    // 18 is the count of extension writes in js/livesnap.js when this check
-    // was added; a new writer raises it, so update it after checking the
-    // writer's value.
-    assert.equal(writes.length, 18);
+    // 19 is the count of extension writes in js/livesnap.js: 18 when this
+    // check was added, and TERRAIN_STATUS since. A new writer raises it, so
+    // update it after checking the writer's value.
+    assert.equal(writes.length, 19);
     const notObjects = writes.filter(([, key, value]) => !(value.startsWith('{')
         || value.startsWith('Object.fromEntries(')
         || value.startsWith(OBJECT_VALUES.get(key) ?? '\0')));
