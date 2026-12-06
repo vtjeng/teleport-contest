@@ -1167,3 +1167,19 @@ test('a reload of our own record keeps the terrain the status line last classifi
         { keys: 40, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
     assert.deepEqual(result, { checked: 1, failed: 0 });
 });
+
+// region.c rest_regions() ages a level's regions by the moves since
+// save_regions() stamped them, and this game's save and restore (between
+// its two segments) re-stamped the level it had left with the move of the
+// save, one after the move it was left. At boundary 210 the reload took the
+// level's lastActiveMove as the stamp, so the gas clouds there were a turn
+// older on the level teleport back (key 4), and on key 13 the map drew a
+// `v` where C shows a gas cloud's `#`. Our own record keeps the stamp
+// (js/livesnap.js regionStamps()).
+test('a reload of our own record ages a left level\'s regions from their own stamp', async () => {
+    const { checkSession } = await import('./livesnap-roundtrip.mjs');
+    const result = await checkSession(
+        new URL('../recordings/synthetic/wizard-deep-dive-g00418.session.json', import.meta.url).pathname, '210',
+        { keys: 15, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
+    assert.deepEqual(result, { checked: 1, failed: 0 });
+});

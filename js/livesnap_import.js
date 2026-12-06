@@ -1698,6 +1698,9 @@ export async function import_livesnap(record, state) {
         if (ids.length) snap.level._objlistOrder = ids;
         delete snap.subrooms;
         delete snap.glyphs;
+        // Our own records' region-tmstamp (js/livesnap.js regionStamps()).
+        const stamp = parts.presentation?.extensions?.[X.REGION_STAMPS]?.[idNumber(lid)];
+        if (stamp !== undefined) snap.regionMoves = stamp;
         state._savedLevels[idNumber(lid)] = snap;
     }
     installCurrent(state, snaps.get(currentId));
