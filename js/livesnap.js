@@ -108,6 +108,7 @@ import {
     THRONE, TIMER_LEVEL, TOPLINE_EMPTY, TOPLINE_NEED_MORE, TREE, VISITED,
 } from './const.js';
 import { SADDLE, SPBOOK_CLASS, WAND_CLASS } from './objects.js';
+import { PM_ERINYS } from './monsters.js';
 import { WORN_SLOTS } from './worn.js';
 import {
     S_altar, S_arrow_trap, S_digbeam, S_expl_tl, S_grave, S_ndoor, S_sw_tl, S_vbeam,
@@ -2574,7 +2575,7 @@ function PresentationDocument(w) {
         // when the `time` option shows one other than svm.moves.
         statusTimeShown: state.flags.time && state._statusTimeShown != null
             && Number(state._statusTimeShown) !== state.moves ? int64(state._statusTimeShown) : null,
-        extensions: { ...wizardOptions(w), ...statusHighlights(state),
+        extensions: { ...wizardOptions(w), ...statusHighlights(state), ...mongenOrder(w),
             ...display?.grid ? { [TTY_SCREEN]: ttyScreen(display, state) } : {} },
     };
 }
@@ -2736,6 +2737,22 @@ function wizardOptions(w) {
     const { debug_hunger: hunger, debug_mongen: mongen } = w.state.iflags;
     return hunger || mongen ? { [WIZARD_OPTIONS]: {
         debugHunger: Boolean(hunger), debugMonsterGeneration: Boolean(mongen) } } : {};
+}
+
+// A presentation extension of this port's own: where makemon.c's
+// mongen_order[] (state._mongen_order) puts the erinys. C sorts the table
+// once per process, at the first mkclass(), by class and difficulty, and
+// mon.c adj_erinys() raises the erinys's difficulty as alignment abuse grows,
+// so a game that sorted before that keeps the erinys at its old place, which
+// a restore, sorting afresh, would not. No other entry's difficulty or class
+// changes in play, so the erinys's index is all that the order can differ
+// by. Written while the table is sorted, which a fresh restore never is
+// (FIELDS has no field for it); the import sorts it and moves the erinys
+// back to this index (js/livesnap_import.js restoreMongenOrder()).
+export const MONGEN_ORDER = 'io.github.vtjeng.teleport.mongen-order.v1';
+function mongenOrder(w) {
+    const order = w.state._mongen_order;
+    return order ? { [MONGEN_ORDER]: { erinysIndex: order.indexOf(PM_ERINYS) } } : {};
 }
 
 // ai.mazesofmenace.phase2.modules.v1 (FIELDS 4.1.1): the enabled extension

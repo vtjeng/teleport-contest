@@ -101,7 +101,7 @@
 // options debug_mongen and debug_hunger (which our own records carry in an
 // extension), the vision table #wizloadlua leaves
 // (deriveState()) and the monster-generation order makemon.c sorts once per
-// process. iflags.getloc_travelmode is read from our own records' screen
+// process (which our own records carry, restoreMongenOrder()). iflags.getloc_travelmode is read from our own records' screen
 // extension, and from another writer's message history, staying clear when
 // the history no longer shows it (travelModeFromHistory()). The message ring's next write slot is set to 1
 // (restoreHistoryState()). The status line, including which fields are still
@@ -157,7 +157,8 @@ import {
     I_SPECIAL, MV_KNOWS_EGG, NHCORE_ENTER_TUTORIAL, NHCORE_LEAVE_TUTORIAL, NUM_NHCORE_CALLS, G_GENOD, G_EXTINCT, MAX_TYPE, SHOPBASE,
 } from './const.js';
 import { BOULDER, GEM_CLASS, GLOB_OF_BLACK_PUDDING, GLOB_OF_GRAY_OOZE, SPBOOK_CLASS, WAND_CLASS } from './objects.js';
-import { PM_GRAY_OOZE } from './monsters.js';
+import { PM_ERINYS, PM_GRAY_OOZE } from './monsters.js';
+import { init_mongen_order } from './makemon.js';
 import { S_cloud, S_poisoncloud } from './symbols.js';
 import { regex_compile, regex_init } from './posixregex.js';
 import { commandKeyCode } from './command_bindings.js';
@@ -1511,6 +1512,20 @@ function installCurrent(state, snap) {
     }
 }
 
+// makemon.c mongen_order[] as our own records' extension gives it
+// (js/livesnap.js mongenOrder()): sorted, with the erinys moved back to the
+// index it had in the exporting game. Without the extension the table stays
+// unsorted, as in a fresh process, until the first mkclass(). Moving the
+// erinys leaves the others in their sorted order, so the result does not
+// depend on whether adj_erinys() has run yet.
+function restoreMongenOrder(state, saved) {
+    if (!saved) return;
+    init_mongen_order(state);
+    const order = state._mongen_order;
+    order.splice(order.indexOf(PM_ERINYS), 1);
+    order.splice(saved.erinysIndex, 0, PM_ERINYS);
+}
+
 // ── Timers (FIELDS 9.5) and light sources (FIELDS 9.4) ──
 
 function restoreTimers(r, global, snaps, currentId) {
@@ -1631,6 +1646,7 @@ export async function import_livesnap(record, state) {
     restoreKnowledgeState(state, global.knowledge, global.dungeon.generatedLevels);
     restoreProgressState(state, global.progress);
     restoreStaticOverlays(state, global.staticOverlays);
+    restoreMongenOrder(state, parts.presentation?.extensions?.[X.MONGEN_ORDER]);
     restoreCommandContextState(r, global.commandContext);
     restoreHistoryState(state, global.history);
     // questpgr.c's static Lua state: once made, the pager draws nothing.
