@@ -160,6 +160,7 @@ import { BOULDER, GEM_CLASS, GLOB_OF_BLACK_PUDDING, GLOB_OF_GRAY_OOZE, SPBOOK_CL
 import { PM_GRAY_OOZE } from './monsters.js';
 import { S_cloud, S_poisoncloud } from './symbols.js';
 import { regex_compile, regex_init } from './posixregex.js';
+import { changed_key_binds, key2txt } from './cmd.js';
 import { commandKeyCode } from './command_bindings.js';
 import { initialExtcmdFlags } from './cmd_autocomplete.js';
 import { AUTOCOMP_ADJ, AUTOCOMPLETE, extcmdlist } from './extcmdlist_data.js';
@@ -706,10 +707,8 @@ function restoreRules(state, saved, rcRestOnSpace) {
     // (js/command_bindings.js) is built from the rc file's commandOperations,
     // so when the record has another layout (number_pad changed in play) or
     // lists other overrides than that table has, those operations become the
-    // record's: rest_on_space, each binding in reverse record order (no two
-    // share a key, so the order changes only gc.Cmd.cmdbinds' list order;
-    // the record lists them by ascending key, js/livesnap.js
-    // commandBindingRecords()), then the layout. A layout
+    // record's: rest_on_space, each binding oldest first
+    // (get_changed_key_binds() lists newest first), then the layout. A layout
     // other than the rc file's was set in play, after the rc file's BINDs,
     // and the reset_commands() it runs then picks gc.Cmd.extcmd_char from
     // the bound table (recordings/cmd.c/extcmd-prompt-char-live-number-pad).
@@ -728,7 +727,7 @@ function restoreRules(state, saved, rcRestOnSpace) {
     const { num_pad: pad, num_pad_mode: mode } = state.iflags;
     const sameLayout = !model || (model.numPad === Boolean(pad) && model.swapYZ === (Boolean(mode & 1) && !pad)
         && model.pcHack === (Boolean(mode & 1) && Boolean(pad)) && model.phone === (Boolean(mode & 2) && Boolean(pad)));
-    if (sameLayout && rcRestOnSpace === Boolean(state.flags.rest_on_space) && X.commandBindingRecords(state).map(keyText).join()
+    if (sameLayout && rcRestOnSpace === Boolean(state.flags.rest_on_space) && changed_key_binds(state).map(([k, c]) => keyText({ key: key2txt(k), command: c })).join()
         === saved.commandBindings.map(keyText).join()) return;
     const named = { '<space>': 32, '<esc>': 27, '<enter>': 10, '<del>': 127 };
     const binds = [...saved.commandBindings].reverse().map((b) => {
