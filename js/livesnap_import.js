@@ -1658,6 +1658,9 @@ export async function import_livesnap(record, state) {
     state.context.jingle = parts.presentation?.extensions?.[X.JINGLE_BYTES] ?? state.context.jingle;
     // Our own records' leftover level regions (js/livesnap.js levelRegions()).
     state.lregions = structuredClone(parts.presentation?.extensions?.[X.LEVEL_REGIONS] ?? []);
+    // Our own records' cmd.c gc.clicklook_cc (js/livesnap.js clickPosition()).
+    const click = parts.presentation?.extensions?.[X.CLICK_POSITION];
+    if (click) state.clicklook_cc = { x: click[0], y: click[1] };
     restoreHistoryState(state, global.history);
     // questpgr.c's static Lua state: once made, the pager draws nothing.
     if (global.scriptState.data.questTextLoaded) state.questlua = ['law', 'neutral', 'chaos'];
