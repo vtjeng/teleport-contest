@@ -1299,6 +1299,13 @@ export async function getlev(ledger, state = game) {
 
         if (mtmp.isshk) restshk(mtmp, false, state);
 
+        // C ref: restore.c:1271-1272, after place_monster(): a hider that
+        // was hiding under an object hides again only if one is still
+        // there (hideunder() clears mundetected otherwise). The steed is
+        // off the map and skips it. C discards the result.
+        if (mtmp !== state.u.usteed && hides_under(mtmp.data) && mtmp.mundetected)
+            await hideunder(mtmp, { state });
+
         // C ref: restore.c:1200-1201. Skip catch-up if dlevel is 0 or
         // restoring == REST_LEVELS (neither applies here).
 
