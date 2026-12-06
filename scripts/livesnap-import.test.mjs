@@ -972,6 +972,19 @@ test('an import keeps a blind punished hero\'s felt ball and chain', async () =>
     assert.deepEqual(result, { checked: 1, failed: 0 });
 });
 
+// display.c wall_angle() reports a wall it cannot draw with impossible()
+// each time newsym() reaches it. At boundary 61 this game's sight includes
+// such a wall, which #wizloadlua laid; the exporting game printed the report
+// already, and the import's redraw must not print it again and wait at
+// --More--, which failed the import.
+test('an import does not print a wall_angle() report the exporting game printed', async () => {
+    const { checkSession } = await import('./livesnap-roundtrip.mjs');
+    const result = await checkSession(
+        new URL('../recordings/pline.c/wizloadlua-tut1-sensed-appearance-lines.session.json', import.meta.url).pathname, '61',
+        { keys: 10, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
+    assert.deepEqual(result, { checked: 1, failed: 0 });
+});
+
 // FIELDS 10.4 derives iflags.tux_penalty from the role and the suit, as
 // worn.c setworn() sets it. This Monk wears body armor at boundary 53, and
 // the enlightenment two keys later lists the to-hit penalty "due to your
