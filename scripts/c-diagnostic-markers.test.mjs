@@ -84,6 +84,10 @@ const EXCEPTIONS = new Map([
     ['src/nhlua.c nhlL_newstate', { count: 2, reason: `${NO_C_RESOURCE}; ${DEAD_IN_C}` }],
     // js/pager.js reads the generated DATA_BASE_ENTRIES, not the data file.
     ['src/pager.c checkfile', { count: 3, reason: NO_C_RESOURCE }],
+    // questpgr.c:494 and :511 report a failed nhl_init() and a missing
+    // quest.lua; js/questpgr.js reads the generated QUEST_TEXT_DATA instead
+    // of loading the file into a Lua state.
+    ['src/questpgr.c com_pager_core', { count: 2, reason: NO_C_RESOURCE }],
     ['src/rect.c init_rect', { count: 1, reason: NO_C_RESOURCE }],
     // f08b2abe sets NH_DEVEL_STATUS to NH_STATUS_WIP and patchlevel.h defines
     // DEBUG, so these development-build checks of C buffers are compiled in:
@@ -168,7 +172,7 @@ const EXCEPTIONS = new Map([
     ['src/worm.c place_worm_tail_randomly', { count: 2, reason: MONSTER_INDEX }],
 ]);
 // The sum of the counts above.
-const EXCEPTION_PIN = 91;
+const EXCEPTION_PIN = 93;
 
 test('each ported C function ports or marks its missing diagnostics', async () => {
     const { deficits } = await scanDeficits({
