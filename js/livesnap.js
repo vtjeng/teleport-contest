@@ -2573,7 +2573,7 @@ function PresentationDocument(w) {
         statusTimeShown: state.flags.time && state._statusTimeShown != null
             && Number(state._statusTimeShown) !== state.moves ? int64(state._statusTimeShown) : null,
         extensions: { ...wizardOptions(w), ...statusHighlights(state), ...sharedTimerIds(w), ...mongenOrder(w), ...emptyShops(w), ...statusGold(state), ...statusForm(state), ...statusData(state),
-            ...visionIndex(state), ...terrainStatus(state), ...regionStamps(state), ...jingleBytes(state), ...levelRegions(state), ...clickPosition(state),
+            ...visionIndex(state), ...heroView(state), ...terrainStatus(state), ...regionStamps(state), ...jingleBytes(state), ...levelRegions(state), ...clickPosition(state),
             ...display?.grid ? { [TTY_SCREEN]: ttyScreen(display, state) } : {} },
     };
 }
@@ -2854,6 +2854,28 @@ export const VISION_INDEX = 'io.github.vtjeng.teleport.vision-index.v1';
 function visionIndex(state) {
     const rows = state.level ? transparencyRowsUnlikeReset(state) : {};
     return Object.keys(rows).length ? { [VISION_INDEX]: rows } : {};
+}
+
+// A presentation extension of this port's own: the hero's view, vision.c's
+// viz_array[][] with each row's bounds viz_rmin[] and viz_rmax[], as the
+// last vision_recalc() left them. The next recalculation newsym()s each
+// square whose sight changed from this view, and C does not always
+// recalculate when what decides the view changes: trap.c maketrap()
+// replacing the pit the hero is in (reset_utrap()) leaves the pit's 3-by-3
+// view, and a #wizloadlua program changes the map under it. FIELDS has no
+// view, and a restore calculates it afresh. Written whenever the hero is
+// on a level, as [y, rmin, rmax, cells] for each row with a bound or a
+// cell set, `cells` the row's values as digits, trailing zeros left out.
+export const HERO_VIEW = 'io.github.vtjeng.teleport.hero-view.v1';
+function heroView(state) {
+    if (!state.level || !state.viz_array) return {};
+    const rows = [];
+    state.viz_array.forEach((row, y) => {
+        const cells = row.join('').replace(/0+$/u, '');
+        const [lo, hi] = [state._viz_rmin[y], state._viz_rmax[y]];
+        if (cells || lo <= hi) rows.push([y, lo, hi, cells]);
+    });
+    return { [HERO_VIEW]: rows };
 }
 
 // A presentation extension of this port's own: iflags.terrain_typ, the

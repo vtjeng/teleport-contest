@@ -1298,3 +1298,29 @@ test('a reload keeps the status window\'s data emptied by a screen clear', async
         { keys: 10, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
     assert.deepEqual(result, { checked: 1, failed: 0 });
 });
+
+// The wished squeaky board replaces the pit the hero is in, and trap.c
+// maketrap()'s reset_utrap() asks for no vision recalculation, so his view
+// stays the pit's 3-by-3 square. The reload calculated a full view, and the
+// teleport at key 4 after boundary 163 left a square it no longer sees drawn
+// as remembered where C, whose old view never held it, drew it lit. Our own
+// record keeps the view (js/livesnap.js heroView()).
+test('a reload of our own record keeps a pit\'s view after the pit is replaced', async () => {
+    const { checkSession } = await import('./livesnap-roundtrip.mjs');
+    const result = await checkSession(
+        new URL('../recordings/trap.c/sokoban-final-trap-replacement.session.json', import.meta.url).pathname, '163',
+        { keys: 5, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
+    assert.deepEqual(result, { checked: 1, failed: 0 });
+});
+
+// The #wizloadlua Rog-strt lays its map under the hero's view without a
+// vision recalculation. The reload calculated a view of the new map, and
+// at key 3 after boundary 28 did not draw the giant spider C draws as the
+// recalculation brings it into sight.
+test('a reload of our own record keeps the view a #wizloadlua left', async () => {
+    const { checkSession } = await import('./livesnap-roundtrip.mjs');
+    const result = await checkSession(
+        new URL('../recordings/mklev.c/wizloadlua-rogstrt-web-spider.session.json', import.meta.url).pathname, '28',
+        { keys: 3, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
+    assert.deepEqual(result, { checked: 1, failed: 0 });
+});

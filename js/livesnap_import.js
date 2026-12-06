@@ -148,7 +148,7 @@ import { assign_graphics, load_symset } from './symbols.js';
 import { add_menu_coloring_parsed, match_str2attr, match_str2clr } from './coloratt.js';
 import { parse_status_hl1 } from './options.js';
 import { NO_COLOR } from './terminal.js';
-import { ALTAR, BL_EXP, BL_HD, BL_XP, Is_rogue_level, PRIMARYSET, ROGUESET, W_QUIVER, W_SWAPWEP } from './const.js';
+import { ALTAR, BL_EXP, BL_HD, BL_XP, COLNO, Is_rogue_level, PRIMARYSET, ROGUESET, W_QUIVER, W_SWAPWEP } from './const.js';
 import { WORN_SLOTS } from './worn.js';
 import {
     FOUNTAIN, GRAVE, LFILE_EXISTS, LS_MONSTER, LS_OBJECT, NON_PM, OBJ_BURIED, OBJ_CONTAINED,
@@ -1959,6 +1959,16 @@ async function redraw(state, p, glyphs) {
     // u.bc_felt's bit for a ball or chain there; the exporting game ran no
     // such redraw.
     state.u.bc_felt = felt;
+    // The exporting game's view (js/livesnap.js heroView()), which the
+    // recalculations above made afresh.
+    const view = p?.extensions?.[X.HERO_VIEW];
+    if (view) {
+        state.viz_array.forEach((row, y) => { row.fill(0); state._viz_rmin[y] = COLNO; state._viz_rmax[y] = 0; });
+        for (const [y, lo, hi, cells] of view) {
+            [...cells].forEach((c, x) => { state.viz_array[y][x] = Number(c); });
+            [state._viz_rmin[y], state._viz_rmax[y]] = [lo, hi];
+        }
+    }
     state.level.locations.forEach((col, x) => col.forEach((loc, y) => { loc.remembered_glyph = glyphs[x][y]; }));
     // FIELDS 14, "Drawn glyphs": a null list (the default) is a writer that
     // did not record the drawn map, so what docrt() drew stands.
