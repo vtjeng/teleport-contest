@@ -936,6 +936,11 @@ function* recalc_steps(control, env) {
         && !rogueLevel
         && !underwaterOutsideWaterLevel,
     );
+    // Whether this view is the pit's. trap.c maketrap() replacing the pit
+    // under the hero clears u.utrap (reset_utrap()) without asking for a
+    // recalculation, so the view stays the pit's until the next one; a
+    // Livesnap record carries that (js/livesnap.js pitView()).
+    state.vision_pit_view = control !== 2 && !state.u?.uswallow && !underwaterSight && pitSight;
     if (control !== 2 && !state.u?.uswallow) {
         if (underwaterSight) {
             // vision.c:589-606. Underwater vision replaces ordinary LOS with

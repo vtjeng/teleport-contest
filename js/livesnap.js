@@ -108,7 +108,7 @@ import {
     GRAVE, I_SPECIAL, ICE, IRONBARS, LADDER, LS_OBJECT, MAX_TYPE, MGIVENNAME, MV_KNOWS_EGG,
     NHCORE_ENTER_TUTORIAL, NON_PM, OBJ_BURIED, OBJ_CONTAINED, OBJ_DELETED, OBJ_FLOOR, OBJ_INVENT, OBJ_MIGRATING,
     OBJ_MINVENT, OBJ_ONBILL, ORACLEFILE, ROOMOFFSET, SDOOR, SHOPBASE, SINK, STONE,
-    THRONE, TIMER_LEVEL, TOPLINE_EMPTY, TOPLINE_NEED_MORE, TREE, VISITED,
+    THRONE, TIMER_LEVEL, TOPLINE_EMPTY, TOPLINE_NEED_MORE, TREE, TT_PIT, VISITED,
 } from './const.js';
 import { SADDLE, SPBOOK_CLASS, WAND_CLASS } from './objects.js';
 import { PM_ERINYS } from './monsters.js';
@@ -2572,7 +2572,7 @@ function PresentationDocument(w) {
         // when the `time` option shows one other than svm.moves.
         statusTimeShown: state.flags.time && state._statusTimeShown != null
             && Number(state._statusTimeShown) !== state.moves ? int64(state._statusTimeShown) : null,
-        extensions: { ...wizardOptions(w), ...statusHighlights(state), ...sharedTimerIds(w), ...mongenOrder(w), ...emptyShops(w), ...statusGold(state), ...statusForm(state), ...statusUpdateAll(state), ...statusData(state), ...visionIndex(state), ...terrainStatus(state), ...regionStamps(state), ...jingleBytes(state), ...levelRegions(state), ...clickPosition(state),
+        extensions: { ...wizardOptions(w), ...statusHighlights(state), ...sharedTimerIds(w), ...mongenOrder(w), ...emptyShops(w), ...statusGold(state), ...statusForm(state), ...statusUpdateAll(state), ...statusData(state), ...visionIndex(state), ...pitView(state), ...terrainStatus(state), ...regionStamps(state), ...jingleBytes(state), ...levelRegions(state), ...clickPosition(state),
             ...display?.grid ? { [TTY_SCREEN]: ttyScreen(display, state) } : {} },
     };
 }
@@ -2864,6 +2864,19 @@ export const VISION_INDEX = 'io.github.vtjeng.teleport.vision-index.v1';
 function visionIndex(state) {
     const rows = state.level ? transparencyRowsUnlikeReset(state) : {};
     return Object.keys(rows).length ? { [VISION_INDEX]: rows } : {};
+}
+
+// A presentation extension of this port's own: true while the hero's view
+// is still the one vision.c vision_recalc() gives a hero in a pit (sight of
+// the adjacent squares only, 609-622) although he is in none, as when
+// trap.c maketrap() replaces the pit under him (reset_utrap() asks for no
+// recalculation). FIELDS has no view; a restore calculates it afresh, and
+// the next recalculation newsym()s each square whose sight changed from the
+// view before, so the import calculates the pit's (js/livesnap_import.js).
+export const PIT_VIEW = 'io.github.vtjeng.teleport.pit-view.v1';
+function pitView(state) {
+    const u = state.u;
+    return state.vision_pit_view && !(u.utrap && u.utraptype === TT_PIT) ? { [PIT_VIEW]: true } : {};
 }
 
 // A presentation extension of this port's own: iflags.terrain_typ, the

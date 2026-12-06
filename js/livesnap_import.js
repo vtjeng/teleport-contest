@@ -153,7 +153,7 @@ import { WORN_SLOTS } from './worn.js';
 import {
     FOUNTAIN, GRAVE, LFILE_EXISTS, LS_MONSTER, LS_OBJECT, NON_PM, OBJ_BURIED, OBJ_CONTAINED,
     OBJ_DELETED, OBJ_FLOOR, OBJ_FREE, OBJ_INVENT, OBJ_MIGRATING, OBJ_MINVENT, OBJ_ONBILL,
-    ROOMOFFSET, SDOOR, TIMER_LEVEL, TIMER_OBJECT, TOPLINE_EMPTY, TOPLINE_NEED_MORE, TOPLINE_NON_EMPTY,
+    ROOMOFFSET, SDOOR, TIMER_LEVEL, TIMER_OBJECT, TOPLINE_EMPTY, TOPLINE_NEED_MORE, TOPLINE_NON_EMPTY, TT_PIT,
     VISITED,
     I_SPECIAL, MV_KNOWS_EGG, NHCORE_ENTER_TUTORIAL, NHCORE_LEAVE_TUTORIAL, NUM_NHCORE_CALLS, G_GENOD, G_EXTINCT, MAX_TYPE, SHOPBASE,
 } from './const.js';
@@ -1943,8 +1943,14 @@ async function redraw(state, p, glyphs) {
     // that report already, and the import's screen is the record's, so the
     // redraw drops it.
     const quiet = { onImpossible: () => {}, message: async () => {}, urgentMessage: async () => {} };
+    // Our own record says when the exporting game's view is still a pit's
+    // (js/livesnap.js pitView()): both recalculations give the pit's view,
+    // the hero held in one meanwhile.
+    const u = state.u, trap = [u.utrap, u.utraptype];
+    if (p?.extensions?.[X.PIT_VIEW]) [u.utrap, u.utraptype] = [1, TT_PIT];
     await vision_recalc_async(0, quiet);
     await docrt({ restoreVision: () => vision_recalc(0, { onImpossible: quiet.onImpossible }), monsterEnv: quiet });
+    [u.utrap, u.utraptype] = trap;
     for (const [m, flag] of everSeen) m.meverseen = flag;
     for (const [e, flag] of revealed) e.erevealed = flag;
     for (const [o, flag] of known) o.dknown = flag;

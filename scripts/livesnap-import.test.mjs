@@ -1298,3 +1298,17 @@ test('a reload keeps the status window\'s data emptied by a screen clear', async
         { keys: 10, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
     assert.deepEqual(result, { checked: 1, failed: 0 });
 });
+
+// The wished squeaky board replaces the pit the hero is in, and trap.c
+// maketrap()'s reset_utrap() asks for no vision recalculation, so his view
+// stays the pit's 3-by-3 square. The reload calculated a full view, and the
+// teleport at key 4 after boundary 163 left a square it no longer sees drawn
+// as remembered where C, whose old view never held it, drew it lit. Our own
+// record says the view is a pit's (js/livesnap.js pitView()).
+test('a reload of our own record keeps a pit\'s view after the pit is replaced', async () => {
+    const { checkSession } = await import('./livesnap-roundtrip.mjs');
+    const result = await checkSession(
+        new URL('../recordings/trap.c/sokoban-final-trap-replacement.session.json', import.meta.url).pathname, '163',
+        { keys: 5, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
+    assert.deepEqual(result, { checked: 1, failed: 0 });
+});
