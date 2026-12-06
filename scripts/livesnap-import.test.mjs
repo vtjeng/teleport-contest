@@ -999,6 +999,19 @@ test('a reload of our own record keeps the monster generation order the game sor
     assert.deepEqual(result, { checked: 1, failed: 0 });
 });
 
+// shk.c u_entered_shop() keeps the shops it found without their keeper in
+// the function-static empty_shops[], and does not say "This shop seems to be
+// untended." again on entering one of them. At boundary 545 this game has
+// such a shop, which the hero enters again on the twelfth key; our own
+// record keeps the list (js/livesnap.js emptyShops()).
+test('a reload of our own record does not repeat an untended shop\'s message', async () => {
+    const { checkSession } = await import('./livesnap-roundtrip.mjs');
+    const result = await checkSession(
+        new URL('../recordings/synthetic/bot-depth-g00027.session.json', import.meta.url).pathname, '545',
+        { keys: 15, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
+    assert.deepEqual(result, { checked: 1, failed: 0 });
+});
+
 // FIELDS 10.4 derives iflags.tux_penalty from the role and the suit, as
 // worn.c setworn() sets it. This Monk wears body armor at boundary 53, and
 // the enlightenment two keys later lists the to-hit penalty "due to your

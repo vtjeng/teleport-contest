@@ -97,7 +97,7 @@
 // Known gaps, each listed with its evidence in docs/testing.md, "Deliberate
 // gaps". C state that FIELDS.md has no field for starts as a C restore in a
 // new process starts it: the shops already reported untended (shk.c
-// empty_shops[]), gc.clicklook_cc, the debug-mode
+// empty_shops[], which our own records carry), gc.clicklook_cc, the debug-mode
 // options debug_mongen and debug_hunger (which our own records carry in an
 // extension), the vision table #wizloadlua leaves
 // (deriveState()) and the monster-generation order makemon.c sorts once per
@@ -1649,6 +1649,8 @@ export async function import_livesnap(record, state) {
     restoreProgressState(state, global.progress);
     restoreStaticOverlays(state, global.staticOverlays);
     restoreMongenOrder(state, parts.presentation?.extensions?.[X.MONGEN_ORDER]);
+    // Our own records' shk.c empty_shops[] (js/livesnap.js emptyShops()).
+    parts.presentation?.extensions?.[X.EMPTY_SHOPS]?.forEach((room, i) => { state.shk_empty_shops[i] = room; });
     restoreCommandContextState(r, global.commandContext);
     restoreHistoryState(state, global.history);
     // questpgr.c's static Lua state: once made, the pager draws nothing.
