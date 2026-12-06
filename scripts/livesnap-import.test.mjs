@@ -1225,3 +1225,18 @@ test('an import\'s redraw does not observe a nearby object the exporting game ha
         { keys: 5, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
     assert.deepEqual(result, { checked: 1, failed: 0 });
 });
+
+// botl.c tells the window port a new BL_TIME only when it differs from the
+// other bank of gb.blstats. At boundary 439 both banks hold turn 149 and
+// the status line shows T:149 on turn 150; C shows T:150 at the next
+// status update (an animation frame of key 2), where the reload, whose
+// banks start equal at turn 150, kept T:149. Our own record keeps the banks
+// while the last-filled one's time is not the turn (js/livesnap.js
+// statusHighlights()).
+test('a reload of our own record keeps the status banks a stale time depends on', async () => {
+    const { checkSession } = await import('./livesnap-roundtrip.mjs');
+    const result = await checkSession(
+        new URL('../recordings/synthetic/coverage-directed-traps-shops-g18-01427.session.json', import.meta.url).pathname, '439',
+        { keys: 5, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
+    assert.deepEqual(result, { checked: 1, failed: 0 });
+});
