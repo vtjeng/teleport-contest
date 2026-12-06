@@ -93,6 +93,7 @@ import { _currentStatusGoldSymbol, status_hilite_linestr_done, status_hilite_lin
 import { isaac64_init } from './isaac64.js';
 import { messageWindow } from './tty_message.js';
 import { game } from './gstate.js';
+import { transparencyRowsUnlikeReset } from './vision.js';
 import { enabled_extension_records, extension_save_identity } from './extensions.js';
 import { init_oracles } from './rumors.js';
 import { RANDOM_TEXT_FILES } from './random_text_data.js';
@@ -2569,7 +2570,7 @@ function PresentationDocument(w) {
         // when the `time` option shows one other than svm.moves.
         statusTimeShown: state.flags.time && state._statusTimeShown != null
             && Number(state._statusTimeShown) !== state.moves ? int64(state._statusTimeShown) : null,
-        extensions: { ...wizardOptions(w), ...statusHighlights(state), ...sharedTimerIds(w), ...mongenOrder(w), ...emptyShops(w), ...statusGold(state),
+        extensions: { ...wizardOptions(w), ...statusHighlights(state), ...sharedTimerIds(w), ...mongenOrder(w), ...emptyShops(w), ...statusGold(state), ...visionIndex(state),
             ...display?.grid ? { [TTY_SCREEN]: ttyScreen(display, state) } : {} },
     };
 }
@@ -2793,6 +2794,21 @@ function statusGold(state) {
     const shown = state._statusGoldShown ?? null;
     return state.iflags.invis_goldsym || (shown !== null && shown !== _currentStatusGoldSymbol())
         ? { [STATUS_GOLD]: { invisible: Boolean(state.iflags.invis_goldsym), shown } } : {};
+}
+
+// A presentation extension of this port's own: the current level's rows of
+// vision.c's transparency index (viz_clear, left_ptrs and right_ptrs) that
+// differ from what vision_reset() rebuilds from the map, keyed by row
+// (js/vision.js transparencyRowsUnlikeReset()). FIELDS has no vision table,
+// and a restore rebuilds it, but C leaves squares clear that the map says
+// block, such as a Plane of Water bubble's squares under a gas cloud
+// (mkmaze.c mv_bubble()), and clear_path() and the vision scan read the
+// index as it is. Written only while a row differs; the import sets the
+// rows again after its vision_reset() (js/livesnap_import.js).
+export const VISION_INDEX = 'io.github.vtjeng.teleport.vision-index.v1';
+function visionIndex(state) {
+    const rows = state.level ? transparencyRowsUnlikeReset(state) : {};
+    return Object.keys(rows).length ? { [VISION_INDEX]: rows } : {};
 }
 
 // ai.mazesofmenace.phase2.modules.v1 (FIELDS 4.1.1): the enabled extension

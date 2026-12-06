@@ -133,7 +133,7 @@ import { set_uasmon } from './polyself.js';
 import { roles } from './roles.js';
 import { notice_mon_off, notice_mon_on } from './hack.js';
 import { reset_glyphmap } from './display_glyphmap.js';
-import { init_vision_globals, vision_reset, vision_recalc, vision_recalc_async } from './vision.js';
+import { init_vision_globals, setTransparencyRows, vision_reset, vision_recalc, vision_recalc_async } from './vision.js';
 import {
     bot, docrt, flush_screen, installLevel, reglyph_darkroom, timebot_now, map_glyphinfo, remembered_glyph_from_presentation, show_glyph_cell, restoreScreenCells, status_redraw_restored,
 } from './display.js';
@@ -1721,6 +1721,9 @@ export async function import_livesnap(record, state) {
     if (parts.presentation) restoreDisplayOptions(state, parts.presentation);
     deriveState(state);
     restore_extension_reflections(state);
+    // Our own records' transparency index rows (js/livesnap.js visionIndex()),
+    // over the one vision_reset() rebuilt, before the redraw sees with them.
+    setTransparencyRows(parts.presentation?.extensions?.[X.VISION_INDEX] ?? {});
     const current = snaps.get(currentId);
     await redraw(state, parts.presentation, current.glyphs);
     delete current.glyphs;
@@ -1803,9 +1806,10 @@ function deriveState(state) {
     maybe_shuffle_customizations(state);
     // derivations "vision-and-lighting": FIELDS.md holds no vision table, so
     // vision.c vision_reset() rebuilds it from the restored terrain, as a C
-    // restore does, and redraw() then recalculates what the hero sees. A
-    // debug-mode #wizloadlua that left the table stale differs here
-    // (docs/testing.md, "Deliberate gaps").
+    // restore does, and redraw() then recalculates what the hero sees. Our
+    // own records carry the rows C left unlike the terrain, which the import
+    // sets again (js/livesnap.js visionIndex()); another writer's record of
+    // such a game differs here (docs/testing.md, "Deliberate gaps").
     init_vision_globals();
     vision_reset();
     state.vision_full_recalc = 1;
