@@ -94,6 +94,7 @@ import { isaac64_init } from './isaac64.js';
 import { messageWindow } from './tty_message.js';
 import { game } from './gstate.js';
 import { transparencyRowsUnlikeReset } from './vision.js';
+import { isok } from './cmd_isok.js';
 import { enabled_extension_records, extension_save_identity } from './extensions.js';
 import { init_oracles } from './rumors.js';
 import { RANDOM_TEXT_FILES } from './random_text_data.js';
@@ -2576,7 +2577,7 @@ function PresentationDocument(w) {
         // when the `time` option shows one other than svm.moves.
         statusTimeShown: state.flags.time && state._statusTimeShown != null
             && Number(state._statusTimeShown) !== state.moves ? int64(state._statusTimeShown) : null,
-        extensions: { ...wizardOptions(w), ...statusHighlights(state), ...sharedTimerIds(w), ...mongenOrder(w), ...emptyShops(w), ...statusGold(state), ...visionIndex(state), ...terrainStatus(state), ...regionStamps(state), ...jingleBytes(state), ...levelRegions(state),
+        extensions: { ...wizardOptions(w), ...statusHighlights(state), ...sharedTimerIds(w), ...mongenOrder(w), ...emptyShops(w), ...statusGold(state), ...visionIndex(state), ...terrainStatus(state), ...regionStamps(state), ...jingleBytes(state), ...levelRegions(state), ...clickPosition(state),
             ...display?.grid ? { [TTY_SCREEN]: ttyScreen(display, state) } : {} },
     };
 }
@@ -2883,6 +2884,19 @@ function jingleBytes(state) {
 export const LEVEL_REGIONS = 'io.github.vtjeng.teleport.level-regions.v1';
 function levelRegions(state) {
     return state.lregions?.length ? { [LEVEL_REGIONS]: structuredClone(state.lregions) } : {};
+}
+
+// A presentation extension of this port's own: cmd.c gc.clicklook_cc
+// (state.clicklook_cc), the square a here/there command menu's "look"
+// entry or a click last named. doclicklook() leaves it set, and the next
+// #therecmdmenu acts on it at once instead of asking for a direction
+// (dotherecmdmenu()). FIELDS has no field for it, and a restore starts it
+// off the map; written only while it is on the map, and the import puts
+// it back (js/livesnap_import.js).
+export const CLICK_POSITION = 'io.github.vtjeng.teleport.click-position.v1';
+function clickPosition(state) {
+    const cc = state.clicklook_cc;
+    return cc && isok(cc.x, cc.y) ? { [CLICK_POSITION]: [cc.x, cc.y] } : {};
 }
 
 // ai.mazesofmenace.phase2.modules.v1 (FIELDS 4.1.1): the enabled extension
