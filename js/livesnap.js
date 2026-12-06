@@ -2576,7 +2576,7 @@ function PresentationDocument(w) {
         // when the `time` option shows one other than svm.moves.
         statusTimeShown: state.flags.time && state._statusTimeShown != null
             && Number(state._statusTimeShown) !== state.moves ? int64(state._statusTimeShown) : null,
-        extensions: { ...wizardOptions(w), ...statusHighlights(state), ...sharedTimerIds(w), ...mongenOrder(w), ...emptyShops(w), ...statusGold(state), ...visionIndex(state), ...terrainStatus(state), ...regionStamps(state),
+        extensions: { ...wizardOptions(w), ...statusHighlights(state), ...sharedTimerIds(w), ...mongenOrder(w), ...emptyShops(w), ...statusGold(state), ...visionIndex(state), ...terrainStatus(state), ...regionStamps(state), ...jingleBytes(state),
             ...display?.grid ? { [TTY_SCREEN]: ttyScreen(display, state) } : {} },
     };
 }
@@ -2847,6 +2847,21 @@ function regionStamps(state) {
     const stamps = Object.entries(state._savedLevels ?? {}).filter(([ledger, s]) => Number(ledger) !== ledger_no(state.u.uz, state)
         && s.level?.regions?.length && s.regionMoves !== undefined && s.regionMoves !== s.omoves);
     return stamps.length ? { [REGION_STAMPS]: Object.fromEntries(stamps.map(([ledger, s]) => [ledger, s.regionMoves])) } : {};
+}
+
+// A presentation extension of this port's own: all of svc.context.jingle,
+// whose FIELDS 12 `jingle` is the string up to its first NUL. music.c
+// do_improvisation() writes a shorter tune's NUL over a longer one and
+// leaves the bytes after it, and C reads them: the dungeon -1 that a wished
+// magic portal reaches takes its depth_start from jingle[4..5]
+// (js/dungeon_table.js dungeon_before_table()), which the status line's
+// Dlvl shows. Written only while a byte after the first NUL is nonzero;
+// the import puts the bytes back (js/livesnap_import.js).
+export const JINGLE_BYTES = 'io.github.vtjeng.teleport.jingle-bytes.v1';
+function jingleBytes(state) {
+    const j = state.context.jingle;
+    const end = j.indexOf(0);
+    return end >= 0 && j.slice(end).some(Boolean) ? { [JINGLE_BYTES]: [...j] } : {};
 }
 
 // ai.mazesofmenace.phase2.modules.v1 (FIELDS 4.1.1): the enabled extension
