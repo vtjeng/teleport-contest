@@ -4800,7 +4800,7 @@ export async function redraw_map(cursorOnHero = false) {
 // restore defers see_monsters(). A caller that brackets the repaint with the
 // two recalculations itself (mon.js) passes no-op suspendVision and
 // restoreVision; overlayMonsters=false lets a caller perform its own final
-// monster overlay.
+// monster overlay, and options.monsterEnv is the env see_monsters() gets.
 export async function docrt(options = {}) {
     if (!game.level || !game.u?.ux || game.program_state?.in_docrt) return;
     game.program_state ??= {};
@@ -4855,7 +4855,7 @@ export async function docrt(options = {}) {
             // vision_recalc() ends with notice_all_mons(), whose lines C
             // prints here, inside docrt(), before see_monsters().
             await emitGlyphUpdateNotices(game, { pline: ttyPline });
-            if (options.overlayMonsters !== false) await see_monsters(game);
+            if (options.overlayMonsters !== false) await see_monsters(game, options.monsterEnv);
         }
         // display.c post_map marks status dirty before leaving in_docrt.
         game.disp ??= {};

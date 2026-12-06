@@ -133,7 +133,7 @@ import { set_uasmon } from './polyself.js';
 import { roles } from './roles.js';
 import { notice_mon_off, notice_mon_on } from './hack.js';
 import { reset_glyphmap } from './display_glyphmap.js';
-import { init_vision_globals, vision_reset, vision_recalc_async } from './vision.js';
+import { init_vision_globals, vision_reset, vision_recalc, vision_recalc_async } from './vision.js';
 import {
     bot, docrt, flush_screen, installLevel, reglyph_darkroom, timebot_now, map_glyphinfo, remembered_glyph_from_presentation, show_glyph_cell, restoreScreenCells, status_redraw_restored,
 } from './display.js';
@@ -1908,8 +1908,14 @@ async function redraw(state, p, glyphs) {
     for (let e = state.head_engr; e; e = e.nxt_engr) revealed.push([e, e.erevealed]);
     const felt = state.u.bc_felt;
     await cliparound(state.u.ux, state.u.uy, state);
-    await vision_recalc_async(0);
-    await docrt();
+    // display.c wall_angle() reports a wall it cannot draw with impossible()
+    // each time newsym() reaches it, as when a monster or the hero's sight
+    // redraws one a #wizloadlua program laid; the exporting game printed
+    // that report already, and the import's screen is the record's, so the
+    // redraw drops it.
+    const quiet = { onImpossible: () => {}, message: async () => {}, urgentMessage: async () => {} };
+    await vision_recalc_async(0, quiet);
+    await docrt({ restoreVision: () => vision_recalc(0, { onImpossible: quiet.onImpossible }), monsterEnv: quiet });
     for (const [m, flag] of everSeen) m.meverseen = flag;
     for (const [e, flag] of revealed) e.erevealed = flag;
     notice_mon_on(state);

@@ -819,10 +819,11 @@ function* rogue_vision(next, rmin, rmax, state, draw) {
 // It also prints display.c wall_angle()'s impossible() where C does: newsym()
 // reaches back_to_glyph() for each wall that comes into view, and C's report
 // interrupts the recalculation with the squares updated so far on the screen
-// and the hero not yet redrawn.
+// and the hero not yet redrawn. A caller that must not print it, such as a
+// Livesnap import's redraw, passes env.onImpossible, as finish_steps() takes it.
 export async function vision_recalc_async(control = 0, env = {}) {
     const state = env.state ?? game;
-    await finish_steps(recalc_steps(control, env), impossible_printer(state));
+    await finish_steps(recalc_steps(control, env), env.onImpossible ?? impossible_printer(state));
     if (state === game) await emitQueuedNotices(state);
 }
 
