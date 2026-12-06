@@ -70,7 +70,7 @@ test('stinky_nemesis reads raw text and follows C phrase ordering', async () => 
     const cPagerStart = QUESTPGR_C.indexOf('\ncom_pager_core(');
     const cPagerEnd = QUESTPGR_C.indexOf('\n}', cPagerStart);
     const cPager = QUESTPGR_C.slice(cPagerStart, cPagerEnd);
-    const jsPagerStart = QUESTPGR_JS.indexOf('async function comPagerCore(');
+    const jsPagerStart = QUESTPGR_JS.indexOf('async function com_pager_core(');
     const jsPagerEnd = QUESTPGR_JS.indexOf('\n}', jsPagerStart);
     const jsPager = QUESTPGR_JS.slice(jsPagerStart, jsPagerEnd);
     assert.match(c, /com_pager_core\(gu\.urole\.filecode, "killed_nemesis", FALSE, &mesg\)/u);

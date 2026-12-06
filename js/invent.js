@@ -366,6 +366,7 @@ import {
     donameFresh,
     doname_with_price,
     doname_with_cgender,
+    doname_with_price_and_cgender,
     distant_name,
     is_plural,
     not_fully_identified,
@@ -2677,7 +2678,7 @@ export async function look_here(
                 ? `${puzzling_count ? doname_with_cgender(object, state)
                     : donameFresh(object, state)}...`
                 : puzzling_count
-                    ? doname_with_cgender(object, state, true, { currencyName: currency })
+                    ? doname_with_price_and_cgender(object, state, { currencyName: currency })
                     : doname_with_price(object, state, { currencyName: currency }));
             if (canFeelCockatrice) {
                 feltCockatrice = object;

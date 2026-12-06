@@ -942,7 +942,7 @@ src/invent.c	display_pickinv	function	-2 +7
 src/invent.c	look_here	function	-2 +8
     js: js/invent.js:2494 look_here, js/invent.js:2393 preflight_look_here, js/tty_menu.js:454 displayTtyMenuTextWindow
     commit: 3430568592 Name the genders of corpses that would otherwise look alike
-    js/invent.js look_here() calls check_for_puzzling_nonmerge() on the pile top before dfeature_at() and uses doname_with_cgender() (with price) for the cockatrice and ordinary pile lines.
+    js/invent.js look_here() calls check_for_puzzling_nonmerge() on the pile top before dfeature_at() and uses doname_with_cgender() and doname_with_price_and_cgender() for the cockatrice and ordinary pile lines.
 src/invent.c	reroll_menu	function	-8 +4
     js: js/startup_reroll.js:71 buildRerollMenuSpec, js/startup_reroll.js:134 reroll_menu
     commit: 9dd455841a Port post-mklev new-game startup
@@ -1092,7 +1092,7 @@ src/objnam.c	doname_with_cgender	function	-0 +5
 src/objnam.c	doname_with_price_and_cgender	function	-0 +5
     js: js/objnam.js:2087 doname_with_cgender
     commit: 3430568592 Name the genders of corpses that would otherwise look alike
-    js/objnam.js doname_with_cgender(obj, state, true) passes DONAME_WITH_PRICE | DONAME_FORCE_GENDER; look_here() and query_objlist() call it that way.
+    js/objnam.js doname_with_price_and_cgender() passes DONAME_WITH_PRICE | DONAME_FORCE_GENDER; look_here() and query_objlist() call it.
 src/options.c	handler_disclose	function	-0 +5
     js: js/options.js:4431 handler_disclose
     commit: 48fa907b56 Separate menu columns with tabs under menu_tab_sep
@@ -1144,7 +1144,7 @@ src/pickup.c	in_container	function	-1 +6
 src/pickup.c	query_objlist	function	-2 +6
     js: js/pickup.js:643 query_objlist, js/pickup.js:611 query_objlist_sortflags, js/pickup.js:627 query_objlist_selector
     commit: 3430568592 Name the genders of corpses that would otherwise look alike
-    js/pickup.js query_objlist() calls check_for_puzzling_nonmerge() after the single-item early return and uses doname_with_cgender(..., true) when it is nonzero.
+    js/pickup.js query_objlist() calls check_for_puzzling_nonmerge() after the single-item early return and uses doname_with_price_and_cgender() when it is nonzero.
 src/pickup.c	tipcontainer	function	-1 +3
     js: js/pickup.js:4126 tipcontainer
     commit: 32df59e675 Keep an exploding bag of holding in use until it is used up

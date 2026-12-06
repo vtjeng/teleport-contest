@@ -2083,9 +2083,14 @@ export function donameFresh(obj, state = game) {
     return doname_base(obj, 0, state);
 }
 
-// C ref: objnam.c doname_with_cgender() and doname_with_price_and_cgender().
-export function doname_with_cgender(obj, state = game, withPrice = false, options = {}) {
-    return doname_base(obj, DONAME_FORCE_GENDER | (withPrice ? DONAME_WITH_PRICE : 0), state, options);
+// C ref: objnam.c doname_with_cgender().
+export function doname_with_cgender(obj, state = game) {
+    return doname_base(obj, DONAME_FORCE_GENDER, state);
+}
+
+// C ref: objnam.c doname_with_price_and_cgender().
+export function doname_with_price_and_cgender(obj, state = game, options = {}) {
+    return doname_base(obj, DONAME_WITH_PRICE | DONAME_FORCE_GENDER, state, options);
 }
 
 // C ref: objnam.c doname_vague_quan(). Farlook keeps an unknown stack's

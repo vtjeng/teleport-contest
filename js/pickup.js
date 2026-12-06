@@ -248,7 +248,7 @@ import { hideunder } from './mon.js';
 import {
     an, ansimpleoname, corpse_xname, Doname2, killer_xname, Tobjnam, Yname2,
     Ysimple_name2, donameFresh, doname_with_price,
-    doname_with_cgender,
+    doname_with_price_and_cgender,
     otense, safe_qbuf, the, The, thesimpleoname, vtense, xnameFresh, yname,
     ysimple_name,
 } from './objnam.js';
@@ -748,7 +748,7 @@ export async function query_objlist(
                 // C always uses this naming mode, even without a shop quote.
                 // It also controls joining wizard weight into parentheses.
                 label: puzzling_count
-                    ? doname_with_cgender(curr, state, true, { currencyName: currency })
+                    ? doname_with_price_and_cgender(curr, state, { currencyName: currency })
                     : doname_with_price(curr, state, { currencyName: currency }),
                 value: curr,
                 glyphInfo,

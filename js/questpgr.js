@@ -358,7 +358,7 @@ const QTEXT_FILE = 'quest.lua';
 // C ref: questpgr.c com_pager_core().  Looks up a quest message by
 // section (role filecode) and message ID, produces the nhlib shuffle,
 // reads the text and output mode, and delivers the message.
-async function comPagerCore(
+async function com_pager_core(
     section, msgid, showerror, state, random, output, rawText = null,
 ) {
     if (skip_pager(state)) return false;
@@ -464,9 +464,9 @@ async function comPagerCore(
 export async function qt_pager(
     msgid, state = game, random = rn2, output = QUEST_PAGER_OUTPUT,
 ) {
-    if (!await comPagerCore(
+    if (!await com_pager_core(
         state.urole?.filecode, msgid, false, state, random, output)) {
-        await comPagerCore('common', msgid, true, state, random, output);
+        await com_pager_core('common', msgid, true, state, random, output);
     }
 }
 
@@ -479,7 +479,7 @@ export async function stinky_nemesis(
 ) {
     void mon; // The active C implementation intentionally ignores this value.
     const rawText = { value: null };
-    await comPagerCore(
+    await com_pager_core(
         state.urole?.filecode, 'killed_nemesis', false, state, random,
         QUEST_PAGER_OUTPUT, rawText,
     );
@@ -496,13 +496,13 @@ export async function stinky_nemesis(
 }
 
 // C ref: questpgr.c com_pager(). The wrapper selects the common section;
-// comPagerCore owns the single Lua initialization and message delivery.
+// com_pager_core owns the single Lua initialization and message delivery.
 export async function com_pager(
     messageId,
     state = game,
     { message = ttyPline, random = rn2 } = {},
 ) {
-    return await comPagerCore(
+    return await com_pager_core(
         'common', messageId, true, state, random,
         { ...QUEST_PAGER_OUTPUT, pline: message },
     );
