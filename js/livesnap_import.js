@@ -133,7 +133,7 @@ import { set_uasmon } from './polyself.js';
 import { roles } from './roles.js';
 import { notice_mon_off, notice_mon_on } from './hack.js';
 import { reset_glyphmap } from './display_glyphmap.js';
-import { init_vision_globals, setTransparencyRows, vision_reset, vision_recalc, vision_recalc_async } from './vision.js';
+import { init_vision_globals, vision_reset, vision_recalc, vision_recalc_async } from './vision.js';
 import {
     bot, docrt, flush_screen, installLevel, reglyph_darkroom, timebot_now, map_glyphinfo, remembered_glyph_from_presentation, show_glyph_cell, restoreScreenCells, status_redraw_restored,
 } from './display.js';
@@ -1654,13 +1654,6 @@ export async function import_livesnap(record, state) {
     // Our own records' shk.c empty_shops[] (js/livesnap.js emptyShops()).
     parts.presentation?.extensions?.[X.EMPTY_SHOPS]?.forEach((room, i) => { state.shk_empty_shops[i] = room; });
     restoreCommandContextState(r, global.commandContext);
-    // Our own records' bytes after the jingle's NUL (js/livesnap.js jingleBytes()).
-    state.context.jingle = parts.presentation?.extensions?.[X.JINGLE_BYTES] ?? state.context.jingle;
-    // Our own records' leftover level regions (js/livesnap.js levelRegions()).
-    state.lregions = structuredClone(parts.presentation?.extensions?.[X.LEVEL_REGIONS] ?? []);
-    // Our own records' cmd.c gc.clicklook_cc (js/livesnap.js clickPosition()).
-    const click = parts.presentation?.extensions?.[X.CLICK_POSITION];
-    if (click) state.clicklook_cc = { x: click[0], y: click[1] };
     restoreHistoryState(state, global.history);
     // questpgr.c's static Lua state: once made, the pager draws nothing.
     if (global.scriptState.data.questTextLoaded) state.questlua = ['law', 'neutral', 'chaos'];
@@ -1704,9 +1697,6 @@ export async function import_livesnap(record, state) {
         if (ids.length) snap.level._objlistOrder = ids;
         delete snap.subrooms;
         delete snap.glyphs;
-        // Our own records' region-tmstamp (js/livesnap.js regionStamps()).
-        const stamp = parts.presentation?.extensions?.[X.REGION_STAMPS]?.[idNumber(lid)];
-        if (stamp !== undefined) snap.regionMoves = stamp;
         state._savedLevels[idNumber(lid)] = snap;
     }
     installCurrent(state, snaps.get(currentId));
@@ -1731,12 +1721,6 @@ export async function import_livesnap(record, state) {
     if (parts.presentation) restoreDisplayOptions(state, parts.presentation);
     deriveState(state);
     restore_extension_reflections(state);
-    // Our own records' transparency index rows (js/livesnap.js visionIndex()),
-    // over the one vision_reset() rebuilt, before the redraw sees with them.
-    setTransparencyRows(parts.presentation?.extensions?.[X.VISION_INDEX] ?? {});
-    // Our own records' stale iflags.terrain_typ (js/livesnap.js terrainStatus()),
-    // over deriveState()'s MAX_TYPE, before the redraw draws the status line.
-    state.iflags.terrain_typ = parts.presentation?.extensions?.[X.TERRAIN_STATUS] ?? state.iflags.terrain_typ;
     const current = snaps.get(currentId);
     await redraw(state, parts.presentation, current.glyphs);
     delete current.glyphs;
@@ -1819,10 +1803,9 @@ function deriveState(state) {
     maybe_shuffle_customizations(state);
     // derivations "vision-and-lighting": FIELDS.md holds no vision table, so
     // vision.c vision_reset() rebuilds it from the restored terrain, as a C
-    // restore does, and redraw() then recalculates what the hero sees. Our
-    // own records carry the rows C left unlike the terrain, which the import
-    // sets again (js/livesnap.js visionIndex()); another writer's record of
-    // such a game differs here (docs/testing.md, "Deliberate gaps").
+    // restore does, and redraw() then recalculates what the hero sees. A
+    // debug-mode #wizloadlua that left the table stale differs here
+    // (docs/testing.md, "Deliberate gaps").
     init_vision_globals();
     vision_reset();
     state.vision_full_recalc = 1;
@@ -1925,15 +1908,6 @@ async function redraw(state, p, glyphs) {
     // with erevealed 0 (1068). FIELDS 9.2 `revealed` is what the record says.
     const revealed = [];
     for (let e = state.head_engr; e; e = e.nxt_engr) revealed.push([e, e.erevealed]);
-    // display.c map_object() observes a generic object it draws near the
-    // hero (observe_object(): dknown, and discover_object() marks the type
-    // encountered in svd.disco), but the exporting game need not have
-    // redrawn that square since the hero came near; FIELDS 7.1
-    // `knownDescription` and the knowledge part are what the record says.
-    const known = [];
-    for (let o = state.level.objlist; o; o = o.nobj) known.push([o, o.dknown]);
-    const encountered = state.objects.map((t) => t.oc_encountered);
-    const disco = [...state.svd.disco];
     const felt = state.u.bc_felt;
     await cliparound(state.u.ux, state.u.uy, state);
     // display.c wall_angle() reports a wall it cannot draw with impossible()
@@ -1946,9 +1920,6 @@ async function redraw(state, p, glyphs) {
     await docrt({ restoreVision: () => vision_recalc(0, { onImpossible: quiet.onImpossible }), monsterEnv: quiet });
     for (const [m, flag] of everSeen) m.meverseen = flag;
     for (const [e, flag] of revealed) e.erevealed = flag;
-    for (const [o, flag] of known) o.dknown = flag;
-    state.objects.forEach((t, i) => { t.oc_encountered = encountered[i]; });
-    disco.forEach((v, i) => { state.svd.disco[i] = v; });
     notice_mon_on(state);
     const grid = lastseentyp_grid(state);
     seen.forEach((col, x) => { grid[x] = col; });

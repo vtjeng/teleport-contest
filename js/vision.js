@@ -350,32 +350,6 @@ function rebuildTransparencyIndex(state) {
     }
 }
 
-// For Livesnap (js/livesnap.js visionIndex()): the rows of the
-// transparency index, vision.c's file-static viz_clear, left_ptrs and
-// right_ptrs, where the game's differ from what vision_reset() rebuilds
-// from the level, as a restore does. C changes the index point by point,
-// and some callers change it where the map still says otherwise:
-// mkmaze.c mv_bubble() unblocks the Plane of Water's bubble squares even
-// under a gas cloud, and dig_point() and fill_point() leave pointers that a
-// row rebuild does not. Each row is [viz_clear, left_ptrs, right_ptrs] as
-// arrays. It rebuilds the index to compare and then puts the game's back,
-// so the game is left as it was.
-export function transparencyRowsUnlikeReset(state = game) {
-    const grids = [viz_clear, left_ptrs, right_ptrs];
-    const saved = grids.map((g) => g.map((row) => row.slice()));
-    rebuildTransparencyIndex(state);
-    const rows = {};
-    for (let y = 0; y < ROWNO; y++)
-        if (grids.some((g, k) => g[y].some((v, x) => v !== saved[k][y][x]))) rows[y] = saved.map((g) => [...g[y]]);
-    grids.forEach((g, k) => g.forEach((row, y) => row.set(saved[k][y])));
-    return rows;
-}
-
-// The import's side of transparencyRowsUnlikeReset(), after vision_reset().
-export function setTransparencyRows(rows) {
-    for (const [y, row] of Object.entries(rows)) [viz_clear, left_ptrs, right_ptrs].forEach((g, k) => g[y].set(row[k]));
-}
-
 // C vision_reset publishes readiness only after rebuilding its level index.
 export function vision_reset(state = game) {
     if (!state.level) return;
