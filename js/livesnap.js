@@ -2570,7 +2570,7 @@ function PresentationDocument(w) {
         // when the `time` option shows one other than svm.moves.
         statusTimeShown: state.flags.time && state._statusTimeShown != null
             && Number(state._statusTimeShown) !== state.moves ? int64(state._statusTimeShown) : null,
-        extensions: { ...wizardOptions(w), ...statusHighlights(state), ...sharedTimerIds(w), ...mongenOrder(w), ...emptyShops(w), ...statusGold(state), ...visionIndex(state), ...terrainStatus(state),
+        extensions: { ...wizardOptions(w), ...statusHighlights(state), ...sharedTimerIds(w), ...mongenOrder(w), ...emptyShops(w), ...statusGold(state), ...visionIndex(state), ...terrainStatus(state), ...regionStamps(state),
             ...display?.grid ? { [TTY_SCREEN]: ttyScreen(display, state) } : {} },
     };
 }
@@ -2825,6 +2825,22 @@ function terrainStatus(state) {
     if (!state.level || typ === MAX_TYPE) return {};
     const fresh = classify_terrain({ ...state, iflags: { ...state.iflags }, disp: {}, context: { run: 1 } });
     return typ !== fresh ? { [TERRAIN_STATUS]: typ } : {};
+}
+
+// A presentation extension of this port's own: region.c's region-tmstamp
+// of each level the hero has left (`regionMoves` of its js/save.js
+// snapshot), the move save_regions() last stamped its regions with, from
+// which rest_regions() ages them on arrival. FIELDS 13 writes a region's
+// expiry from the level's lastActiveMove, which a reader also takes as the
+// stamp; a save and restore in the game re-stamps every level with the
+// move of the save, so the two can differ. Keyed by ledger, written only
+// for a level with regions whose stamp is not its lastActiveMove; the
+// import puts it back on the level's snapshot (js/livesnap_import.js).
+export const REGION_STAMPS = 'io.github.vtjeng.teleport.region-stamps.v1';
+function regionStamps(state) {
+    const stamps = Object.entries(state._savedLevels ?? {}).filter(([ledger, s]) => Number(ledger) !== ledger_no(state.u.uz, state)
+        && s.level?.regions?.length && s.regionMoves !== undefined && s.regionMoves !== s.omoves);
+    return stamps.length ? { [REGION_STAMPS]: Object.fromEntries(stamps.map(([ledger, s]) => [ledger, s.regionMoves])) } : {};
 }
 
 // ai.mazesofmenace.phase2.modules.v1 (FIELDS 4.1.1): the enabled extension
