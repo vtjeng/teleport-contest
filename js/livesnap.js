@@ -92,6 +92,7 @@ import { updateToplLines } from './topl.js';
 import { _currentStatusGoldSymbol, status_hilite_linestr_done, status_hilite_linestr_gather } from './display.js';
 import { isaac64_init } from './isaac64.js';
 import { messageWindow } from './tty_message.js';
+import { tty_status_rows } from './wintty.js';
 import { game } from './gstate.js';
 import { transparencyRowsUnlikeReset } from './vision.js';
 import { isok } from './cmd_isok.js';
@@ -103,7 +104,7 @@ import { clr2colorname, match_str2clr } from './coloratt.js';
 import { changed_key_binds, key2txt } from './cmd.js';
 import { AUTOCOMP_ADJ, AUTOCOMPLETE, extcmdlist } from './extcmdlist_data.js';
 import {
-    ALTAR, BL_TIME, DBWALL, DOOR, DRAWBRIDGE_DOWN, DRAWBRIDGE_UP, FOUNTAIN, G_EXTINCT, G_GENOD,
+    ALTAR, BL_HD, BL_TIME, DBWALL, DOOR, DRAWBRIDGE_DOWN, DRAWBRIDGE_UP, FOUNTAIN, G_EXTINCT, G_GENOD,
     GRAVE, I_SPECIAL, ICE, IRONBARS, LADDER, LS_OBJECT, MGIVENNAME, MV_KNOWS_EGG,
     NHCORE_ENTER_TUTORIAL, NON_PM, OBJ_BURIED, OBJ_CONTAINED, OBJ_DELETED, OBJ_FLOOR, OBJ_INVENT, OBJ_MIGRATING,
     OBJ_MINVENT, OBJ_ONBILL, ORACLEFILE, ROOMOFFSET, SDOOR, SHOPBASE, SINK, STONE,
@@ -2571,7 +2572,8 @@ function PresentationDocument(w) {
         // when the `time` option shows one other than svm.moves.
         statusTimeShown: state.flags.time && state._statusTimeShown != null
             && Number(state._statusTimeShown) !== state.moves ? int64(state._statusTimeShown) : null,
-        extensions: { ...wizardOptions(w), ...statusHighlights(state), ...sharedTimerIds(w), ...mongenOrder(w), ...emptyShops(w), ...statusGold(state), ...visionIndex(state), ...regionStamps(state), ...jingleBytes(state), ...levelRegions(state), ...clickPosition(state),
+        extensions: { ...wizardOptions(w), ...statusHighlights(state), ...sharedTimerIds(w), ...mongenOrder(w), ...emptyShops(w), ...statusGold(state), ...statusForm(state), ...statusData(state),
+            ...visionIndex(state), ...regionStamps(state), ...jingleBytes(state), ...levelRegions(state), ...clickPosition(state),
             ...display?.grid ? { [TTY_SCREEN]: ttyScreen(display, state) } : {} },
     };
 }
@@ -2803,6 +2805,40 @@ function statusGold(state) {
     const shown = state._statusGoldShown ?? null;
     return state.iflags.invis_goldsym || (shown !== null && shown !== _currentStatusGoldSymbol())
         ? { [STATUS_GOLD]: { invisible: Boolean(state.iflags.invis_goldsym), shown } } : {};
+}
+
+// A presentation extension of this port's own: the status fields botl.c
+// status_initialize() last enabled for the hero's form, and the HD value the
+// tty keeps. status_initialize() enables BL_HD, and disables BL_XP and
+// BL_EXP, by Upolyd as it is when it runs, and leaving the tutorial returns
+// the hero to his own form without running it, so the fields stay as they
+// were. botl.c sends BL_HD only while Upolyd, so a field left enabled keeps
+// showing the last form's level (game._statusHDShown, wintty.c's
+// status_vals[BL_HD]; js/display.js _deliverStatusHD()). A restore assesses
+// the fields for the current form and sends BL_HD only while Upolyd, so this
+// is written only when either differs: `polymorphed` is whether BL_HD is
+// enabled, and `hd` the kept value or null.
+export const STATUS_FORM = 'io.github.vtjeng.teleport.status-form.v1';
+function statusForm(state) {
+    const u = state.u;
+    const upolyd = u.umonnum !== u.umonster;
+    const polymorphed = Boolean(state.gb.status_hilite_enabled?.[BL_HD]);
+    const hd = state._statusHDShown ?? null;
+    const stale = hd !== null && hd !== (upolyd ? state.mons[u.umonnum].mlevel : null);
+    return polymorphed !== upolyd || stale ? { [STATUS_FORM]: { polymorphed, hd } } : {};
+}
+
+// A presentation extension of this port's own: the status window's
+// cw->data, the characters wintty.c last wrote to each status row, which
+// render_status() compares with a field's new text to decide what to print.
+// A screen clear empties it with the terminal, but docorner() and cl_end()
+// erase only the terminal (js/wintty.js). The import takes the data from
+// the screen it shows, so this is written only while some row differs from
+// it, as an array of rows of one-cell strings.
+export const STATUS_DATA = 'io.github.vtjeng.teleport.status-data.v1';
+function statusData(state) {
+    const { data, shown } = tty_status_rows(state);
+    return data.some((row, i) => row.join('') !== shown[i].join('')) ? { [STATUS_DATA]: data } : {};
 }
 
 // A presentation extension of this port's own: the current level's rows of

@@ -124,6 +124,7 @@ import { GameMap } from './game.js';
 import { STATUS_FIELDS } from './status_field_data.js';
 import { messageWindow } from './tty_message.js';
 import { setToplinesDirectly, setToplinesViaUpdateTopl } from './topl.js';
+import { tty_status_restore_data } from './wintty.js';
 import { dungeon_at } from './dungeon_table.js';
 import { lcase, utf8Text } from './hacklib.js';
 import { init_mapseen, lastseentyp_grid, ledger_to_dlev, ledger_to_dnum, level_info } from './dungeon.js';
@@ -147,7 +148,7 @@ import { assign_graphics, load_symset } from './symbols.js';
 import { add_menu_coloring_parsed, match_str2attr, match_str2clr } from './coloratt.js';
 import { parse_status_hl1 } from './options.js';
 import { NO_COLOR } from './terminal.js';
-import { ALTAR, Is_rogue_level, PRIMARYSET, ROGUESET, W_QUIVER, W_SWAPWEP } from './const.js';
+import { ALTAR, BL_EXP, BL_HD, BL_XP, Is_rogue_level, PRIMARYSET, ROGUESET, W_QUIVER, W_SWAPWEP } from './const.js';
 import { WORN_SLOTS } from './worn.js';
 import {
     FOUNTAIN, GRAVE, LFILE_EXISTS, LS_MONSTER, LS_OBJECT, NON_PM, OBJ_BURIED, OBJ_CONTAINED,
@@ -1983,8 +1984,26 @@ async function redraw(state, p, glyphs) {
     // record holds (docs/testing.md, "Deliberate gaps"). Drawing the map
     // last instead, as a single flush_screen() does, matched 170 fewer of
     // the 3,859 statuslines:3 reloads in the 12-01 reload sweep.
+    // botl.c bot() draws nothing while u.uhp is -1, as read.c do_genocide()
+    // leaves a polymorphed hero who genocided her own race, but the
+    // exporting game's last status pass before then stored the values its
+    // next one compares with, sending only those that changed
+    // (evaluate_and_notify_windowport()), and cleared gu.update_all. The
+    // import's pass stands in for that one; the record's screen (below)
+    // shows whatever that game left drawn or erased since.
+    // The fields enabled for the form the exporting game last assessed, and
+    // the HD value its tty kept (js/livesnap.js statusForm()), as
+    // botl.c status_initialize() enables them for that form.
+    const form = p?.extensions?.[X.STATUS_FORM];
+    if (form) {
+        const enabled = state.gb.status_hilite_enabled;
+        enabled[BL_HD] = form.polymorphed;
+        enabled[BL_XP] = !form.polymorphed;
+        enabled[BL_EXP] = state.flags.showexp && !form.polymorphed;
+        if (form.hd !== null) state._statusHDShown = form.hd;
+    }
     state.disp.botlx = true;
-    await bot();
+    await bot(true);
     const display = state.nhDisplay;
     // FIELDS 14: "readers join the elements with \n".
     const shown = p?.messageWindow?.currentMessages?.join('\n');
@@ -2050,6 +2069,8 @@ async function redraw(state, p, glyphs) {
         Object.assign(state.wintty, { clipping: true, clipx, clipy, clipxmax, clipymax });
     }
     if (screen) restoreScreenCells(screen.rows, state);
+    // The status window's data (js/livesnap.js statusData()).
+    if (screen) tty_status_restore_data(p.extensions[X.STATUS_DATA], state);
     // The recorder's sticky raw mode, and its cursor (ttyScreen()).
     if (screen?.rawCursor) Object.assign(state.nhDisplay.nomuxRaw, { active: true, row: screen.rawCursor[0], col: screen.rawCursor[1] });
 }

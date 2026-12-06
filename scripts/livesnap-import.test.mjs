@@ -1240,3 +1240,47 @@ test('a reload of our own record keeps the square a look command left', async ()
         { keys: 60, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
     assert.deepEqual(result, { checked: 1, failed: 0 });
 });
+
+// read.c do_genocide() leaves a polymorphed hero who genocided her own race,
+// kept in form by an amulet of unchanging, at u.uhp == -1, and botl.c bot()
+// then draws nothing. The exporting game's last status pass before that
+// stored the values the next one compares with; the reload, whose redraw
+// skipped its pass, kept gu.update_all and redrew the whole erased status
+// line at key 1 after boundary 61, where C draws nothing (js/livesnap_import.js
+// redraw()).
+test('a reload keeps a status line erased while u.uhp is -1', async () => {
+    const { checkSession } = await import('./livesnap-roundtrip.mjs');
+    const result = await checkSession(
+        new URL('../recordings/botl.c/self-genocide-polymorphed-status-stays-erased.session.json', import.meta.url).pathname, '61',
+        { keys: 5, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
+    assert.deepEqual(result, { checked: 1, failed: 0 });
+});
+
+// Leaving the tutorial returns the polymorphed hero to her own form without
+// botl.c status_initialize(), so BL_HD stays enabled and shows HD:2. The
+// reload assessed the fields for the hero's form and showed Xp:1/0 at key 14
+// after boundary 40, where C still shows HD:2. Our own record keeps the
+// fields' form and the kept HD value (js/livesnap.js statusForm()).
+test('a reload of our own record keeps the status fields of the form last assessed', async () => {
+    const { checkSession } = await import('./livesnap-roundtrip.mjs');
+    const result = await checkSession(
+        new URL('../recordings/botl.c/hd-after-tutorial-showexp-three-lines.session.json', import.meta.url).pathname, '40',
+        { keys: 20, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
+    assert.deepEqual(result, { checked: 1, failed: 0 });
+});
+
+// At boundary 75 a screen clear has emptied the status rows and the status
+// window's data while u.uhp is -1. The import's status pass fills both, and
+// the Die? prompt's pass at key 4, which sends every field after the
+// rehumanize's status_initialize(), printed only the fields whose text
+// differs from that data. The import erases the status rows the record shows
+// blank (js/display.js restoreScreenCells()) and takes the data from the
+// screen, or from our own record where they differ (js/livesnap.js
+// statusData()).
+test('a reload keeps the status window\'s data emptied by a screen clear', async () => {
+    const { checkSession } = await import('./livesnap-roundtrip.mjs');
+    const result = await checkSession(
+        new URL('../recordings/botl.c/erased-status-update-all-after-rehumanize.session.json', import.meta.url).pathname, '75',
+        { keys: 10, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
+    assert.deepEqual(result, { checked: 1, failed: 0 });
+});
