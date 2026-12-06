@@ -1139,3 +1139,17 @@ test('a reload of our own record keeps getpos in travel mode', async () => {
         { keys: 60, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
     assert.deepEqual(result, { checked: 1, failed: 0 });
 });
+
+// mkmaze.c mv_bubble() unblocks the Plane of Water's bubble squares even
+// where a gas cloud still covers them, so at boundary 825 this game's
+// vision.c transparency index has four clear squares that vision_reset()
+// would block. A reload rebuilding the index sent a monster through
+// mthrowu.c linedup()'s boulder walk on the fourth key, one rn2(2) early.
+// Our own record keeps the rows (js/livesnap.js visionIndex()).
+test('a reload of our own record keeps the vision table squares C left clear', async () => {
+    const { checkSession } = await import('./livesnap-roundtrip.mjs');
+    const result = await checkSession(
+        new URL('../recordings/vision.c/point-ownership-normal.session.json', import.meta.url).pathname, '825',
+        { keys: 10, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
+    assert.deepEqual(result, { checked: 1, failed: 0 });
+});
