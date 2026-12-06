@@ -985,6 +985,20 @@ test('a reload of our own record keeps two timers that share an id on their own 
     assert.deepEqual(result, { checked: 1, failed: 0 });
 });
 
+// makemon.c sorts mongen_order[] once per process, at the first mkclass(),
+// and adj_erinys() later raises the erinys's difficulty without sorting
+// again. In this game the erinys moved after the sort, so at boundary 537
+// a reload sorting afresh summoned another demon on the ninth key ("The
+// erinys hits!" for "A barbed devil appears in a cloud of smoke!"). Our own
+// record keeps the erinys's place (js/livesnap.js mongenOrder()).
+test('a reload of our own record keeps the monster generation order the game sorted', async () => {
+    const { checkSession } = await import('./livesnap-roundtrip.mjs');
+    const result = await checkSession(
+        new URL('../recordings/muse.c/reflection-discovery-owner-reflection.session.json', import.meta.url).pathname, '537',
+        { keys: 10, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
+    assert.deepEqual(result, { checked: 1, failed: 0 });
+});
+
 // FIELDS 10.4 derives iflags.tux_penalty from the role and the suit, as
 // worn.c setworn() sets it. This Monk wears body armor at boundary 53, and
 // the enlightenment two keys later lists the to-hit penalty "due to your
