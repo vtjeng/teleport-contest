@@ -1513,11 +1513,13 @@ function installCurrent(state, snap) {
 
 // ── Timers (FIELDS 9.5) and light sources (FIELDS 9.4) ──
 
-function restoreTimers(r, global, snaps, currentId) {
+// A timer whose tid a later one repeats is built from our own records'
+// extension (js/livesnap.js sharedTimerIds()), keyed by queue position.
+function restoreTimers(r, global, snaps, currentId, shared = {}) {
     const records = global.entities.timers;
     const live = [];
-    for (const id of global.scheduler.timerQueue) {
-        const t = records[id];
+    for (const [i, id] of global.scheduler.timerQueue.entries()) {
+        const t = shared[i] ?? records[id];
         const isLevel = t.kind === 'level';
         const timer = { next: null, timeout: num(t.deadline), tid: idNumber(id),
             kind: isLevel ? TIMER_LEVEL : TIMER_OBJECT, func_index: ix('timerAction', t.action),
@@ -1666,7 +1668,7 @@ export async function import_livesnap(record, state) {
         bills.get(part).push(oid);
     }
     for (const [lid, ids] of bills) if (snaps.get(lid)) snaps.get(lid).billobjs = r.chain(ids, 'nobj');
-    restoreTimers(r, global, snaps, currentId);
+    restoreTimers(r, global, snaps, currentId, parts.presentation?.extensions?.[X.SHARED_TIMER_IDS]);
     restoreLights(r, global, snaps, currentId);
     state._savedLevels = {};
     for (const [lid, snap] of snaps) {

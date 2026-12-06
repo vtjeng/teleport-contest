@@ -2574,7 +2574,7 @@ function PresentationDocument(w) {
         // when the `time` option shows one other than svm.moves.
         statusTimeShown: state.flags.time && state._statusTimeShown != null
             && Number(state._statusTimeShown) !== state.moves ? int64(state._statusTimeShown) : null,
-        extensions: { ...wizardOptions(w), ...statusHighlights(state),
+        extensions: { ...wizardOptions(w), ...statusHighlights(state), ...sharedTimerIds(w),
             ...display?.grid ? { [TTY_SCREEN]: ttyScreen(display, state) } : {} },
     };
 }
@@ -2736,6 +2736,23 @@ function wizardOptions(w) {
     const { debug_hunger: hunger, debug_mongen: mongen } = w.state.iflags;
     return hunger || mongen ? { [WIZARD_OPTIONS]: {
         debugHunger: Boolean(hunger), debugMonsterGeneration: Boolean(mongen) } } : {};
+}
+
+// A presentation extension of this port's own: the timers whose `tid` a
+// later timer of the queue repeats. timeout.c restore_timers() keeps a bones
+// level's tids, so two live timers can share one, and FIELDS 0 gives both
+// the one id `timer:<tid>`: entities.timers then holds the queue's last
+// timer of that id (Scheduler, GlobalEntities), and an import would build
+// every earlier one from it, onto the wrong object. Keyed by the timer's
+// position in scheduler.timerQueue, each value is that timer's own record.
+// Written only while two timers share a tid; other records stay as they were.
+export const SHARED_TIMER_IDS = 'io.github.vtjeng.teleport.shared-timer-ids.v1';
+function sharedTimerIds(w) {
+    const all = allTimers(w);
+    const last = new Map(all.map(({ timer }, i) => [timer.tid, i]));
+    const earlier = all.map((t, i) => [i, t]).filter(([i, { timer }]) => last.get(timer.tid) !== i);
+    return earlier.length ? { [SHARED_TIMER_IDS]: Object.fromEntries(earlier.map(([i, { timer, level }]) =>
+        [i, TimerRecord(w, timer, level)])) } : {};
 }
 
 // ai.mazesofmenace.phase2.modules.v1 (FIELDS 4.1.1): the enabled extension

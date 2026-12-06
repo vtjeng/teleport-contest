@@ -972,6 +972,19 @@ test('an import keeps a blind punished hero\'s felt ball and chain', async () =>
     assert.deepEqual(result, { checked: 1, failed: 0 });
 });
 
+// timeout.c restore_timers() keeps a bones level's timer ids, so after this
+// game loads bones at boundary 72 two live timers share one id, which
+// FIELDS 0 writes once. Our own record keeps the earlier timer's own target
+// (js/livesnap.js sharedTimerIds()); without it the reload attached both
+// timers to one object and the second export's timersAttached differed.
+test('a reload of our own record keeps two timers that share an id on their own objects', async () => {
+    const { checkSession } = await import('./livesnap-roundtrip.mjs');
+    const result = await checkSession(
+        new URL('../recordings/bones.c/bones-artifact-recorded-on-restore.session.json', import.meta.url).pathname, '72',
+        { keys: 10, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
+    assert.deepEqual(result, { checked: 1, failed: 0 });
+});
+
 // FIELDS 10.4 derives iflags.tux_penalty from the role and the suit, as
 // worn.c setworn() sets it. This Monk wears body armor at boundary 53, and
 // the enlightenment two keys later lists the to-hit penalty "due to your
