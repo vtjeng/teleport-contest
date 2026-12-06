@@ -1725,6 +1725,9 @@ export async function import_livesnap(record, state) {
     // Our own records' transparency index rows (js/livesnap.js visionIndex()),
     // over the one vision_reset() rebuilt, before the redraw sees with them.
     setTransparencyRows(parts.presentation?.extensions?.[X.VISION_INDEX] ?? {});
+    // Our own records' stale iflags.terrain_typ (js/livesnap.js terrainStatus()),
+    // over deriveState()'s MAX_TYPE, before the redraw draws the status line.
+    state.iflags.terrain_typ = parts.presentation?.extensions?.[X.TERRAIN_STATUS] ?? state.iflags.terrain_typ;
     const current = snaps.get(currentId);
     await redraw(state, parts.presentation, current.glyphs);
     delete current.glyphs;

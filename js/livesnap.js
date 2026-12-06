@@ -89,7 +89,7 @@ import {
 import { dungeon_at } from './dungeon_table.js';
 import { menuOverlay } from './tty_menu.js';
 import { updateToplLines } from './topl.js';
-import { _currentStatusGoldSymbol, status_hilite_linestr_done, status_hilite_linestr_gather } from './display.js';
+import { _currentStatusGoldSymbol, classify_terrain, status_hilite_linestr_done, status_hilite_linestr_gather } from './display.js';
 import { isaac64_init } from './isaac64.js';
 import { messageWindow } from './tty_message.js';
 import { game } from './gstate.js';
@@ -103,7 +103,7 @@ import { changed_key_binds, key2txt } from './cmd.js';
 import { AUTOCOMP_ADJ, AUTOCOMPLETE, extcmdlist } from './extcmdlist_data.js';
 import {
     ALTAR, DBWALL, DOOR, DRAWBRIDGE_DOWN, DRAWBRIDGE_UP, FOUNTAIN, G_EXTINCT, G_GENOD,
-    GRAVE, I_SPECIAL, ICE, IRONBARS, LADDER, LS_OBJECT, MGIVENNAME, MV_KNOWS_EGG,
+    GRAVE, I_SPECIAL, ICE, IRONBARS, LADDER, LS_OBJECT, MAX_TYPE, MGIVENNAME, MV_KNOWS_EGG,
     NHCORE_ENTER_TUTORIAL, NON_PM, OBJ_BURIED, OBJ_CONTAINED, OBJ_DELETED, OBJ_FLOOR, OBJ_INVENT, OBJ_MIGRATING,
     OBJ_MINVENT, OBJ_ONBILL, ORACLEFILE, ROOMOFFSET, SDOOR, SHOPBASE, SINK, STONE,
     THRONE, TIMER_LEVEL, TOPLINE_EMPTY, TOPLINE_NEED_MORE, TREE, VISITED,
@@ -2576,7 +2576,7 @@ function PresentationDocument(w) {
         // when the `time` option shows one other than svm.moves.
         statusTimeShown: state.flags.time && state._statusTimeShown != null
             && Number(state._statusTimeShown) !== state.moves ? int64(state._statusTimeShown) : null,
-        extensions: { ...wizardOptions(w), ...statusHighlights(state), ...sharedTimerIds(w), ...mongenOrder(w), ...emptyShops(w), ...statusGold(state), ...visionIndex(state),
+        extensions: { ...wizardOptions(w), ...statusHighlights(state), ...sharedTimerIds(w), ...mongenOrder(w), ...emptyShops(w), ...statusGold(state), ...visionIndex(state), ...terrainStatus(state),
             ...display?.grid ? { [TTY_SCREEN]: ttyScreen(display, state) } : {} },
     };
 }
@@ -2815,6 +2815,22 @@ export const VISION_INDEX = 'io.github.vtjeng.teleport.vision-index.v1';
 function visionIndex(state) {
     const rows = state.level ? transparencyRowsUnlikeReset(state) : {};
     return Object.keys(rows).length ? { [VISION_INDEX]: rows } : {};
+}
+
+// A presentation extension of this port's own: iflags.terrain_typ, the
+// terrain class hack.c classify_terrain() last gave the status line. C
+// does not reclassify on every change of the hero's square or its terrain
+// (on the Planes of Air and Water as bubbles move, for one), and the status
+// line goes on naming the old terrain. FIELDS has no field for it, and a
+// restore classifies afresh, so it is written only while it differs from what
+// classify_terrain() gives now (worked out on copies, leaving the game as
+// it was); the import sets it again (js/livesnap_import.js).
+export const TERRAIN_STATUS = 'io.github.vtjeng.teleport.terrain-status.v1';
+function terrainStatus(state) {
+    const typ = state.iflags.terrain_typ;
+    if (!state.level || typ === MAX_TYPE) return {};
+    const fresh = classify_terrain({ ...state, iflags: { ...state.iflags }, disp: {}, context: { run: 1 } });
+    return typ !== fresh ? { [TERRAIN_STATUS]: typ } : {};
 }
 
 // ai.mazesofmenace.phase2.modules.v1 (FIELDS 4.1.1): the enabled extension
