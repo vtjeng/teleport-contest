@@ -89,12 +89,11 @@ import {
 import { dungeon_at } from './dungeon_table.js';
 import { menuOverlay } from './tty_menu.js';
 import { updateToplLines } from './topl.js';
-import { _currentStatusGoldSymbol, classify_terrain, status_hilite_linestr_done, status_hilite_linestr_gather } from './display.js';
+import { _currentStatusGoldSymbol, status_hilite_linestr_done, status_hilite_linestr_gather } from './display.js';
 import { isaac64_init } from './isaac64.js';
 import { messageWindow } from './tty_message.js';
 import { game } from './gstate.js';
 import { transparencyRowsUnlikeReset } from './vision.js';
-import { isok } from './cmd_isok.js';
 import { enabled_extension_records, extension_save_identity } from './extensions.js';
 import { init_oracles } from './rumors.js';
 import { RANDOM_TEXT_FILES } from './random_text_data.js';
@@ -103,8 +102,8 @@ import { clr2colorname, match_str2clr } from './coloratt.js';
 import { changed_key_binds, key2txt } from './cmd.js';
 import { AUTOCOMP_ADJ, AUTOCOMPLETE, extcmdlist } from './extcmdlist_data.js';
 import {
-    ALTAR, BL_TIME, DBWALL, DOOR, DRAWBRIDGE_DOWN, DRAWBRIDGE_UP, FOUNTAIN, G_EXTINCT, G_GENOD,
-    GRAVE, I_SPECIAL, ICE, IRONBARS, LADDER, LS_OBJECT, MAX_TYPE, MGIVENNAME, MV_KNOWS_EGG,
+    ALTAR, DBWALL, DOOR, DRAWBRIDGE_DOWN, DRAWBRIDGE_UP, FOUNTAIN, G_EXTINCT, G_GENOD,
+    GRAVE, I_SPECIAL, ICE, IRONBARS, LADDER, LS_OBJECT, MGIVENNAME, MV_KNOWS_EGG,
     NHCORE_ENTER_TUTORIAL, NON_PM, OBJ_BURIED, OBJ_CONTAINED, OBJ_DELETED, OBJ_FLOOR, OBJ_INVENT, OBJ_MIGRATING,
     OBJ_MINVENT, OBJ_ONBILL, ORACLEFILE, ROOMOFFSET, SDOOR, SHOPBASE, SINK, STONE,
     THRONE, TIMER_LEVEL, TOPLINE_EMPTY, TOPLINE_NEED_MORE, TREE, VISITED,
@@ -2571,7 +2570,7 @@ function PresentationDocument(w) {
         // when the `time` option shows one other than svm.moves.
         statusTimeShown: state.flags.time && state._statusTimeShown != null
             && Number(state._statusTimeShown) !== state.moves ? int64(state._statusTimeShown) : null,
-        extensions: { ...wizardOptions(w), ...statusHighlights(state), ...sharedTimerIds(w), ...mongenOrder(w), ...emptyShops(w), ...statusGold(state), ...visionIndex(state), ...terrainStatus(state), ...regionStamps(state), ...jingleBytes(state), ...levelRegions(state), ...clickPosition(state),
+        extensions: { ...wizardOptions(w), ...statusHighlights(state), ...sharedTimerIds(w), ...mongenOrder(w), ...emptyShops(w), ...statusGold(state), ...visionIndex(state), ...regionStamps(state), ...jingleBytes(state), ...levelRegions(state),
             ...display?.grid ? { [TTY_SCREEN]: ttyScreen(display, state) } : {} },
     };
 }
@@ -2597,23 +2596,15 @@ function PresentationDocument(w) {
 // (js/livesnap_import.js). Only a field rule, or 'hitpointbar', which makes
 // eval_notify_windowport_field() compare BL_HP's percentage with the other
 // bank's, lets this state change what is drawn; without either an import
-// rebuilds what matters of it, unless the bank the last bot() filled holds
-// a BL_TIME other than svm.moves (a time not yet shown, or moves gone back
-// on leaving the tutorial): when the status line next shows the turn then
-// depends on both banks (js/display.js _deliverStatusTime()). So the
-// extension is written only while a field rule exists, 'hitpointbar' is on,
-// or that bank's time is set and is not svm.moves (an import leaves it
-// unset while its status line stays erased), and other records stay as
-// they were.
+// rebuilds what matters of it. So the extension is written only while a
+// field rule exists or 'hitpointbar' is on, and other records stay as they were.
 export const STATUS_HIGHLIGHTS = 'io.github.vtjeng.teleport.status-highlights.v1';
 export const STATUS_BANKS = ['status_hilite_times', 'status_hilite_chg_banks', 'status_percent_value',
     'status_hilite_value', 'status_hilite_compare_value', 'status_hilite_percent', 'status_hilite_text'];
 function statusHighlights(state) {
     const { gb, iflags } = state;
     const rules = (iflags.status_hilites ?? []).filter((r) => r.field !== 'condition');
-    const time = gb.status_hilite_value?.[gb.now_or_before_idx]?.[BL_TIME];
-    const staleTime = state.flags.time && time && time !== state.moves;
-    if (!rules.length && !iflags.wc2_hitpointbar && !staleTime) return {};
+    if (!rules.length && !iflags.wc2_hitpointbar) return {};
     return { [STATUS_HIGHLIGHTS]: { index: gb.now_or_before_idx, moves: gb.bl_hilite_moves,
         titleBar: state._statusTitleBarSource ?? null,
         rules: gb.status_hilite_rule.map((bank) => bank.map((r) => (r ? rules.filter((o) => o.field === r.field).indexOf(r) : null))),
@@ -2820,22 +2811,6 @@ function visionIndex(state) {
     return Object.keys(rows).length ? { [VISION_INDEX]: rows } : {};
 }
 
-// A presentation extension of this port's own: iflags.terrain_typ, the
-// terrain class hack.c classify_terrain() last gave the status line. C
-// does not reclassify on every change of the hero's square or its terrain
-// (on the Planes of Air and Water as bubbles move, for one), and the status
-// line goes on naming the old terrain. FIELDS has no field for it, and a
-// restore classifies afresh, so it is written only while it differs from what
-// classify_terrain() gives now (worked out on copies, leaving the game as
-// it was); the import sets it again (js/livesnap_import.js).
-export const TERRAIN_STATUS = 'io.github.vtjeng.teleport.terrain-status.v1';
-function terrainStatus(state) {
-    const typ = state.iflags.terrain_typ;
-    if (!state.level || typ === MAX_TYPE) return {};
-    const fresh = classify_terrain({ ...state, iflags: { ...state.iflags }, disp: {}, context: { run: 1 } });
-    return typ !== fresh ? { [TERRAIN_STATUS]: typ } : {};
-}
-
 // A presentation extension of this port's own: region.c's region-tmstamp
 // of each level the hero has left (`regionMoves` of its js/save.js
 // snapshot), the move save_regions() last stamped its regions with, from
@@ -2878,19 +2853,6 @@ function jingleBytes(state) {
 export const LEVEL_REGIONS = 'io.github.vtjeng.teleport.level-regions.v1';
 function levelRegions(state) {
     return state.lregions?.length ? { [LEVEL_REGIONS]: structuredClone(state.lregions) } : {};
-}
-
-// A presentation extension of this port's own: cmd.c gc.clicklook_cc
-// (state.clicklook_cc), the square a here/there command menu's "look"
-// entry or a click last named. doclicklook() leaves it set, and the next
-// #therecmdmenu acts on it at once instead of asking for a direction
-// (dotherecmdmenu()). FIELDS has no field for it, and a restore starts it
-// off the map; written only while it is on the map, and the import puts
-// it back (js/livesnap_import.js).
-export const CLICK_POSITION = 'io.github.vtjeng.teleport.click-position.v1';
-function clickPosition(state) {
-    const cc = state.clicklook_cc;
-    return cc && isok(cc.x, cc.y) ? { [CLICK_POSITION]: [cc.x, cc.y] } : {};
 }
 
 // ai.mazesofmenace.phase2.modules.v1 (FIELDS 4.1.1): the enabled extension

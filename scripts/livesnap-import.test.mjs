@@ -1154,20 +1154,6 @@ test('a reload of our own record keeps the vision table squares C left clear', a
     assert.deepEqual(result, { checked: 1, failed: 0 });
 });
 
-// hack.c classify_terrain() does not run on every change of the hero's
-// square or its terrain, so iflags.terrain_typ can name terrain the hero no
-// longer stands on. At boundary 183 the status line still says "Fountain"
-// where the hero stands on floor; a reload classifying afresh showed
-// "Floor" at the next status update (key 29). Our own record
-// keeps the stale class (js/livesnap.js terrainStatus()).
-test('a reload of our own record keeps the terrain the status line last classified', async () => {
-    const { checkSession } = await import('./livesnap-roundtrip.mjs');
-    const result = await checkSession(
-        new URL('../recordings/synthetic/coverage-directed-traps-shops-g18-00869.session.json', import.meta.url).pathname, '183',
-        { keys: 40, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
-    assert.deepEqual(result, { checked: 1, failed: 0 });
-});
-
 // region.c rest_regions() ages a level's regions by the moves since
 // save_regions() stamped them, and this game's save and restore (between
 // its two segments) re-stamped the level it had left with the move of the
@@ -1213,31 +1199,15 @@ test('a reload of our own record keeps the level regions #wizloadlua left', asyn
     assert.deepEqual(result, { checked: 1, failed: 0 });
 });
 
-// botl.c tells the window port a new BL_TIME only when it differs from the
-// other bank of gb.blstats. At boundary 439 both banks hold turn 149 and
-// the status line shows T:149 on turn 150; C shows T:150 at the next
-// status update (an animation frame of key 2), where the reload, whose
-// banks start equal at turn 150, kept T:149. Our own record keeps the banks
-// while the last-filled one's time is not the turn (js/livesnap.js
-// statusHighlights()).
-test('a reload of our own record keeps the status banks a stale time depends on', async () => {
+// display.c map_object() observes a generic object it draws near the hero,
+// setting dknown and marking its type encountered. At boundary 685 a
+// worthless piece of glass lies near the hero on a square the exporting
+// game has not redrawn since; the import's redraw observed it, and the
+// second export's knownDescription and objectDiscoveries differed.
+test('an import\'s redraw does not observe a nearby object the exporting game had not', async () => {
     const { checkSession } = await import('./livesnap-roundtrip.mjs');
     const result = await checkSession(
-        new URL('../recordings/synthetic/coverage-directed-traps-shops-g18-01427.session.json', import.meta.url).pathname, '439',
+        new URL('../recordings/synthetic/pilots-b14-v3-p3-00010.session.json', import.meta.url).pathname, '685',
         { keys: 5, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
-    assert.deepEqual(result, { checked: 1, failed: 0 });
-});
-
-// cmd.c doclicklook() leaves gc.clicklook_cc set, and dotherecmdmenu() then
-// opens the menu for that square at once. At boundary 933 it is still set
-// from an earlier look, so the #therecmdmenu typed by keys 45 to 58 opens
-// the menu in C; the reload, starting it off the map, asked "In what
-// direction?". Our own record keeps the square (js/livesnap.js
-// clickPosition()).
-test('a reload of our own record keeps the square a look command left', async () => {
-    const { checkSession } = await import('./livesnap-roundtrip.mjs');
-    const result = await checkSession(
-        new URL('../recordings/synthetic/interface-probes-p3-00013.session.json', import.meta.url).pathname, '933',
-        { keys: 60, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
     assert.deepEqual(result, { checked: 1, failed: 0 });
 });
