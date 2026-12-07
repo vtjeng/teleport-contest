@@ -1226,3 +1226,17 @@ test('a reload of our own record keeps the status banks a stale time depends on'
         { keys: 5, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
     assert.deepEqual(result, { checked: 1, failed: 0 });
 });
+
+// cmd.c doclicklook() leaves gc.clicklook_cc set, and dotherecmdmenu() then
+// opens the menu for that square at once. At boundary 933 it is still set
+// from an earlier look, so the #therecmdmenu typed by keys 45 to 58 opens
+// the menu in C; the reload, starting it off the map, asked "In what
+// direction?". Our own record keeps the square (js/livesnap.js
+// clickPosition()).
+test('a reload of our own record keeps the square a look command left', async () => {
+    const { checkSession } = await import('./livesnap-roundtrip.mjs');
+    const result = await checkSession(
+        new URL('../recordings/synthetic/interface-probes-p3-00013.session.json', import.meta.url).pathname, '933',
+        { keys: 60, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
+    assert.deepEqual(result, { checked: 1, failed: 0 });
+});
