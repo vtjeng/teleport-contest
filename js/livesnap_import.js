@@ -1925,15 +1925,6 @@ async function redraw(state, p, glyphs) {
     // with erevealed 0 (1068). FIELDS 9.2 `revealed` is what the record says.
     const revealed = [];
     for (let e = state.head_engr; e; e = e.nxt_engr) revealed.push([e, e.erevealed]);
-    // display.c map_object() observes a generic object it draws near the
-    // hero (observe_object(): dknown, and discover_object() marks the type
-    // encountered in svd.disco), but the exporting game need not have
-    // redrawn that square since the hero came near; FIELDS 7.1
-    // `knownDescription` and the knowledge part are what the record says.
-    const known = [];
-    for (let o = state.level.objlist; o; o = o.nobj) known.push([o, o.dknown]);
-    const encountered = state.objects.map((t) => t.oc_encountered);
-    const disco = [...state.svd.disco];
     const felt = state.u.bc_felt;
     await cliparound(state.u.ux, state.u.uy, state);
     // display.c wall_angle() reports a wall it cannot draw with impossible()
@@ -1946,9 +1937,6 @@ async function redraw(state, p, glyphs) {
     await docrt({ restoreVision: () => vision_recalc(0, { onImpossible: quiet.onImpossible }), monsterEnv: quiet });
     for (const [m, flag] of everSeen) m.meverseen = flag;
     for (const [e, flag] of revealed) e.erevealed = flag;
-    for (const [o, flag] of known) o.dknown = flag;
-    state.objects.forEach((t, i) => { t.oc_encountered = encountered[i]; });
-    disco.forEach((v, i) => { state.svd.disco[i] = v; });
     notice_mon_on(state);
     const grid = lastseentyp_grid(state);
     seen.forEach((col, x) => { grid[x] = col; });
