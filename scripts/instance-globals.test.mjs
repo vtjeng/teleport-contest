@@ -339,7 +339,9 @@ const PORT_ONLY_MEMBERS = {
     'gb.status_hilite_chg': 2,
     'gb.status_hilite_chg_banks': 4,
     'gb.status_hilite_compare_value': 4,
-    'gb.status_hilite_enabled': 6,
+    // 11 since a Livesnap record carries the form the status fields were
+    // last assessed for (js/livesnap.js statusForm(), and the import).
+    'gb.status_hilite_enabled': 11,
     'gb.status_hilite_percent': 2,
     'gb.status_hilite_rule': 12,
     'gb.status_hilite_str': 9, // 9th: js/livesnap.js statusHighlightRules()
