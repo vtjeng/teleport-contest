@@ -332,10 +332,8 @@ const PORT_ONLY_MEMBERS = {
     // The 7th and 8th, and the 2nd status_hilite_chg, 4th
     // status_hilite_chg_banks and 11th and 12th status_hilite_rule: the
     // Livesnap status-highlights extension's write (js/livesnap.js
-    // statusHighlights()) and read (js/livesnap_import.js). The 9th, and
-    // the 4th status_hilite_value: statusHighlights() reads the BL_TIME the
-    // last-filled bank holds, to write the banks while it is not the turn.
-    'gb.now_or_before_idx': 9,
+    // statusHighlights()) and read (js/livesnap_import.js).
+    'gb.now_or_before_idx': 8,
     'gb.status_hilite_chg': 2,
     'gb.status_hilite_chg_banks': 4,
     'gb.status_hilite_compare_value': 4,
@@ -346,7 +344,7 @@ const PORT_ONLY_MEMBERS = {
     'gb.status_hilite_text': 4,
     'gb.status_hilite_times': 21,
     'gb.status_hilite_type': 4,
-    'gb.status_hilite_value': 4,
+    'gb.status_hilite_value': 3,
     'gg.glyph_customizations': 15,
     // js/glyphs.js keeps 5.0.0's glyphid_cache, a glyphs.c static there,
     // where f08b2abe's glyphs.c has a sorted glyphname_hash_indices index
