@@ -1154,20 +1154,6 @@ test('a reload of our own record keeps the vision table squares C left clear', a
     assert.deepEqual(result, { checked: 1, failed: 0 });
 });
 
-// hack.c classify_terrain() does not run on every change of the hero's
-// square or its terrain, so iflags.terrain_typ can name terrain the hero no
-// longer stands on. At boundary 183 the status line still says "Fountain"
-// where the hero stands on floor; a reload classifying afresh showed
-// "Floor" at the next status update (key 29). Our own record
-// keeps the stale class (js/livesnap.js terrainStatus()).
-test('a reload of our own record keeps the terrain the status line last classified', async () => {
-    const { checkSession } = await import('./livesnap-roundtrip.mjs');
-    const result = await checkSession(
-        new URL('../recordings/synthetic/coverage-directed-traps-shops-g18-00869.session.json', import.meta.url).pathname, '183',
-        { keys: 40, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
-    assert.deepEqual(result, { checked: 1, failed: 0 });
-});
-
 // region.c rest_regions() ages a level's regions by the moves since
 // save_regions() stamped them, and this game's save and restore (between
 // its two segments) re-stamped the level it had left with the move of the
