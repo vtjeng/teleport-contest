@@ -1336,3 +1336,35 @@ test('a reload of our own record keeps the level coder a #wizloadlua left', asyn
         { keys: 30, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
     assert.deepEqual(result, { checked: 1, failed: 0 });
 });
+
+// js/livesnap_import.js unsplitToplLines() undoes topl.c update_topl()'s
+// wrapping (js/topl.js updateToplLines()) and keeps a message's own
+// newlines. Each expected value is the text updateToplLines() was given.
+test('unsplitToplLines() turns back only the newlines update_topl() put in', async () => {
+    const { unsplitToplLines } = await import('../js/livesnap_import.js');
+    const { updateToplLines } = await import('../js/topl.js');
+    // Shorter than a row: never split, so its leading newline (cfgfiles.c's
+    // "\n[early]") is the message's own.
+    assert.equal(unsplitToplLines('\n[early]', 80), '\n[early]');
+    // 70 + 1 + 20 characters split at the space after column 70; the newline
+    // before the traceback, past the split, is the message's own.
+    const lua = `${'a'.repeat(70)} ${'b'.repeat(20)}\nstack traceback:\n\t[C]: in ?`;
+    const wrapped = updateToplLines(lua, 80).join('\n');
+    assert.equal(wrapped, `${'a'.repeat(70)}\n${'b'.repeat(20)}\nstack traceback:\n\t[C]: in ?`);
+    assert.equal(unsplitToplLines(wrapped, 80), lua);
+    // Two splits, at the spaces after columns 60 and 120 (60 + 1 + 59).
+    const two = `${'c'.repeat(60)} ${'d'.repeat(59)} ${'e'.repeat(30)}`;
+    assert.equal(unsplitToplLines(updateToplLines(two, 80).join('\n'), 80), two);
+});
+
+// cfgfiles.c config_error_done() and its "[early]" lines start with a
+// newline of their own. The import turned every newline of a history line
+// into a space, as for a wrapped one, so the export right after the reload
+// at boundary 12 gave " [early]" where the record held "\n[early]".
+test('a reload keeps the newlines a history message holds', async () => {
+    const { checkSession } = await import('./livesnap-roundtrip.mjs');
+    const result = await checkSession(
+        new URL('../recordings/cfgfiles.c/rcfile-reread-repeats-errors.session.json', import.meta.url).pathname, '12',
+        { keys: 5, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
+    assert.deepEqual(result, { checked: 1, failed: 0 });
+});

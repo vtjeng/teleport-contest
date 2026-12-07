@@ -123,7 +123,7 @@ import {
 import { GameMap } from './game.js';
 import { STATUS_FIELDS } from './status_field_data.js';
 import { messageWindow } from './tty_message.js';
-import { setToplinesDirectly, setToplinesViaUpdateTopl } from './topl.js';
+import { setToplinesDirectly, setToplinesViaUpdateTopl, updateToplLines } from './topl.js';
 import { init_rect } from './rect.js';
 import { restore_des_coder } from './sp_lev.js';
 import { tty_status_restore_data } from './wintty.js';
@@ -1017,6 +1017,29 @@ function repeatNode(e) {
     }
 }
 
+// The text topl.c update_topl() wrapped into `text`, the inverse of
+// js/topl.js updateToplLines(): of the newlines, those where it split a long
+// line go back to the spaces they replaced, and those the message itself
+// holds stay (a config file error's "\n[early]", a Lua traceback). The
+// first split is the newline that, alone turned back into a space, is where
+// updateToplLines() splits; the rest of the text is then solved the same way.
+// Two texts can wrap alike when the row holds no other space, so a split
+// within the row is tried first, from its right end, and only then the
+// first space past it that updateToplLines() falls back to. Null when no
+// wrapping gives `text`, which the callers then keep as it is.
+export function unsplitToplLines(text, cols) {
+    if (text.length < cols) return text;
+    const splits = [...text.matchAll(/\n/g)].map((m) => m.index).filter((s) => s > 0)
+        .sort((a, b) => (b < cols) - (a < cols) || (a < cols ? b - a : a - b));
+    for (const s of splits) {
+        const head = text.slice(0, s);
+        if (updateToplLines(`${head} ${text.slice(s + 1)}`, cols)[0] !== head) continue;
+        const tail = unsplitToplLines(text.slice(s + 1), cols);
+        if (tail !== null) return `${head} ${tail}`;
+    }
+    return updateToplLines(text, cols).length === 1 ? text : null;
+}
+
 // HistoryState (FIELDS 12.2): the tty message window's ring and the
 // statics beside it.
 function restoreHistoryState(state, h) {
@@ -1042,7 +1065,8 @@ function restoreHistoryState(state, h) {
     const gap = h.oldestAtNextWrite ? rows - h.messages.length : 0;
     // A wrapped line's newlines replaced spaces (js/livesnap.js
     // HistoryState()); the port keeps the text unwrapped.
-    const unwrap = (m) => (m.move == null ? m.text : m.text.replaceAll('\n', ' '));
+    const cols = state.nhDisplay?.cols ?? 80;
+    const unwrap = (m) => (m.move == null ? m.text : unsplitToplLines(m.text, cols) ?? m.text);
     h.messages.forEach((m, n) => {
         const i = (base + n + (n > 0 ? gap : 0)) % rows;
         cw.data[i] = unwrap(m);
@@ -1067,7 +1091,7 @@ function restoreHistoryState(state, h) {
     // has no move and holds no wrap newlines, as in the ring above; it is put
     // back as topl.c left it, so ^P and the next export see it unsplit.
     if (pm && pm.move == null) setToplinesDirectly(pm.text, state);
-    else setToplinesViaUpdateTopl(pm ? pm.text.replaceAll('\n', ' ') : '', state, !pm ? state._ttyToplinesMove : num(pm.move));
+    else setToplinesViaUpdateTopl(pm ? unsplitToplLines(pm.text, cols) ?? pm.text : '', state, !pm ? state._ttyToplinesMove : num(pm.move));
     state._ttyPreviousMessage = h.repeatSuppressionMessage;
     state.iflags.last_msg = at(X.MESSAGE_KIND, h.lastMessageKind);
     state.gl.last_hider = idNumber(h.lastHidingMonster);
