@@ -1380,3 +1380,29 @@ test('a reload keeps a genocided species from leaving corpses', async () => {
         { keys: 30, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
     assert.deepEqual(result, { checked: 1, failed: 0 });
 });
+
+// The spellbook the lava burned left the hero Burdened, but
+// no bot() ran, so at boundary 447 the status line still shows Stressed.
+// The import's status pass drew Burdened under the restored screen, so
+// when the regained hit point's bot() at key 2 sent no new capacity, its
+// tty left Stressed on screen where C, whose tty drew Stressed, redraws it
+// (js/wintty.js tty_status_restore_data()).
+test('a reload redraws a status field the exporting game had not redrawn', async () => {
+    const { checkSession } = await import('./livesnap-roundtrip.mjs');
+    const result = await checkSession(
+        new URL('../recordings/synthetic/rare-commands-g00353.session.json', import.meta.url).pathname, '447',
+        { keys: 5, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
+    assert.deepEqual(result, { checked: 1, failed: 0 });
+});
+
+// At boundary 1291 the meal has ended the hero's hunger, but the status
+// line still shows Hungry. The import's status pass drew the row without
+// it under the restored screen, so key 1's status pass erased
+// nothing and Hungry stayed, where C's erases it.
+test('a reload erases a status field the exporting game still shows', async () => {
+    const { checkSession } = await import('./livesnap-roundtrip.mjs');
+    const result = await checkSession(
+        new URL('../recordings/synthetic/rc-options-g00176.session.json', import.meta.url).pathname, '1291',
+        { keys: 5, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
+    assert.deepEqual(result, { checked: 1, failed: 0 });
+});
