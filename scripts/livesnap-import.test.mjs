@@ -1406,3 +1406,16 @@ test('a reload erases a status field the exporting game still shows', async () =
         { keys: 5, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
     assert.deepEqual(result, { checked: 1, failed: 0 });
 });
+
+// At boundary 226 the status line shows the terrain the hero's cached
+// iflags.terrain_typ names (Moat), which the record does not carry; the
+// import classifies afresh (Air). C sends no terrain at key 1, so the
+// import keeps the row as shown rather than redraw its own terrain text
+// (js/wintty.js tty_status_restore_data()).
+test('a reload leaves a status row with a terrain unlike its own as shown', async () => {
+    const { checkSession } = await import('./livesnap-roundtrip.mjs');
+    const result = await checkSession(
+        new URL('../recordings/synthetic/coverage-directed-commands-g17-01354.session.json', import.meta.url).pathname, '226',
+        { keys: 5, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
+    assert.deepEqual(result, { checked: 1, failed: 0 });
+});
