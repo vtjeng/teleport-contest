@@ -454,19 +454,23 @@ export function tty_status_restore_data(rows, state = game) {
     // keeps the text the row shows where it lies (tty_status[BEFORE]), so the
     // next status pass redraws it, and finalx[row][BEFORE] reaches the row's
     // shown end, so a shorter row then erases the rest.
+    // BL_TERRAIN's value, iflags.terrain_typ, is not in the record, and the
+    // import classifies the terrain afresh (js/livesnap_import.js), so a
+    // terrain text unlike the import's is not one this game's state gives. A
+    // row that differs from the terrain field on is left as the screen shows
+    // it, and the import's tty keeps its own idea of that row.
     tty.screen.forEach((cells, row) => {
         const screenRow = statusScreenRow(row, state);
         const overlay = state._screenOverlay;
         if (screenRow <= ROWNO || !overlay?.size) return;
-        let taken = false;
-        cells.forEach((_, c) => {
+        const columns = cells.map((_, c) => c).filter((c) => overlay.has(`${screenRow}:${c}`));
+        const terrain = tty.before.get('terrain');
+        if (!columns.length || (terrain?.y === row && columns.some((c) => c >= terrain.x - 1))) return;
+        for (const c of columns) {
             const cell = overlay.get(`${screenRow}:${c}`);
-            if (!cell) return;
             cells[c] = cell.ch === ' ' && !cell.attr ? null : { ch: cell.ch, color: cell.color, attr: cell.attr };
             dropStatusOverlay(state, screenRow, c);
-            taken = true;
-        });
-        if (!taken) return;
+        }
         const shown = cells.map((cell) => cell?.ch ?? ' ').join('');
         tty.finalx[row] = Math.max(tty.finalx[row], shown.trimEnd().length);
         for (const field of tty.before.values())
