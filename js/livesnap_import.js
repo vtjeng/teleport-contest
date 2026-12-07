@@ -1026,7 +1026,7 @@ function repeatNode(e) {
 // Two texts can wrap alike when the row holds no other space, so a split
 // within the row is tried first, from its right end, and only then the
 // first space past it that updateToplLines() falls back to. Null when no
-// wrapping gives `text`, which the callers then keep as it is.
+// wrapping gives `text`; the callers then turn every newline back.
 export function unsplitToplLines(text, cols) {
     if (text.length < cols) return text;
     const splits = [...text.matchAll(/\n/g)].map((m) => m.index).filter((s) => s > 0)
@@ -1066,7 +1066,7 @@ function restoreHistoryState(state, h) {
     // A wrapped line's newlines replaced spaces (js/livesnap.js
     // HistoryState()); the port keeps the text unwrapped.
     const cols = state.nhDisplay?.cols ?? 80;
-    const unwrap = (m) => (m.move == null ? m.text : unsplitToplLines(m.text, cols) ?? m.text);
+    const unwrap = (m) => (m.move == null ? m.text : unsplitToplLines(m.text, cols) ?? m.text.replaceAll('\n', ' '));
     h.messages.forEach((m, n) => {
         const i = (base + n + (n > 0 ? gap : 0)) % rows;
         cw.data[i] = unwrap(m);
@@ -1091,7 +1091,7 @@ function restoreHistoryState(state, h) {
     // has no move and holds no wrap newlines, as in the ring above; it is put
     // back as topl.c left it, so ^P and the next export see it unsplit.
     if (pm && pm.move == null) setToplinesDirectly(pm.text, state);
-    else setToplinesViaUpdateTopl(pm ? unsplitToplLines(pm.text, cols) ?? pm.text : '', state, !pm ? state._ttyToplinesMove : num(pm.move));
+    else setToplinesViaUpdateTopl(pm ? unsplitToplLines(pm.text, cols) ?? pm.text.replaceAll('\n', ' ') : '', state, !pm ? state._ttyToplinesMove : num(pm.move));
     state._ttyPreviousMessage = h.repeatSuppressionMessage;
     state.iflags.last_msg = at(X.MESSAGE_KIND, h.lastMessageKind);
     state.gl.last_hider = idNumber(h.lastHidingMonster);
