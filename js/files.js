@@ -802,9 +802,8 @@ async function wizkit_addinv(obj, state) {
 
 // C ref: files.c proc_wizkit_line() (2558-2581). C's readobjnam() edits buf
 // in place: mungspaces() first, then cuts such as " named " write a NUL into
-// it. wish_history_add() therefore records the munged line up to the first
-// cut. readobjnam() here takes an immutable string, so the history gets the
-// whole munged line; only the m-prefixed wish menu shows the difference.
+// it, so wish_history_add() records the line as readobjnam() left it, which
+// readobjnam() hands back through env.buffer.
 export async function proc_wizkit_line(buf, state = game) {
     let line = buf;
     if (textBytes(line).length >= BUFSZ)
@@ -812,15 +811,16 @@ export async function proc_wizkit_line(buf, state = game) {
     const { readobjnam } = await import('./objnam_readobjnam.js');
     const { objectGenerationEnv } = await import('./object_generation.js');
     const { y_n } = await import('./cmd.js');
+    const buffer = {};
     const otmp = await readobjnam(
-        line, null, objectGenerationEnv({ state, askYesNo: y_n }),
+        line, null, objectGenerationEnv({ state, askYesNo: y_n, buffer }),
     );
 
     if (otmp) {
         const { hands_obj } = await import('./invent.js');
         if (otmp !== hands_obj) {
             const { wish_history_add } = await import('./zap.js');
-            wish_history_add(mungspaces(line), state);
+            wish_history_add(buffer.text(), state);
             await wizkit_addinv(otmp, state);
         }
     } else {
