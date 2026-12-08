@@ -1240,3 +1240,99 @@ test('a reload of our own record keeps the square a look command left', async ()
         { keys: 60, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
     assert.deepEqual(result, { checked: 1, failed: 0 });
 });
+
+// read.c do_genocide() leaves a polymorphed hero who genocided her own race,
+// kept in form by an amulet of unchanging, at u.uhp == -1, and botl.c bot()
+// then draws nothing. The exporting game's last status pass before that
+// stored the values the next one compares with; the reload, whose redraw
+// skipped its pass, kept gu.update_all and redrew the whole erased status
+// line at key 1 after boundary 61, where C draws nothing (js/livesnap_import.js
+// redraw()).
+test('a reload keeps a status line erased while u.uhp is -1', async () => {
+    const { checkSession } = await import('./livesnap-roundtrip.mjs');
+    const result = await checkSession(
+        new URL('../recordings/botl.c/self-genocide-polymorphed-status-stays-erased.session.json', import.meta.url).pathname, '61',
+        { keys: 5, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
+    assert.deepEqual(result, { checked: 1, failed: 0 });
+});
+
+// Leaving the tutorial returns the polymorphed hero to her own form without
+// botl.c status_initialize(), so BL_HD stays enabled and shows HD:2. The
+// reload assessed the fields for the hero's form and showed Xp:1/0 at key 14
+// after boundary 40, where C still shows HD:2. Our own record keeps the
+// fields' form and the kept HD value (js/livesnap.js statusForm()).
+test('a reload of our own record keeps the status fields of the form last assessed', async () => {
+    const { checkSession } = await import('./livesnap-roundtrip.mjs');
+    const result = await checkSession(
+        new URL('../recordings/botl.c/hd-after-tutorial-showexp-three-lines.session.json', import.meta.url).pathname, '40',
+        { keys: 20, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
+    assert.deepEqual(result, { checked: 1, failed: 0 });
+});
+
+// At boundary 75 a screen clear has emptied the status rows and the status
+// window's data while u.uhp is -1. The import's status pass fills both, and
+// the Die? prompt's pass at key 4, which sends every field after the
+// rehumanize's status_initialize(), printed only the fields whose text
+// differs from that data. The import erases the status rows the record shows
+// blank (js/display.js restoreScreenCells()) and takes the data from the
+// screen, or from our own record where they differ (js/livesnap.js
+// statusData()).
+test('a reload keeps the status window\'s data emptied by a screen clear', async () => {
+    const { checkSession } = await import('./livesnap-roundtrip.mjs');
+    const result = await checkSession(
+        new URL('../recordings/botl.c/erased-status-update-all-after-rehumanize.session.json', import.meta.url).pathname, '75',
+        { keys: 10, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
+    assert.deepEqual(result, { checked: 1, failed: 0 });
+});
+
+// The wished squeaky board replaces the pit the hero is in, and trap.c
+// maketrap()'s reset_utrap() asks for no vision recalculation, so his view
+// stays the pit's 3-by-3 square. The reload calculated a full view, and the
+// teleport at key 4 after boundary 163 left a square it no longer sees drawn
+// as remembered where C, whose old view never held it, drew it lit. Our own
+// record keeps the view (js/livesnap.js heroView()).
+test('a reload of our own record keeps a pit\'s view after the pit is replaced', async () => {
+    const { checkSession } = await import('./livesnap-roundtrip.mjs');
+    const result = await checkSession(
+        new URL('../recordings/trap.c/sokoban-final-trap-replacement.session.json', import.meta.url).pathname, '163',
+        { keys: 5, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
+    assert.deepEqual(result, { checked: 1, failed: 0 });
+});
+
+// The #wizloadlua Rog-strt lays its map under the hero's view without a
+// vision recalculation. The reload calculated a view of the new map, and
+// at key 3 after boundary 28 did not draw the giant spider C draws as the
+// recalculation brings it into sight.
+test('a reload of our own record keeps the view a #wizloadlua left', async () => {
+    const { checkSession } = await import('./livesnap-roundtrip.mjs');
+    const result = await checkSession(
+        new URL('../recordings/mklev.c/wizloadlua-rogstrt-web-spider.session.json', import.meta.url).pathname, '28',
+        { keys: 3, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
+    assert.deepEqual(result, { checked: 1, failed: 0 });
+});
+
+// rect.c's free rectangles outlive the level that made them, and a
+// #wizloadlua room placed at random picks among them (rnd_rect()). At
+// boundary 0 the first level's leftovers are there; the reload, with none,
+// failed to place minetn-7's first random room at key 21 and drew other
+// numbers. Our own record keeps them (js/livesnap.js freeRects()).
+test('a reload of our own record keeps the free rectangles a level left', async () => {
+    const { checkSession } = await import('./livesnap-roundtrip.mjs');
+    const result = await checkSession(
+        new URL('../recordings/sp_lev.c/wizloadlua-random-corridors-smeq.session.json', import.meta.url).pathname, '0',
+        { keys: 25, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
+    assert.deepEqual(result, { checked: 1, failed: 0 });
+});
+
+// The #wizloadlua soko4-1 leaves sp_lev.c gc.coder with its premapped,
+// solidify and noflip flags, and the #wizloaddes minefill after boundary 24
+// reuses it. The reload, with no coder, made a fresh one and drew the
+// level's flip at key 24. Our own record keeps the coder
+// (js/livesnap.js desCoder()).
+test('a reload of our own record keeps the level coder a #wizloadlua left', async () => {
+    const { checkSession } = await import('./livesnap-roundtrip.mjs');
+    const result = await checkSession(
+        new URL('../recordings/nhlua.c/wizloadlua-leftover-coder.session.json', import.meta.url).pathname, '24',
+        { keys: 30, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
+    assert.deepEqual(result, { checked: 1, failed: 0 });
+});
