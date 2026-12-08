@@ -2787,7 +2787,7 @@ function mongenOrder(w) {
 export const EMPTY_SHOPS = 'io.github.vtjeng.teleport.empty-shops.v1';
 function emptyShops(w) {
     const rooms = (w.state.shk_empty_shops ?? []).filter(Boolean);
-    return rooms.length ? { [EMPTY_SHOPS]: rooms } : {};
+    return rooms.length ? { [EMPTY_SHOPS]: { rooms } } : {};
 }
 
 // A presentation extension of this port's own: the status line's coin
@@ -2838,7 +2838,7 @@ function statusForm(state) {
 export const STATUS_DATA = 'io.github.vtjeng.teleport.status-data.v1';
 function statusData(state) {
     const { data, shown } = tty_status_rows(state);
-    return data.some((row, i) => row.join('') !== shown[i].join('')) ? { [STATUS_DATA]: data } : {};
+    return data.some((row, i) => row.join('') !== shown[i].join('')) ? { [STATUS_DATA]: { rows: data } } : {};
 }
 
 // A presentation extension of this port's own: the current level's rows of
@@ -2875,7 +2875,7 @@ function heroView(state) {
         const [lo, hi] = [state._viz_rmin[y], state._viz_rmax[y]];
         if (cells || lo <= hi) rows.push([y, lo, hi, cells]);
     });
-    return { [HERO_VIEW]: rows };
+    return { [HERO_VIEW]: { rows } };
 }
 
 // A presentation extension of this port's own: region.c's region-tmstamp
@@ -2906,7 +2906,7 @@ export const JINGLE_BYTES = 'io.github.vtjeng.teleport.jingle-bytes.v1';
 function jingleBytes(state) {
     const j = state.context.jingle;
     const end = j.indexOf(0);
-    return end >= 0 && j.slice(end).some(Boolean) ? { [JINGLE_BYTES]: [...j] } : {};
+    return end >= 0 && j.slice(end).some(Boolean) ? { [JINGLE_BYTES]: { bytes: [...j] } } : {};
 }
 
 // A presentation extension of this port's own: sp_lev.c's gl.lregions
@@ -2919,7 +2919,7 @@ function jingleBytes(state) {
 // some are left, and the import puts them back (js/livesnap_import.js).
 export const LEVEL_REGIONS = 'io.github.vtjeng.teleport.level-regions.v1';
 function levelRegions(state) {
-    return state.lregions?.length ? { [LEVEL_REGIONS]: structuredClone(state.lregions) } : {};
+    return state.lregions?.length ? { [LEVEL_REGIONS]: { regions: structuredClone(state.lregions) } } : {};
 }
 
 // A presentation extension of this port's own: rect.c's free rectangles
@@ -2933,7 +2933,7 @@ function levelRegions(state) {
 export const FREE_RECTS = 'io.github.vtjeng.teleport.free-rects.v1';
 function freeRects(state) {
     return state.rect_cnt > 0
-        ? { [FREE_RECTS]: state.nhrect.slice(0, state.rect_cnt).map((r) => [r.lx, r.ly, r.hx, r.hy]) } : {};
+        ? { [FREE_RECTS]: { rects: state.nhrect.slice(0, state.rect_cnt).map((r) => [r.lx, r.ly, r.hx, r.hy]) } } : {};
 }
 
 // A presentation extension of this port's own: sp_lev.c gc.coder and the
@@ -2968,7 +2968,7 @@ function desCoder(state) {
 export const CLICK_POSITION = 'io.github.vtjeng.teleport.click-position.v1';
 function clickPosition(state) {
     const cc = state.clicklook_cc;
-    return cc && isok(cc.x, cc.y) ? { [CLICK_POSITION]: [cc.x, cc.y] } : {};
+    return cc && isok(cc.x, cc.y) ? { [CLICK_POSITION]: { x: cc.x, y: cc.y } } : {};
 }
 
 // ai.mazesofmenace.phase2.modules.v1 (FIELDS 4.1.1): the enabled extension

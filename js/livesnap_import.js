@@ -1655,14 +1655,14 @@ export async function import_livesnap(record, state) {
     // before the redraw draws the status line with it.
     state.iflags.invis_goldsym = Boolean(parts.presentation?.extensions?.[X.STATUS_GOLD]?.invisible);
     // Our own records' shk.c empty_shops[] (js/livesnap.js emptyShops()).
-    parts.presentation?.extensions?.[X.EMPTY_SHOPS]?.forEach((room, i) => { state.shk_empty_shops[i] = room; });
+    parts.presentation?.extensions?.[X.EMPTY_SHOPS]?.rooms.forEach((room, i) => { state.shk_empty_shops[i] = room; });
     restoreCommandContextState(r, global.commandContext);
     // Our own records' bytes after the jingle's NUL (js/livesnap.js jingleBytes()).
-    state.context.jingle = parts.presentation?.extensions?.[X.JINGLE_BYTES] ?? state.context.jingle;
+    state.context.jingle = parts.presentation?.extensions?.[X.JINGLE_BYTES]?.bytes ?? state.context.jingle;
     // Our own records' leftover level regions (js/livesnap.js levelRegions()).
-    state.lregions = structuredClone(parts.presentation?.extensions?.[X.LEVEL_REGIONS] ?? []);
+    state.lregions = structuredClone(parts.presentation?.extensions?.[X.LEVEL_REGIONS]?.regions ?? []);
     // Our own records' free rectangles (js/livesnap.js freeRects()).
-    const rects = parts.presentation?.extensions?.[X.FREE_RECTS];
+    const rects = parts.presentation?.extensions?.[X.FREE_RECTS]?.rects;
     if (rects) {
         init_rect();
         state.rect_cnt = rects.length;
@@ -1673,7 +1673,7 @@ export async function import_livesnap(record, state) {
     if (coder) restore_des_coder(state, coder);
     // Our own records' cmd.c gc.clicklook_cc (js/livesnap.js clickPosition()).
     const click = parts.presentation?.extensions?.[X.CLICK_POSITION];
-    if (click) state.clicklook_cc = { x: click[0], y: click[1] };
+    if (click) state.clicklook_cc = { x: click.x, y: click.y };
     restoreHistoryState(state, global.history);
     // questpgr.c's static Lua state: once made, the pager draws nothing.
     if (global.scriptState.data.questTextLoaded) state.questlua = ['law', 'neutral', 'chaos'];
@@ -1970,7 +1970,7 @@ async function redraw(state, p, glyphs) {
     state.u.bc_felt = felt;
     // The exporting game's view (js/livesnap.js heroView()), which the
     // recalculations above made afresh.
-    const view = p?.extensions?.[X.HERO_VIEW];
+    const view = p?.extensions?.[X.HERO_VIEW]?.rows;
     if (view) {
         state.viz_array.forEach((row, y) => { row.fill(0); state._viz_rmin[y] = COLNO; state._viz_rmax[y] = 0; });
         for (const [y, lo, hi, cells] of view) {
@@ -2092,7 +2092,7 @@ async function redraw(state, p, glyphs) {
     }
     if (screen) restoreScreenCells(screen.rows, state);
     // The status window's data (js/livesnap.js statusData()).
-    if (screen) tty_status_restore_data(p.extensions[X.STATUS_DATA], state);
+    if (screen) tty_status_restore_data(p.extensions[X.STATUS_DATA]?.rows, state);
     // The recorder's sticky raw mode, and its cursor (ttyScreen()).
     if (screen?.rawCursor) Object.assign(state.nhDisplay.nomuxRaw, { active: true, row: screen.rawCursor[0], col: screen.rawCursor[1] });
 }
