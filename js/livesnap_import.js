@@ -124,9 +124,6 @@ import { GameMap } from './game.js';
 import { STATUS_FIELDS } from './status_field_data.js';
 import { messageWindow } from './tty_message.js';
 import { setToplinesDirectly, setToplinesViaUpdateTopl } from './topl.js';
-import { init_rect } from './rect.js';
-import { restore_des_coder } from './sp_lev.js';
-import { tty_status_restore_data } from './wintty.js';
 import { dungeon_at } from './dungeon_table.js';
 import { lcase, utf8Text } from './hacklib.js';
 import { init_mapseen, lastseentyp_grid, ledger_to_dlev, ledger_to_dnum, level_info } from './dungeon.js';
@@ -150,7 +147,7 @@ import { assign_graphics, load_symset } from './symbols.js';
 import { add_menu_coloring_parsed, match_str2attr, match_str2clr } from './coloratt.js';
 import { parse_status_hl1 } from './options.js';
 import { NO_COLOR } from './terminal.js';
-import { ALTAR, BL_EXP, BL_HD, BL_XP, COLNO, Is_rogue_level, PRIMARYSET, ROGUESET, W_QUIVER, W_SWAPWEP } from './const.js';
+import { ALTAR, Is_rogue_level, PRIMARYSET, ROGUESET, W_QUIVER, W_SWAPWEP } from './const.js';
 import { WORN_SLOTS } from './worn.js';
 import {
     FOUNTAIN, GRAVE, LFILE_EXISTS, LS_MONSTER, LS_OBJECT, NON_PM, OBJ_BURIED, OBJ_CONTAINED,
@@ -1661,16 +1658,6 @@ export async function import_livesnap(record, state) {
     state.context.jingle = parts.presentation?.extensions?.[X.JINGLE_BYTES] ?? state.context.jingle;
     // Our own records' leftover level regions (js/livesnap.js levelRegions()).
     state.lregions = structuredClone(parts.presentation?.extensions?.[X.LEVEL_REGIONS] ?? []);
-    // Our own records' free rectangles (js/livesnap.js freeRects()).
-    const rects = parts.presentation?.extensions?.[X.FREE_RECTS];
-    if (rects) {
-        init_rect();
-        state.rect_cnt = rects.length;
-        rects.forEach(([lx, ly, hx, hy], i) => Object.assign(state.nhrect[i], { lx, ly, hx, hy }));
-    }
-    // Our own records' leftover level coder (js/livesnap.js desCoder()).
-    const coder = parts.presentation?.extensions?.[X.DES_CODER];
-    if (coder) restore_des_coder(state, coder);
     // Our own records' cmd.c gc.clicklook_cc (js/livesnap.js clickPosition()).
     const click = parts.presentation?.extensions?.[X.CLICK_POSITION];
     if (click) state.clicklook_cc = { x: click[0], y: click[1] };
@@ -1968,16 +1955,6 @@ async function redraw(state, p, glyphs) {
     // u.bc_felt's bit for a ball or chain there; the exporting game ran no
     // such redraw.
     state.u.bc_felt = felt;
-    // The exporting game's view (js/livesnap.js heroView()), which the
-    // recalculations above made afresh.
-    const view = p?.extensions?.[X.HERO_VIEW];
-    if (view) {
-        state.viz_array.forEach((row, y) => { row.fill(0); state._viz_rmin[y] = COLNO; state._viz_rmax[y] = 0; });
-        for (const [y, lo, hi, cells] of view) {
-            [...cells].forEach((c, x) => { state.viz_array[y][x] = Number(c); });
-            [state._viz_rmin[y], state._viz_rmax[y]] = [lo, hi];
-        }
-    }
     state.level.locations.forEach((col, x) => col.forEach((loc, y) => { loc.remembered_glyph = glyphs[x][y]; }));
     // FIELDS 14, "Drawn glyphs": a null list (the default) is a writer that
     // did not record the drawn map, so what docrt() drew stands.
@@ -2006,26 +1983,8 @@ async function redraw(state, p, glyphs) {
     // record holds (docs/testing.md, "Deliberate gaps"). Drawing the map
     // last instead, as a single flush_screen() does, matched 170 fewer of
     // the 3,859 statuslines:3 reloads in the 12-01 reload sweep.
-    // botl.c bot() draws nothing while u.uhp is -1, as read.c do_genocide()
-    // leaves a polymorphed hero who genocided her own race, but the
-    // exporting game's last status pass before then stored the values its
-    // next one compares with, sending only those that changed
-    // (evaluate_and_notify_windowport()), and cleared gu.update_all. The
-    // import's pass stands in for that one; the record's screen (below)
-    // shows whatever that game left drawn or erased since.
-    // The fields enabled for the form the exporting game last assessed, and
-    // the HD value its tty kept (js/livesnap.js statusForm()), as
-    // botl.c status_initialize() enables them for that form.
-    const form = p?.extensions?.[X.STATUS_FORM];
-    if (form) {
-        const enabled = state.gb.status_hilite_enabled;
-        enabled[BL_HD] = form.polymorphed;
-        enabled[BL_XP] = !form.polymorphed;
-        enabled[BL_EXP] = state.flags.showexp && !form.polymorphed;
-        if (form.hd !== null) state._statusHDShown = form.hd;
-    }
     state.disp.botlx = true;
-    await bot(true);
+    await bot();
     const display = state.nhDisplay;
     // FIELDS 14: "readers join the elements with \n".
     const shown = p?.messageWindow?.currentMessages?.join('\n');
@@ -2091,8 +2050,6 @@ async function redraw(state, p, glyphs) {
         Object.assign(state.wintty, { clipping: true, clipx, clipy, clipxmax, clipymax });
     }
     if (screen) restoreScreenCells(screen.rows, state);
-    // The status window's data (js/livesnap.js statusData()).
-    if (screen) tty_status_restore_data(p.extensions[X.STATUS_DATA], state);
     // The recorder's sticky raw mode, and its cursor (ttyScreen()).
     if (screen?.rawCursor) Object.assign(state.nhDisplay.nomuxRaw, { active: true, row: screen.rawCursor[0], col: screen.rawCursor[1] });
 }

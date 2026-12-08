@@ -92,7 +92,6 @@ import { updateToplLines } from './topl.js';
 import { _currentStatusGoldSymbol, status_hilite_linestr_done, status_hilite_linestr_gather } from './display.js';
 import { isaac64_init } from './isaac64.js';
 import { messageWindow } from './tty_message.js';
-import { tty_status_rows } from './wintty.js';
 import { game } from './gstate.js';
 import { transparencyRowsUnlikeReset } from './vision.js';
 import { isok } from './cmd_isok.js';
@@ -104,7 +103,7 @@ import { clr2colorname, match_str2clr } from './coloratt.js';
 import { changed_key_binds, key2txt } from './cmd.js';
 import { AUTOCOMP_ADJ, AUTOCOMPLETE, extcmdlist } from './extcmdlist_data.js';
 import {
-    ALTAR, BL_HD, BL_TIME, DBWALL, DOOR, DRAWBRIDGE_DOWN, DRAWBRIDGE_UP, FOUNTAIN, G_EXTINCT, G_GENOD,
+    ALTAR, BL_TIME, DBWALL, DOOR, DRAWBRIDGE_DOWN, DRAWBRIDGE_UP, FOUNTAIN, G_EXTINCT, G_GENOD,
     GRAVE, I_SPECIAL, ICE, IRONBARS, LADDER, LS_OBJECT, MGIVENNAME, MV_KNOWS_EGG,
     NHCORE_ENTER_TUTORIAL, NON_PM, OBJ_BURIED, OBJ_CONTAINED, OBJ_DELETED, OBJ_FLOOR, OBJ_INVENT, OBJ_MIGRATING,
     OBJ_MINVENT, OBJ_ONBILL, ORACLEFILE, ROOMOFFSET, SDOOR, SHOPBASE, SINK, STONE,
@@ -2572,8 +2571,7 @@ function PresentationDocument(w) {
         // when the `time` option shows one other than svm.moves.
         statusTimeShown: state.flags.time && state._statusTimeShown != null
             && Number(state._statusTimeShown) !== state.moves ? int64(state._statusTimeShown) : null,
-        extensions: { ...wizardOptions(w), ...statusHighlights(state), ...sharedTimerIds(w), ...mongenOrder(w), ...emptyShops(w), ...statusGold(state), ...statusForm(state), ...statusData(state),
-            ...visionIndex(state), ...heroView(state), ...regionStamps(state), ...jingleBytes(state), ...levelRegions(state), ...freeRects(state), ...desCoder(state), ...clickPosition(state),
+        extensions: { ...wizardOptions(w), ...statusHighlights(state), ...sharedTimerIds(w), ...mongenOrder(w), ...emptyShops(w), ...statusGold(state), ...visionIndex(state), ...regionStamps(state), ...jingleBytes(state), ...levelRegions(state), ...clickPosition(state),
             ...display?.grid ? { [TTY_SCREEN]: ttyScreen(display, state) } : {} },
     };
 }
@@ -2807,40 +2805,6 @@ function statusGold(state) {
         ? { [STATUS_GOLD]: { invisible: Boolean(state.iflags.invis_goldsym), shown } } : {};
 }
 
-// A presentation extension of this port's own: the status fields botl.c
-// status_initialize() last enabled for the hero's form, and the HD value the
-// tty keeps. status_initialize() enables BL_HD, and disables BL_XP and
-// BL_EXP, by Upolyd as it is when it runs, and leaving the tutorial returns
-// the hero to his own form without running it, so the fields stay as they
-// were. botl.c sends BL_HD only while Upolyd, so a field left enabled keeps
-// showing the last form's level (game._statusHDShown, wintty.c's
-// status_vals[BL_HD]; js/display.js _deliverStatusHD()). A restore assesses
-// the fields for the current form and sends BL_HD only while Upolyd, so this
-// is written only when either differs: `polymorphed` is whether BL_HD is
-// enabled, and `hd` the kept value or null.
-export const STATUS_FORM = 'io.github.vtjeng.teleport.status-form.v1';
-function statusForm(state) {
-    const u = state.u;
-    const upolyd = u.umonnum !== u.umonster;
-    const polymorphed = Boolean(state.gb.status_hilite_enabled?.[BL_HD]);
-    const hd = state._statusHDShown ?? null;
-    const stale = hd !== null && hd !== (upolyd ? state.mons[u.umonnum].mlevel : null);
-    return polymorphed !== upolyd || stale ? { [STATUS_FORM]: { polymorphed, hd } } : {};
-}
-
-// A presentation extension of this port's own: the status window's
-// cw->data, the characters wintty.c last wrote to each status row, which
-// render_status() compares with a field's new text to decide what to print.
-// A screen clear empties it with the terminal, but docorner() and cl_end()
-// erase only the terminal (js/wintty.js). The import takes the data from
-// the screen it shows, so this is written only while some row differs from
-// it, as an array of rows of one-cell strings.
-export const STATUS_DATA = 'io.github.vtjeng.teleport.status-data.v1';
-function statusData(state) {
-    const { data, shown } = tty_status_rows(state);
-    return data.some((row, i) => row.join('') !== shown[i].join('')) ? { [STATUS_DATA]: data } : {};
-}
-
 // A presentation extension of this port's own: the current level's rows of
 // vision.c's transparency index (viz_clear, left_ptrs and right_ptrs) that
 // differ from what vision_reset() rebuilds from the map, keyed by row
@@ -2854,28 +2818,6 @@ export const VISION_INDEX = 'io.github.vtjeng.teleport.vision-index.v1';
 function visionIndex(state) {
     const rows = state.level ? transparencyRowsUnlikeReset(state) : {};
     return Object.keys(rows).length ? { [VISION_INDEX]: rows } : {};
-}
-
-// A presentation extension of this port's own: the hero's view, vision.c's
-// viz_array[][] with each row's bounds viz_rmin[] and viz_rmax[], as the
-// last vision_recalc() left them. The next recalculation newsym()s each
-// square whose sight changed from this view, and C does not always
-// recalculate when what decides the view changes: trap.c maketrap()
-// replacing the pit the hero is in (reset_utrap()) leaves the pit's 3-by-3
-// view, and a #wizloadlua program changes the map under it. FIELDS has no
-// view, and a restore calculates it afresh. Written whenever the hero is
-// on a level, as [y, rmin, rmax, cells] for each row with a bound or a
-// cell set, `cells` the row's values as digits, trailing zeros left out.
-export const HERO_VIEW = 'io.github.vtjeng.teleport.hero-view.v1';
-function heroView(state) {
-    if (!state.level || !state.viz_array) return {};
-    const rows = [];
-    state.viz_array.forEach((row, y) => {
-        const cells = row.join('').replace(/0+$/u, '');
-        const [lo, hi] = [state._viz_rmin[y], state._viz_rmax[y]];
-        if (cells || lo <= hi) rows.push([y, lo, hi, cells]);
-    });
-    return { [HERO_VIEW]: rows };
 }
 
 // A presentation extension of this port's own: region.c's region-tmstamp
@@ -2920,42 +2862,6 @@ function jingleBytes(state) {
 export const LEVEL_REGIONS = 'io.github.vtjeng.teleport.level-regions.v1';
 function levelRegions(state) {
     return state.lregions?.length ? { [LEVEL_REGIONS]: structuredClone(state.lregions) } : {};
-}
-
-// A presentation extension of this port's own: rect.c's free rectangles
-// (state.nhrect, the first state.rect_cnt), [lx, ly, hx, hy] each. Making
-// a level leaves the ones its rooms did not take, and a #wizloadlua room
-// that sp_lev.c create_room() places at random picks among them
-// (rnd_rect()), since nothing calls init_rect() first. FIELDS has no field
-// for them, and a restore starts with none (js/gstate.js); written only
-// while some are left, and the import puts them back
-// (js/livesnap_import.js).
-export const FREE_RECTS = 'io.github.vtjeng.teleport.free-rects.v1';
-function freeRects(state) {
-    return state.rect_cnt > 0
-        ? { [FREE_RECTS]: state.nhrect.slice(0, state.rect_cnt).map((r) => [r.lx, r.ly, r.hx, r.hy]) } : {};
-}
-
-// A presentation extension of this port's own: sp_lev.c gc.coder and the
-// file statics beside it (js/sp_lev.js sp_lev_frame()), which a #wizloadlua
-// program (nhlua.c load_lua()) creates on its first des.* call and leaves.
-// The next special level loaded reuses them (create_des_coder() does not
-// initialize a coder it finds), so the program's flags apply to it: a
-// premapped, solidified or unflipped level. FIELDS has no field for them,
-// and a restore starts with none; written only while the coder exists:
-// `coder` its scalar fields and failed_room[], `frame` the frame's, and
-// `map` the squares SpLev_Map marks. A program ends outside its rooms, so
-// croom and tmproomlist[] are empty and are not written.
-export const DES_CODER = 'io.github.vtjeng.teleport.des-coder.v1';
-const CODER_FIELDS = ['premapped', 'solidify', 'check_inaccessibles', 'allow_flips', 'lvl_is_joined', 'n_subroom', 'room_stack', 'failed_room'];
-const FRAME_FIELDS = ['xstart', 'ystart', 'xsize', 'ysize', 'splev_init_present', 'icedpools'];
-function desCoder(state) {
-    const coder = state.gc?.coder;
-    if (!coder) return {};
-    const frame = state.sp_lev_frame;
-    const map = frame.splevMap.flatMap((column, x) => [...column.keys()].filter((y) => column[y]).map((y) => [x, y]));
-    return { [DES_CODER]: { coder: Object.fromEntries(CODER_FIELDS.map((k) => [k, coder[k]])),
-        frame: Object.fromEntries(FRAME_FIELDS.map((k) => [k, frame[k]])), map } };
 }
 
 // A presentation extension of this port's own: cmd.c gc.clicklook_cc

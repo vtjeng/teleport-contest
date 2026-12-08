@@ -7799,21 +7799,7 @@ export function recordRawShadowCells(cells, state = game) {
 // the one this game's state rebuilds is one tty left there, as an overlay
 // cell is, and stays until wintty.c writes or erases it. Row 0 is left to
 // the message window the import restores.
-// A status row the exporting game shows blank from some column on is one
-// wintty.c erased there (cl_end()), with cw->data and tty_status[] kept, as
-// after a screen clear that no status pass has drawn over (botl.c bot()
-// draws nothing while u.uhp is -1); the status window's record of the
-// terminal is erased there too, so the next pass draws only what it would
-// draw over the erased row.
 export function restoreScreenCells(rows, state = game) {
-    rows.forEach((runs, row) => {
-        let column = 0, end = 0;
-        for (const [cells, , attr] of runs) for (const ch of cells) {
-            column++;
-            if (ch !== ' ' || attr) end = column;
-        }
-        tty_status_cl_end_screen_row(row, end, state);
-    });
     _buildScreenOutput(false);
     const grid = state.nhDisplay.grid;
     rows.forEach((runs, row) => {
@@ -8324,19 +8310,18 @@ export async function cls() {
 // render HP:0 (clamped) before done() sets u.uhp = 0, and screens captured
 // during the "You die..." --More-- sequence would show HP:0 instead of the
 // pre-damage value that C's incremental terminal leaves on screen.
-export async function bot(drawAtUhpMinusOne = false) {
-    bot_now(drawAtUhpMinusOne);
+export async function bot() {
+    bot_now();
 }
 
 // bot()'s whole body. It never waits, so a synchronous caller standing where
 // C calls bot() -- queued_flush_screen_status() below -- runs it in place.
-// A Livesnap import passes drawAtUhpMinusOne (js/livesnap_import.js redraw()).
-export function bot_now(drawAtUhpMinusOne = false) {
+export function bot_now() {
     if (game.gb?.bot_disabled === true)
         return;
     // C botl.c bot() line 259: skip the status update when u.uhp == -1 but
     // still clear the display flags (line 270).
-    if (game.u?.uhp === -1 && !drawAtUhpMinusOne) {
+    if (game.u?.uhp === -1) {
         if (game.disp) {
             game.disp.botl = false;
             game.disp.botlx = false;

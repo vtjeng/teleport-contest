@@ -434,22 +434,6 @@ export function tty_status_state(state = game) {
     return state._ttyStatus;
 }
 
-// Each status row's cw->data, and the row the terminal shows, as strings
-// of one cell each. A Livesnap record carries the data where they differ
-// (js/livesnap.js statusData()).
-export function tty_status_rows(state = game) {
-    const tty = tty_status_state(state);
-    return { data: tty.data.map((row) => [...row]), shown: tty.screen.map((row) => row.map((cell) => cell?.ch ?? ' ')) };
-}
-
-// A Livesnap import's status data: the record's rows, or else the rows the
-// terminal shows, which is what the exporting game held.
-export function tty_status_restore_data(rows, state = game) {
-    const tty = tty_status_state(state);
-    const source = rows ?? tty_status_rows(state).shown;
-    tty.data.forEach((row, i) => source[i].forEach((ch, c) => { row[c] = ch; }));
-}
-
 // The terminal row status row `row` is drawn on.
 function statusScreenRow(row, state) {
     return state.nhDisplay.rows - statusRows(state) + row;
