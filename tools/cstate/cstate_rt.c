@@ -1235,6 +1235,23 @@ static struct cs_section cs_level_sections[] = {
 };
 static FILE *cs_file;
 static int cs_started;
+/* Open NETHACK_CSTATE on first use, writing the header line: at the first
+ * input boundary, or earlier at a savelev() (dorecover() writes the
+ * restored game's other levels before the first boundary). */
+static void
+cs_open(void)
+{
+    const char *path = getenv("NETHACK_CSTATE");
+
+    if (cs_started || !path || !*path)
+        return;
+    cs_started = 1;
+    cs_file = fopen(path, "a");
+    if (cs_file) {
+        fprintf(cs_file, "{\"cstate\":1,\"pid\":%d}\n", (int) getpid());
+        fflush(cs_file);
+    }
+}
 extern int cstate_nomux_seq(void);
 void cstate_savelev(NHFILE *, xint8);
 void
@@ -1247,6 +1264,7 @@ cstate_savelev(NHFILE *nhfp, xint8 lev)
        destinations made absolute from the hero's level, not their own
        (restore.c:1206); those writes are not a departure, and their lines
        carry "restoring":1. */
+    cs_open();
     if (!cs_file || !((nhfp->mode & WRITING) && (nhfp->mode & FREEING)))
         return;
     cs_collect();
@@ -1289,14 +1307,7 @@ cstate_input_boundary(int seq)
 
     if (!path || !*path)
         return;
-    if (!cs_started) {
-        cs_started = 1;
-        cs_file = fopen(path, "a");
-        if (cs_file) {
-            fprintf(cs_file, "{\"cstate\":1,\"pid\":%d}\n", (int) getpid());
-            fflush(cs_file);
-        }
-    }
+    cs_open();
     if (!cs_file || !cs_pending || !iflags.in_parse)
         return;
     cs_pending = 0;

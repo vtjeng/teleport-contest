@@ -119,11 +119,14 @@ function discoOrder(c, js, diffs) {
 // js/save.js save_level_relative_times() keeps a departed level's
 // stasis_until and its pets' edog droptime and hungrytime relative to the
 // move the hero left (as C's level file holds them); the oracle dumps them
-// absolute at savelev() entry, so they are made relative here.
-function relativeTimes(sections, omoves) {
+// absolute at savelev() entry, so they are made relative here. save.c
+// savemon() makes pet times relative to svm.moves (`now`), and
+// save_adjust_levelflags() the level flags to the level's stamp; the two
+// differ when a save or restore rewrites a level the hero left earlier.
+function relativeTimes(sections, omoves, now = omoves) {
     const edog = (m) => {
         const e = m?.mextra?.edog;
-        if (e) { e.droptime -= omoves; e.hungrytime -= omoves; }
+        if (e) { e.droptime -= now; e.hungrytime -= now; }
     };
     if (sections.level?.flags) sections.level.flags.stasis_until -= omoves;
     // save.c savemonchn() calls forget_temple_entry() for each priest after
@@ -187,8 +190,8 @@ async function replay(file) {
     // uses: times relative to the level's stamp, no fruit chain (global),
     // and no dead monsters (savelev_core() purges them with dmonsfree()
     // after the oracle's dump point).
-    const normaliseLeft = (sections, omoves) => {
-        relativeTimes(sections, omoves);
+    const normaliseLeft = (sections, omoves, now = omoves) => {
+        relativeTimes(sections, omoves, now);
         if (sections.extras) delete sections.extras.fruits;
         if (sections.monsters) sections.monsters = sections.monsters.filter((m) => m._.mhp > 0);
     };
@@ -242,7 +245,7 @@ async function replay(file) {
                             // holds from now on.
                             if (left.restoring) {
                                 if (left.savelev === here) continue;
-                                normaliseLeft(left.sections, left.sections.stamp?.omoves ?? 0);
+                                normaliseLeft(left.sections, left.sections.stamp.omoves, left.sections.stamp.regionMoves);
                                 kept.set(left.savelev, { sections: left.sections, segment: -1 });
                                 continue;
                             }
@@ -298,7 +301,7 @@ async function replay(file) {
             // level file holds from now on.
             for (const left of dump.savelevs) {
                 if (!kept.has(left.savelev) || left.restoring) continue;
-                normaliseLeft(left.sections, left.sections.stamp?.omoves ?? 0);
+                normaliseLeft(left.sections, left.sections.stamp.omoves, left.sections.stamp.regionMoves);
                 kept.set(left.savelev, { sections: left.sections, segment: si });
             }
             if (session.segmentError) info.errors.push(`${si}: ${session.segmentError.message}`);
