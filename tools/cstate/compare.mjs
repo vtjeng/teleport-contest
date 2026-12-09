@@ -180,6 +180,15 @@ async function replay(file) {
     // ledger -> { sections, segment }: C's dump of each level the hero has
     // left, as compared at departure (normalised), for the recheck.
     const kept = new Map();
+    // C's dump of a level being written, in the forms the comparison
+    // uses: times relative to the level's stamp, no fruit chain (global),
+    // and no dead monsters (savelev_core() purges them with dmonsfree()
+    // after the oracle's dump point).
+    const normaliseLeft = (sections, omoves) => {
+        relativeTimes(sections, omoves);
+        if (sections.extras) delete sections.extras.fruits;
+        if (sections.monsters) sections.monsters = sections.monsters.filter((m) => m._.mhp > 0);
+    };
     const compareSaved = (prefix, sections, saved, diffs) => {
         const dv = jsSections(savedLevelState(game, saved));
         dv.stamp = savedLevelStamp(saved);
@@ -231,12 +240,7 @@ async function replay(file) {
                             if (left.savelev === here) continue;
                             const saved = game._savedLevels?.[left.savelev];
                             if (!saved) { diffs.push({ path: 'departed', at: `departed[${left.savelev}]`, kind: 'only-c', c: 'saved level', js: 'undefined' }); continue; }
-                            relativeTimes(left.sections, saved.omoves);
-                            // The fruit chain is global, not the level's.
-                            if (left.sections.extras) delete left.sections.extras.fruits;
-                            // savelev_core() purges dead monsters
-                            // (dmonsfree()) after the oracle's dump point.
-                            if (left.sections.monsters) left.sections.monsters = left.sections.monsters.filter((m) => m._.mhp > 0);
+                            normaliseLeft(left.sections, saved.omoves);
                             for (const sec of Object.keys(left.sections))
                                 if (!UNTALLIED.test(sec)) tallyC(`departed.${sec}`, left.sections[sec]);
                             compareSaved('departed', left.sections, saved, diffs);
@@ -273,6 +277,17 @@ async function replay(file) {
                 }
                 if (obs.phase === 'terminal' || k >= keys.length) break;
                 obs = await session.step(keys[k]);
+            }
+            // A save ends the segment: save.c dosave0() reads each other
+            // level back (getlev(): rest_regions() ages and drops regions,
+            // rest_rooms() clears residents, restshk() points bill_p at
+            // bill) and writes it again (savelev(), with u.uz zeroed), so
+            // those dumps, left after the last boundary, are what the
+            // level file holds from now on.
+            for (const left of dump.savelevs) {
+                if (!kept.has(left.savelev)) continue;
+                normaliseLeft(left.sections, left.sections.stamp?.omoves ?? 0);
+                kept.set(left.savelev, { sections: left.sections, segment: si });
             }
             if (session.segmentError) info.errors.push(`${si}: ${session.segmentError.message}`);
             info.unported.push(...[...(game.unported ?? [])]);
