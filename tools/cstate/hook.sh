@@ -59,6 +59,11 @@ fs.appendFileSync('rnd.c', '\nconst isaac64_ctx *cstate_rng(int);\n'
     + 'const isaac64_ctx *cstate_rng(int i) { return &rnglist[i].rng_state; }\n');
 edit('save.c', '    program_state.saving++; /* even if current mode is FREEING */\n',
     '    program_state.saving++; /* even if current mode is FREEING */ { extern void cstate_savelev(NHFILE *, xint8); cstate_savelev(nhfp, lev); }\n');
+// timeout.c's timer_is_local() and mon_is_local() (static), which decide
+// the timers and light sources savelev_core() saves with the level.
+fs.appendFileSync('timeout.c', '\n#ifndef SFCTOOL\nint cstate_timer_is_local(timer_element *);\nint cstate_mon_is_local(struct monst *);\n'
+    + 'int cstate_timer_is_local(timer_element *t) { return timer_is_local(t); }\n'
+    + 'int cstate_mon_is_local(struct monst *m) { return mon_is_local(m); }\n#endif\n');
 // nhlua.c's nhcore_call_available[] and questpgr.c's questlua (statics).
 fs.appendFileSync('nhlua.c', '\nint cstate_nhcore_available(int);\n'
     + 'int cstate_nhcore_available(int i) { return nhcore_call_available[i]; }\n');

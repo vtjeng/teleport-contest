@@ -55,7 +55,7 @@ function push(diffs, path, at, kind, c, js) {
 const REF = /^(mon|obj|trap):/;
 
 export function compareValue(c, js, path, diffs, ctx, at = path) {
-    if (/^(departed\.)?(monsters|objects)$/.test(path)) return compareEntities(c, js, path, diffs, ctx);
+    if (/^((departed|retained|restored)\.)?(monsters|objects)$/.test(path)) return compareEntities(c, js, path, diffs, ctx);
     if (js === undefined) {
         push(diffs, path, at, isDefault(c) ? 'js-undefined' : 'js-missing', c, js);
         return;

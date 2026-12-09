@@ -68,6 +68,14 @@ async function doChunk(n) {
         try { norm = JSON.parse(fs.readFileSync(normFile, 'utf8')); } catch { /* reported by its absence */ }
         fs.writeFileSync(result, JSON.stringify({ ...cmp, notReproduced, norm }));
     } finally {
+        // CSTATE_KEEP_DUMPS=<dir> keeps C's dumps there, to compare again
+        // without the oracle (compare.mjs <dir> ...).
+        if (process.env.CSTATE_KEEP_DUMPS) {
+            fs.mkdirSync(process.env.CSTATE_KEEP_DUMPS, { recursive: true });
+            for (const f of fs.readdirSync(dumps)) {
+                if (f.endsWith('.jsonl')) fs.copyFileSync(path.join(dumps, f), path.join(process.env.CSTATE_KEEP_DUMPS, f));
+            }
+        }
         fs.rmSync(dumps, { recursive: true, force: true });
     }
 }
@@ -124,6 +132,8 @@ const out = {
         files: files.length,
         sessions: merged.sessions.length,
         boundaries: merged.sessions.reduce((a, s) => a + s.compared, 0),
+        // compare.mjs: comparisons of a level the hero left earlier.
+        rechecked: merged.sessions.reduce((a, s) => a + (s.rechecked ?? 0), 0),
         outOfSync: merged.sessions.reduce((a, s) => a + s.outOfSync, 0),
         desyncedSessions: merged.sessions.filter((s) => s.desync).length,
         notReproduced: merged.notReproduced.length,

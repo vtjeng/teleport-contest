@@ -1158,8 +1158,60 @@ sec_level_objects(void)
     cs_arr_begin();
     cs_obj_chain(fobj, "fobj");
     cs_obj_chain(svl.level.buriedobjlist, "buriedobjlist");
+    /* save.c savelev_core() saves gb.billobjs with the level (547). */
+    cs_obj_chain(gb.billobjs, "billobjs");
     cs_minvents(fmon);
     cs_arr_end();
+}
+/* The timers savelev_core()'s save_timers(RANGE_LEVEL) writes with the
+ * level, in chain order (timeout.c maybe_write_timer()): those for which
+ * timeout.c timer_is_local() holds, through the accessor hook.sh appends
+ * there. The oracle's dump point precedes save_timers(), so the chain still
+ * holds the global timers too. */
+int cstate_timer_is_local(timer_element *);
+int cstate_mon_is_local(struct monst *);
+static void
+sec_level_timers(void)
+{
+    struct fe *t;
+
+    cs_arr_begin();
+    for (t = gt.timer_base; t; t = t->next)
+        if (cstate_timer_is_local(t))
+            cs_struct_fe(t);
+    cs_arr_end();
+}
+/* The light sources save_light_sources(RANGE_LEVEL) writes with the level
+ * (light.c maybe_write_ls()): an object's light when obj_is_local(), a
+ * monster's when mon_is_local(). discard_flashes() drops the camera
+ * flashes (no id) first. */
+static void
+sec_level_lights(void)
+{
+    struct ls_t *l;
+
+    cs_arr_begin();
+    for (l = gl.light_base; l; l = l->next) {
+        if (!l->id.a_monst)
+            continue;
+        if ((l->type == LS_OBJECT && obj_is_local(l->id.a_obj))
+            || (l->type == LS_MONSTER && cstate_mon_is_local(l->id.a_monst)))
+            cs_struct_ls_t(l);
+    }
+    cs_arr_end();
+}
+/* The level's two timestamps: the one savelev_core() writes after the
+ * map (save.c:562-565, svo.omoves when copying levels, else svm.moves),
+ * which getlev() reads back as svo.omoves, and region.c save_regions()'s
+ * own (svm.moves). */
+static void
+sec_level_stamp(void)
+{
+    cs_obj_begin();
+    cs_key("omoves");
+    cs_int((!u.uz.dlevel || program_state.restoring == REST_LEVELS) ? svo.omoves : svm.moves);
+    cs_key("regionMoves"); cs_int(svm.moves);
+    cs_obj_end();
 }
 static void
 sec_level_monsters(void)
@@ -1178,6 +1230,8 @@ static struct cs_section cs_level_sections[] = {
     { "loc.waslit", sec_loc_waslit, 0 }, { "loc.roomno", sec_loc_roomno, 0 },
     { "loc.edge", sec_loc_edge, 0 }, { "loc.candig", sec_loc_candig, 0 },
     { "loc.lastseentyp", sec_loc_lastseentyp, 0 }, { "extras", sec_extras, 0 },
+    { "timers", sec_level_timers, 0 }, { "lights", sec_level_lights, 0 },
+    { "stamp", sec_level_stamp, 0 },
 };
 static FILE *cs_file;
 static int cs_started;
