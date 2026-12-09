@@ -92,6 +92,9 @@ function tallyC(prefix, v) {
 // the hero stays away (`retained.*`, or `restored.*` once a later segment
 // has restored the game), since C's level file does not change while the
 // hero is away and the export writes the port's copy at every boundary.
+// After a restore, the reference is C's dump of the level as dorecover()
+// writes it back (restlevelfile()), and before that as save.c dosave0()
+// wrote it (both read the level with getlev() first, which can change it).
 // CSTATE_RECHECK=<n> sets it (0 turns the recheck off).
 const RECHECK = Number(process.env.CSTATE_RECHECK ?? 5);
 // dungeon.h LFILE_EXISTS: the levels C keeps a file of.
@@ -234,6 +237,15 @@ async function replay(file) {
                         kept.delete(here);
                         while (dump.savelevs.length && dump.savelevs[0].step <= k) {
                             const left = dump.savelevs.shift();
+                            // dorecover()'s restlevelfile() writes each other
+                            // level of the restored game: what its level file
+                            // holds from now on.
+                            if (left.restoring) {
+                                if (left.savelev === here) continue;
+                                normaliseLeft(left.sections, left.sections.stamp?.omoves ?? 0);
+                                kept.set(left.savelev, { sections: left.sections, segment: -1 });
+                                continue;
+                            }
                             // A save or restore writes the hero's own level
                             // too; only a level the hero is no longer on is
                             // a departed one.
@@ -285,7 +297,7 @@ async function replay(file) {
             // those dumps, left after the last boundary, are what the
             // level file holds from now on.
             for (const left of dump.savelevs) {
-                if (!kept.has(left.savelev)) continue;
+                if (!kept.has(left.savelev) || left.restoring) continue;
                 normaliseLeft(left.sections, left.sections.stamp?.omoves ?? 0);
                 kept.set(left.savelev, { sections: left.sections, segment: si });
             }

@@ -1242,15 +1242,16 @@ cstate_savelev(NHFILE *nhfp, xint8 lev)
 {
     unsigned i;
 
-    /* dorecover() writes the restored game's other levels back out while it
-       holds them with same-dungeon destinations made absolute from the
-       hero's level, not their own (restore.c:1206); those writes are not a
-       departure. */
-    if (!cs_file || !((nhfp->mode & WRITING) && (nhfp->mode & FREEING))
-        || program_state.restoring)
+    /* dorecover() writes the restored game's other levels back out
+       (restore.c restlevelfile()) while it holds them with same-dungeon
+       destinations made absolute from the hero's level, not their own
+       (restore.c:1206); those writes are not a departure, and their lines
+       carry "restoring":1. */
+    if (!cs_file || !((nhfp->mode & WRITING) && (nhfp->mode & FREEING)))
         return;
     cs_collect();
-    fprintf(cs_file, "{\"savelev\":%d,\"step\":%d,\"sections\":{", (int) lev, cstate_nomux_seq());
+    fprintf(cs_file, "{\"savelev\":%d,\"step\":%d,%s\"sections\":{", (int) lev, cstate_nomux_seq(),
+            program_state.restoring ? "\"restoring\":1," : "");
     for (i = 0; i < SIZE(cs_level_sections); i++) {
         char *buf = 0;
         size_t len = 0;

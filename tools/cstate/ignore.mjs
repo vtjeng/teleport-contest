@@ -25,6 +25,10 @@ export const IGNORE = [
     { pattern: /^((departed|retained|restored)\.)?monsters\.mextra\.mcorpsenm$/u,
         when: (c, js) => c === '-1' && js === 'undefined',
         reason: 'NON_PM; js/livesnap.js reads mextra.mcorpsenm ?? NON_PM' },
+    { pattern: /^restored\.(level\.stairs\[\]\.tolev|traps\[\]\.dst)\.dlevel$/u,
+        reason: 'C\'s dorecover() and dosave0() hold a level read with getlev() with same-dungeon destinations converted '
+            + 'with the hero\'s level, not the level\'s own (restore.c:1206), and convert them back when they write it; '
+            + 'the in-memory value at the dump point is not the level\'s' },
 ];
 
 export function ignored(path, c, js) {
