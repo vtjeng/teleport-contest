@@ -15,8 +15,11 @@
 set -uo pipefail
 JOBS="$1"; shift
 mkdir -p out/bots/inputs
-bash nethack-c/build-recorder.sh > out/build-recorder.log 2>&1 || exit 3
-bash tools/cstate/build.sh .cache/cstate/oracle > out/build-oracle.log 2>&1 || exit 3
+# The parallel make can link before Lua's library is built (an undefined
+# lua_* reference); the departed-* oracle runs retried the build likewise.
+retry() { for n in 1 2 3; do "$@" && return 0; echo "attempt $n failed: $*"; done; return 1; }
+retry bash -c 'bash nethack-c/build-recorder.sh > out/build-recorder.log 2>&1' || exit 3
+retry bash -c 'rm -rf .cache/cstate/oracle; bash tools/cstate/build.sh .cache/cstate/oracle > out/build-oracle.log 2>&1' || exit 3
 : > out/bots/inputs/games.jsonl
 for spec in "$@"; do
     IFS=: read -r gen count seed <<< "$spec"
