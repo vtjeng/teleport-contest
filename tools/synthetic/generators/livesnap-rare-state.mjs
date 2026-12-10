@@ -95,6 +95,28 @@
 //   terrain-levels   ^V to levels with water, ice or lava, mapped with ^F
 //                    and left again: 11.2 levelMemory features
 //
+// Families for the export-vs-C oracle (round nine, 10 December 2026): C
+// members the oracle's corpus never gave a second value, each game with any
+// legal character (ROUND_NINE_CHARACTERS), a pet or none, and up to two
+// saves restored by the next segment (reloadPoint()). They run only when
+// named in --families:
+//   steed-riding     a saddled tame steed mounted (forced in debug mode),
+//                    ridden down the stairs and level-teleported: u.usteed
+//   engulfed-held    an engulfer or a sticking monster: u.ustuck,
+//                    u.uswallow, through a save
+//   pet-followers    pets created, leashed, whistled, taken down the stairs
+//                    or left behind: mleashed, edog on departed levels
+//   shop-credit-debit  gold dropped and goods sold in a Minetown shop,
+//                    unpaid goods used up, the shop left with or without
+//                    paying: eshk credit, debit and bill on departed levels
+//   vault-guard      a hero in a vault met by its guard: egd, here and on
+//                    a departed level
+//   level-hopping    lit light sources, eggs, corpses and stinking clouds
+//                    left on several levels, some revisited: departed
+//                    timers, lights and regions
+//   timers-and-lights  light sources carried, wielded and on monsters or a
+//                    polymorphed hero; egg and corpse timers
+//
 // The batch committed on 1 December 2026 used the first six families,
 // --families quest-leader,lock-attempt,terrain-loot,oracle,artifact-naming,monster-status.
 import fs from 'node:fs';
@@ -106,7 +128,7 @@ const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '.
 const { createSession } = await import(path.join(REPO, 'phase2-adapter.mjs'));
 const { memoryStorage } = await import(path.join(REPO, 'scripts/phase2-replay.mjs'));
 const G = await import(path.join(REPO, 'js/gstate.js'));
-const { ROOM, FOUNTAIN, THRONE, TREE, DOOR, IS_WALL, MAGIC_PORTAL } = await import(path.join(REPO, 'js/const.js'));
+const { ROOM, FOUNTAIN, THRONE, TREE, DOOR, IS_WALL, MAGIC_PORTAL, VAULT } = await import(path.join(REPO, 'js/const.js'));
 
 const args = process.argv.slice(2);
 const arg = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
@@ -126,14 +148,31 @@ const CHARACTERS = [
     { role: 'Archeologist', race: 'dwarf', gender: 'male', align: 'lawful' },
     { role: 'Knight', race: 'human', gender: 'female', align: 'lawful' },
 ];
+// Every legal character (role.c roles[] allowed races, genders and
+// alignments, races[] alignments), for the round-nine families.
+const ROLE_RULES = {
+    Archeologist: ['human dwarf gnome', 'lawful neutral'], Barbarian: ['human orc', 'neutral chaotic'],
+    Caveman: ['human dwarf gnome', 'lawful neutral'], Healer: ['human gnome', 'neutral'], Knight: ['human', 'lawful'],
+    Monk: ['human', 'lawful neutral chaotic'], Priest: ['human elf', 'lawful neutral chaotic'], Rogue: ['human orc', 'chaotic'],
+    Ranger: ['human elf gnome orc', 'neutral chaotic'], Samurai: ['human', 'lawful'], Tourist: ['human', 'neutral'],
+    Valkyrie: ['human dwarf', 'lawful neutral'], Wizard: ['human elf gnome orc', 'neutral chaotic'],
+};
+const RACE_ALIGNS = { human: 'lawful neutral chaotic', dwarf: 'lawful', gnome: 'neutral', elf: 'chaotic', orc: 'chaotic' };
+const ROUND_NINE_CHARACTERS = Object.entries(ROLE_RULES).flatMap(([role, [races, aligns]]) => races.split(' ').flatMap((race) =>
+    aligns.split(' ').filter((a) => RACE_ALIGNS[race].includes(a)).flatMap((align) =>
+        (role === 'Valkyrie' ? ['female'] : ['male', 'female']).map((gender) => ({ role, race, gender, align })))));
+const ROUND_NINE = ['steed-riding', 'engulfed-held', 'pet-followers', 'shop-credit-debit', 'vault-guard', 'level-hopping',
+    'timers-and-lights'];
 const DIRS = { h: [-1, 0], j: [0, 1], k: [0, -1], l: [1, 0], y: [-1, -1], u: [1, -1], b: [-1, 1], n: [1, 1] };
 const dirTo = (dx, dy) => Object.keys(DIRS).find((k) => DIRS[k][0] === Math.sign(dx) && DIRS[k][1] === Math.sign(dy));
 
 // One game: a session of our adapter and the keys sent to it.
 class Game {
-    constructor(config) { this.config = config; this.keys = []; }
+    // `segments` holds the segments before a save (saveAndResume()), each
+    // as {config, keys}; `config` and `keys` are the current segment's.
+    constructor(config) { this.config = config; this.keys = []; this.segments = []; this.storage = memoryStorage(); }
     async start(rerolls = 0) {
-        const { session, observation } = await createSession(this.config, { storage: memoryStorage() });
+        const { session, observation } = await createSession(this.config, { storage: this.storage });
         this.session = session;
         this.o = observation;
         // invent.c reroll_menu(), a pick-one menu before the game starts:
@@ -277,6 +316,36 @@ class Game {
         await this.press('\r');
         await this.settle();
     }
+    // save.c dosave(): save the game, then start the next segment, which
+    // restores it from the same storage (restore.c dorecover()) with a new
+    // seed, as a judge case's later game does. False if the game did not
+    // end in a save.
+    async saveAndResume() {
+        await this.press('S');
+        for (let i = 0; i < 6 && this.o.phase !== 'terminal'; i++)
+            await this.press(/--More--/u.test(this.top()) ? '\r' : 'y');
+        if (this.o.phase !== 'terminal') { await this.settle(); return false; }
+        await this.session.close();
+        this.segments.push({ config: this.config, keys: this.keys });
+        this.config = { ...this.config, seed: 1 + rng.int(0x7fffffff) };
+        this.keys = [];
+        const { session, observation } = await createSession(this.config, { storage: this.storage });
+        this.session = session;
+        this.o = observation;
+        await this.settle(20);
+        return true;
+    }
+    // Stairs (stairs.c stairway_find_dir()): ^T onto them, then climb or
+    // descend. False if there are none or the hero did not reach them.
+    async takeStairs(up) {
+        let st = null;
+        for (let s = this.g.stairs; s; s = s.next) if (Boolean(s.up) === up && !s.isladder) { st = s; break; }
+        if (!st) return false;
+        if ((this.g.u.ux !== st.sx || this.g.u.uy !== st.sy) && !await this.teleportOnto(st.sx, st.sy)) return false;
+        await this.cmd(up ? '<' : '>');
+        return true;
+    }
+    async walk(n) { for (let i = 0; i < n; i++) await this.cmd(rng.pick(['h', 'j', 'k', 'l', 'y', 'u', 'b', 'n', 's'])); }
     async close() { await this.session.close(); }
 }
 
@@ -707,7 +776,233 @@ const FAMILIES = {
         }
         await game.teleportTo(/oracle/u);
     },
+    // Round nine (10 December 2026): play for the export-vs-C oracle in
+    // states the corpus never reached (u.usteed_mid, u.ustuck_mid, departed
+    // shopkeepers, priests, guards and pets kept the value 0 or null over
+    // every recording). Each game draws its character from
+    // ROUND_NINE_CHARACTERS and its pet type, and may save and restore
+    // between steps (reloadPoint()).
+    //
+    // steed.c mount_steed() and dismount_steed(): a saddled tame steed
+    // ridden about, down the stairs and level-teleported (u.usteed).
+    async 'steed-riding'(game) {
+        await game.create(`tame saddled ${rng.pick(['pony', 'horse', 'warhorse'])}`);
+        for (let attempt = 0; attempt < 4 && !game.g.u.usteed; attempt++) {
+            const d = game.adjacent(/pony|horse/u);
+            if (!d) break;
+            await game.press(`#ride\r${d}`);
+            // Debug mode asks whether to force the mount (steed.c mount_steed()).
+            if (/Force the mount/u.test(game.top())) await game.press(rng.next() < 0.8 ? 'y' : 'n');
+            await game.settle(20);
+        }
+        await reloadPoint(game);
+        await game.walk(rng.range(3, 10));
+        if (rng.next() < 0.6) await game.takeStairs(false);
+        await game.walk(rng.range(2, 6));
+        await reloadPoint(game);
+        if (rng.next() < 0.5) await game.cmd(`\x16${rng.range(2, 8)}\r`);
+        await game.walk(rng.range(2, 6));
+        if (rng.next() < 0.5) { await game.press('#ride\r'); await game.settle(20); }
+        await game.walk(rng.range(2, 5));
+    },
+    // mhitu.c gulpmu() and the sticky attacks: a hero swallowed by an
+    // engulfer or held by a sticking monster (u.ustuck, u.uswallow), at
+    // command boundaries and through a save, then fighting free.
+    async 'engulfed-held'(game) {
+        const engulfers = ['fog cloud', 'dust vortex', 'ice vortex', 'energy vortex', 'steam vortex', 'fire vortex',
+            'purple worm', 'air elemental'];
+        const holders = ['owlbear', 'lichen', 'python', 'rope golem'];
+        const name = rng.next() < 0.6 ? rng.pick(engulfers) : rng.pick(holders);
+        if (rng.next() < 0.4) await game.wish('blessed +3 gray dragon scale mail');
+        await game.create(name);
+        // A plain search next to a monster takes no time (cmd.c), so the
+        // waits are m-prefixed.
+        for (let i = 0; i < 30 && !game.g.u.ustuck; i++) await game.cmd('ms');
+        await reloadPoint(game);
+        for (let i = 0; i < rng.range(2, 8); i++)
+            await game.cmd(rng.next() < 0.5 ? 'ms' : `F${rng.pick(['h', 'j', 'k', 'l'])}`);
+        await reloadPoint(game);
+        for (let i = 0; i < 12 && game.g.u.ustuck; i++) await game.cmd(`F${rng.pick(['h', 'j', 'k', 'l'])}`);
+        await game.walk(rng.range(2, 5));
+    },
+    // dog.c keepdogs() and losedogs(), apply.c use_leash() and
+    // use_whistle(): pets leashed, called and taken down the stairs; pets
+    // left behind on a level the hero returns to (edog on a departed level).
+    async 'pet-followers'(game) {
+        const pets = ['kitten', 'little dog', 'pony', 'housecat', 'large dog'];
+        for (let i = 0; i < rng.range(1, 3); i++) await game.create(`tame ${rng.pick(pets)}`);
+        if (rng.next() < 0.6) {
+            const leash = await game.wish('leash');
+            const d = game.adjacent(/kitten|dog|pony|housecat/u);
+            if (leash && d) await game.cmd(`a${leash}${d}`);
+        }
+        if (rng.next() < 0.5) {
+            const whistle = await game.wish(rng.pick(['magic whistle', 'tin whistle']));
+            if (whistle) await game.cmd(`a${whistle}`);
+        }
+        await game.walk(rng.range(1, 4));
+        await reloadPoint(game);
+        if (await game.takeStairs(false)) {
+            await game.walk(rng.range(3, 8));
+            await reloadPoint(game);
+            if (rng.next() < 0.6) await game.takeStairs(true);
+            else await game.cmd(`\x16${rng.range(3, 6)}\r`);
+            await game.walk(rng.range(3, 8));
+        }
+        if (rng.next() < 0.4) {
+            const food = await game.wish(rng.pick(['tripe ration', 'meatball', 'apple']));
+            if (food) await game.cmd(`t${food}${rng.pick(['h', 'j', 'k', 'l'])}`);
+        }
+    },
+    // shk.c: gold and goods sold for credit, unpaid goods used up (bill
+    // useup, debit), then the shop left by level teleport with or without
+    // paying, so that the shopkeeper's eshk is saved with its level.
+    async 'shop-credit-debit'(game) {
+        if (!await game.teleportTo(/minetn/u)) return;
+        const shk = game.monsters().find((m) => m.isshk && m.mextra?.eshk);
+        if (!shk) return;
+        const e = shk.mextra.eshk;
+        const inside = [];
+        game.g.level.locations.forEach((col, x) => col.forEach((loc, y) => {
+            if (loc.roomno === e.shoproom && loc.typ === ROOM && (x !== e.shk.x || y !== e.shk.y)) inside.push([x, y]);
+        }));
+        if (!inside.length || !await game.teleportOnto(...rng.pick(inside))) return;
+        await reloadPoint(game);
+        for (let round = 0; round < rng.range(2, 5); round++) {
+            const step = rng.pick(['gold', 'sell', 'take', 'use', 'take']);
+            if (step === 'gold') {
+                const gold = await game.wish(`${rng.range(20, 400)} gold pieces`);
+                if (gold) { await game.press(`d${rng.range(5, 50)}$`); await game.settle(); }
+            } else if (step === 'sell') {
+                const item = await game.wish(rng.pick(['long sword', 'crystal ball', 'magic marker', 'food ration', 'scroll of light']));
+                if (item) {
+                    await game.press(`d${item}`);
+                    for (let i = 0; i < 4 && game.o.phase !== 'command'; i++)
+                        await game.press(/Sell it/u.test(game.top()) ? rng.pick(['y', 'n']) : /--More--/u.test(game.top()) ? '\r' : '\x1b');
+                    await game.settle();
+                }
+            } else {
+                const here = [];
+                for (let o = game.g.level.objlist; o; o = o.nobj) if (game.g.level.locations[o.ox]?.[o.oy]?.roomno === e.shoproom) here.push(o);
+                const o = here.length ? rng.pick(here) : null;
+                if (!o || !await game.teleportOnto(o.ox, o.oy)) continue;
+                await game.press(',');
+                if (game.o.phase !== 'command' && /Pick up what/u.test(game.rows().join('\n'))) await game.press('a\r');
+                await game.settle();
+                if (step === 'use') {
+                    // Use up an unpaid item: eat food, quaff a potion, read
+                    // a scroll (objclass.h FOOD_CLASS 7, POTION_CLASS 8,
+                    // SCROLL_CLASS 9).
+                    for (let k = game.g.invent; k; k = k.nobj) {
+                        const verb = { 7: 'e', 8: 'q', 9: 'r' }[k.oclass] ?? null;
+                        if (k.unpaid && verb && k.invlet) { await game.cmd(`${verb}${k.invlet}`); break; }
+                    }
+                }
+            }
+        }
+        await reloadPoint(game);
+        const ending = rng.pick(['pay', 'leave', 'leave', 'pay-then-leave']);
+        if (ending !== 'leave') await game.cmd('py');
+        if (ending !== 'pay') await game.cmd(`\x16${rng.range(1, 4)}\r`);
+        await game.walk(rng.range(2, 6));
+        if (rng.next() < 0.5) { await game.teleportTo(/minetn/u); await game.walk(rng.range(2, 6)); }
+    },
+    // vault.c invault(): a hero in a closed vault met by its guard, who
+    // asks a name and leads out, or is left behind on a departed level
+    // (egd).
+    async 'vault-guard'(game) {
+        let vault = null;
+        for (let tries = 0; tries < 6 && !vault; tries++) {
+            await game.cmd(`\x16${rng.range(2, 12)}\r`);
+            vault = (game.g.level.rooms ?? []).find((r) => r && r.rtype === VAULT && r.hx > 0) ?? null;
+        }
+        if (!vault || !await game.teleportOnto(vault.lx, vault.ly)) return;
+        await reloadPoint(game);
+        for (let i = 0; i < 80 && game.o.phase !== 'terminal'; i++) {
+            await game.press('s');
+            for (let j = 0; j < 8 && game.o.phase !== 'command' && game.o.phase !== 'terminal'; j++) {
+                const t = game.top();
+                if (/who are you\?/u.test(t)) await game.press(`${rng.pick(['Croesus', 'Probe', 'Rodney'])}\r`);
+                else if (/Die\? \[yn\]/u.test(t)) await game.press('n');
+                else await game.press(/--More--/u.test(t) ? '\r' : '\x1b');
+            }
+            if (game.monsters().some((m) => m.isgd)) break;
+        }
+        await reloadPoint(game);
+        if (rng.next() < 0.6) { await game.press('d$'); await game.settle(); }
+        for (let i = 0; i < rng.range(4, 14); i++) {
+            const gd = game.monsters().find((m) => m.isgd);
+            await game.cmd(gd ? (dirTo(gd.mx - game.g.u.ux, gd.my - game.g.u.uy) ?? 's') : 's');
+        }
+        if (rng.next() < 0.5) await game.cmd(`\x16${rng.range(1, 3)}\r`);
+        await game.walk(3);
+    },
+    // light.c and timeout.c on levels the hero leaves: lit lamps and
+    // candles, burning oil, eggs, corpses and a stinking cloud dropped on
+    // several levels, which are left and some revisited (save_timers(),
+    // save_light_sources(), save_regions() with the level).
+    async 'level-hopping'(game) {
+        const visited = [];
+        for (let hop = 0; hop < rng.range(3, 7); hop++) {
+            for (let k = 0; k < rng.range(1, 3); k++) {
+                const what = rng.pick(['oil lamp', 'brass lantern', '3 wax candles', 'tallow candle', 'potion of oil',
+                    'egg', 'lichen corpse', 'newt corpse', 'cockatrice egg', 'scroll of stinking cloud', 'figurine of a jackal']);
+                const letter = await game.wish(what);
+                if (!letter) continue;
+                if (/lamp|lantern|candle|oil/u.test(what)) {
+                    await game.press(`a${letter}`);
+                    for (let i = 0; i < 4 && game.o.phase !== 'command'; i++)
+                        await game.press(/\[yn/u.test(game.top()) ? 'y' : /--More--/u.test(game.top()) ? '\r' : '\x1b');
+                    await game.settle();
+                }
+                if (/stinking cloud/u.test(what)) {
+                    await game.press(`r${letter}`);
+                    for (let i = 0; i < 6 && game.o.phase !== 'command'; i++)
+                        await game.press(/--More--/u.test(game.top()) ? '\r' : rng.pick(['l', 'j', 'k', '.']));
+                    await game.settle();
+                } else if (rng.next() < 0.75) await game.cmd(`d${letter}`);
+            }
+            await game.walk(rng.range(1, 4));
+            if (rng.next() < 0.25) await reloadPoint(game);
+            const back = visited.length && rng.next() < 0.35;
+            const target = back ? rng.pick(visited) : rng.range(1, 15);
+            visited.push(target);
+            if (rng.next() < 0.3 && await game.takeStairs(rng.next() < 0.4)) continue;
+            await game.cmd(`\x16${target}\r`);
+        }
+        await game.walk(rng.range(2, 6));
+    },
+    // light.c on the hero's own level: light sources carried, wielded
+    // (Sunsword), on monsters (a yellow light, a fire elemental, a hero
+    // polymorphed into a light emitter), and timers on eggs and corpses.
+    async 'timers-and-lights'(game) {
+        const steps = [
+            async () => { const l = await game.wish(rng.pick(['oil lamp', 'magic lamp', 'brass lantern', 'Candelabrum of Invocation'])); if (l) await game.cmd(`a${l}`); },
+            async () => { const c = await game.wish(rng.pick(['2 wax candles', '7 tallow candles'])); if (c) { await game.press(`a${c}`); await game.settle(); } },
+            async () => { const s = await game.wishThrough('Sunsword'); if (s) await game.cmd(`w${s}`); },
+            async () => { await game.create(rng.pick(['yellow light', 'fire elemental', 'fire vortex', 'flaming sphere', 'salamander', 'fire ant'])); },
+            async () => {
+                await game.press('#polyself\r');
+                if (/Become what kind/u.test(game.top())) await game.press(`${rng.pick(['fire elemental', 'yellow light', 'salamander'])}\r`);
+                await game.settle(20);
+            },
+            async () => { const e = await game.wish(rng.pick(['3 eggs', 'cockatrice egg', 'lizard corpse', 'acidic corpse'])); if (e && rng.next() < 0.5) await game.cmd(`d${e}`); },
+            async () => { const kind = rng.pick(['wand of light', 'scroll of light']); const w = await game.wish(kind); if (w) await game.cmd(`${/wand/u.test(kind) ? 'z' : 'r'}${w}`); },
+        ];
+        for (let i = 0; i < rng.range(3, 6); i++) {
+            await rng.pick(steps)();
+            await game.walk(rng.range(1, 5));
+            if (rng.next() < 0.2) await reloadPoint(game);
+        }
+        if (rng.next() < 0.5) await game.takeStairs(false);
+        await game.walk(rng.range(2, 6));
+    },
 };
+// A point where a round-nine game may save and restore (saveAndResume()):
+// a third of the time, at most twice a game.
+async function reloadPoint(game) {
+    if (game.segments.length < 2 && rng.next() < 0.33) await game.saveAndResume();
+}
 // The play before ^V for the tutorial-entered families: a random choice of
 // steps, then ^V to tut-1 and tutorial-play. `more` holds steps after the
 // first eight, so tutorial-entered-later draws as it did without them.
@@ -776,13 +1071,18 @@ const jsonl = path.resolve(arg('--jsonl', path.join(OUT, 'games.jsonl')));
 fs.writeFileSync(jsonl, '');
 for (let n = 0; n < COUNT; n++) {
     const family = wanted[n % wanted.length];
-    const character = FAMILY_CHARACTER[family] ?? rng.pick(CHARACTERS);
+    let character = FAMILY_CHARACTER[family] ?? rng.pick(CHARACTERS);
     if (FAMILY_CHARACTER[family]) rng.pick(CHARACTERS); // the same draws as any other family
+    // A round-nine game draws again from every legal character, and keeps
+    // the role's own pet or names one.
+    const roundNine = ROUND_NINE.includes(family);
+    if (roundNine) character = rng.pick(ROUND_NINE_CHARACTERS);
+    const pettype = roundNine ? rng.pick(['none', 'none', '', 'cat', 'dog', 'horse']) : 'none';
     const seed = 1 + rng.int(0x7fffffff);
     const name = `${PREFIX}${family}-${String(n).padStart(3, '0')}`;
     const nethackrc = `OPTIONS=name:Probe,role:${character.role},race:${character.race},gender:${character.gender},`
         + `align:${character.align}\nOPTIONS=playmode:debug,${family === 'tutorial-play' ? 'tutorial' : '!tutorial'},`
-        + '!autopickup,pettype:none,!legacy,!splash_screen\n'
+        + `!autopickup,${pettype ? `pettype:${pettype},` : ''}!legacy,!splash_screen\n`
         + (FAMILY_OPTIONS[family] ?? '') + (FAMILY_RC[family]?.() ?? '');
     const config = { seed, datetime: FAMILY_DATE[family] ?? '20260615120000', tzOffset: 240, nethackrc };
     const game = new Game(config);
@@ -792,10 +1092,12 @@ for (let n = 0; n < COUNT; n++) {
     for (let i = 0; i < 3; i++) await game.cmd('s');
     await game.close();
     const relative = path.relative(REPO, path.join(OUT, name));
+    const played = [...game.segments, { config: game.config, keys: game.keys }];
     const recipe = { version: 5, comment: `livesnap-rare-state ${family}: ${character.role} seed ${seed}.`,
-        segments: [{ seed, datetime: config.datetime, tzOffset: 240,
-            configfile_path: `/tmp/nhrc/${relative}/.nethackrc`, nethackrc, moves: game.keys.join('') }] };
+        segments: played.map((s) => ({ seed: s.config.seed, datetime: config.datetime, tzOffset: 240,
+            configfile_path: `/tmp/nhrc/${relative}/.nethackrc`, nethackrc, moves: s.keys.join('') })) };
     fs.writeFileSync(path.join(OUT, `${name}.session.json`), `${JSON.stringify(recipe, null, 2)}\n`);
-    fs.appendFileSync(jsonl, `${JSON.stringify({ name, config, keys: game.keys })}\n`);
-    console.log(name, game.keys.length, 'keys');
+    fs.appendFileSync(jsonl, `${JSON.stringify(played.length > 1 ? { name, segments: played }
+        : { name, config, keys: game.keys })}\n`);
+    console.log(name, played.map((s) => s.keys.length).join('+'), 'keys');
 }

@@ -242,10 +242,27 @@ async function replay(file) {
                         // CSTATE_WIRE=1: also the export's fields whose port
                         // state has another form than C's (wire.mjs).
                         if (WIRE) {
+                            // An export that throws, or breaks README's
+                            // limits (a record of at most 32 MiB, written
+                            // within the 10-second checkpoint timeout), is
+                            // reported apart from wire.mjs's own checks.
+                            let record = null;
+                            const start = performance.now();
                             try {
-                                diffs.push(...wireDiffs(c, await session.exportLivesnap()));
+                                record = await session.exportLivesnap();
                             } catch (err) {
-                                diffs.push({ path: 'wire.export', at: 'wire.export', kind: 'value', c: 'a record', js: String(err.message) });
+                                diffs.push({ path: 'wire.export', at: 'wire.export', kind: 'value', c: 'a record', js: String(err.stack ?? err).slice(0, 400) });
+                            }
+                            const ms = performance.now() - start;
+                            if (ms > 10000) diffs.push({ path: 'wire.export.time', at: 'wire.export.time', kind: 'value', c: '<= 10000 ms', js: `${Math.round(ms)} ms` });
+                            if (record) {
+                                const bytes = Buffer.byteLength(JSON.stringify(record));
+                                if (bytes > 32 * 1024 * 1024) diffs.push({ path: 'wire.export.size', at: 'wire.export.size', kind: 'value', c: '<= 32 MiB', js: `${bytes} bytes` });
+                                try {
+                                    diffs.push(...wireDiffs(c, record));
+                                } catch (err) {
+                                    diffs.push({ path: 'wire.check', at: 'wire.check', kind: 'value', c: 'checked', js: String(err.stack ?? err).slice(0, 400) });
+                                }
                             }
                         }
                         // Each level the hero has left since the last
