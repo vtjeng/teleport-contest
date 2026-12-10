@@ -7322,7 +7322,7 @@
       "rng": 2954
     },
     "invent.c/sortloot-blind-wishes-classify-order.session.json": {
-      "screens": 75,
+      "screens": 76,
       "rng": 2555
     },
     "invent.c/sortloot-default-class-order-unsorted-pack.session.json": {
@@ -7330,35 +7330,35 @@
       "rng": 2352
     },
     "invent.c/sortloot-order-chest-contents-knight.session.json": {
-      "screens": 24,
+      "screens": 25,
       "rng": 2490
     },
     "invent.c/sortloot-order-drop-menu-armor-amulets-valkyrie.session.json": {
-      "screens": 128,
+      "screens": 130,
       "rng": 2313
     },
     "invent.c/sortloot-order-inventory-amulets-barbarian.session.json": {
-      "screens": 72,
+      "screens": 73,
       "rng": 4528
     },
     "invent.c/sortloot-order-inventory-armor-amulets-tourist.session.json": {
-      "screens": 184,
+      "screens": 185,
       "rng": 2801
     },
     "invent.c/sortloot-order-inventory-armor-caveman.session.json": {
-      "screens": 120,
+      "screens": 121,
       "rng": 5174
     },
     "invent.c/sortloot-order-inventory-armor-valkyrie.session.json": {
-      "screens": 101,
+      "screens": 102,
       "rng": 2211
     },
     "invent.c/sortloot-order-inventory-mixed-monk.session.json": {
-      "screens": 127,
+      "screens": 128,
       "rng": 2705
     },
     "invent.c/sortloot-order-inventory-thirty-amulets-wizard.session.json": {
-      "screens": 248,
+      "screens": 249,
       "rng": 3170
     },
     "invent.c/sortloot-order-inventory-wands-samurai.session.json": {
@@ -7370,27 +7370,27 @@
       "rng": 2678
     },
     "invent.c/sortloot-order-pile-forty-two-rings-barbarian.session.json": {
-      "screens": 282,
+      "screens": 283,
       "rng": 2947
     },
     "invent.c/sortloot-order-pile-potions-healer.session.json": {
-      "screens": 227,
+      "screens": 228,
       "rng": 3956
     },
     "invent.c/sortloot-order-pile-rings-priest.session.json": {
-      "screens": 127,
+      "screens": 128,
       "rng": 2606
     },
     "invent.c/sortloot-order-pile-three-scrolls-samurai.session.json": {
-      "screens": 88,
+      "screens": 89,
       "rng": 3024
     },
     "invent.c/sortloot-order-pile-wands-wizard.session.json": {
-      "screens": 110,
+      "screens": 111,
       "rng": 2731
     },
     "invent.c/sortloot-order-sack-scrolls-rogue.session.json": {
-      "screens": 107,
+      "screens": 108,
       "rng": 4599
     },
     "invent.c/typed-inventory-bucx-title-menucolor.session.json": {
