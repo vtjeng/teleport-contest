@@ -187,6 +187,71 @@ The replay uses `runSegmentStrict()`, the Phase I entry point. It ignores
 `tzOffset` and does not go through `phase2-adapter.mjs`; switch
 `js-replay.mjs` to the adapter once the adapter supports these inputs.
 
+## Reducing a failing game
+
+`reduce.mjs` shrinks a failing game to a smaller one that fails the same
+way, by delta debugging over its keys (Zeller and Hildebrandt, 2002, the
+`ddmin` algorithm). It records C, so run it on a Linux cloud VM, from the
+batch directory, after `run.mjs`:
+
+```
+node $T/reduce.mjs --per-group 2 --limit 10 --jobs 50
+node $T/reduce.mjs --ids vc-00003,ll-00007 --jobs 50
+node $T/reduce.mjs --out reduce-corpus ../../recordings/synthetic/<name>.session.json
+```
+
+Without names, it takes the failing games of `results.jsonl` (not the
+tool failures), up to `--per-group` from each `agg.mjs` group, largest
+groups first, at most `--limit` games. For each game it does the following:
+
+1. **Freeze.** The recording's launch fields and keys become a scripted
+   recipe. A bot game's recording holds the keys the bot sent, so the
+   reduced game replays without the bot.
+2. **Group key.** It replays the original recording in the port (no C) and
+   takes the row's group key (`group-key.mjs`, the key `agg.mjs` groups by).
+3. **Cut.** It drops the keys after the first mismatch: the segments after
+   it, and in its segment the keys after the one that led to the
+   mismatching step. Probe 0 records the cut game. If that game is not in
+   the same group, the game is reported as "cut game does not reproduce"
+   and left alone.
+4. **ddmin.** The units are the tokens of `lib.mjs` `tokenize()` (an
+   extended command, a count with its command or a spaced text answer is
+   one unit), plus an empty marker at the start of each segment, so that a
+   trailing segment can be dropped. Each probe records the candidate in C
+   and replays it in the port through `worker.mjs`, as `run.mjs` does. A
+   probe fails, and is kept, when its first mismatch has the original's
+   group key; the step can move, since deleting keys shifts the
+   random-number stream. A kept probe is cut again at its own first
+   mismatch. A round's candidates (the subsets, then the complements) run
+   in waves of `--wave` (16) probes, and the round takes the first failing
+   candidate in that order. The empty game is tried first.
+5. **Check.** The reduced game is recorded once more; its recording and row
+   are kept, and a game whose final recording does not fail the same way is
+   reported as such.
+
+Each game's directory under `--out` (`reduce/`) holds
+`original.session.json`, `original-row.json`, `reduced.session.json`,
+`reduced-recording.session.json`, `reduced-row.json` and `probes.jsonl` (a
+line per probe: keys per segment, status, group key, time).
+`summary.jsonl` holds a line per game: the key counts per segment of the
+original, the cut and the reduced game, the probes run and answered from
+the cache, the wall time, and whether the result is 1-minimal (deleting any
+one unit loses the failure) or `--max-probes` (300) stopped the search.
+At the end the reducer lists, for each group, how many of its games
+reduced to distinct key sequences.
+
+- The predicate is the group key, not the screen. A reduced game can reach
+  the same group by another path than its original; read its first
+  mismatch before taking it as the original's cause.
+- Probes of a game that has a `configfile_path` each get their own
+  directory under `/tmp/nhrc/`, of the same length (`probeConfigPath()`),
+  since `worker.mjs` empties a game's HOME before recording and C prints
+  the path. Probe 0 checks that the change keeps the group.
+- `--probe-timeout` (180 s) bounds each probe's recording and each replay.
+  A probe that times out or fails to record counts as not failing.
+- `node --test scripts/synthetic-tools.test.mjs` tests the pure parts
+  (`ddmin.mjs`, `group-key.mjs`).
+
 ## Bots
 
 A bot game (`"bot": true`) gives each segment a key budget, a mode and
