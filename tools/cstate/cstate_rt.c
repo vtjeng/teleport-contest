@@ -1247,8 +1247,10 @@ sec_level_timers(void)
 }
 /* The light sources save_light_sources(RANGE_LEVEL) writes with the level
  * (light.c maybe_write_ls()): an object's light when obj_is_local(), a
- * monster's when mon_is_local(). discard_flashes() drops the camera
- * flashes (no id) first. */
+ * monster's when light.c's own mon_is_local() macro, (mon)->mx > 0
+ * (light.c:373), holds; timeout.c's function of that name would call the
+ * hero's light (gy.youmonst, mx 0) local. discard_flashes() drops the
+ * camera flashes (no id) first. */
 static void
 sec_level_lights(void)
 {
@@ -1259,7 +1261,7 @@ sec_level_lights(void)
         if (!l->id.a_monst)
             continue;
         if ((l->type == LS_OBJECT && obj_is_local(l->id.a_obj))
-            || (l->type == LS_MONSTER && cstate_mon_is_local(l->id.a_monst)))
+            || (l->type == LS_MONSTER && l->id.a_monst->mx > 0))
             cs_struct_ls_t(l);
     }
     cs_arr_end();
