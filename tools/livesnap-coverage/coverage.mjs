@@ -183,7 +183,9 @@ function walk(value, schema, ctx, hits, enums) {
 const PART_DEF = { 'nethack-livesnap-global-1': 'globalDocument', 'nethack-livesnap-level-1': 'levelDocument',
     'nethack-livesnap-presentation-1': 'presentationDocument' };
 
-function recordHits(record) {
+// Exported for tools/synthetic/state-archive/, which keys its cells on the
+// fields a record sets.
+export function recordHits(record) {
     const hits = new Map();
     const enums = new Map();
     walk(record.game.manifest, { $ref: '#/$defs/manifest' }, 'manifest', hits, enums);
@@ -421,14 +423,18 @@ function merge(outFile, files) {
         + `${count((n) => n > 0 && n < 5)} in 1-4, ${count((n) => n === 0)} never`);
 }
 
-const [mode, ...rest] = process.argv.slice(2);
-const everyArg = rest.find((a) => a.startsWith('--every='));
-const every = everyArg ? Number(everyArg.slice(8)) : 25;
-const args = rest.filter((a) => !a.startsWith('--every='));
-if (mode === 'play') await play(args[0], every, args.slice(1));
-else if (mode === 'run') await run(args[0], Number(args[1]), every, args[2]);
-else if (mode === 'merge') merge(args[0], args.slice(1));
-else {
-    console.error('usage: coverage.mjs play|run|merge ...');
-    process.exit(2);
+// The command line runs only when this file is the program, not when
+// another tool imports recordHits().
+if (process.argv[1] && fs.realpathSync(process.argv[1]) === fs.realpathSync(fileURLToPath(import.meta.url))) {
+    const [mode, ...rest] = process.argv.slice(2);
+    const everyArg = rest.find((a) => a.startsWith('--every='));
+    const every = everyArg ? Number(everyArg.slice(8)) : 25;
+    const args = rest.filter((a) => !a.startsWith('--every='));
+    if (mode === 'play') await play(args[0], every, args.slice(1));
+    else if (mode === 'run') await run(args[0], Number(args[1]), every, args[2]);
+    else if (mode === 'merge') merge(args[0], args.slice(1));
+    else {
+        console.error('usage: coverage.mjs play|run|merge ...');
+        process.exit(2);
+    }
 }
