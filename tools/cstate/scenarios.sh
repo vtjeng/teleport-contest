@@ -13,8 +13,10 @@ set -uo pipefail
 GEN="$1"; COUNT="$2"; SEED="$3"; JOBS="$4"; FAMILIES="${5:-}"
 mkdir -p out/recordings
 # The parallel make can link before Lua's library is built (an undefined
-# lua_* reference); the departed-* oracle runs retried the build likewise.
-retry() { for n in 1 2 3; do "$@" && return 0; echo "attempt $n failed: $*"; done; return 1; }
+# lua_* or makedefs reference) on the 60-vCPU VMs of 10 December.
+# GNU nproc honours OMP_NUM_THREADS, which build-recorder.sh passes to make
+# -j: after a failed parallel attempt, build serially.
+retry() { "$@" && return 0; echo "parallel build failed: $*"; OMP_NUM_THREADS=1 "$@"; }
 retry bash -c 'bash nethack-c/build-recorder.sh > out/build-recorder.log 2>&1' || exit 3
 retry bash -c 'rm -rf .cache/cstate/oracle; bash tools/cstate/build.sh .cache/cstate/oracle > out/build-oracle.log 2>&1' || exit 3
 node "tools/synthetic/generators/$GEN" --count "$COUNT" --seed "$SEED" --out out/recipes ${FAMILIES:+--families "$FAMILIES"}
