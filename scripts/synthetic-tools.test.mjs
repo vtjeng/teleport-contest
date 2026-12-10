@@ -19,7 +19,7 @@ import { KIT_EDITS, KIT_RECORDER, editedKitSource } from '../tools/synthetic/rec
 import { TOOL_FAILURES, summarize } from '../tools/synthetic/tally.mjs';
 import { corpusGame } from '../tools/synthetic/corpus-games.mjs';
 import { gainsFromLcov } from '../tools/coverage-map/game-gains.mjs';
-import { entryOf, markSaturated, nextWeights, parseAgg, yieldTable } from '../tools/synthetic/family-yield.mjs';
+import { entryOf, markSaturated, nextWeights, parseAgg, unseenGroups, yieldTable } from '../tools/synthetic/family-yield.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const TOOLS = join(ROOT, 'tools', 'synthetic');
@@ -188,17 +188,39 @@ test('omitProbeKindsArg reads a probability and refuses anything else', () => {
 });
 
 test('a generator run with --omit-probe-kinds records the kinds each game kept', () => {
-    // Seed 7 and 20 games are arbitrary; 0.5 as above. Every game lists a
-    // non-empty subset of display-only.mjs's mixable kinds (FAMILY_WEIGHTS
-    // less dbg23) in its sources, and the same arguments give the same bytes.
+    // Seed 7 and 20 games are arbitrary; 0.5 as above. Every game that drew
+    // a mixed probe lists a non-empty subset of display-only.mjs's mixable
+    // kinds (FAMILY_WEIGHTS less dbg23) in its sources, and the same
+    // arguments give the same bytes.
     const args = ['--count', '20', '--seed', '7', '--omit-probe-kinds', '0.5'];
     const out = generate('generators/display-only.mjs', args);
     assert.equal(sha256(out), sha256(generate('generators/display-only.mjs', args)));
     const mixable = new Set(['inv23', 'look23', 'info23', 'help23', 'msg23', 'opt23', 'name23', 'menu23', 'stat23']);
+    let labelled = 0;
     for (const line of out.toString().trim().split('\n')) {
-        const kept = JSON.parse(line).sources.find((s) => s.startsWith('kinds:')).slice(6).split('+');
+        const label = JSON.parse(line).sources.find((s) => s.startsWith('kinds:'));
+        if (!label) continue;
+        labelled++;
+        const kept = label.slice(6).split('+');
         assert.ok(kept.length >= 1 && kept.every((k) => mixable.has(k)), kept.join('+'));
     }
+    // A game has 18 or more probes, three in ten of them mixed, so nearly
+    // every game draws one; 15 of 20 is a loose lower bound.
+    assert.ok(labelled >= 15, `${labelled} of 20 games labelled`);
+});
+
+test('--omit-probe-kinds narrows the probes a mixing family draws', () => {
+    // rare-commands' mix12 family draws every probe from the other scenario
+    // families. With 0.99 nearly every kind is left out, so a game's probes
+    // come from about one kind and their distinct names fall. Seed 7 and 20
+    // games are arbitrary; on 11 December 2026 the means were 13.75 distinct
+    // names without the option and 4.1 with it, so half is a loose bound.
+    const distinct = (buf) => {
+        const counts = buf.toString().trim().split('\n').map((l) => new Set(JSON.parse(l).segments.flatMap((s) => s.modeOpts.probes.map((p) => p.name.split(':')[0]))).size);
+        return counts.reduce((a, b) => a + b, 0) / counts.length;
+    };
+    const base = ['--count', '20', '--seed', '7', '--families', 'mix12'];
+    assert.ok(distinct(generate('generators/rare-commands.mjs', [...base, '--omit-probe-kinds', '0.99'])) < 0.5 * distinct(generate('generators/rare-commands.mjs', base)));
 });
 
 test('entryOf takes the longest batch entry that prefixes a game id', () => {
@@ -262,15 +284,27 @@ test('yieldTable gives no late-half groups when the replay missed some games', (
 });
 
 test('markSaturated flags families far below the median late-half rate', () => {
-    // Three families of 10 late games and one late core-hour each, with 100,
-    // 100 and 5 late new lines: the median is 100 and 5 is under a tenth of
-    // it. 'g' has the same 5 lines but a late new group rate (2) above a
-    // tenth of the group median (2), so it is not saturated. 'small' has 9
-    // late games, too few to judge.
-    const row = (family, lateNewLines, lateNewGroups, lateGames = 10) => ({ family, lateGames, lateCoreHours: 1, lateNewLines, lateNewGroups });
-    const rows = [row('a', 100, 2), row('b', 100, 2), row('c', 5, 0), row('g', 5, 2), row('small', 0, 0, 9)];
-    markSaturated(rows);
-    assert.deepEqual(rows.map((r) => r.saturated), [false, false, true, false, null]);
+    // Every family has 10 late games and one late core-hour. Lines: a, b and
+    // d add 100 and c, g and h add 5, so the median is 52.5 and 5 is under a
+    // tenth of it. Groups: a, b, d and g add 2, h 1 and c 0, so the median
+    // is 2. c adds no group: saturated. g's 2 groups are not under a tenth
+    // of 2: not saturated. h's single group does not clear it: saturated.
+    // 'small' has 9 late games, too few to judge. The two pilots-b13 rows
+    // are in EXTRA_ENTRIES, so their zeros do not lower the medians.
+    const row = (family, lateNewLines, lateNewGroups, lateGames = 10, entry = 'x') => ({ entry, family, lateGames, lateCoreHours: 1, lateNewLines, lateNewGroups });
+    const rows = [row('a', 100, 2), row('b', 100, 2), row('d', 100, 2), row('c', 5, 0), row('g', 5, 2), row('h', 5, 1),
+        row('small', 0, 0, 9), row('p1', 0, 0, 10, 'pilots-b13'), row('p2', 0, 0, 10, 'pilots-b13')];
+    assert.deepEqual(markSaturated(rows), { lineMedian: 52.5, groupMedian: 2 });
+    assert.deepEqual(rows.map((r) => r.saturated), [false, false, false, true, false, true, null, true, true]);
+});
+
+test('unseenGroups gives the Good-Turing singleton share and the Chao1 total', () => {
+    // Keys of 7 failing games out of 20 replayed: k1 three times, k2 twice,
+    // k3 and k4 once. f1 = 2 and f2 = 1: singletons 2/20 = 0.1 and Chao1
+    // 4 + 2 * 2 / (2 * 1) = 6.
+    assert.deepEqual(unseenGroups(['k1', 'k1', 'k1', 'k2', 'k2', 'k3', 'k4'], 20), { singletons: 0.1, chao1: 6 });
+    // No doubleton: the bias-corrected form, 3 + 3 * 2 / 2 = 6.
+    assert.deepEqual(unseenGroups(['a', 'b', 'c'], 10), { singletons: 0.3, chao1: 6 });
 });
 
 test('nextWeights shares core-hours by late-half yield and converts them to games', () => {
@@ -280,9 +314,14 @@ test('nextWeights shares core-hours by late-half yield and converts them to game
     // tenth of the mean rate (1/3): 1/30. f4 has no row and gets the mean.
     // Core-hour shares are those rates over their sum (1.3667); dividing by
     // core-hours per game (0.02, 0.01, 0.01, and for f4 their mean 0.01333)
-    // and scaling to 100 gives 32.2, 38.6, 3.4 and 25.8.
-    const row = (family, lateNewLines, lateNewGroups, coreHours) => ({ entry: 'x', family, games: 100, coreHours, lateCoreHours: 1, lateNewLines, lateNewGroups });
+    // and scaling to a mean of 10 (40 for four families) gives 12.9, 15.4,
+    // 1.4 and 10.3.
+    const row = (family, lateNewLines, lateNewGroups, coreHours, lateGames = 10) => ({ entry: 'x', family, games: 100, coreHours, lateGames, lateCoreHours: 1, lateNewLines, lateNewGroups });
     const w = nextWeights([row('f1', 30, 1, 2), row('f2', 10, 1, 1), row('f3', 0, 0, 1)], { entries: ['x'], families: ['f1', 'f2', 'f3', 'f4'], floor: 0.1 });
     assert.equal(w.useGroups, true);
-    assert.equal(w.arg, 'f1:32,f2:39,f3:3,f4:26');
+    assert.equal(w.arg, 'f1:13,f2:15,f3:1,f4:10');
+    // A late half of 9 games, under MIN_LATE_GAMES, is too small to rate,
+    // however much it found: its family gets the mean rate, as f4 did.
+    const small = nextWeights([row('f1', 30, 1, 2), row('f5', 500, 9, 1, 9)], { entries: ['x'], floor: 0.1 });
+    assert.equal(small.families.find((x) => x.family === 'f5').rate, null);
 });

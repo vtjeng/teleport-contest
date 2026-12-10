@@ -1,6 +1,10 @@
 // Generate batch 11 game specifications for bot/play.mjs (closed-loop play).
 // Usage: node rc-options.mjs --count 100 --seed 20261111 [--out inputs/games.jsonl] [--start 1] [--prefix g]
-//        [--families a,b,c] [--weights a:2,b:1]
+//        [--families a,b,c] [--weights a:2,b:1] [--omit-probe-kinds 0.5]
+// --omit-probe-kinds p: each mixall probe (also used by rcerrors and rcopts)
+// comes from a random subset of MIX_POOLS, each left out with probability p
+// (lib.mjs omitKinds()); the sources of a game that drew one name the kinds
+// kept.
 // Batch 11 aims at defect yield, not reach: every game is short (500-1,400
 // keys), uses debug mode to set up a state, and reaches its family's rare
 // actions within its first few hundred keys (see rc-options.mjs and README.md).
@@ -18,7 +22,7 @@
 // Character, date and rc mixes are batch 10's. Deterministic for --seed.
 import fs from 'node:fs';
 import path from 'node:path';
-import { BASE, VALID_CHARACTERS, makeRng } from '../lib.mjs';
+import { BASE, VALID_CHARACTERS, makeRng, omitKinds, omitProbeKindsArg } from '../lib.mjs';
 
 const args = process.argv.slice(2);
 const arg = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
@@ -254,6 +258,12 @@ const ITEM_HOWS = {
 const CLASS_W = [['WAND', 3], ['SCROLL', 3], ['POTION', 3], ['RING', 1.5], ['AMULET', 0.8], ['TOOL', 3], ['CONTAINER', 0.6], ['WEPTOOL', 0.4], ['SPELL', 2.5], ['FOOD', 1.5], ['CORPSE', 2.5]];
 const BEAST_HOW = [['fight', 4], ['letHit', 3], ['zap', 2], ['throw', 1.5], ['chat', 1], ['tame', 1], ['peaceful', 1], ['scroll', 1], ['apply', 1.5]];
 const FAMILIES = (arg('--families', '') || ALL_FAMILIES.join(',')).split(',');
+const OMIT_PROBE_KINDS = omitProbeKindsArg(args);
+// The pools the current game's mixall probes draw from: all of them, or the
+// subset game() keeps under --omit-probe-kinds; mixed says whether it drew one.
+let mixKinds = MIX_POOLS;
+let mixed = false;
+const pickMixKind = () => { mixed = true; return pick(mixKinds); };
 // --weights fam:w,fam:w (default equal): families assigned by weight in turn.
 const WEIGHTS = Object.fromEntries((arg('--weights', '') || '').split(',').filter(Boolean).map((x) => { const [f, w] = x.split(':'); return [f, Number(w)]; }));
 const ARMOR = ['blessed +3 elven mithril-coat', 'blessed +2 dwarvish mithril-coat', 'blessed +3 crystal plate mail', 'blessed +2 plate mail', 'blessed +3 studded leather armor'];
@@ -334,7 +344,7 @@ function probesFor(family, n, segIdx) {
             break;
         }
         case 'dropgap': out.push({ k: 'floor', what: pick(FLOOR_WHAT), how: weighted([['shipHole', 4], ['throwHole', 2], ['kickHole', 2], ['digHole', 2], ['boulderPool', 3], ['engulfWish', 3], ['levDrop', 2], ['polyDrop', 1.5]]) }); break;
-        case 'mixall': out.push(...probesFor(pick(MIX_POOLS), 1, segIdx)); break;
+        case 'mixall': out.push(...probesFor(pickMixKind(), 1, segIdx)); break;
         case 'extcmd': {
             const k = weighted(EXT_KINDS);
             const p = { k };
@@ -466,6 +476,8 @@ function segOpts(family, segIdx, nSegs, ctx) {
 
 function game(i, family) {
     const id = `${arg('--prefix', 'g')}${String(i).padStart(5, '0')}`;
+    mixed = false;
+    if (OMIT_PROBE_KINDS != null) mixKinds = omitKinds(rng, MIX_POOLS, OMIT_PROBE_KINDS);
     const character = nextCharacter();
     const botSeed = newSeed();
     let tokens; let lines = []; let rcKind = 'plain';
@@ -535,7 +547,7 @@ function game(i, family) {
     const m0 = segments[0].modeOpts;
     const kinds = family === 'bonesodd' ? [m0.deathState, m0.death] : (m0.probes || []).map((p) => p.name || p.state || p.form || p.how || p.cmd || p.k);
     const variant = `${family}-${[...new Set(kinds)].slice(0, 3).join('+')}`.replace(/\s+/gu, '_');
-    return { id, family, variant, bot: true, continueOnDeath: family !== 'bonesodd', twoSeg: segments.length > 1, rcSource: rcKind, sources: [variant], dateKind: date.kind, character, botSeed, segments };
+    return { id, family, variant, bot: true, continueOnDeath: family !== 'bonesodd', twoSeg: segments.length > 1, rcSource: rcKind, sources: OMIT_PROBE_KINDS != null && mixed ? [variant, `kinds:${mixKinds.join('+')}`] : [variant], dateKind: date.kind, character, botSeed, segments };
 }
 
 // Options a restored segment's rc changes (batch 8's restoreChange()).

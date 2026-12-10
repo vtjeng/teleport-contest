@@ -2,7 +2,8 @@
 // Usage: node level-loading.mjs --count 100 --seed 20261113 [--out inputs/games.jsonl] [--start 1] [--prefix g] [--families a,b] [--weights a:2,b:1] [--omit-probe-kinds 0.5]
 // --omit-probe-kinds p: a game's probes from other scenario families come
 // from a random subset of SCENARIO_FAMILIES, each left out with probability
-// p (lib.mjs omitKinds()); the game's sources name the kinds kept.
+// p (lib.mjs omitKinds()); the sources of a game that drew one name the
+// kinds kept.
 // Assembled in Phase I by concatenating part files that are not kept; edit this file.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -185,6 +186,10 @@ const OMIT_PROBE_KINDS = omitProbeKindsArg(args);
 // The scenario families the current game may mix in: all of them, or the
 // subset game() keeps under --omit-probe-kinds.
 let mixKinds = SCENARIO_FAMILIES;
+// Whether the current game drew a probe from mixKinds: only then does its
+// sources name them. Many families never mix.
+let mixed = false;
+const pickMixKind = () => { mixed = true; return pick(mixKinds); };
 // raw-keys.mjs runs a game's probes only for families it lists (round 2 lost
 // its new families' probes to this).
 for (const f of ALL_FAMILIES) if (!RAW_KEY_FAMILIES.has(f)) throw new Error(`raw-keys.mjs RAW_KEY_FAMILIES lacks ${f}`);
@@ -819,7 +824,7 @@ function segOpts(family, segIdx, ctx) {
         if (family === 'luadesx' && segIdx > 0) { let p; do p = luaScenario(); while (/flip/u.test(JSON.stringify(p))); return p; }
         if (['msgtypex', 'utf8x', 'symx', 'regexx', 'hilitex', 'perminvx', 'musicx', 'rcsyntax', 'wizcmdx', 'symlive', 'symrc', 'makeuniq', 'flipmake', 'symlive2', 'symrc2', 'symutf', 'farlookx'].includes(family)) return SCENARIO[family]();
         if (family === 'endx') return SCENARIO[pick(['mergex', 'detectx', 'kickx', 'makemonx', 'levelx'])]();
-        return chance(0.85) ? SCENARIO[family]() : SCENARIO[pick(mixKinds)]();
+        return chance(0.85) ? SCENARIO[family]() : SCENARIO[pickMixKind()]();
     });
     if (family === 'endx') o.probes.push(endProbe());
     return o;
@@ -827,6 +832,7 @@ function segOpts(family, segIdx, ctx) {
 
 function game(i, family) {
     const id = `${arg('--prefix', 'g')}${String(i).padStart(5, '0')}`;
+    mixed = false;
     if (OMIT_PROBE_KINDS != null) mixKinds = omitKinds(rng, SCENARIO_FAMILIES, OMIT_PROBE_KINDS);
     const character = nextCharacter();
     const botSeed = newSeed();
@@ -918,7 +924,7 @@ function game(i, family) {
     } else segments.push({ seed: newSeed(), datetime: date.dt, keys: total, end: 'stop', nethackrc: rc, ...base, modeOpts: segOpts(family, 0, ctx) });
     const kinds = (segments[0].modeOpts.probes || []).map((p) => p.name);
     const variant = `${family}-${[...new Set(kinds)].slice(0, 3).join('+')}`.replace(/\s+/gu, '_');
-    return { id, family, variant, bot: true, continueOnDeath: family !== 'bonesshk', twoSeg: segments.length > 1, rcSource: rcKind, sources: [variant, ...(OMIT_PROBE_KINDS == null ? [] : [`kinds:${mixKinds.join('+')}`]), ...new Set(kinds)].slice(0, 12), dateKind: date.kind, character, botSeed, segments };
+    return { id, family, variant, bot: true, continueOnDeath: family !== 'bonesshk', twoSeg: segments.length > 1, rcSource: rcKind, sources: [variant, ...(OMIT_PROBE_KINDS != null && mixed ? [`kinds:${mixKinds.join('+')}`] : []), ...new Set(kinds)].slice(0, 12), dateKind: date.kind, character, botSeed, segments };
 }
 
 // Families in turn by weight (deterministic): a smooth weighted round robin.

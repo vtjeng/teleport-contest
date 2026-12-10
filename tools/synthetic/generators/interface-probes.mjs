@@ -10,7 +10,7 @@
 // --omit-probe-kinds p: each game draws its probes from other families
 // (three in ten) from a random subset of the batch 23 and 24 probe kinds,
 // each left out with probability p (lib.mjs omitKinds()), instead of half
-// from each set; the game's sources name the kinds kept.
+// from each set; the sources of a game that drew one name the kinds kept.
 // Deterministic for a given argument list. Every typed key is one byte.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -628,6 +628,9 @@ function game(i, famOverride) {
     const id = `${PREFIX}${String(i).padStart(5, '0')}`;
     const family = famOverride || weighted(FAMILY_WEIGHTS);
     const mixKinds = OMIT_PROBE_KINDS == null ? null : omitKinds(rng, [...FAMILIES, ...OTHER24], OMIT_PROBE_KINDS);
+    // Whether any probe came from mixKinds: only then does the game's
+    // sources name them.
+    let mixed = false;
     const character = nextCharacter(family);
     const botSeed = newSeed();
     const play = playTokens(family);
@@ -646,7 +649,7 @@ function game(i, famOverride) {
     for (let k = 0; k < n; k++) {
         if (k > 0) { dt = laterDatetime(dt); if (changeDisplay) { disp = displayTokens(family); hlFields(); } }
         const np = k === 0 ? range(18, 36) : range(8, 18);
-        const probes = Array.from({ length: np }, () => (chance(0.7) ? P24[family]() : anyProbe(mixKinds)));
+        const probes = Array.from({ length: np }, () => (chance(0.7) ? P24[family]() : (mixed = true, anyProbe(mixKinds))));
         if (family === 'end24' && k === n - 1) { if (chance(0.3)) probes.push(escapeProbe()); probes.push(quitProbe()); }
         const between = [0, 2];
         const before = k === 0 ? range(3, 10) : range(0, 4);
@@ -660,7 +663,7 @@ function game(i, famOverride) {
         segments.push({ seed: newSeed(), datetime: dt, keys, end: k < n - 1 ? 'save' : 'stop', nethackrc: rcText(character, family, play, disp), style: 'explore', mode: family, modeOpts });
     }
     const variant = `${family}-${(segments[0].nethackrc.match(/menustyle:(\w+)/u) || [])[1]}`;
-    return { id, family, variant, bot: true, continueOnDeath: family !== 'end24', maxSegments: n + 2, twoSeg: n > 1, rcSource: 'disp24', sources: mixKinds ? [family, `kinds:${mixKinds.join('+')}`] : [family], dateKind: 'random', character, botSeed, segments };
+    return { id, family, variant, bot: true, continueOnDeath: family !== 'end24', maxSegments: n + 2, twoSeg: n > 1, rcSource: 'disp24', sources: mixKinds && mixed ? [family, `kinds:${mixKinds.join('+')}`] : [family], dateKind: 'random', character, botSeed, segments };
 }
 
 // --stratified gives each family the same number of games (in turn), for

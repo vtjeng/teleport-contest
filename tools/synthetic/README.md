@@ -375,8 +375,17 @@ both per core-hour. The header of `family-yield.mjs` defines each column.
 - **Late half.** The second half of a family's games, in id order. Its new
   lines and groups are those that the family's first half did not already
   find, and its rate is the family's marginal yield. The report marks a
-  family `saturated` when its late half has at least 10 games and both its
-  late-half rates fall under a tenth of the median over all such families.
+  family `saturated` when its late half has at least 10 games, its late-half
+  line rate falls under a tenth of the median, and its late half adds at
+  most one new group or a group rate under a tenth of the median. The
+  medians run over the generator entries' families, not the pilots' or the
+  challenges'.
+- **Unseen groups.** `singletons` is the Good-Turing estimate of the chance
+  that the family's next game shows a group its replay has not shown: the
+  groups with one member game, over the games replayed. `chao1` estimates
+  the family's total groups. Both use one entry's family, a fixed generator
+  configuration; pooling batches whose generators were tuned between them
+  would bias them low.
 
 `family-yield.mjs weights --report <yield.json> --entries <entry,...>`
 turns the late-half rates into `--weights` for the next batch. For each
@@ -384,19 +393,26 @@ family it takes the row of the latest listed entry. A family's yield is
 its share of the listed families' late-half new lines, averaged with its
 share of their late-half new groups when every family has group figures;
 its rate is that yield per late-half core-hour. A rate under a tenth of the
-mean rate (`--floor`) is raised to it, and a family without a row gets the
-mean rate. Each family receives core-hours in proportion to its rate, and
-its weight is that share divided by its core-hours per game, scaled to
-about 100 with a minimum of 1. Only `rc-options.mjs`, `rare-commands.mjs`,
-`level-loading.mjs`, `coverage-directed.mjs` and
-`coverage-directed-v1.mjs` read `--weights`. A late half of a few games
-gives a noisy rate, so leave such families out with `--families` or check
-the report's `late games` column first.
+mean rate (`--floor`) is raised to it. A family without a row, or whose
+late half has fewer than 10 games, gets the mean rate, because so few games
+give a noisy rate. Each family receives core-hours in proportion to its
+rate, and its weight is that share divided by its core-hours per game,
+scaled to a mean of 10 with a minimum of 1. Only `rc-options.mjs`,
+`rare-commands.mjs`, `level-loading.mjs`, `coverage-directed.mjs` and
+`coverage-directed-v1.mjs` read `--weights`.
+
+The rule is deterministic so that a reader can recompute each weight. A
+bandit such as Thompson sampling, with a discount on old rewards because
+fixes change a family's yield, would adapt between batches; it needs a
+reward per game from batches recorded with its weights, which no batch has
+yet.
 
 ### Measure the Phase II corpus pool
 
 The coverage pass of the Phase II corpus ("Phase II corpus", step 2)
-recorded the pool of 50,847 games once in C, and the failure tracker keeps
+recorded the pool once in C on four cloud VMs, whose jobs hold 50,847
+games; the 12 short strong-bot and long-natural games ran locally and are
+not among them. The failure tracker keeps
 `agg.mjs` output of each Phase I batch's first replay. Fetch the pass's
 results and gains into a directory of your own:
 
@@ -428,28 +444,44 @@ vCPUs for the pass, about 4.9 vCPU-hours per core-hour of `recordMs`.
 
 The figures have these limits:
 
-- Lines come from the Phase II coverage recorder; the job's
-  `targets.json` lists 56,903 target lines, not the 36,266 of the map in
-  `tools/coverage-map/README.md`.
+- Lines come from the Phase II coverage recorder. The `targets.json` in the
+  jobs' bundle lists 56,903 target lines, not the 36,266 of the map in
+  `tools/coverage-map/README.md`, and the larger list was not checked to
+  contain the smaller. If it does, up to 20,637 of the lines counted are
+  ones the regression recordings already run, which inflates the first
+  entries most.
 - Groups come from the Phase I recorder and the port at each batch's first
   replay, so a defect the port had fixed by then counts for no later batch.
-  An `agg.mjs` key holds screen text, so one defect can make several keys.
-- Each game counts only its first mismatch.
+- First-mismatch groups split some defects and merge others (Klees et al.,
+  CCS 2018, found the same for crash buckets). An `agg.mjs` key holds
+  screen text, so one defect can make several keys, and each game counts
+  only its first mismatch, so a defect behind another is not counted.
 - Batches 4, 19, 21, 22 and 24 and the strong bot have no kept first
   replay, so their groups read `no data`.
 
 ## Swarm configurations
 
-`display-only.mjs`, `interface-probes.mjs`, `rare-commands.mjs` and
-`level-loading.mjs` mix probes of other families into a game's agenda.
-With `--omit-probe-kinds <p>`, each game draws those probes from a random
-subset of the kinds, each kind left out with probability `p`, keeping at
-least one (`lib.mjs` `omitKinds()`), as in swarm testing (Groce et al.,
-ISSTA 2012). Swarm testing gives some games long runs without the kinds
-that would interrupt or mask others. Each game's `sources` lists the kept
-kinds as `kinds:<a>+<b>...`, which `worker.mjs` copies into
-`results.jsonl`. Without the option a generator makes no extra draw and
-writes the games it always wrote. No swarm game has been recorded yet.
+Six generators mix probes of other families into a game's agenda. With
+`--omit-probe-kinds <p>`, each game draws those probes from a random subset
+of the kinds, each kind left out with probability `p`, keeping at least one
+(`lib.mjs` `omitKinds()`), as in swarm testing (Groce et al., ISSTA 2012).
+Swarm testing gives some games long runs without the kinds that would
+interrupt or mask others. A game that drew a mixed probe lists the kept
+kinds in its `sources` as `kinds:<a>+<b>...`, which `worker.mjs` copies
+into `results.jsonl`. Without the option a generator makes no extra draw
+and writes the games it always wrote. No swarm game has been recorded yet.
+
+The option narrows only the mixed share of each agenda:
+
+| Generator | Probes mixed from other kinds |
+| --- | --- |
+| `display-only.mjs`, `interface-probes.mjs` | three in ten, in every family |
+| `rare-commands.mjs` | 15%, and all of `mix12` |
+| `level-loading.mjs`, `coverage-directed.mjs` | 15% in the scenario families (`makemonx` to `visionx`); the other families do not mix |
+| `rc-options.mjs` | the `mixall` probes, which `rcerrors` and `rcopts` also use |
+
+In 60 games of each with seed 5, 14 `level-loading` games, 9 `rc-options`
+games and 5 `coverage-directed` games drew a mixed probe.
 
 ```
 node $T/generators/level-loading.mjs --count 200 --seed <new seed> --prefix sw- --omit-probe-kinds 0.5 --out inputs/games.jsonl

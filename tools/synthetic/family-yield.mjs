@@ -40,11 +40,26 @@
 // first half ran; its new groups are new groups with no member in the
 // family's first half. The late half's rate is the family's marginal yield:
 // what more games of it would add. A family is 'saturated' when its late half
-// has at least MIN_LATE_GAMES games and its late-half rate of new lines per
-// core-hour is under SATURATED_SHARE of the median of that rate over every
-// such family, and so is its late-half rate of new groups, where known. The
-// test is relative because a family of hundreds of games almost never adds
-// nothing at all; it says which families add least per hour of C.
+// has at least MIN_LATE_GAMES games, its late-half rate of new lines per
+// core-hour is under SATURATED_SHARE of the median of that rate, and its late
+// half adds at most one new group or a group rate under SATURATED_SHARE of
+// that median. The medians run over the families of generator entries (not
+// EXTRA_ENTRIES) with enough late games. The test is relative because a
+// family of hundreds of games almost never adds nothing at all; it says which
+// families add least per hour of C.
+//
+// Two figures estimate what a family's replayed games left unseen, from the
+// groups of its own games only (all groups, new or not; each game counts
+// once, by its first mismatch). They are valid only for one fixed generator
+// configuration, which an entry's family is; pooling batches whose families
+// were tuned between them would bias them low.
+//   singletons  Good-Turing: the groups with one member game, over the games
+//               replayed. It estimates the chance that the next game shows a
+//               group not yet seen; near 0 means the family stopped finding
+//               new mismatches.
+//   chao1       Chao1 estimate of the family's total groups: S + f1^2/(2 f2),
+//               or S + f1(f1 - 1)/2 when f2 is 0, where S is the groups seen
+//               and f1, f2 those with one and two member games.
 import fs from 'node:fs';
 import path from 'node:path';
 import { readJsonl } from './lib.mjs';
@@ -70,10 +85,6 @@ export function entryOf(id, order) {
 // agg.mjs writes ids and families as JSON; the tracker's copies of some
 // batches hold them as Python reprs ("['g1', 'g2']", "{'f': 6}").
 function reprList(v) { return Array.isArray(v) ? v : [...String(v).matchAll(/'([^']*)'/gu)].map((m) => m[1]); }
-function reprCounts(v) {
-    if (v && typeof v === 'object') return v;
-    return Object.fromEntries([...String(v).matchAll(/'([^']*)':\s*(\d+)/gu)].map((m) => [m[1], Number(m[2])]));
-}
 // One agg summary as {games: {family: games in the replay}, groups: [{key, ids}]}.
 export function parseAgg(summary) {
     const games = {};
@@ -106,6 +117,7 @@ export function yieldTable(games, groupsByEntry, order) {
         const agg = groupsByEntry[entry] ?? null;
         // Group members by full id; a group is new when its key is.
         const newGroupsOf = new Map(); // game id -> keys of new groups it is in
+        const groupOf = new Map(); // game id -> key of its group
         const keysHere = new Set();
         let entryNewGroups = null;
         if (agg) {
@@ -115,6 +127,7 @@ export function yieldTable(games, groupsByEntry, order) {
                 for (const short of grp.ids) {
                     const id = `${entry}-${short}`;
                     if (!idsHere.has(id)) { unresolved.push(id); continue; }
+                    groupOf.set(id, grp.key);
                     if (keysBefore.has(grp.key)) continue;
                     entryNewGroups.add(grp.key);
                     if (!newGroupsOf.has(id)) newGroupsOf.set(id, new Set());
@@ -153,7 +166,7 @@ export function yieldTable(games, groupsByEntry, order) {
             const row = {
                 entry, family, games: fg.length, measuredGames: measured, coreHours: ms / MS_PER_HOUR,
                 newLines: lines.size, lateGames: fg.length - half, lateCoreHours: lateMs / MS_PER_HOUR, lateNewLines: lateLines.size,
-                groupGames: null, groupCoreHours: null, newGroups: null, lateNewGroups: null,
+                groupGames: null, groupCoreHours: null, newGroups: null, lateNewGroups: null, singletons: null, chao1: null,
             };
             if (agg) {
                 // The first replay may cover part of a batch (batch 5's
@@ -164,6 +177,7 @@ export function yieldTable(games, groupsByEntry, order) {
                 const keys = new Set(); const firstKeys = new Set();
                 fg.forEach((g, i) => { for (const k of newGroupsOf.get(g.id) ?? []) { keys.add(k); if (i < half) firstKeys.add(k); } });
                 row.newGroups = keys.size;
+                Object.assign(row, unseenGroups(fg.map((g) => groupOf.get(g.id)).filter(Boolean), row.groupGames));
                 // The late half is known only when the replay covered every
                 // game of the family.
                 row.lateNewGroups = row.groupGames === fg.length ? [...keys].filter((k) => !firstKeys.has(k)).length : null;
@@ -182,19 +196,31 @@ export function yieldTable(games, groupsByEntry, order) {
     return { rows, entries: entryRows, unresolved };
 }
 
+// Good-Turing singleton share and Chao1 total (see the header) from the
+// group key of each failing game of one family, out of replayed games.
+export function unseenGroups(keys, replayed) {
+    const members = new Map();
+    for (const k of keys) members.set(k, (members.get(k) ?? 0) + 1);
+    const seen = members.size;
+    const f1 = [...members.values()].filter((n) => n === 1).length;
+    const f2 = [...members.values()].filter((n) => n === 2).length;
+    return { singletons: replayed ? f1 / replayed : null, chao1: seen + (f2 ? (f1 * f1) / (2 * f2) : (f1 * (f1 - 1)) / 2) };
+}
+
 const median = (xs) => { const a = [...xs].sort((x, y) => x - y); return a.length ? (a.length % 2 ? a[(a.length - 1) / 2] : (a[a.length / 2 - 1] + a[a.length / 2]) / 2) : null; };
 // Sets each row's saturated to true, false, or null when its late half has
 // fewer than MIN_LATE_GAMES games (see the header).
 export function markSaturated(rows) {
     const big = rows.filter((r) => r.lateGames >= MIN_LATE_GAMES && r.lateCoreHours > 0);
+    const reference = big.filter((r) => !EXTRA_ENTRIES.includes(r.entry) && r.entry !== 'other');
     const lineRate = (r) => r.lateNewLines / r.lateCoreHours;
     const groupRate = (r) => r.lateNewGroups / r.lateCoreHours;
-    const lineMedian = median(big.map(lineRate));
-    const groupMedian = median(big.filter((r) => r.lateNewGroups != null).map(groupRate));
+    const lineMedian = median(reference.map(lineRate));
+    const groupMedian = median(reference.filter((r) => r.lateNewGroups != null).map(groupRate));
     for (const r of rows) {
         if (!big.includes(r)) { r.saturated = null; continue; }
         const lowLines = lineRate(r) < SATURATED_SHARE * lineMedian;
-        const lowGroups = r.lateNewGroups == null || groupRate(r) < SATURATED_SHARE * groupMedian;
+        const lowGroups = r.lateNewGroups == null || r.lateNewGroups <= 1 || groupRate(r) < SATURATED_SHARE * groupMedian;
         r.saturated = lowLines && lowGroups;
     }
     return { lineMedian, groupMedian };
@@ -206,15 +232,17 @@ export function markSaturated(rows) {
 // it found, averaged with its share of their late-half new groups when every
 // family has group figures; its rate is that yield per late-half core-hour.
 // A rate under floor times the mean rate is raised to it, so that no family
-// stops being tried; a family with no row gets the mean rate. Each family's
-// share of core-hours is its rate over the sum of rates, and its share of
-// games is that share over its mean cost per game, rounded to whole weights
-// that sum to about 100, each at least 1.
+// stops being tried. A family with no row, or with a late half of fewer than
+// MIN_LATE_GAMES games, whose rate would be noise, gets the mean rate. Each
+// family's share of core-hours is its rate over the sum of rates, and its
+// share of games is that share over its mean cost per game, rounded to whole
+// weights that average 10, each at least 1, so a floored family's weight
+// stays distinct from an average one's.
 export function nextWeights(rows, { entries, families = null, floor = 0.1 }) {
     const latest = new Map();
     for (const r of rows) if (entries.includes(r.entry) && (!families || families.includes(r.family))) latest.set(r.family, r);
     const names = families ?? [...latest.keys()];
-    const measured = names.filter((f) => latest.has(f));
+    const measured = names.filter((f) => latest.has(f) && latest.get(f).lateGames >= MIN_LATE_GAMES);
     const useGroups = measured.length > 0 && measured.every((f) => latest.get(f).lateNewGroups != null);
     const sumLines = measured.reduce((s, f) => s + latest.get(f).lateNewLines, 0);
     const sumGroups = useGroups ? measured.reduce((s, f) => s + latest.get(f).lateNewGroups, 0) : 0;
@@ -231,7 +259,7 @@ export function nextWeights(rows, { entries, families = null, floor = 0.1 }) {
     const out = [];
     for (const f of names) {
         const r = latest.get(f);
-        const raw = rate.has(f) ? rate.get(f) : null;
+        const raw = rate.has(f) ? rate.get(f) : null; // null: given the mean
         const used = raw == null ? mean : Math.max(raw, floor * mean);
         const hoursPerGame = r && r.games ? r.coreHours / r.games : null;
         out.push({ family: f, entry: r?.entry ?? null, rate: raw, usedRate: used, hoursPerGame });
@@ -243,7 +271,7 @@ export function nextWeights(rows, { entries, families = null, floor = 0.1 }) {
     const meanCost = known.length ? known.reduce((s, x) => s + x.hoursPerGame, 0) / known.length : 1;
     for (const x of out) x.gameShare = x.coreHourShare / (x.hoursPerGame || meanCost);
     const sumGames = out.reduce((s, x) => s + x.gameShare, 0) || 1;
-    for (const x of out) x.weight = Math.max(1, Math.round(100 * x.gameShare / sumGames));
+    for (const x of out) x.weight = Math.max(1, Math.round(10 * out.length * x.gameShare / sumGames));
     return { useGroups, families: out, arg: out.map((x) => `${x.family}:${x.weight}`).join(',') };
 }
 
@@ -268,12 +296,12 @@ function report(args) {
     }
     const t = yieldTable(games, groupsByEntry, order);
     if (t.unresolved.length) console.log(`warning: ${t.unresolved.length} group member ids match no game in --results (first: ${t.unresolved.slice(0, 5).join(', ')})`);
-    const head = ['entry', 'family', 'games', 'core-h', 'new lines', 'lines/core-h', 'late games', 'late new lines', 'late lines/core-h', 'replayed', 'new groups', 'groups/core-h', 'late new groups', 'saturated'];
+    const head = ['entry', 'family', 'games', 'core-h', 'new lines', 'lines/core-h', 'late games', 'late new lines', 'late lines/core-h', 'replayed', 'new groups', 'groups/core-h', 'late new groups', 'singletons', 'chao1', 'saturated'];
     const lines = [`| ${head.join(' | ')} |`, `| ${head.map((h, i) => (i < 2 || i === head.length - 1 ? '---' : '---:')).join(' | ')} |`];
     for (const e of t.entries) {
-        lines.push(`| **${e.entry}** | all | ${e.games} | ${fmt(e.coreHours, 2)} | ${e.newLines} | ${fmt(per(e.newLines, e.coreHours), 0)} | | | | ${fmt(e.groupGames)} | ${fmt(e.newGroups)} | ${fmt(per(e.newGroups, e.groupCoreHours), 1)} | | |`);
+        lines.push(`| **${e.entry}** | all | ${e.games} | ${fmt(e.coreHours, 2)} | ${e.newLines} | ${fmt(per(e.newLines, e.coreHours), 0)} | | | | ${fmt(e.groupGames)} | ${fmt(e.newGroups)} | ${fmt(per(e.newGroups, e.groupCoreHours), 1)} | | | | |`);
         for (const r of t.rows.filter((x) => x.entry === e.entry)) {
-            lines.push(`| ${r.entry} | ${r.family} | ${r.games} | ${fmt(r.coreHours, 2)} | ${r.newLines} | ${fmt(per(r.newLines, r.coreHours), 0)} | ${r.lateGames} | ${r.lateNewLines} | ${fmt(per(r.lateNewLines, r.lateCoreHours), 0)} | ${fmt(r.groupGames)} | ${fmt(r.newGroups)} | ${fmt(per(r.newGroups, r.groupCoreHours), 1)} | ${fmt(r.lateNewGroups)} | ${r.saturated == null ? 'few games' : r.saturated ? 'yes' : 'no'} |`);
+            lines.push(`| ${r.entry} | ${r.family} | ${r.games} | ${fmt(r.coreHours, 2)} | ${r.newLines} | ${fmt(per(r.newLines, r.coreHours), 0)} | ${r.lateGames} | ${r.lateNewLines} | ${fmt(per(r.lateNewLines, r.lateCoreHours), 0)} | ${fmt(r.groupGames)} | ${fmt(r.newGroups)} | ${fmt(per(r.newGroups, r.groupCoreHours), 1)} | ${fmt(r.lateNewGroups)} | ${fmt(r.singletons, 3)} | ${fmt(r.chao1, 0)} | ${r.saturated == null ? 'few games' : r.saturated ? 'yes' : 'no'} |`);
         }
     }
     console.log(lines.join('\n'));

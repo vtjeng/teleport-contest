@@ -10,7 +10,8 @@
 // Usage: node display-only.mjs --count 100 --seed 2026230101 --prefix p1- [--out inputs/x.jsonl] [--omit-probe-kinds 0.5]
 // --omit-probe-kinds p: each game draws its probes from other families
 // (three in ten) from a random subset of them, each left out with
-// probability p (lib.mjs omitKinds()); the game's sources name the kinds kept.
+// probability p (lib.mjs omitKinds()); the sources of a game that drew one
+// name the kinds kept.
 // Deterministic for a given argument list. Every typed key is one byte
 // (refuses a character above U+00FF).
 import fs from 'node:fs';
@@ -340,6 +341,10 @@ function game(i) {
     const family = weighted(FAMILY_WEIGHTS);
     const otherKinds = FAMILIES.filter((f) => f !== 'dbg23');
     const mixKinds = OMIT_PROBE_KINDS == null ? otherKinds : omitKinds(rng, otherKinds, OMIT_PROBE_KINDS);
+    // Whether any probe came from mixKinds: only then does the game's
+    // sources name them.
+    let mixed = false;
+    const pickMixKind = () => { mixed = true; return pick(mixKinds); };
     const character = nextCharacter();
     const botSeed = newSeed();
     const play = playTokens();
@@ -354,7 +359,7 @@ function game(i) {
     for (let k = 0; k < n; k++) {
         if (k > 0) { dt = laterDatetime(dt); if (changeDisplay) disp = displayTokens(family); }
         const np = k === 0 ? range(18, 36) : range(8, 18);
-        const probes = Array.from({ length: np }, () => P[chance(0.7) ? family : pick(mixKinds)]());
+        const probes = Array.from({ length: np }, () => P[chance(0.7) ? family : pickMixKind()]());
         if (debug && k === 0) probes.unshift(dbgStart());
         const between = [0, 2];
         const before = k === 0 ? range(3, 10) : range(0, 4);
@@ -370,7 +375,7 @@ function game(i) {
         segments.push({ seed: newSeed(), datetime: dt, keys, end: k < n - 1 ? 'save' : 'stop', nethackrc: rcText(character, play, disp), style: 'explore', mode: family, modeOpts });
     }
     const variant = `${family}-${segments[0].nethackrc.match(/menustyle:(\w+)/u)[1]}`;
-    return { id, family, variant, bot: true, continueOnDeath: true, maxSegments: n + 2, twoSeg: n > 1, rcSource: 'disp23', sources: OMIT_PROBE_KINDS == null ? [family] : [family, `kinds:${mixKinds.join('+')}`], dateKind: 'random', character, botSeed, segments };
+    return { id, family, variant, bot: true, continueOnDeath: true, maxSegments: n + 2, twoSeg: n > 1, rcSource: 'disp23', sources: OMIT_PROBE_KINDS != null && mixed ? [family, `kinds:${mixKinds.join('+')}`] : [family], dateKind: 'random', character, botSeed, segments };
 }
 
 const out = [];
