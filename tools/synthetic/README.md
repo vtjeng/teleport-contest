@@ -352,6 +352,109 @@ menu, hunger event, left by level teleport), and `quest-text-restore-303`
 and `quest-text-restore-195` (quest text reloaded on the goal and home
 levels after a restore).
 
+## Family yield
+
+Before choosing the families and `--weights` of a new batch, measure what
+each family found per hour of C recording. `family-yield.mjs report` prints,
+for each batch entry and each family in it, the games, the C core-hours, the
+new target lines of the coverage map and the new first-mismatch groups, with
+both per core-hour. The header of `family-yield.mjs` defines each column.
+
+- **Cost.** A game's cost is its `recordMs` in `run.mjs` results: the
+  wall-clock time one worker spent recording it in C. With one game per
+  worker, a worker-hour stands for a core-hour; it is not measured CPU time.
+- **New lines.** A target line (`game-gains.mjs` rows) is new to an entry
+  when no game of an earlier entry ran it, so the figures depend on the
+  entry order (`--order`, by default the order of `batches.json`). Every
+  family of an entry that ran a new line is credited with it.
+- **New groups.** A group of `agg.mjs` output for the entry's first replay
+  is new when no earlier entry's first replay had a group with the same key.
+  Groups of category `cfail` are left out. When the first replay covered
+  part of a batch, its cost is the family's mean cost per game times the
+  games `agg.mjs` counted.
+- **Late half.** The second half of a family's games, in id order. Its new
+  lines and groups are those that the family's first half did not already
+  find, and its rate is the family's marginal yield. The report marks a
+  family `saturated` when its late half has at least 10 games and both its
+  late-half rates fall under a tenth of the median over all such families.
+
+`family-yield.mjs weights --report <yield.json> --entries <entry,...>`
+turns the late-half rates into `--weights` for the next batch. For each
+family it takes the row of the latest listed entry. A family's yield is
+its share of the listed families' late-half new lines, averaged with its
+share of their late-half new groups when every family has group figures;
+its rate is that yield per late-half core-hour. A rate under a tenth of the
+mean rate (`--floor`) is raised to it, and a family without a row gets the
+mean rate. Each family receives core-hours in proportion to its rate, and
+its weight is that share divided by its core-hours per game, scaled to
+about 100 with a minimum of 1. Only `rc-options.mjs`, `rare-commands.mjs`,
+`level-loading.mjs`, `coverage-directed.mjs` and
+`coverage-directed-v1.mjs` read `--weights`. A late half of a few games
+gives a noisy rate, so leave such families out with `--families` or check
+the report's `late games` column first.
+
+### Measure the Phase II corpus pool
+
+The coverage pass of the Phase II corpus ("Phase II corpus", step 2)
+recorded the pool of 50,847 games once in C, and the failure tracker keeps
+`agg.mjs` output of each Phase I batch's first replay. Fetch the pass's
+results and gains into a directory of your own:
+
+```
+export CLOUDSDK_CONFIG=$HOME/.gcp/teleport-gcloud
+for j in 1 2 3 4; do
+  mkdir -p yield/p2cov-$j
+  gcloud storage cp gs://vtjeng-teleport-replays/jobs/p2cov-$j/{results,gains}.jsonl yield/p2cov-$j/
+done
+```
+
+Leave out `p2cov-smoke`: its 120 games are also in `p2cov-1` to `p2cov-4`.
+Then give the report each results and gains file, and one `--groups` per
+batch whose first replay the tracker kept
+(`.cache/lead/tracker/tmp/b<batch>-first.json` in the lead cache, batches 1
+to 3, 5 to 18, 20 and 23):
+
+```
+node family-yield.mjs report \
+    --results yield/p2cov-1/results.jsonl --gains yield/p2cov-1/gains.jsonl ... \
+    --groups session-keys=<lead cache>/tracker/tmp/b1-first.json ... \
+    --json yield/yield.json
+```
+
+On 11 December 2026 this run gave 26.8 core-hours over 50,847 games.
+Summed over the four VMs, `recordMs` is about 40 workers times 95% of each
+run's duration in `run.log`, and the ledger billed 2.19 VM-hours of 60
+vCPUs for the pass, about 4.9 vCPU-hours per core-hour of `recordMs`.
+
+The figures have these limits:
+
+- Lines come from the Phase II coverage recorder; the job's
+  `targets.json` lists 56,903 target lines, not the 36,266 of the map in
+  `tools/coverage-map/README.md`.
+- Groups come from the Phase I recorder and the port at each batch's first
+  replay, so a defect the port had fixed by then counts for no later batch.
+  An `agg.mjs` key holds screen text, so one defect can make several keys.
+- Each game counts only its first mismatch.
+- Batches 4, 19, 21, 22 and 24 and the strong bot have no kept first
+  replay, so their groups read `no data`.
+
+## Swarm configurations
+
+`display-only.mjs`, `interface-probes.mjs`, `rare-commands.mjs` and
+`level-loading.mjs` mix probes of other families into a game's agenda.
+With `--omit-probe-kinds <p>`, each game draws those probes from a random
+subset of the kinds, each kind left out with probability `p`, keeping at
+least one (`lib.mjs` `omitKinds()`), as in swarm testing (Groce et al.,
+ISSTA 2012). Swarm testing gives some games long runs without the kinds
+that would interrupt or mask others. Each game's `sources` lists the kept
+kinds as `kinds:<a>+<b>...`, which `worker.mjs` copies into
+`results.jsonl`. Without the option a generator makes no extra draw and
+writes the games it always wrote. No swarm game has been recorded yet.
+
+```
+node $T/generators/level-loading.mjs --count 200 --seed <new seed> --prefix sw- --omit-probe-kinds 0.5 --out inputs/games.jsonl
+```
+
 ## Pilot
 
 On 28 and 29 November 2026 (PST), 50 new games from six generators of four
