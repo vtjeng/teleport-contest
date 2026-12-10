@@ -30,6 +30,28 @@ export function makeRng(seed) {
     };
 }
 
+// ---------------------------------------------------------------- swarm
+// Swarm configurations (Groce et al., "Swarm testing", ISSTA 2012): rather
+// than mix every probe kind into every game, each game leaves out a random
+// subset, so that some games run long without the kinds that would
+// interrupt or mask others. omitKinds() drops each kind with probability
+// omit and keeps at least one. The generators call it only under
+// --omit-probe-kinds, so a generator run without that option makes no extra
+// draw and writes the games it always wrote.
+export function omitKinds(rng, kinds, omit) {
+    const kept = kinds.filter(() => rng.next() >= omit);
+    return kept.length ? kept : [kinds[rng.int(kinds.length)]];
+}
+// The --omit-probe-kinds value: null when absent, else a probability
+// strictly between 0 and 1.
+export function omitProbeKindsArg(args) {
+    const i = args.indexOf('--omit-probe-kinds');
+    if (i < 0) return null;
+    const p = Number(args[i + 1]);
+    if (!(p > 0 && p < 1)) throw new Error(`--omit-probe-kinds needs a probability between 0 and 1, not ${args[i + 1]}`);
+    return p;
+}
+
 // ---------------------------------------------------------------- sessions
 export function listSessionFiles(repo) {
     const out = [];

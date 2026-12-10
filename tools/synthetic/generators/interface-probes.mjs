@@ -6,17 +6,22 @@
 // editing, symbol sets and SYMBOLS=, key bindings, options batch 23 left
 // alone, insight windows after play, and rc-only option forms. Batch 23's
 // probes (copied below from display-only.mjs) fill 30% of each agenda.
-// Usage: node interface-probes.mjs --count 40 --seed 2026240101 --prefix p1- [--stratified] [--out inputs/x.jsonl]
+// Usage: node interface-probes.mjs --count 40 --seed 2026240101 --prefix p1- [--stratified] [--out inputs/x.jsonl] [--omit-probe-kinds 0.5]
+// --omit-probe-kinds p: each game draws its probes from other families
+// (three in ten) from a random subset of the batch 23 and 24 probe kinds,
+// each left out with probability p (lib.mjs omitKinds()), instead of half
+// from each set; the game's sources name the kinds kept.
 // Deterministic for a given argument list. Every typed key is one byte.
 import fs from 'node:fs';
 import path from 'node:path';
-import { BASE, VALID_CHARACTERS, makeRng } from '../lib.mjs';
+import { BASE, VALID_CHARACTERS, makeRng, omitKinds, omitProbeKindsArg } from '../lib.mjs';
 
 const args = process.argv.slice(2);
 const arg = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
 const COUNT = Number(arg('--count', '100'));
 const SEED = Number(arg('--seed', '2026240101'));
 const PREFIX = arg('--prefix', 'g24-');
+const OMIT_PROBE_KINDS = omitProbeKindsArg(args);
 const OUT = path.resolve(BASE, arg('--out', `inputs/${PREFIX.replace(/-$/u, '')}.jsonl`));
 const rng = makeRng(SEED);
 const chance = (p) => rng.next() < p;
@@ -610,11 +615,19 @@ const INTERFACE_PROBE_FAMILIES = FAMILY_WEIGHTS.map(([f]) => f);
 // is what the rc sets.
 P24.rc24 = () => (chance(0.5) ? P24[pick(['opts24', 'hl24', 'ins24', 'sym24'])]() : P[pick(OLD)]());
 const FAMILIES = Object.keys(P).filter((f) => f !== 'dbg23');
-const anyProbe = () => (chance(0.5) ? P[pick(FAMILIES)]() : P24[pick(INTERFACE_PROBE_FAMILIES.filter((f) => f !== 'start24' && f !== 'rc24'))]());
+const OTHER24 = INTERFACE_PROBE_FAMILIES.filter((f) => f !== 'start24' && f !== 'rc24');
+// mixKinds: the kinds a game kept under --omit-probe-kinds (names from both
+// sets, which share none), or null for the half-and-half draw.
+const anyProbe = (mixKinds) => {
+    if (!mixKinds) return chance(0.5) ? P[pick(FAMILIES)]() : P24[pick(OTHER24)]();
+    const kind = pick(mixKinds);
+    return (P24[kind] ?? P[kind])();
+};
 
 function game(i, famOverride) {
     const id = `${PREFIX}${String(i).padStart(5, '0')}`;
     const family = famOverride || weighted(FAMILY_WEIGHTS);
+    const mixKinds = OMIT_PROBE_KINDS == null ? null : omitKinds(rng, [...FAMILIES, ...OTHER24], OMIT_PROBE_KINDS);
     const character = nextCharacter(family);
     const botSeed = newSeed();
     const play = playTokens(family);
@@ -633,7 +646,7 @@ function game(i, famOverride) {
     for (let k = 0; k < n; k++) {
         if (k > 0) { dt = laterDatetime(dt); if (changeDisplay) { disp = displayTokens(family); hlFields(); } }
         const np = k === 0 ? range(18, 36) : range(8, 18);
-        const probes = Array.from({ length: np }, () => (chance(0.7) ? P24[family]() : anyProbe()));
+        const probes = Array.from({ length: np }, () => (chance(0.7) ? P24[family]() : anyProbe(mixKinds)));
         if (family === 'end24' && k === n - 1) { if (chance(0.3)) probes.push(escapeProbe()); probes.push(quitProbe()); }
         const between = [0, 2];
         const before = k === 0 ? range(3, 10) : range(0, 4);
@@ -647,7 +660,7 @@ function game(i, famOverride) {
         segments.push({ seed: newSeed(), datetime: dt, keys, end: k < n - 1 ? 'save' : 'stop', nethackrc: rcText(character, family, play, disp), style: 'explore', mode: family, modeOpts });
     }
     const variant = `${family}-${(segments[0].nethackrc.match(/menustyle:(\w+)/u) || [])[1]}`;
-    return { id, family, variant, bot: true, continueOnDeath: family !== 'end24', maxSegments: n + 2, twoSeg: n > 1, rcSource: 'disp24', sources: [family], dateKind: 'random', character, botSeed, segments };
+    return { id, family, variant, bot: true, continueOnDeath: family !== 'end24', maxSegments: n + 2, twoSeg: n > 1, rcSource: 'disp24', sources: mixKinds ? [family, `kinds:${mixKinds.join('+')}`] : [family], dateKind: 'random', character, botSeed, segments };
 }
 
 // --stratified gives each family the same number of games (in turn), for

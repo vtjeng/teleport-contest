@@ -7,18 +7,22 @@
 // drawn per game. dbg23 games (about one in nine) run in debug mode and
 // start with wishes for a long, varied inventory; every other family runs
 // in normal mode.
-// Usage: node display-only.mjs --count 100 --seed 2026230101 --prefix p1- [--out inputs/x.jsonl]
+// Usage: node display-only.mjs --count 100 --seed 2026230101 --prefix p1- [--out inputs/x.jsonl] [--omit-probe-kinds 0.5]
+// --omit-probe-kinds p: each game draws its probes from other families
+// (three in ten) from a random subset of them, each left out with
+// probability p (lib.mjs omitKinds()); the game's sources name the kinds kept.
 // Deterministic for a given argument list. Every typed key is one byte
 // (refuses a character above U+00FF).
 import fs from 'node:fs';
 import path from 'node:path';
-import { BASE, VALID_CHARACTERS, makeRng } from '../lib.mjs';
+import { BASE, VALID_CHARACTERS, makeRng, omitKinds, omitProbeKindsArg } from '../lib.mjs';
 
 const args = process.argv.slice(2);
 const arg = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
 const COUNT = Number(arg('--count', '100'));
 const SEED = Number(arg('--seed', '2026230101'));
 const PREFIX = arg('--prefix', 'g23-');
+const OMIT_PROBE_KINDS = omitProbeKindsArg(args);
 const OUT = path.resolve(BASE, arg('--out', `inputs/${PREFIX.replace(/-$/u, '')}.jsonl`));
 const rng = makeRng(SEED);
 const chance = (p) => rng.next() < p;
@@ -334,6 +338,8 @@ const FAMILY_WEIGHTS = [['inv23', 12], ['look23', 12], ['info23', 12], ['help23'
 function game(i) {
     const id = `${PREFIX}${String(i).padStart(5, '0')}`;
     const family = weighted(FAMILY_WEIGHTS);
+    const otherKinds = FAMILIES.filter((f) => f !== 'dbg23');
+    const mixKinds = OMIT_PROBE_KINDS == null ? otherKinds : omitKinds(rng, otherKinds, OMIT_PROBE_KINDS);
     const character = nextCharacter();
     const botSeed = newSeed();
     const play = playTokens();
@@ -348,7 +354,7 @@ function game(i) {
     for (let k = 0; k < n; k++) {
         if (k > 0) { dt = laterDatetime(dt); if (changeDisplay) disp = displayTokens(family); }
         const np = k === 0 ? range(18, 36) : range(8, 18);
-        const probes = Array.from({ length: np }, () => P[chance(0.7) ? family : pick(FAMILIES.filter((f) => f !== 'dbg23'))]());
+        const probes = Array.from({ length: np }, () => P[chance(0.7) ? family : pick(mixKinds)]());
         if (debug && k === 0) probes.unshift(dbgStart());
         const between = [0, 2];
         const before = k === 0 ? range(3, 10) : range(0, 4);
@@ -364,7 +370,7 @@ function game(i) {
         segments.push({ seed: newSeed(), datetime: dt, keys, end: k < n - 1 ? 'save' : 'stop', nethackrc: rcText(character, play, disp), style: 'explore', mode: family, modeOpts });
     }
     const variant = `${family}-${segments[0].nethackrc.match(/menustyle:(\w+)/u)[1]}`;
-    return { id, family, variant, bot: true, continueOnDeath: true, maxSegments: n + 2, twoSeg: n > 1, rcSource: 'disp23', sources: [family], dateKind: 'random', character, botSeed, segments };
+    return { id, family, variant, bot: true, continueOnDeath: true, maxSegments: n + 2, twoSeg: n > 1, rcSource: 'disp23', sources: OMIT_PROBE_KINDS == null ? [family] : [family, `kinds:${mixKinds.join('+')}`], dateKind: 'random', character, botSeed, segments };
 }
 
 const out = [];

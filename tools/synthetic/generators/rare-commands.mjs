@@ -1,9 +1,12 @@
 // Generate batch 12 game specifications for bot/play.mjs (closed-loop play).
-// Usage: node rare-commands.mjs --count 100 --seed 20261112 [--out inputs/games.jsonl] [--start 1] [--prefix g] [--families a,b] [--weights a:2,b:1]
+// Usage: node rare-commands.mjs --count 100 --seed 20261112 [--out inputs/games.jsonl] [--start 1] [--prefix g] [--families a,b] [--weights a:2,b:1] [--omit-probe-kinds 0.5]
+// --omit-probe-kinds p: a game's probes from other scenario families come
+// from a random subset of SCENARIO_FAMILIES, each left out with probability
+// p (lib.mjs omitKinds()); the game's sources name the kinds kept.
 // Assembled in Phase I by concatenating part files that are not kept; edit this file.
 import fs from 'node:fs';
 import path from 'node:path';
-import { BASE, VALID_CHARACTERS, makeRng } from '../lib.mjs';
+import { BASE, VALID_CHARACTERS, makeRng, omitKinds, omitProbeKindsArg } from '../lib.mjs';
 
 const args = process.argv.slice(2);
 const arg = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
@@ -177,6 +180,10 @@ function a11yOptions(t, numpadOk) {
 const ALL_FAMILIES = ['steedx', 'missiles', 'covet', 'dropz', 'castx', 'genesisx', 'cmdsx', 'hiders', 'regions', 'wearx', 'questx', 'mix12'];
 const SCENARIO_FAMILIES = ['steedx', 'missiles', 'covet', 'dropz', 'castx', 'genesisx', 'cmdsx', 'hiders', 'regions', 'wearx', 'questx'];
 const FAMILIES = (arg('--families', '') || ALL_FAMILIES.join(',')).split(',');
+const OMIT_PROBE_KINDS = omitProbeKindsArg(args);
+// The scenario families the current game may mix in: all of them, or the
+// subset game() keeps under --omit-probe-kinds.
+let mixKinds = SCENARIO_FAMILIES;
 const WEIGHTS = Object.fromEntries((arg('--weights', '') || '').split(',').filter(Boolean).map((x) => { const [f, w] = x.split(':'); return [f, Number(w)]; }));
 const ARMOR = ['blessed +3 elven mithril-coat', 'blessed +2 dwarvish mithril-coat', 'blessed +3 crystal plate mail', 'blessed +2 plate mail', 'blessed +3 studded leather armor'];
 const line = (s) => [...s, '\n'];
@@ -401,7 +408,7 @@ function questScenario() {
     }
 }
 
-const SCENARIO = { steedx: steedScenario, missiles: missileScenario, covet: covetScenario, dropz: dropScenario, castx: castScenario, genesisx: genesisScenario, cmdsx: cmdScenario, hiders: hiderScenario, regions: regionScenario, wearx: wearScenario, questx: questScenario, mix12: () => SCENARIO[pick(SCENARIO_FAMILIES)]() };
+const SCENARIO = { steedx: steedScenario, missiles: missileScenario, covet: covetScenario, dropz: dropScenario, castx: castScenario, genesisx: genesisScenario, cmdsx: cmdScenario, hiders: hiderScenario, regions: regionScenario, wearx: wearScenario, questx: questScenario, mix12: () => SCENARIO[pick(mixKinds)]() };
 // Probes a game: its family's scenarios, with a few from other families.
 const PROBES = { steedx: [5, 8], missiles: [5, 8], covet: [3, 5], dropz: [6, 9], castx: [8, 12], genesisx: [6, 10], cmdsx: [8, 12], hiders: [5, 8], regions: [3, 5], wearx: [5, 8], questx: [6, 10], mix12: [12, 18] };
 
@@ -413,12 +420,13 @@ function segOpts(family, segIdx) {
     o.between = [0, 4];
     const [lo, hi] = PROBES[family];
     const n = segIdx === 0 ? rng.range(lo, hi) : Math.max(1, Math.round(rng.range(lo, hi) / 2));
-    o.probes = Array.from({ length: n }, () => (chance(0.85) ? SCENARIO[family]() : SCENARIO[pick(SCENARIO_FAMILIES)]()));
+    o.probes = Array.from({ length: n }, () => (chance(0.85) ? SCENARIO[family]() : SCENARIO[pick(mixKinds)]()));
     return o;
 }
 
 function game(i, family) {
     const id = `${arg('--prefix', 'g')}${String(i).padStart(5, '0')}`;
+    if (OMIT_PROBE_KINDS != null) mixKinds = omitKinds(rng, SCENARIO_FAMILIES, OMIT_PROBE_KINDS);
     const character = nextCharacter();
     const botSeed = newSeed();
     let tokens; let lines = []; let rcKind = 'plain';
@@ -445,7 +453,7 @@ function game(i, family) {
     } else segments.push({ seed: newSeed(), datetime: date.dt, keys: total, end: 'stop', nethackrc: rc, ...base, modeOpts: segOpts(family, 0) });
     const kinds = (segments[0].modeOpts.probes || []).map((p) => p.name);
     const variant = `${family}-${[...new Set(kinds)].slice(0, 3).join('+')}`.replace(/\s+/gu, '_');
-    return { id, family, variant, bot: true, continueOnDeath: true, twoSeg: segments.length > 1, rcSource: rcKind, sources: [variant, ...new Set(kinds)].slice(0, 12), dateKind: date.kind, character, botSeed, segments };
+    return { id, family, variant, bot: true, continueOnDeath: true, twoSeg: segments.length > 1, rcSource: rcKind, sources: [variant, ...(OMIT_PROBE_KINDS == null ? [] : [`kinds:${mixKinds.join('+')}`]), ...new Set(kinds)].slice(0, 12), dateKind: date.kind, character, botSeed, segments };
 }
 
 // Families in turn by weight (deterministic): a smooth weighted round robin.
