@@ -175,7 +175,7 @@ async function reduceGame(game, ordinal) {
         const row = await runWorker(dir, { id: pid, ...meta, recipe });
         const key = TOOL_FAILURE.has(row.status) || PASSING.has(row.status) ? null : groupKey(row);
         const fails = key === target;
-        fs.appendFileSync(probes, `${JSON.stringify({ probe: pid, keys: segKeys(recipe), status: row.status, key, fails, first: row.first ? { segment: row.first.segment, step: row.first.step } : null, ms: Date.now() - t, ...(row.cError ? { cError: row.cError } : {}) })}\n`);
+        fs.appendFileSync(probes, `${JSON.stringify({ probe: pid, keys: segKeys(recipe), status: row.status, key, fails, first: row.first ? { segment: row.first.segment, step: row.first.step } : null, ms: Date.now() - t, ...(TOOL_FAILURE.has(row.status) ? { error: String(row.cError ?? row.workerError ?? row.jsRunnerError ?? "").slice(0, 400) } : {}) })}\n`);
         if (!keep) rmProbe(dir, pid);
         return { pid, row, fails, cut: fails ? cutAtMismatch(units, row) : null };
     }

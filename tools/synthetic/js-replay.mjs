@@ -9,7 +9,6 @@ import { REPO } from './repo.mjs';
 
 const imp = (rel) => import(pathToFileURL(path.join(REPO, rel)).href);
 const { compareSessionOutputs, runJsSession, formatReport } = await imp('scripts/diff-fresh.mjs');
-const { substituteHostStrings } = await imp('scripts/fresh-matrix.mjs');
 const { decodeScreen, diffCell, renderCell } = await imp('frozen/screen-decode.mjs');
 const { normalizeSession } = await imp('frozen/session_loader.mjs');
 
@@ -20,6 +19,24 @@ export const HOST_PAIRS = [
     ['Unix NetHack Version', 'MacOS NetHack Version'],
     ['/dev/urandom', '/dev/random'],
 ];
+// Rewrite each pair's first text into its second in every screen of a
+// recording. scripts/fresh-matrix.mjs exported this until 62a2b19a removed
+// it (28 November), which left this script failing on every game; the
+// comparison below keeps the substituted recording only where it matches
+// more of the port.
+function substituteHostStrings(recording, pairs) {
+    return {
+        ...recording,
+        segments: recording.segments.map((segment) => ({
+            ...segment,
+            steps: segment.steps.map((step) => {
+                let screen = step.screen;
+                for (const [hostText, judgeText] of pairs) screen = screen.split(hostText).join(judgeText);
+                return screen === step.screen ? step : { ...step, screen };
+            }),
+        })),
+    };
+}
 
 const [recPath, root] = process.argv.slice(2);
 const rec = JSON.parse(fs.readFileSync(recPath, 'utf8'));
@@ -62,7 +79,7 @@ function substituteHomeInRecording(recording) {
         })),
     };
 }
-const afterPairs = substituteHostStrings(rec, HOST_PAIRS, false);
+const afterPairs = substituteHostStrings(rec, HOST_PAIRS);
 const fullSub = substituteHomeInRecording(afterPairs);
 
 const t0 = Date.now();

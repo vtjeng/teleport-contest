@@ -269,4 +269,11 @@ test('the reducer\'s predicate key masks the hero\'s name and the digits of a sc
     assert.equal(groupKey(row('Ann', 12)), 'top line: C "Hello <name>, # gold"');
     assert.equal(groupKey(row('Bob', 7)), groupKey(row('Ann', 12)));
     assert.equal(category(row('Ann', 1)), 'fail:screen');
+    // C's config-error count names the recorder's temporary HOME, whose
+    // six-character mkdtemp suffix differs in every recording: the two
+    // suffixes here, one with a digit, give one key.
+    const rcError = (dir) => ({ status: 'fail', failKind: 'screen', character: { name: 'Ann' },
+        first: { row: 3, column: 0, cellKind: 'char', cRow: `2 errors in /w/tmp/${dir}/home/.nethackrc.`, jsRow: '' } });
+    assert.equal(groupKey(rcError('nh-rec-jWvoES')), 'text row: C "# errors in /w/tmp/nh-rec-*/home/.nethackrc."');
+    assert.equal(groupKey(rcError('nh-rec-VW4pEQ')), groupKey(rcError('nh-rec-jWvoES')));
 });

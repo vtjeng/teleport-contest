@@ -7,9 +7,12 @@
 // A result row's category: its status, with the failure kind for 'fail'.
 export const category = (r) => (r.status === 'fail' ? `fail:${r.failKind}` : r.status);
 
+// A row's text with the hero's name, the recorder's temporary HOME
+// (mkdtemp's nh-rec-XXXXXX, new for every recording) and digits masked.
 const norm = (s, name) => {
     let t = String(s ?? '');
     if (name) t = t.split(name).join('<name>');
+    t = t.replace(/nh-rec-[A-Za-z0-9]{6}/gu, 'nh-rec-*');
     return t.replace(/\d+/gu, '#').replace(/\s+/gu, ' ').trim().slice(0, 72);
 };
 const fnOf = (caller) => (caller ? caller.replace(/src=([\w.]+):\d+/u, 'src=$1').replace(/\(.*$/u, '') : null);
