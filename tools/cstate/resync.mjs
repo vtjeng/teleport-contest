@@ -113,8 +113,10 @@ function compareStep(obs, step) {
         detail = `rng call ${at}/${want.length}: ${obs.rng[at]} != ${want[at]}`;
     } else if (!screenOk) {
         const row = screen.cells.findIndex((r, y) => JSON.stringify(r) !== JSON.stringify(obs.screen.cells[y]));
+        const col = row < 0 ? -1 : screen.cells[row].findIndex((c, x) => JSON.stringify(c) !== JSON.stringify(obs.screen.cells[row][x]));
         detail = row < 0 ? `cursor ${JSON.stringify(obs.screen.cursor)} != ${JSON.stringify(screen.cursor)}`
-            : `row ${row}: |${obs.screen.cells[row].map((c) => c.ch).join('')}| != |${screen.cells[row].map((c) => c.ch).join('')}|`;
+            : `row ${row} col ${col} ${JSON.stringify(obs.screen.cells[row][col])} != ${JSON.stringify(screen.cells[row][col])}: `
+                + `|${obs.screen.cells[row].map((c) => c.ch).join('')}| != |${screen.cells[row].map((c) => c.ch).join('')}|`;
     }
     return { rngOk, screenOk, detail };
 }
@@ -217,9 +219,15 @@ const storageOf = (files) => {
 function presentFromC(record, step, C) {
     const p = record.game.parts.presentation;
     const cells = phase2Cells(step.screen);
+    // An observed colour back in the grid's terms (phase2-adapter.mjs
+    // observedColor()): 'default' is NetHack's NO_COLOR (8), and an
+    // observed 8 is CLR_BLACK drawn with use_darkgray. CLR_GRAY, which the
+    // recorder also shows as the default, cannot be told apart.
+    const gridColor = (c) => (c === 'default' ? 8 : c === 8 ? 0 : c);
     const rows = cells.map((row) => {
         const runs = [];
-        for (const { ch, color, attr } of row) {
+        for (const { ch, color: observed, attr } of row) {
+            const color = gridColor(observed);
             const last = runs.at(-1);
             if (last && last[1] === color && last[2] === attr) last[0] += ch;
             else runs.push([ch, color, attr]);

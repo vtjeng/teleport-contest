@@ -27,6 +27,8 @@ import { newMonster } from '../../js/monst.js';
 import { newObject } from '../../js/mkobj.js';
 import { remembered_glyph_from_presentation } from '../../js/display.js';
 import * as G from '../../js/glyph_offsets.js';
+import { create_region } from '../../js/region.js';
+import { S_cloud, S_poisoncloud } from '../../js/symbols.js';
 
 const COLNO = 80;
 const ROWNO = 21;
@@ -505,7 +507,23 @@ function writeWide(game, C, ctx, report, skip) {
     game.track = { utcnt: t.utcnt, utpnt: t.utpnt,
         utrack: t.utrack.map((p) => ({ ...p })) }; // track.c utrack[UTSZ], as js/track.js initrack() makes it
     for (const w of C.extras.worms) L.worms[w.wormno] = { segments: w.segments.map((p) => ({ ...p })), growtime: w.growtime };
-    if (C.extras.regions.length || (L.regions ?? []).length) report.noHome.push('extras.regions');
+    // Regions (gas clouds): js/region.js create_region()'s shape. The port
+    // reads C's callbacks[] indices as they are (callbackName()); it keeps
+    // player_flags as two booleans (REG_HERO_INSIDE 1, REG_NOT_HEROS 2) and
+    // the defsym its glyph wraps, which create_gas_cloud() picks by arg.
+    L.regions = C.extras.regions.map((r, i) => {
+        const old = L.regions?.[i];
+        const keep = old && old.bounding_box.lx === r.bounding_box.lx && old.bounding_box.ly === r.bounding_box.ly;
+        const cb = (f) => (f === -1 ? null : f);
+        return Object.assign(keep ? old : create_region(), {
+            bounding_box: { ...r.bounding_box }, rects: r.rects.map((q) => ({ ...q })), ttl: r.ttl,
+            attach_2_u: Boolean(r.attach_2_u), attach_2_m: r.attach_2_m, enter_msg: r.enter_msg, leave_msg: r.leave_msg,
+            expire_f: cb(r.expire_f), can_enter_f: cb(r.can_enter_f), enter_f: cb(r.enter_f),
+            can_leave_f: cb(r.can_leave_f), leave_f: cb(r.leave_f), inside_f: cb(r.inside_f),
+            hero_inside: Boolean(r.player_flags & 1), heros_fault: !(r.player_flags & 2),
+            monsters: [...r.monsters], max_monst: Math.max(keep ? old.max_monst : 0, r.monsters.length),
+            arg: r.arg, visible: Boolean(r.visible), glyph_cmap: r.arg > 0 ? S_poisoncloud : S_cloud });
+    });
     game.gf.ffruit = linkList(C.extras.fruits.map((f) => {
         const node = chainOf(game.gf.ffruit, 'nextf').find((n) => n.fid === f.fid) ?? {};
         return Object.assign(node, { fname: f.fname, fid: f.fid });
