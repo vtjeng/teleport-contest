@@ -6,15 +6,15 @@
 // js-replay.mjs reported false first mismatches on 11 December 2026 (the DEC
 // line-drawing set, among others): of 137 seed games js-replay.mjs called
 // failing, this found 5 failing. Use js-replay.mjs again once it agrees.
-// Usage: REPO=<checkout> node strict-first.mjs <recording>... > rows.jsonl
+// Usage: node strict-first.mjs <recording>... > rows.jsonl   (REPO: repo.mjs)
 // A row's id is the recording's basename; character.name comes from the rc.
 // Recordings run one after another in this process.
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
+import { REPO } from './repo.mjs';
 
-const REPO = path.resolve(process.env.REPO || process.cwd());
 const imp = (p) => import(pathToFileURL(path.join(REPO, p)).href);
 const { launchConfig, memoryStorage, phase2Cells, strictScreensEqual, recordedCursor } = await imp('scripts/phase2-replay.mjs');
 const { createSession } = await imp('phase2-adapter.mjs');
