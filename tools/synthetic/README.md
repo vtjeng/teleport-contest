@@ -252,6 +252,57 @@ reduced to distinct key sequences.
 - `node --test scripts/synthetic-tools.test.mjs` tests the pure parts
   (`ddmin.mjs`, `group-key.mjs`).
 
+## Failure neighbourhoods
+
+`generators/failure-neighbourhood.mjs` writes the games one edit away from
+each failing game, to find sibling defects and where each defect stops. It
+automates the directed hunts of `docs/deviation-detection.md` (idea 3,
+after ACCEL, arXiv 2203.01302). A witness is a game reduce.mjs reduced (its
+`reduce/<id>/` directory, or the whole `--out` directory) or any recording.
+For each witness the generator writes the unedited game (family `control`)
+and up to `--count` (50) neighbours, deterministic from `--seed`:
+
+```
+node $T/generators/failure-neighbourhood.mjs --count 50 --seed 1 --prefix nb- --out inputs/games.jsonl <batch>/reduce
+python3 $T/hazards.py inputs/games.jsonl
+node $T/run.mjs --jobs 56
+node $T/neighbourhood-report.mjs --known <batch>/results.jsonl --json report.json
+```
+
+`neighbourhood.mjs` reads each key as C saw it: the screen before key i is
+the recording's step i, and its top line and cursor say whether C was at a
+command, a `--More--`, a menu, a map position or a prompt. Each neighbour
+makes one edit, and its family is the operator's name:
+
+| Operator | Edit |
+| --- | --- |
+| `wish-object` | another object of the wished object's class (`data/wish-names.json`) |
+| `wish-modifier` | the same object blessed, cursed, uncursed, +3, -1 or two of it |
+| `monster` | a monster up to four places away in `wish-names.json`'s list (monst.c order) at a create- or become-monster prompt |
+| `direction` | another key at "In what direction?" |
+| `item-letter` | another letter the inventory prompt offered |
+| `menu-choice` | another letter of the menu on screen |
+| `yes-no` | another answer the `[yn]` prompt offered |
+| `count` | another count before the same command |
+| `command-insert` | one command of `INSERT_COMMANDS` before an action or at the end |
+| `action-delete` | one action removed: a command with its answers |
+| `option` | one boolean rc option negated, or one of `OPTION_ADDITIONS` added |
+| `character` | one of role, race, gender and alignment changed to another valid character |
+
+The seed, the date and every other key stay. Each operator with a site is
+drawn once before any is drawn twice. `action-delete` has weight 0.25 for a
+reduced witness, since ddmin already tried each one-unit deletion. Each
+game gets its own `configfile_path` (`probeConfigPath()`).
+
+`neighbourhood-report.mjs` sorts each neighbour into `pass`, `tool` (a tool
+failure), `same` (its witness's control group), `known` (another witness's
+group or a `--known` batch's) or `new`. Group keys hold screen text, so a
+new wish can give an old defect a new key; the report counts the new
+groups again with the edited strings and the character words masked. For
+each new group it gives the C caller of a random-number mismatch, or for a
+screen or cursor mismatch the C functions that drew random numbers at that
+step, which hint at the owner but do not name it.
+
 ## Bots
 
 A bot game (`"bot": true`) gives each segment a key budget, a mode and
