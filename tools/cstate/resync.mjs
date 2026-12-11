@@ -51,7 +51,9 @@
 //                 control: on a port that matches, any later mismatch
 //                 there is the recovery's own artefact (only where the
 //                 port waits for a command);
-//   --skip=G, --window=W (default 20), --windows=N per segment (default 12).
+//   --skip=G, --window=W (default 20), --windows=N per segment (default 12);
+//   --no-reoverlay  with --skip, do not write C's state again after the
+//                 import (overlayAfterImport()), to see what the import loses.
 //
 // One JSON line per session.
 import fs from 'node:fs';
@@ -70,7 +72,7 @@ import { overlay, SCOPES } from './resync-overlay.mjs';
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 
-const opts = { every: 1, recover: false, 'recover-at': '', scrub: false, negative: null, check: false, skip: 0, window: 20, windows: 12, scope: null, without: '' };
+const opts = { every: 1, recover: false, 'recover-at': '', 'no-reoverlay': false, scrub: false, negative: null, check: false, skip: 0, window: 20, windows: 12, scope: null, without: '' };
 const args = [];
 for (const a of process.argv.slice(2)) {
     const m = /^--([\w-]+)(?:=(.*))?$/u.exec(a);
@@ -217,6 +219,7 @@ async function replayInPlace(name, segments, info) {
                         await opened.session.close();
                         presentFromC(record, segment.steps[k], C);
                         const imported = await importLivesnap(record, config, { storage });
+                        overlayAfterImport(C);
                         session = imported.session;
                         obs = imported.observation;
                         info.recoveries.push({ segment: si, k, from: saved.k, why, phase });
@@ -306,6 +309,15 @@ function presentFromC(record, step, C) {
         requiresAcknowledgement: h.toplin === 1 && Boolean(top), stagedMessages: h.toplines ? [h.toplines] : [] };
 }
 
+// C's state written again after the import that redraws the screen: the
+// import's redraw draws from the display PRNG (a hallucinated monster's
+// random glyph) where C drew nothing, and resets what the record's options
+// part sets (flags.end_disclose) or the import normalises (u.utolev,
+// iflags.in_lua). The screen the import drew stays.
+function overlayAfterImport(C) {
+    overlay(game, C, { scopes: SCOPES.wide, skipParts: opts.without.split(',') });
+}
+
 // Play `keys` from observation index k on `session`, comparing with the
 // recording; returns { steps, bad, first }.
 async function playWindow(session, segment, keys, k, info, si, from, count = true) {
@@ -389,6 +401,7 @@ async function replaySkip(name, segments, info) {
                 presentFromC(record, segment.steps[k], C);
                 const imported = await importLivesnap(record, config, { storage: storageOf(saves.get(k).files) });
                 s2 = imported.session;
+                if (!opts['no-reoverlay']) overlayAfterImport(C);
                 if (opts.check) tallyCheck(info, 'importPaths', selfCheck(C, opts.scope), `${si}:${j}->${k}`);
                 const r = compareStep({ ...imported.observation, rng: [] }, { ...segment.steps[k], rng: [] });
                 win.importScreen = r.screenOk ? 'same' : r.detail;

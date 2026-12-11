@@ -91,10 +91,24 @@ function writeValue(c, js, key, ctx) {
         if (c === 'bill') return js; // eshk.bill_p at bill[0]: the port holds the bill array.
         if (REF.test(c)) return ctx.resolve(c, js);
         // A char array.
-        if (Array.isArray(js) || ArrayBuffer.isView(js)) {
-            const out = js;
-            for (let i = 0; i < out.length; i++) out[i] = i < c.length ? c.charCodeAt(i) : 0;
-            return out;
+        if (ArrayBuffer.isView(js)) {
+            for (let i = 0; i < js.length; i++) js[i] = i < c.length ? c.charCodeAt(i) : 0;
+            return js;
+        }
+        if (Array.isArray(js)) {
+            // The port keeps some char arrays as one-character strings
+            // (flags.end_disclose), and some as their used bytes only
+            // (flags.pickup_types, empty for "all"); a NUL-padded fixed
+            // buffer keeps its length.
+            const chars = typeof js[0] === 'string';
+            const fixed = js.length > 0 && js.length >= c.length && (js.at(-1) === 0 || js.at(-1) === '\0');
+            const n = fixed ? js.length : c.length;
+            js.length = n;
+            for (let i = 0; i < n; i++) {
+                const code = i < c.length ? c.charCodeAt(i) : 0;
+                js[i] = chars ? String.fromCharCode(code) : code;
+            }
+            return js;
         }
         if (typeof js === 'number') return c.length ? c.charCodeAt(0) : 0;
         return c;
