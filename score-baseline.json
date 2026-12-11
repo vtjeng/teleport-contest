@@ -2013,6 +2013,10 @@
       "screens": 31,
       "rng": 2811
     },
+    "cfgfiles.c/choose-draws-after-syntax-error-wait.session.json": {
+      "screens": 3,
+      "rng": 2787
+    },
     "cfgfiles.c/choose-empty-skips-open-section.session.json": {
       "screens": 3,
       "rng": 2754
