@@ -4,6 +4,9 @@
 # with the coverage recorder through tools/synthetic/run.mjs (SYNTH_C_ONLY,
 # SYNTH_PROFILE_DIR) while tools/coverage-map/game-gains.mjs turns each
 # game's profile into its gains row and deletes the profile and recording.
+# mode=covreplay does the same and also replays each recording in the port
+# (run.mjs without SYNTH_C_ONLY), so each results row carries the port's
+# verdict as well as the cost; the audited port filter's pilot uses it.
 # mode=rec records each game with the plain recorder, then re-records every
 # recording from its own keys with tools/synthetic/rerecord-check.mjs, and
 # uploads recordings, recipes, results and the check's output.
@@ -26,7 +29,7 @@ if [ ! -f $W/.unpacked ]; then
 fi
 COV=$W/rec-cov/install/games/lib/nethackdir
 PLAIN=$W/rec-plain/install/games/lib/nethackdir
-if [ "$MODE" = cov ]; then
+if [ "$MODE" = cov ] || [ "$MODE" = covreplay ]; then
   command -v llvm-cov-18 >/dev/null || { apt-get update -qq && apt-get install -y -qq llvm-18 libncurses6 libtinfo6; } || fail "llvm-18 install failed"
   ldd $COV/nethack | grep 'not found' && fail "recorder libraries missing"
 else
@@ -43,12 +46,13 @@ B=$W/b
   done ) &
 SYNC=$!
 cd $B
-if [ "$MODE" = cov ]; then
+if [ "$MODE" = cov ] || [ "$MODE" = covreplay ]; then
   rm -f $B/DONE
+  C_ONLY=1; [ "$MODE" = covreplay ] && C_ONLY=0
   node $W/repo/tools/coverage-map/game-gains.mjs measure --targets $B/targets.json --binary $COV/nethack \
     --batch $B --out $B/gains.jsonl --jobs 10 --follow --delete > $W/gains.log 2>&1 &
   GAINS=$!
-  SYNTH_DIR=$B SYNTH_C_ONLY=1 SYNTH_PROFILE_DIR=$B/prof NETHACK_INSTALL=$COV \
+  SYNTH_DIR=$B SYNTH_C_ONLY=$C_ONLY SYNTH_PROFILE_DIR=$B/prof NETHACK_INSTALL=$COV \
     node $W/repo/tools/synthetic/run.mjs --games inputs/games.jsonl --results results.jsonl --jobs "$JOBS" > $W/run.log 2>&1
   rc=$?
   touch $B/DONE

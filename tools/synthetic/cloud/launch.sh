@@ -3,7 +3,7 @@
 # row to docs/cloud.md. Adapted from the Phase I launcher, the main
 # checkout's .cache/lead/cloud/replay.sh (README.md, "Cloud runs").
 #
-#   launch.sh <job> <mode cov|rec> <commit> <games.jsonl> [targets.json] [machine] [jobs]
+#   launch.sh <job> <mode cov|covreplay|rec> <commit> <games.jsonl> [targets.json] [machine] [jobs]
 #
 # The bundle holds <commit>'s js frozen scripts sessions tools package.json,
 # the plain recorder (nethack-c/recorder/install) and the coverage recorder
@@ -60,7 +60,11 @@ cleanup() {
   cost=$(awk -v h="$hours" -v r="${rate:-}" 'BEGIN{ if (r=="") print "unknown"; else printf "%.3f", h*r }')
   use=$(awk -v t="$loads" -v n="$nloads" -v v="$vcpus" -v p="$peak" 'BEGIN{ if (n==0) print "not sampled"; else printf "load %.1f of %d mean, peak %.1f GB", t/n, v, p/1024 }')
   done_n=$( [ -f "$OUT/results.jsonl" ] && wc -l < "$OUT/results.jsonl" || echo "?")
-  what=$( [ "$MODE" = cov ] && echo "Phase II coverage pass (coverage recorder, C only)" || echo "Phase II corpus recording, twice (plain recorder)" )
+  case "$MODE" in
+    cov) what="Phase II coverage pass (coverage recorder, C only)" ;;
+    covreplay) what="Phase II coverage pass with port replay (coverage recorder)" ;;
+    *) what="Phase II corpus recording, twice (plain recorder)" ;;
+  esac
   printf '| %s | %s | %s | %s | %s | %s | %s | %s | %s |\n' "$start_pt" "$JOB" "$MACHINE" "$zone" "$hours" "$cost" "${1:-stopped}" "$use" \
     "$what at ${sha:0:8}, $JOBS workers, $done_n of $total games" >> "$LEDGER"
   echo "== $(date) VM deleted after $hours h (${1:-stopped})"
@@ -110,7 +114,7 @@ done
 gcloud storage cp "$P/results.jsonl" "$OUT/results.jsonl"
 gcloud storage cp "$P/run.log" "$OUT/run.log" || true
 gcloud storage cp "$P/work.log" "$OUT/work.log" || true
-[ "$MODE" != cov ] || gcloud storage cp "$P/gains.jsonl" "$OUT/gains.jsonl"
+[ "$MODE" = rec ] || gcloud storage cp "$P/gains.jsonl" "$OUT/gains.jsonl"
 if [ "$MODE" = rec ]; then
   gcloud storage cat "$P/recordings.tar.xz" | xz -dc -T0 | tar -x -C "$OUT" || echo "recordings download failed; they stay at $P/recordings.tar.xz"
 fi
