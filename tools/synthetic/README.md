@@ -602,6 +602,26 @@ and `recordings/synthetic/` their recordings:
 Each was recorded twice with `scripts/record-many.mjs`, byte for byte the
 same, and the port matched all 48 fully on 1 December 2026.
 
+### Livesnap-state archive
+
+`state-archive/` is a Go-Explore-style loop over the bot generators. Its
+cells are coarse descriptions of the port's Livesnap export
+(`descriptor.mjs`): dungeon and depth band, each hero condition in that
+place, the pet count, and each rarely set Livesnap key. It returns to a
+cell by replaying the shortest key prefix that reached it, lets the
+parent's bot play 50 to 300 more keys under a new seed, and compares
+every game with the state oracle (`tools/cstate/`). `pilot.sh` runs it
+against fresh games of the same generators at equal C seconds;
+`loop.mjs` describes the measures and `report.mjs` compares the arms.
+
+On 11 December 2026 (5 trials per arm, about 900 C seconds each, after a
+shared seed round of 12 games), fresh games found more of everything in
+every trial: new difference clusters 4.4 against 1.0 per trial, new
+cells 103 against 22, new rare keys 6 against 0.4. About 85% of the
+archive's C keys replayed prefixes. Its one cluster that fresh games did
+not find, `lights[].flags`, came from a child engulfed and blind; the
+port fix is `scripts/vision-swallowed-blind-lights.test.mjs`.
+
 ## Cloud runs
 
 `cloud/launch.sh <job> cov|rec <commit> <games.jsonl> [targets.json]
