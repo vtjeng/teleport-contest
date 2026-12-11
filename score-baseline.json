@@ -15966,7 +15966,7 @@
       "rng": 23492
     },
     "synthetic/coverage-directed-late-game-g20-01021.session.json": {
-      "screens": 2744,
+      "screens": 2747,
       "rng": 130636
     },
     "synthetic/coverage-directed-late-game-g20-01033.session.json": {
@@ -16230,7 +16230,7 @@
       "rng": 6251
     },
     "synthetic/interface-probes-p1-00020.session.json": {
-      "screens": 427,
+      "screens": 428,
       "rng": 12061
     },
     "synthetic/interface-probes-p1-00026.session.json": {
@@ -16242,7 +16242,7 @@
       "rng": 10979
     },
     "synthetic/interface-probes-p1-00040.session.json": {
-      "screens": 499,
+      "screens": 500,
       "rng": 7975
     },
     "synthetic/interface-probes-p2-00015.session.json": {
@@ -16262,11 +16262,11 @@
       "rng": 12525
     },
     "synthetic/interface-probes-p2-00030.session.json": {
-      "screens": 562,
+      "screens": 563,
       "rng": 6494
     },
     "synthetic/interface-probes-p2-00040.session.json": {
-      "screens": 842,
+      "screens": 844,
       "rng": 7984
     },
     "synthetic/interface-probes-p3-00008.session.json": {
@@ -16274,7 +16274,7 @@
       "rng": 8281
     },
     "synthetic/interface-probes-p3-00010.session.json": {
-      "screens": 380,
+      "screens": 381,
       "rng": 6820
     },
     "synthetic/interface-probes-p3-00013.session.json": {
@@ -16290,7 +16290,7 @@
       "rng": 15521
     },
     "synthetic/interface-probes-p3-00040.session.json": {
-      "screens": 729,
+      "screens": 731,
       "rng": 8604
     },
     "synthetic/item-knowledge-h3-00005.session.json": {
