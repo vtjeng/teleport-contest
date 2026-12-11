@@ -602,6 +602,58 @@ and `recordings/synthetic/` their recordings:
 Each was recorded twice with `scripts/record-many.mjs`, byte for byte the
 same, and the port matched all 48 fully on 1 December 2026.
 
+## Audited port filter
+
+Most candidate games add nothing, and each costs a C recording on a Linux
+cloud VM. Playing a candidate in the port first is cheap, but the port is
+the system under test: a filter that trusts it can discard exactly the
+games where C would show a divergence. The audited filter therefore sends
+every candidate the port rejects to C with a small known probability and
+logs that probability, so the games it recorded estimate, without bias,
+what the filter loses (active statistical inference; Zrnic and Candès,
+2024; Kossen et al., "Active Testing", ICML 2021).
+
+1. `port-screen.mjs --games <games.jsonl> --out <screen.jsonl>` plays each
+   candidate in the port alone and writes the named `js/` functions it
+   entered (V8 precise coverage), the error or boundary that ended it, its
+   `note_unported()` labels and its time. Only a game whose keys are fixed
+   before play can be screened, so the tool refuses bot games.
+2. `audit-sample.mjs open-functions` lists the C functions holding open
+   target lines: lines of `targets.json` that no earlier game ran
+   (`--reference-gains`), mapped to functions in the recorder's patched
+   source. Make that source with
+   `git -C nethack-c/upstream archive --format=tar HEAD src win/tty include sys -o <tar>`,
+   unpack it under `.cache/` and apply `nethack-c/patches/*.patch` with
+   `git apply --recount --directory=<that dir>`.
+3. `audit-sample.mjs sample` predicts a candidate worthwhile when the port
+   threw or reached an unported call (`error`), or entered a `js/` function
+   named after a C function with open lines that at most `--max-share` of
+   the batch entered (`open-fn`). It sends a predicted game to C with
+   probability `--accept` (1) and any other with `--epsilon` (0.05), from a
+   hash of `--seed` and the game id, and logs `pi` with every candidate.
+4. Record the selected games (`cloud/launch.sh ... covreplay` gives cost,
+   target lines and the port's verdict in one run).
+5. `audit-estimate.mjs report --log <log> --results <results.jsonl>
+   --verdicts <phase2-replay.jsonl> --gains <gains.jsonl> --targets
+   <targets.json> --reference-gains <...> [--groups <agg summary>]`
+   prints, per family, the filter's recall with an exact binomial
+   interval, the yield per C core-hour with and without the filter, and
+   the core-hours saved. Its header defines each figure.
+   `audit-estimate.mjs simulate` redraws the sampler on a pilot that
+   recorded every candidate and reports how often the interval holds the
+   true recall.
+
+Which families qualify: those whose keys exist before C runs. These are
+`session-keys.mjs` (`verbatim`, `tsplice`, `tmarkov`, `deep`),
+`script-and-option-state.mjs` (`option-lists`, `tutorial-visit`,
+`quest-text` and the two named-only families) and
+`livesnap-rare-state.mjs`, which already plays the port to choose its keys.
+No bot family qualifies: each bot (`bot/play.mjs`, `strong-bot/`, and the
+probe generators that run on them) chooses its keys from C's screen, so the
+port cannot play the game alone until a port backend for the bots exists.
+Those families are also the expensive ones; the scripted families cost
+0.3 to 0.8 s of C a game, about what the port takes to screen them.
+
 ## Cloud runs
 
 `cloud/launch.sh <job> cov|covreplay|rec <commit> <games.jsonl> [targets.json]
