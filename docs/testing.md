@@ -205,10 +205,10 @@ Linux, `nethack-c/build-recorder.sh` applies a macOS-output profile (see
 depends on uninitialized memory, the C library's regular expressions, the
 order in which the C library's `qsort()` calls its comparator, and three
 paths on which macOS ends the process with `SIGABRT` where Linux does not.
-The port follows macOS in the key binding. Judge tests in December 2026
-settled the other three, and APFS's case-insensitive file names, on Linux:
-the port now has no macOS code for them, and the macOS recordings of those
-paths no longer match it.
+The port follows macOS in the key binding. Judge tests settled the regex,
+the `qsort()` order, the `SIGABRT` at the saved-games menu and APFS's
+case-insensitive file names on Linux: the port has no macOS code for them,
+and the macOS recordings of those paths no longer match it.
 
 ### macOS-only recipes
 
@@ -262,7 +262,7 @@ The last column says what a recorder built from this repository prints.
 | Binding a key from the options menu to `nothing` or to a command without a parameter | `Key binding failed?!` | The key is bound | `handler_rebind_keys_add()` in `src/cmd.c` appends the command name to an uninitialized buffer, so the result depends on stack contents; see below | Differs: Linux binds the key. The port fails as macOS does, and the recordings of this path are made on macOS. |
 | A `MENUCOLOR`, `MSGTYPE` or `AUTOPICKUP_EXCEPTION` pattern, from the config file or typed in the options menu | Apple Libc's regex (TRE): BSD error texts, `\w` and `\1` literal, `[[:<:]]` accepted | glibc's regex | `sys/share/posixregex.c` calls the host's `regcomp()`, `regexec()` and `regerror()`; see below | Differs. The port follows Linux (`js/glibc_regex.js`); the committed recordings of these paths are the macOS ones. |
 | The order of the discoveries list (`\`) within a class, after a sorted object list first shows objects the hero had not yet seen | The order in which Apple Libc's `qsort()` first compares the objects | The order in which glibc's merge sort first compares them | `sortloot_cmp()` in `src/invent.c` marks an object encountered the first time the sort compares it; see below | Differs. The port follows Linux (`js/hacklib.js` `msort()`); the committed recordings of these paths are the macOS ones. |
-| Picking a saved game whose name has 16 or more characters from the saved-games menu, or moving a position prompt's cursor onto an engraving with 219 or more remembered characters (221 on a headstone) | The process ends in `SIGABRT`: Apple Libc's checked `strcpy()` and `strcat()` (`__strcpy_chk`, `__strcat_chk`) call `abort()` | The copy overflows and the game goes on | `Strcpy(svp.plname, ...)` in `restore_menu()` (`src/restore.c:1599`); `Strcat(temp_buf, ")")` in `do_screen_description()` (`src/pager.c:1613`) | Differs. The port goes on as Linux does at `restore_menu()`; the committed recordings of these paths are the macOS ones. |
+| Picking a saved game whose name has 16 or more characters from the saved-games menu, or moving a position prompt's cursor onto an engraving with 219 or more remembered characters (221 on a headstone) | The process ends in `SIGABRT`: Apple Libc's checked `strcpy()` and `strcat()` (`__strcpy_chk`, `__strcat_chk`) call `abort()` | The copy overflows and the game goes on | `Strcpy(svp.plname, ...)` in `restore_menu()` (`src/restore.c:1599`); `Strcat(temp_buf, ")")` in `do_screen_description()` (`src/pager.c:1613`) | Differs. The port goes on as Linux does at `restore_menu()` and never modelled the `do_screen_description()` abort; the committed recordings of these paths are the macOS ones. |
 | `:` (menu search) at the saved-games menu | The prompt opens, typed text appears where the menu left the cursor, and Return or Escape ends in `SIGABRT` | The process dies at `:` | `hooked_tty_getlin()` (`win/tty/getline.c:50`) reads `wins[WIN_MESSAGE]` before `WIN_MESSAGE` exists, which is undefined behaviour; the macOS build has `ttyDisplay` in that slot, a Linux build a null pointer | Differs. The port dies at `:` as Linux does; the committed recording is the macOS one. |
 | The options help text (`Set options as OPTIONS=<options> in ...`) and other messages that name the config file | The judge's `HOME`, given in `docs/recording-environment.md` | The `HOME` the game runs with | `src/options.c:9471` prints `get_configfile()`, which is `$HOME/.nethackrc`. The path's length decides how many lines the help text takes, and so which lines fall on each page of the pager. | The judge's path on every host (patch 008) |
 
@@ -457,14 +457,12 @@ between the hosts. Two later additions,
 `tutorial-msgtype-stop-word-boundary-monk`, stop on the tutorial's
 pre-message only under glibc, which reads `\s` and `\b` as operators; the
 screens are the same on both hosts and the random-number calls fall in
-different steps. Record all of these again on macOS, not with a Linux
-recorder; each one that differs between the hosts has
-`"recordOn": "macos"` ("macOS-only recipes"), and
-`scripts/posixregex-recordings.test.mjs` fails when any recording under
-`recordings/` shows glibc's `regerror()` text. A new recipe whose pattern
-the two libraries read differently needs a macOS recording too: add it to
-`recipes.txt`, run the workflow and copy the recording from the artifact's
-`regex/` directory.
+different steps. Each one that differs between the hosts still has
+`"recordOn": "macos"` ("macOS-only recipes") and a macOS recording, which
+the port no longer matches, and `scripts/posixregex-recordings.test.mjs`
+still fails when a recording under `recordings/` shows glibc's
+`regerror()` text. Re-recording them on Linux and retiring those markers
+is outstanding.
 
 ### The qsort() call order
 
@@ -509,15 +507,11 @@ port's calls differ from the glibc 2.39 log
 `recipes/invent.c/sortloot-order-*`. In the same run, 15 of them recorded
 differently on the two hosts, each in the order of one class on a
 discoveries page, and two controls recorded alike. Their committed
-recordings are the macOS ones. Record them again on macOS, not with a
-Linux recorder; the 15 that differ have `"recordOn": "macos"`
-("macOS-only recipes"), and
-`scripts/sortloot-order-recordings.test.mjs` fails when one of the
-recordings lists a pair of discoveries in the Linux order. A new recipe
-in which a sort is the first to observe two types of one class needs a
-macOS recording too: add it to `recipes.txt`, run the workflow and copy
-the recording from the artifact's `sortloot/` directory. A Linux
-recording of such a game fails to replay at the discoveries page.
+recordings are the macOS ones, which the port no longer matches. The 15
+that differ still have `"recordOn": "macos"` ("macOS-only recipes"), and
+`scripts/sortloot-order-recordings.test.mjs` still fails when one of the
+recordings lists a pair of discoveries in the Linux order. Re-recording
+them on Linux and retiring those markers is outstanding.
 
 ### Private installs
 
