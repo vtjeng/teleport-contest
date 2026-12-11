@@ -9,17 +9,8 @@ import { REPO } from './repo.mjs';
 
 const imp = (rel) => import(pathToFileURL(path.join(REPO, rel)).href);
 const { compareSessionOutputs, runJsSession, formatReport } = await imp('scripts/diff-fresh.mjs');
-const { substituteHostStrings } = await imp('scripts/fresh-matrix.mjs');
 const { decodeScreen, diffCell, renderCell } = await imp('frozen/screen-decode.mjs');
 const { normalizeSession } = await imp('frozen/session_loader.mjs');
-
-// The host-bound strings the repository's matrix runners substitute
-// (run-eat-one-turn.mjs, run-help-version-information.mjs).
-export const HOST_PAIRS = [
-    ['Core dumped.', 'Delicious!  Must be a Macintosh!'],
-    ['Unix NetHack Version', 'MacOS NetHack Version'],
-    ['/dev/urandom', '/dev/random'],
-];
 
 const [recPath, root] = process.argv.slice(2);
 const rec = JSON.parse(fs.readFileSync(recPath, 'utf8'));
@@ -62,17 +53,17 @@ function substituteHomeInRecording(recording) {
         })),
     };
 }
-const afterPairs = substituteHostStrings(rec, HOST_PAIRS, false);
-const fullSub = substituteHomeInRecording(afterPairs);
+const fullSub = substituteHomeInRecording(rec);
 
 const t0 = Date.now();
 const js = await runJsSession(rec, root);
 const jsMs = Date.now() - t0;
 const raw = compareSessionOutputs(rec, js);
 
-// A host string can also be the right text on both hosts (a pear prints
-// "Core dumped." everywhere), so keep a substituted screen only where it
-// turns that step's mismatch into a match against the JS screen.
+// Keep a substituted screen only where it turns that step's mismatch into a
+// match against the JS screen. (The host string pairs this replay once also
+// substituted went with substituteHostStrings() in 62a2b19a46: the Phase II
+// Linux recorder prints the judge's text.)
 function screensMatch(a, b) {
     if (typeof a !== 'string' || typeof b !== 'string') return false;
     const ga = decodeScreen(preDecode(a)); const gb = decodeScreen(preDecode(b));
@@ -88,12 +79,10 @@ const sub = {
         steps: segment.steps.map((step, ti) => {
             if (!step.screen) return step;
             const index = flat++;
-            const pairScreen = afterPairs.segments[si].steps[ti].screen;
             const candidate = fullSub.segments[si].steps[ti].screen;
             if (candidate === step.screen) return step;
             if (screensMatch(step.screen, js.screens[index]) || !screensMatch(candidate, js.screens[index])) return step;
-            if (pairScreen !== step.screen) hostKinds.add('stringPairs');
-            if (candidate !== pairScreen) hostKinds.add('recorderHome');
+            hostKinds.add('recorderHome');
             return { ...step, screen: candidate };
         }),
     })),
