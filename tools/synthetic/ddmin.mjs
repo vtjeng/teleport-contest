@@ -72,7 +72,11 @@ export async function ddmin(units, test, { wave = 16, maxProbes = Infinity, keyO
             }
             for (let j = 0; j < chunk.length; j++) {
                 const out = cache.get(keyOf(chunk[j]));
-                if (out?.fails) return { index: i + j, units: out.units ?? chunk[j] };
+                // A cached outcome can come from another candidate with the
+                // same key (a marker unit changes no recipe), whose units
+                // may be longer; take the candidate then, so that every
+                // round shrinks the input.
+                if (out?.fails) return { index: i + j, units: out.units && out.units.length <= chunk[j].length ? out.units : chunk[j] };
             }
             if (budgetHit) return null;
         }
