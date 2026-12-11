@@ -220,6 +220,19 @@ test('ddmin continues from the cut a failing test returns, and tries the empty i
     assert.deepEqual([always.units, always.probes], [[], 1]);
 });
 
+test('ddmin keeps shrinking when a smaller candidate shares a cached test', { timeout: 5000 }, async () => {
+    // 'm' stands for a segment marker: a unit that changes no recipe, so the
+    // cache key ignores it. ['m', 5] fails first; its subset [5] then has the
+    // same key, and its cached outcome names the larger ['m', 5]. Taking that
+    // as the next input looped forever on the cloud run reduce-proof-457a82a7.
+    const keyOf = (u) => JSON.stringify(u.filter((x) => x !== 'm'));
+    // Each failing test returns its input as its cut, as reduce.mjs does.
+    const check = async (cands) => cands.map((c) => ({ fails: c.includes(5), units: c }));
+    const r = await ddmin(['m', 5, 6, 7], check, { wave: 16, keyOf });
+    // Tests: the empty input, ['m', 5] and [6, 7]; then [5] from the cache.
+    assert.deepEqual([r.units, r.probes, r.minimal], [[5], 3, true]);
+});
+
 test('a game\'s key units are cut after a row\'s first mismatch and rebuilt into a recipe', () => {
     // Three segments; segment 1 starts with an extended command, which
     // tokenize() keeps whole as one unit of 6 keys.

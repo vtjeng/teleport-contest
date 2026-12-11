@@ -252,6 +252,68 @@ reduced to distinct key sequences.
 - `node --test scripts/synthetic-tools.test.mjs` tests the pure parts
   (`ddmin.mjs`, `group-key.mjs`).
 
+### First reductions
+
+On 10 December 2026 (PST), cloud run `reduce-smoke-b98ad0b9` recorded 48
+new games at `b98ad0b9`, 8 from each of six generators (`interface-probes`,
+`rc-options`, `display-only`, `bot-vault-castle`, `level-loading`,
+`bot-late-game`; seeds 2026121101 to 2026121106). Its replays failed
+(`js-replay.mjs` was broken; fixed in the next commit), so the 48
+recordings were replayed again on the development machine with
+`JS_ONLY=1`: 31 matched and 17 failed. Six of the failures are the
+`interface-probes` games' config-error count, which names the recorder's
+temporary HOME on the VM and so cannot match off it. Of the other 11, the
+10 in multi-game groups or with long prefixes were reduced on one
+60-vCPU VM with `--jobs 56 --max-probes 300` (runs
+`reduce-proof-457a82a7` and `reduce-proof2-c3e2a9c7`; the first reduced 5
+games and then hung on a ddmin loop, which `c3e2a9c7` fixed). All are
+bot games; every first mismatch is a map glyph that C draws in ASCII and
+the port in a DEC or Unicode symbol, at segment 0.
+
+| Game | Group (map glyph, C vs JS) | Keys: original | after cut | reduced | Probes | Wall (s) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| `rc-00006` | `{` vs `π` | 1,595 | 39 | 7 | 29 | 25 |
+| `lg-00003` | `{` vs `π` | 2,900 | 237 | 17 | 106 | 45 |
+| `vc-00006` | `{` vs `π` | 2,790 | 161 | 94 | 141 | 49 |
+| `ll-00005` | `` ` `` vs `◆` | 1,001 | 174 | 11 | 92 | 38 |
+| `ll-00008` | `` ` `` vs `◆` | 1,239 | 71 | 57 | 76 | 39 |
+| `lg-00001` | `` ` `` vs `◆` | 3,496 | 190 | 62 | 64 | 40 |
+| `vc-00008` | `` ` `` vs `◆` | 1,905 | 218 | 206 | 302 | 58 |
+| `rc-00007` | `g` vs `±` | 594 | 61 | 57 | 79 | 30 |
+| `lg-00007` | `g` vs `±` | 2,195 | 734 | 7 | 103 | 49 |
+| `ll-00007` | `\|` vs `≠` | 790 | 146 | 13 | 67 | 28 |
+
+Nine reductions are 1-minimal; `vc-00008` stopped at its probe budget.
+Each reduced game, recorded once more, failed in its group. The probes
+counted include probe 0 and the final recording; the cache answered 2 to
+102 more per game. Each run reduced its five games in under a minute of
+command time.
+
+**The ten failures are not port failures.** Every one of these games sets
+`symset:DECgraphics`, and at each first mismatch C draws the cell inside a
+shift-out span (`\x0e`): `` ` ``, `{`, `g` and `|` are the DEC line-drawing
+set's diamond, pi, plus-minus and not-equal, which the port draws in
+Unicode. `js-replay.mjs` compares through `frozen/screen-decode.mjs`, which
+translates only part of the DEC set, while `scripts/phase2-replay.mjs`
+translates it in full. Replayed with `phase2-replay.mjs`, 8 of the 10
+reduced games and 5 of the 10 originals match fully; where the other 5
+originals and 2 reduced games first differ there was not checked. The four glyph groups are therefore one
+artefact of `js-replay.mjs`, and every `run.mjs` group and reduction that
+rests on it inherits the artefact until `js-replay.mjs` translates DEC
+spans as `phase2-replay.mjs` does or replays through the adapter.
+
+The reductions still show what the reducer does: the 10 games gave 10
+distinct reduced games, each a short way to put such a glyph on the map,
+such as a level teleport through the `^V` menu (`^V?` then a level letter;
+`rc-00006`, `lg-00007`, `lg-00001`, `rc-00007`) or a debug-mode wish for
+terrain (`^W` then `pool`, `iron bars` or `chaotic altar`; `ll-00005`,
+`ll-00007`, `lg-00003`). Probes that showed the artefact on another glyph
+fell in another group and were rejected (`vc-00006`, `rc-00007`,
+`lg-00007`). The results are in
+`.cache/lead/cloud/runs/reduce-proof2-c3e2a9c7/out/reduce/` of the main
+checkout and, for the first run, in
+`gs://vtjeng-teleport-replays/runs/reduce-proof-457a82a7/result/salvaged-out-reduce.tgz`.
+
 ## Failure neighbourhoods
 
 `generators/failure-neighbourhood.mjs` writes the games one edit away from
