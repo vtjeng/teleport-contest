@@ -39,11 +39,18 @@
 //   --check       after each overlay (and, with --skip, after the import),
 //                 compare the port's state with C's over every section
 //                 (compare-value.mjs) and count the paths that differ;
-//   --recover     in place: where C reaches a boundary and the port does
-//                 not wait for a command (it diverged into a prompt or
-//                 another state), import the port's export from its last
-//                 resync, write C's state over it, show C's screen as --skip
-//                 does, and play on from the new session;
+//   --recover     in place: where the port has diverged, import the
+//                 port's export from its last resync, write C's state over
+//                 it, show C's screen as --skip does, and play on from the
+//                 new session. The recovery
+//                 runs at the next C boundary after any step that
+//                 mismatched, and after the port's game ended early (the
+//                 port can also be off the command loop at a boundary it
+//                 matches: those are only counted);
+//   --recover-at=S:K,...  also recover at these segment:boundary points, a
+//                 control: on a port that matches, any later mismatch
+//                 there is the recovery's own artefact (only where the
+//                 port waits for a command);
 //   --skip=G, --window=W (default 20), --windows=N per segment (default 12).
 //
 // One JSON line per session.
@@ -63,13 +70,13 @@ import { overlay, SCOPES } from './resync-overlay.mjs';
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 
-const opts = { every: 1, recover: false, scrub: false, negative: null, check: false, skip: 0, window: 20, windows: 12, scope: null, without: '' };
+const opts = { every: 1, recover: false, 'recover-at': '', scrub: false, negative: null, check: false, skip: 0, window: 20, windows: 12, scope: null, without: '' };
 const args = [];
 for (const a of process.argv.slice(2)) {
     const m = /^--([\w-]+)(?:=(.*))?$/u.exec(a);
     if (!m) args.push(a);
     else if (['every', 'skip', 'window', 'windows'].includes(m[1])) opts[m[1]] = Number(m[2]);
-    else if (['negative', 'scope', 'without'].includes(m[1])) opts[m[1]] = m[2];
+    else if (['negative', 'scope', 'without', 'recover-at'].includes(m[1])) opts[m[1]] = m[2];
     else if (m[1] in opts) opts[m[1]] = true;
     else throw new Error(`unknown option ${a}`);
 }
@@ -158,7 +165,7 @@ function noteBad(info, si, k, from, r) {
 }
 
 async function replayInPlace(name, segments, info) {
-    const storage = memoryStorage();
+    let storage = memoryStorage();
     for (const [si, segment] of segments.entries()) {
         const dump = readDump(path.join(dumpDir, `${name}.seg${si}.jsonl`));
         if (!dump) { info.errors.push(`${si}: no dump`); continue; }
@@ -166,7 +173,10 @@ async function replayInPlace(name, segments, info) {
         let lastResync = null;
         let nC = 0;
         let saved = null; // --recover: the export after the last resync
+        let badSince = false; // a step mismatched since the last resync
+        let ended = false; // --recover: the port's game ended before C's
         const config = launchConfig(segment, {});
+        const forced = new Set(opts['recover-at'].split(',').filter(Boolean));
         try {
             const opened = await createSession(config, { storage });
             session = opened.session;
@@ -174,30 +184,42 @@ async function replayInPlace(name, segments, info) {
             const keys = [...(segment.moves || '')];
             for (let k = 0; ; k++) {
                 const step = segment.steps?.[k];
-                if (lastResync !== null && step && k > lastResync) {
+                if (lastResync !== null && step && k > lastResync && !ended) {
                     info.stepsAfter++;
-                    noteBad(info, si, k, lastResync, compareStep(obs, step));
+                    const r = compareStep(obs, step);
+                    if (!r.rngOk || !r.screenOk) badSince = true;
+                    noteBad(info, si, k, lastResync, r);
                 }
                 const C = dump.get(k);
                 if (C) {
                     info.cBoundaries++;
-                    if (obs.phase !== 'command' && opts.recover && saved) {
-                        // Recover: the port's last resynced state, C's over it.
+                    const recover = opts.recover && saved
+                        && (ended || badSince || (forced.has(`${si}:${k}`) && obs.phase === 'command'));
+                    if (recover) {
+                        const why = ended ? 'ended' : badSince ? 'mismatch' : 'forced';
+                        const phase = obs.phase;
+                        // Recover: the port's export after its last resync,
+                        // C's state over it, and C's screen (as --skip does),
+                        // so a diverged screen or prompt does not persist.
                         info.recovered++;
                         await session.close();
                         session = null;
-                        const opened = await importLivesnap(JSON.parse(saved.text), config, { storage: storageOf(saved.files) });
+                        storage = storageOf(saved.files);
+                        const opened = await importLivesnap(JSON.parse(saved.text), config, { storage });
                         overlay(game, C, { scopes: SCOPES.wide, skipParts: opts.without.split(',') });
                         const record = await opened.session.exportLivesnap();
                         await opened.session.close();
                         presentFromC(record, segment.steps[k], C);
-                        const imported = await importLivesnap(record, config, { storage: storageOf(saved.files) });
+                        const imported = await importLivesnap(record, config, { storage });
                         session = imported.session;
                         obs = imported.observation;
-                        info.recoveries.push(k);
+                        const crossesLevel = dump.levelChanges.some((s) => s > saved.k && s <= k);
+                        info.recoveries.push({ segment: si, k, from: saved.k, crossesLevel, why, phase });
                         lastResync = k;
-                        saved = { text: JSON.stringify(await session.exportLivesnap()), files: storageFiles(storage) };
-                    } else if (obs.phase !== 'command') info.notAtCommand++;
+                        badSince = false;
+                        ended = false;
+                        saved = { k, text: JSON.stringify(await session.exportLivesnap()), files: storageFiles(storage) };
+                    } else if (obs.phase !== 'command' || ended) info.notAtCommand++;
                     else if (nC++ % opts.every === 0) {
                         if (opts.negative === 'rng') {
                             // Perturb the core stream as a control: one
@@ -214,14 +236,18 @@ async function replayInPlace(name, segments, info) {
                         for (const h of rep.noHome) info.noHome[h] = (info.noHome[h] ?? 0) + 1;
                         if (opts.check) tallyCheck(info, 'checkPaths', selfCheck(C, opts.scope), `${si}:${k}`);
                         lastResync = k;
-                        if (opts.recover) saved = { text: JSON.stringify(await session.exportLivesnap()), files: storageFiles(storage) };
+                        badSince = false;
+                        if (opts.recover) saved = { k, text: JSON.stringify(await session.exportLivesnap()), files: storageFiles(storage) };
                     }
                 }
-                if (obs.phase === 'terminal' || k >= keys.length) {
-                    if (obs.phase === 'terminal' && [...dump.keys()].some((s) => s > k)) info.endedBeforeC = k;
-                    break;
+                if (k >= keys.length) break;
+                if (obs.phase === 'terminal' && !ended) {
+                    const later = [...dump.keys()].some((s) => s > k);
+                    if (later) info.endedBeforeC = k;
+                    if (!(later && opts.recover && saved)) break;
+                    ended = true; // skip keys until C's next boundary
                 }
-                obs = await session.step(keys[k]);
+                if (!ended) obs = await session.step(keys[k]);
             }
             if (session.segmentError) info.errors.push(`${si}: ${session.segmentError.stack?.split('\n').slice(0, 3).join(' | ')}`);
         } catch (err) {
