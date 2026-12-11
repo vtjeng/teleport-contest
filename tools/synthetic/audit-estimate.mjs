@@ -35,6 +35,12 @@
 //               (strictVerdict()), instead of its run.mjs status; a game C
 //               recorded but phase2-replay did not report counts as a tool
 //               failure.
+//   --host-results  run.mjs rows (JS_ONLY replays) of recorded games. A game
+//               phase2-replay fails that run.mjs marks hostOnly passes: it
+//               differs only where C printed the recorder's temporary HOME
+//               (README.md, "Replay and tally"), which phase2-replay does not
+//               substitute. A generated game without configfile_path shows it
+//               in the options help.
 //   --groups    agg.mjs output over run.mjs replays of the recorded games:
 //               the first-mismatch group of each failing game.
 //   --census    treat every row of --log as selected with pi = 1. Use it on
@@ -360,7 +366,11 @@ function loadRows(args) {
         opts.referenceRun = openLineSet(targets.length, multi(args, '--reference-gains').flatMap(readJsonl));
     }
     const verdicts = one(args, '--verdicts', null);
-    if (verdicts) opts.verdicts = new Map(readJsonl(verdicts).filter((r) => r.session).map((r) => [r.session.replace(/\.session\.json$/u, ''), strictVerdict(r)]));
+    const hostOnly = new Set(multi(args, '--host-results').flatMap(readJsonl).filter((r) => r.status === 'hostOnly').map((r) => r.id));
+    if (verdicts) opts.verdicts = new Map(readJsonl(verdicts).filter((r) => r.session).map((r) => {
+        const id = r.session.replace(/\.session\.json$/u, '');
+        return [id, strictVerdict(r) || hostOnly.has(id)];
+    }));
     const groups = one(args, '--groups', null);
     if (groups) opts.groupOf = groupMap(JSON.parse(fs.readFileSync(groups, 'utf8')));
     return buildRows(log, results, opts);
