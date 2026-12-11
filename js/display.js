@@ -305,7 +305,7 @@ import {
 import { CMAP_COLORS, SYMBOL_INDEX_BY_NAME } from './symbol_data.js';
 import { t_at, unconscious } from './trap.js';
 
-import { nomux_putch_byte } from './termcap.js';
+import { g_putch_graphics, nomux_putch_byte } from './termcap.js';
 import { Sting_effects } from './artifact.js';
 // pray.c owns critically_low_hp(); botl.c:2555 and wintty.c:4539 are two of
 // its three C call sites, so the status line reads the one port in js/pray.js
@@ -2286,7 +2286,7 @@ function print_glyph_cell(cell, entry, state) {
     if (entry.ch !== null) {
         cell.ch = entry.ch;
         cell.color = color;
-        cell.decgfx = Boolean(entry.dec);
+        cell.decgfx = printed_dec(entry, state);
         cell.attr = attr;
     }
     const displayCh = entry.displayCh ?? null;
@@ -2296,6 +2296,20 @@ function print_glyph_cell(cell, entry, state) {
     else cell.browser_color = displayCh ? NO_COLOR : null;
     cell.browser_attr = displayCh ? attr : null;
     return { color, attr };
+}
+
+// wintty.c g_putch() decides whether a byte goes out after graph_on() when it
+// prints it, from the symset handling and eight_bit_tty in force then, not
+// when show_glyph() buffered the glyphinfo: an options change between the two
+// (to a UTF-8 or IBM symset, say) sends a buffered DECgraphics byte as it is.
+// The entry keeps the byte symbols.js symbol_at() mapped (`ttychar`); one
+// without it keeps the flag it was buffered with.
+function printed_dec(entry, state) {
+    if (!Number.isInteger(entry.ttychar) || entry.ch === null)
+        return Boolean(entry.dec);
+    const handling = state.gs?.symset?.[state.gc?.currentgraphics]?.handling;
+    return g_putch_graphics(entry.ttychar, handling,
+        Boolean(state.iflags?.wc_eight_bit_input));
 }
 
 // C ref: display.h mon_to_glyph() (554-556) and its four siblings, each of
@@ -3131,7 +3145,7 @@ function sharedPresentation(p) {
         return p;
     const key = [p.ch, p.color, p.dec, p.displayCh, p.displayColor, p.a11yKind,
         p.a11yDescription, p.rgb?.join(), p.glyph, p.glyphflags, p.a11yIdentity,
-        subject && JSON.stringify(subject)].join('\u0000');
+        subject && JSON.stringify(subject), p.ttychar].join('\u0000');
     let shared = SHARED_PRESENTATIONS.get(key);
     if (!shared) SHARED_PRESENTATIONS.set(key, shared = Object.freeze(p));
     return shared;
@@ -3179,7 +3193,7 @@ export function show_glyph_cell(x, y, glyph) {
     };
     if (glyph.rgb) logicalPresentation.rgb = [...glyph.rgb];
     for (const field of [
-        'glyph', 'glyphflags', 'a11yIdentity', 'a11ySubject',
+        'glyph', 'glyphflags', 'a11yIdentity', 'a11ySubject', 'ttychar',
     ]) {
         if (glyph[field] !== undefined) {
             Object.defineProperty(logicalPresentation, field, {
@@ -4779,8 +4793,15 @@ export async function doredraw() {
 // each cell from its glyphinfo; flush_screen() clears every gnew bit, which is
 // the state C's own flush_screen() call at 1807 leaves.
 export async function redraw_map(cursorOnHero = false) {
+    if (!redraw_map_cells()) return;
+    await flush_screen(cursorOnHero ? 1 : 0);
+}
+
+// redraw_map() up to its flush_screen(), for a synchronous caller, which
+// leaves the printing to its next flush. False where C returns early.
+export function redraw_map_cells() {
     if (!game.u?.ux || suppress_map_output()
-        || !on_level(game.u.uz0, game.u.uz)) return;
+        || !on_level(game.u.uz0, game.u.uz)) return false;
     if (game.level?.at) {
         for (let y = 0; y < ROWNO; ++y) {
             for (let x = 1; x < COLNO; ++x) {
@@ -4790,7 +4811,7 @@ export async function redraw_map(cursorOnHero = false) {
             }
         }
     }
-    await flush_screen(cursorOnHero ? 1 : 0);
+    return true;
 }
 
 // C ref: display.c docrt()/docrt_flags() (1703-1775). Swallowed and underwater
@@ -7703,9 +7724,10 @@ export function docorner(xmin, ymax, ystartBetweenMenuPages = 0, state = game) {
             // an entry that still holds nul_gbuf here, and nul_gbuf's
             // ttychar is a blank whatever S_unexplored is.
             const presentation = entry.glyphinfo ?? NUL_GBUF_PRESENTATION;
+            const dec = printed_dec(presentation, state);
             const ch = browserGlyphs && presentation.displayCh
                 ? presentation.displayCh
-                : (presentation.dec
+                : (dec
                     ? decMap[presentation.ch] || presentation.ch
                     : presentation.ch);
             // tty_print_glyph()'s UTF-8 path does not update the recorder
@@ -7717,7 +7739,7 @@ export function docorner(xmin, ymax, ystartBetweenMenuPages = 0, state = game) {
                 cell.attr = attr;
                 shadow.ch = presentation.ch;
                 shadow.color = printed.color;
-                shadow.decgfx = Boolean(presentation.dec);
+                shadow.decgfx = dec;
                 shadow.attr = attr;
             }
             if (cell.browser_attr !== null) cell.browser_attr = attr;
@@ -7886,6 +7908,29 @@ export function tty_map_cell_at(x, y, state = game) {
 
 export function nomux_cell_at(x, y, state = game) {
     return state.nomux_map[y]?.[x];
+}
+
+// The terminal and recorder patch 006's nomux_buf hold the physical screen,
+// but tty_map_cells and nomux_map hold it by map location, which tty_curs()
+// puts at screen column x - 1 - clipx and row y + 1 - clipy. When wintty.c
+// moves the clip window from (oldx, oldy) to (newx, newy), each screen cell
+// keeps what it held, so map location (x, y) now shows the cells of
+// (x + oldx - newx, y + oldy - newy). redraw_map() then reprints every
+// location, but a UTF-8 glyph's g_pututf8() reaches neither the recorder's
+// capture nor the cell's g_putch() form, so that cell keeps the old screen's
+// character. A location whose source is off the grid starts blank.
+export function move_tty_clip(oldx, oldy, newx, newy, state = game) {
+    const dx = oldx - newx;
+    const dy = oldy - newy;
+    if (!dx && !dy) return;
+    const moved = (grid, blank) => grid.map((row, y) => row.map((_, x) =>
+        grid[y + dy]?.[x + dx] ?? blank()));
+    state.nomux_map = moved(state.nomux_map,
+        () => ({ ch: null, color: NO_COLOR, decgfx: false, attr: 0 }));
+    state.tty_map_cells = moved(state.tty_map_cells, () => ({
+        ch: null, color: NO_COLOR, decgfx: false, attr: 0,
+        browser_ch: null, browser_color: null, browser_attr: null,
+    }));
 }
 
 // goto_level(), getlev(), mklev() and dorecover() replace the level; the

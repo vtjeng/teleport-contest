@@ -959,6 +959,23 @@ test('a long pending message keeps whether update_topl() wrapped it', async () =
     }
 });
 
+// FIELDS "Presentation and the top line": stagedMessages repeats gt.toplines,
+// which is HistoryState's pendingMessage.text, so a line update_topl()
+// wrapped carries its newline there too. The same 94-character line as
+// above, once placed directly and once wrapped at 80 columns.
+test('the staged message repeats the pending message as C holds it', async () => {
+    const record = kit('base.livesnap.json');
+    const long = 'Annootok offers 200 gold pieces for your potions of extra healing.  Sell them? [ynaq] (n) n';
+    for (const pending of [{ text: long, move: null }, { text: long.replace('them? ', 'them?\n'), move: '1' }]) {
+        const copy = structuredClone(record);
+        copy.game.parts.global.history.pendingMessage = pending;
+        const { session } = await importLivesnap(copy, withModules(record.config));
+        const { parts } = (await session.exportLivesnap()).game;
+        await session.close();
+        assert.deepEqual(parts.presentation.messageWindow.stagedMessages, [parts.global.history.pendingMessage.text]);
+    }
+});
+
 // A blind, punished hero: the import's vision recalculation feels the
 // squares around him, and display.c feel_location() sets u.bc_felt's chain
 // bit there, which the exporting game had cleared (FIELDS 5.1 `feltMask`).

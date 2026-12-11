@@ -2013,6 +2013,10 @@
       "screens": 31,
       "rng": 2811
     },
+    "cfgfiles.c/choose-draws-after-syntax-error-wait.session.json": {
+      "screens": 3,
+      "rng": 2787
+    },
     "cfgfiles.c/choose-empty-skips-open-section.session.json": {
       "screens": 3,
       "rng": 2754
@@ -3372,6 +3376,14 @@
     "display.c/swallowed-mimicking-hero.session.json": {
       "screens": 133,
       "rng": 3273
+    },
+    "display.c/symset-change-reprints-buffered-dec-bytes.session.json": {
+      "screens": 32,
+      "rng": 3187
+    },
+    "display.c/symset-change-reprints-buffered-ibm-bytes.session.json": {
+      "screens": 32,
+      "rng": 3187
     },
     "display.c/tactile-hero-object-monochrome.session.json": {
       "screens": 41,
@@ -13557,6 +13569,10 @@
       "screens": 50,
       "rng": 3288
     },
+    "restore.c/interrupted-engraving-context-after-restore.session.json": {
+      "screens": 100,
+      "rng": 2650
+    },
     "restore.c/interrupted-floor-meal-level-return.session.json": {
       "screens": 53,
       "rng": 5153
@@ -13662,8 +13678,8 @@
       "rng": 3122
     },
     "restore.c/restore_menu-long-name-pick-aborts.session.json": {
-      "screens": 25,
-      "rng": 2310
+      "screens": 28,
+      "rng": 2312
     },
     "restore.c/restored-save-deleted-then-new-game.session.json": {
       "screens": 27,
@@ -19781,6 +19797,10 @@
       "screens": 18,
       "rng": 2704
     },
+    "wintty.c/clip-move-keeps-utf8-screen-cells.session.json": {
+      "screens": 32,
+      "rng": 2948
+    },
     "wintty.c/condattr-bold-italic-underline-blink.session.json": {
       "screens": 46,
       "rng": 2186
@@ -20796,6 +20816,10 @@
     "worn.c/worn-shield-polymorphs-into-shirt.session.json": {
       "screens": 41,
       "rng": 3152
+    },
+    "write.c/blind-named-marker-spellbook.session.json": {
+      "screens": 79,
+      "rng": 2459
     },
     "write.c/glib-marker-slip-independent.session.json": {
       "screens": 36,

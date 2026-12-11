@@ -852,8 +852,10 @@ export async function read_wizkit(state = game) {
     state.configErrorFrame = config_error_init(null, 'WIZKIT');
 
     state.gc ??= {};
-    for (const { line } of parse_conf_file(text, state))
-        await proc_wizkit_line(line, state);
+    // parse_conf_file() yields null before each CHOOSE draw; a wizkit line's
+    // reports are already on the screen, so there is nothing to show then.
+    for (const configLine of parse_conf_file(text, state))
+        if (configLine) await proc_wizkit_line(configLine.line, state);
 
     const errors = config_error_done(state.configErrorFrame, state);
     if (errors) {

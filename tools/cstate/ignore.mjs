@@ -29,6 +29,17 @@ export const IGNORE = [
         reason: 'C\'s dorecover() and dosave0() hold a level read with getlev() with same-dungeon destinations converted '
             + 'with the hero\'s level, not the level\'s own (restore.c:1206), and convert them back when they write it; '
             + 'the in-memory value at the dump point is not the level\'s' },
+    { pattern: /^context\.engraving\.stylus$/u,
+        when: (c, js) => c === '"obj:dangling"' && js === 'null',
+        reason: 'restgamestate() reads the stylus back as an address no restored object has, which the port keeps as null; '
+            + 'js/livesnap.js writes a stylus outside the record as null either way' },
+    { pattern: /^restored\.engr\[\]\.engr_txt\[\]$/u,
+        when: (c, js) => {
+            try { const [cv, jv] = [JSON.parse(c), JSON.parse(js)]; return jv.trimStart() === cv && jv !== cv; } catch { return false; }
+        },
+        reason: 'the dump follows getlev()\'s rest_engravings(), which skips leading spaces (engrave.c:1632-1635), and precedes '
+            + 'restlevelfile()\'s save_engravings(), which moves each text back to the start of its buffer, spaces included; '
+            + 'js/livesnap.js EngravingRecord() writes a departed level\'s text with those spaces' },
     { pattern: /^restored\.level\.doorindex$/u,
         reason: 'C\'s getlev() sets gd.doorindex from the last room (restore.c:1185-1193) while a save or restore rewrites '
             + 'the level; the level file holds none, and js/livesnap.js writes a departed level\'s doors from the same rule' },
