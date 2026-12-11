@@ -3,11 +3,13 @@
 // observations themselves.
 
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
 import { createSession } from '../phase2-adapter.mjs';
 import { game } from '../js/gstate.js';
 import { getRngLog } from '../js/rng.js';
+import { launchConfig } from './phase2-replay.mjs';
 
 // A wizard-mode Valkyrie with every character choice set, so the game starts
 // with no selection prompts: the first observation is the opening story's
@@ -103,4 +105,21 @@ test('the PRNG log holds only the calls no observation has reported yet', async 
     assert.deepEqual((await session.step('s')).rng, observations.at(-1).rng);
     assert.equal(getRngLog().length, 0);
     await session.close();
+});
+
+test('the cursor keeps the recorder\'s raw row past the last screen row', async () => {
+    // Recorder patch 006 nomux_raw_putch() counts raw-mode rows past the
+    // 24th, so a startup list longer than the screen leaves the recorded
+    // cursor below it while the cells keep rows 0-23. This recording's
+    // first segment opens with its rc file's option errors, which C
+    // raw-prints in a list that ends below the screen: the recorded cursor
+    // of its first observation is column 0, row 25.
+    const recording = JSON.parse(readFileSync(new URL(
+        '../recordings/synthetic/interface-probes-p1-00020.session.json', import.meta.url), 'utf8'));
+    const { steps, moves, ...segment } = recording.segments[0];
+    const [col, row] = steps[0].cursor;
+    assert.deepEqual([col, row], [0, 25]);
+    const { session, observation } = await createSession(launchConfig(segment));
+    await session.close();
+    assert.deepEqual(observation.screen.cursor, { row, col, visible: true });
 });
