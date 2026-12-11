@@ -168,7 +168,11 @@ moves; no generator writes either.
   matched and total counts (`score-metrics.mjs`). C prints the recorder's
   temporary `HOME` in the options help and the rc-error summary, so the replay substitutes the
   port's path (`js/cfgfiles.js` `RECORDER_HOME`) where that turns a
-  mismatch into a match, and the row is marked `hostAffected`.
+  mismatch into a match, and the row is marked `hostAffected`. C draws
+  DECgraphics symbols as ASCII inside shift-out spans, so the replay first
+  translates every span of C's screens and animation frames to the
+  port's Unicode (`dec-screens.mjs`, with `scripts/phase2-replay.mjs`
+  `translateDecSpans()`), as the judge's runner does.
 - `js-diag.mjs` replays a failing game a second time, in a workspace whose
   `js/rng.js` records the stack at the first differing RNG call, and
   reports the JavaScript site, any crash, and the `note_unported()` labels
@@ -186,6 +190,152 @@ moves; no generator writes either.
 The replay uses `runSegmentStrict()`, the Phase I entry point. It ignores
 `tzOffset` and does not go through `phase2-adapter.mjs`; switch
 `js-replay.mjs` to the adapter once the adapter supports these inputs.
+
+## Reducing a failing game
+
+`reduce.mjs` shrinks a failing game to a smaller one that fails the same
+way, by delta debugging over its keys (Zeller and Hildebrandt, 2002, the
+`ddmin` algorithm). It records C, so run it on a Linux cloud VM, from the
+batch directory, after `run.mjs`:
+
+```
+node $T/reduce.mjs --per-group 2 --limit 10 --jobs 50
+node $T/reduce.mjs --ids vc-00003,ll-00007 --jobs 50
+node $T/reduce.mjs --out reduce-corpus ../../recordings/synthetic/<name>.session.json
+```
+
+Without names, it takes the failing games of `results.jsonl` (not the
+tool failures), up to `--per-group` from each `agg.mjs` group, largest
+groups first, at most `--limit` games. For each game it does the following:
+
+1. **Freeze.** The recording's launch fields and keys become a scripted
+   recipe. A bot game's recording holds the keys the bot sent, so the
+   reduced game replays without the bot.
+2. **Group key.** It replays the original recording in the port (no C) and
+   takes the row's group key (`group-key.mjs`, the key `agg.mjs` groups by).
+3. **Cut.** It drops the keys after the first mismatch: the segments after
+   it, and in its segment the keys after the one that led to the
+   mismatching step. Probe 0 records the cut game. If that game is not in
+   the same group, the game is reported as "cut game does not reproduce"
+   and left alone.
+4. **ddmin.** The units are the tokens of `lib.mjs` `tokenize()` (an
+   extended command, a count with its command or a spaced text answer is
+   one unit), plus an empty marker at the start of each segment, so that a
+   trailing segment can be dropped. Each probe records the candidate in C
+   and replays it in the port through `worker.mjs`, as `run.mjs` does. A
+   probe fails, and is kept, when its first mismatch has the original's
+   group key; the step can move, since deleting keys shifts the
+   random-number stream. A kept probe is cut again at its own first
+   mismatch. A round's candidates (the subsets, then the complements) run
+   in waves of `--wave` (16) probes, and the round takes the first failing
+   candidate in that order. The empty game is tried first.
+5. **Check.** The reduced game is recorded once more; its recording and row
+   are kept, and a game whose final recording does not fail the same way is
+   reported as such.
+
+Each game's directory under `--out` (`reduce/`) holds
+`original.session.json`, `original-row.json`, `reduced.session.json`,
+`reduced-recording.session.json`, `reduced-row.json` and `probes.jsonl` (a
+line per probe: keys per segment, status, group key, time).
+`summary.jsonl` holds a line per game: the key counts per segment of the
+original, the cut and the reduced game, the probes run and answered from
+the cache, the wall time, and whether the result is 1-minimal (deleting any
+one unit loses the failure) or `--max-probes` (300) stopped the search.
+At the end the reducer lists, for each group, how many of its games
+reduced to distinct key sequences.
+
+- The predicate is the group key, not the screen. A reduced game can reach
+  the same group by another path than its original; read its first
+  mismatch before taking it as the original's cause.
+- Probes of a game that has a `configfile_path` each get their own
+  directory under `/tmp/nhrc/`, of the same length (`probeConfigPath()`),
+  since `worker.mjs` empties a game's HOME before recording and C prints
+  the path. Probe 0 checks that the change keeps the group.
+- `--probe-timeout` (180 s) bounds each probe's recording and each replay.
+  A probe that times out or fails to record counts as not failing.
+- `node --test scripts/synthetic-tools.test.mjs` tests the pure parts
+  (`ddmin.mjs`, `group-key.mjs`).
+
+### First reductions
+
+On 10 December 2026 (PST), cloud run `reduce-smoke-b98ad0b9` recorded 48
+new games at `b98ad0b9`, 8 from each of six generators (`interface-probes`,
+`rc-options`, `display-only`, `bot-vault-castle`, `level-loading`,
+`bot-late-game`; seeds 2026121101 to 2026121106). Its replays failed
+(`js-replay.mjs` was broken; fixed in the next commit), so the 48
+recordings were replayed again on the development machine with
+`JS_ONLY=1`: 31 matched and 17 failed. Six of the failures are the
+`interface-probes` games' config-error count, which names the recorder's
+temporary HOME on the VM and so cannot match off it. Of the other 11, the
+10 in multi-game groups or with long prefixes were reduced on one
+60-vCPU VM with `--jobs 56 --max-probes 300` (runs
+`reduce-proof-457a82a7` and `reduce-proof2-c3e2a9c7`; the first reduced 5
+games and then hung on a ddmin loop, which `c3e2a9c7` fixed). All are
+bot games; every first mismatch is a map glyph that C draws in ASCII and
+the port in a DEC or Unicode symbol, at segment 0.
+
+| Game | Group (map glyph, C vs JS) | Keys: original | after cut | reduced | Probes | Wall (s) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| `rc-00006` | `{` vs `π` | 1,595 | 39 | 7 | 29 | 25 |
+| `lg-00003` | `{` vs `π` | 2,900 | 237 | 17 | 106 | 45 |
+| `vc-00006` | `{` vs `π` | 2,790 | 161 | 94 | 141 | 49 |
+| `ll-00005` | `` ` `` vs `◆` | 1,001 | 174 | 11 | 92 | 38 |
+| `ll-00008` | `` ` `` vs `◆` | 1,239 | 71 | 57 | 76 | 39 |
+| `lg-00001` | `` ` `` vs `◆` | 3,496 | 190 | 62 | 64 | 40 |
+| `vc-00008` | `` ` `` vs `◆` | 1,905 | 218 | 206 | 302 | 58 |
+| `rc-00007` | `g` vs `±` | 594 | 61 | 57 | 79 | 30 |
+| `lg-00007` | `g` vs `±` | 2,195 | 734 | 7 | 103 | 49 |
+| `ll-00007` | `\|` vs `≠` | 790 | 146 | 13 | 67 | 28 |
+
+Nine reductions are 1-minimal; `vc-00008` stopped at its probe budget.
+Each reduced game, recorded once more, failed in its group. The probes
+counted include probe 0 and the final recording; the cache answered 2 to
+102 more per game. Each run reduced its five games in under a minute of
+command time.
+
+**The ten failures are not port failures.** Every one of these games sets
+`symset:DECgraphics`, and at each first mismatch C draws the cell inside a
+shift-out span (`\x0e`): `` ` ``, `{`, `g` and `|` are the DEC line-drawing
+set's diamond, pi, plus-minus and not-equal, which the port draws in
+Unicode. `js-replay.mjs` compared through `frozen/screen-decode.mjs`, which
+translates only part of the DEC set. Since `a3cf49d2` it first translates
+every span of C's screens and animation frames with
+`scripts/phase2-replay.mjs` `translateDecSpans()` (`dec-screens.mjs`), as
+the judge's runner does.
+
+Replayed again with that fix (`JS_ONLY=1`), the port matches 40 of the 48
+games (before: 31) and all 10 reduced games. None of the 8 failures left
+is a port failure:
+
+- The six `interface-probes` games fail off the VM only: their config-error
+  count names the recorder's HOME under the VM's batch directory. Replayed
+  on a VM at that path (run `reduce-proof3-a3cf49d2`), all six are
+  `hostOnly`.
+- `vc-00008` differs at segment 0, step 381, where C prints "It is
+  nighttime." and the port "It is the midnight hour.": `js-replay.mjs`
+  replays through `runSegmentStrict()`, which ignores `tzOffset` (see
+  "Replay and tally"). `phase2-replay.mjs`, which honours it, matches every
+  strict screen and PRNG call.
+- `ll-00005` differs at segment 1, step 0: C restores a saved game (its
+  first PRNG calls are `shuffle()` in `nhlib.lua`, "welcome back") where the
+  port starts a new one (`randomize_gem_colors()`, `o_init.c`). The
+  recording does not reproduce: `rerecord-check.mjs` and four scripted
+  cuts of it (run `reduce-cuts-a3cf49d2`) all start a new game in segment
+  1, and the port matches all four. The bot recorder left a save at the end
+  of segment 0 that a scripted recording of the same keys does not; why was
+  not traced.
+
+The reductions still show what the reducer does: the 10 games gave 10
+distinct reduced games, each a short way to put such a glyph on the map,
+such as a level teleport through the `^V` menu (`^V?` then a level letter;
+`rc-00006`, `lg-00007`, `lg-00001`, `rc-00007`) or a debug-mode wish for
+terrain (`^W` then `pool`, `iron bars` or `chaotic altar`; `ll-00005`,
+`ll-00007`, `lg-00003`). Probes that showed the artefact on another glyph
+fell in another group and were rejected (`vc-00006`, `rc-00007`,
+`lg-00007`). The results are in
+`.cache/lead/cloud/runs/reduce-proof2-c3e2a9c7/out/reduce/` of the main
+checkout and, for the first run, in
+`gs://vtjeng-teleport-replays/runs/reduce-proof-457a82a7/result/salvaged-out-reduce.tgz`.
 
 ## Bots
 
@@ -671,9 +821,9 @@ into its row; `rec` records with the plain recorder and then runs
 does but keeps the recordings, then replays them all with
 `scripts/phase2-replay.mjs --json` (`phase2-replay.jsonl`, the verdict
 Checkpoint would give) and with `JS_ONLY=1 run.mjs` (`results-js.jsonl`,
-the first mismatch `agg.mjs` groups by). The two can disagree: `run.mjs`
-compares through the frozen screen decoder, which translates only part of
-DECgraphics, so it can fail a game that `phase2-replay.mjs` passes. The
+the first mismatch `agg.mjs` groups by). The two can disagree: `js-replay.mjs`
+ignores `tzOffset`, so it can fail a game on a clock message that
+`phase2-replay.mjs` passes; take the verdict from `phase2-replay.jsonl`. The
 recorders must be Linux builds; on a Mac, copy them from an earlier job's
 bundle (`rec-plain/install`, `rec-cov/install`) to the two paths above.
 Results land in

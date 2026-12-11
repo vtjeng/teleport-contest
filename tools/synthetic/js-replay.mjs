@@ -6,14 +6,45 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { REPO } from './repo.mjs';
+import { decRecording } from './dec-screens.mjs';
 
 const imp = (rel) => import(pathToFileURL(path.join(REPO, rel)).href);
 const { compareSessionOutputs, runJsSession, formatReport } = await imp('scripts/diff-fresh.mjs');
 const { decodeScreen, diffCell, renderCell } = await imp('frozen/screen-decode.mjs');
 const { normalizeSession } = await imp('frozen/session_loader.mjs');
 
+// The host-bound strings the repository's matrix runners substitute
+// (run-eat-one-turn.mjs, run-help-version-information.mjs).
+export const HOST_PAIRS = [
+    ['Core dumped.', 'Delicious!  Must be a Macintosh!'],
+    ['Unix NetHack Version', 'MacOS NetHack Version'],
+    ['/dev/urandom', '/dev/random'],
+];
+// Rewrite each pair's first text into its second in every screen of a
+// recording. scripts/fresh-matrix.mjs exported this until 62a2b19a removed
+// it (28 November), which left this script failing on every game; the
+// comparison below keeps the substituted recording only where it matches
+// more of the port.
+function substituteHostStrings(recording, pairs) {
+    return {
+        ...recording,
+        segments: recording.segments.map((segment) => ({
+            ...segment,
+            steps: segment.steps.map((step) => {
+                let screen = step.screen;
+                for (const [hostText, judgeText] of pairs) screen = screen.split(hostText).join(judgeText);
+                return screen === step.screen ? step : { ...step, screen };
+            }),
+        })),
+    };
+}
+
 const [recPath, root] = process.argv.slice(2);
-const rec = JSON.parse(fs.readFileSync(recPath, 'utf8'));
+// C draws DECgraphics symbols as ASCII inside shift-out spans; the port
+// reports them in Unicode. frozen/screen-decode.mjs translates only part of
+// the DEC set, so translate every span first, as the judge's runner
+// (frozen/ps_test_runner.mjs) and scripts/phase2-replay.mjs do.
+const rec = decRecording(JSON.parse(fs.readFileSync(recPath, 'utf8')));
 
 // The recorder's HOME is a private temporary directory
 // (scripts/record-session.mjs: mkdtemp(TMPDIR/nh-rec-XXXXXX)/home); the
@@ -53,17 +84,17 @@ function substituteHomeInRecording(recording) {
         })),
     };
 }
-const fullSub = substituteHomeInRecording(rec);
+const afterPairs = substituteHostStrings(rec, HOST_PAIRS);
+const fullSub = substituteHomeInRecording(afterPairs);
 
 const t0 = Date.now();
 const js = await runJsSession(rec, root);
 const jsMs = Date.now() - t0;
 const raw = compareSessionOutputs(rec, js);
 
-// Keep a substituted screen only where it turns that step's mismatch into a
-// match against the JS screen. (The host string pairs this replay once also
-// substituted went with substituteHostStrings() in 62a2b19a46: the Phase II
-// Linux recorder prints the judge's text.)
+// A host string can also be the right text on both hosts (a pear prints
+// "Core dumped." everywhere), so keep a substituted screen only where it
+// turns that step's mismatch into a match against the JS screen.
 function screensMatch(a, b) {
     if (typeof a !== 'string' || typeof b !== 'string') return false;
     const ga = decodeScreen(preDecode(a)); const gb = decodeScreen(preDecode(b));
@@ -79,10 +110,12 @@ const sub = {
         steps: segment.steps.map((step, ti) => {
             if (!step.screen) return step;
             const index = flat++;
+            const pairScreen = afterPairs.segments[si].steps[ti].screen;
             const candidate = fullSub.segments[si].steps[ti].screen;
             if (candidate === step.screen) return step;
             if (screensMatch(step.screen, js.screens[index]) || !screensMatch(candidate, js.screens[index])) return step;
-            hostKinds.add('recorderHome');
+            if (pairScreen !== step.screen) hostKinds.add('stringPairs');
+            if (candidate !== pairScreen) hostKinds.add('recorderHome');
             return { ...step, screen: candidate };
         }),
     })),

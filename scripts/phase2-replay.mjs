@@ -177,7 +177,7 @@ const DEC_TO_UNICODE = {
     o: '⎺', s: '⎽', '{': 'π', '~': '·',
 };
 
-function translateDecSpans(text) {
+export function translateDecSpans(text) {
     let out = '';
     let dec = false;
     for (let i = 0; i < text.length; i++) {

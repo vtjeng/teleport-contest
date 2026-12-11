@@ -12,6 +12,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { BASE, TOOLS, readJsonl } from './lib.mjs';
+import { prepareDiagWorkspace } from './diag-workspace.mjs';
 import { REPO } from './repo.mjs';
 
 process.env.TMPDIR = path.join(BASE, 'tmp');
@@ -26,31 +27,6 @@ const JOBS = Number(arg('--jobs', '4'));
 const COMMIT = arg('--commit', null) ?? (spawnSync('git', ['-C', REPO, 'rev-parse', '--short=9', 'HEAD'], { encoding: 'utf8' }).stdout.trim() || null);
 
 const { createScoringWorkspace, removeScoringWorkspace } = await import(pathToFileURL(path.join(REPO, 'scripts', 'scoring-workspace.mjs')).href);
-
-// The diagnostic workspace's rng.js records a stack at the target RNG call.
-function prepareDiagWorkspace(root) {
-    const file = path.join(root, 'js', 'rng.js');
-    let src = fs.readFileSync(file, 'utf8');
-    const pushes = src.split('_rngLog.push(').length - 1;
-    const resets = src.split('_rngLog = [];').length - 1;
-    if (pushes !== 2 || resets !== 3) throw new Error(`rng.js shape changed: ${pushes} pushes, ${resets} resets`);
-    src = src.split('_rngLog.push(').join('__teleportPush(');
-    src = src.split('_rngLog = [];').join('_rngLog = []; globalThis.__teleportCount = 0;');
-    src += `
-function __teleportPush(e) {
-    _rngLog.push(e);
-    if (/^(?:rn2|rnd|rn1|rnl|rne|rnz|d)\\(/u.test(String(e).replace(/^\\d+\\s+/u, ''))) {
-        const n = globalThis.__teleportCount++;
-        if (n === globalThis.__teleportTarget) {
-            const lim = Error.stackTraceLimit; Error.stackTraceLimit = 40;
-            globalThis.__teleportStack = new Error('rng').stack; globalThis.__teleportEntry = e;
-            Error.stackTraceLimit = lim;
-        }
-    }
-}
-`;
-    fs.writeFileSync(file, src);
-}
 
 const all = readJsonl(GAMES).slice(0, LIMIT);
 const done = new Set(readJsonl(RESULTS).map((r) => r.id));
