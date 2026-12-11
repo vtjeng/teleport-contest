@@ -17,7 +17,10 @@ mkdir -p out "$W"
 export SYNTH_INSTALL_TMP="$W/inst"
 mkdir -p "$SYNTH_INSTALL_TMP"
 bash nethack-c/build-recorder.sh > out/build-recorder.log 2>&1 || exit 3
-bash tools/cstate/build.sh .cache/cstate/oracle > out/build-oracle.log 2>&1 || exit 3
+# The oracle build can lose a parallel-make race (tilemap linked before
+# nh_snprintf's object, seen 2026-12-11 on c3d-highcpu-60); one clean retry.
+bash tools/cstate/build.sh .cache/cstate/oracle > out/build-oracle.log 2>&1 \
+    || { rm -rf .cache/cstate/oracle; bash tools/cstate/build.sh .cache/cstate/oracle > out/build-oracle2.log 2>&1; } || exit 3
 L=tools/synthetic/state-archive/loop.mjs
 trial() {
     local t=$1 base=$((20261211 + 1000 * $1))
