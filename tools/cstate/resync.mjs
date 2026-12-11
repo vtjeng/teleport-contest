@@ -5,33 +5,50 @@
 //
 // <dump-dir> holds the oracle's dumps (record.mjs: <session>.seg<i>.jsonl).
 // Each segment is replayed through phase2-adapter.mjs with the recorded
-// keys. At every chosen command boundary where both C and the port wait for
-// a command, C's state is written over the port's (overlay()), and every
-// observation after it is compared with the recording's step: the PRNG
-// calls (display calls and caller annotations removed, as compare.mjs does)
-// and the screen (phase2-replay.mjs's strict comparison), counted apart.
+// keys. Every observation after a resync is compared with the recording's
+// step: the PRNG calls (display calls and caller annotations removed, as
+// compare.mjs does) and the screen (phase2-replay.mjs's strict
+// comparison), counted apart. Two modes:
+//
+// In place (default): at every --every-th C boundary where the port also
+// waits for a command, C's state is written over the port's, and play goes
+// on. With --scrub each monster and object is first reset to its
+// allocator's zero state, so nothing the port held survives unless the dump
+// supplies it: on a recording the port already matches, a later mismatch is
+// state the overlay misses.
+//
+// Skip (--skip=G): the port is stopped at boundary j and never given the
+// keys of the next G commands; C's state at boundary k (G boundaries later)
+// is written over the port's state at j, the game goes through a Livesnap
+// export and import (which rebuilds the vision, display and every derived
+// table), with the recording's screen at k in place of the port's, and
+// plays on from k for --window steps. Everything that changed between j
+// and k must come from C's dump. Each window also has a baseline: the
+// port's own export at k imported and played the same steps, which shows
+// what the export and import alone lose. Windows whose j and k are on
+// different levels are counted and skipped (no departed-level converter).
 //
 // Options:
-//   --every=N     resync at every N-th C boundary (default 1);
-//   --scrub       reset each in-scope entity to its allocator's zero state
-//                 before writing C's, so nothing the port held survives
-//                 unless the dump supplies it;
+//   --scope=core|wide  what the overlay writes (resync-overlay.mjs SCOPES;
+//                 default core in place, wide with --skip);
+//   --every=N     in place: resync at every N-th C boundary (default 1);
+//   --scrub       in place: reset each entity before writing C's;
 //   --negative=K  a control: `rng` perturbs the core PRNG at each resync
 //                 point and leaves it out of the overlay; `entities` (with
 //                 --scrub) leaves the scrubbed monsters and objects unwritten;
-//   --check       after each overlay, compare the port's state with C's
-//                 (compare-value.mjs) over the overlay's sections and count
-//                 the differences that remain.
+//   --check       after each overlay (and, with --skip, after the import),
+//                 compare the port's state with C's over every section
+//                 (compare-value.mjs) and count the paths that differ;
+//   --skip=G, --window=W (default 20), --windows=N per segment (default 12).
 //
-// One JSON line per session: steps compared after a resync, mismatching
-// steps (rng, screen), the first mismatches with their resync point, the
-// overlay's reports and the self-check's paths.
+// One JSON line per session.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { createSession } from '../../phase2-adapter.mjs';
+import { createSession, importLivesnap } from '../../phase2-adapter.mjs';
 import { game } from '../../js/gstate.js';
+import * as X from '../../js/livesnap.js';
 import { launchConfig, memoryStorage, phase2Cells, recordedCursor, strictScreensEqual } from '../../scripts/phase2-replay.mjs';
 import { normalizeSession } from '../../frozen/session_loader.mjs';
 import { jsSections, cSections } from './js-state.mjs';
@@ -41,16 +58,17 @@ import { overlay, SCOPES } from './resync-overlay.mjs';
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 
-const opts = { every: 1, scrub: false, negative: null, check: false };
+const opts = { every: 1, scrub: false, negative: null, check: false, skip: 0, window: 20, windows: 12, scope: null, without: '' };
 const args = [];
 for (const a of process.argv.slice(2)) {
     const m = /^--([\w-]+)(?:=(.*))?$/u.exec(a);
     if (!m) args.push(a);
-    else if (m[1] === 'every') opts.every = Number(m[2]);
-    else if (m[1] === 'negative') opts.negative = m[2];
+    else if (['every', 'skip', 'window', 'windows'].includes(m[1])) opts[m[1]] = Number(m[2]);
+    else if (['negative', 'scope', 'without'].includes(m[1])) opts[m[1]] = m[2];
     else if (m[1] in opts) opts[m[1]] = true;
     else throw new Error(`unknown option ${a}`);
 }
+opts.scope ??= opts.skip ? 'wide' : 'core';
 const [dumpDir, outFile, ...files] = args;
 if (!files.length) {
     console.error('usage: node tools/cstate/resync.mjs [options] <dump-dir> <out.jsonl> <file.session.json>...');
@@ -60,16 +78,19 @@ if (!files.length) {
 const sessionName = (f) => path.relative(REPO, path.resolve(f)).replace(/\.session\.json$/u, '').replaceAll(path.sep, '~');
 
 // step -> the dump's sections at that boundary, every section carried
-// forward from earlier lines.
+// forward from earlier lines; `levelChanges` holds the step of each
+// savelev() line (the boundary after which the hero is on another level).
 function readDump(file) {
     if (!fs.existsSync(file)) return null;
     const byStep = new Map();
+    byStep.levelChanges = [];
     const current = {};
     for (const line of fs.readFileSync(file, 'utf8').split('\n')) {
         if (!line) continue;
         let l;
         try { l = JSON.parse(line); } catch { break; }
-        if (l.cstate || l.savelev !== undefined) continue;
+        if (l.cstate) continue;
+        if (l.savelev !== undefined) { byStep.levelChanges.push(l.step); continue; }
         Object.assign(current, l.sections);
         byStep.set(l.step, { ...current });
     }
@@ -77,28 +98,60 @@ function readDump(file) {
 }
 
 const recordedRng = (step) => (step?.rng ?? []).map((e) => e.replace(/ @ .*$/u, '')).filter((e) => !e.startsWith('~'));
+const wantScreen = (step) => ({ cells: phase2Cells(step.screen), cursor: recordedCursor(step) ?? { row: 0, col: 0, visible: true } });
 
-// The sections the overlay writes, for the self-check.
-const CHECKED = ['monsters', 'objects', 'piles', 'mongrid', 'u', 'youmonst', 'rng'];
-const MISC_REFS = /^misc\.(uball|uchain|uwep|uswapwep|uquiver|uarm|uarmc|uarmh|uarms|uarmg|uarmf|uarmu|uamul|uleft|uright|ublindf)$/u;
-
-function selfCheck(C) {
-    const js = jsSections(game);
-    const diffs = [];
-    for (const sec of CHECKED) if (C[sec] !== undefined) compareValue(cSections(sec, C[sec]), js[sec], sec, diffs, js._ctx);
-    const misc = [];
-    compareValue(C.misc, js.misc, 'misc', misc, js._ctx);
-    diffs.push(...misc.filter((d) => MISC_REFS.test(d.path)));
-    return diffs.filter((d) => !ignored(d.path, d.c, d.js) && d.kind !== 'js-undefined'
-        && !(d.path === 'u.bglyph' || d.path === 'u.cglyph'));
+// Observation `obs` against recorded `step`: { rngOk, screenOk, detail }.
+function compareStep(obs, step) {
+    const want = recordedRng(step);
+    const rngOk = JSON.stringify(want) === JSON.stringify(obs.rng);
+    const screen = wantScreen(step);
+    const screenOk = strictScreensEqual(obs.screen, screen);
+    let detail = '';
+    if (!rngOk) {
+        const i = want.findIndex((e, n) => e !== obs.rng[n]);
+        const at = i < 0 ? Math.min(want.length, obs.rng.length) : i;
+        detail = `rng call ${at}/${want.length}: ${obs.rng[at]} != ${want[at]}`;
+    } else if (!screenOk) {
+        const row = screen.cells.findIndex((r, y) => JSON.stringify(r) !== JSON.stringify(obs.screen.cells[y]));
+        detail = row < 0 ? `cursor ${JSON.stringify(obs.screen.cursor)} != ${JSON.stringify(screen.cursor)}`
+            : `row ${row}: |${obs.screen.cells[row].map((c) => c.ch).join('')}| != |${screen.cells[row].map((c) => c.ch).join('')}|`;
+    }
+    return { rngOk, screenOk, detail };
 }
 
-async function replay(file) {
-    const name = sessionName(file);
-    const { segments } = normalizeSession(JSON.parse(fs.readFileSync(file, 'utf8')));
+// The port's state against C's dump `C`, over `sections` (all of C's by
+// default): the paths that still differ (compare.mjs's rules, and the ball
+// and chain glyphs the port keeps as the unexplored glyph).
+const MISC_REFS = /^misc\.(uball|uchain|uwep|uswapwep|uquiver|uarm|uarmc|uarmh|uarms|uarmg|uarmf|uarmu|uamul|uleft|uright|ublindf)$/u;
+const CORE_SECTIONS = ['monsters', 'objects', 'piles', 'mongrid', 'u', 'youmonst', 'rng', 'misc'];
+function selfCheck(C, scope) {
+    const js = jsSections(game);
+    const diffs = [];
+    const sections = scope === 'core' ? CORE_SECTIONS : Object.keys(C);
+    for (const sec of sections) {
+        if (C[sec] === undefined) continue;
+        const d = [];
+        compareValue(cSections(sec, C[sec]), js[sec], sec, d, js._ctx);
+        diffs.push(...(scope === 'core' && sec === 'misc' ? d.filter((x) => MISC_REFS.test(x.path)) : d));
+    }
+    return diffs.filter((d) => !ignored(d.path, d.c, d.js) && d.kind !== 'js-undefined'
+        && d.path !== 'u.bglyph' && d.path !== 'u.cglyph' && d.path !== 'objknow.disco[]');
+}
+function tallyCheck(info, key, diffs, where) {
+    const out = info[key];
+    for (const p of new Set(diffs.map((d) => d.path))) {
+        const d = diffs.find((x) => x.path === p);
+        (out[p] ??= { n: 0, example: `${where} ${d.at} C ${d.c} JS ${d.js}` }).n++;
+    }
+}
+function noteBad(info, si, k, from, r) {
+    if (!r.rngOk) info.rngBad++;
+    if (!r.screenOk) info.screenBad++;
+    if ((!r.rngOk || !r.screenOk) && info.firstBad.length < 8) info.firstBad.push({ segment: si, step: k, from, detail: r.detail });
+}
+
+async function replayInPlace(name, segments, info) {
     const storage = memoryStorage();
-    const info = { session: name, resyncs: 0, cBoundaries: 0, notAtCommand: 0, stepsAfter: 0, rngBad: 0, screenBad: 0,
-        firstBad: [], created: 0, dropped: 0, unresolved: 0, checkPaths: {}, errors: [] };
     for (const [si, segment] of segments.entries()) {
         const dump = readDump(path.join(dumpDir, `${name}.seg${si}.jsonl`));
         if (!dump) { info.errors.push(`${si}: no dump`); continue; }
@@ -112,29 +165,9 @@ async function replay(file) {
             const keys = [...(segment.moves || '')];
             for (let k = 0; ; k++) {
                 const step = segment.steps?.[k];
-                // Compare observation k with recorded step k once a resync
-                // has happened in this segment.
                 if (lastResync !== null && step && k > lastResync) {
                     info.stepsAfter++;
-                    const rngOk = JSON.stringify(recordedRng(step)) === JSON.stringify(obs.rng);
-                    const want = { cells: phase2Cells(step.screen), cursor: recordedCursor(step) ?? { row: 0, col: 0, visible: true } };
-                    const screenOk = strictScreensEqual(obs.screen, want);
-                    if (!rngOk) info.rngBad++;
-                    if (!screenOk) info.screenBad++;
-                    if ((!rngOk || !screenOk) && info.firstBad.length < 5) {
-                        let detail = '';
-                        if (!rngOk) {
-                            const w = recordedRng(step);
-                            const i = w.findIndex((e, n) => e !== obs.rng[n]);
-                            const at = i < 0 ? Math.min(w.length, obs.rng.length) : i;
-                            detail = `rng call ${at}/${w.length}: ${obs.rng[at]} != ${w[at]}`;
-                        } else {
-                            const row = want.cells.findIndex((r, y) => JSON.stringify(r) !== JSON.stringify(obs.screen.cells[y]));
-                            detail = row < 0 ? `cursor ${JSON.stringify(obs.screen.cursor)} != ${JSON.stringify(want.cursor)}`
-                                : `row ${row}: |${obs.screen.cells[row].map((c) => c.ch).join('')}| != |${want.cells[row].map((c) => c.ch).join('')}|`;
-                        }
-                        info.firstBad.push({ segment: si, step: k, resyncAt: lastResync, detail });
-                    }
+                    noteBad(info, si, k, lastResync, compareStep(obs, step));
                 }
                 const C = dump.get(k);
                 if (C) {
@@ -147,18 +180,14 @@ async function replay(file) {
                             game.coreCtx.r[0] ^= 1n;
                             game.coreCtx.n = Math.max(game.coreCtx.n, 1);
                         }
-                        const rep = overlay(game, C, { scrub: opts.scrub, scopes: SCOPES.core,
-                            skipRng: opts.negative === 'rng', skipEntityWrite: opts.negative === 'entities' });
+                        const rep = overlay(game, C, { scrub: opts.scrub, scopes: SCOPES[opts.scope],
+                            skipRng: opts.negative === 'rng', skipEntityWrite: opts.negative === 'entities', skipParts: opts.without.split(',') });
                         info.resyncs++;
                         info.created += rep.created.length;
                         info.dropped += rep.dropped.length;
                         info.unresolved += rep.unresolved.length;
-                        if (opts.check) {
-                            for (const d of selfCheck(C)) {
-                                const p = info.checkPaths[d.path] ??= { n: 0, example: `${si}:${k} ${d.at} C ${d.c} JS ${d.js}` };
-                                p.n++;
-                            }
-                        }
+                        for (const h of rep.noHome) info.noHome[h] = (info.noHome[h] ?? 0) + 1;
+                        if (opts.check) tallyCheck(info, 'checkPaths', selfCheck(C, opts.scope), `${si}:${k}`);
                         lastResync = k;
                     }
                 }
@@ -172,18 +201,162 @@ async function replay(file) {
             await session?.close();
         }
     }
-    return info;
+}
+
+const storageFiles = (storage) => Array.from({ length: storage.length }, (_, i) => storage.key(i)).map((n) => [n, storage.getItem(n)]);
+const storageOf = (files) => {
+    const s = memoryStorage();
+    for (const [n, v] of files) s.setItem(n, v);
+    return s;
+};
+
+// The record's presentation part, made to show C's screen at k: the
+// recording's cells in place of the exporting game's, C's message window,
+// and none of the port's caches of what it last drew (vision, status
+// fields, drawn glyphs), so the import draws them from the overlaid state.
+function presentFromC(record, step, C) {
+    const p = record.game.parts.presentation;
+    const cells = phase2Cells(step.screen);
+    const rows = cells.map((row) => {
+        const runs = [];
+        for (const { ch, color, attr } of row) {
+            const last = runs.at(-1);
+            if (last && last[1] === color && last[2] === attr) last[0] += ch;
+            else runs.push([ch, color, attr]);
+        }
+        return runs;
+    });
+    p.drawnGlyphs = null;
+    for (const k of [X.HERO_VIEW, X.VISION_INDEX, X.STATUS_DATA, X.STATUS_GOLD, X.STATUS_FORM, X.STATUS_HIGHLIGHTS]) delete p.extensions[k];
+    const screen = p.extensions[X.TTY_SCREEN] ?? {};
+    delete screen.staleTopLine;
+    p.extensions[X.TTY_SCREEN] = { ...screen, rows };
+    p.statusTimeShown = null;
+    // ttyDisplay->toplin (wintty.h:85-88): 0 empty, 1 needs --More--, 2
+    // shown, 3 a special prompt.
+    const h = C.history;
+    const top = cells.slice(0, 1).map((r) => r.map((c) => c.ch).join('').replace(/ +$/u, ''))[0];
+    p.messageWindow = { currentMessages: h.toplin && top ? [top] : [],
+        requiresAcknowledgement: h.toplin === 1 && Boolean(top), stagedMessages: h.toplines ? [h.toplines] : [] };
+}
+
+// Play `keys` from observation index k on `session`, comparing with the
+// recording; returns { steps, bad, first }.
+async function playWindow(session, segment, keys, k, info, si, from, count = true) {
+    const out = { steps: 0, rngBad: 0, screenBad: 0, first: null };
+    for (let i = k; i < Math.min(keys.length, k + opts.window); i++) {
+        const obs = await session.step(keys[i]);
+        const step = segment.steps?.[i + 1];
+        if (!step) break;
+        out.steps++;
+        const r = compareStep(obs, step);
+        if (!r.rngOk) out.rngBad++;
+        if (!r.screenOk) out.screenBad++;
+        if ((!r.rngOk || !r.screenOk) && !out.first) out.first = { step: i + 1, detail: r.detail };
+        if (count) {
+            info.stepsAfter++;
+            noteBad(info, si, i + 1, from, r);
+        }
+        if (obs.phase === 'terminal') break;
+    }
+    return out;
+}
+
+async function replaySkip(name, segments, info) {
+    const storage = memoryStorage();
+    for (const [si, segment] of segments.entries()) {
+        const dump = readDump(path.join(dumpDir, `${name}.seg${si}.jsonl`));
+        if (!dump) { info.errors.push(`${si}: no dump`); continue; }
+        const config = launchConfig(segment, {});
+        const keys = [...(segment.moves || '')];
+        // Pass 1: play the segment; export at every boundary C and the port
+        // share.
+        const saves = new Map(); // k -> { text, files }
+        let session = null;
+        try {
+            const opened = await createSession(config, { storage });
+            session = opened.session;
+            let obs = opened.observation;
+            for (let k = 0; ; k++) {
+                if (dump.get(k)) {
+                    info.cBoundaries++;
+                    if (obs.phase !== 'command') info.notAtCommand++;
+                    else saves.set(k, { text: JSON.stringify(await session.exportLivesnap()), files: storageFiles(storage) });
+                }
+                if (obs.phase === 'terminal' || k >= keys.length) break;
+                obs = await session.step(keys[k]);
+            }
+        } catch (err) {
+            info.errors.push(`${si} pass 1: ${err.stack ?? err}`);
+        } finally {
+            await session?.close();
+        }
+        const B = [...saves.keys()];
+        const pairs = [];
+        for (let i = 0; i + opts.skip < B.length; i++) pairs.push([B[i], B[i + opts.skip]]);
+        const stride = Math.max(1, Math.ceil(pairs.length / opts.windows));
+        for (let n = 0; n < pairs.length; n += stride) {
+            const [j, k] = pairs[n];
+            if (dump.levelChanges.some((s) => s > j && s <= k)) { info.crossesLevel++; continue; }
+            const C = dump.get(k);
+            const win = { segment: si, j, k };
+            // Baseline: the port's own record at k.
+            try {
+                const { session: s } = await importLivesnap(JSON.parse(saves.get(k).text), config, { storage: storageOf(saves.get(k).files) });
+                win.baseline = await playWindow(s, segment, keys, k, info, si, k, false);
+                await s.close();
+            } catch (err) {
+                win.baseline = { error: String(err.message ?? err) };
+            }
+            // The resync: the port's state at j, C's state at k over it.
+            let s2 = null;
+            try {
+                const opened = await importLivesnap(JSON.parse(saves.get(j).text), config, { storage: storageOf(saves.get(k).files) });
+                const rep = overlay(game, C, { scopes: SCOPES[opts.scope], skipParts: opts.without.split(',') });
+                for (const h of rep.noHome) info.noHome[h] = (info.noHome[h] ?? 0) + 1;
+                info.created += rep.created.length;
+                info.dropped += rep.dropped.length;
+                info.unresolved += rep.unresolved.length;
+                if (opts.check) tallyCheck(info, 'checkPaths', selfCheck(C, opts.scope), `${si}:${j}->${k}`);
+                const record = await opened.session.exportLivesnap();
+                await opened.session.close();
+                presentFromC(record, segment.steps[k], C);
+                const imported = await importLivesnap(record, config, { storage: storageOf(saves.get(k).files) });
+                s2 = imported.session;
+                if (opts.check) tallyCheck(info, 'importPaths', selfCheck(C, opts.scope), `${si}:${j}->${k}`);
+                const r = compareStep({ ...imported.observation, rng: [] }, { ...segment.steps[k], rng: [] });
+                win.importScreen = r.screenOk ? 'same' : r.detail;
+                info.resyncs++;
+                win.resync = await playWindow(s2, segment, keys, k, info, si, `${j}->${k}`);
+            } catch (err) {
+                win.resync = { error: String(err.stack ?? err).split('\n').slice(0, 4).join(' | ') };
+                info.errors.push(`${si} ${j}->${k}: ${win.resync.error}`);
+            } finally {
+                await s2?.close();
+            }
+            info.windows.push(win);
+        }
+    }
 }
 
 const out = fs.openSync(outFile, 'w');
 for (const file of files) {
     const t0 = Date.now();
-    const info = await replay(file);
+    const name = sessionName(file);
+    const { segments } = normalizeSession(JSON.parse(fs.readFileSync(file, 'utf8')));
+    const info = { session: name, mode: opts.skip ? `skip${opts.skip}` : 'inplace', scope: opts.scope, resyncs: 0, cBoundaries: 0,
+        notAtCommand: 0, crossesLevel: 0, stepsAfter: 0, rngBad: 0, screenBad: 0, firstBad: [], created: 0, dropped: 0,
+        unresolved: 0, noHome: {}, checkPaths: {}, importPaths: {}, windows: [], errors: [] };
+    if (opts.skip) await replaySkip(name, segments, info);
+    else await replayInPlace(name, segments, info);
     info.ms = Date.now() - t0;
     fs.writeSync(out, `${JSON.stringify(info)}\n`);
+    const w = info.windows;
+    const clean = (x) => x && !x.error && !x.rngBad && !x.screenBad;
     console.error(`${info.session}: ${info.resyncs} resyncs, ${info.stepsAfter} steps after, rng bad ${info.rngBad}, screen bad ${info.screenBad}`
-        + `${info.errors.length ? `, errors: ${info.errors.join('; ').slice(0, 300)}` : ''}`
+        + `${w.length ? `; windows ${w.length}: baseline clean ${w.filter((x) => clean(x.baseline)).length}, resync clean ${w.filter((x) => clean(x.resync)).length}, both ${w.filter((x) => clean(x.baseline) && clean(x.resync)).length}` : ''}`
+        + `${info.errors.length ? `, errors ${info.errors.length}: ${info.errors[0].slice(0, 200)}` : ''}`
         + `${Object.keys(info.checkPaths).length ? `, check paths ${Object.keys(info.checkPaths).length}` : ''} (${info.ms} ms)`);
-    for (const b of info.firstBad.slice(0, 2)) console.error(`  ${b.segment}:${b.step} (resync ${b.resyncAt}) ${b.detail}`);
+    for (const b of info.firstBad.slice(0, 2)) console.error(`  ${b.segment}:${b.step} (from ${b.from}) ${b.detail}`);
 }
 fs.closeSync(out);
