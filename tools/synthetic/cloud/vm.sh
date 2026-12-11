@@ -4,9 +4,11 @@
 # with the coverage recorder through tools/synthetic/run.mjs (SYNTH_C_ONLY,
 # SYNTH_PROFILE_DIR) while tools/coverage-map/game-gains.mjs turns each
 # game's profile into its gains row and deletes the profile and recording.
-# mode=covreplay does the same and also replays each recording in the port
-# (run.mjs without SYNTH_C_ONLY), so each results row carries the port's
-# verdict as well as the cost; the audited port filter's pilot uses it.
+# mode=covreplay does the same but keeps each recording, then replays every
+# recording in the port twice: scripts/phase2-replay.mjs --json through the
+# adapter, as Checkpoint scores the corpus (phase2-replay.jsonl, the verdict),
+# and run.mjs with JS_ONLY (results-js.jsonl, the first mismatch agg.mjs
+# groups by). The audited port filter's pilot uses it (README.md).
 # mode=rec records each game with the plain recorder, then re-records every
 # recording from its own keys with tools/synthetic/rerecord-check.mjs, and
 # uploads recordings, recipes, results and the check's output.
@@ -48,16 +50,29 @@ SYNC=$!
 cd $B
 if [ "$MODE" = cov ] || [ "$MODE" = covreplay ]; then
   rm -f $B/DONE
-  C_ONLY=1; [ "$MODE" = covreplay ] && C_ONLY=0
+  DELETE=--delete; [ "$MODE" = covreplay ] && DELETE=
   node $W/repo/tools/coverage-map/game-gains.mjs measure --targets $B/targets.json --binary $COV/nethack \
-    --batch $B --out $B/gains.jsonl --jobs 10 --follow --delete > $W/gains.log 2>&1 &
+    --batch $B --out $B/gains.jsonl --jobs 10 --follow $DELETE > $W/gains.log 2>&1 &
   GAINS=$!
-  SYNTH_DIR=$B SYNTH_C_ONLY=$C_ONLY SYNTH_PROFILE_DIR=$B/prof NETHACK_INSTALL=$COV \
+  SYNTH_DIR=$B SYNTH_C_ONLY=1 SYNTH_PROFILE_DIR=$B/prof NETHACK_INSTALL=$COV \
     node $W/repo/tools/synthetic/run.mjs --games inputs/games.jsonl --results results.jsonl --jobs "$JOBS" > $W/run.log 2>&1
   rc=$?
   touch $B/DONE
   wait $GAINS || rc=$?
   cat $W/gains.log >> $W/run.log
+  if [ "$MODE" = covreplay ]; then
+    ls $B/recordings/*.session.json > $W/recs.txt
+    split -n r/"$JOBS" $W/recs.txt $W/recs.part.
+    for part in $W/recs.part.*; do
+      (cd $W/repo && xargs -a "$part" node scripts/phase2-replay.mjs --json > "$part.out" 2> "$part.err") &
+    done
+    wait
+    cat $W/recs.part.*.out | grep '"session"' > $B/phase2-replay.jsonl
+    cat $W/recs.part.*.err >> $W/run.log
+    gcloud storage cp $B/phase2-replay.jsonl "$P/phase2-replay.jsonl"
+    SYNTH_DIR=$B JS_ONLY=1 node $W/repo/tools/synthetic/run.mjs --games inputs/games.jsonl --results results-js.jsonl --jobs "$JOBS" >> $W/run.log 2>&1 || rc=$?
+    gcloud storage cp $B/results-js.jsonl "$P/results-js.jsonl"
+  fi
 else
   SYNTH_DIR=$B SYNTH_C_ONLY=1 NETHACK_INSTALL=$PLAIN \
     node $W/repo/tools/synthetic/run.mjs --games inputs/games.jsonl --results results.jsonl --jobs "$JOBS" > $W/run.log 2>&1

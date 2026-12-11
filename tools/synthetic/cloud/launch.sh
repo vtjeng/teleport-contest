@@ -5,7 +5,8 @@
 #
 #   launch.sh <job> <mode cov|covreplay|rec> <commit> <games.jsonl> [targets.json] [machine] [jobs]
 #
-# The bundle holds <commit>'s js frozen scripts sessions tools package.json,
+# The bundle holds <commit>'s js frozen scripts sessions tools package.json
+# phase2 phase2-adapter.mjs,
 # the plain recorder (nethack-c/recorder/install) and the coverage recorder
 # (.cache/instrumented/coverage/install) of this checkout, the games and the
 # targets. Results land in .cache/synthetic-cloud/out/<job>/.
@@ -32,7 +33,7 @@ existing=$(gcloud compute instances list --filter="name~^$NAME\$" --format='valu
 if ! gcloud storage ls "$P/bundle.tar.gz" > /dev/null 2>&1; then
   T=$(mktemp -d "$STATE/bundle.XXXX")
   mkdir -p "$T/repo" "$T/b/inputs" "$T/rec-plain" "$T/rec-cov"
-  git -C "$REPO" archive "$sha" js frozen scripts sessions tools package.json | tar -x -C "$T/repo"
+  git -C "$REPO" archive "$sha" js frozen scripts sessions tools package.json phase2 phase2-adapter.mjs | tar -x -C "$T/repo"
   cp -r "$REPO/nethack-c/recorder/install" "$T/rec-plain/"
   cp -r "$REPO/.cache/instrumented/coverage/install" "$T/rec-cov/"
   cp "$GAMES" "$T/b/inputs/games.jsonl"
@@ -115,6 +116,10 @@ gcloud storage cp "$P/results.jsonl" "$OUT/results.jsonl"
 gcloud storage cp "$P/run.log" "$OUT/run.log" || true
 gcloud storage cp "$P/work.log" "$OUT/work.log" || true
 [ "$MODE" = rec ] || gcloud storage cp "$P/gains.jsonl" "$OUT/gains.jsonl"
+if [ "$MODE" = covreplay ]; then
+  gcloud storage cp "$P/phase2-replay.jsonl" "$OUT/phase2-replay.jsonl" || true
+  gcloud storage cp "$P/results-js.jsonl" "$OUT/results-js.jsonl" || true
+fi
 if [ "$MODE" = rec ]; then
   gcloud storage cat "$P/recordings.tar.xz" | xz -dc -T0 | tar -x -C "$OUT" || echo "recordings download failed; they stay at $P/recordings.tar.xz"
 fi
