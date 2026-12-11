@@ -39,6 +39,9 @@
 //   --check       after each overlay (and, with --skip, after the import),
 //                 compare the port's state with C's over every section
 //                 (compare-value.mjs) and count the paths that differ;
+//   --precheck    in place: before each overlay, compare the port's own
+//                 state with C's (as --check does) and record where it
+//                 differs, a divergence the screen has not shown yet;
 //   --recover     in place: where the port has diverged, import the
 //                 port's export from its last resync, write C's state over
 //                 it, show C's screen as --skip does, and play on from the
@@ -72,7 +75,7 @@ import { overlay, SCOPES } from './resync-overlay.mjs';
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 
-const opts = { every: 1, recover: false, 'recover-at': '', 'no-reoverlay': false, scrub: false, negative: null, check: false, skip: 0, window: 20, windows: 12, scope: null, without: '' };
+const opts = { every: 1, precheck: false, recover: false, 'recover-at': '', 'no-reoverlay': false, scrub: false, negative: null, check: false, skip: 0, window: 20, windows: 12, scope: null, without: '' };
 const args = [];
 for (const a of process.argv.slice(2)) {
     const m = /^--([\w-]+)(?:=(.*))?$/u.exec(a);
@@ -234,6 +237,15 @@ async function replayInPlace(name, segments, info) {
                             // word of its pending results.
                             game.coreCtx.r[0] ^= 1n;
                             game.coreCtx.n = Math.max(game.coreCtx.n, 1);
+                        }
+                        if (opts.precheck) {
+                            // The port's own state against C's before the
+                            // overlay replaces it: a divergence that has not
+                            // reached the screen yet.
+                            const diffs = selfCheck(C, 'wide');
+                            tallyCheck(info, 'precheckPaths', diffs, `${si}:${k}`);
+                            if (diffs.length && info.precheckFirst.length < 20)
+                                info.precheckFirst.push({ segment: si, k, paths: [...new Set(diffs.map((d) => d.path))].slice(0, 8) });
                         }
                         const rep = overlay(game, C, { scrub: opts.scrub, scopes: SCOPES[opts.scope],
                             skipRng: opts.negative === 'rng', skipEntityWrite: opts.negative === 'entities', skipParts: opts.without.split(',') });
@@ -425,7 +437,7 @@ for (const file of files) {
     const { segments } = normalizeSession(JSON.parse(fs.readFileSync(file, 'utf8')));
     const info = { session: name, mode: opts.skip ? `skip${opts.skip}` : 'inplace', scope: opts.scope, resyncs: 0, cBoundaries: 0,
         notAtCommand: 0, recovered: 0, recoveries: [], recoverBlocked: [], endedBeforeC: null, crossesLevel: 0, stepsAfter: 0, rngBad: 0, screenBad: 0, firstBad: [], created: 0, dropped: 0,
-        unresolved: 0, noHome: {}, checkPaths: {}, importPaths: {}, windows: [], errors: [] };
+        unresolved: 0, noHome: {}, checkPaths: {}, importPaths: {}, precheckPaths: {}, precheckFirst: [], windows: [], errors: [] };
     if (opts.skip) await replaySkip(name, segments, info);
     else await replayInPlace(name, segments, info);
     info.ms = Date.now() - t0;
