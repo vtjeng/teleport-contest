@@ -160,6 +160,13 @@ const TRACED_RANGE_TESTS = [
     // does not follow a key passed to another function under another name.
     ['cmd.js', 'keylist_func_has_key', 'key < 256'],
     ['cmd.js', 'keylist_putcmds', 'key < 256'],
+    // Loops over every byte of a bitset_t in posix/regexec.c build_trtable()
+    // and group_nodes_into_DFAstates(), which test SBC_MAX bits.
+    ['glibc_regex.js', 'build_trtable', 'ch < 256'],
+    ['glibc_regex.js', 'build_trtable', 'ch < 256'],
+    ['glibc_regex.js', 'group_nodes_into_DFAstates', 'ch < 256'],
+    ['glibc_regex.js', 'group_nodes_into_DFAstates', 'ch < 256'],
+    ['glibc_regex.js', 'group_nodes_into_DFAstates', 'ch < 256'],
     ['hacklib.js', 'bytesText', 'byte < 0'],
     ['hacklib.js', 'bytesText', 'byte > 0xFF'],
     ['restore.js', 'restore_menu', 'ch > 0'],
@@ -172,9 +179,9 @@ const TRACED_RANGE_TESTS = [
 test('every one-sided range test on a key is traced to C', () => {
     const key = ([file, fn, text]) => `${file} ${fn} ${text}`;
     const found = scanRepository().map(({ file, fn, test: text }) => key([file, fn, text]));
-    // 21 tests. A new one needs its C line here, or signed_char() if C makes
+    // 26 tests. A new one needs its C line here, or signed_char() if C makes
     // the test on a char.
-    assert.equal(TRACED_RANGE_TESTS.length, 21);
+    assert.equal(TRACED_RANGE_TESTS.length, 26);
     assert.deepEqual(found.sort(), TRACED_RANGE_TESTS.map(key).sort());
 });
 

@@ -376,6 +376,7 @@ export const REGISTRY = {
     'sp_lev.js:floodfillchk_match_under_typ': ['session', 'sp_lev.c static; transient: set before each flood fill.'],
     'teleport.js:in_tele_trap': ['session', 'teleport.c recursion guard; false at every boundary; NethackGame.start() resets it.'],
     'hack.js:spoteffectsStatics': ['session', 'hack.c spoteffects() recursion statics, one record per state object (WeakMap); transient.'],
+    'glibc_regex.js:STATE_TABLES': ['session', 'posix/regex_internal.c dfa->state_table, one per compiled back-reference pattern (WeakMap keyed by the frozen preg), living as long as the pattern does, as in glibc; a new session compiles new patterns. Undo leaves it alone: it caches DFA states, and on 85,821 searches over 1,984 patterns repeated in varying order no answer depended on what it held.'],
     'do_name.js:nextMbufIndex': ['session', 'do_name.c nextmbuf() ring index; the ring holds immutable strings, so the index is unobservable.'],
 
     // Host diagnostics and process plumbing.

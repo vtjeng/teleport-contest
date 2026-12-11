@@ -20,8 +20,8 @@ import { HOST_FIELDS as UNDO_HOST_FIELDS } from '../js/undo.js';
 // that outlive a command, shk.c pickmovetime and empty_shops, spell.c
 // save_tport, selvar.c selection_flood_check_func and cmd.c's saved mouse
 // buttons, moved onto `game` on 29 November 2026 so that undo restores them);
-// 30 session = 13 transient C statics, 12 host diagnostics and RNG-log
-// plumbing, and the Livesnap importer's key index, transient default
+// 31 session = 13 transient C statics, 12 host diagnostics and RNG-log
+// plumbing, glibc_regex.js's DFA state tables, and the Livesnap importer's key index, transient default
 // expander table, and three per-import lookups (glyphs and terrain by record
 // as written, module keys to like keys) that import_livesnap() resets at its
 // start; 22 constant = lazily built tables, dead autotranslated
@@ -32,7 +32,7 @@ import { HOST_FIELDS as UNDO_HOST_FIELDS } from '../js/undo.js';
 // glyph and terrain tables, and rng.js's impossible() reporter.
 // Measured 29 November 2026; the importer's command table went on 5 December
 // 2026, when it read the statically imported extcmdlist instead.
-const EXPECTED = { game: 5, session: 30, constant: 22 };
+const EXPECTED = { game: 5, session: 31, constant: 22 };
 
 const FOUND = scanModuleState();
 
