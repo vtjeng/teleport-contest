@@ -193,8 +193,14 @@ async function replayInPlace(name, segments, info) {
                 const C = dump.get(k);
                 if (C) {
                     info.cBoundaries++;
-                    const recover = opts.recover && saved
+                    // A recovery cannot span a level change: the levels left
+                    // in between are C's (savelev), which the overlay does not
+                    // write, so it is counted and play goes on in place.
+                    const crossesLevel = saved && dump.levelChanges.some((s) => s > saved.k && s <= k);
+                    const wanted = opts.recover && saved
                         && (ended || badSince || (forced.has(`${si}:${k}`) && obs.phase === 'command'));
+                    if (wanted && crossesLevel) info.recoverBlocked.push({ segment: si, k, from: saved.k });
+                    const recover = wanted && !crossesLevel;
                     if (recover) {
                         const why = ended ? 'ended' : badSince ? 'mismatch' : 'forced';
                         const phase = obs.phase;
@@ -213,8 +219,7 @@ async function replayInPlace(name, segments, info) {
                         const imported = await importLivesnap(record, config, { storage });
                         session = imported.session;
                         obs = imported.observation;
-                        const crossesLevel = dump.levelChanges.some((s) => s > saved.k && s <= k);
-                        info.recoveries.push({ segment: si, k, from: saved.k, crossesLevel, why, phase });
+                        info.recoveries.push({ segment: si, k, from: saved.k, why, phase });
                         lastResync = k;
                         badSince = false;
                         ended = false;
@@ -406,7 +411,7 @@ for (const file of files) {
     const name = sessionName(file);
     const { segments } = normalizeSession(JSON.parse(fs.readFileSync(file, 'utf8')));
     const info = { session: name, mode: opts.skip ? `skip${opts.skip}` : 'inplace', scope: opts.scope, resyncs: 0, cBoundaries: 0,
-        notAtCommand: 0, recovered: 0, recoveries: [], endedBeforeC: null, crossesLevel: 0, stepsAfter: 0, rngBad: 0, screenBad: 0, firstBad: [], created: 0, dropped: 0,
+        notAtCommand: 0, recovered: 0, recoveries: [], recoverBlocked: [], endedBeforeC: null, crossesLevel: 0, stepsAfter: 0, rngBad: 0, screenBad: 0, firstBad: [], created: 0, dropped: 0,
         unresolved: 0, noHome: {}, checkPaths: {}, importPaths: {}, windows: [], errors: [] };
     if (opts.skip) await replaySkip(name, segments, info);
     else await replayInPlace(name, segments, info);
