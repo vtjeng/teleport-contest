@@ -21,7 +21,7 @@ import { corpusGame } from '../tools/synthetic/corpus-games.mjs';
 import { gainsFromLcov } from '../tools/coverage-map/game-gains.mjs';
 import { cutAtMismatch, ddmin, freezeRecording, movesOf, partition, probeConfigPath, recipeFor, roundCandidates, unitsOf } from '../tools/synthetic/ddmin.mjs';
 import { category, groupKey } from '../tools/synthetic/group-key.mjs';
-import { annotateSegment, applyEdit, characterNeighbours, countChoices, editRcOption, editSites, monsterChoices, promptLetters, sampleEdits, wishBody, wishChoices } from '../tools/synthetic/neighbourhood.mjs';
+import { annotateSegment, applyEdit, characterNeighbours, menuLetters, countChoices, editRcOption, editSites, monsterChoices, promptLetters, sampleEdits, wishBody, wishChoices } from '../tools/synthetic/neighbourhood.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const TOOLS = join(ROOT, 'tools', 'synthetic');
@@ -325,6 +325,9 @@ test('a recorded segment is read as the commands and answers C asked for', () =>
 test('the value helpers of the neighbourhood operators', () => {
     // A range, a single letter and gold, as invent.c getobj() prints them.
     assert.deepEqual(promptLetters('a-cf$ or'), ['a', 'b', 'c', 'f', '$']);
+    // A menu drawn over the map from column 5: the map's "q - x" left of it
+    // is not a menu row.
+    assert.deepEqual(menuLetters(['@··  Pick one', 'q - xa - apple', '·    b - box', '·    (end)']), ['a', 'b']);
     // readobjnam() strips a count, a blessing and an enchantment.
     assert.equal(wishBody('2 blessed +3 long sword'), 'long sword');
     // Other weapons than the dagger, then the dagger blessed, cursed, ...

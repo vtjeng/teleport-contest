@@ -57,10 +57,14 @@ export function promptLetters(spec) {
     return [...new Set(out)];
 }
 
-// The selection letters of a menu screen: rows "a - a +1 long sword".
+// The selection letters of a menu screen: rows "a - a +1 long sword". A tty
+// menu drawn over the map starts every row at the column of its "(end)" or
+// "(1 of 2)", so only the text from that column on is read.
 export function menuLetters(lines) {
+    const endLine = lines.findLast((l) => MENU_END_RE.test(l)) ?? '';
+    const col = endLine.search(/\((?:end|\d+ of \d+)\)\s*$/u);
     const out = [];
-    for (const l of lines) { const m = l.match(/^\s*([A-Za-z$]) - \S/u); if (m) out.push(m[1]); }
+    for (const l of lines) { const m = l.slice(Math.max(0, col)).match(/^\s*([A-Za-z$]) - \S/u); if (m) out.push(m[1]); }
     return [...new Set(out)];
 }
 
