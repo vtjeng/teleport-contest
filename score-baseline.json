@@ -19789,6 +19789,10 @@
       "screens": 18,
       "rng": 2704
     },
+    "wintty.c/clip-move-keeps-utf8-screen-cells.session.json": {
+      "screens": 32,
+      "rng": 2948
+    },
     "wintty.c/condattr-bold-italic-underline-blink.session.json": {
       "screens": 46,
       "rng": 2186
