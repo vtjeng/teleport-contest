@@ -25,6 +25,10 @@ export const IGNORE = [
     { pattern: /^(departed\.)?monsters\.mextra\.mcorpsenm$/u,
         when: (c, js) => c === '-1' && js === 'undefined',
         reason: 'NON_PM; js/livesnap.js reads mextra.mcorpsenm ?? NON_PM' },
+    { pattern: /^context\.engraving\.stylus$/u,
+        when: (c, js) => c === '"obj:dangling"' && js === 'null',
+        reason: 'restgamestate() reads the stylus back as an address no restored object has, which the port keeps as null; '
+            + 'js/livesnap.js writes a stylus outside the record as null either way' },
 ];
 
 export function ignored(path, c, js) {
