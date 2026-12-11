@@ -22,7 +22,7 @@
 // get_subexp() answers otherwise than the POSIX rule for a group captured
 // more than once. A pattern whose NFA would pass 2^20 states fails with
 // REG_ESPACE where glibc would try to build it, and so does a
-// back-reference search past REGEXEC_BUDGET state lookups.
+// back-reference search past REGEXEC_BUDGET steps.
 
 // posix/regcomp.c __re_error_msgid, indexed by error code.
 const MESSAGES = ['Success', 'No match', 'Invalid regular expression',
@@ -1010,9 +1010,10 @@ function create_cd_newstate(dfa, table, nodes, context) {
     return newstate;
 }
 
-// regexec()'s budget: past this many state lookups in one call it gives up
-// with REG_ESPACE. glibc would go on: "(.*)\1(.*)\2(.*)\3x" against 255
-// bytes takes 65 s here. The port spends about a second on 2^22 lookups.
+// regexec()'s budget: past this many steps in one call it gives up with
+// REG_ESPACE. A step is a state lookup or one retry in
+// check_subexp_limits(). glibc would go on: "(.*)\1(.*)\2(.*)\3x" against 255
+// bytes takes 65 s here. The port spends about a second on 2^22 steps.
 const REGEXEC_BUDGET = 1 << 22;
 const BUDGET_SPENT = {};
 function spend(table) {
@@ -1250,7 +1251,7 @@ function update_cur_sifted_state(mctx, sctx, str_idx, dest_nodes) {
         if (candidates) {
             add_epsilon_src_nodes(mctx, dest_nodes, candidates);
             if (sctx.limits.length) {
-                check_subexp_limits(mctx.dfa, dest_nodes, candidates, sctx.limits, mctx.bkref_ents, str_idx);
+                check_subexp_limits(mctx.dfa, mctx.table, dest_nodes, candidates, sctx.limits, mctx.bkref_ents, str_idx);
             }
         }
         sctx.sifted_states[str_idx] = re_acquire_state(mctx.dfa, mctx.table, dest_nodes);
@@ -1351,7 +1352,7 @@ function check_dst_limits_calc_pos(mctx, limit, subexp_idx, from_node, str_idx, 
 
 // check_subexp_limits(): removes from DEST_NODES the nodes that break a
 // limit.
-function check_subexp_limits(dfa, dest_nodes, candidates, limits, bkref_ents, str_idx) {
+function check_subexp_limits(dfa, table, dest_nodes, candidates, limits, bkref_ents, str_idx) {
     for (const limit of limits) {
         const ent = bkref_ents[limit];
         if (str_idx <= ent.subexp_from || ent.str_idx < str_idx) continue;
@@ -1371,6 +1372,9 @@ function check_subexp_limits(dfa, dest_nodes, candidates, limits, bkref_ents, st
                     if (!re_node_set_contains(dfa.inveclosures[node], cls_node)
                         && !re_node_set_contains(dfa.eclosures[node], cls_node)) {
                         sub_epsilon_src_nodes(dfa, node, dest_nodes, candidates);
+                        // glibc looks at this index again, and loops for
+                        // ever when NODE was not removed; spend a step.
+                        spend(table);
                         --node_idx;
                     }
                 }

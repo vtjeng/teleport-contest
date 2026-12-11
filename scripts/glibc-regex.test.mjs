@@ -84,6 +84,14 @@ test('a back-reference search gives up with REG_ESPACE past its budget', () => {
     const { preg } = glibc_regcomp('(.*)\\1(.*)\\2(.*)\\3x');
     assert.equal(glibc_regexec(preg, 'a'.repeat(255)), 12);
     assert.equal(glibc_regexec(glibc_regcomp('(.*)\\1x').preg, 'a'.repeat(255)), 1);
+    // A pattern from the random oracle batch of 2026-12-11 on which glibc
+    // 2.39 was still running after 5 s: check_subexp_limits() retries a node
+    // that sub_epsilon_src_nodes() does not remove, and by its code can do
+    // so for ever. Each retry
+    // spends a step, so the port gives up with REG_ESPACE instead of hanging.
+    const loops = glibc_regcomp('(a*b{0,2}\\>|((^\\W){0,1}(.{0,1}[ab]{0,2}\\3{0,1}|\\3{0,1})*)+){0,1}'
+        + '(\\W?((\\1?\\3{0,1}){0,1}[ab]{1,2}){0,1})?');
+    assert.equal(glibc_regexec(loops.preg, 'b aa b'), 12);
 });
 
 test('a back-reference to a repeated group answers as glibc\'s get_subexp() does', () => {
