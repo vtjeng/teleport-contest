@@ -174,19 +174,18 @@ function observedRow(row, darkgray) {
 }
 
 // The cursor is the one the recorder reports (js/tty_rawprint.js
-// nomux_get_cursor()), held inside the 24×80 grid; the recording does not
-// track cursor visibility, so `visible` is always true.
+// nomux_get_cursor()), unclamped: patch 006 nomux_raw_putch() counts raw
+// rows past the 24th (a top-ten list or a startup error list longer than
+// the screen) and its capture writes that row, so the recording's cursor
+// can be row 25 or more while the cells keep only rows 0-23. The recording
+// does not track cursor visibility, so `visible` is always true.
 function observedScreen(display) {
     const darkgray = Boolean(game.iflags?.wc2_darkgray);
     const [col, row] = nomux_get_cursor(display);
     return {
         cells: display.grid.slice(0, ROWS)
             .map((cells) => observedRow(cells.slice(0, COLS), darkgray)),
-        cursor: {
-            row: Math.min(Math.max(row, 0), ROWS - 1),
-            col: Math.min(Math.max(col, 0), COLS - 1),
-            visible: true,
-        },
+        cursor: { row, col, visible: true },
     };
 }
 
