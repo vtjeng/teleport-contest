@@ -3,9 +3,11 @@
 // reaches do_light_sources() (vision.c:703), which marks each light source
 // it can place with LSF_SHOW. Only a hero who is blind and not engulfed
 // takes the Blind arm, whose `goto skip` passes over do_light_sources().
-// Livesnap exports the flag (lights[].flags), and the state oracle found
-// C's 1 against the port's 0 for a lit candle wished for while engulfed
-// and blind (tools/synthetic/state-archive pilot, 2026-12-11).
+// The state oracle (tools/cstate) found C's 1 against the port's 0
+// (lights[].flags) for a lit candle wished for while engulfed and blind
+// (tools/synthetic/state-archive pilot, 2026-12-11). Livesnap's light
+// source records carry no such flag, and do_light_sources() recomputes it
+// at every recalculation, so the difference is in state only.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
