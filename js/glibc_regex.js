@@ -519,7 +519,19 @@ function re_node_set_insert(set, elem) {
 const re_node_set_contains = (set, elem) => set.includes(elem);
 // re_node_set_merge(): DEST gets every node of SRC.
 function re_node_set_merge(dest, src) {
-    for (const elem of src) re_node_set_insert(dest, elem);
+    if (src.length === 0) return;
+    const merged = [];
+    let i = 0;
+    let j = 0;
+    while (i < dest.length || j < src.length) {
+        if (j === src.length || (i < dest.length && dest[i] < src[j])) {
+            merged.push(dest[i++]);
+        } else {
+            if (i < dest.length && dest[i] === src[j]) i++;
+            merged.push(src[j++]);
+        }
+    }
+    dest.splice(0, dest.length, ...merged);
 }
 const re_node_set_init_union = (src1, src2) => {
     const set = src1.slice();
@@ -540,48 +552,51 @@ const re_node_set_compare = (a, b) => a.length === b.length && a.every((elem, i)
 // parse_expression() and parse_sub_exp() build it from the parse tree
 // above: each repetition is written out as parse_dup_op() writes it, with
 // a fresh copy of the repeated tree for every copy duplicate_tree() makes,
-// and \b and \B become two anchors. A tree past MAX_STATES nodes fails with
-// REG_ESPACE, as the NFA above does.
-function create_tree(dfa, left, right, type, opr) {
+// and \b and \B become two anchors. Every node of such a copy is marked
+// duplicated, as duplicate_tree() marks it; search_duplicated_node() and
+// calc_eclosure_iter() read the mark. A tree past MAX_STATES nodes fails
+// with REG_ESPACE, as the NFA above does.
+function create_tree(dfa, left, right, type, opr, duplicated = false) {
     if (++dfa.tree_nodes > MAX_STATES) fail(12);
-    const tree = { type, opr, left, right, parent: null, first: null, next: null, node_idx: -1 };
+    const tree = { type, opr, duplicated, left, right, parent: null, first: null, next: null, node_idx: -1 };
     if (left) left.parent = tree;
     if (right) right.parent = tree;
     return tree;
 }
 
-function bin_tree(dfa, node) {
+// DUPLICATED says the tree is a copy duplicate_tree() made.
+function bin_tree(dfa, node, duplicated = false) {
     if (node === null) return null;
+    const tree = (left, right, type, opr) => create_tree(dfa, left, right, type, opr, duplicated);
     switch (node[0]) {
-    case 'set': return create_tree(dfa, null, null, node[2] ?? 'set', node[1]);
-    case 'cat': return create_tree(dfa, bin_tree(dfa, node[1]), bin_tree(dfa, node[2]), 'cat');
-    case 'alt': return create_tree(dfa, bin_tree(dfa, node[1]), bin_tree(dfa, node[2]), 'alt');
-    case 'group': return create_tree(dfa, bin_tree(dfa, node[2]), null, 'subexp', node[1]);
-    case 'ref': return create_tree(dfa, null, null, 'ref', node[1]);
+    case 'set': return tree(null, null, node[2] ?? 'set', node[1]);
+    case 'cat': return tree(bin_tree(dfa, node[1], duplicated), bin_tree(dfa, node[2], duplicated), 'cat');
+    case 'alt': return tree(bin_tree(dfa, node[1], duplicated), bin_tree(dfa, node[2], duplicated), 'alt');
+    case 'group': return tree(bin_tree(dfa, node[2], duplicated), null, 'subexp', node[1]);
+    case 'ref': return tree(null, null, 'ref', node[1]);
     case 'anchor': {
         // init_word_char() for the anchors that look at word bytes.
         if ('<>bB'.includes(node[1])) dfa.word_ops_used = true;
         const ctx = ANCHOR_CONTEXT_TYPES[node[1]];
-        if (!Array.isArray(ctx)) return create_tree(dfa, null, null, 'anchor', ctx);
-        return create_tree(dfa, create_tree(dfa, null, null, 'anchor', ctx[0]),
-            create_tree(dfa, null, null, 'anchor', ctx[1]), 'alt');
+        if (!Array.isArray(ctx)) return tree(null, null, 'anchor', ctx);
+        return tree(tree(null, null, 'anchor', ctx[0]), tree(null, null, 'anchor', ctx[1]), 'alt');
     }
-    default: { // parse_dup_op()
+    default: { // parse_dup_op(): only the first copy is the parsed tree itself.
         const [, elem, start, end] = node;
-        let tree = null;
+        let dup = null;
         let old_tree = null;
         if (start > 0) {
-            tree = bin_tree(dfa, elem);
-            for (let i = 2; i <= start; ++i) tree = create_tree(dfa, tree, bin_tree(dfa, elem), 'cat');
-            if (start === end) return tree;
-            old_tree = tree;
+            dup = bin_tree(dfa, elem, duplicated);
+            for (let i = 2; i <= start; ++i) dup = tree(dup, bin_tree(dfa, elem, true), 'cat');
+            if (start === end) return dup;
+            old_tree = dup;
         }
-        tree = create_tree(dfa, bin_tree(dfa, elem), null, end === -1 ? 'star' : 'alt');
+        dup = tree(bin_tree(dfa, elem, duplicated || start > 0), null, end === -1 ? 'star' : 'alt');
         for (let i = start + 2; i <= end; ++i) {
-            tree = create_tree(dfa, tree, bin_tree(dfa, elem), 'cat');
-            tree = create_tree(dfa, tree, null, 'alt');
+            dup = tree(dup, bin_tree(dfa, elem, true), 'cat');
+            dup = tree(dup, null, 'alt');
         }
-        return old_tree ? create_tree(dfa, old_tree, tree, 'cat') : tree;
+        return old_tree ? tree(old_tree, dup, 'cat') : dup;
     }
     }
 }
@@ -938,7 +953,7 @@ function re_compile_fastmap(dfa, table) {
 
 // A DFA state: its nodes after the context's constraints, the nodes it was
 // asked for (entrance_nodes), and register_state()'s non-epsilon nodes.
-function new_state(dfa, nodes, context) {
+function new_state(nodes, context) {
     const state = {
         nodes: nodes.slice(), entrance_nodes: null, non_eps_nodes: null, context,
         halt: false, has_backref: false, has_constraint: false, trtable: null, inveclosure: null,
@@ -959,7 +974,7 @@ function register_state(dfa, table, state) {
 
 // create_ci_newstate()
 function create_ci_newstate(dfa, table, nodes) {
-    const newstate = new_state(dfa, nodes, 0);
+    const newstate = new_state(nodes, 0);
     for (const elem of nodes) {
         const { type, constraint } = dfa.nodes[elem];
         if (type === 'end') newstate.halt = true;
@@ -973,7 +988,7 @@ function create_ci_newstate(dfa, table, nodes) {
 // create_cd_newstate(): drops the nodes whose constraint on the previous
 // byte the context does not meet.
 function create_cd_newstate(dfa, table, nodes, context) {
-    const newstate = new_state(dfa, nodes, context);
+    const newstate = new_state(nodes, context);
     let nctx_nodes = 0;
     for (let i = 0; i < nodes.length; i++) {
         const { type, constraint } = dfa.nodes[nodes[i]];

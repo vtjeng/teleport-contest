@@ -119,6 +119,11 @@ test('a back-reference to a repeated group answers as glibc\'s get_subexp() does
         ['^(.*)\\1$', 'abab', 0],
         // Groups captured once: "a", "bcd", "d", then \3 = "d".
         ['(a|ab)(c|bcd)(d*)\\3', 'abcdd', 0],
+        // The second copy of the group, holding the \> constraint, must be
+        // marked duplicated as duplicate_tree() marks it: calc_eclosure_iter()
+        // and search_duplicated_node() read the mark. Without it the port
+        // answered 1. From the random oracle batch of 2026-12-11.
+        ['(\\>b{1,2}){0,2}\\1', 'abba', 0],
     ];
     const saved = recorderHost.regex;
     recorderHost.regex = 'linux';
