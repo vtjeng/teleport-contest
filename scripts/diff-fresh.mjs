@@ -672,6 +672,16 @@ function storageHandle() {
     };
 }
 
+// The Phase II launch fields (phase2/README.md, "Launch config") a segment
+// gives that the Phase I fields above leave out: tzOffset, the fixed time
+// zone phase2-adapter.mjs passes to NethackGame. The checked-in
+// runSegmentStrict() drops it; tools/synthetic/replay-workspaces.mjs edits
+// a scoring workspace's copy to pass it on, so a replay there reads the
+// datetime in the recording's zone, as the judge's adapter does.
+export function phase2LaunchFields(segment) {
+    return Number.isInteger(segment.tzOffset) ? { tzOffset: segment.tzOffset } : {};
+}
+
 export async function runJsSession(recording, scoringRoot) {
     const runnerUrl = pathToFileURL(join(scoringRoot, 'js', 'jsmain.js')).href;
     const { runSegmentStrict: runSegment } = await import(runnerUrl);
@@ -697,6 +707,7 @@ export async function runJsSession(recording, scoringRoot) {
                 nethackrc: segment.nethackrc,
                 moves: segment.moves,
                 storage,
+                ...phase2LaunchFields(segment),
             });
             const rng = (game.getRngLog?.() || []).map(withoutJsIndex).filter(isRngCall);
             const segmentOutput = {

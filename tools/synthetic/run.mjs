@@ -10,9 +10,8 @@
 import { spawn, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
-import { pathToFileURL } from 'node:url';
 import { BASE, TOOLS, readJsonl } from './lib.mjs';
-import { prepareDiagWorkspace } from './diag-workspace.mjs';
+import { createReplayWorkspaces } from './replay-workspaces.mjs';
 import { REPO } from './repo.mjs';
 
 process.env.TMPDIR = path.join(BASE, 'tmp');
@@ -26,15 +25,12 @@ const LIMIT = Number(arg('--limit', 'Infinity'));
 const JOBS = Number(arg('--jobs', '4'));
 const COMMIT = arg('--commit', null) ?? (spawnSync('git', ['-C', REPO, 'rev-parse', '--short=9', 'HEAD'], { encoding: 'utf8' }).stdout.trim() || null);
 
-const { createScoringWorkspace, removeScoringWorkspace } = await import(pathToFileURL(path.join(REPO, 'scripts', 'scoring-workspace.mjs')).href);
-
 const all = readJsonl(GAMES).slice(0, LIMIT);
 const done = new Set(readJsonl(RESULTS).map((r) => r.id));
 const todo = all.filter((g) => !done.has(g.id));
 console.log(`${all.length} games, ${done.size} done, ${todo.length} to run, jobs=${JOBS}`);
-const normalRoot = createScoringWorkspace(path.join(REPO, 'sessions'), []);
-const diagRoot = createScoringWorkspace(path.join(REPO, 'sessions'), []);
-prepareDiagWorkspace(diagRoot);
+const workspaces = await createReplayWorkspaces();
+const { normalRoot, diagRoot } = workspaces;
 const runStart = Date.now();
 fs.appendFileSync(path.join(BASE, 'run-log.jsonl'), `${JSON.stringify({ event: 'start', at: new Date().toISOString(), commit: COMMIT, repo: REPO, games: all.length, todo: todo.length, jobs: JOBS })}\n`);
 
@@ -75,8 +71,7 @@ process.on('SIGINT', stop); process.on('SIGTERM', stop);
 try {
     await Promise.all(Array.from({ length: JOBS }, lane));
 } finally {
-    removeScoringWorkspace(normalRoot);
-    removeScoringWorkspace(diagRoot);
+    workspaces.remove();
 }
 fs.appendFileSync(path.join(BASE, 'run-log.jsonl'), `${JSON.stringify({ event: 'end', at: new Date().toISOString(), wallMs: Date.now() - runStart, finished })}\n`);
 console.log(`done ${finished} in ${((Date.now() - runStart) / 1000).toFixed(0)}s ${JSON.stringify(counts)}`);
