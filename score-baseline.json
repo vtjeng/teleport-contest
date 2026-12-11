@@ -20801,6 +20801,10 @@
       "screens": 41,
       "rng": 3152
     },
+    "write.c/blind-named-marker-spellbook.session.json": {
+      "screens": 79,
+      "rng": 2459
+    },
     "write.c/glib-marker-slip-independent.session.json": {
       "screens": 36,
       "rng": 4227
