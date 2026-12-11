@@ -829,9 +829,9 @@ into its row; `rec` records with the plain recorder and then runs
 does but keeps the recordings, then replays them all with
 `scripts/phase2-replay.mjs --json` (`phase2-replay.jsonl`, the verdict
 Checkpoint would give) and with `JS_ONLY=1 run.mjs` (`results-js.jsonl`,
-the first mismatch `agg.mjs` groups by). The two can disagree: `js-replay.mjs`
-ignores `tzOffset`, so it can fail a game on a clock message that
-`phase2-replay.mjs` passes; take the verdict from `phase2-replay.jsonl`. The
+the first mismatch `agg.mjs` groups by). Take the verdict from
+`phase2-replay.jsonl`, which replays through the adapter as Checkpoint
+does. The
 recorders must be Linux builds; on a Mac, copy them from an earlier job's
 bundle (`rec-plain/install`, `rec-cov/install`) to the two paths above.
 Results land in
