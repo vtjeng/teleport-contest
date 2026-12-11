@@ -51,12 +51,10 @@ test('with regex set to linux, the port answers every oracle case as glibc 2.39 
     } finally {
         recorderHost.regex = saved;
     }
-    // The two known differences (js/glibc_regex.js, header comment):
-    // - "l(.*){0,2}\1{1,}" matches "Hello" by the POSIX rule (the group's
-    //   last capture is empty), and glibc's get_subexp() says no;
-    // - "((a{255}){255}){255}" needs more than 16 million NFA states, past the
-    //   port's 2^20, so it fails with REG_ESPACE; glibc compiles it.
-    assert.deepEqual(differ, ['l(.*){0,2}\\1{1,}', '((a{255}){255}){255}']);
+    // The one known difference (js/glibc_regex.js, header comment):
+    // "((a{255}){255}){255}" needs more than 16 million NFA states, past the
+    // port's 2^20, so it fails with REG_ESPACE; glibc compiles it.
+    assert.deepEqual(differ, ['((a{255}){255}){255}']);
 });
 
 test('the error texts are glibc\'s', () => {
@@ -79,13 +77,60 @@ test('the error texts are glibc\'s', () => {
 
 test('a back-reference search gives up with REG_ESPACE past its budget', () => {
     // Three groups that can each capture any part of 255 bytes (the most a
-    // NetHack message buffer holds) give more than 2^18 (state, position,
-    // capture) visits, so regexec() returns REG_ESPACE (12) in about a
-    // second or two instead of searching for minutes. One group stays within the
-    // budget and answers.
+    // NetHack message buffer holds) take glibc's matcher more than 2^22 state
+    // lookups (REGEXEC_BUDGET), about 65 s in full, so regexec() returns
+    // REG_ESPACE (12) after about a second; glibc 2.39 answers 1 (no
+    // match). One group stays within the budget and answers as glibc does.
     const { preg } = glibc_regcomp('(.*)\\1(.*)\\2(.*)\\3x');
     assert.equal(glibc_regexec(preg, 'a'.repeat(255)), 12);
     assert.equal(glibc_regexec(glibc_regcomp('(.*)\\1x').preg, 'a'.repeat(255)), 1);
+});
+
+test('a back-reference to a repeated group answers as glibc\'s get_subexp() does', () => {
+    // Each answer is what glibc 2.39 returned on a Linux VM (Ubuntu 24.04,
+    // regcomp(REG_EXTENDED | REG_NOSUB), regexec() with no match array) on
+    // 2026-12-11; the first is also in the oracle results above. A repetition with an upper bound writes out one copy of
+    // the group per repeat, and get_subexp() pairs a '(' only with the first
+    // ')' of the group in a state, so a later copy's ')' is never paired.
+    // 0 is a match, 1 (REG_NOMATCH) none.
+    const cases = [
+        // The recording msgtype-finite-repeat-backref's pattern and a
+        // message: by the POSIX rule the empty group and an empty \1 match
+        // after the 'l'; glibc never matches this pattern.
+        ['l(.*){0,2}\\1{1,}', 'Hello', 1],
+        // The same without the repeat on \1, and against "l" alone.
+        ['l(.*){0,2}\\1', 'l', 1],
+        // One copy of the group: its ')' is the only one, so the empty
+        // group and \1 match.
+        ['l(.*)\\1', 'l', 0],
+        // {2} writes two copies, both required; still no match.
+        ['l(.*){2}\\1', 'lll', 1],
+        // "laa" is 'l', one 'a' in the group and \1 = "a" by the POSIX rule;
+        // glibc says no.
+        ['l(a){0,2}\\1', 'laa', 1],
+        // Without the repeat the group is captured once, and both agree.
+        ['l(a)\\1', 'laa', 0],
+        // A group under '+' after its first copy is one copy looping on
+        // itself: the second pass takes "a" without (b), and \2 still
+        // matches the first pass's "b".
+        ['(a(b)?)+\\2', 'abab', 0],
+        // Anchors give the nodes after them constraints (copies of the
+        // closure); "abab" is "ab" twice.
+        ['^(.*)\\1$', 'abab', 0],
+        // Groups captured once: "a", "bcd", "d", then \3 = "d".
+        ['(a|ab)(c|bcd)(d*)\\3', 'abcdd', 0],
+    ];
+    const saved = recorderHost.regex;
+    recorderHost.regex = 'linux';
+    try {
+        for (const [pattern, text, want] of cases) {
+            const { err, preg } = glibc_regcomp(pattern);
+            assert.equal(err, 0, pattern);
+            assert.equal(glibc_regexec(preg, text), want, `${pattern} against ${text}`);
+        }
+    } finally {
+        recorderHost.regex = saved;
+    }
 });
 
 test('js/undo.js never walks a compiled pattern', () => {
