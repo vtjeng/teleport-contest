@@ -39,6 +39,11 @@
 //   --check       after each overlay (and, with --skip, after the import),
 //                 compare the port's state with C's over every section
 //                 (compare-value.mjs) and count the paths that differ;
+//   --recover     in place: where C reaches a boundary and the port does
+//                 not wait for a command (it diverged into a prompt or
+//                 another state), import the port's export from its last
+//                 resync, write C's state over it, show C's screen as --skip
+//                 does, and play on from the new session;
 //   --skip=G, --window=W (default 20), --windows=N per segment (default 12).
 //
 // One JSON line per session.
@@ -58,7 +63,7 @@ import { overlay, SCOPES } from './resync-overlay.mjs';
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 
-const opts = { every: 1, scrub: false, negative: null, check: false, skip: 0, window: 20, windows: 12, scope: null, without: '' };
+const opts = { every: 1, recover: false, scrub: false, negative: null, check: false, skip: 0, window: 20, windows: 12, scope: null, without: '' };
 const args = [];
 for (const a of process.argv.slice(2)) {
     const m = /^--([\w-]+)(?:=(.*))?$/u.exec(a);
@@ -149,7 +154,7 @@ function tallyCheck(info, key, diffs, where) {
 function noteBad(info, si, k, from, r) {
     if (!r.rngOk) info.rngBad++;
     if (!r.screenOk) info.screenBad++;
-    if ((!r.rngOk || !r.screenOk) && info.firstBad.length < 8) info.firstBad.push({ segment: si, step: k, from, detail: r.detail });
+    if ((!r.rngOk || !r.screenOk) && info.firstBad.length < 50) info.firstBad.push({ segment: si, step: k, from, detail: r.detail });
 }
 
 async function replayInPlace(name, segments, info) {
@@ -160,8 +165,10 @@ async function replayInPlace(name, segments, info) {
         let session = null;
         let lastResync = null;
         let nC = 0;
+        let saved = null; // --recover: the export after the last resync
+        const config = launchConfig(segment, {});
         try {
-            const opened = await createSession(launchConfig(segment, {}), { storage });
+            const opened = await createSession(config, { storage });
             session = opened.session;
             let obs = opened.observation;
             const keys = [...(segment.moves || '')];
@@ -174,7 +181,23 @@ async function replayInPlace(name, segments, info) {
                 const C = dump.get(k);
                 if (C) {
                     info.cBoundaries++;
-                    if (obs.phase !== 'command') info.notAtCommand++;
+                    if (obs.phase !== 'command' && opts.recover && saved) {
+                        // Recover: the port's last resynced state, C's over it.
+                        info.recovered++;
+                        await session.close();
+                        session = null;
+                        const opened = await importLivesnap(JSON.parse(saved.text), config, { storage: storageOf(saved.files) });
+                        overlay(game, C, { scopes: SCOPES.wide, skipParts: opts.without.split(',') });
+                        const record = await opened.session.exportLivesnap();
+                        await opened.session.close();
+                        presentFromC(record, segment.steps[k], C);
+                        const imported = await importLivesnap(record, config, { storage: storageOf(saved.files) });
+                        session = imported.session;
+                        obs = imported.observation;
+                        info.recoveries.push(k);
+                        lastResync = k;
+                        saved = { text: JSON.stringify(await session.exportLivesnap()), files: storageFiles(storage) };
+                    } else if (obs.phase !== 'command') info.notAtCommand++;
                     else if (nC++ % opts.every === 0) {
                         if (opts.negative === 'rng') {
                             // Perturb the core stream as a control: one
@@ -191,9 +214,13 @@ async function replayInPlace(name, segments, info) {
                         for (const h of rep.noHome) info.noHome[h] = (info.noHome[h] ?? 0) + 1;
                         if (opts.check) tallyCheck(info, 'checkPaths', selfCheck(C, opts.scope), `${si}:${k}`);
                         lastResync = k;
+                        if (opts.recover) saved = { text: JSON.stringify(await session.exportLivesnap()), files: storageFiles(storage) };
                     }
                 }
-                if (obs.phase === 'terminal' || k >= keys.length) break;
+                if (obs.phase === 'terminal' || k >= keys.length) {
+                    if (obs.phase === 'terminal' && [...dump.keys()].some((s) => s > k)) info.endedBeforeC = k;
+                    break;
+                }
                 obs = await session.step(keys[k]);
             }
             if (session.segmentError) info.errors.push(`${si}: ${session.segmentError.stack?.split('\n').slice(0, 3).join(' | ')}`);
@@ -353,7 +380,7 @@ for (const file of files) {
     const name = sessionName(file);
     const { segments } = normalizeSession(JSON.parse(fs.readFileSync(file, 'utf8')));
     const info = { session: name, mode: opts.skip ? `skip${opts.skip}` : 'inplace', scope: opts.scope, resyncs: 0, cBoundaries: 0,
-        notAtCommand: 0, crossesLevel: 0, stepsAfter: 0, rngBad: 0, screenBad: 0, firstBad: [], created: 0, dropped: 0,
+        notAtCommand: 0, recovered: 0, recoveries: [], endedBeforeC: null, crossesLevel: 0, stepsAfter: 0, rngBad: 0, screenBad: 0, firstBad: [], created: 0, dropped: 0,
         unresolved: 0, noHome: {}, checkPaths: {}, importPaths: {}, windows: [], errors: [] };
     if (opts.skip) await replaySkip(name, segments, info);
     else await replayInPlace(name, segments, info);
