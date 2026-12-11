@@ -27,8 +27,14 @@
 //               recorded), so that a game's label does not depend on which
 //               other candidates were sampled. Every gains file must index
 //               the same --targets; an index past its end stops the script.
-//   --groups    agg.mjs output over the recorded games: the first-mismatch
-//               group of each failing game.
+//   --verdicts  scripts/phase2-replay.mjs --json rows ({session, passed})
+//               for the recorded games, as cloud/vm.sh covreplay writes
+//               them. When given, a recorded game's verdict is phase2-replay's
+//               (pass or fail), as Checkpoint scores the corpus, instead of
+//               its run.mjs status; a game C recorded but phase2-replay did
+//               not report counts as a tool failure.
+//   --groups    agg.mjs output over run.mjs replays of the recorded games:
+//               the first-mismatch group of each failing game.
 //   --census    treat every row of --log as selected with pi = 1. Use it on
 //               a pilot that recorded every candidate, to get the true
 //               figures the sampled estimate should approach.
@@ -131,6 +137,17 @@ export function binomialNInterval(x, p, nMin, nMax, alpha = 0.05) {
     return [lo, upper];
 }
 
+// Clopper-Pearson interval for a binomial proportion: x successes in n.
+export function clopperPearson(x, n, alpha = 0.05) {
+    if (n === 0) return [null, null];
+    const solve = (f) => { let lo = 0; let hi = 1; for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; if (f(m)) hi = m; else lo = m; } return (lo + hi) / 2; };
+    // Lower: the p at which P(X >= x) rises to alpha/2; upper: the p at
+    // which P(X <= x) falls to alpha/2.
+    const lower = x === 0 ? 0 : solve((p) => binomSf(x, n, p) >= alpha / 2);
+    const upper = x === n ? 1 : solve((p) => Math.exp(logBinomCdf(x, n, p)) < alpha / 2);
+    return [lower, upper];
+}
+
 // ---------------------------------------------------------------- estimator
 // rows: [{id, family, predicted, pi, selected, compared, ms, labels: {line,
 // fail, any}, lines: [open line ids], group: key|null}]; ms, labels, lines
@@ -198,6 +215,10 @@ function cell(rows, alpha) {
             acceptedPositives: a, rejectedPositivesSeen: b,
             acceptedPositivesEst: aHat, rejectedPositivesEst: bHat, rejectedPositivesInterval: [bLo, bHi],
             recall: ratio(aHat, bHat), recallInterval: [ratio(aLo, bHi), ratio(aHi, bLo)],
+            // With every candidate recorded (a census) the interval above is
+            // a point. This one treats the census's positives as draws from
+            // the generator and bounds the recall it would show on more.
+            generatorRecallInterval: piA === 1 && piR === 1 ? clopperPearson(a, a + b, alpha) : null,
             yieldFiltered: msA ? aHat / (msA / MS_PER_HOUR) : null,
             yieldUnfiltered: msA + msR ? (aHat + bHat) / ((msA + msR) / MS_PER_HOUR) : null,
         };
@@ -233,8 +254,13 @@ export function openLineSet(targetCount, referenceRows) {
     return run;
 }
 
-export function buildRows(log, results, { gains = null, referenceRun = null, targetCount = null, groupOf = null, census = false } = {}) {
-    const res = new Map(results.map((r) => [r.id, r]));
+export function buildRows(log, results, { gains = null, referenceRun = null, targetCount = null, groupOf = null, census = false, verdicts = null } = {}) {
+    const res = new Map(results.map((r) => {
+        // A C-only run (SYNTH_C_ONLY) marks each recorded game 'recorded'.
+        if (!verdicts || !(r.status === 'recorded' || COMPARED.has(r.status))) return [r.id, r];
+        const v = verdicts.get(r.id);
+        return [r.id, { ...r, status: v == null ? 'noVerdict' : v ? 'pass' : 'fail' }];
+    }));
     const gain = gains ? new Map(gains.map((r) => [r.id, r])) : null;
     return log.map((l) => {
         const selected = census ? true : l.selected;
@@ -322,6 +348,8 @@ function loadRows(args) {
         opts.gains = multi(args, '--gains').flatMap(readJsonl);
         opts.referenceRun = openLineSet(targets.length, multi(args, '--reference-gains').flatMap(readJsonl));
     }
+    const verdicts = one(args, '--verdicts', null);
+    if (verdicts) opts.verdicts = new Map(readJsonl(verdicts).filter((r) => r.session).map((r) => [r.session.replace(/\.session\.json$/u, ''), Boolean(r.passed)]));
     const groups = one(args, '--groups', null);
     if (groups) opts.groupOf = groupMap(JSON.parse(fs.readFileSync(groups, 'utf8')));
     return buildRows(log, results, opts);
@@ -339,7 +367,8 @@ function printReport(est) {
     lines.push(`| ${h2.join(' | ')} |`, `| ${h2.map((h, i) => (i < 2 ? '---' : '---:')).join(' | ')} |`);
     for (const [s, c] of scopes) for (const label of LABELS) {
         const e = c.labels[label];
-        lines.push(`| ${s} | ${label} | ${e.acceptedPositives} | ${e.rejectedPositivesSeen} | ${fmt(e.rejectedPositivesEst, 1)} [${e.rejectedPositivesInterval.join(', ')}] | ${fmt(e.recall)} | [${fmt(e.recallInterval[0])}, ${fmt(e.recallInterval[1])}] | ${fmt(e.yieldFiltered, 1)} | ${fmt(e.yieldUnfiltered, 1)} |`);
+        const ci = e.generatorRecallInterval ?? e.recallInterval;
+        lines.push(`| ${s} | ${label} | ${e.acceptedPositives} | ${e.rejectedPositivesSeen} | ${fmt(e.rejectedPositivesEst, 1)} [${e.rejectedPositivesInterval.join(', ')}] | ${fmt(e.recall)} | [${fmt(ci[0])}, ${fmt(ci[1])}]${e.generatorRecallInterval ? ' CP' : ''} | ${fmt(e.yieldFiltered, 1)} | ${fmt(e.yieldUnfiltered, 1)} |`);
     }
     lines.push('');
     const h3 = ['scope', 'lines: accepted', 'recorded', 'audit only', 'all (approx)', 'groups: accepted', 'recorded', 'audit only', 'all (approx)'];

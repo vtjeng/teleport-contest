@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 
 import {
-    binomialNInterval, binomSf, buildRows, estimate, groupMap, logBinomCdf, openLineSet, simulate,
+    binomialNInterval, binomSf, buildRows, clopperPearson, estimate, groupMap, logBinomCdf, openLineSet, simulate,
 } from '../tools/synthetic/audit-estimate.mjs';
 import { drawFor, functionExtents, predict, sample } from '../tools/synthetic/audit-sample.mjs';
 
@@ -178,6 +178,20 @@ test('buildRows labels open lines against the reference and refuses another targ
     assert.throws(() => buildRows(log, results, { census: true }), /g3 was selected/u);
 });
 
+test('phase2-replay verdicts replace a C-only run status', () => {
+    // Three games recorded C-only (status 'recorded'): phase2-replay passed
+    // h1, failed h2 and has no row for h3; h4 failed in C (cfail) and keeps
+    // that status whatever the verdicts say.
+    const log = ['h1', 'h2', 'h3', 'h4'].map((id) => ({ id, family: 'f', predicted: true, pi: 1, selected: true }));
+    const results = [
+        { id: 'h1', status: 'recorded', recordMs: 1 }, { id: 'h2', status: 'recorded', recordMs: 1 },
+        { id: 'h3', status: 'recorded', recordMs: 1 }, { id: 'h4', status: 'cfail', recordMs: 1 },
+    ];
+    const verdicts = new Map([['h1', true], ['h2', false], ['h4', true]]);
+    const rows = buildRows(log, results, { verdicts });
+    assert.deepEqual(rows.map((r) => [r.compared, r.labels.fail]), [[true, false], [true, true], [false, false], [false, false]]);
+});
+
 test('the sampler logs pi and draws reproducibly from the seed and id', () => {
     // Two games, one predicted worthwhile; the draw is a pure function of
     // (seed, id), so it is the same in any order.
@@ -210,4 +224,16 @@ test('functionExtents finds NetHack-style definitions', () => {
     // prototype-like call at column 0 with no body before the next one.
     const src = ['static int', 'foo(int x)', '{', '    return x;', '}', '', 'bar(void)', '{', '}'].join('\n');
     assert.deepEqual(functionExtents(src), [{ name: 'foo', first: 2, last: 5 }, { name: 'bar', first: 7, last: 9 }]);
+});
+
+test('clopperPearson matches closed forms', () => {
+    // x = 0 of n = 10: the upper bound solves (1 - p)^10 = 0.025, so
+    // p = 1 - 0.025^(1/10) = 0.3085; the lower bound is 0.
+    const [lo, hi] = clopperPearson(0, 10, 0.05);
+    assert.equal(lo, 0);
+    assert.ok(Math.abs(hi - (1 - 0.025 ** 0.1)) < 1e-9);
+    // x = n = 10: the mirror image, lower = 0.025^(1/10) = 0.6915.
+    const [lo2, hi2] = clopperPearson(10, 10, 0.05);
+    assert.ok(Math.abs(lo2 - 0.025 ** 0.1) < 1e-9);
+    assert.equal(hi2, 1);
 });
