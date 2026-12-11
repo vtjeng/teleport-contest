@@ -68,9 +68,13 @@ if (!witnesses.length) throw new Error('no witnesses; name reduce.mjs output dir
 // ------------------------------------------------------------ games
 // A game's own configfile_path keeps the original's length (ddmin.mjs
 // probeConfigPath()): worker.mjs empties that HOME before recording, so
-// games recorded at once must not share one.
+// games recorded at once must not share one. A game without one gets one
+// under /tmp/nhrc/ too: otherwise C prints the recorder's temporary HOME in
+// its rc-error count and options help, which the port cannot know, and
+// every such screen would differ for the host's sake alone.
+const NO_CONFIG = '/tmp/nhrc/failure-neighbourhood/game/.nethackrc';
 const ownConfig = (recipe, tag) => {
-    for (const s of recipe.segments) if (typeof s.configfile_path === 'string') s.configfile_path = probeConfigPath(s.configfile_path, tag);
+    for (const s of recipe.segments) s.configfile_path = probeConfigPath(typeof s.configfile_path === 'string' ? s.configfile_path : NO_CONFIG, tag);
     return recipe;
 };
 const lines = [];

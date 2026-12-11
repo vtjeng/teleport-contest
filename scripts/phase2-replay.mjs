@@ -203,7 +203,7 @@ function translateDecSpans(text) {
 // A recorded screen string as Phase II cells: SGR 39 is 'default', 30..37
 // and 90..97 are palette 0..15, and attr is 1 inverse, 2 bold, 4 underline.
 // Cursor-forward runs take the colour and attribute in force (see below).
-function phase2Cells(text) {
+export function phase2Cells(text) {
     const cells = Array.from({ length: ROWS }, () => Array.from(
         { length: COLS }, () => ({ ch: ' ', color: 'default', attr: 0 })));
     // One cell per Unicode scalar (phase2/README.md, `ch`), so an astral
@@ -303,7 +303,7 @@ function versionMarkerColumn(cells) {
     return match ? [...text.slice(0, match.index)].length : -1;
 }
 
-function strictScreensEqual(actual, expected) {
+export function strictScreensEqual(actual, expected) {
     if (isDeepStrictEqual(actual, expected)) return true;
     if (!isDeepStrictEqual(actual.cursor, expected.cursor)) return false;
     for (let row = 0; row < ROWS; row++) {
@@ -317,7 +317,7 @@ function strictScreensEqual(actual, expected) {
     return true;
 }
 
-function recordedCursor(step) {
+export function recordedCursor(step) {
     if (!Array.isArray(step.cursor)) return null;
     return { row: step.cursor[1], col: step.cursor[0], visible: true };
 }
