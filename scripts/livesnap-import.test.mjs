@@ -694,10 +694,9 @@ test('an engraving in progress with a bare finger exports no object and imports 
     }
 });
 
-test('an import takes the birth instant from the record, and a re-export writes the launch', async () => {
-    // The import sets u.ubirthday from FIELDS 4.3 birthDatetime; the export
-    // writes the launch's config.datetime as FIELDS 4.3 words it, so the
-    // re-export gives CONFIG's datetime (tzOffset 0), 2026-01-15T12:00:00Z.
+test('an import takes the birth instant from the record, not the launch', async () => {
+    // FIELDS 4.3 birthDatetime is u.ubirthday's instant; a game restored
+    // from a save keeps its save's, which differs from config.datetime.
     // 2025-06-01T00:00:00Z is any instant other than CONFIG's datetime.
     const { session } = await createSession(CONFIG);
     await play(session, [' ', 's']);
@@ -707,7 +706,7 @@ test('an import takes the birth instant from the record, and a re-export writes 
     const { imported, again } = await reimported(record);
     assert.equal(game.ubirthday, Date.UTC(2025, 5, 1) / 1000);
     await imported.session.close();
-    assert.equal(again.game.parts.global.time.birthDatetime, '2026-01-15T12:00:00Z');
+    assert.equal(again.game.parts.global.time.birthDatetime, '2025-06-01T00:00:00Z');
 });
 
 test('an import keeps a shown monster that was never seen in its present shape unseen', async () => {

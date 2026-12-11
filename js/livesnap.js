@@ -91,7 +91,6 @@ import { menuOverlay } from './tty_menu.js';
 import { updateToplLines } from './topl.js';
 import { _currentStatusGoldSymbol, classify_terrain, status_hilite_linestr_done, status_hilite_linestr_gather } from './display.js';
 import { isaac64_init } from './isaac64.js';
-import { getnow } from './calendar.js';
 import { messageWindow } from './tty_message.js';
 import { tty_status_rows } from './wintty.js';
 import { game } from './gstate.js';
@@ -321,12 +320,12 @@ function IdentityState(w, gameId) {
 }
 
 // TimeState (FIELDS 4.3). The clock is pinned, so both elapsed counters are 0. The
-// birth instant is written as FIELDS 4.3 words it: this launch's
-// config.datetime read as local time and shifted by tzOffset (getnow()).
-// In a new game that is u.ubirthday; a game restored from a save keeps the
-// birthday its save holds (restore.c restgamestate()), which is not written.
+// birth instant is u.ubirthday, a time_t: in a new game it is
+// config.datetime read as local time and shifted by tzOffset, but a game
+// restored from a save keeps the birthday its save holds (restore.c
+// restgamestate()), which shirt designs (read.c hawaiian_design()) read.
 function TimeState(w, turns) {
-    const birth = new Date(getnow(w.state) * 1000);
+    const birth = new Date(w.state.ubirthday * 1000);
     return {
         moves: int64(w.state.moves),
         turnSequence: int64(turns), // game.moves again (see exportLivesnap())
