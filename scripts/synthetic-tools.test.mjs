@@ -21,7 +21,7 @@ import { corpusGame } from '../tools/synthetic/corpus-games.mjs';
 import { gainsFromLcov } from '../tools/coverage-map/game-gains.mjs';
 import { cutAtMismatch, ddmin, freezeRecording, movesOf, partition, probeConfigPath, recipeFor, roundCandidates, unitsOf } from '../tools/synthetic/ddmin.mjs';
 import { category, groupKey } from '../tools/synthetic/group-key.mjs';
-import { annotateSegment, applyEdit, characterNeighbours, menuLetters, countChoices, editRcOption, editSites, monsterChoices, promptLetters, sampleEdits, wishBody, wishChoices } from '../tools/synthetic/neighbourhood.mjs';
+import { annotateSegment, applyEdit, characterNeighbours, classKey, menuLetters, countChoices, editRcOption, editSites, monsterChoices, promptLetters, sampleEdits, wishBody, wishChoices } from '../tools/synthetic/neighbourhood.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const TOOLS = join(ROOT, 'tools', 'synthetic');
@@ -363,9 +363,9 @@ test('each neighbourhood edit changes one unit, option or character field', () =
     assert.deepEqual(sites['item-letter'][0].choices, ['a', 'c', 'f']);
     assert.equal(sites.direction[0].choices.length, 10); // DIRECTIONS less h
     assert.deepEqual(sites['yes-no'][0].choices, ['n']);
-    // One insertion site before each of the 4 actions and one at the end;
-    // one deletion per action.
-    assert.equal(sites['command-insert'].length, 5);
+    // One insertion site before each of the 4 actions, none after the last
+    // key of the last segment; one deletion per action.
+    assert.equal(sites['command-insert'].length, 4);
     assert.deepEqual(sites['action-delete'].map((s) => s.from), ['\x17dagger\r', 'zbh', '20s', '#pray\ry']);
     // The rc has !autopickup and time to toggle, and the Valkyrie 8 neighbours.
     assert.deepEqual(sites.option[0].choices.slice(0, 2), [{ from: '!autopickup', to: 'autopickup' }, { from: 'time', to: '!time' }]);
@@ -374,6 +374,7 @@ test('each neighbourhood edit changes one unit, option or character field', () =
     assert.equal(edit('wish-object', 'knife\r').moves, '\x17knife\rzbh20s#pray\ry');
     assert.equal(edit('count', '40s').moves, '\x17dagger\rzbh40s#pray\ry');
     assert.equal(edit('command-insert', 's').moves, 's\x17dagger\rzbh20s#pray\ry');
+    assert.ok(sites['command-insert'].every((x) => x.start < seg.moves.length));
     assert.equal(applyEdit(recipe, { op: 'action-delete', ...sites['action-delete'][1], to: '' }).segments[0].moves, '\x17dagger\r20s#pray\ry');
     assert.match(edit('character', { role: 'Valkyrie', race: 'dwarf', gender: 'female', align: 'lawful' }).nethackrc, /role:Valkyrie,race:dwarf,gender:female,align:lawful/u);
     // The seed and date never change.
@@ -391,4 +392,25 @@ test('each neighbourhood edit changes one unit, option or character field', () =
     assert.deepEqual(new Set(a.slice(0, ops.length).map((e) => e.edit.op)), new Set(ops));
     // An operator of weight 0 is never drawn.
     assert.ok(sampleEdits(witness, sites, 20, makeRng(6), { 'command-insert': 0 }).every((e) => e.edit.op !== 'command-insert'));
+});
+
+test('a defect class key ignores where on the map a wrong glyph shows', () => {
+    // The pilot's DECgraphics boulder: one wrong cell ('o' drawn as '⎺') on
+    // two rows of an animation frame gives two group keys but one class.
+    const anim = (cRow, jsRow) => ({ status: 'fail', failKind: 'anim', character: { name: 'Ann' }, first: { kind: 'anim', row: 5, cRow, jsRow } });
+    const a = anim('       │··/o\\··│', '       │··/⎺\\··│');
+    const b = anim('       ┐·/o\\···│', '       ┐·/⎺\\···│');
+    assert.notEqual(groupKey(a), groupKey(b));
+    assert.equal(classKey(a, groupKey(a)), "cell: C 'o' vs JS '⎺'");
+    assert.equal(classKey(b, groupKey(b)), classKey(a, groupKey(a)));
+    // A text row's class is what the port printed, digits masked: two C
+    // experience lines that differ in wording, where the port printed the
+    // same line, are one class.
+    const text = (cRow) => ({ status: 'fail', failKind: 'screen', character: { name: 'Ann' }, first: { kind: 'screen', row: 3, column: 2, cRow, jsRow: '  It is nighttime.' } });
+    const x = text('  You have 0 experience points, 20 needed to attain level 2.');
+    const y = text('  You have 50 experience points.');
+    assert.equal(classKey(x, groupKey(x)), 'screen text: JS "It is nighttime."');
+    assert.equal(classKey(y, groupKey(y)), classKey(x, groupKey(x)));
+    // A passing row has no class.
+    assert.equal(classKey({ status: 'pass' }, null), null);
 });

@@ -260,6 +260,27 @@ export function countChoices(n) {
     return [...new Set([1, n - 1, n + 1, 2 * n, n + 10])].filter((c) => c > 0 && c !== n && c < 10000);
 }
 
+// ------------------------------------------------------------ defect classes
+
+// A coarser key for one defect seen in several places. A map or animation
+// row's key holds the row's text, so the same wrong glyph on another row or
+// column gets a new key; the class key is the first cell that differs
+// ('cell: C x vs JS y'). For a text row it is what the port printed, with
+// digits masked, since the C text there varies with the game. The recorder's
+// HOME, whose path depends on the batch directory, is masked. Other rows keep
+// their group key (key, group-key.mjs groupKey(r); null for a passing row).
+const wordy = (t) => /[A-Za-z]{4,}/u.test(t);
+const maskText = (t) => String(t ?? '').replace(/\S*nh-rec-\S*/gu, '<home>').replace(/\d+/gu, '#').replace(/\s+/gu, ' ').trim().slice(0, 72);
+export function classKey(r, key) {
+    const f = r?.first;
+    if (key == null || !f || typeof f.cRow !== 'string' || typeof f.jsRow !== 'string') return key == null ? null : maskText(key);
+    if (wordy(f.cRow) || wordy(f.jsRow)) return `${f.kind} text: JS "${maskText(f.jsRow)}"`;
+    const c = [...f.cRow]; const j = [...f.jsRow];
+    let i = 0;
+    while (i < Math.max(c.length, j.length) && c[i] === j[i]) i++;
+    return `cell: C '${c[i] ?? ' '}' vs JS '${j[i] ?? ' '}'`;
+}
+
 // ------------------------------------------------------------ edits
 
 // Every operator's sites in a witness. witness: { recipe, recording }, where
@@ -292,12 +313,14 @@ export function editSites(witness, vocab) {
                 keyEdit('count', countChoices(u.count).map((c) => `${c}${u.after}`), '');
             }
         }
-        // Insertions go before each action and after the last; deletions
-        // remove one whole action (a command with its answers).
+        // Insertions go before each action, and after the last one in every
+        // segment but the last: a witness ends at its first mismatch, which
+        // keys after its last can no longer change. Deletions remove one
+        // whole action (a command with its answers).
         const actions = actionsOf(units);
         for (const a of actions) add('command-insert', { seg: si, start: a.start, end: a.start, from: '', choices: INSERT_COMMANDS });
         const keys = units.length ? units.at(-1).end : 0;
-        add('command-insert', { seg: si, start: keys, end: keys, from: '', choices: INSERT_COMMANDS });
+        if (si < witness.recording.segments.length - 1 && keys > 0) add('command-insert', { seg: si, start: keys, end: keys, from: '', choices: INSERT_COMMANDS });
         for (const a of actions) if (a.units[0].kind === 'command') add('action-delete', { seg: si, start: a.start, end: a.end, from: seg.moves.slice(a.start, a.end), choices: [''] });
     });
     // The character and the options are those of the first segment; a later

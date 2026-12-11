@@ -10,20 +10,23 @@
 //
 // Usage (from a batch directory):
 //   node failure-neighbourhood.mjs [--count 50] [--seed 1] [--prefix nb-]
-//        [--out inputs/games.jsonl] [--weights op:w,...] <witness>...
+//        [--out inputs/games.jsonl] [--weights op:w,...]
+//        [--results results.jsonl] <witness>...
 // A witness is a reduce.mjs game directory (reduced.session.json and
 // reduced-recording.session.json), a reduce.mjs --out directory (every game
 // directory in it whose reduced game still fails, by summary.jsonl), or a
-// recording (*.session.json), whose keys are taken whole.
+// recording (*.session.json). A recording whose game has a failing row in
+// --results is cut after its first mismatch (ddmin.mjs cutAtMismatch());
+// otherwise its keys are taken whole.
 import fs from 'node:fs';
 import path from 'node:path';
 import { BASE, makeRng, parseRc, readJsonl } from '../lib.mjs';
-import { freezeRecording, probeConfigPath } from '../ddmin.mjs';
+import { cutAtMismatch, freezeRecording, probeConfigPath, recipeFor, unitsOf } from '../ddmin.mjs';
 import { editSites, sampleEdits } from '../neighbourhood.mjs';
 import { groupKey } from '../group-key.mjs';
 
 const args = process.argv.slice(2);
-const FLAGS = new Set(['--count', '--seed', '--prefix', '--out', '--weights']);
+const FLAGS = new Set(['--count', '--seed', '--prefix', '--out', '--weights', '--results']);
 const arg = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
 const positional = args.filter((a, i) => !FLAGS.has(a) && !FLAGS.has(args[i - 1]));
 const COUNT = Number(arg('--count', '50'));
@@ -31,6 +34,7 @@ const SEED = Number(arg('--seed', '1'));
 const PREFIX = arg('--prefix', 'nb-');
 const OUT = path.resolve(BASE, arg('--out', 'inputs/games.jsonl'));
 const WEIGHTS = Object.fromEntries((arg('--weights', '') || '').split(',').filter(Boolean).map((p) => { const [k, v] = p.split(':'); return [k, Number(v)]; }));
+const RESULTS = new Map((arg('--results', null) ? readJsonl(path.resolve(BASE, arg('--results'))) : []).map((r) => [r.id, r]));
 const vocab = JSON.parse(fs.readFileSync(new URL('data/wish-names.json', import.meta.url), 'utf8'));
 
 // ------------------------------------------------------------ witnesses
@@ -42,8 +46,16 @@ function reducedWitness(dir) {
 function witnessesOf(p) {
     const abs = path.resolve(BASE, p);
     if (fs.statSync(abs).isFile()) {
-        const recording = readJson(abs);
-        return [{ id: path.basename(abs).replace(/\.session\.json$/u, ''), dir: null, reduced: false, recipe: { version: 5, segments: freezeRecording(recording) }, recording, row: null }];
+        const full = readJson(abs);
+        const id = path.basename(abs).replace(/\.session\.json$/u, '');
+        const frozen = freezeRecording(full);
+        const row = RESULTS.get(id) ?? null;
+        const failing = row?.first && !['pass', 'hostOnly'].includes(row.status);
+        const recipe = failing ? recipeFor(frozen, cutAtMismatch(unitsOf(frozen), row)) : { version: 5, segments: frozen };
+        // The cut game's recording: the original's steps, which cover the
+        // cut keys, under the cut segments and moves.
+        const recording = { segments: recipe.segments.map((s, i) => ({ ...s, steps: full.segments[i].steps })) };
+        return [{ id, dir: null, reduced: false, cut: Boolean(failing), recipe, recording, row }];
     }
     if (fs.existsSync(path.join(abs, 'reduced.session.json'))) return [reducedWitness(abs)];
     // A reduce.mjs --out directory: its games whose reduced game reproduced.
@@ -74,14 +86,17 @@ witnesses.forEach((w, wi) => {
     // The witness's group by its reduce.mjs row; the control game's row gives
     // it again for this batch.
     const witnessGroup = w.row && !['pass', 'hostOnly'].includes(w.row.status) ? groupKey(w.row) : null;
-    const base = { witness: w.id, witnessGroup, character: { name } };
+    // A cut or whole recording is named apart from a reduced game of the
+    // same id, so that both can be tallied in one batch.
+    const witness = w.reduced ? w.id : `${w.id}:${w.cut ? 'cut' : 'whole'}`;
+    const base = { witness, witnessGroup, character: { name } };
     const wid = `${PREFIX}${pad(wi + 1, 2)}`;
     lines.push({ id: `${wid}-000`, family: 'control', ...base, edit: null, recipe: ownConfig(structuredClone(w.recipe), `-${pad(wi + 1, 2)}c`) });
     edits.forEach((e, k) => {
         lines.push({ id: `${wid}-${pad(k + 1, 3)}`, family: e.edit.op, ...base, edit: e.edit, recipe: ownConfig(e.recipe, `-${pad(wi + 1, 2)}n${pad(k + 1, 3)}`) });
     });
     const ops = Object.entries(sites).map(([op, l]) => `${op}:${l.length}`).join(' ');
-    console.log(`${wid} ${w.id}: ${edits.length} neighbours; sites ${ops}`);
+    console.log(`${wid} ${witness}: ${edits.length} neighbours; sites ${ops}`);
 });
 fs.mkdirSync(path.dirname(OUT), { recursive: true });
 fs.writeFileSync(OUT, lines.map((l) => JSON.stringify(l)).join('\n') + '\n');
