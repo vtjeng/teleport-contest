@@ -138,12 +138,20 @@ async function reduceGame(game, ordinal) {
     const meta = { family: game.row?.family ?? null, character: game.row?.character ?? { name: parseRc(frozen[0].nethackrc).name } };
 
     // The original's row: the port's replay of its recording (worker.mjs
-    // replays a recording already in place without recording it).
-    const origId = 'orig';
-    fs.mkdirSync(path.join(dir, 'recordings'), { recursive: true });
-    fs.copyFileSync(game.recording, path.join(dir, 'recordings', `${origId}.session.json`));
-    const origRow = await runWorker(dir, { id: origId, ...meta, recipe: original });
-    rmProbe(dir, origId);
+    // replays a recording already in place without recording it). A batch
+    // game is replayed in its batch directory, whose tmp/ held the
+    // recorder's HOME, so that js-replay.mjs can substitute that path as
+    // run.mjs's replay did; a named recording is copied into the game's
+    // directory.
+    let origRow;
+    if (game.row) {
+        origRow = await runWorker(BATCH, { id: game.id, ...meta, recipe: original });
+    } else {
+        fs.mkdirSync(path.join(dir, 'recordings'), { recursive: true });
+        fs.copyFileSync(game.recording, path.join(dir, 'recordings', 'orig.session.json'));
+        origRow = await runWorker(dir, { id: 'orig', ...meta, recipe: original });
+        rmProbe(dir, 'orig');
+    }
     fs.writeFileSync(path.join(dir, 'original-row.json'), JSON.stringify(origRow));
     const target = groupKey(origRow);
     const summary = { id: game.id, family: meta.family, group: target, batchGroup: game.row ? groupKey(game.row) : null, originalKeys: segKeys(original) };

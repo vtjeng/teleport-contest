@@ -22,6 +22,8 @@ import { gainsFromLcov } from '../tools/coverage-map/game-gains.mjs';
 import { cutAtMismatch, ddmin, freezeRecording, movesOf, partition, probeConfigPath, recipeFor, roundCandidates, unitsOf } from '../tools/synthetic/ddmin.mjs';
 import { category, groupKey } from '../tools/synthetic/group-key.mjs';
 import { annotateSegment, applyEdit, characterNeighbours, classKey, menuLetters, countChoices, editRcOption, editSites, monsterChoices, promptLetters, sampleEdits, wishBody, wishChoices } from '../tools/synthetic/neighbourhood.mjs';
+import { decRecording } from '../tools/synthetic/dec-screens.mjs';
+import { decodeScreen, renderCell } from '../frozen/screen-decode.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const TOOLS = join(ROOT, 'tools', 'synthetic');
@@ -426,4 +428,31 @@ test('a defect class key ignores where on the map a wrong glyph shows', () => {
     assert.equal(classKey(y, groupKey(y)), classKey(x, groupKey(x)));
     // A passing row has no class.
     assert.equal(classKey({ status: 'pass' }, null), null);
+});
+
+test('js-replay.mjs reads every DECgraphics symbol in a C screen as the port draws it', () => {
+    // Row 14 of the screen after the 7th key of the reduced game rc-00006
+    // (symset:DECgraphics, cloud run reduce-proof-457a82a7): a fountain
+    // beside a door, among water and walls inside shift-out spans. C sends
+    // the fountain as '{' at column 43, which the DEC set draws as 'π', the
+    // character the port reports.
+    const row = '\u001b[5C#\u001b[16C#\u001b[33m\u000ex\u001b[90m~~\u001b[33mx\u001b[90m~~~\u001b[33mx\u001b[90m~~\u001b[33mx\u001b[90m~~\u001b[33mx\u001b[90m~~\u001b[33mx\u001b[90m~\u001b[33m\u000f+\u001b[90m\u000e~\u001b[39m{\u001b[90m~\u001b[33mx\u001b[90m~\u001b[33mx\u001b[90m~~\u001b[33mx\u001b[90m~~\u001b[33mx\u001b[90m~\u001b[33mx\u001b[39m\u000f\u001b[14C#';
+    const charAt = (screen, col) => renderCell(decodeScreen(screen)[0][col]);
+    // frozen/screen-decode.mjs alone leaves the fountain as '{': the old
+    // js-replay.mjs reading, a false mismatch against the port.
+    assert.equal(charAt(row, 43), '{');
+    // decRecording() translates the whole DEC set, as the judge's runner does.
+    const translated = decRecording({ segments: [{ steps: [{ screen: row }, { key: 'a' }] }] });
+    const screen = translated.segments[0].steps[0].screen;
+    assert.equal(charAt(screen, 43), 'π');
+    // The door at column 41 is outside the span and stays as sent; the
+    // water after the fountain ('~', DEC '·') translates too.
+    assert.equal(charAt(screen, 41), '+');
+    assert.equal(charAt(screen, 44), '·');
+    // A step without a screen is left alone.
+    assert.deepEqual(translated.segments[0].steps[1], { key: 'a' });
+    // Animation frames are C screens too: the same row as a frame of a step
+    // (rc-00006's first mismatch after the fix above was such a frame).
+    const framed = decRecording({ segments: [{ steps: [{ screen: '', animation_frames: [{ screen: row }] }] }] });
+    assert.equal(charAt(framed.segments[0].steps[0].animation_frames[0].screen, 43), 'π');
 });

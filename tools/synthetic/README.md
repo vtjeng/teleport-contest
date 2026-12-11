@@ -168,7 +168,11 @@ moves; no generator writes either.
   matched and total counts (`score-metrics.mjs`). C prints the recorder's
   temporary `HOME` in the options help and the rc-error summary, so the replay substitutes the
   port's path (`js/cfgfiles.js` `RECORDER_HOME`) where that turns a
-  mismatch into a match, and the row is marked `hostAffected`.
+  mismatch into a match, and the row is marked `hostAffected`. C draws
+  DECgraphics symbols as ASCII inside shift-out spans, so the replay first
+  translates every span of C's screens and animation frames to the
+  port's Unicode (`dec-screens.mjs`, with `scripts/phase2-replay.mjs`
+  `translateDecSpans()`), as the judge's runner does.
 - `js-diag.mjs` replays a failing game a second time, in a workspace whose
   `js/rng.js` records the stack at the first differing RNG call, and
   reports the JavaScript site, any crash, and the `note_unported()` labels
@@ -293,14 +297,33 @@ command time.
 `symset:DECgraphics`, and at each first mismatch C draws the cell inside a
 shift-out span (`\x0e`): `` ` ``, `{`, `g` and `|` are the DEC line-drawing
 set's diamond, pi, plus-minus and not-equal, which the port draws in
-Unicode. `js-replay.mjs` compares through `frozen/screen-decode.mjs`, which
-translates only part of the DEC set, while `scripts/phase2-replay.mjs`
-translates it in full. Replayed with `phase2-replay.mjs`, 8 of the 10
-reduced games and 5 of the 10 originals match fully; where the other 5
-originals and 2 reduced games first differ there was not checked. The four glyph groups are therefore one
-artefact of `js-replay.mjs`, and every `run.mjs` group and reduction that
-rests on it inherits the artefact until `js-replay.mjs` translates DEC
-spans as `phase2-replay.mjs` does or replays through the adapter.
+Unicode. `js-replay.mjs` compared through `frozen/screen-decode.mjs`, which
+translates only part of the DEC set. Since `a3cf49d2` it first translates
+every span of C's screens and animation frames with
+`scripts/phase2-replay.mjs` `translateDecSpans()` (`dec-screens.mjs`), as
+the judge's runner does.
+
+Replayed again with that fix (`JS_ONLY=1`), the port matches 40 of the 48
+games (before: 31) and all 10 reduced games. None of the 8 failures left
+is a port failure:
+
+- The six `interface-probes` games fail off the VM only: their config-error
+  count names the recorder's HOME under the VM's batch directory. Replayed
+  on a VM at that path (run `reduce-proof3-a3cf49d2`), all six are
+  `hostOnly`.
+- `vc-00008` differs at segment 0, step 381, where C prints "It is
+  nighttime." and the port "It is the midnight hour.": `js-replay.mjs`
+  replays through `runSegmentStrict()`, which ignores `tzOffset` (see
+  "Replay and tally"). `phase2-replay.mjs`, which honours it, matches every
+  strict screen and PRNG call.
+- `ll-00005` differs at segment 1, step 0: C restores a saved game (its
+  first PRNG calls are `shuffle()` in `nhlib.lua`, "welcome back") where the
+  port starts a new one (`randomize_gem_colors()`, `o_init.c`). The
+  recording does not reproduce: `rerecord-check.mjs` and four scripted
+  cuts of it (run `reduce-cuts-a3cf49d2`) all start a new game in segment
+  1, and the port matches all four. The bot recorder left a save at the end
+  of segment 0 that a scripted recording of the same keys does not; why was
+  not traced.
 
 The reductions still show what the reducer does: the 10 games gave 10
 distinct reduced games, each a short way to put such a glyph on the map,

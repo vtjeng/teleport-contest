@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { REPO } from './repo.mjs';
+import { decRecording } from './dec-screens.mjs';
 
 const imp = (rel) => import(pathToFileURL(path.join(REPO, rel)).href);
 const { compareSessionOutputs, runJsSession, formatReport } = await imp('scripts/diff-fresh.mjs');
@@ -39,7 +40,11 @@ function substituteHostStrings(recording, pairs) {
 }
 
 const [recPath, root] = process.argv.slice(2);
-const rec = JSON.parse(fs.readFileSync(recPath, 'utf8'));
+// C draws DECgraphics symbols as ASCII inside shift-out spans; the port
+// reports them in Unicode. frozen/screen-decode.mjs translates only part of
+// the DEC set, so translate every span first, as the judge's runner
+// (frozen/ps_test_runner.mjs) and scripts/phase2-replay.mjs do.
+const rec = decRecording(JSON.parse(fs.readFileSync(recPath, 'utf8')));
 
 // The recorder's HOME is a private temporary directory
 // (scripts/record-session.mjs: mkdtemp(TMPDIR/nh-rec-XXXXXX)/home); the
