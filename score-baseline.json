@@ -3377,6 +3377,14 @@
       "screens": 133,
       "rng": 3273
     },
+    "display.c/symset-change-reprints-buffered-dec-bytes.session.json": {
+      "screens": 32,
+      "rng": 3187
+    },
+    "display.c/symset-change-reprints-buffered-ibm-bytes.session.json": {
+      "screens": 32,
+      "rng": 3187
+    },
     "display.c/tactile-hero-object-monochrome.session.json": {
       "screens": 41,
       "rng": 2108
