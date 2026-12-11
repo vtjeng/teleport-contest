@@ -14,7 +14,9 @@ import {
     ROWNO,
     WIN_ERR,
 } from './const.js';
-import { redraw_map, status_initialize } from './display.js';
+import {
+    move_tty_clip, redraw_map, redraw_map_cells, status_initialize,
+} from './display.js';
 import { nh_terminate } from './end.js';
 import { game } from './gstate.js';
 import {
@@ -279,16 +281,17 @@ export async function bail(mesg, state = game) {
 }
 
 // wintty.c:471-490.  CLIPPING is enabled by config.h.  tty_cliparound()'s
-// redraw_map(TRUE) is left to the caller's next flush: _buildScreenOutput()
-// repaints every map row of the clip window from the cells' displayed glyphs.
+// redraw_map(TRUE) marks every map cell here and leaves the printing to the
+// caller's next flush.
 export function newclipping(x, y, state = game) {
     const wt = winttyState(state);
     const { rows, cols } = state.nhDisplay;
     if (cols < COLNO || rows < 1 + ROWNO + statusRows(state)) {
         setclipped(state); /* sets clipping=TRUE */
-        if (x) tty_cliparound(x, y, state);
+        if (x && tty_cliparound(x, y, state)) redraw_map_cells();
     } else {
         wt.clipping = false;
+        move_tty_clip(wt.clipx ?? 0, wt.clipy ?? 0, 0, 0, state);
         wt.clipx = 0;
         wt.clipy = 0;
     }
@@ -302,6 +305,7 @@ export function setclipped(state = game) {
     const wt = winttyState(state);
     const display = state.nhDisplay;
     wt.clipping = true;
+    move_tty_clip(wt.clipx ?? 0, wt.clipy ?? 0, 0, 0, state);
     wt.clipx = 0;
     wt.clipy = 0;
     wt.clipxmax = display.cols;
@@ -310,8 +314,8 @@ export function setclipped(state = game) {
 
 // C ref: win/tty/wintty.c tty_cliparound() (3817-3843), without its closing
 // redraw_map(TRUE): it returns true where C makes that call, and the async
-// cliparound() below makes it.  A synchronous caller leaves the redraw to its
-// next flush, which repaints every map row of the moved clip window.
+// cliparound() below makes it.  A synchronous caller marks the cells with
+// redraw_map_cells() and leaves the printing to its next flush.
 export function tty_cliparound(x, y, state = game) {
     const wt = winttyState(state);
     const display = state.nhDisplay;
@@ -335,6 +339,7 @@ export function tty_cliparound(x, y, state = game) {
             wt.clipymax + Math.trunc((wt.clipymax - wt.clipy) / 2));
         wt.clipy = wt.clipymax - height;
     }
+    move_tty_clip(oldx, oldy, wt.clipx, wt.clipy, state);
     return wt.clipx !== oldx || wt.clipy !== oldy;
 }
 
