@@ -289,14 +289,27 @@ counted include probe 0 and the final recording; the cache answered 2 to
 102 more per game. Each run reduced its five games in under a minute of
 command time.
 
-No group reduced to a single game: the 10 games gave 10 distinct reduced
-games. Two kinds recur across the groups: a level teleport by `^V` and its
-menu (`^V?` then a level letter) before a map redraw (`rc-00006`,
-`lg-00007`, `lg-00001`, `rc-00007`), and a debug-mode wish for terrain
-(`^W` then `pool`, `iron bars` or `chaotic altar`: `ll-00005`,
-`ll-00007`, `lg-00003`). The glyph groups therefore look like a few
-causes spread over several glyphs rather than one cause each; this is a
-reading of the reduced keys, not a traced cause. The results are in
+**The ten failures are not port failures.** Every one of these games sets
+`symset:DECgraphics`, and at each first mismatch C draws the cell inside a
+shift-out span (`\x0e`): `` ` ``, `{`, `g` and `|` are the DEC line-drawing
+set's diamond, pi, plus-minus and not-equal, which the port draws in
+Unicode. `js-replay.mjs` compares through `frozen/screen-decode.mjs`, which
+translates only part of the DEC set, while `scripts/phase2-replay.mjs`
+translates it in full. Replayed with `phase2-replay.mjs`, 8 of the 10
+reduced games and 5 of the 10 originals match fully; where the other 5
+originals and 2 reduced games first differ there was not checked. The four glyph groups are therefore one
+artefact of `js-replay.mjs`, and every `run.mjs` group and reduction that
+rests on it inherits the artefact until `js-replay.mjs` translates DEC
+spans as `phase2-replay.mjs` does or replays through the adapter.
+
+The reductions still show what the reducer does: the 10 games gave 10
+distinct reduced games, each a short way to put such a glyph on the map,
+such as a level teleport through the `^V` menu (`^V?` then a level letter;
+`rc-00006`, `lg-00007`, `lg-00001`, `rc-00007`) or a debug-mode wish for
+terrain (`^W` then `pool`, `iron bars` or `chaotic altar`; `ll-00005`,
+`ll-00007`, `lg-00003`). Probes that showed the artefact on another glyph
+fell in another group and were rejected (`vc-00006`, `rc-00007`,
+`lg-00007`). The results are in
 `.cache/lead/cloud/runs/reduce-proof2-c3e2a9c7/out/reduce/` of the main
 checkout and, for the first run, in
 `gs://vtjeng-teleport-replays/runs/reduce-proof-457a82a7/result/salvaged-out-reduce.tgz`.
