@@ -89,15 +89,19 @@ test('a back-reference search gives up with REG_ESPACE past its budget', () => {
 test('a back-reference to a repeated group answers as glibc\'s get_subexp() does', () => {
     // Each answer is what glibc 2.39 returned on a Linux VM (Ubuntu 24.04,
     // regcomp(REG_EXTENDED | REG_NOSUB), regexec() with no match array) on
-    // 2026-12-11; the first is also in the oracle results above. A repetition with an upper bound writes out one copy of
-    // the group per repeat, and get_subexp() pairs a '(' only with the first
-    // ')' of the group in a state, so a later copy's ')' is never paired.
-    // 0 is a match, 1 (REG_NOMATCH) none.
+    // 2026-12-11, except the first, which the recording
+    // msgtype-finite-repeat-backref shows. A repetition with an upper bound
+    // writes out one copy of the group per repeat, and get_subexp() pairs a
+    // '(' only with the first ')' of the group in a state, so a later copy's
+    // ')' is never paired. 0 is a match, 1 (REG_NOMATCH) none.
     const cases = [
-        // The recording msgtype-finite-repeat-backref's pattern and a
-        // message: by the POSIX rule the empty group and an empty \1 match
-        // after the 'l'; glibc never matches this pattern.
-        ['l(.*){0,2}\\1{1,}', 'Hello', 1],
+        // The recording's MSGTYPE=stop pattern and its welcome message, which
+        // the recorder shows without a stop: by the POSIX rule the empty
+        // group and an empty \1 match after the 'l'. On the VM glibc
+        // matched this pattern against none of 13 texts, "l", "lll" and
+        // "laa" among them.
+        ['l(.*){0,2}\\1{1,}', 'Hello Rebel, welcome to NetHack!  You are a neutral male human Wizard.', 1],
+        ['l(.*){0,2}\\1{1,}', 'lll', 1],
         // The same without the repeat on \1, and against "l" alone.
         ['l(.*){0,2}\\1', 'l', 1],
         // One copy of the group: its ')' is the only one, so the empty
