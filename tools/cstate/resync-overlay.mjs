@@ -28,6 +28,8 @@ import { newObject } from '../../js/mkobj.js';
 import { remembered_glyph_from_presentation } from '../../js/display.js';
 import * as G from '../../js/glyph_offsets.js';
 import { create_region } from '../../js/region.js';
+import { zero_room } from '../../js/mkroom.js';
+import { MAXNROFROOMS } from '../../js/const.js';
 import { S_cloud, S_poisoncloud } from '../../js/symbols.js';
 
 const COLNO = 80;
@@ -418,6 +420,39 @@ function writeWide(game, C, ctx, report, skip) {
     if (C.level.exclusion_zones.length || game.exclusion_zones) {
         game.exclusion_zones = linkList(C.level.exclusion_zones.map((z) => writeValue(z, {}, 'exclusion_zone', ctx)), 'next');
     }
+    });
+    part('rooms', () => {
+        // svr.rooms[] and gs.subrooms[], which C allocates as one array
+        // (decl.h rooms[(MAXNROFROOMS + 1) * 2]), so a room pointer's index
+        // past MAXNROFROOMS names a subroom. The port keeps C's roomnoidx
+        // of a main room, which sort_rooms() leaves stale, as
+        // created_roomnoidx, and its slot as roomnoidx (js/mklev.js
+        // add_room()); a subroom's roomnoidx is C's.
+        const R = C.rooms;
+        const SUB = MAXNROFROOMS + 1;
+        const rooms = R.rooms.map((r, i) => {
+            const old = L.rooms?.[i];
+            return old && old.hx !== -1 ? old : { ...zero_room() };
+        });
+        const subs = R.subrooms.map((r, i) => game.subrooms?.[i] ?? { ...zero_room() });
+        const byIndex = (n) => (n >= SUB ? subs[n - SUB] : rooms[n]) ?? null;
+        const fill = (node, r, slot) => {
+            const { sbrooms, roomnoidx, ...rest } = r;
+            writeValue(rest, node, 'mkroom', ctx);
+            node.sbrooms = sbrooms.slice(0, r.nsubrooms).map(byIndex);
+            if (slot === null) node.roomnoidx = roomnoidx;
+            else {
+                node.roomnoidx = slot;
+                node.created_roomnoidx = roomnoidx;
+            }
+            return node;
+        };
+        R.rooms.forEach((r, i) => fill(rooms[i], r, i));
+        R.subrooms.forEach((r, i) => fill(subs[i], r, null));
+        L.rooms = R.nroom ? [...rooms, { hx: -1 }] : [];
+        L.nroom = R.nroom;
+        game.subrooms = subs;
+        game.nsubroom = R.nsubroom;
     });
     part('map', () => {
     // The map: each square's members, its remembered glyph, lastseentyp.
