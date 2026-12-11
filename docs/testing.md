@@ -98,8 +98,9 @@ Read this section to find which C behaviour the port does not reproduce on
 purpose, why, how far it reaches and which file holds the exact list. A
 known failure is a case the port should match and does not yet; a known
 difference (see "Local recordings and the judge's host") is output that
-depends on the recorder's host, where the port follows the judge's macOS
-host. A deliberate gap is behaviour left out after a decision, usually
+depends on the recorder's host, where the port follows Linux in the four
+differences judge tests settled (regex, `qsort()` call order, `SIGABRT`
+paths and file names) and macOS elsewhere. A deliberate gap is behaviour left out after a decision, usually
 because only debug play or an internal error reaches it, or because C's
 result depends on memory that no input fixes.
 
@@ -204,8 +205,10 @@ Linux, `nethack-c/build-recorder.sh` applies a macOS-output profile (see
 depends on uninitialized memory, the C library's regular expressions, the
 order in which the C library's `qsort()` calls its comparator, and three
 paths on which macOS ends the process with `SIGABRT` where Linux does not.
-The port follows macOS in all four, so the regression recordings of those
-paths are made on macOS.
+The port follows macOS in the key binding. Judge tests in December 2026
+settled the other three, and APFS's case-insensitive file names, on Linux:
+the port now has no macOS code for them, and the macOS recordings of those
+paths no longer match it.
 
 ### macOS-only recipes
 
@@ -257,10 +260,10 @@ The last column says what a recorder built from this repository prints.
 | Eating an apple | `Delicious!  Must be a Macintosh!` | `Core dumped.` | `src/eat.c:2179-2185`, `fprefx()`: the `MACOS` branch comes before the `UNIX` one. A pear prints `Core dumped.` on both hosts. | macOS text on both hosts (Linux profile) |
 | The build options in `#version` | `strong PRNG seed from /dev/random` | `strong PRNG seed from /dev/urandom` | `DEV_RANDOM` in `include/unixconf.h:424-430`, printed by `src/mdlib.c:511-513`. The extra letter can move a line break in the paragraph that follows. | macOS text on both hosts (Linux profile) |
 | Binding a key from the options menu to `nothing` or to a command without a parameter | `Key binding failed?!` | The key is bound | `handler_rebind_keys_add()` in `src/cmd.c` appends the command name to an uninitialized buffer, so the result depends on stack contents; see below | Differs: Linux binds the key. The port fails as macOS does, and the recordings of this path are made on macOS. |
-| A `MENUCOLOR`, `MSGTYPE` or `AUTOPICKUP_EXCEPTION` pattern, from the config file or typed in the options menu | Apple Libc's regex (TRE): BSD error texts, `\w` and `\1` literal, `[[:<:]]` accepted | glibc's regex | `sys/share/posixregex.c` calls the host's `regcomp()`, `regexec()` and `regerror()`; see below | Differs. The port follows macOS, and the recordings of these paths are made on macOS. |
-| The order of the discoveries list (`\`) within a class, after a sorted object list first shows objects the hero had not yet seen | The order in which Apple Libc's `qsort()` first compares the objects | The order in which glibc's merge sort first compares them | `sortloot_cmp()` in `src/invent.c` marks an object encountered the first time the sort compares it; see below | Differs. The port follows macOS, and the recordings of these paths are made on macOS. |
-| Picking a saved game whose name has 16 or more characters from the saved-games menu, or moving a position prompt's cursor onto an engraving with 219 or more remembered characters (221 on a headstone) | The process ends in `SIGABRT`: Apple Libc's checked `strcpy()` and `strcat()` (`__strcpy_chk`, `__strcat_chk`) call `abort()` | The copy overflows and the game goes on | `Strcpy(svp.plname, ...)` in `restore_menu()` (`src/restore.c:1599`); `Strcat(temp_buf, ")")` in `do_screen_description()` (`src/pager.c:1613`) | Differs. The port aborts as macOS does, and the recordings of these paths are made on macOS (`scripts/macos-abort-recordings.test.mjs`). |
-| `:` (menu search) at the saved-games menu | The prompt opens, typed text appears where the menu left the cursor, and Return or Escape ends in `SIGABRT` | The process dies at `:` | `hooked_tty_getlin()` (`win/tty/getline.c:50`) reads `wins[WIN_MESSAGE]` before `WIN_MESSAGE` exists, which is undefined behaviour; the macOS build has `ttyDisplay` in that slot, a Linux build a null pointer | Differs. The port follows macOS, and the recording is made on macOS (`scripts/macos-abort-recordings.test.mjs`). |
+| A `MENUCOLOR`, `MSGTYPE` or `AUTOPICKUP_EXCEPTION` pattern, from the config file or typed in the options menu | Apple Libc's regex (TRE): BSD error texts, `\w` and `\1` literal, `[[:<:]]` accepted | glibc's regex | `sys/share/posixregex.c` calls the host's `regcomp()`, `regexec()` and `regerror()`; see below | Differs. The port follows Linux (`js/glibc_regex.js`); the committed recordings of these paths are the macOS ones. |
+| The order of the discoveries list (`\`) within a class, after a sorted object list first shows objects the hero had not yet seen | The order in which Apple Libc's `qsort()` first compares the objects | The order in which glibc's merge sort first compares them | `sortloot_cmp()` in `src/invent.c` marks an object encountered the first time the sort compares it; see below | Differs. The port follows Linux (`js/hacklib.js` `msort()`); the committed recordings of these paths are the macOS ones. |
+| Picking a saved game whose name has 16 or more characters from the saved-games menu, or moving a position prompt's cursor onto an engraving with 219 or more remembered characters (221 on a headstone) | The process ends in `SIGABRT`: Apple Libc's checked `strcpy()` and `strcat()` (`__strcpy_chk`, `__strcat_chk`) call `abort()` | The copy overflows and the game goes on | `Strcpy(svp.plname, ...)` in `restore_menu()` (`src/restore.c:1599`); `Strcat(temp_buf, ")")` in `do_screen_description()` (`src/pager.c:1613`) | Differs. The port goes on as Linux does at `restore_menu()`; the committed recordings of these paths are the macOS ones. |
+| `:` (menu search) at the saved-games menu | The prompt opens, typed text appears where the menu left the cursor, and Return or Escape ends in `SIGABRT` | The process dies at `:` | `hooked_tty_getlin()` (`win/tty/getline.c:50`) reads `wins[WIN_MESSAGE]` before `WIN_MESSAGE` exists, which is undefined behaviour; the macOS build has `ttyDisplay` in that slot, a Linux build a null pointer | Differs. The port dies at `:` as Linux does; the committed recording is the macOS one. |
 | The options help text (`Set options as OPTIONS=<options> in ...`) and other messages that name the config file | The judge's `HOME`, given in `docs/recording-environment.md` | The `HOME` the game runs with | `src/options.c:9471` prints `get_configfile()`, which is `$HOME/.nethackrc`. The path's length decides how many lines the help text takes, and so which lines fall on each page of the pager. | The judge's path on every host (patch 008) |
 
 Save files are compressed with `/usr/bin/compress`, as on macOS
@@ -424,22 +427,19 @@ differ:
   as `a{0,2}`. A bound above 255 is `maximum repetition exceeds 255` on
   macOS.
 
-The port follows macOS. `js/regcomp.js`, `js/regexec.js`,
-`js/regerror.js` and the `js/tre_*.js` files translate Apple Libc tag
-`Libc-1752.120.2`; `js/tre_internal.js` names the source and what the
-translation leaves out. To check it against macOS itself,
+The port follows Linux: `js/glibc_regex.js` translates glibc 2.39, and
+the macOS translation of TRE was removed on 11 December 2026, after judge
+tests showed no case that needed it. To check the port against each host,
 `experiments/host-parity/regex-oracle/` builds a small program that calls
 the three functions as `posixregex.c` does and asks it 17,700 patterns
 against 76 texts. `macos-recorder.yml` runs it and records the committed
 recipes whose games compile a pattern, listed in
 `experiments/host-parity/regex-oracle/recipes.txt`. In run
 [44628090866](https://github.com/vtjeng/teleport-contest/actions/runs/44628090866)
-the port gave macOS's answer for every pattern and text, and glibc 2.39
-differed on 10,422 patterns. The answers are in
+glibc 2.39 differed from macOS on 10,422 patterns. The answers are in
 `experiments/host-parity/regex-oracle/results/`, and
-`scripts/posixregex.test.mjs` fails if the port's answer for any of them
-changes. The runner was macOS 26.7.2; the judge's macOS version is not
-known.
+`scripts/glibc-regex.test.mjs` fails if the port's answer differs from
+glibc's for any pattern other than the two it lists.
 
 `recipes.txt` lists 159 recipes. 38 are earlier recipes whose games
 compile a pattern from a config line or the options menu; 32 of them
@@ -465,16 +465,6 @@ recorder; each one that differs between the hosts has
 the two libraries read differently needs a macOS recording too: add it to
 `recipes.txt`, run the workflow and copy the recording from the artifact's
 `regex/` directory.
-
-Nested bounds multiply TRE's work. On the runner, macOS returned
-`out of memory` for `((a{255}){255}){255}`, and compiling
-`(a{0,255}){0,255}` and matching it against the oracle's texts took 9.3
-seconds; the port compiles that pattern in about 3.5 seconds and 1.1 GB.
-The port refuses with the same error a pattern whose expansion passes
-2^20 positions, or whose position sets and transitions pass 2^26 entries
-(`js/tre_compile.js`, `MAX_POSITIONS` and `MAX_WORK`). A Mac with more
-memory than the runner might compile some patterns the port refuses, such
-as `((a{0,8}){0,255}){0,255}`.
 
 ### The qsort() call order
 
@@ -504,20 +494,15 @@ shields and the shield of reflection, and amulets. Only those reach the
 inventory sort unobserved. The other 13 comparators passed to `qsort()`
 have no side effect.
 
-The port follows macOS. `js/qsort.js` and `js/heapsort.js` translate Apple
-Libc tag `Libc-1752.120.2`, and `js/hacklib.js`
-`nh_deterministic_qsort()` sorts with them. To check the translation
-against macOS itself, `experiments/host-parity/qsort-oracle/` builds a
-program that sorts the wrapper's index struct with the host's `qsort()`
-and prints every comparator call, for 1,184 key arrays of 1 to 333
-elements. `macos-recorder.yml` runs it. In run
-[44850791668](https://github.com/vtjeng/teleport-contest/actions/runs/44850791668)
-the runner's log equalled, byte for byte, the log of Apple's `qsort.c` and
-`heapsort.c` compiled on Linux, and `scripts/hacklib-qsort.test.mjs` fails
-if the port's calls differ from that log
-(`experiments/host-parity/qsort-oracle/results/`). The runner was macOS
-26.7.2; the judge's macOS version is not known. Apple's `qsort.c` is the
-same file from tag `Libc-1272.250.1` to `Libc-1752.120.2`.
+The port follows Linux: `js/hacklib.js` `nh_deterministic_qsort()` sorts
+with `msort()`, glibc's merge sort. The macOS translation of Apple Libc's
+`qsort.c` and `heapsort.c` was removed on 11 December 2026, after a judge
+test showed it lost a case. `experiments/host-parity/qsort-oracle/` builds
+a program that sorts the wrapper's index struct with the host's `qsort()`
+and prints every comparator call, for the 1,184 key arrays of 1 to 333
+elements in `cases.txt`, and `scripts/hacklib-qsort.test.mjs` fails if the
+port's calls differ from the glibc 2.39 log
+(`experiments/host-parity/qsort-oracle/results/linux-calls.txt`).
 
 `experiments/host-parity/qsort-oracle/recipes.txt` lists 17 recipes,
 `recipes/invent.c/sortloot-blind-wishes-classify-order` and
@@ -740,9 +725,8 @@ left in place.
 ## Other workflows and scripts
 
 - `lint.yml` runs ESLint on pushes to `main` and on pull requests.
-- Four workflows run only by hand: `coverage.yml` reports the `js/` lines
-  that neither the tests nor the fixed sessions execute, `regex-resources.yml`
-  measures startup regular-expression resources, `score.yml` scores the
+- Three workflows run only by hand: `coverage.yml` reports the `js/` lines
+  that neither the tests nor the fixed sessions execute, `score.yml` scores the
   fixed sessions, and `macos-recorder.yml` records the host-parity sample on
   macOS (see "Local recordings and the judge's host").
 - `npm run score` runs `frozen/score.sh`, the judge's scorer.

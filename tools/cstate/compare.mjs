@@ -107,8 +107,9 @@ const DETAIL = process.env.CSTATE_DETAIL ? new RegExp(process.env.CSTATE_DETAIL)
 // their order within a class differs, the paths become
 // objknow.disco[](order). invent.c sortloot_cmp() discovers an object type
 // the first time the library qsort() compares it, and the order of those
-// calls is the host's: the oracle runs Linux glibc, and the port follows the
-// judge's macOS recorder (js/qsort.js), so these differences are expected.
+// calls is the host's. The oracle and the port both follow Linux glibc
+// (js/hacklib.js msort()); this report was written when the port followed
+// macOS's qsort(), so a difference here is now worth a look.
 function discoOrder(c, js, diffs) {
     if (!c || !js) return;
     const set = (a) => [...a].filter(Boolean).sort((x, y) => x - y).join(',');
