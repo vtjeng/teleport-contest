@@ -34,10 +34,8 @@
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
-import { pathToFileURL } from 'node:url';
 import { BASE, TOOLS, parseRc, readJsonl } from './lib.mjs';
-import { REPO } from './repo.mjs';
-import { prepareDiagWorkspace } from './diag-workspace.mjs';
+import { createReplayWorkspaces } from './replay-workspaces.mjs';
 import { groupKey } from './group-key.mjs';
 import { cutAtMismatch, ddmin, freezeRecording, movesOf, probeConfigPath, recipeFor, unitsOf } from './ddmin.mjs';
 
@@ -81,8 +79,7 @@ function chooseGames() {
 }
 
 // ------------------------------------------------------------ worker pool
-const { createScoringWorkspace, removeScoringWorkspace } = await import(pathToFileURL(path.join(REPO, 'scripts', 'scoring-workspace.mjs')).href);
-let normalRoot = null; let diagRoot = null;
+let workspaces = null; let normalRoot = null; let diagRoot = null;
 const queue = []; let running = 0;
 const children = new Set();
 // Run worker.mjs on one game in directory dir (its SYNTH_DIR) and resolve to
@@ -229,9 +226,8 @@ async function reduceGame(game, ordinal) {
 const games = chooseGames();
 fs.mkdirSync(OUT, { recursive: true });
 console.log(`${games.length} games to reduce, jobs=${JOBS}, wave=${WAVE}, max probes ${MAX_PROBES} each`);
-normalRoot = createScoringWorkspace(path.join(REPO, 'sessions'), []);
-diagRoot = createScoringWorkspace(path.join(REPO, 'sessions'), []);
-prepareDiagWorkspace(diagRoot);
+workspaces = await createReplayWorkspaces();
+({ normalRoot, diagRoot } = workspaces);
 const stop = () => { for (const c of children) c.kill('SIGTERM'); process.exit(130); };
 process.on('SIGINT', stop); process.on('SIGTERM', stop);
 const t0 = Date.now();
@@ -244,8 +240,7 @@ try {
         return s;
     })));
 } finally {
-    removeScoringWorkspace(normalRoot);
-    removeScoringWorkspace(diagRoot);
+    workspaces.remove();
 }
 // Games of one group whose reduced keys differ: a group that may hold more
 // than one cause.
