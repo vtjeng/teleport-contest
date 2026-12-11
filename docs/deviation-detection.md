@@ -350,16 +350,16 @@ input.
 thousands of inputs, on the judge's host. The port must give the same
 answer for each. `experiments/host-parity/regex-oracle/` (17,700 patterns
 against 76 texts) and `qsort-oracle/` (every comparator call for 1,184
-arrays) are committed with their results, which `scripts/posixregex.test.mjs`
-and `scripts/hacklib-qsort.test.mjs` pin. `.cache/lead/macos-clock/` did the
+arrays) are committed with their results, which `scripts/glibc-regex.test.mjs`
+and `scripts/hacklib-qsort.test.mjs` pin against the glibc 2.39 logs. `.cache/lead/macos-clock/` did the
 same for the calendar functions over 339,212 dates and stays in `.cache/` as
 a one-off.
 
 **Status.** In CI (the pinned results); the oracle runs are manual.
 
-**Phase II.** `scripts/posixregex.test.mjs` and
-`scripts/hacklib-qsort.test.mjs` passed. The judge's Phase II host was not
-checked.
+**Phase II.** Judge tests settled the host as Linux; the macOS ports and
+`scripts/posixregex.test.mjs` were removed on 11 December 2026, and
+`scripts/glibc-regex.test.mjs` and `scripts/hacklib-qsort.test.mjs` pass.
 
 **Source.** Our own work.
 

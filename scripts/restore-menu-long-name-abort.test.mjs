@@ -2,15 +2,12 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 
 import { runSegmentStrict as runSegment } from '../js/jsmain.js';
-import { recorderHost } from '../js/recorder_host.js';
 
 // restore.c restore_menu() copies the picked "name-role-race-gend-algn" text
-// into the 32-byte svp.plname[] with Strcpy(). macOS's checked strcpy()
-// aborts when it does not fit; the judge's recordings come from macOS.
-// These tests pin that abort, so they select the macOS arm themselves
-// rather than rely on js/recorder_host.js's default; the last test switches
-// to the Linux arm for its own run.
-recorderHost.abort = 'macos';
+// into the 32-byte svp.plname[] with Strcpy(). The Linux recorder links
+// glibc's unchecked strcpy() (no _FORTIFY_SOURCE), so a text that does not
+// fit overflows unnoticed and the game restores; macOS's checked strcpy()
+// aborted there instead.
 
 function sharedStorage() {
     const store = new Map();
@@ -59,35 +56,11 @@ test('a 15-character name restores from the saved-games menu', async () => {
     assert.match(second.getScreens()[1], /Abcdefghijklmno, the human Samurai, welcome back/u);
 });
 
-test('a 16-character name aborts at the pick, as macOS strcpy does', async () => {
-    // 16 + 16 + NUL = 33 bytes: one too many. macOS ended in SIGABRT with
-    // only the startup boundary recorded ("got 1, expected 8", name16).
-    const { second, saved, storage } = await saveThenPick('Abcdefghijklmnop');
-    assert.equal(second.getScreens().length, 1);
-    assert.match(second.getScreens()[0], /Select one of your saved games/u);
-    // abort() runs before the restore, so the save file is still there.
-    assert.equal(storage.keys().length, saved);
-});
-
-test('a 31-character name, the longest the prompt keeps, aborts too', async () => {
-    // The fuzz cases that exposed this had 30- and 31-character names
-    // (macOS run 44941995763).
-    const { second } = await saveThenPick('Abcdefghijklmnopqrstuvwxyzabcde');
-    assert.equal(second.getScreens().length, 1);
-});
-
-test('with abort set to linux, a 16-character name restores and plays on', async () => {
-    // glibc's strcpy() does not check the size (the recorder is built
-    // without _FORTIFY_SOURCE), so the overflow goes unnoticed and the game
-    // restores (js/recorder_host.js). 16 is the shortest name that aborts on
-    // macOS.
-    const saved = recorderHost.abort;
-    recorderHost.abort = 'linux';
-    try {
-        const { second } = await saveThenPick('Abcdefghijklmnop');
-        assert.equal(second.getScreens().length, 8);
-        assert.match(second.getScreens()[1], /Abcdefghijklmnop, the human Samurai, welcome back/u);
-    } finally {
-        recorderHost.abort = saved;
-    }
+test('a 16-character name restores and plays on', async () => {
+    // 16 + 16 + NUL = 33 bytes, one more than plname[] holds: the shortest
+    // name that overflows. One screen for the startup boundary and one per
+    // key: 1 + 7.
+    const { second } = await saveThenPick('Abcdefghijklmnop');
+    assert.equal(second.getScreens().length, 8);
+    assert.match(second.getScreens()[1], /Abcdefghijklmnop, the human Samurai, welcome back/u);
 });

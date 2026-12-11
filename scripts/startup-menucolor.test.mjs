@@ -20,7 +20,6 @@ import {
     CLR_RED,
     NO_COLOR,
 } from '../js/terminal.js';
-import { recorderHost } from '../js/recorder_host.js';
 import { renderTtyMenu, selectTtyMenu } from '../js/tty_menu.js';
 import { add_menu, get_menu_coloring } from '../js/windows.js';
 import {
@@ -29,11 +28,6 @@ import {
     verifyStartupMenucolorSegment,
 } from './run-startup-menucolor.mjs';
 import { withSerializedGrids } from './terminal-grid-capture.mjs';
-
-// These cases pin Apple Libc's regex answers, so they select the macOS arm
-// of js/recorder_host.js's regex field themselves rather than rely on its
-// default. Callers read the field when they run.
-recorderHost.regex = 'macos';
 
 function rules(state) {
     const result = [];
@@ -109,9 +103,10 @@ test('menu color diagnostics reject only their own rows', () => {
             "Unknown text attribute 'sparkle'",
         ],
         [
-            // macOS regerror() for REG_EBRACK (Apple Libc regerror.c).
+            // glibc regerror() for "[" alone, REG_BADPAT (the glibc 2.39
+            // oracle table, experiments/host-parity/regex-oracle/).
             'MENUCOLOR="["=red',
-            'Menucolor regex error: brackets ([ ]) not balanced',
+            'Menucolor regex error: Invalid regular expression',
         ],
     ];
     for (const [line, message] of cases) {
