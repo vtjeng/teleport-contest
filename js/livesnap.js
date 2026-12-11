@@ -902,6 +902,14 @@ export const TRANSFER_LANDING = 'ai.mazesofmenace.phase2.transfer-landing';
 // circular history: cw.data[] with cw.maxrow the next write slot, cw.maxcol
 // the ^P recall cursor, and cw.moves[] the move each line started on.
 // gt.toplines (state._ttyToplines) is the pending line.
+// gt.toplines as C holds it: with the newline update_topl() puts where it
+// wraps a long line, unless the line was written there directly.
+function toplinesAsC(s) {
+    const text = s._ttyToplines ?? '';
+    if (!text || text === s._ttyUnsplitToplines) return text;
+    return updateToplLines(text, s.nhDisplay?.cols ?? 80).join('\n');
+}
+
 function HistoryState(w) {
     const s = w.state;
     const cw = messageWindow(s);
@@ -916,7 +924,7 @@ function HistoryState(w) {
     for (let i = 0, idx = cw?.maxrow ?? 0; i < rows; ++i, idx = (idx + 1) % rows) {
         if (cw.data[idx]) messages.push({ text: asC(cw.data[idx], cw.unsplit?.[idx]), move: moveOf(cw.moves?.[idx]) });
     }
-    const pending = s._ttyToplines && asC(s._ttyToplines, s._ttyToplines === s._ttyUnsplitToplines);
+    const pending = toplinesAsC(s);
     const wishes = s.wish_history ?? [];
     const idx = s.wish_history_idx ?? 0;
     return {
@@ -2511,7 +2519,7 @@ function PresentationDocument(w) {
     const rows = (display?.grid ?? []).slice(0, cury + 1)
         .map((row) => row.map((c) => c.ch || ' ').join('').replace(/ +$/, ''));
     const shown = toplin !== TOPLINE_EMPTY ? rows.join('\n') : '';
-    const staged = state._ttyToplines ?? '';
+    const staged = toplinesAsC(state);
     // gg.gbuf[y][x].glyphinfo.glyph (nul_gbuf when null: unexplored) where
     // it differs from rm.glyph, columns 1..79.
     const drawn = [];
