@@ -412,21 +412,37 @@ It also counts classes (`neighbourhood.mjs` `classKey()`): one per first
 differing map cell, or per side left blank, so that the same missing glyph
 or uncleared message counts once wherever it shows.
 
-### Pilot, 11 December 2026
+### Pilot, 10 December 2026 (PST)
 
-Eight witnesses that fail under `strict-first.mjs` (3 seed games, 5 corpus
-recordings), cut at their first mismatch, gave 352 neighbours (cloud run
-`nbhd-strict-b`, 0.11 C core-hours, $0.04): 117 pass, 213 fail as their
-witness, 2 as another known group, and 20 in 11 new groups (8 with the
-character masked). Every new group is one of two witness defects seen
-through other text: the top line C clears and the port keeps (a welcome
-naming another role, "Unknown command ' '.", a staircase message) and a map
-cell the port leaves blank ('<' where the witness had '%'). So the pilot
-found 0 new classes. Each new group's example equals its re-recording.
-Options (118 neighbours, 10 passing) and the character (45, 11) rarely
-moved a defect; `command-insert` and `action-delete` most often avoided it.
-An earlier round scored by `js-replay.mjs` found 7 new groups, all tool
-artefacts.
+Eight witnesses failed under both `strict-first.mjs` and the strict score
+of `scripts/phase2-replay.mjs`: 3 seed games and 5 corpus recordings. Each
+was cut at its first mismatch. In cloud run `nbhd-strict-b` ($0.04), the
+control of one witness, se-00005, passed. Its first mismatch is at the
+first screen of its second segment, and the cut keeps that segment with no
+keys, which the control did not reproduce. The other seven gave 302
+neighbours in 0.088 C core-hours: 69 pass, 213 fail as their witness and
+20 fall in 11 new groups (8 with the character masked), each equal to its
+re-recording. That is 125 new groups per core-hour for the neighbours
+alone, or 21 with the seed batch's 0.424 core-hours.
+
+Read by hand, 10 of the new groups (19 games) are the witness defect of
+`cmd.c/undo-redo-rows-do-nothing`: after `#undo` C shows a blank top line,
+while the port still shows an earlier message, whether the welcome for
+another role, "Unknown command ' '." or a staircase message. The other,
+from sd-00059 with another race, has C draw '<' at row 16, column 51,
+where the port draws nothing; the witness's cell was '%' at row 12, column
+48, so it may be a separate defect. `classKey()` was coarsened after this
+run to merge a blank side whatever the other side shows. By that key the
+pilot found 0 new classes, a figure the change made almost certain.
+
+Three witnesses fail at the first screen and offer only option and
+character sites, so their 102 neighbours all fail as the witness; this is
+why 108 of 111 option neighbours did. Elsewhere, `command-insert` (16 of
+41 pass) and `action-delete` (13 of 26) most often avoided the defect.
+`neighbourhood-report.mjs` reads `results.jsonl`; for strict scoring, join
+`strict-first.mjs`'s rows with `recordMs` from `run.mjs`'s
+`c-results.jsonl` first. An earlier round scored by `js-replay.mjs` found 7
+new groups, all tool artefacts.
 
 ## Bots
 
