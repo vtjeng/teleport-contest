@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 
 import {
-    binomialNInterval, binomSf, buildRows, clopperPearson, estimate, groupMap, logBinomCdf, openLineSet, simulate,
+    binomialNInterval, binomSf, buildRows, clopperPearson, estimate, groupMap, logBinomCdf, openLineSet, simulate, strictVerdict,
 } from '../tools/synthetic/audit-estimate.mjs';
 import { drawFor, functionExtents, predict, sample } from '../tools/synthetic/audit-sample.mjs';
 
@@ -236,4 +236,17 @@ test('clopperPearson matches closed forms', () => {
     const [lo2, hi2] = clopperPearson(10, 10, 0.05);
     assert.ok(Math.abs(lo2 - 0.025 ** 0.1) < 1e-9);
     assert.equal(hi2, 1);
+});
+
+test('strictVerdict ignores the frozen-decoder screen count', () => {
+    // A row phase2-replay marks failed only because the frozen decoder
+    // differed on 1 of 23 screens: strict screens, PRNG and frames all match.
+    const row = { passed: false, errors: [], rng: { matched: 5, total: 5 }, screens: { matched: 22, total: 23 }, strict: { screens: 23, matched: 23, frames: 0, framesMatched: 0 } };
+    assert.equal(strictVerdict(row), true);
+    // One strict screen short (22 of 23) fails.
+    assert.equal(strictVerdict({ ...row, strict: { ...row.strict, matched: 22 } }), false);
+    // One PRNG call short (4 of 5) fails.
+    assert.equal(strictVerdict({ ...row, rng: { matched: 4, total: 5 } }), false);
+    // An engine error fails.
+    assert.equal(strictVerdict({ ...row, errors: ['boom'] }), false);
 });

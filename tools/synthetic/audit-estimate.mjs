@@ -27,12 +27,14 @@
 //               recorded), so that a game's label does not depend on which
 //               other candidates were sampled. Every gains file must index
 //               the same --targets; an index past its end stops the script.
-//   --verdicts  scripts/phase2-replay.mjs --json rows ({session, passed})
-//               for the recorded games, as cloud/vm.sh covreplay writes
-//               them. When given, a recorded game's verdict is phase2-replay's
-//               (pass or fail), as Checkpoint scores the corpus, instead of
-//               its run.mjs status; a game C recorded but phase2-replay did
-//               not report counts as a tool failure.
+//   --verdicts  scripts/phase2-replay.mjs --json rows for the recorded
+//               games, as cloud/vm.sh covreplay writes them. When given, a
+//               recorded game passes when phase2-replay reports no error,
+//               every C PRNG call matched, and every screen and animation
+//               frame matched under the strict (Phase II) comparison
+//               (strictVerdict()), instead of its run.mjs status; a game C
+//               recorded but phase2-replay did not report counts as a tool
+//               failure.
 //   --groups    agg.mjs output over run.mjs replays of the recorded games:
 //               the first-mismatch group of each failing game.
 //   --census    treat every row of --log as selected with pi = 1. Use it on
@@ -286,6 +288,15 @@ export function buildRows(log, results, { gains = null, referenceRun = null, tar
     });
 }
 
+// A phase2-replay.mjs --json row's verdict. Its own `passed` also requires
+// every screen to match through the frozen Phase I decoder; in the pilot of
+// 11 December 2026 that comparison alone failed 1,791 of 8,900 games whose
+// strict screens, cursors and PRNG calls all matched, so it is left out.
+export function strictVerdict(row) {
+    return !row.errors?.length && row.rng.matched === row.rng.total
+        && row.strict.matched === row.strict.screens && row.strict.framesMatched === row.strict.frames;
+}
+
 // agg.mjs summary -> Map(game id -> group key). agg ids are the results ids.
 export function groupMap(summary) {
     const m = new Map();
@@ -349,7 +360,7 @@ function loadRows(args) {
         opts.referenceRun = openLineSet(targets.length, multi(args, '--reference-gains').flatMap(readJsonl));
     }
     const verdicts = one(args, '--verdicts', null);
-    if (verdicts) opts.verdicts = new Map(readJsonl(verdicts).filter((r) => r.session).map((r) => [r.session.replace(/\.session\.json$/u, ''), Boolean(r.passed)]));
+    if (verdicts) opts.verdicts = new Map(readJsonl(verdicts).filter((r) => r.session).map((r) => [r.session.replace(/\.session\.json$/u, ''), strictVerdict(r)]));
     const groups = one(args, '--groups', null);
     if (groups) opts.groupOf = groupMap(JSON.parse(fs.readFileSync(groups, 'utf8')));
     return buildRows(log, results, opts);
