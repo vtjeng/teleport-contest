@@ -406,6 +406,12 @@ export async function dorestore(state = game) {
     await role_init(state);
     state.u = snapshot.u;
     state.context = snapshot.context;
+    // Sfi_context_info() reads svc.context.engraving.nextc back as a null
+    // pointer and the stylus as an address no restored object has; the
+    // engrave() occupation that would read them is not saved, and
+    // doengrave() resets both before the next one (engrave.c:1259-1261).
+    state.context.engraving.nextc = null;
+    state.context.engraving.stylus = null;
     state.plname = snapshot.plname;
     state.pl_character = snapshot.pl_character;
     // gu.urole and gu.urace are not in the save file: role_init() above set
