@@ -305,7 +305,7 @@ import {
 import { CMAP_COLORS, SYMBOL_INDEX_BY_NAME } from './symbol_data.js';
 import { t_at, unconscious } from './trap.js';
 
-import { nomux_putch_byte } from './termcap.js';
+import { g_putch_graphics, nomux_putch_byte } from './termcap.js';
 import { Sting_effects } from './artifact.js';
 // pray.c owns critically_low_hp(); botl.c:2555 and wintty.c:4539 are two of
 // its three C call sites, so the status line reads the one port in js/pray.js
@@ -2286,7 +2286,7 @@ function print_glyph_cell(cell, entry, state) {
     if (entry.ch !== null) {
         cell.ch = entry.ch;
         cell.color = color;
-        cell.decgfx = Boolean(entry.dec);
+        cell.decgfx = printed_dec(entry, state);
         cell.attr = attr;
     }
     const displayCh = entry.displayCh ?? null;
@@ -2296,6 +2296,19 @@ function print_glyph_cell(cell, entry, state) {
     else cell.browser_color = displayCh ? NO_COLOR : null;
     cell.browser_attr = displayCh ? attr : null;
     return { color, attr };
+}
+
+// wintty.c g_putch() decides whether a byte goes out after graph_on() when it
+// prints it, from the symset handling and eight_bit_tty in force then, not
+// when show_glyph() buffered the glyphinfo: an options change between the two
+// (to a UTF-8 or IBM symset, say) sends a buffered DECgraphics byte as it is.
+// A buffered entry marked DEC holds a byte with its high bit set (symbols.js
+// symbol_at()); one not marked stays as it was buffered.
+function printed_dec(entry, state) {
+    if (!entry.dec || typeof entry.ch !== 'string') return Boolean(entry.dec);
+    const handling = state.gs?.symset?.[state.gc?.currentgraphics]?.handling;
+    return g_putch_graphics(entry.ch.charCodeAt(0) | 0x80, handling,
+        Boolean(state.iflags?.wc_eight_bit_input));
 }
 
 // C ref: display.h mon_to_glyph() (554-556) and its four siblings, each of
@@ -7703,9 +7716,10 @@ export function docorner(xmin, ymax, ystartBetweenMenuPages = 0, state = game) {
             // an entry that still holds nul_gbuf here, and nul_gbuf's
             // ttychar is a blank whatever S_unexplored is.
             const presentation = entry.glyphinfo ?? NUL_GBUF_PRESENTATION;
+            const dec = printed_dec(presentation, state);
             const ch = browserGlyphs && presentation.displayCh
                 ? presentation.displayCh
-                : (presentation.dec
+                : (dec
                     ? decMap[presentation.ch] || presentation.ch
                     : presentation.ch);
             // tty_print_glyph()'s UTF-8 path does not update the recorder
@@ -7717,7 +7731,7 @@ export function docorner(xmin, ymax, ystartBetweenMenuPages = 0, state = game) {
                 cell.attr = attr;
                 shadow.ch = presentation.ch;
                 shadow.color = printed.color;
-                shadow.decgfx = Boolean(presentation.dec);
+                shadow.decgfx = dec;
                 shadow.attr = attr;
             }
             if (cell.browser_attr !== null) cell.browser_attr = attr;
