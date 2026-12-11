@@ -2302,12 +2302,13 @@ function print_glyph_cell(cell, entry, state) {
 // prints it, from the symset handling and eight_bit_tty in force then, not
 // when show_glyph() buffered the glyphinfo: an options change between the two
 // (to a UTF-8 or IBM symset, say) sends a buffered DECgraphics byte as it is.
-// A buffered entry marked DEC holds a byte with its high bit set (symbols.js
-// symbol_at()); one not marked stays as it was buffered.
+// The entry keeps the byte symbols.js symbol_at() mapped (`ttychar`); one
+// without it keeps the flag it was buffered with.
 function printed_dec(entry, state) {
-    if (!entry.dec || typeof entry.ch !== 'string') return Boolean(entry.dec);
+    if (!Number.isInteger(entry.ttychar) || entry.ch === null)
+        return Boolean(entry.dec);
     const handling = state.gs?.symset?.[state.gc?.currentgraphics]?.handling;
-    return g_putch_graphics(entry.ch.charCodeAt(0) | 0x80, handling,
+    return g_putch_graphics(entry.ttychar, handling,
         Boolean(state.iflags?.wc_eight_bit_input));
 }
 
@@ -3144,7 +3145,7 @@ function sharedPresentation(p) {
         return p;
     const key = [p.ch, p.color, p.dec, p.displayCh, p.displayColor, p.a11yKind,
         p.a11yDescription, p.rgb?.join(), p.glyph, p.glyphflags, p.a11yIdentity,
-        subject && JSON.stringify(subject)].join('\u0000');
+        subject && JSON.stringify(subject), p.ttychar].join('\u0000');
     let shared = SHARED_PRESENTATIONS.get(key);
     if (!shared) SHARED_PRESENTATIONS.set(key, shared = Object.freeze(p));
     return shared;
@@ -3192,7 +3193,7 @@ export function show_glyph_cell(x, y, glyph) {
     };
     if (glyph.rgb) logicalPresentation.rgb = [...glyph.rgb];
     for (const field of [
-        'glyph', 'glyphflags', 'a11yIdentity', 'a11ySubject',
+        'glyph', 'glyphflags', 'a11yIdentity', 'a11ySubject', 'ttychar',
     ]) {
         if (glyph[field] !== undefined) {
             Object.defineProperty(logicalPresentation, field, {
