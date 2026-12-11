@@ -604,17 +604,27 @@ same, and the port matched all 48 fully on 1 December 2026.
 
 ## Cloud runs
 
-`cloud/launch.sh <job> cov|rec <commit> <games.jsonl> [targets.json]
+`cloud/launch.sh <job> cov|covreplay|rec <commit> <games.jsonl> [targets.json]
 [machine] [jobs]` boots one spot VM in the `vtjeng-teleport` project, as the
 Phase I `replay.sh` in the main checkout's `.cache/lead/cloud/` did, and
 appends the job's row to `docs/cloud.md` when the VM is deleted. Its
 startup script, `cloud/vm.sh`, runs `run.mjs` from a bundle of `<commit>`'s
-`js frozen scripts sessions tools package.json` and this checkout's two
+`js frozen scripts sessions tools package.json phase2 phase2-adapter.mjs`
+and this checkout's two
 recorders (`nethack-c/recorder/` and the coverage build in
 `.cache/instrumented/coverage/`). `cov` records with the coverage recorder
 while `game-gains.mjs measure --follow --delete` turns each game's profile
 into its row; `rec` records with the plain recorder and then runs
-`rerecord-check.mjs` over every recording. Results land in
+`rerecord-check.mjs` over every recording. `covreplay` records as `cov`
+does but keeps the recordings, then replays them all with
+`scripts/phase2-replay.mjs --json` (`phase2-replay.jsonl`, the verdict
+Checkpoint would give) and with `JS_ONLY=1 run.mjs` (`results-js.jsonl`,
+the first mismatch `agg.mjs` groups by). The two can disagree: `run.mjs`
+compares through the frozen screen decoder, which translates only part of
+DECgraphics, so it can fail a game that `phase2-replay.mjs` passes. The
+recorders must be Linux builds; on a Mac, copy them from an earlier job's
+bundle (`rec-plain/install`, `rec-cov/install`) to the two paths above.
+Results land in
 `.cache/synthetic-cloud/out/<job>/`. A bundle mixes no bot kinds: run
 strong-bot games (`SYNTH_BOT`) on their own.
 

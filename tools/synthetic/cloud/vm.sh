@@ -63,12 +63,15 @@ if [ "$MODE" = cov ] || [ "$MODE" = covreplay ]; then
   if [ "$MODE" = covreplay ]; then
     ls $B/recordings/*.session.json > $W/recs.txt
     split -n r/"$JOBS" $W/recs.txt $W/recs.part.
-    for part in $W/recs.part.*; do
+    REPLAYS=()
+    for part in $W/recs.part.??; do
       (cd $W/repo && xargs -a "$part" node scripts/phase2-replay.mjs --json > "$part.out" 2> "$part.err") &
+      REPLAYS+=($!)
     done
-    wait
-    cat $W/recs.part.*.out | grep '"session"' > $B/phase2-replay.jsonl
-    cat $W/recs.part.*.err >> $W/run.log
+    # Wait on the replays alone: a bare wait would also wait on $SYNC.
+    wait "${REPLAYS[@]}"
+    cat $W/recs.part.??.out | grep '"session"' > $B/phase2-replay.jsonl
+    cat $W/recs.part.??.err >> $W/run.log
     gcloud storage cp $B/phase2-replay.jsonl "$P/phase2-replay.jsonl"
     SYNTH_DIR=$B JS_ONLY=1 node $W/repo/tools/synthetic/run.mjs --games inputs/games.jsonl --results results-js.jsonl --jobs "$JOBS" >> $W/run.log 2>&1 || rc=$?
     gcloud storage cp $B/results-js.jsonl "$P/results-js.jsonl"
