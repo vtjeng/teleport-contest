@@ -1,7 +1,7 @@
 // Child process: second, diagnostic JS replay of one recording.
 // Usage: node js-diag.mjs <recording.json> <diagRoot> <rngIndex|-1>
 // diagRoot is a scoring workspace whose js/rng.js was instrumented by
-// run.mjs (prepareDiagWorkspace) to capture a stack at the rngIndex-th
+// replay-workspaces.mjs (prepareDiagWorkspace) to capture a stack at the rngIndex-th
 // (flat, zero-based) RNG call. Calls runSegment() with onBoundary so that the
 // refusals runSegment() otherwise swallows are recorded, and records a crash's
 // stack. Prints one JSON line.
@@ -13,6 +13,9 @@ import { REPO } from './repo.mjs';
 const [recPath, root, targetText] = process.argv.slice(2);
 const target = Number(targetText);
 const { normalizeSession } = await import(pathToFileURL(path.join(REPO, 'frozen', 'session_loader.mjs')).href);
+// The same launch as js-replay.mjs (scripts/diff-fresh.mjs runJsSession()),
+// so rngIndex counts calls in the same game.
+const { phase2LaunchFields } = await import(pathToFileURL(path.join(REPO, 'scripts', 'diff-fresh.mjs')).href);
 // runSegmentStrict() rethrows a crash, which the catch below records; the
 // judge-facing runSegment() would end the segment and hide it. A workspace
 // from a commit before runSegmentStrict() existed has only runSegment(), which
@@ -62,6 +65,7 @@ for (let k = 0; k < segs.length; k++) {
         g = await runSegment({
             seed: seg.seed, datetime: seg.datetime, nethackrc: seg.nethackrc,
             moves: seg.moves, recorderIsDst: seg.recorderIsDst, storage,
+            ...phase2LaunchFields(seg),
         }, {
             onBoundary: (e) => boundaries.push({
                 segment: k, name: e?.name, message: e?.message,

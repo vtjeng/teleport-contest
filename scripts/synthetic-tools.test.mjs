@@ -23,6 +23,8 @@ import { cutAtMismatch, ddmin, freezeRecording, movesOf, partition, probeConfigP
 import { category, groupKey } from '../tools/synthetic/group-key.mjs';
 import { annotateSegment, applyEdit, characterNeighbours, classKey, menuLetters, countChoices, editRcOption, editSites, monsterChoices, promptLetters, sampleEdits, wishBody, wishChoices } from '../tools/synthetic/neighbourhood.mjs';
 import { decRecording } from '../tools/synthetic/dec-screens.mjs';
+import { LAUNCH_EDITS, createReplayWorkspaces, editedJsmainSource } from '../tools/synthetic/replay-workspaces.mjs';
+import { phase2LaunchFields, runJsSession } from './diff-fresh.mjs';
 import { decodeScreen, renderCell } from '../frozen/screen-decode.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -468,4 +470,45 @@ test('js-replay.mjs reads every DECgraphics symbol in a C screen as the port dra
     // (rc-00006's first mismatch after the fix above was such a frame).
     const framed = decRecording({ segments: [{ steps: [{ screen: '', animation_frames: [{ screen: row }] }] }] });
     assert.equal(charAt(framed.segments[0].steps[0].animation_frames[0].screen, 43), 'π');
+});
+
+test('the replay workspaces launch each segment in its tzOffset zone, as the adapter does', async () => {
+    // The anchors must match the checked-in js/jsmain.js, so a change there
+    // fails here rather than on a cloud VM.
+    const source = readFileSync(join(ROOT, 'js', 'jsmain.js'), 'utf8');
+    assert.match(editedJsmainSource(source), /recorderIsDst,\n {8}tzOffset,\n/u);
+    assert.equal(LAUNCH_EDITS.length, 1);
+    // phase2LaunchFields() passes only an integer tzOffset; a Phase I
+    // segment, which has none, keeps the Phase I launch.
+    assert.deepEqual(phase2LaunchFields({ tzOffset: 240 }), { tzOffset: 240 });
+    assert.deepEqual(phase2LaunchFields({}), {});
+
+    // Batch b1's game vc-00008, segment 0 (cloud run
+    // reduce-proof3-a3cf49d2): seed 624710568, datetime 2023-12-27
+    // 01:05:39, tzOffset 240 (UTC-4), as a human male chaotic Monk in
+    // explore mode. At UTC-4 the clock reads 01:05, so C's ^X says
+    // "It is nighttime." (recorded at step 381). Read as New York winter
+    // time (UTC-5) it is 00:05, and the port said "It is the midnight hour."
+    // The clock line depends only on the datetime, so the two Returns that
+    // dismiss the welcome and explore-mode messages, then ^X, reach it at
+    // turn 1. The options are the game's own, less the display ones.
+    const segment = {
+        seed: 624710568, datetime: '20231227010539', tzOffset: 240,
+        nethackrc: 'OPTIONS=name:Dagny,role:Monk,race:human,gender:male,align:chaotic\nOPTIONS=playmode:explore,!tutorial,!legacy,time\n',
+        moves: '\r\r\u0018', steps: [],
+    };
+    const clockLine = async (root) => {
+        const out = await runJsSession({ version: 5, segments: [segment] }, root);
+        assert.equal(out.error, null);
+        return out.screens.at(-1).split('\n').map((line) => line.trim()).find((line) => /^It is /u.test(line));
+    };
+    const workspaces = await createReplayWorkspaces();
+    try {
+        assert.equal(await clockLine(workspaces.normalRoot), 'It is nighttime.');
+        assert.equal(await clockLine(workspaces.diagRoot), 'It is nighttime.');
+    } finally {
+        workspaces.remove();
+    }
+    // The unedited js/ (the old js-replay.mjs launch) drops tzOffset.
+    assert.equal(await clockLine(ROOT), 'It is the midnight hour.');
 });

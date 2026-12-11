@@ -126,12 +126,11 @@ Run more than a few hundred games on the cloud VMs (see "Cloud runs").
   one in that fixed zone, so a recording does not depend on the season it
   is made in. A generated segment without `tzOffset` is recorded at 240
   (UTC-4, New York's daylight time), and the recording keeps the value. Any
-  fixed value would do for C. 240 was chosen because the current port reads
-  every fixed datetime as New York daylight time (`js/calendar.js`
-  `JUDGE_RECORDER_IS_DST`); by reading its code, not by a measured replay,
-  summer dates should show the same clock in C and in the port, and winter
-  dates an hour apart until the Phase II adapter honors `tzOffset`.
-  `SYNTH_TZ_OFFSET` sets another value.
+  fixed value would do for C. 240 was chosen when the replay read every
+  fixed datetime as New York daylight time (`js/calendar.js`
+  `JUDGE_RECORDER_IS_DST`). The replay now launches each segment in its
+  own `tzOffset` zone (see "Replay and tally"), so any value replays
+  correctly. `SYNTH_TZ_OFFSET` sets another value.
 - **Early end.** The kit's recorder stops quietly when C's game ends before
   it has read every scripted key, and it keeps the planned moves.
   `worker.mjs` cuts each such segment's moves to the keys C read (the steps
@@ -187,9 +186,16 @@ moves; no generator writes either.
   differently from C. `bot-stats.mjs` and `game-stats.mjs` summarize bot
   play and a games file.
 
-The replay uses `runSegmentStrict()`, the Phase I entry point. It ignores
-`tzOffset` and does not go through `phase2-adapter.mjs`; switch
-`js-replay.mjs` to the adapter once the adapter supports these inputs.
+The replay uses `runSegmentStrict()`, the Phase I entry point, and does
+not go through `phase2-adapter.mjs`. The checked-in `runSegmentStrict()`
+drops a segment's `tzOffset`, so the port would read every datetime as New
+York time and a winter game's clock would be an hour off C's.
+`replay-workspaces.mjs` therefore edits each scoring workspace's copy of
+`js/jsmain.js` (never the repository's) to pass `tzOffset` on to
+`NethackGame`, as the adapter does, and `js-replay.mjs` and `js-diag.mjs`
+both pass it through `scripts/diff-fresh.mjs` `phase2LaunchFields()`. If
+`js/jsmain.js` changes so that the edit's anchor no longer matches, the
+workspace setup throws and `scripts/synthetic-tools.test.mjs` fails.
 
 ## Reducing a failing game
 
@@ -311,11 +317,13 @@ is a port failure:
   count names the recorder's HOME under the VM's batch directory. Replayed
   on a VM at that path (run `reduce-proof3-a3cf49d2`), all six are
   `hostOnly`.
-- `vc-00008` differs at segment 0, step 381, where C prints "It is
+- `vc-00008` differed at segment 0, step 381, where C prints "It is
   nighttime." and the port "It is the midnight hour.": `js-replay.mjs`
-  replays through `runSegmentStrict()`, which ignores `tzOffset` (see
-  "Replay and tally"). `phase2-replay.mjs`, which honours it, matches every
-  strict screen and PRNG call.
+  dropped the segment's `tzOffset` of 240 and read the December datetime as
+  New York winter time. `phase2-replay.mjs`, which honours it, matches every
+  strict screen and PRNG call. Since the replay passes `tzOffset` (see
+  "Replay and tally"), `vc-00008` passes with all 1,906 screens and 84,369
+  PRNG calls matched, and it was the only one of the 48 results to change.
 - `ll-00005` differs at segment 1, step 0: C restores a saved game (its
   first PRNG calls are `shuffle()` in `nhlib.lua`, "welcome back") where the
   port starts a new one (`randomize_gem_colors()`, `o_init.c`). The
