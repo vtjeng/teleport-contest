@@ -13557,6 +13557,10 @@
       "screens": 50,
       "rng": 3288
     },
+    "restore.c/interrupted-engraving-context-after-restore.session.json": {
+      "screens": 100,
+      "rng": 2650
+    },
     "restore.c/interrupted-floor-meal-level-return.session.json": {
       "screens": 53,
       "rng": 5153
