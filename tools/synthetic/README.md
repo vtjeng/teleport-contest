@@ -812,6 +812,44 @@ port cannot play the game alone until a port backend for the bots exists.
 Those families are also the expensive ones; the scripted families cost
 0.3 to 0.8 s of C a game, about what the port takes to screen them.
 
+### Pilot, 11 December 2026
+
+8,900 candidates: `session-keys.mjs --count 8000 --seed 2026121101
+--deep-share 0.5` and `script-and-option-state.mjs --count 900 --seed
+2026121102`, ids prefixed `apf-sk-` and `apf-sos-`. They were screened on a
+cloud VM (`apf-screen`) and sampled with rules fixed before any C result:
+`--rules error,open-fn --min-open 1 --max-share 0.01 --epsilon 0.05
+--accept 1 --seed 2026121103`, against open lines of the coverage jobs'
+56,903-line `targets.json` that no `p2cov-1` to `p2cov-4` game ran. On 5,000
+earlier `session-keys` games those rules accepted 48% and kept all 14 games
+with an open line; 14 is too few to tune on. The port threw in 1 of the
+8,900 games and reached no `note_unported()` call, so `error` added
+nothing. The filter accepted 3,525 games and the draw selected 3,800.
+
+Every candidate was then recorded (`apf-pilot`, covreplay), so the census
+gives the true figures the sampled estimate should bracket. `fail` is
+`phase2-replay.mjs`'s verdict; `line` is a pool-open line.
+
+| Label | Positives | Census recall (Clopper-Pearson 95%) | Sampled estimate (exact 95%) |
+| --- | ---: | --- | --- |
+| line | 33 | 0.79 [0.61, 0.91] | 0.57 [0.19, 0.96] |
+| fail | 1,855 | 0.58 [0.56, 0.60] | 0.57 [0.49, 0.64] |
+| any | 1,882 | 0.58 [0.56, 0.60] | 0.57 [0.49, 0.64] |
+
+Fail recall by family: `deep` 0.76, `verbatim` 0.35, `tsplice` 0.32,
+`tmarkov` 0.28; the three `script-and-option-state.mjs` families had no
+positive game. The accepted games held 28 of the 36 distinct first-mismatch
+groups (`agg.mjs` over `run.mjs` replays) and 76 of the 79 distinct open
+lines. 500 redraws of the sampler over the census put the `fail` interval
+around the census recall in 96% of draws and the `line` interval in 99.6%.
+
+Cost: C recording took 1.46 core-hours for all 8,900 games (median 0.44 s),
+and the sampler would have skipped about 0.61 of them. Screening took 2.65
+core-hours (median 0.78 s a game, 56 workers on 60 vCPUs). For these
+families the filter loses 42% of the diverging games and spends more CPU
+than it saves; it pays only where C is much dearer than the port, which
+today means the bot families it cannot screen.
+
 ## Cloud runs
 
 `cloud/launch.sh <job> cov|covreplay|rec <commit> <games.jsonl> [targets.json]
