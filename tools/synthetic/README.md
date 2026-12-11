@@ -348,11 +348,24 @@ For each witness the generator writes the unedited game (family `control`)
 and up to `--count` (50) neighbours, deterministic from `--seed`:
 
 ```
-node $T/generators/failure-neighbourhood.mjs --count 50 --seed 1 --prefix nb- --out inputs/games.jsonl <batch>/reduce
+node $T/strict-first.mjs <recordings>... > witness-rows.jsonl
+node $T/generators/failure-neighbourhood.mjs --count 50 --seed 1 --prefix nb- --results witness-rows.jsonl --out inputs/games.jsonl <recordings>...
 python3 $T/hazards.py inputs/games.jsonl
-node $T/run.mjs --jobs 56
-node $T/neighbourhood-report.mjs --known <batch>/results.jsonl --json report.json
+SYNTH_C_ONLY=1 node $T/run.mjs --jobs 56 --results c-results.jsonl
+node $T/strict-first.mjs recordings/*.session.json > strict-rows.jsonl
+node $T/neighbourhood-report.mjs --results <strict rows with recordMs> --known witness-rows.jsonl --json report.json
 ```
+
+The pilot scored its games with `strict-first.mjs`, which replays a
+recording through `phase2-adapter.mjs` and gives its first mismatch by the
+strict comparison of `scripts/phase2-replay.mjs`, as a row that
+`groupKey()` reads. On 11 December 2026 `js-replay.mjs` reported false
+first mismatches: of the 137 seed games it called failing, 132 match under
+`strict-first.mjs`. Choose witnesses that fail under it, and give a
+recording's `--results` row from it, so that the cut falls at a real
+mismatch. Every game gets a `configfile_path` under `/tmp/nhrc/`, since C
+prints a recorder's temporary HOME in the rc-error count and the options
+help, which the port cannot know.
 
 `neighbourhood.mjs` reads each key as C saw it: the screen before key i is
 the recording's step i, and its top line and cursor say whether C was at a
@@ -387,6 +400,25 @@ groups again with the edited strings and the character words masked. For
 each new group it gives the C caller of a random-number mismatch, or for a
 screen or cursor mismatch the C functions that drew random numbers at that
 step, which hint at the owner but do not name it.
+It also counts classes (`neighbourhood.mjs` `classKey()`): one per first
+differing map cell, or per side left blank, so that the same missing glyph
+or uncleared message counts once wherever it shows.
+
+### Pilot, 11 December 2026
+
+Eight witnesses that fail under `strict-first.mjs` (3 seed games, 5 corpus
+recordings), cut at their first mismatch, gave 352 neighbours (cloud run
+`nbhd-strict-b`, 0.11 C core-hours, $0.04): 117 pass, 213 fail as their
+witness, 2 as another known group, and 20 in 11 new groups (8 with the
+character masked). Every new group is one of two witness defects seen
+through other text: the top line C clears and the port keeps (a welcome
+naming another role, "Unknown command ' '.", a staircase message) and a map
+cell the port leaves blank ('<' where the witness had '%'). So the pilot
+found 0 new classes. Each new group's example equals its re-recording.
+Options (118 neighbours, 10 passing) and the character (45, 11) rarely
+moved a defect; `command-insert` and `action-delete` most often avoided it.
+An earlier round scored by `js-replay.mjs` found 7 new groups, all tool
+artefacts.
 
 ## Bots
 

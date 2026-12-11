@@ -426,6 +426,19 @@ test('a defect class key ignores where on the map a wrong glyph shows', () => {
     const y = text('  You have 50 experience points.');
     assert.equal(classKey(x, groupKey(x)), 'screen text: JS "It is nighttime."');
     assert.equal(classKey(y, groupKey(y)), classKey(x, groupKey(x)));
+    // A row one side left blank is one class whatever the other side shows:
+    // the pilot's welcome line, which names the role, that C had cleared.
+    const blank = (jsRow) => ({ status: 'fail', failKind: 'screen', character: { name: 'Ann' }, first: { kind: 'screen', row: 0, column: 0, cRow: '', jsRow } });
+    const w1 = blank('Hello Ann, welcome to NetHack!  You are a neutral male human Healer.');
+    const w2 = blank('Aloha Ann, welcome to NetHack!  You are a neutral male human Tourist.');
+    assert.equal(classKey(w1, groupKey(w1)), 'screen top line: C blank');
+    assert.equal(classKey(w2, groupKey(w2)), classKey(w1, groupKey(w1)));
+    // A map cell the port left blank, an object in one game and a staircase
+    // in another (the pilot's sd-00059 and a neighbour), whether or not the
+    // rest of the row is blank too.
+    const cell = (ch, jsRow) => ({ status: 'fail', failKind: 'screen', character: { name: 'Ann' }, first: { kind: 'screen', row: 9, column: 48, cRow: `##${' '.repeat(46)}${ch}`, jsRow } });
+    assert.equal(classKey(cell('%', '##'), groupKey(cell('%', '##'))), 'cell: JS blank');
+    assert.equal(classKey(cell('<', ''), groupKey(cell('<', ''))), 'cell: JS blank');
     // A passing row has no class.
     assert.equal(classKey({ status: 'pass' }, null), null);
 });

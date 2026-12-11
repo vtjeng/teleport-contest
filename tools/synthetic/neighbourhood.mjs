@@ -266,19 +266,29 @@ export function countChoices(n) {
 // row's key holds the row's text, so the same wrong glyph on another row or
 // column gets a new key; the class key is the first cell that differs
 // ('cell: C x vs JS y'). For a text row it is what the port printed, with
-// digits masked, since the C text there varies with the game. The recorder's
-// HOME, whose path depends on the batch directory, is masked. Other rows keep
-// their group key (key, group-key.mjs groupKey(r); null for a passing row).
+// digits masked, since the C text there varies with the game. When one side
+// is blank where the other shows something, the class says only that: the
+// text shown varies with the game (a welcome naming another role, another
+// object under the hero) while the defect, a row or cell one side failed to
+// draw or to clear, stays. The recorder's HOME, whose path depends on the
+// batch directory, is masked. Other rows keep their group key (key,
+// group-key.mjs groupKey(r); null for a passing row).
 const wordy = (t) => /[A-Za-z]{4,}/u.test(t);
 const maskText = (t) => String(t ?? '').replace(/\S*nh-rec-\S*/gu, '<home>').replace(/\d+/gu, '#').replace(/\s+/gu, ' ').trim().slice(0, 72);
 export function classKey(r, key) {
     const f = r?.first;
     if (key == null || !f || typeof f.cRow !== 'string' || typeof f.jsRow !== 'string') return key == null ? null : maskText(key);
-    if (wordy(f.cRow) || wordy(f.jsRow)) return `${f.kind} text: JS "${maskText(f.jsRow)}"`;
+    const where = f.row === 0 ? 'top line' : 'row';
     const c = [...f.cRow]; const j = [...f.jsRow];
     let i = 0;
-    while (i < Math.max(c.length, j.length) && c[i] === j[i]) i++;
-    return `cell: C '${c[i] ?? ' '}' vs JS '${j[i] ?? ' '}'`;
+    while (i < Math.max(c.length, j.length) && (c[i] ?? ' ') === (j[i] ?? ' ')) i++;
+    const cc = c[i] ?? ' '; const jc = j[i] ?? ' ';
+    if (f.row === 0 || wordy(f.cRow) || wordy(f.jsRow)) {
+        if (!f.cRow.trim() || !f.jsRow.trim()) return `${f.kind} ${where}: ${f.cRow.trim() ? 'JS' : 'C'} blank`;
+        return `${f.kind} text: JS "${maskText(f.jsRow)}"`;
+    }
+    if (cc === ' ' || jc === ' ') return `cell: ${cc === ' ' ? 'C' : 'JS'} blank`;
+    return `cell: C '${cc}' vs JS '${jc}'`;
 }
 
 // ------------------------------------------------------------ edits
