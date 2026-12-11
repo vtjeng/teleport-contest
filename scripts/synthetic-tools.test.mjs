@@ -21,6 +21,7 @@ import { corpusGame } from '../tools/synthetic/corpus-games.mjs';
 import { gainsFromLcov } from '../tools/coverage-map/game-gains.mjs';
 import { cutAtMismatch, ddmin, freezeRecording, movesOf, partition, probeConfigPath, recipeFor, roundCandidates, unitsOf } from '../tools/synthetic/ddmin.mjs';
 import { category, groupKey } from '../tools/synthetic/group-key.mjs';
+import { annotateSegment, applyEdit, characterNeighbours, countChoices, editRcOption, editSites, monsterChoices, promptLetters, sampleEdits, wishBody, wishChoices } from '../tools/synthetic/neighbourhood.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const TOOLS = join(ROOT, 'tools', 'synthetic');
@@ -276,4 +277,115 @@ test('the reducer\'s predicate key masks the hero\'s name and the digits of a sc
         first: { row: 3, column: 0, cellKind: 'char', cRow: `2 errors in /w/tmp/${dir}/home/.nethackrc.`, jsRow: '' } });
     assert.equal(groupKey(rcError('nh-rec-jWvoES')), 'text row: C "# errors in /w/tmp/nh-rec-*/home/.nethackrc."');
     assert.equal(groupKey(rcError('nh-rec-VW4pEQ')), groupKey(rcError('nh-rec-jWvoES')));
+});
+
+// A recorded segment for the failure-neighbourhood operators: each step's
+// screen is the top line plus a map row, and the cursor sits on the top line
+// (row 0) while C waits for an answer there, on the map (row 5) otherwise.
+// Step i is the screen before key i.
+function neighbourhoodSegment() {
+    const moves = '\x17dagger\rzbh20s#pray\ry';
+    const at = (top, row = 0) => ({ screen: `${top}\n\n\n\n\n     @`, cursor: [top.length, row, 1] });
+    const map = at('', 5);
+    const steps = [
+        map, // \x17: the wish command, at the map
+        ...['', 'd', 'da', 'dag', 'dagg', 'dagge', 'dagger'].map((t) => at(`For what do you wish? ${t}`.trimEnd())), // dagger\r
+        map, // z
+        at('What do you want to zap? [a-cf or ?*]'), // b
+        at('In what direction?'), // h
+        map, map, map, // 2 0 s
+        map, at('#'), at('# p'), at('# pr'), at('# pra'), at('# pray'), // #pray\r
+        at('Are you sure you want to pray? [yn] (n)'), // y
+        map, // the screen after the last key
+    ];
+    return { seed: 9, datetime: '20260615120000', nethackrc: 'OPTIONS=name:Ann,role:Valkyrie,race:human,gender:female,align:lawful\nOPTIONS=!autopickup,time\n', moves, steps };
+}
+// A small wish-names.json: two weapons and a food.
+const NB_VOCAB = { objects: [{ name: 'dagger', cls: 'weapon' }, { name: 'knife', cls: 'weapon' }, { name: 'apple', cls: 'food' }], monsters: ['jackal', 'fox', 'coyote', 'werejackal', 'little dog'] };
+
+test('a recorded segment is read as the commands and answers C asked for', () => {
+    const units = annotateSegment(neighbourhoodSegment());
+    assert.deepEqual(units.map((u) => [u.kind, u.text]), [
+        ['command', '\x17'], ['wish', 'dagger\r'], ['command', 'z'], ['item', 'b'], ['dir', 'h'],
+        ['command', '20s'], ['command', '#pray\r'], ['yn', 'y'],
+    ]);
+    // The zap prompt's "[a-cf or ?*]" offers a, b, c and f.
+    assert.deepEqual(units[3].choices, ['a', 'b', 'c', 'f']);
+    // "20s" is a count of 20 for the search command.
+    assert.deepEqual([units[5].count, units[5].after], [20, 's']);
+    assert.equal(units[6].ext, 'pray');
+    // "[yn] (n)" offers y and n.
+    assert.deepEqual(units[7].choices, ['y', 'n']);
+    // A key C did not read (no step before it) is left out.
+    const seg = neighbourhoodSegment();
+    seg.steps = seg.steps.slice(0, 3); // C read 2 keys: \x17 and d
+    assert.deepEqual(annotateSegment(seg).map((u) => u.text), ['\x17', 'd']);
+});
+
+test('the value helpers of the neighbourhood operators', () => {
+    // A range, a single letter and gold, as invent.c getobj() prints them.
+    assert.deepEqual(promptLetters('a-cf$ or'), ['a', 'b', 'c', 'f', '$']);
+    // readobjnam() strips a count, a blessing and an enchantment.
+    assert.equal(wishBody('2 blessed +3 long sword'), 'long sword');
+    // Other weapons than the dagger, then the dagger blessed, cursed, ...
+    const w = wishChoices('dagger', NB_VOCAB.objects);
+    assert.deepEqual(w.same, ['knife']);
+    assert.equal(w.variants[0], 'blessed dagger');
+    // The names one place either side of 'coyote' with near = 1.
+    assert.deepEqual(monsterChoices('coyote', NB_VOCAB.monsters, 1).close, ['fox', 'werejackal']);
+    // 20 becomes 1, 19, 21, 40 or 30; a count of 1 never stays 1 or goes to 0.
+    assert.deepEqual(countChoices(20), [1, 19, 21, 40, 30]);
+    assert.deepEqual(countChoices(1), [2, 11]);
+    // A lawful human female Valkyrie has 8 valid characters one field away:
+    // 6 other lawful human roles (Archeologist, Caveman, Knight, Monk,
+    // Priest, Samurai), a dwarf, and a neutral Valkyrie; a male Valkyrie and
+    // a chaotic one are invalid (role.c).
+    const c = characterNeighbours({ role: 'Valkyrie', race: 'human', gender: 'female', align: 'lawful' });
+    assert.equal(c.length, 8);
+    assert.ok(c.some((x) => x.role === 'Valkyrie' && x.race === 'dwarf'));
+    assert.ok(c.some((x) => x.role === 'Valkyrie' && x.align === 'neutral'));
+    // A toggle edits the token in place; an addition gets its own line.
+    assert.equal(editRcOption('OPTIONS=a,!autopickup,b\n', '!autopickup', 'autopickup'), 'OPTIONS=a,autopickup,b\n');
+    assert.equal(editRcOption('OPTIONS=a\n', null, 'time'), 'OPTIONS=a\nOPTIONS=time\n');
+});
+
+test('each neighbourhood edit changes one unit, option or character field', () => {
+    const seg = neighbourhoodSegment();
+    const recording = { segments: [seg] };
+    const recipe = { version: 5, segments: freezeRecording(recording) };
+    const witness = { recipe, recording };
+    const sites = editSites(witness, NB_VOCAB);
+    // The dagger can become the knife (same class) and keeps its Return.
+    assert.deepEqual(sites['wish-object'][0].choices, ['knife\r']);
+    assert.deepEqual(sites['item-letter'][0].choices, ['a', 'c', 'f']);
+    assert.equal(sites.direction[0].choices.length, 10); // DIRECTIONS less h
+    assert.deepEqual(sites['yes-no'][0].choices, ['n']);
+    // One insertion site before each of the 4 actions and one at the end;
+    // one deletion per action.
+    assert.equal(sites['command-insert'].length, 5);
+    assert.deepEqual(sites['action-delete'].map((s) => s.from), ['\x17dagger\r', 'zbh', '20s', '#pray\ry']);
+    // The rc has !autopickup and time to toggle, and the Valkyrie 8 neighbours.
+    assert.deepEqual(sites.option[0].choices.slice(0, 2), [{ from: '!autopickup', to: 'autopickup' }, { from: 'time', to: '!time' }]);
+    assert.equal(sites.character[0].choices.length, 8);
+    const edit = (op, to) => applyEdit(recipe, { op, ...sites[op][0], to }).segments[0];
+    assert.equal(edit('wish-object', 'knife\r').moves, '\x17knife\rzbh20s#pray\ry');
+    assert.equal(edit('count', '40s').moves, '\x17dagger\rzbh40s#pray\ry');
+    assert.equal(edit('command-insert', 's').moves, 's\x17dagger\rzbh20s#pray\ry');
+    assert.equal(applyEdit(recipe, { op: 'action-delete', ...sites['action-delete'][1], to: '' }).segments[0].moves, '\x17dagger\r20s#pray\ry');
+    assert.match(edit('character', { role: 'Valkyrie', race: 'dwarf', gender: 'female', align: 'lawful' }).nethackrc, /role:Valkyrie,race:dwarf,gender:female,align:lawful/u);
+    // The seed and date never change.
+    assert.equal(edit('direction', 'k').seed, 9);
+    assert.equal(edit('direction', 'k').datetime, '20260615120000');
+    // Sampling: deterministic for a seed, distinct recipes, none equal to the
+    // witness, and every operator with a site drawn before any twice.
+    const a = sampleEdits(witness, sites, 12, makeRng(5));
+    const b = sampleEdits(witness, sites, 12, makeRng(5));
+    assert.deepEqual(a, b);
+    const keys = a.map((e) => JSON.stringify(e.recipe));
+    assert.equal(new Set(keys).size, 12);
+    assert.ok(!keys.includes(JSON.stringify(recipe)));
+    const ops = Object.keys(sites);
+    assert.deepEqual(new Set(a.slice(0, ops.length).map((e) => e.edit.op)), new Set(ops));
+    // An operator of weight 0 is never drawn.
+    assert.ok(sampleEdits(witness, sites, 20, makeRng(6), { 'command-insert': 0 }).every((e) => e.edit.op !== 'command-insert'));
 });
