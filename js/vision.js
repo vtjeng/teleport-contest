@@ -981,7 +981,9 @@ function* recalc_steps(control, env) {
     // C ref: vision.c vision_recalc(), Blind branch. Keep COULD_SEE so
     // monster line-of-sight remains available, but grant the hero no
     // IN_SIGHT cells and remove anything which was visible previously.
-    if (control !== 2 && Blind(u)) {
+    // vision.c:545 tests u.uswallow first, so an engulfed blind hero takes
+    // the swallow arm and still reaches do_light_sources() below.
+    if (control !== 2 && !u.uswallow && Blind(u)) {
         const oldArray = state.viz_array;
         state.viz_array = next;
         state.active_buf = spare;
