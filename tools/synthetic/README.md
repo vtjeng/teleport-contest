@@ -619,8 +619,11 @@ shared seed round of 12 games), fresh games found more of everything in
 every trial: new difference clusters 4.4 against 1.0 per trial, new
 cells 103 against 22, new rare keys 6 against 0.4. About 85% of the
 archive's C keys replayed prefixes. Its one cluster that fresh games did
-not find, `lights[].flags`, came from a child engulfed and blind; the
-port fix is `scripts/vision-swallowed-blind-lights.test.mjs`.
+not find, `lights[].flags` (3 of 5 trials, each from an `engulfed` cell),
+came from a hero engulfed and blind, and is in state only: Livesnap's
+light records carry no such flag (`scripts/vision-swallowed-blind-lights.test.mjs`).
+A seed-round game found an export difference, a named marker's braille
+message (`scripts/write-blind-spellbook.test.mjs`).
 
 ## Cloud runs
 
