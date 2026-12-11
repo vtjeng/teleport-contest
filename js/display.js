@@ -4779,8 +4779,15 @@ export async function doredraw() {
 // each cell from its glyphinfo; flush_screen() clears every gnew bit, which is
 // the state C's own flush_screen() call at 1807 leaves.
 export async function redraw_map(cursorOnHero = false) {
+    if (!redraw_map_cells()) return;
+    await flush_screen(cursorOnHero ? 1 : 0);
+}
+
+// redraw_map() up to its flush_screen(), for a synchronous caller, which
+// leaves the printing to its next flush. False where C returns early.
+export function redraw_map_cells() {
     if (!game.u?.ux || suppress_map_output()
-        || !on_level(game.u.uz0, game.u.uz)) return;
+        || !on_level(game.u.uz0, game.u.uz)) return false;
     if (game.level?.at) {
         for (let y = 0; y < ROWNO; ++y) {
             for (let x = 1; x < COLNO; ++x) {
@@ -4790,7 +4797,7 @@ export async function redraw_map(cursorOnHero = false) {
             }
         }
     }
-    await flush_screen(cursorOnHero ? 1 : 0);
+    return true;
 }
 
 // C ref: display.c docrt()/docrt_flags() (1703-1775). Swallowed and underwater
@@ -7886,6 +7893,29 @@ export function tty_map_cell_at(x, y, state = game) {
 
 export function nomux_cell_at(x, y, state = game) {
     return state.nomux_map[y]?.[x];
+}
+
+// The terminal and recorder patch 006's nomux_buf hold the physical screen,
+// but tty_map_cells and nomux_map hold it by map location, which tty_curs()
+// puts at screen column x - 1 - clipx and row y + 1 - clipy. When wintty.c
+// moves the clip window from (oldx, oldy) to (newx, newy), each screen cell
+// keeps what it held, so map location (x, y) now shows the cells of
+// (x + oldx - newx, y + oldy - newy). redraw_map() then reprints every
+// location, but a UTF-8 glyph's g_pututf8() reaches neither the recorder's
+// capture nor the cell's g_putch() form, so that cell keeps the old screen's
+// character. A location whose source is off the grid starts blank.
+export function move_tty_clip(oldx, oldy, newx, newy, state = game) {
+    const dx = oldx - newx;
+    const dy = oldy - newy;
+    if (!dx && !dy) return;
+    const moved = (grid, blank) => grid.map((row, y) => row.map((_, x) =>
+        grid[y + dy]?.[x + dx] ?? blank()));
+    state.nomux_map = moved(state.nomux_map,
+        () => ({ ch: null, color: NO_COLOR, decgfx: false, attr: 0 }));
+    state.tty_map_cells = moved(state.tty_map_cells, () => ({
+        ch: null, color: NO_COLOR, decgfx: false, attr: 0,
+        browser_ch: null, browser_color: null, browser_attr: null,
+    }));
 }
 
 // goto_level(), getlev(), mklev() and dorecover() replace the level; the
