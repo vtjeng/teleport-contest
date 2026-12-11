@@ -6734,9 +6734,10 @@ export function parseNethackrc(rc, random = rn2) {
 // cfgfiles.c rcfile_only_this_option()'s read (see js/cfgfiles.js): every
 // statement but OPTIONS and every option but mention_decor disregarded, and
 // errors on unmatched names and statements ignored (cfgfiles.c:1431, 1454;
-// options.c:673-674). That read prints its reports as they come, so it
-// also yields the result before each CHOOSE draws (parse_conf_file()), to
-// let the caller print the reports so far first.
+// options.c:673-674). C prints each report as it comes, and the startup
+// read's raw syntax errors wait for a key at once, so both reads yield the
+// result before each CHOOSE draws (parse_conf_file()), to let the caller
+// print the reports so far, and take any key they wait for, first.
 export function* parseNethackrcSteps(rc, random = rn2, reread = false) {
     const result = defaultResult();
     result.reread = reread;
