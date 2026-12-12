@@ -1823,9 +1823,11 @@ export function reset_xystart_size(frame, state) {
     state.ysize = frame.ysize;
 }
 
-// The sp_coder fields sp_level_coder_init() sets.
-function new_coder() {
-    return {
+// C ref: sp_lev.c sp_level_coder_init(). Allocates and initializes the
+// sp_coder structure, resets file-scope level-generation state, and sets
+// default level flags. Returns the coder.
+function sp_level_coder_init(state, frame) {
+    const coder = {
         premapped: false,
         solidify: false,
         check_inaccessibles: false,
@@ -1837,24 +1839,6 @@ function new_coder() {
         tmproomlist: new Array(MAX_NESTED_ROOMS + 1).fill(null),
         failed_room: new Array(MAX_NESTED_ROOMS + 1).fill(false),
     };
-}
-
-// A Livesnap import of a coder a #wizloadlua program left (js/livesnap.js
-// desCoder()): its fields and frame as recorded, without the resets of the
-// level sp_level_coder_init() makes, which the program's load made already.
-export function restore_des_coder(state, saved) {
-    state.gc.coder = Object.assign(new_coder(), saved.coder);
-    const frame = sp_lev_frame(state);
-    Object.assign(frame, saved.frame);
-    Object.assign(state, { xstart: frame.xstart, ystart: frame.ystart, xsize: frame.xsize, ysize: frame.ysize });
-    for (const [x, y] of saved.map) frame.splevMap[x][y] = 1;
-}
-
-// C ref: sp_lev.c sp_level_coder_init(). Allocates and initializes the
-// sp_coder structure, resets file-scope level-generation state, and sets
-// default level flags. Returns the coder.
-function sp_level_coder_init(state, frame) {
-    const coder = new_coder();
 
     // C: splev_init_present = FALSE; icedpools = FALSE. Both are sp_lev.c
     // file-scope flags for one special-level load, so the frame holds them:

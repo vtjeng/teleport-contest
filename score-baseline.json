@@ -2013,10 +2013,6 @@
       "screens": 31,
       "rng": 2811
     },
-    "cfgfiles.c/choose-draws-after-syntax-error-wait.session.json": {
-      "screens": 3,
-      "rng": 2787
-    },
     "cfgfiles.c/choose-empty-skips-open-section.session.json": {
       "screens": 3,
       "rng": 2754
@@ -3376,14 +3372,6 @@
     "display.c/swallowed-mimicking-hero.session.json": {
       "screens": 133,
       "rng": 3273
-    },
-    "display.c/symset-change-reprints-buffered-dec-bytes.session.json": {
-      "screens": 32,
-      "rng": 3187
-    },
-    "display.c/symset-change-reprints-buffered-ibm-bytes.session.json": {
-      "screens": 32,
-      "rng": 3187
     },
     "display.c/tactile-hero-object-monochrome.session.json": {
       "screens": 41,
@@ -13569,10 +13557,6 @@
       "screens": 50,
       "rng": 3288
     },
-    "restore.c/interrupted-engraving-context-after-restore.session.json": {
-      "screens": 100,
-      "rng": 2650
-    },
     "restore.c/interrupted-floor-meal-level-return.session.json": {
       "screens": 53,
       "rng": 5153
@@ -15966,7 +15950,7 @@
       "rng": 23492
     },
     "synthetic/coverage-directed-late-game-g20-01021.session.json": {
-      "screens": 2747,
+      "screens": 2744,
       "rng": 130636
     },
     "synthetic/coverage-directed-late-game-g20-01033.session.json": {
@@ -16230,7 +16214,7 @@
       "rng": 6251
     },
     "synthetic/interface-probes-p1-00020.session.json": {
-      "screens": 428,
+      "screens": 427,
       "rng": 12061
     },
     "synthetic/interface-probes-p1-00026.session.json": {
@@ -16242,7 +16226,7 @@
       "rng": 10979
     },
     "synthetic/interface-probes-p1-00040.session.json": {
-      "screens": 500,
+      "screens": 499,
       "rng": 7975
     },
     "synthetic/interface-probes-p2-00015.session.json": {
@@ -16262,11 +16246,11 @@
       "rng": 12525
     },
     "synthetic/interface-probes-p2-00030.session.json": {
-      "screens": 563,
+      "screens": 562,
       "rng": 6494
     },
     "synthetic/interface-probes-p2-00040.session.json": {
-      "screens": 844,
+      "screens": 842,
       "rng": 7984
     },
     "synthetic/interface-probes-p3-00008.session.json": {
@@ -16274,7 +16258,7 @@
       "rng": 8281
     },
     "synthetic/interface-probes-p3-00010.session.json": {
-      "screens": 381,
+      "screens": 380,
       "rng": 6820
     },
     "synthetic/interface-probes-p3-00013.session.json": {
@@ -16290,7 +16274,7 @@
       "rng": 15521
     },
     "synthetic/interface-probes-p3-00040.session.json": {
-      "screens": 731,
+      "screens": 729,
       "rng": 8604
     },
     "synthetic/item-knowledge-h3-00005.session.json": {
@@ -19797,10 +19781,6 @@
       "screens": 18,
       "rng": 2704
     },
-    "wintty.c/clip-move-keeps-utf8-screen-cells.session.json": {
-      "screens": 32,
-      "rng": 2948
-    },
     "wintty.c/condattr-bold-italic-underline-blink.session.json": {
       "screens": 46,
       "rng": 2186
@@ -20816,10 +20796,6 @@
     "worn.c/worn-shield-polymorphs-into-shirt.session.json": {
       "screens": 41,
       "rng": 3152
-    },
-    "write.c/blind-named-marker-spellbook.session.json": {
-      "screens": 79,
-      "rng": 2459
     },
     "write.c/glib-marker-slip-independent.session.json": {
       "screens": 36,

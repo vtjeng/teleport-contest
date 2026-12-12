@@ -80,7 +80,6 @@ import { y_n } from './cmd.js';
 import { dmonsfree, makemon, mongets } from './makemon_create.js';
 import {
     give_u_to_m_resistances,
-    hides_under,
     is_unicorn,
     is_undead,
     likes_gold, likes_gems, likes_objs, likes_magic, monsndx,
@@ -88,7 +87,7 @@ import {
 } from './mondata.js';
 import { m_at } from './monst.js';
 import {
-    hideunder, is_Vlad, iter_mons_async, m_carrying, mongone_async, restore_cham,
+    is_Vlad, iter_mons_async, m_carrying, mongone_async, restore_cham,
 } from './mon.js';
 import { enexto, rloc_to_async } from './teleport.js';
 import { restpriest } from './priest.js';
@@ -1178,10 +1177,6 @@ export async function ghostly_getlev_monsters(state) {
     for (let mtmp = state.level?.monlist; mtmp; mtmp = mtmp.nmon) {
         // getlev()'s placement loop: a bones monster banks no movement.
         mtmp.movement = 0;
-        // restore.c:1271-1272: a hider that was hiding stays hidden only
-        // under an object still there. C discards the result.
-        if (mtmp !== state.u.usteed && hides_under(mtmp.data) && mtmp.mundetected)
-            await hideunder(mtmp, { state });
         if (!mtmp.isshk) {
             mtmp.mpeaceful = (is_unicorn(mtmp.data)
                 && Math.sign(state.u.ualign.type)

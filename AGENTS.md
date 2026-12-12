@@ -46,12 +46,6 @@ This file calls such a publish a judge test.
   tests for the end of the month.
 - Put several judge tests in one cycle when the score can still tell
   their effects apart, for example because each affects a different part.
-- Decide each judge test by its points. When a part falls, revert the
-  change. When it rises, keep it. When it stays flat, keep a change that
-  makes the port match the C source, with a test that fails without it,
-  even though it adds bytes. Revert a flat change that only chooses
-  between readings the specifications and the C source leave open, if it
-  adds bytes.
 - Keep the work log's "Judge cycle plan" up to date, and say for each
   step whether it depends on an earlier cycle's result.
 

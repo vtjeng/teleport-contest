@@ -11,13 +11,21 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { RECORDER_CONFIGFILE, RECORDER_HOME } from '../js/cfgfiles.js';
-import {
+import { recorderHost } from '../js/recorder_host.js';
+
+// The resolveHostRootPath tests pin the judge's case-folding volume, so this
+// file selects the macOS file-name arm itself rather than rely on
+// js/recorder_host.js's default. js/files.js folds its tables of host names
+// when it loads, so the field is set before any module that imports it is
+// evaluated: the rest are imported dynamically below.
+recorderHost.filenames = 'macos';
+const { RECORDER_CONFIGFILE, RECORDER_HOME } = await import('../js/cfgfiles.js');
+const {
     read_wizkit, resolveHostRootPath, resolveRecorderHomePath,
-} from '../js/files.js';
-import { GameDisplay } from '../js/game_display.js';
-import { game } from '../js/gstate.js';
-import { parseNethackrc } from '../js/options.js';
+} = await import('../js/files.js');
+const { GameDisplay } = await import('../js/game_display.js');
+const { game } = await import('../js/gstate.js');
+const { parseNethackrc } = await import('../js/options.js');
 
 test('WIZKIT keeps the last statement, munged, in at most 127 bytes', () => {
     // parse_config_line() runs mungspaces() over the line and skips one space
@@ -161,9 +169,10 @@ test('resolveHostRootPath stops an absolute name at the root directory', () => {
     // "", "." and ".." all stay in the root directory.
     assert.deepEqual(resolveHostRootPath('/'), { kind: 'directory' });
     assert.deepEqual(resolveHostRootPath('/./..//'), { kind: 'directory' });
-    // "usr" and "proc" are root entries of Linux; the port cannot see
-    // inside them.
-    for (const name of ['/usr/kit', '/../proc/1'])
+    // "usr", "Users" and "proc" are root entries of both hosts, macOS and
+    // Linux; the port cannot see inside them. The judge's volume folds case,
+    // so "USERS" is the same entry.
+    for (const name of ['/usr/kit', '/Users', '/USERS/kit', '/../proc/1'])
         assert.deepEqual(resolveHostRootPath(name), { kind: 'outside' }, name);
 });
 
@@ -185,7 +194,7 @@ test('resolveHostRootPath knows /dev/null and what /etc and /tmp lack', () => {
     // /etc/sudoers is mode 0440, owned by root: EACCES (13).
     assert.deepEqual(resolveHostRootPath('/etc/sudoers'), { kind: 'absent', errno: 13 });
     // The directories themselves open for reading.
-    for (const name of ['/etc', '/tmp/', '/dev/.'])
+    for (const name of ['/etc', '/tmp/', '/dev/.', '/ETC'])
         assert.deepEqual(resolveHostRootPath(name), { kind: 'directory' }, name);
     // Still out of sight: a file /etc holds on one of the hosts, another
     // device, a name past ".." (macOS resolves /tmp/.. to /private), and

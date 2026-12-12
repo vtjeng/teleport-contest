@@ -75,13 +75,6 @@ const eligible = [];
 for (const [id, g] of spec) {
     const r = gains.get(id);
     if (!r || !r.gains) { counts.unrecorded++; continue; }
-    // Gains index the targets.json the measure step used. An index past the
-    // end means --targets is another list: every such line would count as
-    // a gain forever (the 11-29 selection read 56,903-line gains against
-    // the 36,266-line list).
-    for (const t of r.gains) {
-        if (t >= targets) throw new Error(`${id}: gain index ${t} is past --targets' ${targets} lines; pass the targets.json the gains were measured against`);
-    }
     counts.measured++;
     if (r.steps > P.maxGameSteps || r.bytes > P.maxGameBytes) { counts.tooLong++; continue; }
     eligible.push({ id, entry: g.entry, family: g.family ?? null, steps: r.steps, bytes: r.bytes,

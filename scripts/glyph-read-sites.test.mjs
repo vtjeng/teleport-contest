@@ -130,7 +130,7 @@ const SITES = [
             'display.c map_object', 'display.c map_trap',
             'display.c map_background']],
     ['display.js', 'see_traps', 'drawn', 1, ['display.c see_traps']],
-    ['display.js', 'redraw_map_cells', 'drawn', 1, ['display.c redraw_map']],
+    ['display.js', 'redraw_map', 'drawn', 1, ['display.c redraw_map']],
     ['display.js', 'docrt', 'remembered', 1, ['display.c docrt_flags']],
     ['display.js', 'reglyph_darkroom', 'remembered', 6,
         ['display.c reglyph_darkroom']],

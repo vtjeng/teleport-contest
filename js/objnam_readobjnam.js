@@ -556,10 +556,9 @@ function wishRandom(env) {
 
 // What C's origbp reads: the text bp has passed over, followed by what is left
 // of it.  A truncation the chain writes into the buffer lands inside bp, so
-// this shows the same string C would.  Once bp points at globbuf
-// (objnam.c:4406), the buffer keeps what it held then (d.globSwapBuffer).
+// this shows the same string C would.
 function origbp(d) {
-    return d.globSwapBuffer ?? d.consumed + d.bp;
+    return d.consumed + d.bp;
 }
 
 // C ref: objnam.c set_wallprop_from_str() (3539-3550). The strstr() checks
@@ -1043,9 +1042,6 @@ export function readobjnam_init(bp, state) {
         nameIsArtiName: false,
         ftype: state?.context?.current_fruit ?? 0,
         globbuf: '',
-        // origbp(d) once bp points at globbuf; null while it points into the
-        // caller's line.
-        globSwapBuffer: null,
         fruitbuf: '',
     };
 }
@@ -1562,7 +1558,6 @@ export function readobjnam_postparse1(d, env) {
         /* name_to_mon() accepts variants such as "grey ooze"; use the
            canonical monster spelling for the object lookup */
         d.globbuf = `glob of ${state.mons[d.mntmp].pmnames[NEUTRAL]}`;
-        d.globSwapBuffer = origbp(d);
         d.bp = d.globbuf;
         d.mntmp = NON_PM; /* not useful for "glob of <foo>" lookup */
         d.oclass = FOOD_CLASS;
@@ -2105,15 +2100,12 @@ export function readobjnam_postparse3(d, env) {
 
 // C ref: objnam.c readobjnam() (4909-5400).  `no_wish` is the caller's
 // sentinel object, answered for "nothing", "nil" and "none"; C compares its
-// address, so identity is what matters here too.  C edits the caller's line
-// in place; a caller that reads it afterwards, as files.c
-// proc_wizkit_line() does, passes env.buffer and calls its text().
+// address, so identity is what matters here too.
 export function readobjnam(bp, no_wish, env = {}) {
     const normalized = wishEnv(env);
     const { state } = normalized;
     const random = wishRandom(normalized);
     const d = readobjnam_init(bp, state);
-    if (env.buffer) env.buffer.text = () => origbp(d);
 
     let label = 'any';
     if (bp != null) {

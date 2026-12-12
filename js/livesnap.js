@@ -89,13 +89,10 @@ import {
 import { dungeon_at } from './dungeon_table.js';
 import { menuOverlay } from './tty_menu.js';
 import { updateToplLines } from './topl.js';
-import { _currentStatusGoldSymbol, classify_terrain, status_hilite_linestr_done, status_hilite_linestr_gather } from './display.js';
+import { status_hilite_linestr_done, status_hilite_linestr_gather } from './display.js';
 import { isaac64_init } from './isaac64.js';
 import { messageWindow } from './tty_message.js';
-import { tty_status_rows } from './wintty.js';
 import { game } from './gstate.js';
-import { transparencyRowsUnlikeReset } from './vision.js';
-import { isok } from './cmd_isok.js';
 import { enabled_extension_records, extension_save_identity } from './extensions.js';
 import { init_oracles } from './rumors.js';
 import { RANDOM_TEXT_FILES } from './random_text_data.js';
@@ -104,14 +101,13 @@ import { clr2colorname, match_str2clr } from './coloratt.js';
 import { changed_key_binds, key2txt } from './cmd.js';
 import { AUTOCOMP_ADJ, AUTOCOMPLETE, extcmdlist } from './extcmdlist_data.js';
 import {
-    ALTAR, BL_HD, BL_TIME, DBWALL, DOOR, DRAWBRIDGE_DOWN, DRAWBRIDGE_UP, FOUNTAIN, G_EXTINCT, G_GENOD,
-    GRAVE, I_SPECIAL, ICE, IRONBARS, LADDER, LS_OBJECT, MAX_TYPE, MGIVENNAME, MV_KNOWS_EGG,
+    ALTAR, DBWALL, DOOR, DRAWBRIDGE_DOWN, DRAWBRIDGE_UP, FOUNTAIN, G_EXTINCT, G_GENOD,
+    GRAVE, I_SPECIAL, ICE, IRONBARS, LADDER, LS_OBJECT, MGIVENNAME, MV_KNOWS_EGG,
     NHCORE_ENTER_TUTORIAL, NON_PM, OBJ_BURIED, OBJ_CONTAINED, OBJ_DELETED, OBJ_FLOOR, OBJ_INVENT, OBJ_MIGRATING,
     OBJ_MINVENT, OBJ_ONBILL, ORACLEFILE, ROOMOFFSET, SDOOR, SHOPBASE, SINK, STONE,
     THRONE, TIMER_LEVEL, TOPLINE_EMPTY, TOPLINE_NEED_MORE, TREE, VISITED,
 } from './const.js';
 import { SADDLE, SPBOOK_CLASS, WAND_CLASS } from './objects.js';
-import { PM_ERINYS } from './monsters.js';
 import { WORN_SLOTS } from './worn.js';
 import {
     S_altar, S_arrow_trap, S_digbeam, S_expl_tl, S_grave, S_ndoor, S_sw_tl, S_vbeam,
@@ -902,14 +898,6 @@ export const TRANSFER_LANDING = 'ai.mazesofmenace.phase2.transfer-landing';
 // circular history: cw.data[] with cw.maxrow the next write slot, cw.maxcol
 // the ^P recall cursor, and cw.moves[] the move each line started on.
 // gt.toplines (state._ttyToplines) is the pending line.
-// gt.toplines as C holds it: with the newline update_topl() puts where it
-// wraps a long line, unless the line was written there directly.
-function toplinesAsC(s) {
-    const text = s._ttyToplines ?? '';
-    if (!text || text === s._ttyUnsplitToplines) return text;
-    return updateToplLines(text, s.nhDisplay?.cols ?? 80).join('\n');
-}
-
 function HistoryState(w) {
     const s = w.state;
     const cw = messageWindow(s);
@@ -924,7 +912,7 @@ function HistoryState(w) {
     for (let i = 0, idx = cw?.maxrow ?? 0; i < rows; ++i, idx = (idx + 1) % rows) {
         if (cw.data[idx]) messages.push({ text: asC(cw.data[idx], cw.unsplit?.[idx]), move: moveOf(cw.moves?.[idx]) });
     }
-    const pending = toplinesAsC(s);
+    const pending = s._ttyToplines && asC(s._ttyToplines, s._ttyToplines === s._ttyUnsplitToplines);
     const wishes = s.wish_history ?? [];
     const idx = s.wish_history_idx ?? 0;
     return {
@@ -2519,7 +2507,7 @@ function PresentationDocument(w) {
     const rows = (display?.grid ?? []).slice(0, cury + 1)
         .map((row) => row.map((c) => c.ch || ' ').join('').replace(/ +$/, ''));
     const shown = toplin !== TOPLINE_EMPTY ? rows.join('\n') : '';
-    const staged = toplinesAsC(state);
+    const staged = state._ttyToplines ?? '';
     // gg.gbuf[y][x].glyphinfo.glyph (nul_gbuf when null: unexplored) where
     // it differs from rm.glyph, columns 1..79.
     const drawn = [];
@@ -2580,8 +2568,7 @@ function PresentationDocument(w) {
         // when the `time` option shows one other than svm.moves.
         statusTimeShown: state.flags.time && state._statusTimeShown != null
             && Number(state._statusTimeShown) !== state.moves ? int64(state._statusTimeShown) : null,
-        extensions: { ...wizardOptions(w), ...statusHighlights(state), ...sharedTimerIds(w), ...mongenOrder(w), ...emptyShops(w), ...statusGold(state), ...statusForm(state), ...statusData(state),
-            ...visionIndex(state), ...heroView(state), ...regionStamps(state), ...jingleBytes(state), ...levelRegions(state), ...freeRects(state), ...desCoder(state), ...clickPosition(state), ...terrainStatus(state),
+        extensions: { ...wizardOptions(w), ...statusHighlights(state),
             ...display?.grid ? { [TTY_SCREEN]: ttyScreen(display, state) } : {} },
     };
 }
@@ -2607,23 +2594,15 @@ function PresentationDocument(w) {
 // (js/livesnap_import.js). Only a field rule, or 'hitpointbar', which makes
 // eval_notify_windowport_field() compare BL_HP's percentage with the other
 // bank's, lets this state change what is drawn; without either an import
-// rebuilds what matters of it, unless the bank the last bot() filled holds
-// a BL_TIME other than svm.moves (a time not yet shown, or moves gone back
-// on leaving the tutorial): when the status line next shows the turn then
-// depends on both banks (js/display.js _deliverStatusTime()). So the
-// extension is written only while a field rule exists, 'hitpointbar' is on,
-// or that bank's time is set and is not svm.moves (an import leaves it
-// unset while its status line stays erased), and other records stay as
-// they were.
+// rebuilds what matters of it. So the extension is written only while a
+// field rule exists or 'hitpointbar' is on, and other records stay as they were.
 export const STATUS_HIGHLIGHTS = 'io.github.vtjeng.teleport.status-highlights.v1';
 export const STATUS_BANKS = ['status_hilite_times', 'status_hilite_chg_banks', 'status_percent_value',
     'status_hilite_value', 'status_hilite_compare_value', 'status_hilite_percent', 'status_hilite_text'];
 function statusHighlights(state) {
     const { gb, iflags } = state;
     const rules = (iflags.status_hilites ?? []).filter((r) => r.field !== 'condition');
-    const time = gb.status_hilite_value?.[gb.now_or_before_idx]?.[BL_TIME];
-    const staleTime = state.flags.time && time && time !== state.moves;
-    if (!rules.length && !iflags.wc2_hitpointbar && !staleTime) return {};
+    if (!rules.length && !iflags.wc2_hitpointbar) return {};
     return { [STATUS_HIGHLIGHTS]: { index: gb.now_or_before_idx, moves: gb.bl_hilite_moves,
         titleBar: state._statusTitleBarSource ?? null,
         rules: gb.status_hilite_rule.map((bank) => bank.map((r) => (r ? rules.filter((o) => o.field === r.field).indexOf(r) : null))),
@@ -2751,248 +2730,6 @@ function wizardOptions(w) {
     const { debug_hunger: hunger, debug_mongen: mongen } = w.state.iflags;
     return hunger || mongen ? { [WIZARD_OPTIONS]: {
         debugHunger: Boolean(hunger), debugMonsterGeneration: Boolean(mongen) } } : {};
-}
-
-// A presentation extension of this port's own: the timers whose `tid` a
-// later timer of the queue repeats. timeout.c restore_timers() keeps a bones
-// level's tids, so two live timers can share one, and FIELDS 0 gives both
-// the one id `timer:<tid>`: entities.timers then holds the queue's last
-// timer of that id (Scheduler, GlobalEntities), and an import would build
-// every earlier one from it, onto the wrong object. Keyed by the timer's
-// position in scheduler.timerQueue, each value is that timer's own record.
-// Written only while two timers share a tid; other records stay as they were.
-export const SHARED_TIMER_IDS = 'io.github.vtjeng.teleport.shared-timer-ids.v1';
-function sharedTimerIds(w) {
-    const all = allTimers(w);
-    const last = new Map(all.map(({ timer }, i) => [timer.tid, i]));
-    const earlier = all.map((t, i) => [i, t]).filter(([i, { timer }]) => last.get(timer.tid) !== i);
-    return earlier.length ? { [SHARED_TIMER_IDS]: Object.fromEntries(earlier.map(([i, { timer, level }]) =>
-        [i, TimerRecord(w, timer, level)])) } : {};
-}
-
-// A presentation extension of this port's own: where makemon.c's
-// mongen_order[] (state._mongen_order) puts the erinys. C sorts the table
-// once per process, at the first mkclass(), by class and difficulty, and
-// mon.c adj_erinys() raises the erinys's difficulty as alignment abuse grows,
-// so a game that sorted before that keeps the erinys at its old place, which
-// a restore, sorting afresh, would not. No other entry's difficulty or class
-// changes in play, so the erinys's index is all that the order can differ
-// by. Written while the table is sorted, which a fresh restore never is
-// (FIELDS has no field for it); the import sorts it and moves the erinys
-// back to this index (js/livesnap_import.js restoreMongenOrder()).
-export const MONGEN_ORDER = 'io.github.vtjeng.teleport.mongen-order.v1';
-function mongenOrder(w) {
-    const order = w.state._mongen_order;
-    return order ? { [MONGEN_ORDER]: { erinysIndex: order.indexOf(PM_ERINYS) } } : {};
-}
-
-// A presentation extension of this port's own: shk.c u_entered_shop()'s
-// function-static empty_shops[] (state.shk_empty_shops), the room numbers
-// of the shops last found without their keeper, whose "This shop seems to
-// be untended." C does not repeat on entering them again. FIELDS has no
-// field for it, and a restore starts it empty, as a new process does (shk.js
-// shk_globals_init()); so it is written only while it holds a room.
-export const EMPTY_SHOPS = 'io.github.vtjeng.teleport.empty-shops.v1';
-function emptyShops(w) {
-    const rooms = (w.state.shk_empty_shops ?? []).filter(Boolean);
-    return rooms.length ? { [EMPTY_SHOPS]: { rooms } } : {};
-}
-
-// A presentation extension of this port's own: the status line's coin
-// prefix. botl.c check_gold_symbol() sets iflags.invis_goldsym, which shows
-// `$` for a coin symbol that is a space or a control character; do.c
-// goto_level(), an OPTIONS S_ line and the options menu call it, a SYMBOLS
-// line does not, so the flag is not a function of the symbol, and FIELDS has
-// no field for it. `shown` is the prefix the tty was last sent
-// (game._statusGoldShown, wintty.c's status_vals[BL_GOLD]), which a changed
-// flag alone does not resend (js/display.js _deliverStatusGold()). A restore
-// starts the flag clear and sends the current prefix, so this is written
-// only while the flag is set or the shown prefix is another.
-export const STATUS_GOLD = 'io.github.vtjeng.teleport.status-gold.v1';
-function statusGold(state) {
-    const shown = state._statusGoldShown ?? null;
-    return state.iflags.invis_goldsym || (shown !== null && shown !== _currentStatusGoldSymbol())
-        ? { [STATUS_GOLD]: { invisible: Boolean(state.iflags.invis_goldsym), shown } } : {};
-}
-
-// A presentation extension of this port's own: the status fields botl.c
-// status_initialize() last enabled for the hero's form, and the HD value the
-// tty keeps. status_initialize() enables BL_HD, and disables BL_XP and
-// BL_EXP, by Upolyd as it is when it runs, and leaving the tutorial returns
-// the hero to his own form without running it, so the fields stay as they
-// were. botl.c sends BL_HD only while Upolyd, so a field left enabled keeps
-// showing the last form's level (game._statusHDShown, wintty.c's
-// status_vals[BL_HD]; js/display.js _deliverStatusHD()). A restore assesses
-// the fields for the current form and sends BL_HD only while Upolyd, so this
-// is written only when either differs: `polymorphed` is whether BL_HD is
-// enabled, and `hd` the kept value or null.
-export const STATUS_FORM = 'io.github.vtjeng.teleport.status-form.v1';
-function statusForm(state) {
-    const u = state.u;
-    const upolyd = u.umonnum !== u.umonster;
-    const polymorphed = Boolean(state.gb.status_hilite_enabled?.[BL_HD]);
-    const hd = state._statusHDShown ?? null;
-    const stale = hd !== null && hd !== (upolyd ? state.mons[u.umonnum].mlevel : null);
-    return polymorphed !== upolyd || stale ? { [STATUS_FORM]: { polymorphed, hd } } : {};
-}
-
-// A presentation extension of this port's own: the status window's
-// cw->data, the characters wintty.c last wrote to each status row, which
-// render_status() compares with a field's new text to decide what to print.
-// A screen clear empties it with the terminal, but docorner() and cl_end()
-// erase only the terminal (js/wintty.js). The import takes the data from
-// the screen it shows, so this is written only while some row differs from
-// it, as an array of rows of one-cell strings.
-export const STATUS_DATA = 'io.github.vtjeng.teleport.status-data.v1';
-function statusData(state) {
-    const { data, shown } = tty_status_rows(state);
-    return data.some((row, i) => row.join('') !== shown[i].join('')) ? { [STATUS_DATA]: { rows: data } } : {};
-}
-
-// A presentation extension of this port's own: the current level's rows of
-// vision.c's transparency index (viz_clear, left_ptrs and right_ptrs) that
-// differ from what vision_reset() rebuilds from the map, keyed by row
-// (js/vision.js transparencyRowsUnlikeReset()). FIELDS has no vision table,
-// and a restore rebuilds it, but C leaves squares clear that the map says
-// block, such as a Plane of Water bubble's squares under a gas cloud
-// (mkmaze.c mv_bubble()), and clear_path() and the vision scan read the
-// index as it is. Written only while a row differs; the import sets the
-// rows again after its vision_reset() (js/livesnap_import.js).
-export const VISION_INDEX = 'io.github.vtjeng.teleport.vision-index.v1';
-function visionIndex(state) {
-    const rows = state.level ? transparencyRowsUnlikeReset(state) : {};
-    return Object.keys(rows).length ? { [VISION_INDEX]: rows } : {};
-}
-
-// A presentation extension of this port's own: the hero's view, vision.c's
-// viz_array[][] with each row's bounds viz_rmin[] and viz_rmax[], as the
-// last vision_recalc() left them. The next recalculation newsym()s each
-// square whose sight changed from this view, and C does not always
-// recalculate when what decides the view changes: trap.c maketrap()
-// replacing the pit the hero is in (reset_utrap()) leaves the pit's 3-by-3
-// view, and a #wizloadlua program changes the map under it. FIELDS has no
-// view, and a restore calculates it afresh. Written whenever the hero is
-// on a level, as [y, rmin, rmax, cells] for each row with a bound or a
-// cell set, `cells` the row's values as digits, trailing zeros left out.
-export const HERO_VIEW = 'io.github.vtjeng.teleport.hero-view.v1';
-function heroView(state) {
-    if (!state.level || !state.viz_array) return {};
-    const rows = [];
-    state.viz_array.forEach((row, y) => {
-        const cells = row.join('').replace(/0+$/u, '');
-        const [lo, hi] = [state._viz_rmin[y], state._viz_rmax[y]];
-        if (cells || lo <= hi) rows.push([y, lo, hi, cells]);
-    });
-    return { [HERO_VIEW]: { rows } };
-}
-
-// A presentation extension of this port's own: region.c's region-tmstamp
-// of each level the hero has left (`regionMoves` of its js/save.js
-// snapshot), the move save_regions() last stamped its regions with, from
-// which rest_regions() ages them on arrival. FIELDS 13 writes a region's
-// expiry from the level's lastActiveMove, which a reader also takes as the
-// stamp; a save and restore in the game re-stamps every level with the
-// move of the save, so the two can differ. Keyed by ledger, written only
-// for a level with regions whose stamp is not its lastActiveMove; the
-// import puts it back on the level's snapshot (js/livesnap_import.js).
-export const REGION_STAMPS = 'io.github.vtjeng.teleport.region-stamps.v1';
-function regionStamps(state) {
-    const stamps = Object.entries(state._savedLevels ?? {}).filter(([ledger, s]) => Number(ledger) !== ledger_no(state.u.uz, state)
-        && s.level?.regions?.length && s.regionMoves !== undefined && s.regionMoves !== s.omoves);
-    return stamps.length ? { [REGION_STAMPS]: Object.fromEntries(stamps.map(([ledger, s]) => [ledger, s.regionMoves])) } : {};
-}
-
-// A presentation extension of this port's own: all of svc.context.jingle,
-// whose FIELDS 12 `jingle` is the string up to its first NUL. music.c
-// do_improvisation() writes a shorter tune's NUL over a longer one and
-// leaves the bytes after it, and C reads them: the dungeon -1 that a wished
-// magic portal reaches takes its depth_start from jingle[4..5]
-// (js/dungeon_table.js dungeon_before_table()), which the status line's
-// Dlvl shows. Written only while a byte after the first NUL is nonzero;
-// the import puts the bytes back (js/livesnap_import.js).
-export const JINGLE_BYTES = 'io.github.vtjeng.teleport.jingle-bytes.v1';
-function jingleBytes(state) {
-    const j = state.context.jingle;
-    const end = j.indexOf(0);
-    return end >= 0 && j.slice(end).some(Boolean) ? { [JINGLE_BYTES]: { bytes: [...j] } } : {};
-}
-
-// A presentation extension of this port's own: sp_lev.c's gl.lregions
-// (state.lregions), the level regions (stairs, portals, branch and
-// teleport areas) a level script declared. mkmaze.c fixup_special()
-// places and empties them at the end of making a level, but #wizloadlua
-// runs a script on a made level and leaves them, so the next level made
-// places them ("Couldn't place lregion type 6!"). FIELDS has no field for
-// them, and a restore starts with none (js/gstate.js); written only while
-// some are left, and the import puts them back (js/livesnap_import.js).
-export const LEVEL_REGIONS = 'io.github.vtjeng.teleport.level-regions.v1';
-function levelRegions(state) {
-    return state.lregions?.length ? { [LEVEL_REGIONS]: { regions: structuredClone(state.lregions) } } : {};
-}
-
-// A presentation extension of this port's own: rect.c's free rectangles
-// (state.nhrect, the first state.rect_cnt), [lx, ly, hx, hy] each. Making
-// a level leaves the ones its rooms did not take, and a #wizloadlua room
-// that sp_lev.c create_room() places at random picks among them
-// (rnd_rect()), since nothing calls init_rect() first. FIELDS has no field
-// for them, and a restore starts with none (js/gstate.js); written only
-// while some are left, and the import puts them back
-// (js/livesnap_import.js).
-export const FREE_RECTS = 'io.github.vtjeng.teleport.free-rects.v1';
-function freeRects(state) {
-    return state.rect_cnt > 0
-        ? { [FREE_RECTS]: { rects: state.nhrect.slice(0, state.rect_cnt).map((r) => [r.lx, r.ly, r.hx, r.hy]) } } : {};
-}
-
-// A presentation extension of this port's own: sp_lev.c gc.coder and the
-// file statics beside it (js/sp_lev.js sp_lev_frame()), which a #wizloadlua
-// program (nhlua.c load_lua()) creates on its first des.* call and leaves.
-// The next special level loaded reuses them (create_des_coder() does not
-// initialize a coder it finds), so the program's flags apply to it: a
-// premapped, solidified or unflipped level. FIELDS has no field for them,
-// and a restore starts with none; written only while the coder exists:
-// `coder` its scalar fields and failed_room[], `frame` the frame's, and
-// `map` the squares SpLev_Map marks. A program ends outside its rooms, so
-// croom and tmproomlist[] are empty and are not written.
-export const DES_CODER = 'io.github.vtjeng.teleport.des-coder.v1';
-const CODER_FIELDS = ['premapped', 'solidify', 'check_inaccessibles', 'allow_flips', 'lvl_is_joined', 'n_subroom', 'room_stack', 'failed_room'];
-const FRAME_FIELDS = ['xstart', 'ystart', 'xsize', 'ysize', 'splev_init_present', 'icedpools'];
-function desCoder(state) {
-    const coder = state.gc?.coder;
-    if (!coder) return {};
-    const frame = state.sp_lev_frame;
-    const map = frame.splevMap.flatMap((column, x) => [...column.keys()].filter((y) => column[y]).map((y) => [x, y]));
-    return { [DES_CODER]: { coder: Object.fromEntries(CODER_FIELDS.map((k) => [k, coder[k]])),
-        frame: Object.fromEntries(FRAME_FIELDS.map((k) => [k, frame[k]])), map } };
-}
-
-// A presentation extension of this port's own: cmd.c gc.clicklook_cc
-// (state.clicklook_cc), the square a here/there command menu's "look"
-// entry or a click last named. doclicklook() leaves it set, and the next
-// #therecmdmenu acts on it at once instead of asking for a direction
-// (dotherecmdmenu()). FIELDS has no field for it, and a restore starts it
-// off the map; written only while it is on the map, and the import puts
-// it back (js/livesnap_import.js).
-export const CLICK_POSITION = 'io.github.vtjeng.teleport.click-position.v1';
-function clickPosition(state) {
-    const cc = state.clicklook_cc;
-    return cc && isok(cc.x, cc.y) ? { [CLICK_POSITION]: { x: cc.x, y: cc.y } } : {};
-}
-
-// A presentation extension of this port's own: iflags.terrain_typ, the
-// terrain class hack.c classify_terrain() last gave the status line. C
-// does not reclassify on every change of the hero's square or its terrain
-// (on the Planes of Air and Water as bubbles move, for one), and the status
-// line goes on naming the old terrain. FIELDS has no field for it, and a
-// restore classifies afresh, so it is written only while it differs from what
-// classify_terrain() gives now (worked out on copies, leaving the game as
-// it was); the import sets it again (js/livesnap_import.js).
-export const TERRAIN_STATUS = 'io.github.vtjeng.teleport.terrain-status.v1';
-function terrainStatus(state) {
-    const typ = state.iflags.terrain_typ;
-    if (!state.level || typ === MAX_TYPE) return {};
-    const fresh = classify_terrain({ ...state, iflags: { ...state.iflags }, disp: {}, context: { run: 1 } });
-    return typ !== fresh ? { [TERRAIN_STATUS]: { typ } } : {};
 }
 
 // ai.mazesofmenace.phase2.modules.v1 (FIELDS 4.1.1): the enabled extension

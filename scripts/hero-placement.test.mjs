@@ -77,14 +77,14 @@ test('u_on_newpos records the first position and terrain on a new level', async 
     assert.equal(state.iflags.terrain_typ, MAX_TYPE);
 });
 
-test('u_on_newpos keeps the prior position bookkeeping on the same level', async () => {
+test('u_on_newpos keeps the prior position bookkeeping on the same level', () => {
     const state = initializedState();
     state.u.uz0 = { ...state.u.uz };
     state.u.ux0 = 4;
     state.u.uy0 = 3;
     state.iflags.terrain_typ = 17;
 
-    await u_on_newpos(14, 8, state);
+    u_on_newpos(14, 8, state);
 
     assert.deepEqual([state.u.ux, state.u.uy], [14, 8]);
     assert.deepEqual([state.u.ux0, state.u.uy0], [4, 3]);
@@ -131,9 +131,9 @@ function sameLevelState() {
 }
 
 test('u_on_newpos observes nearby objects on an unimpaired same-level step',
-    async () => {
+    () => {
         const { state, rock } = sameLevelState();
-        await u_on_newpos(14, 8, state);
+        u_on_newpos(14, 8, state);
         assert.equal(rock.dknown, true);
 
         // youprop.h:103 applies !BBlinded to internal and external blindness
@@ -143,7 +143,7 @@ test('u_on_newpos observes nearby objects on an unimpaired same-level step',
         blocked.state.u.uprops[BLINDED] = {
             intrinsic: 1, extrinsic: 0, blocked: 1,
         };
-        await u_on_newpos(14, 8, blocked.state);
+        u_on_newpos(14, 8, blocked.state);
         assert.equal(blocked.rock.dknown, true);
 
         // youprop.h:120 suppresses hallucination under either resistance.
@@ -151,40 +151,40 @@ test('u_on_newpos observes nearby objects on an unimpaired same-level step',
             const resistant = sameLevelState();
             resistant.state.u.uprops[HALLUC] = { intrinsic: 1, extrinsic: 0 };
             resistant.state.u.uprops[HALLUC_RES][resistance] = 1;
-            await u_on_newpos(14, 8, resistant.state);
+            u_on_newpos(14, 8, resistant.state);
             assert.equal(resistant.rock.dknown, true, resistance);
         }
     });
 
 test('u_on_newpos observes nothing while blind, hallucinating or swallowed',
-    async () => {
+    () => {
         // youprop.h:103 reads both halves of blindness, so either alone stops
         // the scan.
         for (const source of ['intrinsic', 'extrinsic']) {
             const blind = sameLevelState();
             blind.state.u.uprops[BLINDED][source] = 1;
-            await u_on_newpos(14, 8, blind.state);
+            u_on_newpos(14, 8, blind.state);
             assert.equal(blind.rock.dknown, false, source);
         }
 
         // youprop.h:116 makes hallucination an intrinsic timeout only.
         const halluc = sameLevelState();
         halluc.state.u.uprops[HALLUC].intrinsic = 1;
-        await u_on_newpos(14, 8, halluc.state);
+        u_on_newpos(14, 8, halluc.state);
         assert.equal(halluc.rock.dknown, false);
 
         const swallowed = sameLevelState();
         swallowed.state.u.uswallow = true;
-        await u_on_newpos(14, 8, swallowed.state);
+        u_on_newpos(14, 8, swallowed.state);
         assert.equal(swallowed.rock.dknown, false);
     });
 
-test('u_on_newpos observes nothing when the hero changes level', async () => {
+test('u_on_newpos observes nothing when the hero changes level', () => {
     const { state, rock } = sameLevelState();
     // The level-change arm at dungeon.c:1589 excludes the else entirely, so
     // an arrival maps its own square and observes no neighbour.
     state.u.uz0 = { dnum: 0, dlevel: 0 };
-    await u_on_newpos(14, 8, state);
+    u_on_newpos(14, 8, state);
     assert.equal(rock.dknown, false);
 });
 

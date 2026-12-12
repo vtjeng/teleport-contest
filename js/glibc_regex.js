@@ -1,7 +1,8 @@
 // glibc_regex.js -- glibc 2.39's regcomp(), regexec() and regerror() as
 // sys/share/posixregex.c calls them on Linux: regcomp(REG_EXTENDED |
 // REG_NOSUB), regexec() with no match array, in the "C" locale (one byte is
-// one character; the classes hold ASCII bytes only).
+// one character; the classes hold ASCII bytes only). js/recorder_host.js
+// selects this or Apple Libc's TRE (js/regcomp.js).
 //
 // regcomp() follows posix/regcomp.c's parser for RE_SYNTAX_POSIX_EXTENDED
 // (peek_token(), parse_reg_exp(), parse_branch(), parse_expression(),
@@ -392,8 +393,7 @@ function buildNfa(tree) {
 }
 
 // regcomp(pattern, REG_EXTENDED | REG_NOSUB) for a byte string. Returns
-// { err, preg }: the regcomp() error code, 0 on success, and the compiled
-// pattern.
+// { err, preg } as js/regcomp.js does.
 export function glibc_regcomp(pattern) {
     try {
         const { tree, backrefs } = parser(pattern.split('\0')[0]);

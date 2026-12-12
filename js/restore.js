@@ -22,7 +22,8 @@ import { zero_levelstatus } from './program_state.js';
 import { cansee, does_block, unblock_point } from './vision.js';
 import { mon_catchup_elapsed_time } from './dog.js';
 import { restore_timers } from './timeout.js';
-import { restore_killers } from './end.js';
+import { NH_abort, restore_killers } from './end.js';
+import { recorderHost } from './recorder_host.js';
 import {
     COLNO,
     COULD_SEE,
@@ -52,6 +53,7 @@ import {
     STONE,
     ROGUESET,
     MENU_ITEMFLAGS_SKIPMENUCOLORS,
+    PL_NSIZ,
     PL_NSIZ_PLUS,
     WIN_ERR,
     TERRAIN_FALLOUT_MASK,
@@ -190,14 +192,27 @@ export async function restore_menu(bannerwin = WIN_ERR, state = game) {
                 const chosen = saved[ch - 1].split('\0')[0];
                 // restore.c:1599 is Strcpy(svp.plname, saved[ch - 1]): the
                 // "name-role-race-gend-algn" text, up to PL_NSIZ_PLUS - 1
-                // characters, goes into the PL_NSIZ-byte plname[]. The Linux
-                // recorder build overflows into the fields after plname[]
-                // and carries on: it links glibc's unchecked strcpy() (no
-                // _FORTIFY_SOURCE), and the bytes past plname[] land in
-                // svp.pl_character (decl.h:1203), so plname reads on through
-                // them in full, as this string does, until restgamestate()
-                // reads pl_character back from the save file
-                // (restore.c:725).
+                // characters, goes into the PL_NSIZ-byte plname[]. The
+                // judge's recordings come from macOS, whose strcpy() checks
+                // the destination's size (__strcpy_chk) and calls abort()
+                // when the text and its NUL do not fit, so the process ends
+                // with no further input boundary. That is a name of 16 or
+                // more characters, since the suffix adds 16. Measured on
+                // macOS 26.7: names of 12 and 15 characters restore, and 16,
+                // 17, 24 and 31 end in SIGABRT.
+                // scripts/restore-menu-long-name-abort.test.mjs pins it, and
+                // recordings/restore.c/restore_menu-long-name-pick-aborts, a
+                // macOS recording (scripts/macos-abort-recordings.test.mjs),
+                // ends a segment there. A Linux build overflows into the
+                // fields after plname[] and carries on: the recorder build
+                // links glibc's unchecked strcpy() (no _FORTIFY_SOURCE), and
+                // the bytes past plname[] land in svp.pl_character
+                // (decl.h:1203), so plname reads on through them in full, as
+                // this string does, until restgamestate() reads
+                // pl_character back from the save file (restore.c:725).
+                // js/recorder_host.js picks the host.
+                if (chosen.length >= PL_NSIZ && recorderHost.abort === 'macos')
+                    await NH_abort(state);
                 state.plname = chosen;
             } else if (ch < 0)
                 ++ch; // -1 -> 0 (new game), -2 -> -1 (quit)
@@ -391,12 +406,6 @@ export async function dorestore(state = game) {
     await role_init(state);
     state.u = snapshot.u;
     state.context = snapshot.context;
-    // Sfi_context_info() reads svc.context.engraving.nextc back as a null
-    // pointer and the stylus as an address no restored object has; the
-    // engrave() occupation that would read them is not saved, and
-    // doengrave() resets both before the next one (engrave.c:1259-1261).
-    state.context.engraving.nextc = null;
-    state.context.engraving.stylus = null;
     state.plname = snapshot.plname;
     state.pl_character = snapshot.pl_character;
     // gu.urole and gu.urace are not in the save file: role_init() above set
@@ -897,10 +906,6 @@ function rest_other_levels(levels, state) {
         saveobjchn(level.buriedobjlist, state);
         saveobjchn(saved.billobjs, state);
         rest_saved_level_regions(level, saved.regionMoves ?? saved.omoves, state.moves);
-        // getlev()'s rest_engravings() marks each engraving finished at the
-        // current turn (engrave.c:1636-1639), and restlevelfile() writes the
-        // level so.
-        rest_push_each(saved.head_engr, (ep) => { ep.engr_time = state.moves; }, 'nxt_engr');
         level_info(ledger, state).flags |= VISITED | LFILE_EXISTS;
         state._savedLevels[ledger] = { ...saved, regionMoves: state.moves };
     }
@@ -1293,13 +1298,6 @@ export async function getlev(ledger, state = game) {
         if (mtmp.mhp <= 0) continue;
 
         if (mtmp.isshk) restshk(mtmp, false, state);
-
-        // C ref: restore.c:1271-1272, after place_monster(): a hider that
-        // was hiding under an object hides again only if one is still
-        // there (hideunder() clears mundetected otherwise). The steed is
-        // off the map and skips it. C discards the result.
-        if (mtmp !== state.u.usteed && hides_under(mtmp.data) && mtmp.mundetected)
-            await hideunder(mtmp, { state });
 
         // C ref: restore.c:1200-1201. Skip catch-up if dlevel is 0 or
         // restoring == REST_LEVELS (neither applies here).

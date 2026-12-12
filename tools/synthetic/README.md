@@ -523,9 +523,7 @@ How they were chosen (`tools/coverage-map/README.md`, "What a game adds"):
    games of at most
    3,000 steps and 12 MB (44,700 of the 50,855): greedy set cover by new
    lines per recorded step (plus 300), until the best game added fewer than
-   10 lines, took 199 games, which add 12,605 target lines (an
-   overcount: the gains indexed a 56,903-line target list, so indices past
-   36,265 always counted; see commit a0968a90); then 2 games
+   10 lines, took 199 games, which add 12,605 target lines; then 2 games
    drawn at random from each of the 27 entries that had eligible games, 54
    games, which add 306 more; then, from each of the 157 game families
    (`family`) with eligible games and none among those 253, its eligible

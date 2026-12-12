@@ -1158,60 +1158,8 @@ sec_level_objects(void)
     cs_arr_begin();
     cs_obj_chain(fobj, "fobj");
     cs_obj_chain(svl.level.buriedobjlist, "buriedobjlist");
-    /* save.c savelev_core() saves gb.billobjs with the level (547). */
-    cs_obj_chain(gb.billobjs, "billobjs");
     cs_minvents(fmon);
     cs_arr_end();
-}
-/* The timers savelev_core()'s save_timers(RANGE_LEVEL) writes with the
- * level, in chain order (timeout.c maybe_write_timer()): those for which
- * timeout.c timer_is_local() holds, through the accessor hook.sh appends
- * there. The oracle's dump point precedes save_timers(), so the chain still
- * holds the global timers too. */
-int cstate_timer_is_local(timer_element *);
-int cstate_mon_is_local(struct monst *);
-static void
-sec_level_timers(void)
-{
-    struct fe *t;
-
-    cs_arr_begin();
-    for (t = gt.timer_base; t; t = t->next)
-        if (cstate_timer_is_local(t))
-            cs_struct_fe(t);
-    cs_arr_end();
-}
-/* The light sources save_light_sources(RANGE_LEVEL) writes with the level
- * (light.c maybe_write_ls()): an object's light when obj_is_local(), a
- * monster's when mon_is_local(). discard_flashes() drops the camera
- * flashes (no id) first. */
-static void
-sec_level_lights(void)
-{
-    struct ls_t *l;
-
-    cs_arr_begin();
-    for (l = gl.light_base; l; l = l->next) {
-        if (!l->id.a_monst)
-            continue;
-        if ((l->type == LS_OBJECT && obj_is_local(l->id.a_obj))
-            || (l->type == LS_MONSTER && cstate_mon_is_local(l->id.a_monst)))
-            cs_struct_ls_t(l);
-    }
-    cs_arr_end();
-}
-/* The level's two timestamps: the one savelev_core() writes after the
- * map (save.c:562-565, svo.omoves when copying levels, else svm.moves),
- * which getlev() reads back as svo.omoves, and region.c save_regions()'s
- * own (svm.moves). */
-static void
-sec_level_stamp(void)
-{
-    cs_obj_begin();
-    cs_key("omoves");
-    cs_int((!u.uz.dlevel || program_state.restoring == REST_LEVELS) ? svo.omoves : svm.moves);
-    cs_key("regionMoves"); cs_int(svm.moves);
-    cs_obj_end();
 }
 static void
 sec_level_monsters(void)
@@ -1230,28 +1178,9 @@ static struct cs_section cs_level_sections[] = {
     { "loc.waslit", sec_loc_waslit, 0 }, { "loc.roomno", sec_loc_roomno, 0 },
     { "loc.edge", sec_loc_edge, 0 }, { "loc.candig", sec_loc_candig, 0 },
     { "loc.lastseentyp", sec_loc_lastseentyp, 0 }, { "extras", sec_extras, 0 },
-    { "timers", sec_level_timers, 0 }, { "lights", sec_level_lights, 0 },
-    { "stamp", sec_level_stamp, 0 },
 };
 static FILE *cs_file;
 static int cs_started;
-/* Open NETHACK_CSTATE on first use, writing the header line: at the first
- * input boundary, or earlier at a savelev() (dorecover() writes the
- * restored game's other levels before the first boundary). */
-static void
-cs_open(void)
-{
-    const char *path = getenv("NETHACK_CSTATE");
-
-    if (cs_started || !path || !*path)
-        return;
-    cs_started = 1;
-    cs_file = fopen(path, "a");
-    if (cs_file) {
-        fprintf(cs_file, "{\"cstate\":1,\"pid\":%d}\n", (int) getpid());
-        fflush(cs_file);
-    }
-}
 extern int cstate_nomux_seq(void);
 void cstate_savelev(NHFILE *, xint8);
 void
@@ -1259,17 +1188,15 @@ cstate_savelev(NHFILE *nhfp, xint8 lev)
 {
     unsigned i;
 
-    /* dorecover() writes the restored game's other levels back out
-       (restore.c restlevelfile()) while it holds them with same-dungeon
-       destinations made absolute from the hero's level, not their own
-       (restore.c:1206); those writes are not a departure, and their lines
-       carry "restoring":1. */
-    cs_open();
-    if (!cs_file || !((nhfp->mode & WRITING) && (nhfp->mode & FREEING)))
+    /* dorecover() writes the restored game's other levels back out while it
+       holds them with same-dungeon destinations made absolute from the
+       hero's level, not their own (restore.c:1206); those writes are not a
+       departure. */
+    if (!cs_file || !((nhfp->mode & WRITING) && (nhfp->mode & FREEING))
+        || program_state.restoring)
         return;
     cs_collect();
-    fprintf(cs_file, "{\"savelev\":%d,\"step\":%d,%s\"sections\":{", (int) lev, cstate_nomux_seq(),
-            program_state.restoring ? "\"restoring\":1," : "");
+    fprintf(cs_file, "{\"savelev\":%d,\"step\":%d,\"sections\":{", (int) lev, cstate_nomux_seq());
     for (i = 0; i < SIZE(cs_level_sections); i++) {
         char *buf = 0;
         size_t len = 0;
@@ -1307,7 +1234,14 @@ cstate_input_boundary(int seq)
 
     if (!path || !*path)
         return;
-    cs_open();
+    if (!cs_started) {
+        cs_started = 1;
+        cs_file = fopen(path, "a");
+        if (cs_file) {
+            fprintf(cs_file, "{\"cstate\":1,\"pid\":%d}\n", (int) getpid());
+            fflush(cs_file);
+        }
+    }
     if (!cs_file || !cs_pending || !iflags.in_parse)
         return;
     cs_pending = 0;

@@ -46,7 +46,7 @@ import {
 } from './allmain.js';
 import {
     initoptions_finish,
-    parseNethackrcSteps,
+    parseNethackrc,
 } from './options.js';
 import {
     config_error_done,
@@ -432,44 +432,8 @@ export class NethackGame {
         // keep it in cfgfiles.js and use the canonical setter here so the
         // fixed BUFSZ truncation contract remains in one place.
         set_configfile_name(this._configfile, g);
-        // decl.c g_init_e zero-initializes ge.early_raw_messages. pline.c
-        // raw_printf() adds to it until program_state.beyond_savefile_load is
-        // set, which no configuration output can follow; the restore branch
-        // below and restore.c dorecover() read it.
-        g.ge.early_raw_messages = 0;
-        // Each event names the C call that printed it. A pline() reaches
-        // vpline()'s raw_print() arm (pline.c:239) because
-        // iflags.window_inited is still FALSE; a raw_print() or raw_printf()
-        // prints directly. An import shows the record's screen instead, and
-        // reads no key.
-        let startupEventsShown = 0;
-        const showStartupEvents = async (events, through) => {
-            if (this._livesnap) return;
-            while (startupEventsShown < through) {
-                const event = events[startupEventsShown++];
-                if (event.pline) await ttyPline(event.text, g);
-                else tty_raw_print(g, event.text);
-                // raw_printf() and its vraw_printf() each add one
-                // (pline.c:557, :580); the readers test only for zero.
-                if (event.raw_printf) g.ge.early_raw_messages += 2;
-                if (event.wait) await tty_wait_synch(g);
-            }
-        };
         // Parse nethackrc after the source-owned config buffer is initialized.
-        // C prints each report and waits in wait_synch() while it reads the
-        // file, so a CHOOSE line draws its section only after the key that
-        // ends an earlier wait (cfgfiles.c get_uchars(), parse_conf_buf()).
-        // parseNethackrcSteps() yields before each draw; the events up to the
-        // last waiting one are shown then, and the rest after
-        // config_error_done() below.
-        const rcSteps = parseNethackrcSteps(this._nethackrc);
-        let rcStep;
-        while (!(rcStep = rcSteps.next()).done) {
-            const events = rcStep.value.startupEvents;
-            const through = events.findLastIndex((event) => event.wait) + 1;
-            await showStartupEvents(events, through);
-        }
-        const opts = rcStep.value;
+        const opts = parseNethackrc(this._nethackrc);
         g.plname = opts.name ?? '';
         g.flags = { ...opts.flags };
         // options.c initoptions_finish() disregards mention_decor during
@@ -545,7 +509,24 @@ export class NethackGame {
         // raw syntax error and waits immediately, so each event carries its
         // own boundary when the source has one.
         const configErrors = config_error_done(opts.configErrorFrame, g);
-        await showStartupEvents(opts.startupEvents, opts.startupEvents.length);
+        // decl.c g_init_e zero-initializes ge.early_raw_messages. pline.c
+        // raw_printf() adds to it until program_state.beyond_savefile_load is
+        // set, which no configuration output can follow; the restore branch
+        // below and restore.c dorecover() read it.
+        g.ge.early_raw_messages = 0;
+        // Each event names the C call that printed it. A pline() reaches
+        // vpline()'s raw_print() arm (pline.c:239) because
+        // iflags.window_inited is still FALSE; a raw_print() or raw_printf()
+        // prints directly.
+        // An import shows the record's screen instead, and reads no key.
+        for (const event of this._livesnap ? [] : opts.startupEvents) {
+            if (event.pline) await ttyPline(event.text, g);
+            else tty_raw_print(g, event.text);
+            // raw_printf() and its vraw_printf() each add one (pline.c:557,
+            // :580); the readers test only for zero.
+            if (event.raw_printf) g.ge.early_raw_messages += 2;
+            if (event.wait) await tty_wait_synch(g);
+        }
         if (configErrors && !this._livesnap) await tty_wait_synch(g);
 
         // The rc parser owns roleplay options until u_init_misc() preserves

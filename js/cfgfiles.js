@@ -508,9 +508,7 @@ function* logicalConfigLines(rc, frame) {
 // waits, and files.c read_wizkit()'s proc_wizkit_line(), which does, share
 // it.  `state.gc` holds C's gc.config_section_* and `state.configErrorFrame`
 // the frame config_error_init() pushed.  Each yielded value is the statement
-// text and the physical line number it ended on, or null just before a
-// CHOOSE line draws its section, so that a caller can first show the reports
-// that C has already printed and waited on.  free_config_sections() runs
+// text and the physical line number it ended on.  free_config_sections() runs
 // before the first line and after the last, as in C.
 export function* parse_conf_file(rc, state = game, random = rn2) {
     const frame = state.configErrorFrame;
@@ -538,9 +536,9 @@ export function* parse_conf_file(rc, state = game, random = rn2) {
                     continue;
                 }
                 state.gc.config_section_chosen = null;
-                // Both reads print the reports so far before the draw
-                // (js/options.js parseNethackrcSteps(), js/jsmain.js).
-                yield null;
+                // A play-time re-read prints the reports before the draw
+                // (js/options.js parseNethackrcSteps()).
+                if (state.reread) yield null;
                 const rawDelimiter = find_optparam(paddingTrimmedLine);
                 state.gc.config_section_chosen = choose_random_part(
                     paddingTrimmedLine.slice(rawDelimiter + 1), ',', random,

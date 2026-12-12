@@ -29,6 +29,7 @@ import {
 } from './cmd.js';
 import { docorner, flush_screen } from './display.js';
 import { NH_abort, panic } from './end.js';
+import { recorderHost } from './recorder_host.js';
 import { game } from './gstate.js';
 import {
     bytesText,
@@ -170,12 +171,44 @@ async function hooked_tty_getlin(query, hook, state) {
     // plnamesuffix() at 198, before 217, so restore.c restore_menu()'s
     // saved-games menu reaches here through wintty.c process_menu_window()'s
     // MENU_SEARCH arm (':'). cw then reads wins[-1], which is undefined
-    // behaviour; the Linux recorder finds BASE_WINDOW and padding there and
-    // reads NULL. getline.c:53-55: more() runs unless WIN_STOP is set, and
-    // line 55's store through that NULL cw faults: report.c
-    // panictrace_handler() catches the SIGSEGV, writes "Signal received." to
-    // stderr and calls NH_abort().
-    if (messageWindowId(state) === WIN_ERR)
+    // behaviour, so what follows depends on the host; the port follows the
+    // judge's, macOS. Measured with the recorder on macOS 26.7.2 (arm64,
+    // Apple clang 21; runs 44905485987 and 44905775555): `nm -n` puts the
+    // pointer ttyDisplay 8 bytes below wins[], so cw is ttyDisplay's 60-byte
+    // struct DisplayDesc read as a struct WinDesc, and nothing faults. (A
+    // Linux recorder finds BASE_WINDOW and padding there, reads NULL, and
+    // dies at line 55.) Through that overlay:
+    //  - cw->flags is ttyDisplay->rows and cols, and WIN_STOP is bit 0 of
+    //    rows, which is 24, so line 55 changes nothing. more() would need
+    //    TOPLINE_NEED_MORE, which nothing sets while pline() can only
+    //    raw_print().
+    //  - The prompt goes out through raw_print() (iflags.window_inited is
+    //    still unset), and each typed character through topl_putsym(), which
+    //    writes at ttyDisplay's cursor, where the menu left it
+    //    (js/tty_rawprint.js nomux_enter_raw_mode() keeps it). Its stores to
+    //    cw->curx and cw->cury land on ttyDisplay->inmore, inread, intr and
+    //    lastwin. A wrap at the last column sets intr, which makes lines
+    //    102-104 store a NUL where one already is; nothing else reads those
+    //    fields before the abort below.
+    //  - Every way out of the loop, and Escape over typed text, calls
+    //    tty_clear_nhwindow(WIN_MESSAGE), which panics
+    //    (tty_clear_message_window()). macOS ended in SIGABRT at Return and
+    //    at Escape, with or without text, and kept going through typed text
+    //    and backspaces.
+    //  - Ctrl-P's tty_doprev_message() reads cw->maxcol and cw->data, which
+    //    lie past the end of the DisplayDesc allocation. One macOS
+    //    measurement (run 44990016952, msg_window at its default) ended in
+    //    SIGABRT at the Ctrl-P key itself, after "Signal received.". That
+    //    outcome depends on heap memory no rule here describes, so it is not
+    //    modelled: the port's tty_doprev_message() returns at once without a
+    //    message window, and the port aborts at the next key instead, one
+    //    screen later than macOS.
+    // getline.c:53-55: more() runs unless WIN_STOP is set, and WIN_STOP is
+    // then cleared whether or not it ran. With js/recorder_host.js's abort
+    // set to 'linux', cw is NULL before the message window exists, and line
+    // 55's store faults: report.c panictrace_handler() catches the SIGSEGV,
+    // writes "Signal received." to stderr and calls NH_abort().
+    if (recorderHost.abort === 'linux' && messageWindowId(state) === WIN_ERR)
         await NH_abort(state);
     const cw = messageWindow(state);
     if (display.toplin === TOPLINE_NEED_MORE && !(cw?.flags & WIN_STOP))

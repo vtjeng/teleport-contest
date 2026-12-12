@@ -19,27 +19,69 @@ import { DAT_LUA_FILES } from './dat_files.js';
 import { note_unported } from './unported.js';
 import { TRIBUTE_DATA } from './tribute_data.js';
 import { RECORDER_UID, regularize } from './unixunix.js';
+import { recorderHost } from './recorder_host.js';
 import { aligns, genders } from './roles.js';
 import { parseSnapshot } from './snapshot.js';
 import {
     vfsDeleteFile, vfsListFiles, vfsReadFile, vfsWriteFile,
 } from './storage.js';
 
-// The Phase II recorder runs on Linux, whose ext4 compares and stores file
-// names as exact bytes: an open() of "Castle.lua" does not open the
-// installed castle.lua. Every lookup of a file name in the playground, HOME
-// or the scorer's storage compares names under fileNameFold(), and every
-// such lookup goes through this file (scripts/playground-case.test.mjs).
-// `name` holds C's bytes, one per code unit, and the fold is the identity.
+// The judge's recorder ran on macOS, whose default volume format, APFS, is
+// case-insensitive and case-preserving: an open(), access() or fopen() of
+// "Castle.lua" opens the installed castle.lua, and creating "save/1000AGENT"
+// where "save/1000Agent" exists rewrites that file under its existing name.
+// On Linux's ext4 the same calls fail with ENOENT or create a second file.
+// Every lookup of a file name in the playground, HOME or the scorer's
+// storage compares names under fileNameFold(), and every such lookup goes
+// through this file (scripts/playground-case.test.mjs). js/recorder_host.js
+// selects macOS or Linux.
+//
+// `name` holds C's bytes, one per code unit. APFS compares a name as
+// UTF-8 text after canonical decomposition and Unicode case folding, so a
+// name with bytes above 0x7f is decoded and folded too. The macOS recorder
+// run 44669396862 showed it: #wizloaddes "\u212Anox" (KELVIN SIGN, which
+// decomposes to K) opened knox.lua, and "\u017Foko1-1" (LONG S, which folds
+// to s) opened soko1-1.lua. Run 44670028619 showed full folding: LIGATURE
+// FI + "re" opened fire.lua and "a" + LIGATURE ST + "ral" astral.lua, while
+// "f" + DOTLESS I + "re" and a byte that is not UTF-8 failed, and a save
+// made as "\u00c9lodie" restored as "\u00e9LODIE". toUpperCase().toLowerCase()
+// is JavaScript's nearest form of full case folding; DOTLESS I, which full
+// folding leaves alone, is kept, and CAPITAL SHARP S folds to "ss" as small
+// sharp s does.
+// Bytes that are not UTF-8, and text that is not one byte per code unit,
+// are compared exactly, behind a NUL no C string holds, so they never equal
+// a decoded name. A leading EF BB BF is a character of the name, not a
+// byte-order mark to drop.
+const UTF8 = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true });
+
+function unicodeFold(character) {
+    if (character === '\u0131') return character;
+    if (character === '\u1e9e') return 'ss';
+    return character.toUpperCase().toLowerCase();
+}
+
+// With js/recorder_host.js's filenames set to 'linux', names are the exact
+// bytes ext4 compares, and the fold is the identity.
 export function fileNameFold(name) {
-    return String(name);
+    const text = String(name);
+    if (recorderHost.filenames === 'linux') return text;
+    if (/^[\x00-\x7f]*$/u.test(text)) return asciiFold(text);
+    if (/[^\x00-\xff]/u.test(text)) return `\0${text}`;
+    let decoded;
+    try {
+        decoded = UTF8.decode(Uint8Array.from(text, (c) => c.charCodeAt(0)));
+    } catch {
+        return `\0${text}`;
+    }
+    return [...decoded.normalize('NFD')].map(unicodeFold).join('');
 }
 
 // C ref: the fopen(), access() and unlink() calls that files.c,
 // restore.c, save.c and topten.c make on the playground files the game
 // itself writes: save/<uid><plname> (set_savefile_name()), the bones files
 // (files_bones.js set_bonesfile_name()) and the record file. The port keeps
-// them in the scorer's storage under the name C used.
+// them in the scorer's storage under the name C used. On APFS a name that
+// differs only in case reaches the stored file, and a write keeps its name.
 // Returns the stored name `path` reaches, or `path` when none exists.
 function playgroundKey(path) {
     const files = vfsListFiles('');
@@ -54,9 +96,24 @@ export function playgroundReadFile(path) {
     return vfsReadFile(stored);
 }
 
-// Whether creat(path) or fopen(path, "w") can make a new file there. Linux's
-// ext4 takes any bytes in a name, so it always can.
+// Whether creat(path) or fopen(path, "w") can make a new file there. APFS
+// stores every name as UTF-8 and refuses to create one that is not: the call
+// fails with EILSEQ, where Linux's ext4 takes any bytes. The macOS recorder
+// run 45507166983 showed it: #save under a player name that unixmain.c
+// process_options() had cut to 31 bytes inside a three-byte character
+// printed "Cannot open save file." and the game went on, and the next
+// process found no save file. `path` holds C's bytes, one per code unit, as
+// fileNameFold() reads them; text that is not one byte per code unit is
+// already decoded and names nothing APFS refuses.
 export function playgroundCanCreate(path) {
+    const text = String(path);
+    if (recorderHost.filenames === 'linux') return true;
+    if (/^[\x00-\x7f]*$/u.test(text) || /[^\x00-\xff]/u.test(text)) return true;
+    try {
+        UTF8.decode(Uint8Array.from(text, (c) => c.charCodeAt(0)));
+    } catch {
+        return false;
+    }
     return true;
 }
 
@@ -494,22 +551,23 @@ const PLAYGROUND_NON_LUA_FILES = new Set([
 ]);
 
 // Every installed playground file under fileNameFold(), mapped to what an
-// open() of its name reaches: its kind and installed name.
+// open() of any spelling of it reaches on APFS: its kind and installed name.
 const INSTALLED_BY_FOLD = new Map([
     ...[...DAT_LUA_FILES].map((file) => [fileNameFold(file), { kind: 'lua', file }]),
     ...[...PLAYGROUND_NON_LUA_FILES].map((file) => [fileNameFold(file), { kind: 'file', file }]),
 ]);
 
 // errno values that path resolution and access() fail with; <errno.h> gives all the
-// same numbers on Linux and macOS.
+// same numbers on macOS, the judge's host, and on Linux.
 const ENOENT = 2;
 const EACCES = 13;
 const ENOTDIR = 20;
 
 // What fopen(name, "r") reaches with C's working directory in the playground,
-// following POSIX path resolution on the recorder's ext4 volume:
-// { kind: 'lua', file } for one of dat/'s Lua files, with `file` its
-// installed name; 'file' for another playground
+// following POSIX path resolution on the judge's case-insensitive APFS
+// volume: { kind: 'lua', file } for one of dat/'s Lua files, with `file` its
+// installed name whatever case `name` spells it in (so "Castle.lua" reaches
+// castle.lua, where Linux's fopen() fails); 'file' for another playground
 // file; 'directory' for the playground or its save directory; 'unknown' for
 // a name the game itself may have written ("<lock>.<n>", "bonD0.<n>",
 // anything in save/);
@@ -640,6 +698,8 @@ export function resolveHostRootPath(name) {
 // 'directory' for HOME itself, 'outside' for a name that climbs above HOME,
 // and { kind: 'absent', errno } as resolvePlaygroundPath() gives it. C joins
 // HOME and the name with "/", so even an absolute name resolves inside HOME.
+// HOME is on the same case-insensitive APFS volume, so ".NETHACKRC" opens
+// the config file.
 export function resolveRecorderHomePath(name, configfile) {
     let file = false;
     for (const part of String(name).split('/')) {
@@ -742,8 +802,9 @@ async function wizkit_addinv(obj, state) {
 
 // C ref: files.c proc_wizkit_line() (2558-2581). C's readobjnam() edits buf
 // in place: mungspaces() first, then cuts such as " named " write a NUL into
-// it, so wish_history_add() records the line as readobjnam() left it, which
-// readobjnam() hands back through env.buffer.
+// it. wish_history_add() therefore records the munged line up to the first
+// cut. readobjnam() here takes an immutable string, so the history gets the
+// whole munged line; only the m-prefixed wish menu shows the difference.
 export async function proc_wizkit_line(buf, state = game) {
     let line = buf;
     if (textBytes(line).length >= BUFSZ)
@@ -751,16 +812,15 @@ export async function proc_wizkit_line(buf, state = game) {
     const { readobjnam } = await import('./objnam_readobjnam.js');
     const { objectGenerationEnv } = await import('./object_generation.js');
     const { y_n } = await import('./cmd.js');
-    const buffer = {};
     const otmp = await readobjnam(
-        line, null, objectGenerationEnv({ state, askYesNo: y_n, buffer }),
+        line, null, objectGenerationEnv({ state, askYesNo: y_n }),
     );
 
     if (otmp) {
         const { hands_obj } = await import('./invent.js');
         if (otmp !== hands_obj) {
             const { wish_history_add } = await import('./zap.js');
-            wish_history_add(buffer.text(), state);
+            wish_history_add(mungspaces(line), state);
             await wizkit_addinv(otmp, state);
         }
     } else {
@@ -792,10 +852,8 @@ export async function read_wizkit(state = game) {
     state.configErrorFrame = config_error_init(null, 'WIZKIT');
 
     state.gc ??= {};
-    // parse_conf_file() yields null before each CHOOSE draw; a wizkit line's
-    // reports are already on the screen, so there is nothing to show then.
-    for (const configLine of parse_conf_file(text, state))
-        if (configLine) await proc_wizkit_line(configLine.line, state);
+    for (const { line } of parse_conf_file(text, state))
+        await proc_wizkit_line(line, state);
 
     const errors = config_error_done(state.configErrorFrame, state);
     if (errors) {

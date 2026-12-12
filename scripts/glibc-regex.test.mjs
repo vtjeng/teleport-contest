@@ -1,11 +1,12 @@
 // C refs: sys/share/posixregex.c over glibc 2.39's regcomp(), regexec() and
-// regerror() (js/glibc_regex.js).
+// regerror() (js/glibc_regex.js, selected by js/recorder_host.js).
 //
 // experiments/host-parity/regex-oracle/results/linux-glibc-2.39.tsv is what
 // regex-oracle.c printed on a Linux host with glibc 2.39
 // (results/linux-host.txt) for every pattern in cases.jsonl: the regcomp()
 // error code and regerror() text, or regexec()'s answer for each text. This
-// file asks the port the same questions and fails if any answer other than the two listed below differs.
+// file asks the port the same questions with the regex path set to linux and
+// fails if any answer other than the two listed below differs.
 
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -13,6 +14,7 @@ import { test } from 'node:test';
 
 import { regex_compile, regex_error_desc, regex_init, regex_match } from '../js/posixregex.js';
 import { glibc_regcomp, glibc_regexec } from '../js/glibc_regex.js';
+import { recorderHost } from '../js/recorder_host.js';
 import { Snapshots } from '../js/undo.js';
 
 const ORACLE = new URL('../experiments/host-parity/regex-oracle/', import.meta.url);
@@ -24,7 +26,7 @@ function answer(pattern, texts) {
     return `ok\t${texts.map((text) => (regex_match(text, re) ? '1' : '0')).join('')}`;
 }
 
-test('the port answers every oracle case as glibc 2.39 did', () => {
+test('with regex set to linux, the port answers every oracle case as glibc 2.39 did', () => {
     const [header, ...cases] = readFileSync(new URL('cases.jsonl', ORACLE), 'utf8')
         .trimEnd().split('\n').map((line) => JSON.parse(line));
     const logged = new Map(readFileSync(new URL('results/linux-glibc-2.39.tsv', ORACLE), 'utf8')
@@ -36,12 +38,18 @@ test('the port answers every oracle case as glibc 2.39 did', () => {
     // 17,700 patterns (make-cases.mjs), each answered by the oracle.
     assert.equal(cases.length, 17700);
     assert.equal(logged.size, cases.length);
+    const saved = recorderHost.regex;
+    recorderHost.regex = 'linux';
     const differ = [];
-    for (const { id, pattern } of cases) {
-        const want = logged.get(id);
-        // An isolated case's texts are a prefix of the header's list.
-        const texts = header.texts.slice(0, want.startsWith('ok\t') ? want.length - 3 : 0);
-        if (answer(pattern, texts) !== want) differ.push(pattern);
+    try {
+        for (const { id, pattern } of cases) {
+            const want = logged.get(id);
+            // An isolated case's texts are a prefix of the header's list.
+            const texts = header.texts.slice(0, want.startsWith('ok\t') ? want.length - 3 : 0);
+            if (answer(pattern, texts) !== want) differ.push(pattern);
+        }
+    } finally {
+        recorderHost.regex = saved;
     }
     // The two known differences (js/glibc_regex.js, header comment):
     // - "l(.*){0,2}\1{1,}" matches "Hello" by the POSIX rule (the group's
@@ -52,15 +60,21 @@ test('the port answers every oracle case as glibc 2.39 did', () => {
 });
 
 test('the error texts are glibc\'s', () => {
-    // One pattern per regcomp() error NetHack can show: "(" leaves a
-    // group open (REG_EPAREN), "*" repeats nothing (REG_BADRPT), "a\"
-    // ends in a backslash (REG_EESCAPE), "[" is REG_BADPAT because the
-    // pattern ends right after it, and "[[:foo:]]" names no class.
-    assert.equal(answer('(', []), 'err\t8\tUnmatched ( or \\(');
-    assert.equal(answer('*', []), 'err\t13\tInvalid preceding regular expression');
-    assert.equal(answer('a\\', []), 'err\t5\tTrailing backslash');
-    assert.equal(answer('[', []), 'err\t2\tInvalid regular expression');
-    assert.equal(answer('[[:foo:]]', []), 'err\t4\tInvalid character class name');
+    const saved = recorderHost.regex;
+    recorderHost.regex = 'linux';
+    try {
+        // One pattern per regcomp() error NetHack can show: "(" leaves a
+        // group open (REG_EPAREN), "*" repeats nothing (REG_BADRPT), "a\"
+        // ends in a backslash (REG_EESCAPE), "[" is REG_BADPAT because the
+        // pattern ends right after it, and "[[:foo:]]" names no class.
+        assert.equal(answer('(', []), 'err\t8\tUnmatched ( or \\(');
+        assert.equal(answer('*', []), 'err\t13\tInvalid preceding regular expression');
+        assert.equal(answer('a\\', []), 'err\t5\tTrailing backslash');
+        assert.equal(answer('[', []), 'err\t2\tInvalid regular expression');
+        assert.equal(answer('[[:foo:]]', []), 'err\t4\tInvalid character class name');
+    } finally {
+        recorderHost.regex = saved;
+    }
 });
 
 test('a back-reference search gives up with REG_ESPACE past its budget', () => {

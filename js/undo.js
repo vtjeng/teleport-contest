@@ -262,12 +262,6 @@ function matches(obj, rec) {
     const n = vals.length;
     switch (rec.kind) {
     case ARRAY:
-        if (obj.length !== n) return false;
-        for (let i = 0; i < n; i++) if (differ(obj[i], vals[i])) return false;
-        return true;
-    // The same loop as for an array, kept apart for speed: one loop that
-    // reads both arrays and typed arrays (the vision.c buffers among them)
-    // reads each element more slowly, as with elementMatches() for objects.
     case TYPED:
         if (obj.length !== n) return false;
         for (let i = 0; i < n; i++) if (differ(obj[i], vals[i])) return false;

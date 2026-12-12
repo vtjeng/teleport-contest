@@ -110,12 +110,11 @@ test('every finish_steps() call says how its impossible() reports print', () => 
             const handler = node.arguments[1];
             const written = handler ? text.slice(handler.start, handler.end) : '';
             // A handler is impossible_printer(...), sync_impossible, or a
-            // caller's handler with one of them behind it; a bare caller's
-            // handler may be undefined. vision.js vision_recalc_async() takes
-            // a Livesnap import's silent handler that way. sync_impossible(text,
+            // caller's handler with sync_impossible behind it; a bare
+            // caller's handler may be undefined. sync_impossible(text,
             // state) needs the state as third argument. detect.js keeps one
             // impossible_printer(state) in `printer` across a map loop.
-            const waits = /(^|\?\? )impossible_printer\(/u.test(written)
+            const waits = /^impossible_printer\(/u.test(written)
                 || (name === 'detect.js' && written === 'printer');
             const queues = /(^|\?\? )sync_impossible$/u.test(written)
                 && node.arguments.length === 3;

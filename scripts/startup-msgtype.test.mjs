@@ -40,6 +40,7 @@ import {
     ttyUrgentPline,
     UnsupportedCustomPlineFlagsError,
 } from '../js/tty_message.js';
+import { recorderHost } from '../js/recorder_host.js';
 import { NO_COLOR } from '../js/terminal.js';
 import { encglyph } from '../js/windows.js';
 import {
@@ -48,6 +49,11 @@ import {
 } from './run-startup-msgtype.mjs';
 import { setWinStop, winStop } from './test-fixtures/win-stop.mjs';
 import { windowsUp } from './test-fixtures/windows-up.mjs';
+
+// These cases pin Apple Libc's regex answers, so they select the macOS arm
+// of js/recorder_host.js's regex field themselves rather than rely on its
+// default. Callers read the field when they run.
+recorderHost.regex = 'macos';
 
 const MESSAGE_TYPES = allopt.find(({ name }) => name === 'message types');
 
@@ -168,9 +174,9 @@ test('invalid MSGTYPE rows preserve prior rules and later rows continue', () => 
     assert.equal(msgtype_type('other', false, parsed), MSGTYP_NORMAL);
     assert.equal(msgtype_type('other', true, parsed), MSGTYP_NOREP);
     assert.equal(parsed.configErrorFrame.num_errors, 2);
-    // glibc regerror() for REG_ERANGE (the glibc 2.39 oracle's "[z-a]").
+    // macOS regerror() for REG_ERANGE (Apple Libc regex/FreeBSD/regerror.c).
     assert.match(parsed.configErrorFrame.output[1],
-        /MSGTYPE regex error: Invalid range end/u);
+        /MSGTYPE regex error: invalid character range/u);
     assert.match(parsed.configErrorFrame.output[3],
         /Unknown message type 'unknown'/u);
 });
@@ -199,16 +205,16 @@ test('posixregex.c keeps the last regcomp() error code', () => {
     const regex = regex_init();
     assert.equal(regex_error_desc(regex), 'no explanation');
     assert.equal(regex_error_desc(null), 'no regexp');
-    // [z-a] runs backwards: REG_ERANGE, in glibc regerror()'s words.
+    // [z-a] runs backwards: REG_ERANGE, in macOS regerror()'s words.
     assert.equal(regex_compile('[z-a]', regex), false);
-    assert.equal(regex_error_desc(regex), 'Invalid range end');
+    assert.equal(regex_error_desc(regex), 'invalid character range');
     assert.equal(regex_match('a', regex), false);
-    // A later success clears the code. In glibc's extended regex \1 is a
-    // back-reference to the group's last capture, so (a){2}\1 is "aaa".
+    // A later success clears the code. In macOS's extended regex \1 is
+    // the digit 1, so (a){2}\1 is the text "aa1".
     assert.equal(regex_compile(String.raw`(a){2}\1`, regex), true);
     assert.equal(regex_error_desc(regex), 'no explanation');
-    assert.equal(regex_match('aaa', regex), true);
-    assert.equal(regex_match('aa1', regex), false);
+    assert.equal(regex_match('aaa1', regex), true);
+    assert.equal(regex_match('aaa', regex), false);
 });
 
 test('all twelve ASCII POSIX character classes pin both memberships', () => {
