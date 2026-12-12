@@ -350,6 +350,32 @@ function rebuildTransparencyIndex(state) {
     }
 }
 
+// For Livesnap (js/livesnap.js visionIndex()): the rows of the
+// transparency index, vision.c's file-static viz_clear, left_ptrs and
+// right_ptrs, where the game's differ from what vision_reset() rebuilds
+// from the level, as a restore does. C changes the index point by point,
+// and some callers change it where the map still says otherwise:
+// mkmaze.c mv_bubble() unblocks the Plane of Water's bubble squares even
+// under a gas cloud, and dig_point() and fill_point() leave pointers that a
+// row rebuild does not. Each row is [viz_clear, left_ptrs, right_ptrs] as
+// arrays. It rebuilds the index to compare and then puts the game's back,
+// so the game is left as it was.
+export function transparencyRowsUnlikeReset(state = game) {
+    const grids = [viz_clear, left_ptrs, right_ptrs];
+    const saved = grids.map((g) => g.map((row) => row.slice()));
+    rebuildTransparencyIndex(state);
+    const rows = {};
+    for (let y = 0; y < ROWNO; y++)
+        if (grids.some((g, k) => g[y].some((v, x) => v !== saved[k][y][x]))) rows[y] = saved.map((g) => [...g[y]]);
+    grids.forEach((g, k) => g.forEach((row, y) => row.set(saved[k][y])));
+    return rows;
+}
+
+// The import's side of transparencyRowsUnlikeReset(), after vision_reset().
+export function setTransparencyRows(rows) {
+    for (const [y, row] of Object.entries(rows)) [viz_clear, left_ptrs, right_ptrs].forEach((g, k) => g[y].set(row[k]));
+}
+
 // C vision_reset publishes readiness only after rebuilding its level index.
 export function vision_reset(state = game) {
     if (!state.level) return;
@@ -819,10 +845,11 @@ function* rogue_vision(next, rmin, rmax, state, draw) {
 // It also prints display.c wall_angle()'s impossible() where C does: newsym()
 // reaches back_to_glyph() for each wall that comes into view, and C's report
 // interrupts the recalculation with the squares updated so far on the screen
-// and the hero not yet redrawn.
+// and the hero not yet redrawn. A caller that must not print it, such as a
+// Livesnap import's redraw, passes env.onImpossible, as finish_steps() takes it.
 export async function vision_recalc_async(control = 0, env = {}) {
     const state = env.state ?? game;
-    await finish_steps(recalc_steps(control, env), impossible_printer(state));
+    await finish_steps(recalc_steps(control, env), env.onImpossible ?? impossible_printer(state));
     if (state === game) await emitQueuedNotices(state);
 }
 
@@ -954,7 +981,9 @@ function* recalc_steps(control, env) {
     // C ref: vision.c vision_recalc(), Blind branch. Keep COULD_SEE so
     // monster line-of-sight remains available, but grant the hero no
     // IN_SIGHT cells and remove anything which was visible previously.
-    if (control !== 2 && Blind(u)) {
+    // vision.c:545 tests u.uswallow first, so an engulfed blind hero takes
+    // the swallow arm and still reaches do_light_sources() below.
+    if (control !== 2 && !u.uswallow && Blind(u)) {
         const oldArray = state.viz_array;
         state.viz_array = next;
         state.active_buf = spare;

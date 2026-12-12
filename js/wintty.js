@@ -14,7 +14,9 @@ import {
     ROWNO,
     WIN_ERR,
 } from './const.js';
-import { redraw_map, status_initialize } from './display.js';
+import {
+    move_tty_clip, redraw_map, redraw_map_cells, status_initialize,
+} from './display.js';
 import { nh_terminate } from './end.js';
 import { game } from './gstate.js';
 import {
@@ -279,16 +281,17 @@ export async function bail(mesg, state = game) {
 }
 
 // wintty.c:471-490.  CLIPPING is enabled by config.h.  tty_cliparound()'s
-// redraw_map(TRUE) is left to the caller's next flush: _buildScreenOutput()
-// repaints every map row of the clip window from the cells' displayed glyphs.
+// redraw_map(TRUE) marks every map cell here and leaves the printing to the
+// caller's next flush.
 export function newclipping(x, y, state = game) {
     const wt = winttyState(state);
     const { rows, cols } = state.nhDisplay;
     if (cols < COLNO || rows < 1 + ROWNO + statusRows(state)) {
         setclipped(state); /* sets clipping=TRUE */
-        if (x) tty_cliparound(x, y, state);
+        if (x && tty_cliparound(x, y, state)) redraw_map_cells();
     } else {
         wt.clipping = false;
+        move_tty_clip(wt.clipx ?? 0, wt.clipy ?? 0, 0, 0, state);
         wt.clipx = 0;
         wt.clipy = 0;
     }
@@ -302,6 +305,7 @@ export function setclipped(state = game) {
     const wt = winttyState(state);
     const display = state.nhDisplay;
     wt.clipping = true;
+    move_tty_clip(wt.clipx ?? 0, wt.clipy ?? 0, 0, 0, state);
     wt.clipx = 0;
     wt.clipy = 0;
     wt.clipxmax = display.cols;
@@ -310,8 +314,8 @@ export function setclipped(state = game) {
 
 // C ref: win/tty/wintty.c tty_cliparound() (3817-3843), without its closing
 // redraw_map(TRUE): it returns true where C makes that call, and the async
-// cliparound() below makes it.  A synchronous caller leaves the redraw to its
-// next flush, which repaints every map row of the moved clip window.
+// cliparound() below makes it.  A synchronous caller marks the cells with
+// redraw_map_cells() and leaves the printing to its next flush.
 export function tty_cliparound(x, y, state = game) {
     const wt = winttyState(state);
     const display = state.nhDisplay;
@@ -335,6 +339,7 @@ export function tty_cliparound(x, y, state = game) {
             wt.clipymax + Math.trunc((wt.clipymax - wt.clipy) / 2));
         wt.clipy = wt.clipymax - height;
     }
+    move_tty_clip(oldx, oldy, wt.clipx, wt.clipy, state);
     return wt.clipx !== oldx || wt.clipy !== oldy;
 }
 
@@ -432,6 +437,52 @@ export function tty_status_state(state = game) {
         };
     }
     return state._ttyStatus;
+}
+
+// Each status row's cw->data, and the row the terminal shows, as strings
+// of one cell each. A Livesnap record carries the data where they differ
+// (js/livesnap.js statusData()).
+export function tty_status_rows(state = game) {
+    const tty = tty_status_state(state);
+    return { data: tty.data.map((row) => [...row]), shown: tty.screen.map((row) => row.map((cell) => cell?.ch ?? ' ')) };
+}
+
+// A Livesnap import's status data: the record's rows, or else the rows the
+// terminal shows, which is what the exporting game held.
+export function tty_status_restore_data(rows, state = game) {
+    const tty = tty_status_state(state);
+    // A status cell the exporting game shows unlike the import's status pass
+    // (display.js restoreScreenCells() left it as an overlay) holds a value
+    // its tty drew before the field changed without a bot(), such as a
+    // capacity or hunger state still to be redrawn. Below the map, only
+    // wintty.c writes there, so the cell becomes the tty's own; each field
+    // keeps the text the row shows where it lies (tty_status[BEFORE]), so the
+    // next status pass redraws it, and finalx[row][BEFORE] reaches the row's
+    // shown end, so a shorter row then erases the rest.
+    // BL_TERRAIN's value, iflags.terrain_typ, is not in the record, and the
+    // import classifies the terrain afresh (js/livesnap_import.js), so a
+    // terrain text unlike the import's is not one this game's state gives. A
+    // row that differs from the terrain field on is left as the screen shows
+    // it, and the import's tty keeps its own idea of that row.
+    tty.screen.forEach((cells, row) => {
+        const screenRow = statusScreenRow(row, state);
+        const overlay = state._screenOverlay;
+        if (screenRow <= ROWNO || !overlay?.size) return;
+        const columns = cells.map((_, c) => c).filter((c) => overlay.has(`${screenRow}:${c}`));
+        const terrain = tty.before.get('terrain');
+        if (!columns.length || (terrain?.y === row && columns.some((c) => c >= terrain.x - 1))) return;
+        for (const c of columns) {
+            const cell = overlay.get(`${screenRow}:${c}`);
+            cells[c] = cell.ch === ' ' && !cell.attr ? null : { ch: cell.ch, color: cell.color, attr: cell.attr };
+            dropStatusOverlay(state, screenRow, c);
+        }
+        const shown = cells.map((cell) => cell?.ch ?? ' ').join('');
+        tty.finalx[row] = Math.max(tty.finalx[row], shown.trimEnd().length);
+        for (const field of tty.before.values())
+            if (field.y === row) field.text = shown.slice(field.x - 1, field.x - 1 + field.lth);
+    });
+    const source = rows ?? tty_status_rows(state).shown;
+    tty.data.forEach((row, i) => source[i].forEach((ch, c) => { row[c] = ch; }));
 }
 
 // The terminal row status row `row` is drawn on.

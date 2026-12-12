@@ -15,18 +15,12 @@ import {
     regex_init,
     regex_match,
 } from '../js/posixregex.js';
-import { recorderHost } from '../js/recorder_host.js';
 import {
     loadStartupAutopickupExceptionRecipe,
     STARTUP_AUTOPICKUP_EXCEPTION_CASES,
     verifyStartupAutopickupExceptionSegment,
 } from './run-startup-autopickup-exception.mjs';
 import { withSerializedGrids } from './terminal-grid-capture.mjs';
-
-// These cases pin Apple Libc's regex answers, so they select the macOS arm
-// of js/recorder_host.js's regex field themselves rather than rely on its
-// default. Callers read the field when they run.
-recorderHost.regex = 'macos';
 
 const AUTOPICKUP_EXCEPTIONS = allopt.find(
     ({ name }) => name === 'autopickup exceptions',
@@ -137,14 +131,14 @@ test('the source sscanf accidents accept unclosed and 254-byte mappings', () => 
 });
 
 test('POSIX ERE validation accepts source syntax that JavaScript misreads', () => {
-    // macOS regcomp() accepts each; "\\d" is a literal backslash and d, and
-    // a "{" with no digit after it is a literal brace.
+    // glibc regcomp() accepts each; "\\d" is a literal backslash and d, and
+    // "{,2}" bounds the repetition from 0 to 2, as the oracle's "a{,2}"
+    // (experiments/host-parity/regex-oracle/results/linux-glibc-2.39.tsv).
     for (const pattern of [
         '[[:digit:]]+ wand',
         '([a-z]+|scroll){1,3}',
         String.raw`\\d+`,
         'wand{,2}',
-        '[[:<:]]wand',
     ]) {
         const parsed = parseNethackrc(
             `AUTOPICKUP_EXCEPTION=\">${pattern}\"\n`,
@@ -153,23 +147,20 @@ test('POSIX ERE validation accepts source syntax that JavaScript misreads', () =
         assert.deepEqual(parsed.configErrorFrame.output, [], pattern);
     }
 });
-// Each pattern and its regerror() text are a row of the macOS oracle table
-// (experiments/host-parity/regex-oracle/, run 44628090866), except
-// "(?:wand)", "a+?" and "wand|", which follow from the oracle's "(?i)a",
-// "a+?" and "spear|".
-test('POSIX ERE compile failures report macOS libc diagnostics', () => {
+// Each pattern and its regerror() text are a row of the glibc 2.39 oracle
+// table (experiments/host-parity/regex-oracle/results/linux-glibc-2.39.tsv),
+// except "(?:wand)", which follows from the oracle's "(?i)a": "?" after "("
+// repeats nothing.
+test('POSIX ERE compile failures report glibc diagnostics', () => {
     const cases = [
-        ['(', 'parentheses not balanced'],
-        ['[z-a]', 'invalid character range'],
-        ['(?:wand)', 'repetition-operator operand invalid'],
-        ['a+?', 'repetition-operator operand invalid'],
-        ['wand|', 'empty (sub)expression'],
-        ['[[:foo:]]', 'invalid character class'],
-        ['a{2,1}', 'invalid repetition count(s)'],
-        ['a{1,', 'braces not balanced'],
-        ['a{1', 'braces not balanced'],
-        ['a{256}', 'maximum repetition exceeds 255'],
-        ['\\', 'trailing backslash (\\)'],
+        ['(', 'Unmatched ( or \\('],
+        ['[z-a]', 'Invalid range end'],
+        ['(?:wand)', 'Invalid preceding regular expression'],
+        ['[[:foo:]]', 'Invalid character class name'],
+        ['a{2,1}', 'Invalid content of \\{\\}'],
+        ['a{1,', 'Unmatched \\{'],
+        ['a{1', 'Unmatched \\{'],
+        ['\\', 'Trailing backslash'],
     ];
     for (const [pattern, diagnostic] of cases) {
         const line = `AUTOPICKUP_EXCEPTION=\">${pattern}\"`;
@@ -181,21 +172,20 @@ test('POSIX ERE compile failures report macOS libc diagnostics', () => {
         ], pattern);
     }
 });
-// One pattern for each regcomp() error macOS reports for a pattern NetHack
-// can pass, each a row of the macOS oracle table.
+// One pattern for each regcomp() error glibc reports for a pattern NetHack
+// can pass, each a row of the glibc 2.39 oracle table.
 test('the POSIX validator covers each libc diagnostic category it emits', () => {
     const failures = [
-        ['[[=ab=]]', 'invalid collating element'],
-        ['[[:foo:]]', 'invalid character class'],
-        ['\\', 'trailing backslash (\\)'],
-        ['[a', 'brackets ([ ]) not balanced'],
-        ['(', 'parentheses not balanced'],
-        ['a{1', 'braces not balanced'],
-        ['a{2,1}', 'invalid repetition count(s)'],
-        ['[z-a]', 'invalid character range'],
-        ['a+?', 'repetition-operator operand invalid'],
-        ['(|a)', 'empty (sub)expression'],
-        ['a{256}', 'maximum repetition exceeds 255'],
+        ['[', 'Invalid regular expression'],
+        ['[[=ab=]]', 'Invalid collation character'],
+        ['[[:foo:]]', 'Invalid character class name'],
+        ['\\', 'Trailing backslash'],
+        ['[a', 'Unmatched [, [^, [:, [., or [='],
+        ['(', 'Unmatched ( or \\('],
+        ['a{1', 'Unmatched \\{'],
+        ['a{2,1}', 'Invalid content of \\{\\}'],
+        ['[z-a]', 'Invalid range end'],
+        ['+1', 'Invalid preceding regular expression'],
     ];
     for (const [pattern, diagnostic] of failures) {
         const regex = regex_init();
@@ -204,16 +194,15 @@ test('the POSIX validator covers each libc diagnostic category it emits', () => 
     }
 });
 test('the POSIX validator accepts non-JavaScript bracket and branch syntax', () => {
-    // Each compiles on macOS (oracle table), including the BSD word start
-    // [[:<:]], the character name [[.space.]] and the literal brace {,1}.
+    // Each compiles with glibc (oracle table), including the empty
+    // alternative (a|) and the bound a{,2}, which JavaScript reads otherwise.
     for (const pattern of [
         '[[:digit:]]',
         '[[=a=]]',
         '[[.a.]]',
-        '[[.space.]]',
-        '[[:<:]]',
-        '{,1}',
         '()',
+        '(a|)',
+        'a{,2}',
     ]) {
         const regex = regex_init();
         assert.equal(regex_compile(pattern, regex), true, pattern);
@@ -246,7 +235,7 @@ test('the source-owned helper prepends to the sole ga.apelist state', () => {
 });
 
 test('startup installation retains each parsed node and compiled regex', () => {
-    // macOS reads \1 in an extended regex as the digit 1.
+    // glibc reads \1 in an extended regex as a back-reference to the group.
     const parsed = parseNethackrc(
         'AUTOPICKUP_EXCEPTION=">(wand)\\1"\n',
     );
@@ -254,10 +243,10 @@ test('startup installation retains each parsed node and compiled regex', () => {
     installParsedGa(state, parsed);
     assert.equal(state.ga.apelist, parsed.ga.apelist);
     assert.equal(state.ga.apelist.regex, parsed.ga.apelist.regex);
-    assert.equal(regex_match('wand1', state.ga.apelist.regex), true);
-    assert.equal(regex_match('wandwand', state.ga.apelist.regex), false);
+    assert.equal(regex_match('wandwand', state.ga.apelist.regex), true);
+    assert.equal(regex_match('wand1', state.ga.apelist.regex), false);
 });
-test('startup installation keeps a repeated group before a digit escape',
+test('startup installation keeps a repeated group before its back-reference',
     () => {
         const parsed = parseNethackrc(
             String.raw`AUTOPICKUP_EXCEPTION=">(wand){2}\1"` + '\n',
@@ -265,8 +254,9 @@ test('startup installation keeps a repeated group before a digit escape',
         const state = {};
         installParsedGa(state, parsed);
         assert.equal(state.ga.apelist, parsed.ga.apelist);
-        assert.equal(regex_match('>wandwand1', state.ga.apelist.regex), true);
-        assert.equal(regex_match('>wandwandwand', state.ga.apelist.regex), false);
+        // The back-reference repeats the group's last capture, "wand".
+        assert.equal(regex_match('>wandwandwand', state.ga.apelist.regex), true);
+        assert.equal(regex_match('>wandwand1', state.ga.apelist.regex), false);
     });
 test('the fresh autopickup-exception matrix carries replay inputs only', () => {
     const recipe = loadStartupAutopickupExceptionRecipe();

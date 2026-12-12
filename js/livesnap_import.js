@@ -97,11 +97,11 @@
 // Known gaps, each listed with its evidence in docs/testing.md, "Deliberate
 // gaps". C state that FIELDS.md has no field for starts as a C restore in a
 // new process starts it: the shops already reported untended (shk.c
-// empty_shops[]), gc.clicklook_cc, the debug-mode
+// empty_shops[], which our own records carry), gc.clicklook_cc, the debug-mode
 // options debug_mongen and debug_hunger (which our own records carry in an
 // extension), the vision table #wizloadlua leaves
 // (deriveState()) and the monster-generation order makemon.c sorts once per
-// process. iflags.getloc_travelmode is read from our own records' screen
+// process (which our own records carry, restoreMongenOrder()). iflags.getloc_travelmode is read from our own records' screen
 // extension, and from another writer's message history, staying clear when
 // the history no longer shows it (travelModeFromHistory()). The message ring's next write slot is set to 1
 // (restoreHistoryState()). The status line, including which fields are still
@@ -123,7 +123,10 @@ import {
 import { GameMap } from './game.js';
 import { STATUS_FIELDS } from './status_field_data.js';
 import { messageWindow } from './tty_message.js';
-import { setToplinesDirectly, setToplinesViaUpdateTopl } from './topl.js';
+import { setToplinesDirectly, setToplinesViaUpdateTopl, updateToplLines } from './topl.js';
+import { init_rect } from './rect.js';
+import { restore_des_coder } from './sp_lev.js';
+import { tty_status_restore_data } from './wintty.js';
 import { dungeon_at } from './dungeon_table.js';
 import { lcase, utf8Text } from './hacklib.js';
 import { init_mapseen, lastseentyp_grid, ledger_to_dlev, ledger_to_dnum, level_info } from './dungeon.js';
@@ -133,7 +136,7 @@ import { set_uasmon } from './polyself.js';
 import { roles } from './roles.js';
 import { notice_mon_off, notice_mon_on } from './hack.js';
 import { reset_glyphmap } from './display_glyphmap.js';
-import { init_vision_globals, vision_reset, vision_recalc_async } from './vision.js';
+import { init_vision_globals, setTransparencyRows, vision_reset, vision_recalc, vision_recalc_async } from './vision.js';
 import {
     bot, docrt, flush_screen, installLevel, reglyph_darkroom, timebot_now, map_glyphinfo, remembered_glyph_from_presentation, show_glyph_cell, restoreScreenCells, status_redraw_restored,
 } from './display.js';
@@ -147,7 +150,7 @@ import { assign_graphics, load_symset } from './symbols.js';
 import { add_menu_coloring_parsed, match_str2attr, match_str2clr } from './coloratt.js';
 import { parse_status_hl1 } from './options.js';
 import { NO_COLOR } from './terminal.js';
-import { ALTAR, Is_rogue_level, PRIMARYSET, ROGUESET, W_QUIVER, W_SWAPWEP } from './const.js';
+import { ALTAR, BL_EXP, BL_HD, BL_XP, COLNO, Is_rogue_level, PRIMARYSET, ROGUESET, W_QUIVER, W_SWAPWEP } from './const.js';
 import { WORN_SLOTS } from './worn.js';
 import {
     FOUNTAIN, GRAVE, LFILE_EXISTS, LS_MONSTER, LS_OBJECT, NON_PM, OBJ_BURIED, OBJ_CONTAINED,
@@ -157,7 +160,8 @@ import {
     I_SPECIAL, MV_KNOWS_EGG, NHCORE_ENTER_TUTORIAL, NHCORE_LEAVE_TUTORIAL, NUM_NHCORE_CALLS, G_GENOD, G_EXTINCT, MAX_TYPE, SHOPBASE,
 } from './const.js';
 import { BOULDER, GEM_CLASS, GLOB_OF_BLACK_PUDDING, GLOB_OF_GRAY_OOZE, SPBOOK_CLASS, WAND_CLASS } from './objects.js';
-import { PM_GRAY_OOZE } from './monsters.js';
+import { G_NOCORPSE, PM_ERINYS, PM_GRAY_OOZE } from './monsters.js';
+import { init_mongen_order } from './makemon.js';
 import { S_cloud, S_poisoncloud } from './symbols.js';
 import { regex_compile, regex_init } from './posixregex.js';
 import { changed_key_binds, key2txt } from './cmd.js';
@@ -1013,6 +1017,29 @@ function repeatNode(e) {
     }
 }
 
+// The text topl.c update_topl() wrapped into `text`, the inverse of
+// js/topl.js updateToplLines(): of the newlines, those where it split a long
+// line go back to the spaces they replaced, and those the message itself
+// holds stay (a config file error's "\n[early]", a Lua traceback). The
+// first split is the newline that, alone turned back into a space, is where
+// updateToplLines() splits; the rest of the text is then solved the same way.
+// Two texts can wrap alike when the row holds no other space, so a split
+// within the row is tried first, from its right end, and only then the
+// first space past it that updateToplLines() falls back to. Null when no
+// wrapping gives `text`; the callers then turn every newline back.
+export function unsplitToplLines(text, cols) {
+    if (text.length < cols) return text;
+    const splits = [...text.matchAll(/\n/g)].map((m) => m.index).filter((s) => s > 0)
+        .sort((a, b) => (b < cols) - (a < cols) || (a < cols ? b - a : a - b));
+    for (const s of splits) {
+        const head = text.slice(0, s);
+        if (updateToplLines(`${head} ${text.slice(s + 1)}`, cols)[0] !== head) continue;
+        const tail = unsplitToplLines(text.slice(s + 1), cols);
+        if (tail !== null) return `${head} ${tail}`;
+    }
+    return updateToplLines(text, cols).length === 1 ? text : null;
+}
+
 // HistoryState (FIELDS 12.2): the tty message window's ring and the
 // statics beside it.
 function restoreHistoryState(state, h) {
@@ -1038,7 +1065,8 @@ function restoreHistoryState(state, h) {
     const gap = h.oldestAtNextWrite ? rows - h.messages.length : 0;
     // A wrapped line's newlines replaced spaces (js/livesnap.js
     // HistoryState()); the port keeps the text unwrapped.
-    const unwrap = (m) => (m.move == null ? m.text : m.text.replaceAll('\n', ' '));
+    const cols = state.nhDisplay?.cols ?? 80;
+    const unwrap = (m) => (m.move == null ? m.text : unsplitToplLines(m.text, cols) ?? m.text.replaceAll('\n', ' '));
     h.messages.forEach((m, n) => {
         const i = (base + n + (n > 0 ? gap : 0)) % rows;
         cw.data[i] = unwrap(m);
@@ -1063,7 +1091,7 @@ function restoreHistoryState(state, h) {
     // has no move and holds no wrap newlines, as in the ring above; it is put
     // back as topl.c left it, so ^P and the next export see it unsplit.
     if (pm && pm.move == null) setToplinesDirectly(pm.text, state);
-    else setToplinesViaUpdateTopl(pm ? pm.text.replaceAll('\n', ' ') : '', state, !pm ? state._ttyToplinesMove : num(pm.move));
+    else setToplinesViaUpdateTopl(pm ? unsplitToplLines(pm.text, cols) ?? pm.text.replaceAll('\n', ' ') : '', state, !pm ? state._ttyToplinesMove : num(pm.move));
     state._ttyPreviousMessage = h.repeatSuppressionMessage;
     state.iflags.last_msg = at(X.MESSAGE_KIND, h.lastMessageKind);
     state.gl.last_hider = idNumber(h.lastHidingMonster);
@@ -1239,7 +1267,12 @@ function restoreMonsterVitality(mvitals, records) {
     for (const [name, v] of Object.entries(records)) {
         const mv = mvitals[unspecies(name)];
         if (!mv) continue;
-        mv.mvflags = (mv.mvflags & ~(G_GENOD | G_EXTINCT)) | (v.genocided ? G_GENOD : 0) | (v.extinct ? G_EXTINCT : 0);
+        // read.c do_class_genocide() and do_genocide() set G_NOCORPSE with
+        // G_GENOD (2749, 2965), which mkobj.c and mon.c then read; the only
+        // other G_GENOD, a dead mail daemon's (mon.c:3157), has it from
+        // allmain.c:801's mons[].geno.
+        mv.mvflags = (mv.mvflags & ~(G_GENOD | G_EXTINCT)) | (v.genocided ? G_GENOD | G_NOCORPSE : 0)
+            | (v.extinct ? G_EXTINCT : 0);
         Object.assign(mv, { born: v.born, died: v.died, seen_close: v.seenClose ? 1 : 0,
             photographed: v.photographed ? 1 : 0 });
     }
@@ -1510,13 +1543,29 @@ function installCurrent(state, snap) {
     }
 }
 
+// makemon.c mongen_order[] as our own records' extension gives it
+// (js/livesnap.js mongenOrder()): sorted, with the erinys moved back to the
+// index it had in the exporting game. Without the extension the table stays
+// unsorted, as in a fresh process, until the first mkclass(). Moving the
+// erinys leaves the others in their sorted order, so the result does not
+// depend on whether adj_erinys() has run yet.
+function restoreMongenOrder(state, saved) {
+    if (!saved) return;
+    init_mongen_order(state);
+    const order = state._mongen_order;
+    order.splice(order.indexOf(PM_ERINYS), 1);
+    order.splice(saved.erinysIndex, 0, PM_ERINYS);
+}
+
 // ── Timers (FIELDS 9.5) and light sources (FIELDS 9.4) ──
 
-function restoreTimers(r, global, snaps, currentId) {
+// A timer whose tid a later one repeats is built from our own records'
+// extension (js/livesnap.js sharedTimerIds()), keyed by queue position.
+function restoreTimers(r, global, snaps, currentId, shared = {}) {
     const records = global.entities.timers;
     const live = [];
-    for (const id of global.scheduler.timerQueue) {
-        const t = records[id];
+    for (const [i, id] of global.scheduler.timerQueue.entries()) {
+        const t = shared[i] ?? records[id];
         const isLevel = t.kind === 'level';
         const timer = { next: null, timeout: num(t.deadline), tid: idNumber(id),
             kind: isLevel ? TIMER_LEVEL : TIMER_OBJECT, func_index: ix('timerAction', t.action),
@@ -1630,7 +1679,30 @@ export async function import_livesnap(record, state) {
     restoreKnowledgeState(state, global.knowledge, global.dungeon.generatedLevels);
     restoreProgressState(state, global.progress);
     restoreStaticOverlays(state, global.staticOverlays);
+    restoreMongenOrder(state, parts.presentation?.extensions?.[X.MONGEN_ORDER]);
+    // Our own records' iflags.invis_goldsym (js/livesnap.js statusGold()),
+    // before the redraw draws the status line with it.
+    state.iflags.invis_goldsym = Boolean(parts.presentation?.extensions?.[X.STATUS_GOLD]?.invisible);
+    // Our own records' shk.c empty_shops[] (js/livesnap.js emptyShops()).
+    parts.presentation?.extensions?.[X.EMPTY_SHOPS]?.rooms.forEach((room, i) => { state.shk_empty_shops[i] = room; });
     restoreCommandContextState(r, global.commandContext);
+    // Our own records' bytes after the jingle's NUL (js/livesnap.js jingleBytes()).
+    state.context.jingle = parts.presentation?.extensions?.[X.JINGLE_BYTES]?.bytes ?? state.context.jingle;
+    // Our own records' leftover level regions (js/livesnap.js levelRegions()).
+    state.lregions = structuredClone(parts.presentation?.extensions?.[X.LEVEL_REGIONS]?.regions ?? []);
+    // Our own records' free rectangles (js/livesnap.js freeRects()).
+    const rects = parts.presentation?.extensions?.[X.FREE_RECTS]?.rects;
+    if (rects) {
+        init_rect();
+        state.rect_cnt = rects.length;
+        rects.forEach(([lx, ly, hx, hy], i) => Object.assign(state.nhrect[i], { lx, ly, hx, hy }));
+    }
+    // Our own records' leftover level coder (js/livesnap.js desCoder()).
+    const coder = parts.presentation?.extensions?.[X.DES_CODER];
+    if (coder) restore_des_coder(state, coder);
+    // Our own records' cmd.c gc.clicklook_cc (js/livesnap.js clickPosition()).
+    const click = parts.presentation?.extensions?.[X.CLICK_POSITION];
+    if (click) state.clicklook_cc = { x: click.x, y: click.y };
     restoreHistoryState(state, global.history);
     // questpgr.c's static Lua state: once made, the pager draws nothing.
     if (global.scriptState.data.questTextLoaded) state.questlua = ['law', 'neutral', 'chaos'];
@@ -1665,7 +1737,7 @@ export async function import_livesnap(record, state) {
         bills.get(part).push(oid);
     }
     for (const [lid, ids] of bills) if (snaps.get(lid)) snaps.get(lid).billobjs = r.chain(ids, 'nobj');
-    restoreTimers(r, global, snaps, currentId);
+    restoreTimers(r, global, snaps, currentId, parts.presentation?.extensions?.[X.SHARED_TIMER_IDS]);
     restoreLights(r, global, snaps, currentId);
     state._savedLevels = {};
     for (const [lid, snap] of snaps) {
@@ -1674,6 +1746,9 @@ export async function import_livesnap(record, state) {
         if (ids.length) snap.level._objlistOrder = ids;
         delete snap.subrooms;
         delete snap.glyphs;
+        // Our own records' region-tmstamp (js/livesnap.js regionStamps()).
+        const stamp = parts.presentation?.extensions?.[X.REGION_STAMPS]?.[idNumber(lid)];
+        if (stamp !== undefined) snap.regionMoves = stamp;
         state._savedLevels[idNumber(lid)] = snap;
     }
     installCurrent(state, snaps.get(currentId));
@@ -1698,6 +1773,12 @@ export async function import_livesnap(record, state) {
     if (parts.presentation) restoreDisplayOptions(state, parts.presentation);
     deriveState(state);
     restore_extension_reflections(state);
+    // Our own records' transparency index rows (js/livesnap.js visionIndex()),
+    // over the one vision_reset() rebuilt, before the redraw sees with them.
+    setTransparencyRows(parts.presentation?.extensions?.[X.VISION_INDEX] ?? {});
+    // Our own records' stale iflags.terrain_typ (js/livesnap.js terrainStatus()),
+    // over deriveState()'s MAX_TYPE, before the redraw draws the status line.
+    state.iflags.terrain_typ = parts.presentation?.extensions?.[X.TERRAIN_STATUS]?.typ ?? state.iflags.terrain_typ;
     const current = snaps.get(currentId);
     await redraw(state, parts.presentation, current.glyphs);
     delete current.glyphs;
@@ -1780,9 +1861,10 @@ function deriveState(state) {
     maybe_shuffle_customizations(state);
     // derivations "vision-and-lighting": FIELDS.md holds no vision table, so
     // vision.c vision_reset() rebuilds it from the restored terrain, as a C
-    // restore does, and redraw() then recalculates what the hero sees. A
-    // debug-mode #wizloadlua that left the table stale differs here
-    // (docs/testing.md, "Deliberate gaps").
+    // restore does, and redraw() then recalculates what the hero sees. Our
+    // own records carry the rows C left unlike the terrain, which the import
+    // sets again (js/livesnap.js visionIndex()); another writer's record of
+    // such a game differs here (docs/testing.md, "Deliberate gaps").
     init_vision_globals();
     vision_reset();
     state.vision_full_recalc = 1;
@@ -1885,12 +1967,30 @@ async function redraw(state, p, glyphs) {
     // with erevealed 0 (1068). FIELDS 9.2 `revealed` is what the record says.
     const revealed = [];
     for (let e = state.head_engr; e; e = e.nxt_engr) revealed.push([e, e.erevealed]);
+    // display.c map_object() observes a generic object it draws near the
+    // hero (observe_object(): dknown, and discover_object() marks the type
+    // encountered in svd.disco), but the exporting game need not have
+    // redrawn that square since the hero came near; FIELDS 7.1
+    // `knownDescription` and the knowledge part are what the record says.
+    const known = [];
+    for (let o = state.level.objlist; o; o = o.nobj) known.push([o, o.dknown]);
+    const encountered = state.objects.map((t) => t.oc_encountered);
+    const disco = [...state.svd.disco];
     const felt = state.u.bc_felt;
     await cliparound(state.u.ux, state.u.uy, state);
-    await vision_recalc_async(0);
-    await docrt();
+    // display.c wall_angle() reports a wall it cannot draw with impossible()
+    // each time newsym() reaches it, as when a monster or the hero's sight
+    // redraws one a #wizloadlua program laid; the exporting game printed
+    // that report already, and the import's screen is the record's, so the
+    // redraw drops it.
+    const quiet = { onImpossible: () => {}, message: async () => {}, urgentMessage: async () => {} };
+    await vision_recalc_async(0, quiet);
+    await docrt({ restoreVision: () => vision_recalc(0, { onImpossible: quiet.onImpossible }), monsterEnv: quiet });
     for (const [m, flag] of everSeen) m.meverseen = flag;
     for (const [e, flag] of revealed) e.erevealed = flag;
+    for (const [o, flag] of known) o.dknown = flag;
+    state.objects.forEach((t, i) => { t.oc_encountered = encountered[i]; });
+    disco.forEach((v, i) => { state.svd.disco[i] = v; });
     notice_mon_on(state);
     const grid = lastseentyp_grid(state);
     seen.forEach((col, x) => { grid[x] = col; });
@@ -1900,6 +2000,16 @@ async function redraw(state, p, glyphs) {
     // u.bc_felt's bit for a ball or chain there; the exporting game ran no
     // such redraw.
     state.u.bc_felt = felt;
+    // The exporting game's view (js/livesnap.js heroView()), which the
+    // recalculations above made afresh.
+    const view = p?.extensions?.[X.HERO_VIEW]?.rows;
+    if (view) {
+        state.viz_array.forEach((row, y) => { row.fill(0); state._viz_rmin[y] = COLNO; state._viz_rmax[y] = 0; });
+        for (const [y, lo, hi, cells] of view) {
+            [...cells].forEach((c, x) => { state.viz_array[y][x] = Number(c); });
+            [state._viz_rmin[y], state._viz_rmax[y]] = [lo, hi];
+        }
+    }
     state.level.locations.forEach((col, x) => col.forEach((loc, y) => { loc.remembered_glyph = glyphs[x][y]; }));
     // FIELDS 14, "Drawn glyphs": a null list (the default) is a writer that
     // did not record the drawn map, so what docrt() drew stands.
@@ -1928,8 +2038,26 @@ async function redraw(state, p, glyphs) {
     // record holds (docs/testing.md, "Deliberate gaps"). Drawing the map
     // last instead, as a single flush_screen() does, matched 170 fewer of
     // the 3,859 statuslines:3 reloads in the 12-01 reload sweep.
+    // botl.c bot() draws nothing while u.uhp is -1, as read.c do_genocide()
+    // leaves a polymorphed hero who genocided her own race, but the
+    // exporting game's last status pass before then stored the values its
+    // next one compares with, sending only those that changed
+    // (evaluate_and_notify_windowport()), and cleared gu.update_all. The
+    // import's pass stands in for that one; the record's screen (below)
+    // shows whatever that game left drawn or erased since.
+    // The fields enabled for the form the exporting game last assessed, and
+    // the HD value its tty kept (js/livesnap.js statusForm()), as
+    // botl.c status_initialize() enables them for that form.
+    const form = p?.extensions?.[X.STATUS_FORM];
+    if (form) {
+        const enabled = state.gb.status_hilite_enabled;
+        enabled[BL_HD] = form.polymorphed;
+        enabled[BL_XP] = !form.polymorphed;
+        enabled[BL_EXP] = state.flags.showexp && !form.polymorphed;
+        if (form.hd !== null) state._statusHDShown = form.hd;
+    }
     state.disp.botlx = true;
-    await bot();
+    await bot(true);
     const display = state.nhDisplay;
     // FIELDS 14: "readers join the elements with \n".
     const shown = p?.messageWindow?.currentMessages?.join('\n');
@@ -1962,6 +2090,10 @@ async function redraw(state, p, glyphs) {
         timebot_now();
         state.moves = moves;
     }
+    // The coin prefix the exporting game's tty kept (js/livesnap.js
+    // statusGold()), which the redraw above may have sent afresh.
+    const gold = p?.extensions?.[X.STATUS_GOLD];
+    if (gold) state._statusGoldShown = gold.shown;
     // Our own record holds botl.c's status-highlight state (js/livesnap.js
     // statusHighlights()). It goes on after the status passes above, whose
     // gu.update_all clears every timer and change flag and toggles the
@@ -1991,6 +2123,8 @@ async function redraw(state, p, glyphs) {
         Object.assign(state.wintty, { clipping: true, clipx, clipy, clipxmax, clipymax });
     }
     if (screen) restoreScreenCells(screen.rows, state);
+    // The status window's data (js/livesnap.js statusData()).
+    if (screen) tty_status_restore_data(p.extensions[X.STATUS_DATA]?.rows, state);
     // The recorder's sticky raw mode, and its cursor (ttyScreen()).
     if (screen?.rawCursor) Object.assign(state.nhDisplay.nomuxRaw, { active: true, row: screen.rawCursor[0], col: screen.rawCursor[1] });
 }

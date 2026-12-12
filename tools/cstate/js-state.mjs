@@ -200,8 +200,10 @@ export function jsSections(game) {
             vl: liveVl(t.ttyp, { v_launch_otyp: t.launch_otyp, v_launch2: t.launch2,
                 v_conjoined: t.conjoined, v_tnote: t.tnote }) })),
         engr: chain(s.head_engr, 'nxt_engr'),
-        timers: chain(s.gt?.timer_base, 'next'),
-        lights: chain(s.gl?.light_base, 'next'),
+        // A level the hero has left keeps its batch as an array
+        // (savedLevelState()).
+        timers: list(s.gt?.timer_base, 'next'),
+        lights: list(s.gl?.light_base, 'next'),
         level: {
             flags: s.level.flags, stairs: chain(s.stairs, 'next'),
             updest: first(s.svu?.updest, s.updest), dndest: first(s.svd?.dndest, s.dndest),
@@ -303,13 +305,23 @@ export function jsSections(game) {
 // A level the hero has left, as js/save.js savelev() keeps it in
 // game._savedLevels[ledger], dressed as a game state so jsSections() reads
 // it as it reads the current level: no hero inventory or migration chains,
-// and gs.subrooms gathered from the rooms' sbrooms in slot order.
+// gs.subrooms gathered from the rooms' sbrooms in slot order, and the
+// level's own timer and light batches and used-up bill objects in place of
+// the live chains. `stamp` holds its two timestamps as cstate_rt.c
+// sec_level_stamp() names them: the port keeps a separate region stamp
+// only after a restore (js/save.js, regionMoves).
 export function savedLevelState(game, saved) {
     const nested = (r) => (r.sbrooms ?? []).slice(0, r.nsubrooms).flatMap((sub) => [sub, ...nested(sub)]);
     const subrooms = saved.level.rooms.slice(0, saved.level.nroom).flatMap(nested)
         .sort((a, b) => a.roomnoidx - b.roomnoidx);
     return { ...game, level: saved.level, stairs: saved.stairs, head_engr: saved.head_engr,
         lastseentyp: saved.lastseentyp, track: saved.track, updest: saved.updest, dndest: saved.dndest,
-        exclusion_zones: saved.exclusion_zones ?? null, invent: null, gm: {}, gb: { billobjs: null },
+        exclusion_zones: saved.exclusion_zones ?? null, invent: null, gm: {},
+        gb: { billobjs: saved.billobjs ?? null },
+        gt: { ...game.gt, timer_base: saved.timers ?? [] },
+        gl: { ...game.gl, light_base: saved.lights ?? [] },
         subrooms, nsubroom: subrooms.length, uball: null, uchain: null };
 }
+
+// cstate_rt.c sec_level_stamp() for a level the hero has left.
+export const savedLevelStamp = (saved) => ({ omoves: saved.omoves, regionMoves: saved.regionMoves ?? saved.omoves });

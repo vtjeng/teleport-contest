@@ -25,7 +25,7 @@ import { game } from '../../js/gstate.js';
 import { ledger_no } from '../../js/dungeon.js';
 import { launchConfig, memoryStorage } from '../../scripts/phase2-replay.mjs';
 import { normalizeSession } from '../../frozen/session_loader.mjs';
-import { jsSections, cSections, savedLevelState } from './js-state.mjs';
+import { jsSections, cSections, savedLevelState, savedLevelStamp } from './js-state.mjs';
 import { compareValue } from './compare-value.mjs';
 import { ignored } from './ignore.mjs';
 
@@ -87,6 +87,19 @@ function tallyC(prefix, v) {
     if (v !== 0 && v !== null && v !== '' && v !== undefined) t.nonZero++;
 }
 
+// A level the hero has left is compared with C's dump of it when the hero
+// leaves (`departed.*`), and again every RECHECK-th compared boundary while
+// the hero stays away (`retained.*`, or `restored.*` once a later segment
+// has restored the game), since C's level file does not change while the
+// hero is away and the export writes the port's copy at every boundary.
+// After a restore, the reference is C's dump of the level as dorecover()
+// writes it back (restlevelfile()), and before that as save.c dosave0()
+// wrote it (both read the level with getlev() first, which can change it).
+// CSTATE_RECHECK=<n> sets it (0 turns the recheck off).
+const RECHECK = Number(process.env.CSTATE_RECHECK ?? 5);
+// dungeon.h LFILE_EXISTS: the levels C keeps a file of.
+const LFILE_EXISTS = 0x04;
+
 // CSTATE_DETAIL=<regex>: also print every difference whose path matches.
 const DETAIL = process.env.CSTATE_DETAIL ? new RegExp(process.env.CSTATE_DETAIL) : null;
 
@@ -94,8 +107,9 @@ const DETAIL = process.env.CSTATE_DETAIL ? new RegExp(process.env.CSTATE_DETAIL)
 // their order within a class differs, the paths become
 // objknow.disco[](order). invent.c sortloot_cmp() discovers an object type
 // the first time the library qsort() compares it, and the order of those
-// calls is the host's: the oracle runs Linux glibc, and the port follows the
-// judge's macOS recorder (js/qsort.js), so these differences are expected.
+// calls is the host's. The oracle and the port both follow Linux glibc
+// (js/hacklib.js msort()); this report was written when the port followed
+// macOS's qsort(), so a difference here is now worth a look.
 function discoOrder(c, js, diffs) {
     if (!c || !js) return;
     const set = (a) => [...a].filter(Boolean).sort((x, y) => x - y).join(',');
@@ -106,11 +120,14 @@ function discoOrder(c, js, diffs) {
 // js/save.js save_level_relative_times() keeps a departed level's
 // stasis_until and its pets' edog droptime and hungrytime relative to the
 // move the hero left (as C's level file holds them); the oracle dumps them
-// absolute at savelev() entry, so they are made relative here.
-function relativeTimes(sections, omoves) {
+// absolute at savelev() entry, so they are made relative here. save.c
+// savemon() makes pet times relative to svm.moves (`now`), and
+// save_adjust_levelflags() the level flags to the level's stamp; the two
+// differ when a save or restore rewrites a level the hero left earlier.
+function relativeTimes(sections, omoves, now = omoves) {
     const edog = (m) => {
         const e = m?.mextra?.edog;
-        if (e) { e.droptime -= omoves; e.hungrytime -= omoves; }
+        if (e) { e.droptime -= now; e.hungrytime -= now; }
     };
     if (sections.level?.flags) sections.level.flags.stasis_until -= omoves;
     // save.c savemonchn() calls forget_temple_entry() for each priest after
@@ -162,11 +179,29 @@ async function replay(file) {
     const { segments } = normalizeSession(JSON.parse(fs.readFileSync(file, 'utf8')));
     const storage = memoryStorage();
     const info = { session: name, boundaries: 0, compared: 0, onlyJs: [], onlyC: [], errors: [],
-        unported: [], differing: 0, missingDump: false, desync: null, outOfSync: 0 };
+        unported: [], differing: 0, missingDump: false, desync: null, outOfSync: 0, rechecked: 0 };
     // A state comparison means something only while the port still plays
     // the recording: from the first step whose PRNG calls differ from the
     // recording's, boundaries are counted in outOfSync and not compared.
     let inSync = true;
+    // ledger -> { sections, segment }: C's dump of each level the hero has
+    // left, as compared at departure (normalised), for the recheck.
+    const kept = new Map();
+    // C's dump of a level being written, in the forms the comparison
+    // uses: times relative to the level's stamp, no fruit chain (global),
+    // and no dead monsters (savelev_core() purges them with dmonsfree()
+    // after the oracle's dump point).
+    const normaliseLeft = (sections, omoves, now = omoves) => {
+        relativeTimes(sections, omoves, now);
+        if (sections.extras) delete sections.extras.fruits;
+        if (sections.monsters) sections.monsters = sections.monsters.filter((m) => m._.mhp > 0);
+    };
+    const compareSaved = (prefix, sections, saved, diffs) => {
+        const dv = jsSections(savedLevelState(game, saved));
+        dv.stamp = savedLevelStamp(saved);
+        for (const sec of Object.keys(sections))
+            compareValue(cSections(sec, sections[sec]), dv[sec], `${prefix}.${sec}`, diffs, dv._ctx);
+    };
     for (const [si, segment] of segments.entries()) {
         const dump = readDump(path.join(dumpDir, `${name}.seg${si}.jsonl`));
         if (!dump) { info.missingDump = true; continue; }
@@ -202,23 +237,54 @@ async function replay(file) {
                         discoOrder(c.objknow?.disco, js.objknow?.disco, diffs);
                         // Each level the hero has left since the last
                         // boundary, against the port's saved copy of it.
+                        const here = ledger_no(game.u.uz, game);
+                        kept.delete(here);
                         while (dump.savelevs.length && dump.savelevs[0].step <= k) {
                             const left = dump.savelevs.shift();
+                            // dorecover()'s restlevelfile() writes each other
+                            // level of the restored game: what its level file
+                            // holds from now on.
+                            if (left.restoring) {
+                                if (left.savelev === here) continue;
+                                normaliseLeft(left.sections, left.sections.stamp.omoves, left.sections.stamp.regionMoves);
+                                kept.set(left.savelev, { sections: left.sections, segment: -1 });
+                                continue;
+                            }
                             // A save or restore writes the hero's own level
                             // too; only a level the hero is no longer on is
                             // a departed one.
-                            if (left.savelev === ledger_no(game.u.uz, game)) continue;
+                            if (left.savelev === here) continue;
                             const saved = game._savedLevels?.[left.savelev];
                             if (!saved) { diffs.push({ path: 'departed', at: `departed[${left.savelev}]`, kind: 'only-c', c: 'saved level', js: 'undefined' }); continue; }
-                            const dv = jsSections(savedLevelState(game, saved));
-                            relativeTimes(left.sections, saved.omoves);
-                            // The fruit chain is global, not the level's.
-                            if (left.sections.extras) delete left.sections.extras.fruits;
-                            // savelev_core() purges dead monsters
-                            // (dmonsfree()) after the oracle's dump point.
-                            if (left.sections.monsters) left.sections.monsters = left.sections.monsters.filter((m) => m._.mhp > 0);
+                            normaliseLeft(left.sections, saved.omoves);
                             for (const sec of Object.keys(left.sections))
-                                compareValue(cSections(sec, left.sections[sec]), dv[sec], `departed.${sec}`, diffs, dv._ctx);
+                                if (!UNTALLIED.test(sec)) tallyC(`departed.${sec}`, left.sections[sec]);
+                            compareSaved('departed', left.sections, saved, diffs);
+                            kept.set(left.savelev, { sections: left.sections, segment: si });
+                        }
+                        // The levels C keeps a file of (LFILE_EXISTS, set by
+                        // files.c create_levelfile()) besides the hero's,
+                        // against the port's saved levels. Ledger 0 is no
+                        // level: its file is the game's lock file.
+                        const cFiles = new Set((c.dungeon?.level_info ?? []).flatMap((li, i) =>
+                            (li && li.flags & LFILE_EXISTS && i !== here && i !== 0 ? [i] : [])));
+                        const jsFiles = new Set(Object.keys(game._savedLevels ?? {}).map(Number).filter((i) => i !== here));
+                        for (const i of cFiles) if (!jsFiles.has(i)) diffs.push({ path: 'retained.ledgers', at: `retained[${i}]`, kind: 'only-c', c: 'level file', js: 'undefined' });
+                        for (const i of jsFiles) if (!cFiles.has(i)) diffs.push({ path: 'retained.ledgers', at: `retained[${i}]`, kind: 'only-js', c: 'undefined', js: 'saved level' });
+                        // The levels left earlier, against the port's copy
+                        // as it is now.
+                        if (RECHECK && info.compared % RECHECK === 0) {
+                            for (const [ledger, { sections, segment: from }] of kept) {
+                                // A level C no longer has a file of (a new
+                                // game, or the tutorial or endgame left
+                                // behind) has nothing to compare with.
+                                if (!cFiles.has(ledger)) { kept.delete(ledger); continue; }
+                                const saved = game._savedLevels?.[ledger];
+                                const prefix = from === si ? 'retained' : 'restored';
+                                if (!saved) { diffs.push({ path: prefix, at: `${prefix}[${ledger}]`, kind: 'only-c', c: 'saved level', js: 'undefined' }); continue; }
+                                info.rechecked++;
+                                compareSaved(prefix, sections, saved, diffs);
+                            }
                         }
                         const live = diffs.filter((d) => !ignored(d.path, d.c, d.js) && d.kind !== 'js-undefined');
                         if (live.length) info.differing++;
@@ -227,6 +293,17 @@ async function replay(file) {
                 }
                 if (obs.phase === 'terminal' || k >= keys.length) break;
                 obs = await session.step(keys[k]);
+            }
+            // A save ends the segment: save.c dosave0() reads each other
+            // level back (getlev(): rest_regions() ages and drops regions,
+            // rest_rooms() clears residents, restshk() points bill_p at
+            // bill) and writes it again (savelev(), with u.uz zeroed), so
+            // those dumps, left after the last boundary, are what the
+            // level file holds from now on.
+            for (const left of dump.savelevs) {
+                if (!kept.has(left.savelev) || left.restoring) continue;
+                normaliseLeft(left.sections, left.sections.stamp.omoves, left.sections.stamp.regionMoves);
+                kept.set(left.savelev, { sections: left.sections, segment: si });
             }
             if (session.segmentError) info.errors.push(`${si}: ${session.segmentError.message}`);
             info.unported.push(...[...(game.unported ?? [])]);

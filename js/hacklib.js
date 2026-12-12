@@ -3,8 +3,6 @@
 
 import { recordArgumentMisuse } from './gstate.js';
 import { signed_char } from './global.js';
-import { qsort } from './qsort.js';
-import { recorderHost } from './recorder_host.js';
 
 const utf8Encoder = new TextEncoder();
 
@@ -623,10 +621,9 @@ export function msort(b, cmp, lo = 0, n = b.length) {
 // original index, then permutes the elements. The result is the same on
 // every host, but the order of the comparator calls is the library's, and
 // a comparator with a side effect shows it: invent.c sortloot_cmp()'s lazy
-// loot_classify() marks objects encountered. js/recorder_host.js picks the
-// library: Apple Libc's qsort() (js/qsort.js) or glibc's merge sort
-// (msort() below; docs/testing.md, "The qsort() call order"). Sorts `array`
-// in place and returns it.
+// loot_classify() marks objects encountered. The recorder links glibc, whose
+// qsort() is the merge sort msort() above. Sorts `array` in place and
+// returns it.
 export function nh_deterministic_qsort(array, compar) {
     const nmemb = array.length;
     if (nmemb < 2) return array;
@@ -637,7 +634,7 @@ export function nh_deterministic_qsort(array, compar) {
         if (a < b) return -1;
         return a > b ? 1 : 0;
     };
-    (recorderHost.qsort === 'linux' ? msort : qsort)(order, nh_qsort_idx_cmp);
+    msort(order, nh_qsort_idx_cmp);
     const tmp = order.map((idx) => array[idx]);
     for (let i = 0; i < nmemb; ++i) array[i] = tmp[i];
     return array;

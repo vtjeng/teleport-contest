@@ -2415,3 +2415,30 @@ test('zombifying wish keeps both timers on the same canonical corpse', async () 
     assert.equal(corpse.timed,2,'ordinary corpse rot and debug zombie revival coexist');
     assert.deepEqual(timers.sort((a,b)=>a-b),[ROT_CORPSE,ZOMBIFY_MON]);
 });
+
+test('readobjnam leaves the line edited in place as C leaves its buffer', () => {
+    // files.c proc_wizkit_line() records a WIZKIT line in the wish history
+    // after readobjnam() has edited it in place, so the history holds C's
+    // buffer as readobjnam() left it. Each case is one kind of edit.
+    const edited = (text) => {
+        const buffer = {};
+        readobjnam(text, NO_WISH, objectGenerationEnv({
+            state: wishWorldState(), random: recordingRandom([]), buffer,
+        }));
+        return buffer.text();
+    };
+    // objnam.c:4961 mungspaces(), then 4295-4298 writes a NUL at " named ":
+    // the name is cut off, while the qualifiers bp skipped stay.
+    assert.equal(edited('  blessed  +2 long sword named Excalibur'),
+        'blessed +2 long sword');
+    // 4320-4322 writes a NUL at " of spinach".
+    assert.equal(edited('tin of spinach'), 'tin');
+    // 4495 copies makesingular()'s result over bp; the count bp skipped
+    // stays in front of it.
+    assert.equal(edited('2 wands of striking'), '2 wand of striking');
+    // 4406 points bp at globbuf, so the canonical "glob of gray ooze" is
+    // written there and the buffer keeps the player's spelling.
+    assert.equal(edited('glob of grey ooze'), 'glob of grey ooze');
+    // No edit: the line comes back as typed.
+    assert.equal(edited('long sword'), 'long sword');
+});

@@ -959,6 +959,23 @@ test('a long pending message keeps whether update_topl() wrapped it', async () =
     }
 });
 
+// FIELDS "Presentation and the top line": stagedMessages repeats gt.toplines,
+// which is HistoryState's pendingMessage.text, so a line update_topl()
+// wrapped carries its newline there too. The same 94-character line as
+// above, once placed directly and once wrapped at 80 columns.
+test('the staged message repeats the pending message as C holds it', async () => {
+    const record = kit('base.livesnap.json');
+    const long = 'Annootok offers 200 gold pieces for your potions of extra healing.  Sell them? [ynaq] (n) n';
+    for (const pending of [{ text: long, move: null }, { text: long.replace('them? ', 'them?\n'), move: '1' }]) {
+        const copy = structuredClone(record);
+        copy.game.parts.global.history.pendingMessage = pending;
+        const { session } = await importLivesnap(copy, withModules(record.config));
+        const { parts } = (await session.exportLivesnap()).game;
+        await session.close();
+        assert.deepEqual(parts.presentation.messageWindow.stagedMessages, [parts.global.history.pendingMessage.text]);
+    }
+});
+
 // A blind, punished hero: the import's vision recalculation feels the
 // squares around him, and display.c feel_location() sets u.bc_felt's chain
 // bit there, which the exporting game had cleared (FIELDS 5.1 `feltMask`).
@@ -969,6 +986,73 @@ test('an import keeps a blind punished hero\'s felt ball and chain', async () =>
     const result = await checkSession(
         new URL('../recordings/synthetic/level-loading-g01046.session.json', import.meta.url).pathname, '628',
         { keys: 10, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
+    assert.deepEqual(result, { checked: 1, failed: 0 });
+});
+
+// timeout.c restore_timers() keeps a bones level's timer ids, so after this
+// game loads bones at boundary 72 two live timers share one id, which
+// FIELDS 0 writes once. Our own record keeps the earlier timer's own target
+// (js/livesnap.js sharedTimerIds()); without it the reload attached both
+// timers to one object and the second export's timersAttached differed.
+test('a reload of our own record keeps two timers that share an id on their own objects', async () => {
+    const { checkSession } = await import('./livesnap-roundtrip.mjs');
+    const result = await checkSession(
+        new URL('../recordings/bones.c/bones-artifact-recorded-on-restore.session.json', import.meta.url).pathname, '72',
+        { keys: 10, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
+    assert.deepEqual(result, { checked: 1, failed: 0 });
+});
+
+// makemon.c sorts mongen_order[] once per process, at the first mkclass(),
+// and adj_erinys() later raises the erinys's difficulty without sorting
+// again. In this game the erinys moved after the sort, so at boundary 537
+// a reload sorting afresh summoned another demon on the ninth key ("The
+// erinys hits!" for "A barbed devil appears in a cloud of smoke!"). Our own
+// record keeps the erinys's place (js/livesnap.js mongenOrder()).
+test('a reload of our own record keeps the monster generation order the game sorted', async () => {
+    const { checkSession } = await import('./livesnap-roundtrip.mjs');
+    const result = await checkSession(
+        new URL('../recordings/muse.c/reflection-discovery-owner-reflection.session.json', import.meta.url).pathname, '537',
+        { keys: 10, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
+    assert.deepEqual(result, { checked: 1, failed: 0 });
+});
+
+// shk.c u_entered_shop() keeps the shops it found without their keeper in
+// the function-static empty_shops[], and does not say "This shop seems to be
+// untended." again on entering one of them. At boundary 545 this game has
+// such a shop, which the hero enters again on the twelfth key; our own
+// record keeps the list (js/livesnap.js emptyShops()).
+test('a reload of our own record does not repeat an untended shop\'s message', async () => {
+    const { checkSession } = await import('./livesnap-roundtrip.mjs');
+    const result = await checkSession(
+        new URL('../recordings/synthetic/bot-depth-g00027.session.json', import.meta.url).pathname, '545',
+        { keys: 15, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
+    assert.deepEqual(result, { checked: 1, failed: 0 });
+});
+
+// display.c wall_angle() reports a wall it cannot draw with impossible()
+// each time newsym() reaches it. At boundary 61 this game's sight includes
+// such a wall, which #wizloadlua laid; the exporting game printed the report
+// already, and the import's redraw must not print it again and wait at
+// --More--, which failed the import.
+test('an import does not print a wall_angle() report the exporting game printed', async () => {
+    const { checkSession } = await import('./livesnap-roundtrip.mjs');
+    const result = await checkSession(
+        new URL('../recordings/pline.c/wizloadlua-tut1-sensed-appearance-lines.session.json', import.meta.url).pathname, '61',
+        { keys: 10, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
+    assert.deepEqual(result, { checked: 1, failed: 0 });
+});
+
+// botl.c check_gold_symbol() sets iflags.invis_goldsym on a level change,
+// so this game, whose SYMBOLS line makes the coin symbol a control
+// character, shows `$` on the status line from then on. FIELDS has no field
+// for the flag; our own record keeps it (js/livesnap.js statusGold()), and
+// without it the reload's status line showed the control character once
+// the gold amount changed (key 16 after boundary 6).
+test('a reload of our own record keeps the status line\'s coin prefix', async () => {
+    const { checkSession } = await import('./livesnap-roundtrip.mjs');
+    const result = await checkSession(
+        new URL('../recordings/botl.c/gold-prefix-kept-until-amount-changes.session.json', import.meta.url).pathname, '6',
+        { keys: 20, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
     assert.deepEqual(result, { checked: 1, failed: 0 });
 });
 
@@ -1070,5 +1154,299 @@ test('a reload of our own record keeps getpos in travel mode', async () => {
     const result = await checkSession(
         new URL('../recordings/synthetic/coverage-directed-commands-g17-01001.session.json', import.meta.url).pathname, '442',
         { keys: 60, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
+    assert.deepEqual(result, { checked: 1, failed: 0 });
+});
+
+// mkmaze.c mv_bubble() unblocks the Plane of Water's bubble squares even
+// where a gas cloud still covers them, so at boundary 825 this game's
+// vision.c transparency index has four clear squares that vision_reset()
+// would block. A reload rebuilding the index sent a monster through
+// mthrowu.c linedup()'s boulder walk on the fourth key, one rn2(2) early.
+// Our own record keeps the rows (js/livesnap.js visionIndex()).
+test('a reload of our own record keeps the vision table squares C left clear', async () => {
+    const { checkSession } = await import('./livesnap-roundtrip.mjs');
+    const result = await checkSession(
+        new URL('../recordings/vision.c/point-ownership-normal.session.json', import.meta.url).pathname, '825',
+        { keys: 10, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
+    assert.deepEqual(result, { checked: 1, failed: 0 });
+});
+
+// region.c rest_regions() ages a level's regions by the moves since
+// save_regions() stamped them, and this game's save and restore (between
+// its two segments) re-stamped the level it had left with the move of the
+// save, one after the move it was left. At boundary 210 the reload took the
+// level's lastActiveMove as the stamp, so the gas clouds there were a turn
+// older on the level teleport back (key 4), and on key 13 the map drew a
+// `v` where C shows a gas cloud's `#`. Our own record keeps the stamp
+// (js/livesnap.js regionStamps()).
+test('a reload of our own record ages a left level\'s regions from their own stamp', async () => {
+    const { checkSession } = await import('./livesnap-roundtrip.mjs');
+    const result = await checkSession(
+        new URL('../recordings/synthetic/wizard-deep-dive-g00418.session.json', import.meta.url).pathname, '210',
+        { keys: 15, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
+    assert.deepEqual(result, { checked: 1, failed: 0 });
+});
+
+// music.c do_improvisation() ends a shorter tune with a NUL over a longer
+// one's notes and leaves the bytes after it, which FIELDS 12's `jingle`
+// string stops before. The dungeon -1 a wished magic portal reaches reads
+// its depth_start from jingle[4..5], so after the portal (key 3 after
+// boundary 58) the status line shows "Dlvl:67" in C; the reload showed
+// "Dlvl:-2". Our own record keeps the bytes (js/livesnap.js jingleBytes()).
+test('a reload of our own record keeps the stale bytes after the jingle', async () => {
+    const { checkSession } = await import('./livesnap-roundtrip.mjs');
+    const result = await checkSession(
+        new URL('../recordings/music.c/improvised-notes-stale-byte-portal-depth.session.json', import.meta.url).pathname, '58',
+        { keys: 10, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
+    assert.deepEqual(result, { checked: 1, failed: 0 });
+});
+
+// #wizloadlua runs a level script on a made level, and the level regions it
+// declares stay in sp_lev.c's gl.lregions, which only mkmaze.c
+// fixup_special() at the end of making a level empties. The next level
+// made places them: after boundary 54, C reports "Couldn't place lregion
+// type 6!" on key 23, where the reload, with no regions left, reported
+// "mon_arrive: no corresponding portal?" for a monster arriving through a
+// portal the level lacks. Our own record keeps them (js/livesnap.js levelRegions()).
+test('a reload of our own record keeps the level regions #wizloadlua left', async () => {
+    const { checkSession } = await import('./livesnap-roundtrip.mjs');
+    const result = await checkSession(
+        new URL('../recordings/dog.c/portal-nowhere-jingle-monster-arrival.session.json', import.meta.url).pathname, '54',
+        { keys: 25, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
+    assert.deepEqual(result, { checked: 1, failed: 0 });
+});
+
+// display.c map_object() observes a generic object it draws near the hero,
+// setting dknown and marking its type encountered. At boundary 685 a
+// worthless piece of glass lies near the hero on a square the exporting
+// game has not redrawn since; the import's redraw observed it, and the
+// second export's knownDescription and objectDiscoveries differed.
+test('an import\'s redraw does not observe a nearby object the exporting game had not', async () => {
+    const { checkSession } = await import('./livesnap-roundtrip.mjs');
+    const result = await checkSession(
+        new URL('../recordings/synthetic/pilots-b14-v3-p3-00010.session.json', import.meta.url).pathname, '685',
+        { keys: 5, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
+    assert.deepEqual(result, { checked: 1, failed: 0 });
+});
+
+// botl.c tells the window port a new BL_TIME only when it differs from the
+// other bank of gb.blstats. At boundary 439 both banks hold turn 149 and
+// the status line shows T:149 on turn 150; C shows T:150 at the next
+// status update (an animation frame of key 2), where the reload, whose
+// banks start equal at turn 150, kept T:149. Our own record keeps the banks
+// while the last-filled one's time is not the turn (js/livesnap.js
+// statusHighlights()).
+test('a reload of our own record keeps the status banks a stale time depends on', async () => {
+    const { checkSession } = await import('./livesnap-roundtrip.mjs');
+    const result = await checkSession(
+        new URL('../recordings/synthetic/coverage-directed-traps-shops-g18-01427.session.json', import.meta.url).pathname, '439',
+        { keys: 5, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
+    assert.deepEqual(result, { checked: 1, failed: 0 });
+});
+
+// cmd.c doclicklook() leaves gc.clicklook_cc set, and dotherecmdmenu() then
+// opens the menu for that square at once. At boundary 933 it is still set
+// from an earlier look, so the #therecmdmenu typed by keys 45 to 58 opens
+// the menu in C; the reload, starting it off the map, asked "In what
+// direction?". Our own record keeps the square (js/livesnap.js
+// clickPosition()).
+test('a reload of our own record keeps the square a look command left', async () => {
+    const { checkSession } = await import('./livesnap-roundtrip.mjs');
+    const result = await checkSession(
+        new URL('../recordings/synthetic/interface-probes-p3-00013.session.json', import.meta.url).pathname, '933',
+        { keys: 60, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
+    assert.deepEqual(result, { checked: 1, failed: 0 });
+});
+
+// read.c do_genocide() leaves a polymorphed hero who genocided her own race,
+// kept in form by an amulet of unchanging, at u.uhp == -1, and botl.c bot()
+// then draws nothing. The exporting game's last status pass before that
+// stored the values the next one compares with; the reload, whose redraw
+// skipped its pass, kept gu.update_all and redrew the whole erased status
+// line at key 1 after boundary 61, where C draws nothing (js/livesnap_import.js
+// redraw()).
+test('a reload keeps a status line erased while u.uhp is -1', async () => {
+    const { checkSession } = await import('./livesnap-roundtrip.mjs');
+    const result = await checkSession(
+        new URL('../recordings/botl.c/self-genocide-polymorphed-status-stays-erased.session.json', import.meta.url).pathname, '61',
+        { keys: 5, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
+    assert.deepEqual(result, { checked: 1, failed: 0 });
+});
+
+// Leaving the tutorial returns the polymorphed hero to her own form without
+// botl.c status_initialize(), so BL_HD stays enabled and shows HD:2. The
+// reload assessed the fields for the hero's form and showed Xp:1/0 at key 14
+// after boundary 40, where C still shows HD:2. Our own record keeps the
+// fields' form and the kept HD value (js/livesnap.js statusForm()).
+test('a reload of our own record keeps the status fields of the form last assessed', async () => {
+    const { checkSession } = await import('./livesnap-roundtrip.mjs');
+    const result = await checkSession(
+        new URL('../recordings/botl.c/hd-after-tutorial-showexp-three-lines.session.json', import.meta.url).pathname, '40',
+        { keys: 20, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
+    assert.deepEqual(result, { checked: 1, failed: 0 });
+});
+
+// At boundary 75 a screen clear has emptied the status rows and the status
+// window's data while u.uhp is -1. The import's status pass fills both, and
+// the Die? prompt's pass at key 4, which sends every field after the
+// rehumanize's status_initialize(), printed only the fields whose text
+// differs from that data. The import erases the status rows the record shows
+// blank (js/display.js restoreScreenCells()) and takes the data from the
+// screen, or from our own record where they differ (js/livesnap.js
+// statusData()).
+test('a reload keeps the status window\'s data emptied by a screen clear', async () => {
+    const { checkSession } = await import('./livesnap-roundtrip.mjs');
+    const result = await checkSession(
+        new URL('../recordings/botl.c/erased-status-update-all-after-rehumanize.session.json', import.meta.url).pathname, '75',
+        { keys: 10, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
+    assert.deepEqual(result, { checked: 1, failed: 0 });
+});
+
+// The wished squeaky board replaces the pit the hero is in, and trap.c
+// maketrap()'s reset_utrap() asks for no vision recalculation, so his view
+// stays the pit's 3-by-3 square. The reload calculated a full view, and the
+// teleport at key 4 after boundary 163 left a square it no longer sees drawn
+// as remembered where C, whose old view never held it, drew it lit. Our own
+// record keeps the view (js/livesnap.js heroView()).
+test('a reload of our own record keeps a pit\'s view after the pit is replaced', async () => {
+    const { checkSession } = await import('./livesnap-roundtrip.mjs');
+    const result = await checkSession(
+        new URL('../recordings/trap.c/sokoban-final-trap-replacement.session.json', import.meta.url).pathname, '163',
+        { keys: 5, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
+    assert.deepEqual(result, { checked: 1, failed: 0 });
+});
+
+// The #wizloadlua Rog-strt lays its map under the hero's view without a
+// vision recalculation. The reload calculated a view of the new map, and
+// at key 3 after boundary 28 did not draw the giant spider C draws as the
+// recalculation brings it into sight.
+test('a reload of our own record keeps the view a #wizloadlua left', async () => {
+    const { checkSession } = await import('./livesnap-roundtrip.mjs');
+    const result = await checkSession(
+        new URL('../recordings/mklev.c/wizloadlua-rogstrt-web-spider.session.json', import.meta.url).pathname, '28',
+        { keys: 3, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
+    assert.deepEqual(result, { checked: 1, failed: 0 });
+});
+
+// rect.c's free rectangles outlive the level that made them, and a
+// #wizloadlua room placed at random picks among them (rnd_rect()). At
+// boundary 0 the first level's leftovers are there; the reload, with none,
+// failed to place minetn-7's first random room at key 21 and drew other
+// numbers. Our own record keeps them (js/livesnap.js freeRects()).
+test('a reload of our own record keeps the free rectangles a level left', async () => {
+    const { checkSession } = await import('./livesnap-roundtrip.mjs');
+    const result = await checkSession(
+        new URL('../recordings/sp_lev.c/wizloadlua-random-corridors-smeq.session.json', import.meta.url).pathname, '0',
+        { keys: 25, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
+    assert.deepEqual(result, { checked: 1, failed: 0 });
+});
+
+// The #wizloadlua soko4-1 leaves sp_lev.c gc.coder with its premapped,
+// solidify and noflip flags, and the #wizloaddes minefill after boundary 24
+// reuses it. The reload, with no coder, made a fresh one and drew the
+// level's flip at key 24. Our own record keeps the coder
+// (js/livesnap.js desCoder()).
+test('a reload of our own record keeps the level coder a #wizloadlua left', async () => {
+    const { checkSession } = await import('./livesnap-roundtrip.mjs');
+    const result = await checkSession(
+        new URL('../recordings/nhlua.c/wizloadlua-leftover-coder.session.json', import.meta.url).pathname, '24',
+        { keys: 30, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
+    assert.deepEqual(result, { checked: 1, failed: 0 });
+});
+
+// js/livesnap_import.js unsplitToplLines() undoes topl.c update_topl()'s
+// wrapping (js/topl.js updateToplLines()) and keeps a message's own
+// newlines. Each expected value is the text updateToplLines() was given.
+test('unsplitToplLines() turns back only the newlines update_topl() put in', async () => {
+    const { unsplitToplLines } = await import('../js/livesnap_import.js');
+    const { updateToplLines } = await import('../js/topl.js');
+    // Shorter than a row: never split, so its leading newline (cfgfiles.c's
+    // "\n[early]") is the message's own.
+    assert.equal(unsplitToplLines('\n[early]', 80), '\n[early]');
+    // 70 + 1 + 20 characters split at the space after column 70; the newline
+    // before the traceback, past the split, is the message's own.
+    const lua = `${'a'.repeat(70)} ${'b'.repeat(20)}\nstack traceback:\n\t[C]: in ?`;
+    const wrapped = updateToplLines(lua, 80).join('\n');
+    assert.equal(wrapped, `${'a'.repeat(70)}\n${'b'.repeat(20)}\nstack traceback:\n\t[C]: in ?`);
+    assert.equal(unsplitToplLines(wrapped, 80), lua);
+    // Two splits, at the spaces after columns 60 and 120 (60 + 1 + 59).
+    const two = `${'c'.repeat(60)} ${'d'.repeat(59)} ${'e'.repeat(30)}`;
+    assert.equal(unsplitToplLines(updateToplLines(two, 80).join('\n'), 80), two);
+});
+
+// cfgfiles.c config_error_done() and its "[early]" lines start with a
+// newline of their own. The import turned every newline of a history line
+// into a space, as for a wrapped one, so the export right after the reload
+// at boundary 12 gave " [early]" where the record held "\n[early]".
+test('a reload keeps the newlines a history message holds', async () => {
+    const { checkSession } = await import('./livesnap-roundtrip.mjs');
+    const result = await checkSession(
+        new URL('../recordings/cfgfiles.c/rcfile-reread-repeats-errors.session.json', import.meta.url).pathname, '12',
+        { keys: 5, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
+    assert.deepEqual(result, { checked: 1, failed: 0 });
+});
+
+// read.c do_genocide() sets G_NOCORPSE in svm.mvitals[].mvflags with
+// G_GENOD (read.c:2965), which mkobj.c and mon.c read. The import set
+// G_GENOD alone for a genocided species, and at key 26 after boundary 272
+// made another random call than C (rnd(2) where C calls rn2(8)).
+test('a reload keeps a genocided species from leaving corpses', async () => {
+    const { checkSession } = await import('./livesnap-roundtrip.mjs');
+    const result = await checkSession(
+        new URL('../recordings/synthetic/item-knowledge-h3-00034.session.json', import.meta.url).pathname, '272',
+        { keys: 30, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
+    assert.deepEqual(result, { checked: 1, failed: 0 });
+});
+
+// The spellbook the lava burned left the hero Burdened, but
+// no bot() ran, so at boundary 447 the status line still shows Stressed.
+// The import's status pass drew Burdened under the restored screen, so
+// when the regained hit point's bot() at key 2 sent no new capacity, its
+// tty left Stressed on screen where C, whose tty drew Stressed, redraws it
+// (js/wintty.js tty_status_restore_data()).
+test('a reload redraws a status field the exporting game had not redrawn', async () => {
+    const { checkSession } = await import('./livesnap-roundtrip.mjs');
+    const result = await checkSession(
+        new URL('../recordings/synthetic/rare-commands-g00353.session.json', import.meta.url).pathname, '447',
+        { keys: 5, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
+    assert.deepEqual(result, { checked: 1, failed: 0 });
+});
+
+// At boundary 1291 the meal has ended the hero's hunger, but the status
+// line still shows Hungry. The import's status pass drew the row without
+// it under the restored screen, so key 1's status pass erased
+// nothing and Hungry stayed, where C's erases it.
+test('a reload erases a status field the exporting game still shows', async () => {
+    const { checkSession } = await import('./livesnap-roundtrip.mjs');
+    const result = await checkSession(
+        new URL('../recordings/synthetic/rc-options-g00176.session.json', import.meta.url).pathname, '1291',
+        { keys: 5, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
+    assert.deepEqual(result, { checked: 1, failed: 0 });
+});
+
+// At boundary 226 the status line shows the terrain the hero's cached
+// iflags.terrain_typ names (Moat), which the record does not carry; the
+// import classifies afresh (Air). C sends no terrain at key 1, so the
+// import keeps the row as shown rather than redraw its own terrain text
+// (js/wintty.js tty_status_restore_data()).
+test('a reload leaves a status row with a terrain unlike its own as shown', async () => {
+    const { checkSession } = await import('./livesnap-roundtrip.mjs');
+    const result = await checkSession(
+        new URL('../recordings/synthetic/coverage-directed-commands-g17-01354.session.json', import.meta.url).pathname, '226',
+        { keys: 5, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
+    assert.deepEqual(result, { checked: 1, failed: 0 });
+});
+
+// hack.c classify_terrain() does not run on every change of the hero's
+// square or its terrain, so iflags.terrain_typ can name terrain the hero no
+// longer stands on. At boundary 183 the status line still says "Fountain"
+// where the hero stands on floor; a reload classifying afresh showed
+// "Floor" at the next status update (key 29). Our own record
+// keeps the stale class (js/livesnap.js terrainStatus()).
+test('a reload of our own record keeps the terrain the status line last classified', async () => {
+    const { checkSession } = await import('./livesnap-roundtrip.mjs');
+    const result = await checkSession(
+        new URL('../recordings/synthetic/coverage-directed-traps-shops-g18-00869.session.json', import.meta.url).pathname, '183',
+        { keys: 40, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
     assert.deepEqual(result, { checked: 1, failed: 0 });
 });
