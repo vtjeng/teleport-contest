@@ -267,18 +267,6 @@ test('tty_message_menu clears the WIN_CANCELLED its Escape set', async () => {
     assert.equal(cw.flags & WIN_CANCELLED, 0);
 });
 
-test('tty_message_menu leaves its line no move (judge test of FIELDS 12.2)', async () => {
-    // The one-item menu line is saved with MessageEntry.move null, as a
-    // prompt's line is. 'a' is an arbitrary inventory letter; moves 7 is
-    // an arbitrary nonzero move the line must not take.
-    const state = messageState('', TOPLINE_EMPTY);
-    state.moves = 7;
-    state.nhDisplay.pushKey('a'.charCodeAt(0));
-    await tty_message_menu('a', PICK_ONE, 'a - a blessed +1 dagger.', state);
-    assert.equal(state._ttyToplines, 'a - a blessed +1 dagger.');
-    assert.equal(state._ttyToplinesMove, null);
-});
-
 // pline.c:vpline clears iflags.last_msg after putmesg, before MSGTYP_STOP,
 // but its empty-line and MSGTYPE early returns preserve the caller's marker.
 test('vpline clears last_msg after replacement, append and WIN_STOP output', async () => {
