@@ -27,6 +27,7 @@ import { regcomp } from '../js/regcomp.js';
 import { regerror } from '../js/regerror.js';
 import { regexec } from '../js/regexec.js';
 import { MAX_POSITIONS, MAX_WORK } from '../js/tre_compile.js';
+import { Snapshots } from '../js/undo.js';
 
 const ORACLE = new URL('../experiments/host-parity/regex-oracle/', import.meta.url);
 const [HEADER, ...CASES] = readFileSync(new URL('cases.jsonl', ORACLE), 'utf8')
@@ -146,4 +147,25 @@ test('nested bounds past the port\'s position limit report out of memory', () =>
     const regex = regex_init();
     assert.equal(regex_compile('((a{255}){255}){255}', regex), false);
     assert.equal(regex_error_desc(regex), 'out of memory');
+});
+
+test('js/undo.js never walks a compiled pattern', () => {
+    // A compiled pattern stays in game state for the rest of the game (each
+    // MENUCOLOR, MSGTYPE and AUTOPICKUP_EXCEPTION rule holds one in its
+    // struct nhregex), and js/undo.js's capture compares every object it can
+    // reach at every move. It skips an object that is frozen and holds no
+    // objects (Snapshots.kidsOf()), so regcomp() freezes the whole TNFA.
+    // The pattern has an alternation, a negated bracket with a range and a
+    // class, a bound, a word-start assertion, a star and both anchors, so
+    // the TNFA holds transitions with and without a bracket list, bracket
+    // items, and initial entries with assertions.
+    const regex = regex_init();
+    assert.equal(regex_compile('^(a|[^b-d[:digit:]])x{2,3} [[:<:]]y*$', regex), true);
+    const holder = new Snapshots().holderOf(regex.re);
+    assert.ok(holder.frozen, 'the compiled pattern is frozen');
+    assert.equal(holder.frozen.kids.length, 0, 'the walk reaches nothing below it');
+    // The frozen TNFA still matches: 'a' takes the first branch, and 'b'
+    // is in the negated range, so the bracket list rejects it.
+    assert.equal(regex_match('axx yy', regex), true);
+    assert.equal(regex_match('bxx yy', regex), false);
 });

@@ -128,10 +128,17 @@ export function tre_tnfa_run_parallel(tnfa, bytes) {
 
     let match_eo = -1;
     let reach_next = [];
+    // The loops below index the TNFA's arrays rather than use for...of:
+    // js/regcomp.js freezes the TNFA, and V8 iterates a frozen array with
+    // for...of more slowly: over 403 patterns, matching took 1.65 times as
+    // long frozen as unfrozen with for...of and 1.22 times with indexing
+    // (Node 25.6.0 on an arm64 Mac).
     for (;;) {
         // If no match found yet, add the initial states to `reach_next'.
         if (match_eo < 0) {
-            for (const trans of tnfa.initial) {
+            const initial = tnfa.initial;
+            for (let i = 0; i < initial.length; i++) {
+                const trans = initial[i];
                 if (reach_pos[trans.state_id] < pos) {
                     if (trans.assertions && CHECK_ASSERTIONS(trans.assertions)) continue;
                     reach_next.push(trans.state_id);
@@ -155,7 +162,9 @@ export function tre_tnfa_run_parallel(tnfa, bytes) {
         const reach = reach_next;
         reach_next = [];
         for (const state of reach) {
-            for (const trans of tnfa.transitions[state]) {
+            const transitions = tnfa.transitions[state];
+            for (let i = 0; i < transitions.length; i++) {
+                const trans = transitions[i];
                 if (trans.code_min > prev_c || trans.code_max < prev_c) continue;
                 if (trans.assertions
                     && (CHECK_ASSERTIONS(trans.assertions)
