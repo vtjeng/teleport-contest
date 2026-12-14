@@ -103,9 +103,10 @@ test('menu color diagnostics reject only their own rows', () => {
             "Unknown text attribute 'sparkle'",
         ],
         [
-            // macOS regerror() for REG_EBRACK (Apple Libc regerror.c).
+            // glibc regerror() for "[" alone, REG_BADPAT (the glibc 2.39
+            // oracle table, experiments/host-parity/regex-oracle/).
             'MENUCOLOR="["=red',
-            'Menucolor regex error: brackets ([ ]) not balanced',
+            'Menucolor regex error: Invalid regular expression',
         ],
     ];
     for (const [line, message] of cases) {
