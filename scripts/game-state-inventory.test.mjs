@@ -24,15 +24,17 @@ import { HOST_FIELDS as UNDO_HOST_FIELDS } from '../js/undo.js';
 // plumbing, and the Livesnap importer's key index, transient default
 // expander table, and three per-import lookups (glyphs and terrain by record
 // as written, module keys to like keys) that import_livesnap() resets at its
-// start; 22 constant = lazily built tables, dead autotranslated
+// start; 21 constant = lazily built tables, dead autotranslated
 // globals, js/undo.js's two shape caches, the five tables of shared frozen
 // display values (remembered glyphs, gbuf presentations, status owners,
 // styles and cells) that keep a redraw from making new objects, the four
 // Livesnap registry tables read from the kit's JSON, and the importer's
 // glyph and terrain tables, and rng.js's impossible() reporter.
 // Measured 29 November 2026; the importer's command table went on 5 December
-// 2026, when it read the statically imported extcmdlist instead.
-const EXPECTED = { game: 5, session: 30, constant: 22 };
+// 2026, when it read the statically imported extcmdlist instead, and
+// the macOS regex port's C-locale class table (RUNETYPE) went on 11
+// December 2026 with that port.
+const EXPECTED = { game: 5, session: 30, constant: 21 };
 
 const FOUND = scanModuleState();
 

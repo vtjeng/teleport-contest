@@ -98,10 +98,9 @@ Read this section to find which C behaviour the port does not reproduce on
 purpose, why, how far it reaches and which file holds the exact list. A
 known failure is a case the port should match and does not yet; a known
 difference (see "Local recordings and the judge's host") is output that
-depends on the recorder's host, where the port follows Linux in three
-differences judge tests settled (`qsort()` call order, `SIGABRT` paths and
-file names) and macOS elsewhere, including the regex (see "The regex
-difference"). A deliberate gap is behaviour left out after a decision, usually
+depends on the recorder's host, where the port follows Linux in the four
+differences judge tests settled (regex, `qsort()` call order, `SIGABRT`
+paths and file names) and macOS elsewhere. A deliberate gap is behaviour left out after a decision, usually
 because only debug play or an internal error reaches it, or because C's
 result depends on memory that no input fixes.
 
@@ -115,7 +114,6 @@ classification and the current counts.
 | Behaviour | Why | Reach | Exact list |
 | --- | --- | --- | --- |
 | An `impossible()` report or a `mention_map` notice raised in synchronous port code prints at the next message, prompt or turn boundary. C prints it at once and waits at its `--More--`. | Synchronous port code cannot wait for a key, so it queues the line (`sync_impossible()` in `js/source_steps.js`; `js/startup_a11y.js`). Printing at C's point needs each path's callers converted to `*_steps` generators or `async` forms. Vincent decided on 2026-11-24 to leave the remaining sites. | The output differs only when C draws a random number or reads a key before the port prints the line. `checkQueuedOutput()` in `js/rng.js` records each such draw or read, `runSegmentStrict()` in `js/jsmain.js` throws on it, and `scripts/score-recordings.mjs` fails the recording. The listed sites run only in debug play or on internal-error paths. On a dungeon −1 level, which only a wished magic portal reaches, `dungeon.c` `builds_up()` reports through 28 `newcham()` calls in 21 `async` functions, which the comment on `apply_newcham()` in `js/mon.js` says pass no printer yet, through object creation (`mksobj()`, `mkobj()`, `mksobj_at()`, `mkobj_at()`) for a wished statue, box or gold, and through level programs loaded by `#wizloadlua`. Light deletions (`dealloc_obj()`, `end_burn()`, and `m_detach()` under `mongone()`) report only a missing light source. Besides these, internal-error reports are queued by 163 `sync_impossible()` calls in 130 functions and by each synchronous driver that hands `sync_impossible` to `finish_steps()`. A map notice needs the `mention_map` option, which is off by default. | `scripts/level-difficulty-steps.test.mjs`: 25 entries holding 28 calls (`ALLOWED`, the synchronous callers of the `level_difficulty()` family and `del_light_source()`). `scripts/queued-output-calls.test.mjs`: 12 entries holding 22 calls in `ALLOWED`, and 393 calls in `SYNC_CALLERS`. `scripts/discarded-promise-allowlist.json`: 120 entries holding 172 calls, pinned by `scripts/discarded-promises.test.mjs`; most entries show that the dropped promise never exists, and those whose reason names `sync_impossible()` queue a report. `LAGGING_RECORDINGS` in `scripts/rng-step-compare.mjs`: 0 recordings, pinned by `scripts/rng-step-compare.test.mjs`. |
-| A `MENUCOLOR`, `MSGTYPE` or `AUTOPICKUP_EXCEPTION` pattern that Apple Libc's and glibc's regex read differently. The port compiles, matches and reports errors as macOS does; the judge's recorder runs glibc. | Phase I's port of macOS's regex adds no bytes to the scored diff, where a port of glibc's adds about 11.5 KB. Judge test 6 used macOS's regex and scored flat. Vincent approved the switch on 2026-12-14. | A pattern from the config file or typed in the options menu; see "The regex difference". | `scripts/posixregex.test.mjs` and `experiments/host-parity/regex-oracle/results/`. |
 | `level_info()` for a ledger past `svl.level_info[MAXLINFO]`. The port models only the bytes that fall in a spare subroom record of `svr.rooms[]` in the Linux recorder's build, and throws a `RangeError` for any other ledger. | C does not check the ledger (`dungeon.c`), so it reads and writes the global that follows the array. The judge's macOS build lays out its globals differently. | Debug play: a wished magic portal leads to ledger 16704 to 18246 for a tune of two or more notes. Batch 12 game g00163 reaches an address outside the model, so no port can match it; its recording is kept outside the repository. | `level_info_in_spare_subroom()` in `js/dungeon.js`; `scripts/level-arrival.test.mjs`; the `guard` entry for `js/dungeon.js \| level_info` in `scripts/throw-site-list.json`. |
 | A segment whose `datetime` is before 1900. The port uses the requested date, as the Linux recorder does. | On macOS the game shows the real clock instead, probably because `mktime()` returns −1 for such a date and recorder patch 001 then falls back to `time()` (not traced in the macOS source). No port can match a recording of the real clock. | A judged session with such a `datetime`. The public sessions use 2000 to 2026. | `experiments/host-parity/sample2/README.md`, "Dates before 1900". |
 | A `hilite_status` value with 21 or more `/`-separated fields. The port reports a fixed configuration error. | `botl.c` `parse_status_hl1()` fills `hsbuf[0]` to `hsbuf[20]`, and a parser then reads `hsbuf[21]`, past the array. Two Linux recordings of the same input show different text. | A `hilite_status` line in the nethackrc, or the value typed at the `hilite_status` prompt of `#optionsfull`. | The comment above `STATUS_HILITE_BOUNDARY_ERROR` in `js/options.js`; `experiments/host-parity/sample2/README.md`, "`hsbuf[21]`". |
@@ -261,7 +259,7 @@ The last column says what a recorder built from this repository prints.
 | Eating an apple | `Delicious!  Must be a Macintosh!` | `Core dumped.` | `src/eat.c:2179-2185`, `fprefx()`: the `MACOS` branch comes before the `UNIX` one. A pear prints `Core dumped.` on both hosts. | macOS text on both hosts (Linux profile) |
 | The build options in `#version` | `strong PRNG seed from /dev/random` | `strong PRNG seed from /dev/urandom` | `DEV_RANDOM` in `include/unixconf.h:424-430`, printed by `src/mdlib.c:511-513`. The extra letter can move a line break in the paragraph that follows. | macOS text on both hosts (Linux profile) |
 | Binding a key from the options menu to `nothing` or to a command without a parameter | `Key binding failed?!` | The key is bound | `handler_rebind_keys_add()` in `src/cmd.c` appends the command name to an uninitialized buffer, so the result depends on stack contents; see below | Differs: Linux binds the key. The port fails as macOS does, and the recordings of this path are made on macOS. |
-| A `MENUCOLOR`, `MSGTYPE` or `AUTOPICKUP_EXCEPTION` pattern, from the config file or typed in the options menu | Apple Libc's regex (TRE): BSD error texts, `\w` and `\1` literal, `[[:<:]]` accepted | glibc's regex | `sys/share/posixregex.c` calls the host's `regcomp()`, `regexec()` and `regerror()`; see below | Differs. The port follows macOS (`js/regcomp.js`), as in Phase I, although the judge's recorder runs Linux; see below. |
+| A `MENUCOLOR`, `MSGTYPE` or `AUTOPICKUP_EXCEPTION` pattern, from the config file or typed in the options menu | Apple Libc's regex (TRE): BSD error texts, `\w` and `\1` literal, `[[:<:]]` accepted | glibc's regex | `sys/share/posixregex.c` calls the host's `regcomp()`, `regexec()` and `regerror()`; see below | Differs. The port follows Linux (`js/glibc_regex.js`); the committed recordings of these paths are the macOS ones. |
 | The order of the discoveries list (`\`) within a class, after a sorted object list first shows objects the hero had not yet seen | The order in which Apple Libc's `qsort()` first compares the objects | The order in which glibc's merge sort first compares them | `sortloot_cmp()` in `src/invent.c` marks an object encountered the first time the sort compares it; see below | Differs. The port follows Linux (`js/hacklib.js` `msort()`); the committed recordings of these paths are the macOS ones. |
 | Picking a saved game whose name has 16 or more characters from the saved-games menu, or moving a position prompt's cursor onto an engraving with 219 or more remembered characters (221 on a headstone) | The process ends in `SIGABRT`: Apple Libc's checked `strcpy()` and `strcat()` (`__strcpy_chk`, `__strcat_chk`) call `abort()` | The copy overflows and the game goes on | `Strcpy(svp.plname, ...)` in `restore_menu()` (`src/restore.c:1599`); `Strcat(temp_buf, ")")` in `do_screen_description()` (`src/pager.c:1613`) | Differs. The port goes on as Linux does at `restore_menu()` and never modelled the `do_screen_description()` abort; the committed recordings of these paths are the macOS ones. |
 | `:` (menu search) at the saved-games menu | The prompt opens, typed text appears where the menu left the cursor, and Return or Escape ends in `SIGABRT` | The process dies at `:` | `hooked_tty_getlin()` (`win/tty/getline.c:50`) reads `wins[WIN_MESSAGE]` before `WIN_MESSAGE` exists, which is undefined behaviour; the macOS build has `ttyDisplay` in that slot, a Linux build a null pointer | Differs. The port dies at `:` as Linux does; the committed recording is the macOS one. |
@@ -428,14 +426,9 @@ differ:
   as `a{0,2}`. A bound above 255 is `maximum repetition exceeds 255` on
   macOS.
 
-The port follows macOS: `js/regcomp.js`, `js/regexec.js` and
-`js/regerror.js` translate Apple Libc, unchanged since Phase I. The
-judge's recorder runs Linux, but judge test 6 (commit 4498f99a, judged
-flat on 10 December 2026) switched the port to macOS's regex with no
-change in score, so no judged case reaches a pattern the two read
-differently. Phase I's files add no bytes to the scored diff, so on 14
-December 2026 the port of glibc 2.39 (`js/glibc_regex.js`) was removed
-and the regex returned to them. To check the port against each host,
+The port follows Linux: `js/glibc_regex.js` translates glibc 2.39, and
+the macOS translation of TRE was removed on 11 December 2026, after judge
+tests showed no case that needed it. To check the port against each host,
 `experiments/host-parity/regex-oracle/` builds a small program that calls
 the three functions as `posixregex.c` does and asks it 17,700 patterns
 against 76 texts. `macos-recorder.yml` runs it and records the committed
@@ -444,34 +437,31 @@ recipes whose games compile a pattern, listed in
 [44628090866](https://github.com/vtjeng/teleport-contest/actions/runs/44628090866)
 glibc 2.39 differed from macOS on 10,422 patterns. The answers are in
 `experiments/host-parity/regex-oracle/results/`, and
-`scripts/posixregex.test.mjs` fails if the port's answer differs from
-macOS's for any pattern.
+`scripts/glibc-regex.test.mjs` fails if the port's answer differs from
+glibc's for any pattern other than the two it lists.
 
 `recipes.txt` lists 159 recipes. 38 are earlier recipes whose games
 compile a pattern from a config line or the options menu; 32 of them
-record alike on both hosts, and the other six differ:
+record alike on both hosts, and the committed recordings of the other six
+are the macOS ones:
 `recordings/options.c/autopickup-exception-regex-errors`,
 `handler_menu_colors-unmatched-bracket-and-paren-regex-errors-elf-priest`,
 `handler_msgtype-trailing-backslash-regex-error-dwarf-valkyrie`, and
 `recordings/posixregex.c/msgtype-fixed-repeat-backref`,
 `trial-repeated-greeting` and `trial-simple-greeting-control`. The other
 119 are the regex recipes of the second host-parity sample, committed as
-`recipes/posixregex.c/re-*`; 75 of them differ
+`recipes/posixregex.c/re-*` with their macOS recordings; 75 of them differ
 between the hosts. Two later additions,
 `recipes/pline.c/tutorial-msgtype-stop-gnu-space-class-healer` and
 `tutorial-msgtype-stop-word-boundary-monk`, stop on the tutorial's
 pre-message only under glibc, which reads `\s` and `\b` as operators; the
 screens are the same on both hosts and the random-number calls fall in
 different steps. Each one that differs between the hosts still has
-`"recordOn": "macos"` ("macOS-only recipes").
-
-With the regex following macOS, the port matches 63 recordings less well
-than the glibc port did, and one better; `score-baseline.json` holds
-their figures. 49 are under `recordings/posixregex.c/`, 2 under
-`recordings/options.c/` (the menu-colour and message-type regex-error
-handlers above) and 12 under `recordings/synthetic/`, games whose
-nethackrc holds a pattern the two libraries read differently. Judge
-test 6 changed the same 63 recordings by the same amounts.
+`"recordOn": "macos"` ("macOS-only recipes") and a macOS recording, which
+the port no longer matches, and `scripts/posixregex-recordings.test.mjs`
+still fails when a recording under `recordings/` shows glibc's
+`regerror()` text. Re-recording them on Linux and retiring those markers
+is outstanding.
 
 ### The qsort() call order
 

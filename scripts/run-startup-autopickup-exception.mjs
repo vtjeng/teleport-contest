@@ -5,12 +5,10 @@
 // ga.apelist, config_error_done(), #optionsfull, and the Ctrl-X attributes
 // line. pickup.c object filtering remains at its existing named refusal.
 //
-// The rows here use patterns that compile and match alike on macOS, whose
-// regex the port follows (js/posixregex.js), and on a Linux recorder.
-// regcomp() errors and the patterns the two C libraries read differently
-// are left to scripts/posixregex.test.mjs, which checks macOS's own answers
-// (docs/testing.md, "The regex difference"); a Linux recording of them
-// would not show what the port does.
+// The rows here use patterns that compile and match alike on macOS and on
+// a Linux recorder. regcomp() errors and the patterns the two C libraries
+// read differently are left to scripts/glibc-regex.test.mjs, which checks
+// glibc's own answers (docs/testing.md, "The regex difference").
 
 import { game } from '../js/gstate.js';
 import { truncateByteString, utf8Text } from '../js/hacklib.js';
