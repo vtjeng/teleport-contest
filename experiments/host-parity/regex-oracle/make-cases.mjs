@@ -4,9 +4,9 @@
 //
 // NetHack hands MENUCOLOR, MSGTYPE and AUTOPICKUP_EXCEPTION patterns to the
 // C library's regcomp(REG_EXTENDED | REG_NOSUB) (sys/share/posixregex.c).
-// macOS's Libc uses TRE and Linux's glibc its own regex; js/glibc_regex.js
-// ports glibc's, and the TRE port was removed on 11 December 2026. This
-// file lists what the oracle is asked:
+// macOS's Libc uses TRE and Linux's glibc its own regex; the port follows
+// macOS's, which js/regcomp.js and js/regexec.js port (js/posixregex.js
+// says why). This file lists what the oracle is asked:
 //
 // - every pattern of one to three characters over ALPHABET, which holds each
 //   character the TRE parser treats specially in an extended regex;

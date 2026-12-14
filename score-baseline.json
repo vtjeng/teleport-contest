@@ -10486,11 +10486,11 @@
       "rng": 2822
     },
     "options.c/handler_menu_colors-unmatched-bracket-and-paren-regex-errors-elf-priest.session.json": {
-      "screens": 46,
+      "screens": 44,
       "rng": 2559
     },
     "options.c/handler_msgtype-trailing-backslash-regex-error-dwarf-valkyrie.session.json": {
-      "screens": 45,
+      "screens": 44,
       "rng": 2617
     },
     "options.c/hilite-status-live-empty.session.json": {
@@ -11886,11 +11886,11 @@
       "rng": 2826
     },
     "posixregex.c/msgtype-finite-repeat-backref.session.json": {
-      "screens": 0,
-      "rng": 2458
+      "screens": 4,
+      "rng": 2464
     },
     "posixregex.c/msgtype-fixed-repeat-backref.session.json": {
-      "screens": 4,
+      "screens": 0,
       "rng": 1958
     },
     "posixregex.c/msgtype-unbounded-repeat-backref.session.json": {
@@ -11914,7 +11914,7 @@
       "rng": 2351
     },
     "posixregex.c/re-bad-menu-04.session.json": {
-      "screens": 33,
+      "screens": 30,
       "rng": 2344
     },
     "posixregex.c/re-bad-menu-05.session.json": {
@@ -11926,7 +11926,7 @@
       "rng": 2351
     },
     "posixregex.c/re-bad-menu-07.session.json": {
-      "screens": 35,
+      "screens": 33,
       "rng": 2344
     },
     "posixregex.c/re-bad-menu-08.session.json": {
@@ -11938,7 +11938,7 @@
       "rng": 2351
     },
     "posixregex.c/re-bad-menu-10.session.json": {
-      "screens": 33,
+      "screens": 31,
       "rng": 2344
     },
     "posixregex.c/re-bad-menu-11.session.json": {
@@ -11950,7 +11950,7 @@
       "rng": 2351
     },
     "posixregex.c/re-bad-menu-13.session.json": {
-      "screens": 33,
+      "screens": 31,
       "rng": 2344
     },
     "posixregex.c/re-bad-menu-14.session.json": {
@@ -11962,7 +11962,7 @@
       "rng": 2351
     },
     "posixregex.c/re-bad-menu-16.session.json": {
-      "screens": 34,
+      "screens": 32,
       "rng": 2344
     },
     "posixregex.c/re-bad-menu-17.session.json": {
@@ -11974,7 +11974,7 @@
       "rng": 2351
     },
     "posixregex.c/re-bad-menu-19.session.json": {
-      "screens": 41,
+      "screens": 39,
       "rng": 2344
     },
     "posixregex.c/re-bad-menu-20.session.json": {
@@ -11986,7 +11986,7 @@
       "rng": 2351
     },
     "posixregex.c/re-bad-menu-22.session.json": {
-      "screens": 40,
+      "screens": 38,
       "rng": 2344
     },
     "posixregex.c/re-bad-menu-23.session.json": {
@@ -12022,7 +12022,7 @@
       "rng": 2351
     },
     "posixregex.c/re-bad-menu-31.session.json": {
-      "screens": 36,
+      "screens": 33,
       "rng": 2344
     },
     "posixregex.c/re-bad-menu-32.session.json": {
@@ -12030,47 +12030,47 @@
       "rng": 2344
     },
     "posixregex.c/re-bad-rc-00.session.json": {
-      "screens": 5,
+      "screens": 3,
       "rng": 2344
     },
     "posixregex.c/re-bad-rc-01.session.json": {
-      "screens": 5,
+      "screens": 3,
       "rng": 2344
     },
     "posixregex.c/re-bad-rc-02.session.json": {
-      "screens": 5,
+      "screens": 3,
       "rng": 2344
     },
     "posixregex.c/re-bad-rc-03.session.json": {
-      "screens": 5,
+      "screens": 3,
       "rng": 2344
     },
     "posixregex.c/re-bad-rc-04.session.json": {
-      "screens": 5,
+      "screens": 2,
       "rng": 2344
     },
     "posixregex.c/re-bad-rc-05.session.json": {
-      "screens": 5,
+      "screens": 2,
       "rng": 2344
     },
     "posixregex.c/re-bad-rc-06.session.json": {
-      "screens": 5,
-      "rng": 2351
+      "screens": 0,
+      "rng": 2344
     },
     "posixregex.c/re-match-00.session.json": {
-      "screens": 5,
+      "screens": 4,
       "rng": 2351
     },
     "posixregex.c/re-match-01.session.json": {
-      "screens": 5,
+      "screens": 4,
       "rng": 2351
     },
     "posixregex.c/re-match-02.session.json": {
-      "screens": 5,
+      "screens": 4,
       "rng": 2351
     },
     "posixregex.c/re-match-03.session.json": {
-      "screens": 5,
+      "screens": 0,
       "rng": 2344
     },
     "posixregex.c/re-match-04.session.json": {
@@ -12082,15 +12082,15 @@
       "rng": 2351
     },
     "posixregex.c/re-match-06.session.json": {
-      "screens": 5,
+      "screens": 4,
       "rng": 2351
     },
     "posixregex.c/re-match-07.session.json": {
-      "screens": 5,
+      "screens": 4,
       "rng": 2351
     },
     "posixregex.c/re-match-08.session.json": {
-      "screens": 5,
+      "screens": 4,
       "rng": 2351
     },
     "posixregex.c/re-match-09.session.json": {
@@ -12098,24 +12098,24 @@
       "rng": 2351
     },
     "posixregex.c/re-match-10.session.json": {
-      "screens": 5,
-      "rng": 2351
+      "screens": 0,
+      "rng": 2344
     },
     "posixregex.c/re-match-11.session.json": {
-      "screens": 5,
-      "rng": 2351
+      "screens": 0,
+      "rng": 2344
     },
     "posixregex.c/re-match-12.session.json": {
-      "screens": 5,
+      "screens": 4,
       "rng": 2351
     },
     "posixregex.c/re-match-13.session.json": {
-      "screens": 5,
-      "rng": 2351
+      "screens": 0,
+      "rng": 2344
     },
     "posixregex.c/re-match-14.session.json": {
-      "screens": 5,
-      "rng": 2351
+      "screens": 0,
+      "rng": 2344
     },
     "posixregex.c/re-match-15.session.json": {
       "screens": 5,
@@ -12126,11 +12126,11 @@
       "rng": 2351
     },
     "posixregex.c/re-match-17.session.json": {
-      "screens": 5,
+      "screens": 4,
       "rng": 2351
     },
     "posixregex.c/re-match-18.session.json": {
-      "screens": 5,
+      "screens": 4,
       "rng": 2351
     },
     "posixregex.c/re-match-19.session.json": {
@@ -12146,7 +12146,7 @@
       "rng": 2351
     },
     "posixregex.c/re-match-22.session.json": {
-      "screens": 5,
+      "screens": 0,
       "rng": 2344
     },
     "posixregex.c/re-match-23.session.json": {
@@ -12170,11 +12170,11 @@
       "rng": 2351
     },
     "posixregex.c/re-match-28.session.json": {
-      "screens": 5,
+      "screens": 3,
       "rng": 2344
     },
     "posixregex.c/re-match-29.session.json": {
-      "screens": 5,
+      "screens": 3,
       "rng": 2344
     },
     "posixregex.c/re-match-30.session.json": {
@@ -12194,11 +12194,11 @@
       "rng": 2351
     },
     "posixregex.c/re-match-34.session.json": {
-      "screens": 5,
+      "screens": 3,
       "rng": 2344
     },
     "posixregex.c/re-match-35.session.json": {
-      "screens": 5,
+      "screens": 3,
       "rng": 2344
     },
     "posixregex.c/re-match-36.session.json": {
@@ -12206,7 +12206,7 @@
       "rng": 2351
     },
     "posixregex.c/re-match-37.session.json": {
-      "screens": 5,
+      "screens": 3,
       "rng": 2344
     },
     "posixregex.c/re-match-38.session.json": {
@@ -12218,15 +12218,15 @@
       "rng": 2351
     },
     "posixregex.c/re-match-40.session.json": {
-      "screens": 5,
-      "rng": 2351
+      "screens": 0,
+      "rng": 2344
     },
     "posixregex.c/re-match-41.session.json": {
-      "screens": 5,
-      "rng": 2351
+      "screens": 0,
+      "rng": 2344
     },
     "posixregex.c/re-match-42.session.json": {
-      "screens": 5,
+      "screens": 3,
       "rng": 2344
     },
     "posixregex.c/re-match-43.session.json": {
@@ -12234,23 +12234,23 @@
       "rng": 2351
     },
     "posixregex.c/re-match-44.session.json": {
-      "screens": 5,
-      "rng": 2351
+      "screens": 0,
+      "rng": 2344
     },
     "posixregex.c/re-match-45.session.json": {
-      "screens": 5,
-      "rng": 2351
+      "screens": 0,
+      "rng": 2344
     },
     "posixregex.c/re-msgtype-0.session.json": {
-      "screens": 7,
+      "screens": 5,
       "rng": 2351
     },
     "posixregex.c/re-msgtype-1.session.json": {
-      "screens": 7,
+      "screens": 5,
       "rng": 2351
     },
     "posixregex.c/re-msgtype-2.session.json": {
-      "screens": 7,
+      "screens": 5,
       "rng": 2351
     },
     "posixregex.c/re-msgtype-3.session.json": {
@@ -12258,7 +12258,7 @@
       "rng": 2351
     },
     "posixregex.c/re-msgtype-4.session.json": {
-      "screens": 7,
+      "screens": 0,
       "rng": 2344
     },
     "posixregex.c/re-msgtype-5.session.json": {
@@ -12266,8 +12266,8 @@
       "rng": 2351
     },
     "posixregex.c/re-msgtype-6.session.json": {
-      "screens": 7,
-      "rng": 2351
+      "screens": 0,
+      "rng": 2344
     },
     "posixregex.c/re-typed-00.session.json": {
       "screens": 41,
@@ -12378,11 +12378,11 @@
       "rng": 2682
     },
     "posixregex.c/trial-repeated-greeting.session.json": {
-      "screens": 2,
+      "screens": 1,
       "rng": 2682
     },
     "posixregex.c/trial-simple-greeting-control.session.json": {
-      "screens": 2,
+      "screens": 1,
       "rng": 2682
     },
     "potion.c/H2Opotion_dip-holy-water-uncurses-bought-back-unholy-water-in-shop.session.json": {
@@ -15526,8 +15526,8 @@
       "rng": 19531
     },
     "synthetic/coverage-directed-commands-g17-00719.session.json": {
-      "screens": 819,
-      "rng": 22302
+      "screens": 336,
+      "rng": 10569
     },
     "synthetic/coverage-directed-commands-g17-00809.session.json": {
       "screens": 1025,
@@ -15574,8 +15574,8 @@
       "rng": 17233
     },
     "synthetic/coverage-directed-commands-g17-01410.session.json": {
-      "screens": 821,
-      "rng": 56478
+      "screens": 16,
+      "rng": 2542
     },
     "synthetic/coverage-directed-commands-g17-01453.session.json": {
       "screens": 727,
@@ -15598,8 +15598,8 @@
       "rng": 75689
     },
     "synthetic/coverage-directed-depth-g00423.session.json": {
-      "screens": 1148,
-      "rng": 30426
+      "screens": 4,
+      "rng": 2981
     },
     "synthetic/coverage-directed-depth-g00541.session.json": {
       "screens": 1114,
@@ -15646,8 +15646,8 @@
       "rng": 32564
     },
     "synthetic/coverage-directed-depth-g01380.session.json": {
-      "screens": 972,
-      "rng": 114744
+      "screens": 0,
+      "rng": 2631
     },
     "synthetic/coverage-directed-depth-g01400.session.json": {
       "screens": 923,
@@ -15846,8 +15846,8 @@
       "rng": 39589
     },
     "synthetic/coverage-directed-late-game-g20-00158.session.json": {
-      "screens": 823,
-      "rng": 14227
+      "screens": 6,
+      "rng": 3014
     },
     "synthetic/coverage-directed-late-game-g20-00215.session.json": {
       "screens": 925,
@@ -15894,8 +15894,8 @@
       "rng": 80489
     },
     "synthetic/coverage-directed-late-game-g20-00465.session.json": {
-      "screens": 733,
-      "rng": 18907
+      "screens": 0,
+      "rng": 2484
     },
     "synthetic/coverage-directed-late-game-g20-00471.session.json": {
       "screens": 818,
@@ -15930,8 +15930,8 @@
       "rng": 17925
     },
     "synthetic/coverage-directed-late-game-g20-00961.session.json": {
-      "screens": 732,
-      "rng": 28584
+      "screens": 0,
+      "rng": 2514
     },
     "synthetic/coverage-directed-late-game-g20-00967.session.json": {
       "screens": 744,
@@ -16030,7 +16030,7 @@
       "rng": 17879
     },
     "synthetic/coverage-directed-traps-shops-g18-00379.session.json": {
-      "screens": 750,
+      "screens": 746,
       "rng": 10443
     },
     "synthetic/coverage-directed-traps-shops-g18-00381.session.json": {
@@ -16646,8 +16646,8 @@
       "rng": 29843
     },
     "synthetic/pilots-b13-v1-p1-00076.session.json": {
-      "screens": 732,
-      "rng": 41947
+      "screens": 0,
+      "rng": 1925
     },
     "synthetic/pilots-b13-v1-p1-00087.session.json": {
       "screens": 896,
@@ -16658,7 +16658,7 @@
       "rng": 10458
     },
     "synthetic/pilots-b13-v2-p2-00009.session.json": {
-      "screens": 735,
+      "screens": 734,
       "rng": 12184
     },
     "synthetic/pilots-b13-v2-p2-00045.session.json": {
@@ -16722,7 +16722,7 @@
       "rng": 19120
     },
     "synthetic/pilots-b14-d1-d1-00020.session.json": {
-      "screens": 920,
+      "screens": 919,
       "rng": 28382
     },
     "synthetic/pilots-b14-d1-d1-00044.session.json": {
@@ -16798,8 +16798,8 @@
       "rng": 30220
     },
     "synthetic/pilots-b14-v3-p3-00090.session.json": {
-      "screens": 747,
-      "rng": 21497
+      "screens": 17,
+      "rng": 2213
     },
     "synthetic/pilots-b14-v4-p4-00013.session.json": {
       "screens": 818,

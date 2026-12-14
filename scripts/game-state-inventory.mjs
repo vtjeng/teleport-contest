@@ -394,6 +394,7 @@ export const REGISTRY = {
 
     // Caches and tables built from fixed data.
     'glyph_ids.js:SOURCE_GLYPH_NUMBER_BY_FOLDED_ID': ['constant', 'Index built once at module load from the glyph ID catalog.'],
+    'tre_internal.js:RUNETYPE': ['constant', 'C-locale character class table filled at module load.'],
     'sounds.js:semap_basenames': ['constant', 'Lazily filled copy of SOUND_EFFECT_BASE_FILENAMES.'],
     'sounds.js:basenames_initialized': ['constant', 'Lazy-init flag for semap_basenames.'],
     'sp_lev.js:SPECIAL_LEVEL_LOADERS': ['constant', 'Lazily imported table of level loader modules.'],
