@@ -46,6 +46,7 @@ import { done_object_cleanup, nh_terminate, save_killers } from './end.js';
 import { nomul } from './hack.js';
 import { light_sources_in_range, save_light_sources } from './light.js';
 import { dmonsfree } from './makemon_create.js';
+import { dobjsfree } from './mkobj.js';
 import { change_luck } from './moveloop_preamble.js';
 import {
     free_exclusions, ledger_no, level_info, maxledgerno, save_exclusions,
@@ -258,11 +259,10 @@ export function save_level_relative_times(state) {
 export function savelev(ledger, state = game, options = {}) {
     const freeing = options === 'FREEING' || options?.mode === 'FREEING';
 
-    // savelev_core() purges the dead before it writes them. dobjsfree() has
-    // no port counterpart: go.objs_deleted is written only by obj_extract_self
-    // on an object already scheduled for deletion, which nothing in the port
-    // does.
+    // savelev_core() purges the dead before it writes them, and frees the
+    // deleted objects (save.c:527-529) even when only freeing.
     if (!freeing && state.iflags?.purge_monsters) dmonsfree(state);
+    dobjsfree(state);
 
     if (!freeing) {
         level_info(ledger, state).flags |= VISITED;

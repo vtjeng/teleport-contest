@@ -45,6 +45,7 @@ import {
     rnd_class,
     splitobj,
     weight,
+    dobjsfree,
 } from '../js/mkobj.js';
 import { init_objects } from '../js/o_init.js';
 import { start_timer, timeout_globals_init } from '../js/timeout.js';
@@ -1239,6 +1240,12 @@ test('dealloc_obj clears global references and preserves Lua-held extras', () =>
     };
     dealloc_obj(ordinary, { state });
     assert.equal(ordinary.where, OBJ_DELETED);
+    // mkobj.c dealloc_obj() queues it on go.objs_deleted with its oextra;
+    // dobjsfree() releases both.
+    assert.equal(state.go.objs_deleted, ordinary);
+    assert.equal(ordinary.oextra.oname, 'Thud!');
+    dobjsfree(state);
+    assert.ok(!state.go.objs_deleted);
     assert.equal(ordinary.oextra, null);
     assert.equal(state.gt.thrownobj, null);
     assert.equal(state.gk.kickedobj, null);
