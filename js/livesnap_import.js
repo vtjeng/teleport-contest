@@ -989,10 +989,10 @@ function restoreCommandContextState(r, cc) {
     if (cc.lastMonsterCorpseDestroyed) s.gd.disintegested = true;
     const landing = cc.extensions[X.TRANSFER_LANDING];
     if (landing) s.extensions.transferAt = [...landing.at];
-    if (cc.savedMealHungerCategory) {
-        s.saved_hs = true;
-        s.save_hs = at(X.HUNGER, cc.savedMealHungerCategory);
-    }
+    // The category is eat.c's save_hs as written (js/livesnap.js); the
+    // record keeps no saved_hs flag, so a meal's deferred message is not
+    // resumed, as FIELDS's historical-C-load reader also drops it.
+    if (cc.savedMealHungerCategory) s.save_hs = at(X.HUNGER, cc.savedMealHungerCategory);
 }
 
 // The special level (sp_levchn entry) on a level, for align_shift()'s cache.
