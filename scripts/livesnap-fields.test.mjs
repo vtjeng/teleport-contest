@@ -12,6 +12,7 @@ import { launchConfig, memoryStorage } from './phase2-replay.mjs';
 import { recordedInputCodes } from '../js/jsmain.js';
 import { game } from '../js/gstate.js';
 import { OBJ_FLOOR } from '../js/const.js';
+import { PM_NEWT } from '../js/monsters.js';
 import { kitModule } from './quendor-play.mjs';
 import { readFileSync } from 'node:fs';
 
@@ -411,4 +412,31 @@ test('statusConditionSort is the status-condition menu\'s sort order (FIELDS 14)
     const again = await resumed.exportLivesnap();
     await resumed.close();
     assert.equal(again.game.parts.presentation.displayOptions.statusConditionSort, 'ranking');
+});
+
+test('a left level\'s room residents are null, as rest_rooms() reads them back (FIELDS 8.3)', async () => {
+    // mkroom.c rest_room() and rest_rooms() null every room's resident when a
+    // level file is read (mkroom.c:908, 928); only getlev()'s set_residency()
+    // puts a shopkeeper back, once the level is current again. Here a newt
+    // made with debug mode's ^G is given level 1's first room by hand (any
+    // monster and room would do), and ^V takes the hero to level 2.
+    const config = rc('OPTIONS=playmode:debug\n');
+    const { session, observation } = await createSession(config, { storage: memoryStorage() });
+    let o = observation;
+    while (o.phase !== 'command') o = await session.step('\x1b');
+    for (const key of '\x07newt\r') o = await session.step(key);
+    while (o.phase !== 'command') o = await session.step('\x1b');
+    const newt = game.level.monlist;
+    assert.equal(newt.mnum, PM_NEWT);
+    game.level.rooms[0].resident = newt;
+    const here = (await session.exportLivesnap()).game.parts['level:1'].rooms['room:0'];
+    assert.deepEqual(here.resident, { $ref: `#/entities/monsters/monster:${newt.m_id}` });
+    for (const key of '\x162\r') o = await session.step(key);
+    while (o.phase !== 'command') o = await session.step('\x1b');
+    const record = await session.exportLivesnap();
+    await session.close();
+    assert.equal(record.game.manifest.currentLevel, 'level:2');
+    assert.equal(record.game.parts['level:1'].rooms['room:0'].resident, null);
+    assert.deepEqual(validateRecord(record), []);
+    assert.deepEqual(diffRecords(canonicalRecord(await reexport(record, config)), canonicalRecord(record)), []);
 });
