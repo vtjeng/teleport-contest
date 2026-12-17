@@ -947,15 +947,17 @@ export function extension_level_id(uz, state = game) {
     return Is_special(uz, state)?.proto ?? null;
 }
 
-// API.md, "`definition.displayName` and `level.completionState`": whether
-// #overview calls the branch level `uz` solved, which is its module's
-// api.state value of the level's completionState being true, read without
-// running module code; null for a level outside the branch.
-export function extension_level_solved(uz, state = game) {
-    const id = extension_level_id(uz, state);
+// Whether the level of mapseen record `mptr` is solved, as #overview shows
+// it and Livesnap writes it (LevelMemory's sokobanSolved). On a branch level
+// a module defines, API.md, "`definition.displayName` and
+// `level.completionState`": its module's api.state value of the level's
+// completionState being true, read without running module code. Elsewhere
+// C's mapseen flag sokosolved, which recalc_mapseen() sets.
+export function sokoban_level_solved(mptr, state = game) {
+    const id = extension_level_id(mptr.lev, state);
     const { branch } = extension_runtime(state) ?? {};
     const level = id && branch.namespace.definition.levels.find((l) => l.id === id);
-    if (!level) return null;
+    if (!level) return Boolean(mptr.flags.sokosolved);
     return state.extensions.moduleState[branch.module.id]?.[level.completionState] === true;
 }
 

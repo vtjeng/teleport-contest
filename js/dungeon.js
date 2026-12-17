@@ -13,7 +13,7 @@ import { isok } from './cmd_isok.js';
 import { rn2, rnd } from './rng.js';
 import { DUNGEON_DATA } from './dungeon_data.js';
 import {
-    dungeon_display_name, extension_branch_definition, extension_dungeon_data, extension_level_solved,
+    dungeon_display_name, extension_branch_definition, extension_dungeon_data, sokoban_level_solved,
     special_level_label,
 } from './extensions.js';
 import {
@@ -2013,10 +2013,9 @@ export function interest_mapseen(mptr, state = game) {
     }
 
     const inSokoban = mptr.lev?.dnum === state.sokoban_dnum;
-    const solved = extension_level_solved(mptr.lev, state) ?? flags.sokosolved;
     if (inSokoban
         && (state.u?.uz?.dnum === state.sokoban_dnum
-            || !solved)) {
+            || !sokoban_level_solved(mptr, state))) {
         return true;
     }
 
@@ -2294,8 +2293,7 @@ export function* print_mapseen_steps(
     let annotation = '';
     if (flags.oracle) annotation = '      Oracle of Delphi.';
     else if (in_sokoban_level(mptr.lev, state))
-        annotation = `      ${(extension_level_solved(mptr.lev, state) ?? flags.sokosolved)
-            ? 'Solved' : 'Unsolved'}.`;
+        annotation = `      ${sokoban_level_solved(mptr, state) ? 'Solved' : 'Unsolved'}.`;
     else if (flags.bigroom) annotation = '      A very big room.';
     else if (flags.roguelevel) annotation = '      A primitive area.';
     else if (on_level(mptr.lev, state.qstart_level)) {

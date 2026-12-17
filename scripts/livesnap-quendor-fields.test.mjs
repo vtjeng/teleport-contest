@@ -7,11 +7,10 @@
 // pirate migrating with the marked prize, the prize achievement, and a
 // game with the module installed but disabled.
 //
-// Left unpinned here. Neither the text nor the kit example settles a
-// Quendor level's levelOverview sokobanSolved (js/livesnap.js writes C's
-// mapseen flag, true on a branch level without the "sokoban" level flag,
-// which only the quarry sets; the other reading is the level's
-// completionState). A map description's color given by an alias such as
+// A Quendor level's levelOverview sokobanSolved is the level's
+// completionState, as #overview shows it, not C's mapseen flag, which is
+// true on a branch level without the "sokoban" level flag (only the quarry
+// sets it). A map description's color given by an alias such as
 // "purple" is written as its canonical name, "magenta" (the last test; the
 // other reading was the alias as the module gave it). The migrating pirate's
 // believedHeroPosition and track are written as C holds them, although
@@ -181,6 +180,34 @@ test('an object api.sendObject sends migrates at random, unbroken (FIELDS 4.1.1)
         assert.equal(placement.destination.levelId, 'level:69');
         assert.equal(placement.migrationOrigin.levelId, 'level:71');
         assert.equal(sent[0].artifact, 'mod:quendor:egg_artifact');
+    } finally {
+        await g.close();
+    }
+});
+
+test('a branch level\'s sokobanSolved is its completionState (API.md, FIELDS 11.2)', async () => {
+    // The twisty maze sets no "sokoban" level flag, so C's recalc_mapseen(),
+    // which #overview runs, sets its mapseen sokosolved; #overview shows
+    // the level's completionState instead (API.md, "definition.displayName
+    // and level.completionState"), and so does the export.
+    const g = await QuendorGame.start('twisty-maze');
+    try {
+        await g.keys('#overview\r');
+        await g.settle();
+        await g.keys('\x1b');
+        const mapseen = game.svm.mapseenchn.find((m) => m.lev.dnum === game.u.uz.dnum && m.lev.dlevel === game.u.uz.dlevel);
+        assert.equal(mapseen.flags.sokosolved, 1);
+        const solved = (record) => {
+            const d = record.game.parts.global.dungeon;
+            const id = Object.values(d.specialLevels).find((s) => s.key === 'twisty-maze').level;
+            return record.game.parts.global.knowledge.levelOverview[id].flags.sokobanSolved;
+        };
+        assert.equal(g.state.maze_complete, false);
+        assert.equal(solved(await exportOf(g)), false);
+        // thief.mjs's sliding_maze.mjs sets maze_complete when the hero
+        // first enters the troll room; set here directly.
+        g.state.maze_complete = true;
+        assert.equal(solved(await exportOf(g)), true);
     } finally {
         await g.close();
     }

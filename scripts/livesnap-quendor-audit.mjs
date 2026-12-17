@@ -20,7 +20,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { after } from 'node:test';
 import { game } from '../js/gstate.js';
 import { stairway_find_dir } from '../js/stairs.js';
-import { content } from '../phase2/extensions/quendor/index.mjs';
+import { content, definition } from '../phase2/extensions/quendor/index.mjs';
 import { canonicalRecord, validateRecord } from './livesnap-schema.mjs';
 import { QuendorGame, kitModule } from './quendor-play.mjs';
 
@@ -105,7 +105,11 @@ function audit(raw, label) {
             const dlevel = ledger - sokoban.ledgerStart;
             check('branch level identity', label, part.identity.dungeon === 'Sokoban' && part.identity.ledger === ledger
                 && part.identity.depth === sokoban.depthStart + dlevel - 1);
-            if (g.knowledge.levelOverview[id]?.flags?.sokobanSolved) openValue('sokobanSolved true on a branch level (open: C\'s flag or completionState)', label);
+            // #overview's solved state (API.md, level.completionState).
+            const memory = g.knowledge.levelOverview[id];
+            const { completionState } = definition.levels.find((l) => l.id === LEVELS[n - dlevel]);
+            if (memory) check('sokobanSolved is completionState', label, memory.flags.sokobanSolved
+                === (g.extensions[MODULES].moduleState.quendor[completionState] === true));
         }
         check('level extensions', label, Object.keys(part.extensions ?? {}).every((k) => k === DESCRIPTIONS));
         const md = part.extensions?.[DESCRIPTIONS];
