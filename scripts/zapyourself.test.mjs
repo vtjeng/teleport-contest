@@ -821,7 +821,10 @@ test('animate_statue awaits runtime pickup for each contained glob before deleti
     assert.equal(after.second.ownerUnion.carrier, 82);
     assert.deepEqual(after.statue.cobj, []);
     assert.equal(after.statue.where, OBJ_DELETED);
-    assert.equal(after.statue.ownerUnion.next, null);
+    // mkobj.c dealloc_obj() queues each freed object at the head of
+    // go.objs_deleted, so the statue, freed after the absorbed glob 80,
+    // links to it until dobjsfree() runs; the glob, freed first, ends it.
+    assert.equal(after.statue.ownerUnion.next, 80);
     assert.equal(after.floorIds.includes(79), false);
     assert.equal(after.levelObjIds.includes(79), false);
     assert.deepEqual(after.timers.map(timer => ({ id: timer.argId, kind: timer.kind,
