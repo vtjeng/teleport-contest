@@ -11,7 +11,7 @@ import { canonicalRecord, diffRecords, validateRecord } from './livesnap-schema.
 import { launchConfig, memoryStorage } from './phase2-replay.mjs';
 import { recordedInputCodes } from '../js/jsmain.js';
 import { game } from '../js/gstate.js';
-import { OBJ_FLOOR, SDOOR } from '../js/const.js';
+import { HUNGRY, OBJ_FLOOR, SDOOR } from '../js/const.js';
 import { PM_NEWT } from '../js/monsters.js';
 import { SCR_PUNISHMENT } from '../js/objects.js';
 import { unpunish } from '../js/read.js';
@@ -261,12 +261,16 @@ test('a punished hero\'s displayOrder is C\'s u.bc_order (FIELDS 5.1)', async ()
     assert.deepEqual(diffRecords(canonicalRecord(await reexport(stale, config)), canonicalRecord(stale)), []);
 });
 
-test('travelTarget is null once travel ends (FIELDS 5.1)', async () => {
-    // FIELDS 5.1: (u.tx, u.ty) while context.travel is set, null otherwise,
-    // though C keeps u.tx and u.ty after travel ends. !tips keeps getpos()'s
-    // tip window away; `_`, three `h` and `.` travel three squares west of
-    // the start (any reachable square would do), and `l` steps back east,
-    // so C's u.tx and u.ty still name the target and context.travel is clear.
+test('travelTarget keeps C\'s u.tx and u.ty after travel ends (FIELDS 5.1)', async () => {
+    // The kit's example saves copy C's raw values where FIELDS.md words a
+    // normalisation (savedHumanGender is u.mfemale's 0 for a female hero
+    // never polymorphed; roomNumberIndex is C's stale roomnoidx), and leave
+    // travelTarget null for a hero who never travelled, whose u.tx and u.ty
+    // are 0. So travelTarget is (u.tx, u.ty), kept after travel ends, and
+    // null only while both are 0. !tips keeps getpos()'s tip window away;
+    // `_`, three `h` and `.` travel three squares west of the start (any
+    // reachable square would do), and `l` steps back east, so the target
+    // differs from the hero's position and context.travel is clear.
     const config = rc('OPTIONS=!tips\n');
     const { session, observation } = await createSession(config, { storage: memoryStorage() });
     let o = observation;
@@ -279,7 +283,7 @@ test('travelTarget is null once travel ends (FIELDS 5.1)', async () => {
     const record = await session.exportLivesnap();
     await session.close();
     const { position, travelTarget } = record.game.parts.global.hero;
-    assert.equal(travelTarget, null);
+    assert.deepEqual(travelTarget, [start[0] - 3, start[1]]);
     assert.deepEqual(position, [start[0] - 2, start[1]]);
     assert.deepEqual(validateRecord(record), []);
     assert.deepEqual(diffRecords(canonicalRecord(await reexport(record, config)), canonicalRecord(record)), []);
@@ -601,6 +605,27 @@ test('a dead vault guard grddead() parks is not a deleted node (FIELDS 6.1)', as
     }
     await session.close();
     assert.ok(seen > 0);
+});
+
+test('savedMealHungerCategory is eat.c\'s save_hs as C holds it (FIELDS 12.1)', async () => {
+    // eat.c newuhs() leaves its static save_hs set after its flag saved_hs
+    // goes false, when the meal's deferred message has been given; the
+    // record copies save_hs, as it copies C's other raw values, and writes
+    // only its starting 0 (SATIATED) as null, as the kit's base save does
+    // for a hero who has not eaten. HUNGRY is any category but SATIATED.
+    const config = rc('OPTIONS=!tips\n');
+    const { session, observation } = await createSession(config, { storage: memoryStorage() });
+    let o = observation;
+    while (o.phase !== 'command') o = await session.step('\x1b');
+    const category = async () => (await session.exportLivesnap()).game.parts.global.commandContext.savedMealHungerCategory;
+    assert.equal(await category(), null);
+    game.saved_hs = false;
+    game.save_hs = HUNGRY;
+    const record = await session.exportLivesnap();
+    await session.close();
+    assert.equal(record.game.parts.global.commandContext.savedMealHungerCategory, 'hungry');
+    assert.deepEqual(validateRecord(record), []);
+    assert.deepEqual(diffRecords(canonicalRecord(await reexport(record, config)), canonicalRecord(record)), []);
 });
 
 test('an object freed in the monster phase is written as deleted until dobjsfree() (FIELDS 7.1)', async () => {

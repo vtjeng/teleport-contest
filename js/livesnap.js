@@ -600,9 +600,13 @@ function HeroRecord(w) {
         position: [u.ux, u.uy],
         previousPosition: [u.ux0, u.uy0],
         direction: { dx: u.dx, dy: u.dy, dz: u.dz },
-        // FIELDS 5.1: (u.tx, u.ty) only while context.travel is set; null
-        // once travel ends, although C keeps u.tx and u.ty.
-        travelTarget: s.context.travel ? [u.tx, u.ty] : null,
+        // (u.tx, u.ty) as C holds it: the last travel destination, kept
+        // after travel ends, or null while both are 0 (never set). FIELDS
+        // 5.1 says null once context.travel is clear, but the kit's example
+        // saves copy C's raw values elsewhere (savedHumanGender, the stale
+        // roomNumberIndex), and they leave this null for a hero who never
+        // travelled, whose u.tx and u.ty are 0.
+        travelTarget: u.tx || u.ty ? [u.tx, u.ty] : null,
         level: lid(u.uz),
         previousLevel: lid(u.uz0),
         // u.utolev / u.utotype (UTOTYPE_* bits): a pending level change.
@@ -880,8 +884,11 @@ function CommandContextState(w) {
         unsafeSearchWarningCount: s.already_found_flag ?? 0,
         lastHitPosition: [s.gb.bhitpos.x, s.gb.bhitpos.y],
         lastMonsterCorpseDestroyed: Boolean(s.gd?.disintegested),
-        // eat.c's statics save_hs / saved_hs.
-        savedMealHungerCategory: s.saved_hs ? hs(s.save_hs) : null,
+        // eat.c newuhs()'s static save_hs as C holds it: newuhs() leaves it
+        // set after its flag saved_hs goes false. Its starting 0 (SATIATED)
+        // is written null, as phase2/example/base.livesnap.json writes it
+        // for a hero who has not eaten. The flag itself has no field.
+        savedMealHungerCategory: s.saved_hs || s.save_hs ? hs(s.save_hs) : null,
         // api.transfer's pending `at` landing (js/extension_api.js
         // transfer()), which phase2/extensions/API.md keeps "in the command
         // context" and FIELDS.md gives no field. The key is this host's own
