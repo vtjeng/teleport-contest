@@ -81,6 +81,17 @@ This file calls such a publish a judge test.
   `node .cache/lead/livesnap-bb/refs.mjs <livesnap|base|undo|extension>`
   first: it reads the leaderboard, checks both out and writes the
   `refs.json` that the comparison harness reads.
+- When a rival's score in any part rises past ours by more than that
+  part's noise, compare the rival's newly judged commit with its
+  previously judged one as black boxes, beside ours, the same day
+  (Vincent, 2026-12-17). A field where only the new commit differs names
+  what the rival changed; check it against the C source and the
+  specifications before proposing a fix. The 12-17 run (about $1, one
+  hour) found the `sokobanSolved` reading this way.
+- Agreement between teams is not evidence about the reference. Do not
+  drop or settle a reading because the leading teams write the same value
+  as ours (Vincent, 2026-12-17): settle it by the judge, the kit example
+  or the governing text.
 - You may build a patched C that dumps game state for comparison, such
   as `tools/cstate/`. Keep its changes out of `nethack-c/recorder/` and
   `phase2/`.
