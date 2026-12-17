@@ -13,6 +13,8 @@ import { recordedInputCodes } from '../js/jsmain.js';
 import { game } from '../js/gstate.js';
 import { OBJ_FLOOR } from '../js/const.js';
 import { PM_NEWT } from '../js/monsters.js';
+import { SCR_PUNISHMENT } from '../js/objects.js';
+import { unpunish } from '../js/read.js';
 import { kitModule } from './quendor-play.mjs';
 import { readFileSync } from 'node:fs';
 
@@ -437,6 +439,36 @@ test('a left level\'s room residents are null, as rest_rooms() reads them back (
     await session.close();
     assert.equal(record.game.manifest.currentLevel, 'level:2');
     assert.equal(record.game.parts['level:1'].rooms['room:0'].resident, null);
+    assert.deepEqual(validateRecord(record), []);
+    assert.deepEqual(diffRecords(canonicalRecord(await reexport(record, config)), canonicalRecord(record)), []);
+});
+
+test('after unpunish(), displayOrder is C\'s stale u.bc_order (FIELDS 5.1)', async () => {
+    // read.c unpunish() frees the ball and chain but leaves u.bc_order as
+    // placebc() last set it (ball.c writes it only at 130, 135 and 384), so
+    // the record copies that order with no ball or chain, as it copies a
+    // stale order while they lie apart (the test above). Debug mode's ^W
+    // wishes for a cursed scroll of punishment, read here; unpunish() is
+    // then called as prayer or a remove-curse scroll would.
+    const config = rc('OPTIONS=playmode:debug\n');
+    const { session, observation } = await createSession(config, { storage: memoryStorage() });
+    let o = observation;
+    while (o.phase !== 'command') o = await session.step('\x1b');
+    for (const key of '\x17cursed scroll of punishment\r') o = await session.step(key);
+    while (o.phase !== 'command') o = await session.step('\x1b');
+    let scroll = null;
+    for (let obj = game.invent; obj; obj = obj.nobj) if (obj.otyp === SCR_PUNISHMENT) scroll = obj;
+    for (const key of `r${scroll.invlet}`) o = await session.step(key);
+    while (o.phase !== 'command') o = await session.step('\x1b');
+    assert.ok(game.uball && game.uchain);
+    assert.equal(game.u.bc_order, 1); // BCPOS_CHAIN, from placebc()
+    unpunish(game);
+    assert.equal(game.uball, null);
+    const record = await session.exportLivesnap();
+    await session.close();
+    const p = record.game.parts.global.hero.punishment;
+    assert.equal(p.ball, null);
+    assert.deepEqual(p.displayOrder, ['ball', 'chain']);
     assert.deepEqual(validateRecord(record), []);
     assert.deepEqual(diffRecords(canonicalRecord(await reexport(record, config)), canonicalRecord(record)), []);
 });

@@ -664,7 +664,8 @@ function HeroRecord(w) {
             totalRidingTurns: int64(u.urideturns) },
         punishment: {
             ball: ent(s.uball), chain: ent(s.uchain), feltMask: u.bc_felt,
-            displayOrder: s.uball && s.uchain ? displayOrder : [],
+            // C's u.bc_order as it stands: unpunish() leaves it stale.
+            displayOrder,
             ballUnderlyingGlyph: rememberedGlyph(u.bglyph),
             chainUnderlyingGlyph: rememberedGlyph(u.cglyph),
         },
