@@ -15,6 +15,7 @@ import { OBJ_FLOOR } from '../js/const.js';
 import { PM_NEWT } from '../js/monsters.js';
 import { SCR_PUNISHMENT } from '../js/objects.js';
 import { unpunish } from '../js/read.js';
+import { newedog } from '../js/dog.js';
 import { kitModule } from './quendor-play.mjs';
 import { readFileSync } from 'node:fs';
 
@@ -471,4 +472,56 @@ test('after unpunish(), displayOrder is C\'s stale u.bc_order (FIELDS 5.1)', asy
     assert.deepEqual(p.displayOrder, ['ball', 'chain']);
     assert.deepEqual(validateRecord(record), []);
     assert.deepEqual(diffRecords(canonicalRecord(await reexport(record, config)), canonicalRecord(record)), []);
+});
+
+test('a level read back floors each pet record\'s apport at 1, as restmon() does (FIELDS 6.1)', async () => {
+    // restore.c getlev() reads the level's monsters through restmonchn(),
+    // whose restmon() raises an edog's apport to at least 1 (357-360). A
+    // monster with a zero-filled edog (dog.c newedog(), as a figurine's
+    // untamed monster keeps it) shows 0 until its level is read back. Here
+    // a newt made with debug mode's ^G gets a fresh edog by hand; ^V takes
+    // the hero to level 2 and back.
+    const config = rc('OPTIONS=playmode:debug\n');
+    const { session, observation } = await createSession(config, { storage: memoryStorage() });
+    let o = observation;
+    while (o.phase !== 'command') o = await session.step('\x1b');
+    for (const key of '\x07newt\r') o = await session.step(key);
+    while (o.phase !== 'command') o = await session.step('\x1b');
+    const newt = game.level.monlist;
+    assert.equal(newt.mnum, PM_NEWT);
+    newedog(newt);
+    const apport = async () => (await session.exportLivesnap()).game.parts['level:1']
+        .entities.monsters[`monster:${newt.m_id}`].extra.pet.apport;
+    assert.equal(await apport(), 0);
+    for (const key of '\x162\r\x161\r') o = await session.step(key);
+    while (o.phase !== 'command') o = await session.step('\x1b');
+    assert.equal(game.u.uz.dlevel, 1);
+    assert.equal(await apport(), 1);
+    await session.close();
+});
+
+test('a dead vault guard grddead() parks is not a deleted node (FIELDS 6.1)', async () => {
+    // vault.c grddead() parks a guard it cannot dispose of with mhp 0 and
+    // isgd still set, and mon.c dmonsfree() skips it, so it is no node
+    // awaiting the deferred cleanup FIELDS 6.1's `deleted` names.
+    // recordings/vault.c/guard-death-ball-on-corridor kills the guard in
+    // the fake corridor; its first 100 keys reach that.
+    const segment = JSON.parse(readFileSync(new URL(
+        '../recordings/vault.c/guard-death-ball-on-corridor.session.json', import.meta.url), 'utf8')).segments[0];
+    const config = launchConfig(segment);
+    const { session } = await createSession(config, { storage: memoryStorage() });
+    let seen = 0;
+    for (const key of recordedInputCodes(segment.moves).slice(0, 100)) {
+        const o = await session.step(key);
+        if (o.phase !== 'command') continue;
+        let guard = null;
+        for (let m = game.level.monlist; m; m = m.nmon) if (m.isgd && m.mhp < 1) guard = m;
+        if (!guard) continue;
+        const record = await session.exportLivesnap();
+        const part = record.game.parts[record.game.manifest.currentLevel];
+        assert.equal(part.entities.monsters[`monster:${guard.m_id}`].placement, 'floor');
+        seen++;
+    }
+    await session.close();
+    assert.ok(seen > 0);
 });
