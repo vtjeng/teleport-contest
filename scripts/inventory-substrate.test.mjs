@@ -992,9 +992,10 @@ test('delete_contents recursively stops timers and removes object lights', () =>
     assert.equal(candle.where, OBJ_DELETED);
     assert.equal(egg.timed, 0);
     assert.equal(candle.lamplit, false);
-    assert.equal(inner.nobj, null);
-    assert.equal(egg.nobj, null);
-    assert.equal(candle.nobj, null);
+    // mkobj.c dealloc_obj() links each onto go.objs_deleted.
+    const deleted = new Set();
+    for (let obj = state.go.objs_deleted; obj; obj = obj.nobj) deleted.add(obj);
+    assert.deepEqual(deleted, new Set([inner, egg, candle]));
     assert.equal(inner.ocontainer, null);
     assert.equal(egg.ocontainer, null);
     assert.equal(candle.ocontainer, null);

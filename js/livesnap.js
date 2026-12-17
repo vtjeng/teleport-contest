@@ -271,8 +271,9 @@ function retainedLevels(state) {
 // level entity is never mistaken for a global one; then the global chains:
 // hero inventory (C invent), the migration chains (gm.migrating_objs,
 // gm.migrating_mons, gm.mydogs), each level's used-up bill objects (gb.billobjs, which
-// FIELDS 10.2 makes global), a free ball and chain, and the tutorial's
-// sequestered inventory (gmst_invent).
+// FIELDS 10.2 makes global), a free ball and chain, the tutorial's
+// sequestered inventory (gmst_invent) and the objects freed since
+// dobjsfree() last ran (go.objs_deleted, placement `deleted`).
 function prepareWriter(state) {
     const w = new Writer(state);
     w.levels = retainedLevels(state);
@@ -292,6 +293,7 @@ function prepareWriter(state) {
     }
     for (const obj of [state.uball, state.uchain]) if (obj) w.claimObject(obj, 'global');
     for (const obj of chain(state.gmst_invent, 'nobj')) w.claimObject(obj, 'global');
+    for (const obj of chain(state.go?.objs_deleted, 'nobj')) w.claimObject(obj, 'global');
     return w;
 }
 
