@@ -11,8 +11,8 @@
 // completionState, as #overview shows it, not C's mapseen flag, which is
 // true on a branch level without the "sokoban" level flag (only the quarry
 // sets it). A map description's color given by an alias such as
-// "purple" is written as its canonical name, "magenta" (the last test; the
-// other reading was the alias as the module gave it). The migrating pirate's
+// "purple" is written as the module gave it (the last test; the other
+// reading, from 12-02 to 12-17, was the canonical name, "magenta"). The migrating pirate's
 // believedHeroPosition and track are [0, 0] and empty, as FIELDS 4.1.1 and
 // 6.1 give them (b1c76daf; scripts/livesnap-fields.test.mjs pins them).
 
@@ -285,12 +285,12 @@ test('a module installed but disabled leaves an ordinary record (FIELDS 0, 4.1.1
     assert.equal(/mod:|quendor/i.test(text), false);
 });
 
-test('a map description\'s color alias is saved as its canonical name (FIELDS 4.1.1)', async () => {
-    // FIELDS 4.1.1: `color` is "a color name of the game's color options".
-    // The writer names the color number as coloratt.c clr2colorname() does,
-    // the first colornames[] entry, so an alias a module gives comes back
-    // canonical. Quendor's reservoir and boards give "purple" (CLR_MAGENTA);
-    // "grey" is the other alias of a basic color, CLR_GRAY's "gray".
+test('a map description\'s color is saved as the module gave it (FIELDS 4.1.1)', async () => {
+    // FIELDS 4.1.1: `color` is "a color name of the game's color options";
+    // an alias is one, so the writer keeps the name the module gave rather
+    // than coloratt.c clr2colorname()'s canonical one. Quendor's reservoir
+    // and boards give "purple" (CLR_MAGENTA, canonically "magenta"); "grey"
+    // is the other alias of a basic color, CLR_GRAY's "gray".
     const config = { ...example.segments[2].config, jsModules: [kitModule('quendor')] };
     const { session } = await createSession(config, { storage: memoryStorage() });
     let o;
@@ -304,7 +304,7 @@ test('a map description\'s color alias is saved as its canonical name (FIELDS 4.
     assert.deepEqual(validateRecord(record), []);
     const part = Object.values(record.game.parts).find((p) => p.extensions?.[DESCRIPTIONS]);
     assert.deepEqual(part.extensions[DESCRIPTIONS].descriptions, [
-        { position: [10, 3], text: 'a purple gate', color: 'magenta' },
-        { position: [11, 3], text: 'a grey stone', color: 'gray' },
+        { position: [10, 3], text: 'a purple gate', color: 'purple' },
+        { position: [11, 3], text: 'a grey stone', color: 'grey' },
         { position: [12, 3], text: 'a plain square' }]);
 });
