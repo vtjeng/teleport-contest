@@ -1655,6 +1655,9 @@ export async function import_livesnap(record, state) {
     state.gm.migrating_mons = r.chain(go.migratingMonsters, 'nmon', (m) => r.mon(m));
     state.gm.migrating_objs = r.chain(go.migratingObjects, 'nobj');
     state.gm.mydogs = r.chain(go.followersInTransit, 'nmon', (m) => r.mon(m));
+    // go.objs_deleted: the objects dobjsfree() frees at the next command.
+    state.go.objs_deleted = r.chain(Object.values(global.entities.objects)
+        .filter((o) => o.placement.kind === 'deleted').map((o) => o.id), 'nobj');
     // Step 4: levels.
     const snaps = new Map();
     for (const [lid, part] of Object.entries(parts)) {

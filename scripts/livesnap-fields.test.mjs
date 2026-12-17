@@ -658,3 +658,42 @@ test('a dead vault guard grddead() parks is not a deleted node (FIELDS 6.1)', as
     await session.close();
     assert.ok(seen > 0);
 });
+
+test('an object freed in the monster phase is written as deleted until dobjsfree() (FIELDS 7.1)', async () => {
+    // mkobj.c dealloc_obj() queues a freed object on go.objs_deleted, name
+    // and all, and allmain.c moveloop_core() frees the queue at its top,
+    // before the monsters move; so an object freed in the monster phase
+    // is still there at the next command. Here a newt corpse wished for
+    // (debug mode's ^W) and dropped has its rot timer moved to the current
+    // move, so the turn's run_timers() rots it away after `s`.
+    const config = rc('OPTIONS=playmode:debug\n');
+    const { session, observation } = await createSession(config, { storage: memoryStorage() });
+    let o = observation;
+    while (o.phase !== 'command') o = await session.step('\x1b');
+    for (const key of '\x17newt corpse named Fred\r') o = await session.step(key);
+    while (o.phase !== 'command') o = await session.step('\x1b');
+    let corpse = null;
+    for (let obj = game.invent; obj; obj = obj.nobj) if (obj.oextra?.oname === 'Fred') corpse = obj;
+    for (const key of `d${corpse.invlet}`) o = await session.step(key);
+    while (o.phase !== 'command') o = await session.step('\x1b');
+    let previous = null;
+    let timer = game.gt.timer_base;
+    while (timer.arg !== corpse) [previous, timer] = [timer, timer.next];
+    if (previous) previous.next = timer.next;
+    else game.gt.timer_base = timer.next;
+    Object.assign(timer, { timeout: game.moves, next: game.gt.timer_base });
+    game.gt.timer_base = timer;
+    o = await session.step('s');
+    while (o.phase !== 'command') o = await session.step('\x1b');
+    const record = await session.exportLivesnap();
+    const id = `object:${corpse.o_id}`;
+    const written = record.game.parts.global.entities.objects[id];
+    assert.equal(written.placement.kind, 'deleted');
+    assert.equal(written.extra.givenName, 'Fred');
+    // The next command's dobjsfree() frees it.
+    o = await session.step('s');
+    assert.equal((await session.exportLivesnap()).game.parts.global.entities.objects[id], undefined);
+    await session.close();
+    assert.deepEqual(validateRecord(record), []);
+    assert.deepEqual(diffRecords(canonicalRecord(await reexport(record, config)), canonicalRecord(record)), []);
+});

@@ -3897,7 +3897,7 @@ function finishMerged(plan) {
 
 function validateGlobAbsorption(target, absorbed) {
     if ((absorbed.where !== OBJ_DELETED && absorbed.where !== OBJ_LUAFREE)
-        || absorbed.nobj || absorbed.nexthere || absorbed.cobj) {
+        || absorbed.nexthere || absorbed.cobj) {
         throw new Error('glob absorption must deallocate the absorbed object');
     }
     if (target.where === OBJ_DELETED || target.where === OBJ_LUAFREE)
