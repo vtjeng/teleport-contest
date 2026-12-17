@@ -13,9 +13,8 @@
 // sets it). A map description's color given by an alias such as
 // "purple" is written as its canonical name, "magenta" (the last test; the
 // other reading was the alias as the module gave it). The migrating pirate's
-// believedHeroPosition and track are written as C holds them, although
-// FIELDS 4.1.1 and 6.1 give [0, 0] and an empty track (79040bdb23;
-// scripts/livesnap-fields.test.mjs pins C's values).
+// believedHeroPosition and track are [0, 0] and empty, as FIELDS 4.1.1 and
+// 6.1 give them (b1c76daf; scripts/livesnap-fields.test.mjs pins them).
 
 import assert from 'node:assert/strict';
 import test from 'node:test';

@@ -130,8 +130,9 @@ function audit(raw, label) {
     check('egg artifact', label, objects.every((o) => o.artifact !== 'mod:quendor:egg_artifact'
         || o.type === 'mod:quendor:jeweled_egg'));
     const monsters = Object.values(parts).flatMap((p) => Object.values(p.entities?.monsters ?? {}));
-    if (monsters.some((m) => m.placement === 'migrating' && m.species.startsWith('mod:')))
-        openValue('migrating module monster, believedHeroPosition and track C\'s, not FIELDS 4.1.1\'s [0, 0] and []', label);
+    // FIELDS 4.1.1, "A monster between levels": [0, 0] and an empty track.
+    for (const m of monsters.filter((m) => m.placement === 'migrating' && m.species.startsWith('mod:')))
+        check('migrating module monster', label, same(m.believedHeroPosition, [0, 0]) && same(m.track, []), JSON.stringify([m.believedHeroPosition, m.track]));
     // api.transfer's pending landing is this host's own key; Quendor never
     // leaves a transfer pending at a command boundary.
     check('commandContext.extensions', label, Object.keys(g.commandContext.extensions ?? {}).length === 0);
