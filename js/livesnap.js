@@ -1491,7 +1491,10 @@ function monsterPlacement(w, mon, remnant) {
     if (hasBits(mon.mstate, 0x08)) return 'limbo';
     if (hasBits(mon.mstate, 0x04)) return 'migrating';
     if (chain(w.state.gm?.mydogs, 'nmon').includes(mon)) return 'following';
-    if (mon.mhp < 1 && !remnant) return 'deleted';
+    // vault.c grddead() parks a dead guard it cannot dispose of with isgd
+    // still set, and mon.c dmonsfree() skips it: not a node awaiting
+    // cleanup (FIELDS 6.1 deleted).
+    if (mon.mhp < 1 && !remnant && !mon.isgd) return 'deleted';
     if (hasBits(mon.mstate, 0x02)) return 'detached';
     return 'floor';
 }

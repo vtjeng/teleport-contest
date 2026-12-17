@@ -1259,10 +1259,12 @@ export async function getlev(ledger, state = game) {
     // reads each monster's objects through restobjchn() (419-429), then 1166
     // and 1172 restobjchn() for fobj and the buried list. The snapshot keeps
     // the chains and the live monsters keep the fields restmonchn() would
-    // otherwise rebuild, so only restobjchn()'s per-object work and the
-    // polearm target match (451-454) run here. gb.billobjs (1173) comes back
-    // with the level savelev() wrote it with.
+    // otherwise rebuild, so only restmon()'s apport floor (357-360),
+    // restobjchn()'s per-object work and the polearm target match (451-454)
+    // run here. gb.billobjs (1173) comes back with the level savelev() wrote
+    // it with.
     for (let mtmp = state.level.monlist; mtmp; mtmp = mtmp.nmon) {
+        restmon(mtmp, state);
         if (mtmp.minvent) mtmp.minvent = restobjchn(mtmp.minvent, state);
         restore_polearm_target(mtmp, state);
     }
