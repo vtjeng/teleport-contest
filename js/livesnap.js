@@ -1131,7 +1131,7 @@ function DungeonState(w) {
     const mapseen = new Map((state.svm?.mapseenchn ?? []).map((m) => [levelId(state, m.lev), m]));
     const info = state.svl?.level_info ?? [];
     const ledgers = new Set(parts);
-    for (const id of mapseen.keys()) ledgers.add(Number(id.slice(6)));
+    for (const id of mapseen.keys()) if (id) ledgers.add(Number(id.slice(6)));
     info.forEach((li, ledger) => { if (li && (li.flags & VISITED)) ledgers.add(ledger); });
     const generatedLevels = {};
     for (const ledger of [...ledgers].sort((a, b) => a - b)) {
