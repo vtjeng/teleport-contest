@@ -95,6 +95,34 @@
 //   terrain-levels   ^V to levels with water, ice or lava, mapped with ^F
 //                    and left again: 11.2 levelMemory features
 //
+// Families for states the 12-18 black-box library never reached
+// (.cache/lead/livesnap-bb/results/field-coverage.md). They also run only
+// when named in --families:
+//   bones-revisit    two segments on one storage: a hero dies on DL2-4 and
+//                    saves bones (bones.c can_make_bones(), savebones());
+//                    the next game goes there with ^V, loads them
+//                    (getbones()), meets the ghost at the grave and leaves:
+//                    6.1 extra.bones, 7.1 ghostly, 8 cemetery, 11.2
+//                    finalRestingPlaces and knownBones, 5.1
+//                    roleplay.bonesFilesLoaded
+//   hungry-meal      a ring of hunger wears the hero down to Hungry, Weak
+//                    or Fainting; a meal is begun, interrupted by a monster
+//                    and finished later: 12.1 savedMealHungerCategory
+//                    (eat.c newuhs() save_hs/saved_hs), meal
+//   punishment-drag  a cursed scroll of punishment read, sometimes on a
+//                    trap or blindfolded; the ball dragged over a line of
+//                    wished-for traps mapped with ^F, among monsters, down
+//                    the stairs and back up; ended by remove curse or
+//                    prayer: 5.1 punishment (underlying glyphs, felt mask,
+//                    display order)
+//   display-options  one game per display or flag option value the library
+//                    never set (DISPLAY_VARIANTS), each played for a few
+//                    commands: 4.6 GameplayFlags, 14 presentation
+//   repeat-direction ^A after commands that read a direction, an item or a
+//                    count: 12.1 repeatCommand. C keeps a direction in the
+//                    repeat queue as a key (cmd.c getdir() cmdq_add_key());
+//                    only the canned queue holds direction entries
+//
 // The batch committed on 1 December 2026 used the first six families,
 // --families quest-leader,lock-attempt,terrain-loot,oracle,artifact-naming,monster-status.
 import fs from 'node:fs';
@@ -107,6 +135,7 @@ const { createSession } = await import(path.join(REPO, 'phase2-adapter.mjs'));
 const { memoryStorage } = await import(path.join(REPO, 'scripts/phase2-replay.mjs'));
 const G = await import(path.join(REPO, 'js/gstate.js'));
 const { ROOM, FOUNTAIN, THRONE, TREE, DOOR, IS_WALL, MAGIC_PORTAL } = await import(path.join(REPO, 'js/const.js'));
+const { no_bones_level } = await import(path.join(REPO, 'js/bones.js'));
 
 const args = process.argv.slice(2);
 const arg = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
@@ -131,9 +160,13 @@ const dirTo = (dx, dy) => Object.keys(DIRS).find((k) => DIRS[k][0] === Math.sign
 
 // One game: a session of our adapter and the keys sent to it.
 class Game {
-    constructor(config) { this.config = config; this.keys = []; }
+    // `storage` is the game's context.storage, kept across segments: a
+    // case's segments share it (phase2/README.md), so bones a dying hero
+    // leaves are there for the next game. `segments` holds the finished
+    // segments' configs and keys.
+    constructor(config) { this.config = config; this.keys = []; this.storage = memoryStorage(); this.segments = []; }
     async start(rerolls = 0) {
-        const { session, observation } = await createSession(this.config, { storage: memoryStorage() });
+        const { session, observation } = await createSession(this.config, { storage: this.storage });
         this.session = session;
         this.o = observation;
         // invent.c reroll_menu(), a pick-one menu before the game starts:
@@ -149,7 +182,23 @@ class Game {
             if (this.o.phase === 'terminal') return;
             this.keys.push(ch);
             this.o = await this.session.step(ch);
+            if (process.env.LRS_TRACE) console.error(JSON.stringify(ch), this.o.phase, '|', this.top());
         }
+    }
+    // End this segment and start the next game on the same storage, with
+    // the first of up to eight seeds (`config()` draws one) whose new game
+    // `accept()`s; false when none did.
+    async nextSegment(config, accept = () => true) {
+        await this.session.close();
+        this.segments.push({ config: this.config, keys: this.keys });
+        for (let i = 0; i < 8; i++) {
+            if (i) await this.session.close();
+            this.config = config();
+            this.keys = [];
+            await this.start();
+            if (accept()) return true;
+        }
+        return false;
     }
     // Answer what stands between the game and its next command: --More--,
     // a debug-mode "Die?" (no), any other prompt (ESC).
@@ -275,6 +324,138 @@ class Game {
             await this.press('>');
         }
         await this.press('\r');
+        await this.settle();
+    }
+    // Debug-mode ^V with a typed level number (teleport.c level_tele()).
+    // On a new level getbones() may ask "Get bones?" (answered yes, and
+    // `loaded.got` set) and "Unlink bones?" (either answer). True when the
+    // hero ends on that level of the Dungeons of Doom.
+    async levelTeleport(depth, loaded = {}) {
+        await this.press('\x16');
+        if (/To what level/u.test(this.top())) await this.press(`${depth}\r`);
+        for (let i = 0; i < 30 && this.o.phase !== 'command' && this.o.phase !== 'terminal'; i++) {
+            const t = this.top();
+            if (/Get bones\?/u.test(t)) { loaded.got = true; await this.press('y'); }
+            else if (/Unlink bones\?/u.test(t)) await this.press(rng.pick(['y', 'n']));
+            else if (/Die\? \[yn\]/u.test(t)) await this.press('n');
+            else await this.press(/--More--/u.test(t) ? '\r' : '\x1b');
+        }
+        return this.g.u.uz.dnum === 0 && this.g.u.uz.dlevel === depth;
+    }
+    // Answer the end of a game in debug mode: "Die?" yes, "Save bones?"
+    // yes, disclosure prompts no, every --More-- and window dismissed.
+    // True when bones were saved.
+    async finishDeath() {
+        let saved = false;
+        for (let i = 0; i < 120 && this.o.phase !== 'terminal'; i++) {
+            const t = this.top();
+            if (/Die\? \[yn\]/u.test(t)) await this.press('y');
+            else if (/Save bones\?|Bones file already exists/u.test(t)) { saved = true; await this.press('y'); }
+            else if (/\[ynq\]/u.test(t)) await this.press('n');
+            else if (/--More--/u.test(t)) await this.press('\r');
+            else await this.press(this.o.phase === 'command' ? 's' : '\x1b');
+        }
+        return saved;
+    }
+    // In a pick-up menu, take its first item; otherwise settle.
+    async pickFirst() {
+        const row = this.rows().find((r) => /^ ?([a-zA-Z]) - /u.test(r));
+        if (this.o.phase !== 'command' && row && /Pick up what/u.test(this.rows().join('\n'))) await this.press(`${/^ ?([a-zA-Z]) - /u.exec(row)[1]}\r`);
+        await this.settle();
+    }
+    hasLetter(letter) { for (let o = this.g.invent; o; o = o.nobj) if (o.invlet === letter) return true; return false; }
+    // Eat the item with this letter, or the part-eaten food on the floor
+    // (eat.c floorfood() "eat it?"); "Continue eating?" either way.
+    async eat(letter) {
+        await this.press('e');
+        for (let j = 0; j < 30 && this.o.phase !== 'command' && this.o.phase !== 'terminal'; j++) {
+            const t = this.top();
+            if (/here; eat (it|one)\?/u.test(t)) await this.press(this.hasLetter(letter) ? 'n' : 'y');
+            else if (/What do you want to eat\?/u.test(t)) await this.press(this.hasLetter(letter) ? letter : '\x1b');
+            else if (/Stop eating\?|Continue eating\?/u.test(t)) await this.press(rng.pick(['y', 'n']));
+            else if (/Die\? \[yn\]/u.test(t)) await this.press('n');
+            else await this.press(/--More--/u.test(t) ? '\r' : '\x1b');
+        }
+    }
+    // A move that answers yes to "Really step onto that trap?" (hack.c
+    // test_move() with paranoid_confirmation:trap's default).
+    async stepInto(dir) {
+        await this.press(dir);
+        if (/Really step onto/u.test(this.top())) await this.press('y');
+        await this.settle();
+    }
+    // A direction in which the next `n` squares are room floor, or null.
+    openLine(n) {
+        const [x, y] = this.hero();
+        const ok = (k) => Array.from({ length: n }, (_, i) => this.g.level.locations[x + DIRS[k][0] * (i + 1)]?.[y + DIRS[k][1] * (i + 1)])
+            .every((loc) => loc && loc.typ === ROOM);
+        const dirs = ['h', 'j', 'k', 'l'].filter(ok);
+        return dirs.length ? rng.pick(dirs) : null;
+    }
+    // Travel (_) with getpos's '<' or '>' (the next staircase), a few
+    // times while the walk is interrupted. True when the hero stands on a
+    // staircase of that direction.
+    async travelToStairs(which) {
+        // Dragging the ball stops travel after each step, so it takes many.
+        for (let i = 0; i < 100 && !this.onStairs(which); i++) {
+            // A monster next to the hero stops travel at once; fight it.
+            const d = this.adjacent(/./u);
+            if (d) {
+                await this.press(`F${d}`);
+                if (/Really attack/u.test(this.top())) await this.press('y');
+                await this.settle();
+                continue;
+            }
+            const before = this.hero().join();
+            // The prompt waits at --More--, and a first getpos shows its
+            // tip (TIP_GETPOS) in a window first.
+            await this.press('_');
+            for (let j = 0; j < 6 && this.o.phase !== 'command' && !/Move cursor|For instructions type/u.test(this.top()); j++)
+                await this.press(/--More--/u.test(this.top()) ? '\r' : '\x1b');
+            if (this.o.phase === 'command') return false;
+            await this.press(`${which}.`);
+            await this.settle();
+            if (this.hero().join() === before) break;
+        }
+        return this.onStairs(which);
+    }
+    // ^T next to the staircase, then a step onto it; travelToStairs()
+    // when that fails.
+    async toStairs(which) {
+        let st = this.g.stairs;
+        while (st && Boolean(st.up) !== (which === '<')) st = st.next;
+        if (st && await this.teleportNear(st.sx, st.sy)) {
+            const [x, y] = this.hero();
+            await this.stepInto(dirTo(st.sx - x, st.sy - y));
+            if (this.onStairs(which)) return true;
+        }
+        return this.travelToStairs(which);
+    }
+    onStairs(which) {
+        const [x, y] = this.hero();
+        for (let st = this.g.stairs; st; st = st.next)
+            if (st.sx === x && st.sy === y) return Boolean(st.up) === (which === "<");
+        return false;
+    }
+    // #optionsfull, the status-condition entry (botl.c cond_menu()), its
+    // 'S' pick to sort by ranking, then accept.
+    async conditionSortRanking() {
+        await this.press('#optionsfull\r');
+        let found = false;
+        for (let page = 0; page < 14 && this.o.phase !== 'command' && !found; page++) {
+            for (const row of this.rows()) {
+                const m = /^ ?([a-zA-Z]) - cond_/u.exec(row) ?? /^ ?([a-zA-Z]) - .*status condition/iu.exec(row);
+                if (m) { await this.press(`${m[1]}\r`); found = true; break; }
+            }
+            if (found) break;
+            const more = /\((\d+) of (\d+)\)/u.exec(this.rows().join('\n'));
+            if (!more || more[1] === more[2]) break;
+            await this.press('>');
+        }
+        if (found && /change sort order/u.test(this.rows().join('\n'))) {
+            await this.press('S\r');
+            if (/change sort order/u.test(this.rows().join('\n'))) await this.press('\r');
+        }
         await this.settle();
     }
     async close() { await this.session.close(); }
@@ -707,7 +888,287 @@ const FAMILIES = {
         }
         await game.teleportTo(/oracle/u);
     },
+    // bones.c savebones() and getbones(), across two segments on one
+    // storage. can_make_bones() refuses DL1's neighbours only through
+    // no_bones_level() (a branch level such as the Mines' entrance, the
+    // bottom level); debug mode skips its rn2() and asks "Save bones?"
+    // (end.c done()). getbones() skips its rn2(3) in debug mode and asks
+    // "Get bones?" and then "Unlink bones?".
+    async 'bones-revisit'(game) {
+        // A depth where this dungeon and the next game's allow bones.
+        const depths = [2, 3, 4].filter((d) => !no_bones_level({ dnum: 0, dlevel: d }, game.g));
+        if (!depths.length) { game.missed = 'no bones level'; return; }
+        const depth = rng.pick(depths);
+        if (!await game.levelTeleport(depth)) return;
+        // Things to leave behind: wished-for gear, sometimes worn, and
+        // dropped items around the death square.
+        for (const what of BONES_GEAR.filter(() => rng.next() < 0.4)) {
+            const letter = await game.wish(what);
+            if (letter && /mithril|helm|cloak/u.test(what) && rng.next() < 0.6) await game.cmd(`W${letter}`);
+            else if (letter && rng.next() < 0.3) await game.cmd(`d${letter}`);
+        }
+        for (let i = 0; i < rng.range(0, 3); i++) await game.cmd(rng.pick(['h', 'j', 'k', 'l', 's']));
+        if (rng.next() < 0.5) await game.create(rng.pick(['gnome lord', 'hill orc', 'jackal', 'kobold']));
+        const how = rng.pick(['wand of death', 'wand of death', 'minotaur']);
+        if (how === 'minotaur') {
+            await game.create('minotaur');
+            // ^G's minotaur may sleep; hitting it wakes it.
+            for (let i = 0; i < 40 && !/Die\?/u.test(game.top()) && game.o.phase !== 'terminal'; i++) {
+                const d = game.adjacent(/minotaur/u);
+                await game.press(d ? `F${d}` : 's');
+                for (let j = 0; j < 8 && game.o.phase !== 'command' && !/Die\?/u.test(game.top()); j++)
+                    await game.press(/--More--/u.test(game.top()) ? '\r' : '\x1b');
+            }
+        } else {
+            const wand = await game.wish('wand of death');
+            if (!wand) return;
+            await game.press(`z${wand}.`);
+        }
+        const grave = game.hero();
+        const saved = await game.finishDeath();
+        if (!saved) { game.missed = 'no bones saved'; return; }
+        // The next game: a new hero (seed) on the same storage.
+        const first = game.config;
+        if (!await game.nextSegment(() => ({ ...first, seed: 1 + rng.int(0x7fffffff) }),
+            () => !no_bones_level({ dnum: 0, dlevel: depth }, game.g))) { game.missed = 'no seed allows bones'; return; }
+        for (let i = 0; i < rng.range(0, 2); i++) await game.cmd(rng.pick(['s', 'h', 'l']));
+        const loaded = { got: false };
+        if (!await game.levelTeleport(depth, loaded) || !loaded.got) { game.missed = 'bones not loaded'; return; }
+        await game.cmd('s');
+        // The grave square: the ghost waits there (savebones() puts it on
+        // the hero's last square).
+        if (await game.teleportNear(grave[0], grave[1])) {
+            for (let i = 0; i < rng.range(2, 6); i++) {
+                const d = game.adjacent(/ghost/u);
+                if (!d) break;
+                await game.press(`F${d}`);
+                if (/Really attack/u.test(game.top())) await game.press('y');
+                await game.settle(20);
+            }
+            if (rng.next() < 0.6 && await game.teleportOnto(grave[0], grave[1])) {
+                await game.cmd(':');
+                if (rng.next() < 0.5) { await game.press(','); await game.pickFirst(); }
+            }
+        }
+        // Leaving the level files the remembered deaths (dungeon.c
+        // recalc_mapseen() knownbones and final_resting_place).
+        await game.levelTeleport(depth === 2 ? 3 : depth - 1);
+        for (let i = 0; i < rng.range(1, 3); i++) await game.cmd('s');
+        if (rng.next() < 0.5) await game.levelTeleport(depth);
+    },
+    // eat.c newuhs(): while eatfood is the occupation, the hunger status
+    // before the meal is kept in save_hs; an interrupted meal leaves it
+    // set until the next newuhs() outside a meal.
+    async 'hungry-meal'(game) {
+        const target = rng.pick([2, 2, 3, 3, 4]); // HUNGRY, WEAK, FAINTING (hack.h)
+        const rings = ['uncursed ring of hunger', ...(rng.next() < 0.6 ? ['uncursed ring of regeneration'] : [])];
+        const worn = [];
+        for (const [i, ring] of rings.entries()) {
+            const letter = await game.wish(ring);
+            if (!letter) continue;
+            worn.push(letter);
+            await game.press(`P${letter}`);
+            if (/ring-finger/u.test(game.top())) await game.press(i ? 'l' : 'r');
+            await game.settle();
+        }
+        // Wait, fighting off whatever comes next to the hero.
+        for (let i = 0; i < 120 && game.g.u.uhs < target && game.o.phase !== 'terminal'; i++) {
+            const d = game.adjacent(/./u);
+            if (d) { await game.press(`F${d}`); if (/Really attack/u.test(game.top())) await game.press('y'); await game.settle(); }
+            else await game.cmd(`${rng.pick([20, 30, 50])}s`);
+        }
+        if (rng.next() < 0.5) for (const letter of worn) {
+            await game.press('R');
+            if (/What do you want to remove/u.test(game.top())) await game.press(letter);
+            await game.settle();
+        }
+        const food = await game.wish(rng.pick(['food ration', 'food ration', '2 food rations', 'cram ration', 'tripe ration']));
+        if (!food) return;
+        for (let round = 0; round < rng.range(2, 4) && game.g.invent && game.o.phase !== 'terminal'; round++) {
+            const foe = rng.pick(['jackal', 'newt', 'sewer rat', 'grid bug']);
+            const near = rng.next() < 0.5;
+            if (round < 2) {
+                await game.create(foe);
+                // A monster further off interrupts the meal when it comes
+                // next to the hero (allmain.c monster_nearby()).
+                if (!near) for (let j = 0; j < rng.range(2, 4); j++) await game.cmd(`m${rng.pick(['h', 'j', 'k', 'l'])}`);
+            }
+            await game.eat(food);
+            for (let j = 0; j < 2; j++) await game.cmd('s');
+            for (let j = 0; j < 6 && game.adjacent(/jackal|newt|sewer rat|grid bug/u); j++) {
+                await game.press(`F${game.adjacent(/jackal|newt|sewer rat|grid bug/u)}`);
+                await game.settle();
+            }
+            // Sometimes the part-eaten food goes on the floor and is eaten
+            // from there (eat.c floorfood()).
+            if (rng.next() < 0.25 && game.hasLetter(food)) await game.cmd(`d${food}`);
+        }
+    },
+    // read.c punish(), ball.c placebc()/drag_ball()/bc_order(): the ball and
+    // chain remember the glyph beneath them.
+    async 'punishment-drag'(game) {
+        if (rng.next() < 0.35) { await game.wish(rng.pick(DRAG_TRAPS)); await game.cmd('\x06'); }
+        if (rng.next() < 0.2) {
+            const fold = await game.wish('blindfold');
+            if (fold) await game.cmd(`P${fold}`);
+        }
+        const scroll = await game.wish('cursed scroll of punishment');
+        if (!scroll) return;
+        await game.cmd(`r${scroll}`);
+        // A line of traps behind the hero, mapped with ^F, then walked back
+        // over with the ball in tow.
+        const dir = game.openLine(4);
+        if (dir) {
+            const back = Object.keys(DIRS).find((k) => DIRS[k][0] === -DIRS[dir][0] && DIRS[k][1] === -DIRS[dir][1]);
+            const n = rng.range(2, 4);
+            for (let i = 0; i < n; i++) { await game.stepInto(dir); if (rng.next() < 0.8) await game.wish(rng.pick(DRAG_TRAPS)); }
+            await game.cmd('\x06');
+            for (let pass = 0; pass < rng.range(1, 3); pass++) {
+                for (let i = 0; i < n + 1; i++) await game.stepInto(pass % 2 ? dir : back);
+            }
+        }
+        for (let i = 0; i < rng.range(1, 2); i++) await game.create(rng.pick(['newt', 'jackal', 'gnome', 'kobold', 'sewer rat']));
+        for (let i = 0; i < rng.range(3, 8); i++) await game.cmd(rng.pick(['h', 'j', 'k', 'l', 'y', 'u', 'b', 'n', 's']));
+        if (rng.next() < 0.3) { await game.press(','); await game.pickFirst(); }
+        // Down the stairs with the ball, a few moves, sometimes back up.
+        const stairs = (which) => (rng.next() < 0.5 ? game.toStairs(which) : game.travelToStairs(which));
+        if (rng.next() < 0.75 && await stairs('>')) {
+            await game.cmd('>');
+            for (let i = 0; i < rng.range(2, 6); i++) await game.stepInto(rng.pick(['h', 'j', 'k', 'l', 's']));
+            if (rng.next() < 0.5 && await stairs('<')) await game.cmd('<');
+        }
+        const end = rng.pick(['remove curse', 'remove curse', 'pray', 'pray then remove curse']);
+        if (end.startsWith('pray')) {
+            if (rng.next() < 0.5) for (let i = 0; i < 12 && game.g.u.ublesscnt > 100; i++) await game.cmd('50s');
+            await game.press('#pray\r');
+            if (/Are you sure you want to pray/u.test(game.top())) await game.press('y');
+            // Debug mode asks whether to force a successful prayer
+            // (pray.c dopray()); yes fixes the punishment (fix_worst_trouble()).
+            for (let i = 0; i < 6 && game.o.phase !== 'command' && !/Force the gods/u.test(game.top()); i++)
+                await game.press(/--More--/u.test(game.top()) ? '\r' : '\x1b');
+            if (/Force the gods/u.test(game.top())) await game.press(rng.pick(['y', 'y', 'n']));
+            await game.settle(30);
+        }
+        if (end !== 'pray') {
+            const curse = await game.wish('uncursed scroll of remove curse');
+            if (curse) await game.cmd(`r${curse}`);
+        }
+        for (let i = 0; i < rng.range(2, 4); i++) await game.cmd(rng.pick(['h', 'j', 'k', 'l', 's']));
+    },
+    // options.c and cfgfiles.c: the variant's rc lines (FAMILY_RC) and, for
+    // some, an option changed in play; then a few commands that draw the
+    // map, the inventory and a menu with headings.
+    async 'display-options'(game) {
+        const v = displayVariant;
+        if (v.inGame) await v.inGame(game);
+        const moves = v.moves ?? ['h', 'j', 'k', 'l', 's'];
+        for (let i = 0; i < rng.range(2, 4); i++) await game.cmd(rng.pick(moves));
+        await game.cmd('i');
+        await game.cmd(rng.pick(moves));
+        if (v.after) await v.after(game);
+    },
+    // cmd.c do_repeat() (^A): the repeat queue holds the command, the keys
+    // it read (cmdq_add_key: an item letter, a direction) and an item count
+    // (invent.c getobj() cmdq_add_int()).
+    async 'repeat-direction'(game) {
+        for (let round = 0; round < rng.range(2, 4); round++) {
+            const kind = rng.pick(['fight', 'kick', 'throw', 'count-drop', 'zap', 'search']);
+            if (kind === 'fight') {
+                await game.create(rng.pick(['jackal', 'newt', 'sewer rat', 'grid bug']));
+                const d = game.adjacent(/jackal|newt|sewer rat|grid bug/u);
+                if (!d) continue;
+                await game.cmd(`F${d}`);
+            } else if (kind === 'kick') {
+                await game.cmd(`\x04${rng.pick(['h', 'j', 'k', 'l'])}`);
+            } else if (kind === 'throw') {
+                const daggers = await game.wish('6 daggers');
+                if (!daggers) continue;
+                await game.cmd(`t${daggers}${rng.pick(['h', 'j', 'k', 'l', 'y', 'u', 'b', 'n'])}`);
+            } else if (kind === 'count-drop') {
+                const rocks = await game.wish('12 rocks');
+                if (!rocks) continue;
+                await game.cmd(`d${rng.range(2, 5)}${rocks}`);
+            } else if (kind === 'zap') {
+                const wand = await game.wish(rng.pick(['wand of striking', 'wand of digging', 'wand of light']));
+                if (!wand) continue;
+                await game.cmd(`z${wand}${rng.pick(['h', 'j', 'k', 'l', '>'])}`);
+            } else await game.cmd(`${rng.range(2, 6)}s`);
+            for (let i = 0; i < rng.range(1, 3); i++) await game.cmd('\x01');
+            if (rng.next() < 0.4) await game.cmd('s');
+        }
+    },
 };
+// Gear for bones-revisit's dying hero, each wished for with chance 0.4.
+const BONES_GEAR = ['+2 long sword', 'blessed elven mithril-coat', 'dwarvish iron helm', 'oilskin cloak',
+    '3 potions of healing', 'scroll of enchant armor', 'bag of holding', 'magic lamp', 'tin opener'];
+// Traps punishment-drag wishes for (objnam.c wizterrainwish()): none
+// level-teleports or polymorphs the hero; a trap door or teleporter takes
+// the ball along (ball.c drag_down(), teleds()).
+const DRAG_TRAPS = ['squeaky board', 'rust trap', 'magic trap', 'anti-magic field', 'arrow trap', 'dart trap',
+    'falling rock trap', 'sleeping gas trap', 'fire trap', 'pit', 'spiked pit', 'bear trap', 'web',
+    'rolling boulder trap', 'land mine', 'teleportation trap', 'trap door'];
+// display-options: one variant per game, in order. `rc` is added to the rc
+// file; `moves` replaces hjkl for the phone keypads (number_pad 3 and 4:
+// 1-2-3 on the top row); `inGame` changes an option in play first.
+const PHONE_MOVES = ['4', '6', '2', '8', 's'];
+const DISPLAY_VARIANTS = [
+    { rc: 'SYMBOLS=S_fountain:&\n' },
+    { rc: 'SYMBOLS=S_tree:T,S_sink:=\n' },
+    { rc: 'SYMBOLS=S_vwall:!,S_hwall:~\n' },
+    { rc: 'SYMBOLS=S_boulder:0\n' },
+    { rc: 'SYMBOLS=S_upstair:^,S_dnstair:v\n' },
+    { rc: 'SYMBOLS=S_altar:A,S_grave:+\n' },
+    { rc: 'ROGUESYMBOLS=S_vodoor:+,S_hodoor:+\n' },
+    { rc: 'ROGUESYMBOLS=S_boulder:0,S_upstair:<\n' },
+    { rc: 'WARNINGS=97 98 99 100 101 102\n' },
+    { rc: 'WARNINGS=49 50 51 52 53 54\n' },
+    { rc: 'OPTIONS=glyph:G_sink/U+2248\n' },
+    { rc: 'OPTIONS=glyph:G_fountain/U+2320/red\n' },
+    { rc: 'OPTIONS=glyph:G_boulder/U+0030/yellow\n' },
+    { rc: 'OPTIONS=symset:DECgraphics\nOPTIONS=glyph:G_tree/U+2663/green\n' },
+    { rc: 'OPTIONS=menu_headings:brown\n' },
+    { rc: 'OPTIONS=menu_headings:magenta&bold\n' },
+    { rc: 'OPTIONS=menu_headings:cyan&underline\n' },
+    { rc: 'OPTIONS=menu_headings:orange&italic\n' },
+    { rc: 'OPTIONS=menu_headings:bright green\n' },
+    { rc: 'OPTIONS=menu_headings:yellow&dim\n' },
+    { rc: 'OPTIONS=menu_headings:bright blue&blink\n' },
+    { rc: 'OPTIONS=menu_headings:bright magenta&none\n' },
+    { rc: 'OPTIONS=menu_headings:bright cyan\n' },
+    { rc: 'OPTIONS=menu_headings:white&italic\n' },
+    { rc: 'OPTIONS=menu_headings:italic\n' },
+    { rc: 'OPTIONS=perm_invent,perminv_mode:on+grid\n' },
+    { rc: 'OPTIONS=perm_invent,perminv_mode:gold+grid\n' },
+    { rc: 'OPTIONS=perm_invent,perminv_mode:in-use\n' },
+    { rc: 'OPTIONS=perminv_mode:in-use\n' },
+    { rc: 'OPTIONS=sortvanquished:a\n' },
+    { rc: 'OPTIONS=sortvanquished:A\n' },
+    { rc: 'OPTIONS=sortvanquished:C\n' },
+    { rc: 'OPTIONS=sortvanquished:z\n' },
+    { rc: 'OPTIONS=disclose:?v ?g\n' },
+    { rc: 'OPTIONS=disclose:+i #g ?v\n' },
+    { rc: 'OPTIONS=disclose:#v ?g -c\n' },
+    { rc: 'OPTIONS=number_pad:3\n', moves: PHONE_MOVES },
+    { rc: 'OPTIONS=number_pad:4\n', moves: PHONE_MOVES },
+    { rc: 'OPTIONS=number_pad:3\n', moves: PHONE_MOVES },
+    { rc: 'OPTIONS=number_pad:4\n', moves: PHONE_MOVES },
+    { rc: 'OPTIONS=pickup_burden:overtaxed\n' },
+    { rc: 'OPTIONS=pickup_burden:o\n' },
+    { rc: 'OPTIONS=hilite_pet,petattr:italic\n', pet: true },
+    { rc: 'OPTIONS=hilite_pet,petattr:blink\n', pet: true },
+    { rc: 'OPTIONS=hilite_pet,petattr:i+b\n', pet: true },
+    { rc: 'OPTIONS=cond_ice\n' },
+    { rc: 'OPTIONS=cond_ice,!cond_blind\n' },
+    { rc: '', inGame: (game) => game.conditionSortRanking() },
+    { rc: 'OPTIONS=statuslines:3\n', inGame: (game) => game.conditionSortRanking() },
+    { rc: 'OPTIONS=ignintr,timed_delay,showscore\n' },
+    { rc: 'OPTIONS=!pickup_stolen,!silent,!fireassist\n' },
+    { rc: 'OPTIONS=popup_dialog,!customcolors,boulder:0\n' },
+    { rc: 'OPTIONS=pickup_types:]0_.\n' },
+    { rc: 'OPTIONS=packorder:")[%?+!=/(*`0_].\n' },
+];
+let displayIndex = 0;
+let displayVariant = null;
 // The play before ^V for the tutorial-entered families: a random choice of
 // steps, then ^V to tut-1 and tutorial-play. `more` holds steps after the
 // first eight, so tutorial-entered-later draws as it did without them.
@@ -751,6 +1212,7 @@ const FAMILY_OPTIONS = { 'option-flags': 'OPTIONS=ignintr,popup_dialog,!customco
 const FAMILY_RC = {
     'option-changes': () => `OPTIONS=${['!mail', 'timed_delay', '!pickup_stolen', 'showscore', '!silent', '!fireassist']
         .filter(() => rng.next() < 0.5).join(',') || 'showscore'}\n`,
+    'display-options': () => { displayVariant = DISPLAY_VARIANTS[displayIndex++ % DISPLAY_VARIANTS.length]; return displayVariant.rc; },
     'tutorial-play': () => {
         const roleplay = ['nudist', 'pauper', 'reroll', 'blind', 'deaf'].filter(() => rng.next() < 0.35);
         return roleplay.length ? `OPTIONS=${roleplay.join(',')}\n` : '';
@@ -780,10 +1242,13 @@ for (let n = 0; n < COUNT; n++) {
     if (FAMILY_CHARACTER[family]) rng.pick(CHARACTERS); // the same draws as any other family
     const seed = 1 + rng.int(0x7fffffff);
     const name = `${PREFIX}${family}-${String(n).padStart(3, '0')}`;
+    const familyRc = FAMILY_RC[family]?.() ?? '';
+    // display-options' pet-highlight variants keep the starting pet.
+    const pettype = family === 'display-options' && displayVariant.pet ? '' : 'pettype:none,';
     const nethackrc = `OPTIONS=name:Probe,role:${character.role},race:${character.race},gender:${character.gender},`
         + `align:${character.align}\nOPTIONS=playmode:debug,${family === 'tutorial-play' ? 'tutorial' : '!tutorial'},`
-        + '!autopickup,pettype:none,!legacy,!splash_screen\n'
-        + (FAMILY_OPTIONS[family] ?? '') + (FAMILY_RC[family]?.() ?? '');
+        + `!autopickup,${pettype}!legacy,!splash_screen\n`
+        + (FAMILY_OPTIONS[family] ?? '') + familyRc;
     const config = { seed, datetime: FAMILY_DATE[family] ?? '20260615120000', tzOffset: 240, nethackrc };
     const game = new Game(config);
     await game.start(/reroll/u.test(FAMILY_RC[family] ? nethackrc : '') ? rng.range(0, 3) : 0);
@@ -791,11 +1256,20 @@ for (let n = 0; n < COUNT; n++) {
     // A few waits, so that the last boundaries follow the state a turn later.
     for (let i = 0; i < 3; i++) await game.cmd('s');
     await game.close();
+    if (game.missed) console.log(name, 'missed its target:', game.missed);
     const relative = path.relative(REPO, path.join(OUT, name));
+    const configfile = `/tmp/nhrc/${relative}/.nethackrc`;
+    const segments = [...game.segments, { config: game.config, keys: game.keys }];
     const recipe = { version: 5, comment: `livesnap-rare-state ${family}: ${character.role} seed ${seed}.`,
-        segments: [{ seed, datetime: config.datetime, tzOffset: 240,
-            configfile_path: `/tmp/nhrc/${relative}/.nethackrc`, nethackrc, moves: game.keys.join('') }] };
+        segments: segments.map((g) => ({ seed: g.config.seed, datetime: g.config.datetime, tzOffset: 240,
+            configfile_path: configfile, nethackrc: g.config.nethackrc, moves: g.keys.join('') })) };
     fs.writeFileSync(path.join(OUT, `${name}.session.json`), `${JSON.stringify(recipe, null, 2)}\n`);
-    fs.appendFileSync(jsonl, `${JSON.stringify({ name, config, keys: game.keys })}\n`);
-    console.log(name, game.keys.length, 'keys');
+    // One segment: {name, config, keys}. More: `segments` holds each
+    // segment's {config, keys}, run in order on one storage, and `keys` is
+    // all of them, for counting.
+    const line = segments.length === 1 ? { name, config: { ...config, configfile_path: configfile }, keys: game.keys }
+        : { name, config: segments[0].config, keys: segments.flatMap((g) => g.keys),
+            segments: segments.map((g) => ({ config: { ...g.config, configfile_path: configfile }, keys: g.keys })) };
+    fs.appendFileSync(jsonl, `${JSON.stringify(line)}\n`);
+    console.log(name, line.keys.length, 'keys', segments.length > 1 ? `${segments.length} segments` : '');
 }
