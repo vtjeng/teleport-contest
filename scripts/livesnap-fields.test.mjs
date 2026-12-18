@@ -11,7 +11,7 @@ import { canonicalRecord, diffRecords, validateRecord } from './livesnap-schema.
 import { launchConfig, memoryStorage } from './phase2-replay.mjs';
 import { recordedInputCodes } from '../js/jsmain.js';
 import { game } from '../js/gstate.js';
-import { OBJ_FLOOR } from '../js/const.js';
+import { OBJ_FLOOR, SDOOR } from '../js/const.js';
 import { PM_NEWT } from '../js/monsters.js';
 import { SCR_PUNISHMENT } from '../js/objects.js';
 import { unpunish } from '../js/read.js';
@@ -521,6 +521,32 @@ test('a left level\'s doors are the first doorindex entries it had when left (FI
     await session.close();
     assert.equal(record.game.manifest.currentLevel, 'level:2');
     assert.equal(record.game.parts['level:1'].doors.length, doorindex);
+    assert.deepEqual(validateRecord(record), []);
+    assert.deepEqual(diffRecords(canonicalRecord(await reexport(record, config)), canonicalRecord(record)), []);
+});
+
+test('candig is written to both of its columns, whatever the terrain (FIELDS 8.1)', async () => {
+    // rm.h #defines arboreal_sdoor as candig: one bit, which hack.c sets on
+    // a Sokoban square a boulder fills and mkmaze.c on a garden's secret
+    // doors. A room square and a secret door are given the bit by hand here
+    // (any of each would do), and both columns must carry it for both.
+    const config = rc('OPTIONS=playmode:debug\n');
+    const { session, observation } = await createSession(config, { storage: memoryStorage() });
+    let o = observation;
+    while (o.phase !== 'command') o = await session.step('\x1b');
+    const { locations } = game.level;
+    const { ux, uy } = game.u;
+    const room = locations[ux][uy];
+    const sdoor = locations[1][1];
+    Object.assign(sdoor, { typ: SDOOR, candig: 1 });
+    room.candig = 1;
+    const record = await session.exportLivesnap();
+    await session.close();
+    const { columns } = record.game.parts['level:1'].map;
+    for (const [x, y] of [[ux, uy], [1, 1]]) {
+        assert.equal(columns.digDownAllowed[y * 80 + x], true);
+        assert.equal(columns.arborealSecretDoor[y * 80 + x], true);
+    }
     assert.deepEqual(validateRecord(record), []);
     assert.deepEqual(diffRecords(canonicalRecord(await reexport(record, config)), canonicalRecord(record)), []);
 });
