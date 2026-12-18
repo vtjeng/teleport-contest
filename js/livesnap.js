@@ -2181,8 +2181,10 @@ function MapRecord(lev) {
                 : loc.typ === FOUNTAIN || loc.typ === GRAVE || !h ? null : 'horizontal';
             cell.fountainBlessed = loc.typ === FOUNTAIN && h;
             cell.graveDisturbed = loc.typ === GRAVE && h;
-            cell.digDownAllowed = loc.typ !== SDOOR && Boolean(loc.candig);
-            cell.arborealSecretDoor = loc.typ === SDOOR && Boolean(loc.candig);
+            // rm.h: arboreal_sdoor is #defined as candig, one bit that C
+            // stores whatever the terrain, so both columns carry it.
+            cell.digDownAllowed = Boolean(loc.candig);
+            cell.arborealSecretDoor = Boolean(loc.candig);
             cell.lit = Boolean(loc.lit);
             cell.wasLit = Boolean(loc.waslit);
             cell.seenDirections = loc.seenv ?? 0;
