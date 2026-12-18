@@ -484,6 +484,16 @@ remove each one as soon as its work is integrated or abandoned.
 
 ### Check out the C source in a new worktree
 
+Create every worktree under `../.teleport-worktrees/<name>`, a hidden
+folder beside the checkout, never directly beside it. Make an agent's
+worktree sparse unless its task needs the recordings:
+
+```
+git worktree add --no-checkout -b <branch> ../.teleport-worktrees/<name> <commit>
+git -C ../.teleport-worktrees/<name> sparse-checkout set --no-cone '/*' '!/recordings/' '!/challenges/'
+git -C ../.teleport-worktrees/<name> checkout
+```
+
 `git worktree add` leaves the `nethack-c/upstream` submodule empty, and the
 generated-data checks and source-pinned tests fail until it is checked out.
 The shared submodule store may lack the pinned commit, so fetch it from a
