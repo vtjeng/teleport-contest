@@ -958,9 +958,16 @@ const FAMILIES = {
     },
     // eat.c newuhs(): while eatfood is the occupation, the hunger status
     // before the meal is kept in save_hs; an interrupted meal leaves it
-    // set until the next newuhs() outside a meal.
+    // set until the next newuhs() outside a meal. allmain.c's
+    // monster_nearby() stops the meal right after a bite, and the turn's
+    // gethungry() then clears it, unless the hero is fast and moves again
+    // before the turn ends; so most games wear speed boots.
     async 'hungry-meal'(game) {
         const target = rng.pick([2, 2, 3, 3, 4]); // HUNGRY, WEAK, FAINTING (hack.h)
+        if (rng.next() < 0.75) {
+            const boots = await game.wish('blessed +2 speed boots');
+            if (boots) await game.cmd(`W${boots}`);
+        }
         const rings = ['uncursed ring of hunger', ...(rng.next() < 0.6 ? ['uncursed ring of regeneration'] : [])];
         const worn = [];
         for (const [i, ring] of rings.entries()) {
@@ -982,12 +989,12 @@ const FAMILIES = {
             if (/What do you want to remove/u.test(game.top())) await game.press(letter);
             await game.settle();
         }
-        const food = await game.wish(rng.pick(['food ration', 'food ration', '2 food rations', 'cram ration', 'tripe ration']));
+        const food = await game.wish(rng.pick(['food ration', '2 food rations', '2 food rations', 'cram ration', 'tripe ration']));
         if (!food) return;
-        for (let round = 0; round < rng.range(2, 4) && game.g.invent && game.o.phase !== 'terminal'; round++) {
+        for (let round = 0; round < rng.range(3, 5) && game.g.invent && game.o.phase !== 'terminal'; round++) {
             const foe = rng.pick(['jackal', 'newt', 'sewer rat', 'grid bug']);
             const near = rng.next() < 0.5;
-            if (round < 2) {
+            if (round < 4) {
                 await game.create(foe);
                 // A monster further off interrupts the meal when it comes
                 // next to the hero (allmain.c monster_nearby()).
@@ -1008,13 +1015,17 @@ const FAMILIES = {
     // chain remember the glyph beneath them.
     async 'punishment-drag'(game) {
         if (rng.next() < 0.35) { await game.wish(rng.pick(DRAG_TRAPS)); await game.cmd('\x06'); }
-        if (rng.next() < 0.2) {
-            const fold = await game.wish('blindfold');
-            if (fold) await game.cmd(`P${fold}`);
-        }
-        const scroll = await game.wish('cursed scroll of punishment');
+        // An Archeologist's wish deciphers the label first, so the letter
+        // may follow another message.
+        const scroll = await game.wishThrough('cursed scroll of punishment');
         if (!scroll) return;
         await game.cmd(`r${scroll}`);
+        // A blindfold after the reading: the hero only feels the ball and
+        // chain (ball.c bc_felt).
+        if (rng.next() < 0.25) {
+            const fold = await game.wishThrough('blindfold');
+            if (fold) await game.cmd(`P${fold}`);
+        }
         // A line of traps behind the hero, mapped with ^F, then walked back
         // over with the ball in tow.
         const dir = game.openLine(4);
@@ -1161,7 +1172,9 @@ const DISPLAY_VARIANTS = [
     { rc: 'OPTIONS=cond_ice,!cond_blind\n' },
     { rc: '', inGame: (game) => game.conditionSortRanking() },
     { rc: 'OPTIONS=statuslines:3\n', inGame: (game) => game.conditionSortRanking() },
-    { rc: 'OPTIONS=ignintr,timed_delay,showscore\n' },
+    // timed_delay and showscore are left out: the recorder's build has
+    // neither TIMED_DELAY nor SCORE_ON_BOTL (config.h, patches/006).
+    { rc: 'OPTIONS=ignintr,mention_walls\n' },
     { rc: 'OPTIONS=!pickup_stolen,!silent,!fireassist\n' },
     { rc: 'OPTIONS=popup_dialog,!customcolors,boulder:0\n' },
     { rc: 'OPTIONS=pickup_types:]0_.\n' },
