@@ -336,6 +336,31 @@ test('a migrating monster\'s believedHeroPosition is [0, 0] and its track empty 
     assert.deepEqual(diffRecords(canonicalRecord(await reexport(record, config)), canonicalRecord(record)), []);
 });
 
+test('the hero on a level outside the dungeon table still exports (FIELDS 3.1)', async () => {
+    // recordings/makemon.c/random-monster-in-dungeon-minus-one wishes for a
+    // magic portal in debug mode; its destination is no level, so by the
+    // 49th key the hero stands in dnum -1 (C reads svd.dungeons[-1]) and
+    // svm.mapseenchn holds a record for that level. Neither may stop the
+    // export: the current level's address is u.uz itself (C's ledger_to_dnum()
+    // would panic on its ledger), and a mapseen record outside the table
+    // names no generated level.
+    const segment = JSON.parse(readFileSync(new URL(
+        '../recordings/makemon.c/random-monster-in-dungeon-minus-one.session.json', import.meta.url), 'utf8')).segments[0];
+    const config = launchConfig(segment);
+    const { session } = await createSession(config, { storage: memoryStorage() });
+    let o;
+    for (const key of recordedInputCodes(segment.moves).slice(0, 49)) o = await session.step(key);
+    assert.equal(o.phase, 'command');
+    assert.deepEqual({ ...game.u.uz }, { dnum: -1, dlevel: -1 });
+    const record = await session.exportLivesnap();
+    await session.close();
+    const levels = record.game.parts.global.dungeon.generatedLevels;
+    // ledger 70 is ledger_no() of {-1, -1} read through dungeons[-1]; depth
+    // -2 is depth() of the same level.
+    assert.deepEqual(levels['level:70'].address, { levelId: null, dungeon: '', depth: -2, ledger: 70 });
+    assert.ok(Object.keys(levels).every((id) => /^level:\d+$/.test(id)));
+});
+
 test('a room a des file adds after level creation has an originalType (FIELDS 8.3)', async () => {
     // makelevel() sets orig_rtype for its own rooms; Minetown's file loaded
     // by debug mode's #wizloadlua (any des file with rooms would do) adds
