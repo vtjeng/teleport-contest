@@ -103,18 +103,18 @@ import { AUTOCOMP_ADJ, AUTOCOMPLETE, extcmdlist } from './extcmdlist_data.js';
 import {
     ALTAR, DBWALL, DOOR, DRAWBRIDGE_DOWN, DRAWBRIDGE_UP, FOUNTAIN, G_EXTINCT, G_GENOD,
     GRAVE, I_SPECIAL, ICE, IRONBARS, LADDER, LS_OBJECT, MGIVENNAME, MV_KNOWS_EGG,
-    NHCORE_ENTER_TUTORIAL, NON_PM, OBJ_BURIED, OBJ_CONTAINED, OBJ_DELETED, OBJ_FLOOR, OBJ_INVENT, OBJ_MIGRATING,
-    OBJ_MINVENT, OBJ_ONBILL, ORACLEFILE, ROOMOFFSET, SDOOR, SHOPBASE, SINK, STONE,
+    NH_BASIC_COLOR, NHCORE_ENTER_TUTORIAL, NON_PM, OBJ_BURIED, OBJ_CONTAINED, OBJ_DELETED, OBJ_FLOOR, OBJ_INVENT, OBJ_MIGRATING,
+    OBJ_MINVENT, OBJ_ONBILL, ORACLEFILE, PRIMARYSET, ROGUESET, ROOMOFFSET, SDOOR, SHOPBASE, SINK, STONE,
     THRONE, TIMER_LEVEL, TOPLINE_EMPTY, TOPLINE_NEED_MORE, TREE, VISITED,
 } from './const.js';
 import { SADDLE, SPBOOK_CLASS, WAND_CLASS } from './objects.js';
 import { WORN_SLOTS } from './worn.js';
 import {
     S_altar, S_arrow_trap, S_digbeam, S_expl_tl, S_grave, S_ndoor, S_sw_tl, S_vbeam,
-    S_vwall,
+    S_vwall, symset_file_customizations,
 } from './symbols.js';
 import * as G from './glyph_offsets.js';
-import { sourceSymbolNamesByIndex } from './glyph_ids.js';
+import { SOURCE_GLYPH_IDS, sourceSymbolNamesByIndex } from './glyph_ids.js';
 import { MONSTER_CLASSES } from './monsters.js';
 import { SYM_OFF_M } from './symbol_data.js';
 
@@ -2547,9 +2547,8 @@ function PresentationDocument(w) {
             skipSimilarTerrain: Boolean(i.getloc_moveskip),
             petHighlightAttribute: ATTRS[i.wc2_petattr] ?? 'inverse',
         },
-        // Custom-glyph overrides are left at their defaults. Status
-        // highlights and menu colours, which the menu can add and remove,
-        // are written.
+        // Status highlights and menu colours, which the menu can add and
+        // remove, are written.
         displayOptions: {
             useColor: Boolean(i.wc_color), useInverse: Boolean(i.wc_inverse),
             customColors: Boolean(i.customcolors), customSymbols: Boolean(i.customsymbols),
@@ -2559,6 +2558,8 @@ function PresentationDocument(w) {
             rogueSymbolOverrides: symbolOverrides(state.go.ov_rogue_syms),
             // gw.warnsyms, which options.c assign_warnings() sets (WARNINGS).
             warningCodePoints: [...state.gw.warnsyms],
+            primaryCustomGlyphOverrides: customGlyphOverrides(state.gs.sym_customizations?.[PRIMARYSET], PRIMARYSET),
+            rogueCustomGlyphOverrides: customGlyphOverrides(state.gs.sym_customizations?.[ROGUESET], ROGUESET),
             hitPointBar: Boolean(i.wc2_hitpointbar),
             statusLines: i.wc2_statuslines === 3 ? 'three' : 'two',
             statusHighlightTurns: i.hilite_delta ?? 0,
@@ -2595,6 +2596,30 @@ function symbolOverrides(overrides) {
     const names = sourceSymbolNamesByIndex();
     return overrides.flatMap((codePoint, index) => codePoint === 0 ? [] : [{
         symbol: MONSTER_CLASSES.find((c) => c.index === index - SYM_OFF_M)?.name ?? `S_${names[index]}`, codePoint }]);
+}
+
+// FIELDS 14 CustomGlyphOverride: the Unicode symbols and colours recorded
+// for a named symbol set in gs.sym_customizations[set] (utf8map.c
+// add_custom_urep_entry(), glyphs.c add_custom_nhcolor_entry()) that the
+// set's own symbols file does not give (an OPTIONS=glyph line, a SYMBOLS
+// line's U+ value), named by glyphs.c's glyph id and sorted by set, then
+// glyph. A colour is NH_BASIC_COLOR plus a basic colour index, else
+// 0xRRGGBB.
+function customGlyphOverrides(customizations, set) {
+    const records = new Map();
+    for (const [field, bucket] of [['codePoint', customizations?.unicode], ['color', customizations?.color]]) {
+        if (!bucket?.details.length) continue;
+        const fileDetails = symset_file_customizations(bucket.name, set)?.[field === 'codePoint' ? 'unicode' : 'color'].details ?? [];
+        for (const { glyph, value } of bucket.details) {
+            if (fileDetails.some((detail) => detail.glyph === glyph && detail.value === value)) continue;
+            const record = { symbolSet: bucket.name, glyph: lcase(SOURCE_GLYPH_IDS[glyph]) };
+            const key = `${record.symbolSet}\0${record.glyph}`;
+            if (!records.has(key)) records.set(key, record);
+            records.get(key)[field] = field === 'codePoint' ? value.codePointAt(0)
+                : value & NH_BASIC_COLOR ? MENU_COLORS[value & 0xff] : `#${value.toString(16).padStart(6, '0')}`;
+        }
+    }
+    return [...records.keys()].sort().map((key) => records.get(key));
 }
 
 // A presentation extension of this port's own: the status-highlight state

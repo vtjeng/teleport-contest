@@ -479,3 +479,20 @@ test('an import draws the record\'s symbol overrides under an rc file without th
     await session.close();
     assert.deepEqual(again.game.parts.presentation.displayOptions, record.game.parts.presentation.displayOptions);
 });
+
+test('custom glyph overrides are the customizations the symbol set\'s own file does not give (FIELDS 14)', async () => {
+    // DECgraphics's file colours the walls of the Mines, Sokoban, Fort
+    // Ludios and Gehennom (G_vwall_mines/brown and so on), which C keeps in
+    // the same gs.sym_customizations lists as an rc file's glyph lines; the
+    // kit's base save, a DECgraphics game, writes none of them. The two
+    // glyph lines here give the sink a Unicode symbol and an RGB colour,
+    // and the tree a basic colour (any glyphs the file leaves alone would do).
+    const config = rc('OPTIONS=symset:DECgraphics\nOPTIONS=glyph:G_sink:U+2248/255-128-0\nOPTIONS=glyph:G_tree/red\n');
+    const record = await exportAtFirstCommand(config);
+    const display = record.game.parts.presentation.displayOptions;
+    // U+2248 is 8776; 255-128-0 is #ff8000. Sorted by glyph: g_sink first.
+    assert.deepEqual(display.primaryCustomGlyphOverrides, [
+        { symbolSet: 'DECgraphics', glyph: 'g_sink', codePoint: 8776, color: '#ff8000' },
+        { symbolSet: 'DECgraphics', glyph: 'g_tree', color: 'red' }]);
+    assert.deepEqual(display.rogueCustomGlyphOverrides, []);
+});

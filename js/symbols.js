@@ -392,6 +392,17 @@ function readSymbolSetFile(name, set, state) {
     return true;
 }
 
+// The glyph customizations a named set's own symbols file gives slot `set`
+// (files.c read_sym_file()), read into a scratch state. FIELDS 14 writes a
+// CustomGlyphOverride only where a game's differ from them.
+export function symset_file_customizations(name, set) {
+    const scratch = {};
+    init_symbols(scratch);
+    scratch.gs.symset_which_set = set;
+    readSymbolSetFile(name, set, scratch);
+    return scratch.gs.sym_customizations?.[set];
+}
+
 // C refs: symbols.c:do_symset() and files.c:read_sym_file()'s list-building
 // path. The generated data keeps each list row beside its symbol data.
 const INTERACTIVE_SYMSET_HANDLINGS = Object.freeze(new Set([
