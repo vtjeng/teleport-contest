@@ -497,3 +497,29 @@ test('after unpunish(), displayOrder is C\'s stale u.bc_order (FIELDS 5.1)', asy
     assert.deepEqual(validateRecord(record), []);
     assert.deepEqual(diffRecords(canonicalRecord(await reexport(record, config)), canonicalRecord(record)), []);
 });
+
+test('a left level\'s doors are the first doorindex entries it had when left (FIELDS 8.1)', async () => {
+    // save.c savelev() writes every allocated doors[] slot and no doorindex;
+    // restore.c getlev() re-derives the index from the last room only when
+    // the hero returns. A niche door added after a vault (mklev.c makeniche()
+    // shifts no doorless room's fdoor) is where the two differ; here level
+    // 1's last room is given that shape by hand (fdoor one short of the
+    // index, no doors of its own), and ^V takes the hero to level 2.
+    const config = rc('OPTIONS=playmode:debug\n');
+    const { session, observation } = await createSession(config, { storage: memoryStorage() });
+    let o = observation;
+    while (o.phase !== 'command') o = await session.step('\x1b');
+    const level = game.level;
+    const last = level.rooms[level.nroom - 1];
+    const doorindex = level.doorindex;
+    assert.ok(doorindex > 0);
+    Object.assign(last, { fdoor: doorindex - 1, doorct: 0 });
+    for (const key of '\x162\r') o = await session.step(key);
+    while (o.phase !== 'command') o = await session.step('\x1b');
+    const record = await session.exportLivesnap();
+    await session.close();
+    assert.equal(record.game.manifest.currentLevel, 'level:2');
+    assert.equal(record.game.parts['level:1'].doors.length, doorindex);
+    assert.deepEqual(validateRecord(record), []);
+    assert.deepEqual(diffRecords(canonicalRecord(await reexport(record, config)), canonicalRecord(record)), []);
+});
