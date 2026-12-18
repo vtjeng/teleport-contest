@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "comment": "livesnap-rare-state punishment-drag: Barbarian seed 857959308.",
+  "segments": [
+    {
+      "seed": 857959308,
+      "datetime": "20260615120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/livesnap-rare-state-punishment-drag-014/.nethackrc",
+      "nethackrc": "OPTIONS=name:Probe,role:Barbarian,race:orc,gender:male,align:chaotic\nOPTIONS=playmode:debug,!tutorial,!autopickup,pettype:none,!legacy,!splash_screen\n",
+      "moves": "\u001b\u0017cursed scroll of punishment\rrf\rl\u0017squeaky board\rl\u0017rolling boulder trap\r\u0006hyhhly\r\rnll\u0007jackal\rjyybbl\u001b,_\r\u001b>.Fl_>._>.#pray\ry\ry\r\u0017uncursed scroll of remove curse\rrg\r\r\u001bsjsss"
+    }
+  ]
+}

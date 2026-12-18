@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "comment": "livesnap-rare-state display-options: Archeologist seed 387564408.",
+  "segments": [
+    {
+      "seed": 387564408,
+      "datetime": "20260615120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/livesnap-rare-state-display-options-039/.nethackrc",
+      "nethackrc": "OPTIONS=name:Probe,role:Archeologist,race:dwarf,gender:male,align:lawful\nOPTIONS=playmode:debug,!tutorial,!autopickup,pettype:none,!legacy,!splash_screen\nOPTIONS=glyph:G_boulder/U+0030/yellow\n",
+      "moves": "\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001bj\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001bh\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001bh\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001bi\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001bl\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001bs\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001bs\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001bs\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b\u001b"
+    }
+  ]
+}

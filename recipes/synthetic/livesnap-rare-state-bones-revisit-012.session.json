@@ -1,0 +1,22 @@
+{
+  "version": 5,
+  "comment": "livesnap-rare-state bones-revisit: Barbarian seed 530996864.",
+  "segments": [
+    {
+      "seed": 530996864,
+      "datetime": "20260615120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/livesnap-rare-state-bones-revisit-012/.nethackrc",
+      "nethackrc": "OPTIONS=name:Probe,role:Barbarian,race:orc,gender:male,align:chaotic\nOPTIONS=playmode:debug,!tutorial,!autopickup,pettype:none,!legacy,!splash_screen\n",
+      "moves": "\u001b\u00164\r\u0017+2 long sword\r\u0017oilskin cloak\rs\u0007kobold\r\u0007minotaur\rFjFj\r\rynnnny\u001b"
+    },
+    {
+      "seed": 1378453841,
+      "datetime": "20260615120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/livesnap-rare-state-bones-revisit-012/.nethackrc",
+      "nethackrc": "OPTIONS=name:Probe,role:Barbarian,race:orc,gender:male,align:chaotic\nOPTIONS=playmode:debug,!tutorial,!autopickup,pettype:none,!legacy,!splash_screen\n",
+      "moves": "\u001bll\u00164\ryns\u0014\r\u001b@HHhhhhhhKkkkkkkk.Fj\r\rn\r\rn\rFj\r\r\rn\r\rn\r\u00163\rss\u00164\rsss"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "comment": "livesnap-rare-state hungry-meal: Valkyrie seed 646985649.",
+  "segments": [
+    {
+      "seed": 646985649,
+      "datetime": "20260615120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/livesnap-rare-state-hungry-meal-091/.nethackrc",
+      "nethackrc": "OPTIONS=name:Probe,role:Valkyrie,race:human,gender:female,align:lawful\nOPTIONS=playmode:debug,!tutorial,!autopickup,pettype:none,!legacy,!splash_screen\n",
+      "moves": "\r\u0017blessed +2 speed boots\rWe\u0017uncursed ring of hunger\rPfr\u0017uncursed ring of regeneration\rPg20s30s30s20s20sFu30sFuFu20s20s50s50s30sFh30sFh20s50s20s20s30s50s30s20s30s20s20s20s\u0017cram ration\r\u0007jackal\rehssFyFyFyFy\u0007newt\rmkmleh\rssFh\u0007sewer rat\rmhmkmje\u001bssFlsss"
+    }
+  ]
+}

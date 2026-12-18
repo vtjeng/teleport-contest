@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "comment": "livesnap-rare-state hungry-meal: Priest seed 1930812444.",
+  "segments": [
+    {
+      "seed": 1930812444,
+      "datetime": "20260615120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/livesnap-rare-state-hungry-meal-103/.nethackrc",
+      "nethackrc": "OPTIONS=name:Probe,role:Priest,race:elf,gender:female,align:chaotic\nOPTIONS=playmode:debug,!tutorial,!autopickup,pettype:none,!legacy,!splash_screen\n",
+      "moves": "\r\u0017blessed +2 speed boots\rWj\u0017uncursed ring of hunger\rPkr20s30s20sFh20s20sFh20s30s50s20s20sFhFhFh30sFhFhFhFhFhFhFhFh50s30s30s30s30s20s50s20s50s30s50s50s30s20s20s20s20s50s50s20s20s30s30s50sR\u0017tripe ration\r\u0007sewer rat\rel\rssFyFyFyFyFy\u0007grid bug\rmlmhe\u001bssFlFlFlFl\u0007sewer rat\re\u001bssFyFyFyFy\u0007sewer rat\rmjmhe\u001bssFhFhFh\rFhFh\re\u001bsssss"
+    }
+  ]
+}

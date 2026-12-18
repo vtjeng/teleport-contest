@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "comment": "livesnap-rare-state repeat-direction: Archeologist seed 1084528208.",
+  "segments": [
+    {
+      "seed": 1084528208,
+      "datetime": "20260615120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/livesnap-rare-state-repeat-direction-011/.nethackrc",
+      "nethackrc": "OPTIONS=name:Probe,role:Archeologist,race:dwarf,gender:male,align:lawful\nOPTIONS=playmode:debug,!tutorial,!autopickup,pettype:none,!legacy,!splash_screen\n",
+      "moves": "\u001b4s\u0001\u0004j\u0001\u0001\u0001s\u0017wand of light\rzjj\u0001sss"
+    }
+  ]
+}

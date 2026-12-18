@@ -1,0 +1,22 @@
+{
+  "version": 5,
+  "comment": "livesnap-rare-state bones-revisit: Knight seed 946427623.",
+  "segments": [
+    {
+      "seed": 946427623,
+      "datetime": "20260615120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/livesnap-rare-state-bones-revisit-036/.nethackrc",
+      "nethackrc": "OPTIONS=name:Probe,role:Knight,race:human,gender:female,align:lawful\nOPTIONS=playmode:debug,!tutorial,!autopickup,pettype:none,!legacy,!splash_screen\n",
+      "moves": "\u001b\u00164\r\u0017+2 long sword\r\u0017blessed elven mithril-coat\rWj\u0017dwarvish iron helm\rdk\u00173 potions of healing\r\rdl\u0017magic lamp\r\u0017tin opener\rh\u0007kobold\r\u0007minotaur\rFjFj\r\rynnnny\u001b"
+    },
+    {
+      "seed": 1447059664,
+      "datetime": "20260615120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/livesnap-rare-state-bones-revisit-036/.nethackrc",
+      "nethackrc": "OPTIONS=name:Probe,role:Knight,race:human,gender:female,align:lawful\nOPTIONS=playmode:debug,!tutorial,!autopickup,pettype:none,!legacy,!splash_screen\n",
+      "moves": "\u001b\u00164\ryns\u00163\r\r\rsssss"
+    }
+  ]
+}

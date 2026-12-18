@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "comment": "livesnap-rare-state display-options: Knight seed 1025856832.",
+  "segments": [
+    {
+      "seed": 1025856832,
+      "datetime": "20260615120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/livesnap-rare-state-display-options-040/.nethackrc",
+      "nethackrc": "OPTIONS=name:Probe,role:Knight,race:human,gender:female,align:lawful\nOPTIONS=playmode:debug,!tutorial,!autopickup,pettype:none,!legacy,!splash_screen\nOPTIONS=symset:DECgraphics\nOPTIONS=glyph:G_tree/U+2663/green\n",
+      "moves": "\u001bjjji\u001blsss"
+    }
+  ]
+}

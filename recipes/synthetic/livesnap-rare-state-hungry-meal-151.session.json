@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "comment": "livesnap-rare-state hungry-meal: Knight seed 261171695.",
+  "segments": [
+    {
+      "seed": 261171695,
+      "datetime": "20260615120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/livesnap-rare-state-hungry-meal-151/.nethackrc",
+      "nethackrc": "OPTIONS=name:Probe,role:Knight,race:human,gender:female,align:lawful\nOPTIONS=playmode:debug,!tutorial,!autopickup,pettype:none,!legacy,!splash_screen\n",
+      "moves": "\u001b\u0017uncursed ring of hunger\rPir\u0017uncursed ring of regeneration\rPj50s50sFlFlFlFl30s30s30sFh30s30s20sFh50s30s50s30sFl20s50s30sFkFu20s20s50sFhFh50s50s50s30sFlFl\rFlFuFuFuFu50s30s30sRiR\u0017food ration\r\u0007grid bug\rmjmlmjml\rek\rssFlFlFlFlFlFl\u0007jackal\rmkmkmkek\rssFjFjFh\u0007jackal\rmjmkmlek\rssFjFjFjsss"
+    }
+  ]
+}

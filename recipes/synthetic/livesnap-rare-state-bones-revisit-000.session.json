@@ -1,0 +1,22 @@
+{
+  "version": 5,
+  "comment": "livesnap-rare-state bones-revisit: Knight seed 1000655768.",
+  "segments": [
+    {
+      "seed": 1000655768,
+      "datetime": "20260615120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/livesnap-rare-state-bones-revisit-000/.nethackrc",
+      "nethackrc": "OPTIONS=name:Probe,role:Knight,race:human,gender:female,align:lawful\nOPTIONS=playmode:debug,!tutorial,!autopickup,pettype:none,!legacy,!splash_screen\n",
+      "moves": "\u001b\u00164\r\u00173 potions of healing\r\u0017bag of holding\rdj\u0017magic lamp\rh\u0007gnome lord\r\u0017wand of death\rzl.\r\rynnnny\u001b"
+    },
+    {
+      "seed": 1952867250,
+      "datetime": "20260615120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/livesnap-rare-state-bones-revisit-000/.nethackrc",
+      "nethackrc": "OPTIONS=name:Probe,role:Knight,race:human,gender:female,align:lawful\nOPTIONS=playmode:debug,!tutorial,!autopickup,pettype:none,!legacy,!splash_screen\n",
+      "moves": "\u001b\u00164\ryns\u0014\r\u001b@Hhhhhhhkk.Fl\rFlFl\u0014@l.\u00163\rsss\u00164\rsss"
+    }
+  ]
+}
