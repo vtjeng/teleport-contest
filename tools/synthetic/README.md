@@ -591,7 +591,7 @@ Oracle consultations; artifact naming; cancelled and photographed
 monsters; chats with the quest leader; and rc options no other game sets.
 Unlike the other generators, it plays the port to choose its keys (for
 example, the direction of the Oracle it created); the C recording is still
-the reference. `recipes/synthetic/livesnap-rare-state-*` holds 48 games
+the reference. `recipes/synthetic/livesnap-rare-state-*` holds 228 games
 and `recordings/synthetic/` their recordings:
 
 - 36 from `--count 36 --seed 20261201 --prefix livesnap-rare-state-
@@ -601,6 +601,22 @@ and `recordings/synthetic/` their recordings:
 
 Each was recorded twice with `scripts/record-many.mjs`, byte for byte the
 same, and the port matched all 48 fully on 1 December 2026.
+
+On 18 December 2026 five families aimed at states that the 17 December
+black-box comparison of Livesnap writers never reached added 180 games:
+bones revisited in a second segment, meals begun while hungry, a dragged
+ball, display options no other game sets, and `^A` after prompts (the
+generator's header describes each). They come from `--count 180 --seed
+2026121801 --prefix livesnap-rare-state- --out recipes/synthetic
+--families bones-revisit,hungry-meal,punishment-drag,display-options,display-options,repeat-direction`,
+run from the repository root; `display-options` is named twice, so it
+writes 60 of the games. The generator derives each `configfile_path` from
+`--out`, and C prints that path in its rc-error summary, so the games
+regenerate byte for byte, and record the same, only with that `--out`.
+A Linux cloud VM recorded each game with `record-session.mjs` and
+re-recorded it from its own keys with `rerecord-check.mjs`, byte for byte
+the same, and the port matched all 180
+fully on 18 December 2026.
 
 ## Cloud runs
 

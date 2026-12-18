@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "comment": "livesnap-rare-state punishment-drag: Samurai seed 1810996602.",
+  "segments": [
+    {
+      "seed": 1810996602,
+      "datetime": "20260615120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/livesnap-rare-state-punishment-drag-152/.nethackrc",
+      "nethackrc": "OPTIONS=name:Probe,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=playmode:debug,!tutorial,!autopickup,pettype:none,!legacy,!splash_screen\n",
+      "moves": "\u001b\u0017cursed scroll of punishment\rrf\rk\u0017spiked pit\rk\u0017dart trap\rk\r\r\u001b\u0017pit\r\u0006jjjjkykykyk\u0007kobold\r\u0007gnome\ruyyk\u0014\r\u001b@HHhhhhJjjjj.\r\u001bl>\r\r\u001bkk\u0014@j.j\r<\r\u001b#pray\ry\rn\r\rhjsss"
+    }
+  ]
+}

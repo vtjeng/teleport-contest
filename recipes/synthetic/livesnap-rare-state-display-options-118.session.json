@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "comment": "livesnap-rare-state display-options: Barbarian seed 255557121.",
+  "segments": [
+    {
+      "seed": 255557121,
+      "datetime": "20260615120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/livesnap-rare-state-display-options-118/.nethackrc",
+      "nethackrc": "OPTIONS=name:Probe,role:Barbarian,race:orc,gender:male,align:chaotic\nOPTIONS=playmode:debug,!tutorial,!autopickup,pettype:none,!legacy,!splash_screen\nOPTIONS=number_pad:4\n",
+      "moves": "\u001b824i\u001b4sss"
+    }
+  ]
+}

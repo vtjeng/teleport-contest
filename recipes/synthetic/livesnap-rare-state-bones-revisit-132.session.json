@@ -1,0 +1,22 @@
+{
+  "version": 5,
+  "comment": "livesnap-rare-state bones-revisit: Archeologist seed 325072084.",
+  "segments": [
+    {
+      "seed": 325072084,
+      "datetime": "20260615120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/livesnap-rare-state-bones-revisit-132/.nethackrc",
+      "nethackrc": "OPTIONS=name:Probe,role:Archeologist,race:dwarf,gender:male,align:lawful\nOPTIONS=playmode:debug,!tutorial,!autopickup,pettype:none,!legacy,!splash_screen\n",
+      "moves": "\u001b\u00164\r\u0017+2 long sword\r\u0017dwarvish iron helm\r\u0017scroll of enchant armor\r\r\u0017bag of holding\r\u0017magic lamp\r\u0017tin opener\rdnj\u0007minotaur\rFlFl\r\rynnnny\u001b"
+    },
+    {
+      "seed": 2123566419,
+      "datetime": "20260615120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/livesnap-rare-state-bones-revisit-132/.nethackrc",
+      "nethackrc": "OPTIONS=name:Probe,role:Archeologist,race:dwarf,gender:male,align:lawful\nOPTIONS=playmode:debug,!tutorial,!autopickup,pettype:none,!legacy,!splash_screen\n",
+      "moves": "\u001b\u00164\ryys\u0014\r\u001b@HHHHhhj.\r\rn\r\rn\rFl\r\r\rn\r\rn\r\rn\r\rnFl\r\rn\r\rn\r\u0014@l.\u00163\rsssss"
+    }
+  ]
+}

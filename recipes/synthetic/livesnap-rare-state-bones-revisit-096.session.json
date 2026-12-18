@@ -1,0 +1,22 @@
+{
+  "version": 5,
+  "comment": "livesnap-rare-state bones-revisit: Barbarian seed 1019254113.",
+  "segments": [
+    {
+      "seed": 1019254113,
+      "datetime": "20260615120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/livesnap-rare-state-bones-revisit-096/.nethackrc",
+      "nethackrc": "OPTIONS=name:Probe,role:Barbarian,race:orc,gender:male,align:chaotic\nOPTIONS=playmode:debug,!tutorial,!autopickup,pettype:none,!legacy,!splash_screen\n",
+      "moves": "\u001b\u00163\r\u0017blessed elven mithril-coat\r\u0017magic lamp\r\u0017tin opener\rk\u0007hill orc\r\u0007minotaur\rFbFb\r\rynnnny\u001b"
+    },
+    {
+      "seed": 1370470389,
+      "datetime": "20260615120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/livesnap-rare-state-bones-revisit-096/.nethackrc",
+      "nethackrc": "OPTIONS=name:Probe,role:Barbarian,race:orc,gender:male,align:chaotic\nOPTIONS=playmode:debug,!tutorial,!autopickup,pettype:none,!legacy,!splash_screen\n",
+      "moves": "\u001bh\u00163\ryys\u0014\r\u001b@hhKkkk.\r\rn\r\rn\rFk\r\r\rn\r\rn\rFk\r\rn\r\rn\r\r\rnFk\r\rn\r\rn\rFk\r\rn\r\rn\r\r\rn\rFk\r\r\rn\r\r\rn\r\rn\r\rn\r\u00162\rs\u00163\rsss"
+    }
+  ]
+}

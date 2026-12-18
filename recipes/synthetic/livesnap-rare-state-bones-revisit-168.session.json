@@ -1,0 +1,22 @@
+{
+  "version": 5,
+  "comment": "livesnap-rare-state bones-revisit: Barbarian seed 1787850271.",
+  "segments": [
+    {
+      "seed": 1787850271,
+      "datetime": "20260615120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/livesnap-rare-state-bones-revisit-168/.nethackrc",
+      "nethackrc": "OPTIONS=name:Probe,role:Barbarian,race:orc,gender:male,align:chaotic\nOPTIONS=playmode:debug,!tutorial,!autopickup,pettype:none,!legacy,!splash_screen\n",
+      "moves": "\u001b\u00163\r\u0017+2 long sword\rdf\u0017blessed elven mithril-coat\rWg\u0017scroll of enchant armor\r\u0017magic lamp\r\u0017tin opener\rj\u0007gnome lord\r\u0017wand of death\rzk.\r\rynnnny\u001b"
+    },
+    {
+      "seed": 1175779033,
+      "datetime": "20260615120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/livesnap-rare-state-bones-revisit-168/.nethackrc",
+      "nethackrc": "OPTIONS=name:Probe,role:Barbarian,race:orc,gender:male,align:chaotic\nOPTIONS=playmode:debug,!tutorial,!autopickup,pettype:none,!legacy,!splash_screen\n",
+      "moves": "\u001b\u00163\ryy\rs\u0014\r\u001b@LLllKkk.\rFlFlFl\u0014@l.\u00162\rs\u00163\rsss"
+    }
+  ]
+}

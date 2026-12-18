@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "comment": "livesnap-rare-state repeat-direction: Samurai seed 33758084.",
+  "segments": [
+    {
+      "seed": 33758084,
+      "datetime": "20260615120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/livesnap-rare-state-repeat-direction-065/.nethackrc",
+      "nethackrc": "OPTIONS=name:Probe,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=playmode:debug,!tutorial,!autopickup,pettype:none,!legacy,!splash_screen\n",
+      "moves": "\u001b\u00176 daggers\rtfy\u0001\u0001\u0001s\u0004k\u0001\u00176 daggers\rtfn\u0001sss"
+    }
+  ]
+}

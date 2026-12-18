@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "comment": "livesnap-rare-state repeat-direction: Knight seed 1094261469.",
+  "segments": [
+    {
+      "seed": 1094261469,
+      "datetime": "20260615120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/livesnap-rare-state-repeat-direction-113/.nethackrc",
+      "nethackrc": "OPTIONS=name:Probe,role:Knight,race:human,gender:female,align:lawful\nOPTIONS=playmode:debug,!tutorial,!autopickup,pettype:none,!legacy,!splash_screen\n",
+      "moves": "\u001b\u0017wand of digging\rzij\u0001s\u0017wand of digging\rzjh\u0001\u0001ssss"
+    }
+  ]
+}

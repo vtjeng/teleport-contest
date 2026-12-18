@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "comment": "livesnap-rare-state punishment-drag: Archeologist seed 105934370.",
+  "segments": [
+    {
+      "seed": 105934370,
+      "datetime": "20260615120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/livesnap-rare-state-punishment-drag-038/.nethackrc",
+      "nethackrc": "OPTIONS=name:Probe,role:Archeologist,race:dwarf,gender:male,align:lawful\nOPTIONS=playmode:debug,!tutorial,!autopickup,pettype:none,!legacy,!splash_screen\n",
+      "moves": "\u001b\u0017cursed scroll of punishment\r\rri\r\u0017blindfold\rPjh\u0017land mine\rh\u0017falling rock trap\r\u0006ll\r\rl\u0007sewer rat\r\u0007jackal\rkbbs\u0017uncursed scroll of remove curse\rrllkl\rjsss\r\rn"
+    }
+  ]
+}

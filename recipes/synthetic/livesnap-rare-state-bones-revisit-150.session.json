@@ -1,0 +1,22 @@
+{
+  "version": 5,
+  "comment": "livesnap-rare-state bones-revisit: Samurai seed 1193159973.",
+  "segments": [
+    {
+      "seed": 1193159973,
+      "datetime": "20260615120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/livesnap-rare-state-bones-revisit-150/.nethackrc",
+      "nethackrc": "OPTIONS=name:Probe,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=playmode:debug,!tutorial,!autopickup,pettype:none,!legacy,!splash_screen\n",
+      "moves": "\u001b\u00162\r\u0017blessed elven mithril-coat\rWf\u0017tin opener\rk\u0017wand of death\rzh.\r\ry\rnnnny\u001b"
+    },
+    {
+      "seed": 2013058183,
+      "datetime": "20260615120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/livesnap-rare-state-bones-revisit-150/.nethackrc",
+      "nethackrc": "OPTIONS=name:Probe,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=playmode:debug,!tutorial,!autopickup,pettype:none,!legacy,!splash_screen\n",
+      "moves": "\u001bl\u00162\ryns\u0014\r\u001b@LLLLLLllllkkkkk.FlFl\rFl\u0014@l.\u00163\rss\u00162\rsss"
+    }
+  ]
+}

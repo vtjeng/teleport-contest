@@ -1,0 +1,22 @@
+{
+  "version": 5,
+  "comment": "livesnap-rare-state bones-revisit: Priest seed 1319898721.",
+  "segments": [
+    {
+      "seed": 1319898721,
+      "datetime": "20260615120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/livesnap-rare-state-bones-revisit-030/.nethackrc",
+      "nethackrc": "OPTIONS=name:Probe,role:Priest,race:elf,gender:female,align:chaotic\nOPTIONS=playmode:debug,!tutorial,!autopickup,pettype:none,!legacy,!splash_screen\n",
+      "moves": "\r\u00164\r\u0017blessed elven mithril-coat\rWj\u0017oilskin cloak\r\u0017magic lamp\rhl\u0017wand of death\rzm.\r\rynnnny\u001b"
+    },
+    {
+      "seed": 1948524382,
+      "datetime": "20260615120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/livesnap-rare-state-bones-revisit-030/.nethackrc",
+      "nethackrc": "OPTIONS=name:Probe,role:Priest,race:elf,gender:female,align:chaotic\nOPTIONS=playmode:debug,!tutorial,!autopickup,pettype:none,!legacy,!splash_screen\n",
+      "moves": "\rhl\u00164\ryy\rs\u0014\r\u001b@LLllllkkk.FlFl\u0014@l.\u00163\rss\u00164\rsss"
+    }
+  ]
+}

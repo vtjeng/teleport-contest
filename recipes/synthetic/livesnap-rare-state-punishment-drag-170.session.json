@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "comment": "livesnap-rare-state punishment-drag: Priest seed 765988168.",
+  "segments": [
+    {
+      "seed": 765988168,
+      "datetime": "20260615120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/livesnap-rare-state-punishment-drag-170/.nethackrc",
+      "nethackrc": "OPTIONS=name:Probe,role:Priest,race:elf,gender:female,align:chaotic\nOPTIONS=playmode:debug,!tutorial,!autopickup,pettype:none,!legacy,!splash_screen\n",
+      "moves": "\r\u0017magic trap\r\u0006\u0017cursed scroll of punishment\rrj\rll\u0017sleeping gas trap\r\u0006hh\rhl\u001blly\r\r\r\r\rnhh\rh\u0007newt\rnnbjbjk,50s50s50s50s50s50s50s50s\r\rn\r50s50s50s50s#pray\ry\ry\r\r\r\r\r\u0017uncursed scroll of remove curse\rrk\r\r\u001bkjl\r\rnsss"
+    }
+  ]
+}
