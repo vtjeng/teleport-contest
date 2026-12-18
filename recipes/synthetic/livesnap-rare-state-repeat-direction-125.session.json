@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "comment": "livesnap-rare-state repeat-direction: Barbarian seed 2026433080.",
+  "segments": [
+    {
+      "seed": 2026433080,
+      "datetime": "20260615120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/livesnap-rare-state-repeat-direction-125/.nethackrc",
+      "nethackrc": "OPTIONS=name:Probe,role:Barbarian,race:orc,gender:male,align:chaotic\nOPTIONS=playmode:debug,!tutorial,!autopickup,pettype:none,!legacy,!splash_screen\n",
+      "moves": "\u001b\u0007grid bug\rFb\u0001\u0001\u0001\u001712 rocks\rd5f\u0001\u0001\u0001ssss"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "comment": "livesnap-rare-state hungry-meal: Archeologist seed 1839807590.",
+  "segments": [
+    {
+      "seed": 1839807590,
+      "datetime": "20260615120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/livesnap-rare-state-hungry-meal-037/.nethackrc",
+      "nethackrc": "OPTIONS=name:Probe,role:Archeologist,race:dwarf,gender:male,align:lawful\nOPTIONS=playmode:debug,!tutorial,!autopickup,pettype:none,!legacy,!splash_screen\n",
+      "moves": "\u001b\u0017blessed +2 speed boots\rWj\u0017uncursed ring of hunger\rPkr\u0017uncursed ring of regeneration\rPlFb50s30s30s30s30s50s20s20s30s50s\r\r30s20s30s50sFl50sFl20sFl50sFlFlFlFl50s50sFlFlFl20s50s50s20s50sFj20sFl50s20s30sFl50s20s20s50s\r\u00172 food rations\r\rsss"
+    }
+  ]
+}

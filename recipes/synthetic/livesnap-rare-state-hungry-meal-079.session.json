@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "comment": "livesnap-rare-state hungry-meal: Samurai seed 654885423.",
+  "segments": [
+    {
+      "seed": 654885423,
+      "datetime": "20260615120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/livesnap-rare-state-hungry-meal-079/.nethackrc",
+      "nethackrc": "OPTIONS=name:Probe,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=playmode:debug,!tutorial,!autopickup,pettype:none,!legacy,!splash_screen\n",
+      "moves": "\u001b\u0017blessed +2 speed boots\rWf\r\u0017uncursed ring of hunger\rPgr\u0017uncursed ring of regeneration\rPh30s50s20sFl20s30s20s30s20s20s30s50s20s50s20s30s50s50sFlFlFlFl20s30s20s20sFl30s30s\u0017food ration\r\u0007grid bug\reissFh\u0007grid bug\rmjmjmjei\rssFj\u0007grid bug\rmjmkmhei\rssFh\u0007grid bug\ressFnsss"
+    }
+  ]
+}

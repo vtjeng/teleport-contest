@@ -1,0 +1,22 @@
+{
+  "version": 5,
+  "comment": "livesnap-rare-state bones-revisit: Samurai seed 1505650124.",
+  "segments": [
+    {
+      "seed": 1505650124,
+      "datetime": "20260615120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/livesnap-rare-state-bones-revisit-102/.nethackrc",
+      "nethackrc": "OPTIONS=name:Probe,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=playmode:debug,!tutorial,!autopickup,pettype:none,!legacy,!splash_screen\n",
+      "moves": "\u001b\u00164\r\r\u0017+2 long sword\r\u0017dwarvish iron helm\r\u00173 potions of healing\rdh\u0017tin opener\r\u0007kobold\r\u0007minotaur\rFjFjFj\r\rynnnny\u001b"
+    },
+    {
+      "seed": 625587100,
+      "datetime": "20260615120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/livesnap-rare-state-bones-revisit-102/.nethackrc",
+      "nethackrc": "OPTIONS=name:Probe,role:Samurai,race:human,gender:male,align:lawful\nOPTIONS=playmode:debug,!tutorial,!autopickup,pettype:none,!legacy,!splash_screen\n",
+      "moves": "\u001bl\u00164\ryns\u0014\r\u001b@LLLLLLLlllj.Fl\r\rn\rFl\r\rn\r\rn\r\r\r\rn\r\rnFl\r\rn\r\rn\u0014@l.\u00163\rssss"
+    }
+  ]
+}

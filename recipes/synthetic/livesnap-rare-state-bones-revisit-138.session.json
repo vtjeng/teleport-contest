@@ -1,0 +1,22 @@
+{
+  "version": 5,
+  "comment": "livesnap-rare-state bones-revisit: Priest seed 1104749646.",
+  "segments": [
+    {
+      "seed": 1104749646,
+      "datetime": "20260615120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/livesnap-rare-state-bones-revisit-138/.nethackrc",
+      "nethackrc": "OPTIONS=name:Probe,role:Priest,race:elf,gender:female,align:chaotic\nOPTIONS=playmode:debug,!tutorial,!autopickup,pettype:none,!legacy,!splash_screen\n",
+      "moves": "\r\u00164\r\u0017+2 long sword\r\u00173 potions of healing\r\u0017magic lamp\r\u0017tin opener\rsh\u0017wand of death\rzn.\r\rynnnny\u001b"
+    },
+    {
+      "seed": 1029250079,
+      "datetime": "20260615120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/livesnap-rare-state-bones-revisit-138/.nethackrc",
+      "nethackrc": "OPTIONS=name:Probe,role:Priest,race:elf,gender:female,align:chaotic\nOPTIONS=playmode:debug,!tutorial,!autopickup,pettype:none,!legacy,!splash_screen\n",
+      "moves": "\r\u00164\ryn\rs\u0014\r\u001b@HHhhhhhhhj.FjFjFjFjFj\u0014@j.\u00163\r\r\rssssss"
+    }
+  ]
+}

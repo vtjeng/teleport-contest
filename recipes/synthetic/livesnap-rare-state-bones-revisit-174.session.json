@@ -1,0 +1,22 @@
+{
+  "version": 5,
+  "comment": "livesnap-rare-state bones-revisit: Knight seed 1408107798.",
+  "segments": [
+    {
+      "seed": 1408107798,
+      "datetime": "20260615120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/livesnap-rare-state-bones-revisit-174/.nethackrc",
+      "nethackrc": "OPTIONS=name:Probe,role:Knight,race:human,gender:female,align:lawful\nOPTIONS=playmode:debug,!tutorial,!autopickup,pettype:none,!legacy,!splash_screen\n",
+      "moves": "\u001b\u00164\r\u0017dwarvish iron helm\rWi\u00173 potions of healing\r\u0017scroll of enchant armor\r\u0017tin opener\r\u0007minotaur\rFlFl\r\rynnnny\u001b"
+    },
+    {
+      "seed": 1630452343,
+      "datetime": "20260615120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/livesnap-rare-state-bones-revisit-174/.nethackrc",
+      "nethackrc": "OPTIONS=name:Probe,role:Knight,race:human,gender:female,align:lawful\nOPTIONS=playmode:debug,!tutorial,!autopickup,pettype:none,!legacy,!splash_screen\n",
+      "moves": "\u001bs\u00164\ryns\u0014\r\u001b@HHHHhhK.\r\r\rn\rFl\r\rn\r\rn\rFl\r\rn\r\u0014@l.\u00163\rss\u00164\rsss"
+    }
+  ]
+}

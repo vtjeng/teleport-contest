@@ -1,0 +1,22 @@
+{
+  "version": 5,
+  "comment": "livesnap-rare-state bones-revisit: Priest seed 1277111886.",
+  "segments": [
+    {
+      "seed": 1277111886,
+      "datetime": "20260615120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/livesnap-rare-state-bones-revisit-114/.nethackrc",
+      "nethackrc": "OPTIONS=name:Probe,role:Priest,race:elf,gender:female,align:chaotic\nOPTIONS=playmode:debug,!tutorial,!autopickup,pettype:none,!legacy,!splash_screen\n",
+      "moves": "\r\u00162\r\u0017dwarvish iron helm\r\u0017oilskin cloak\rWk\u0017bag of holding\r\u0017magic lamp\rdms\u0007hill orc\r\u0007minotaur\rFhFh\r\rynnnny\u001b"
+    },
+    {
+      "seed": 560673831,
+      "datetime": "20260615120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/livesnap-rare-state-bones-revisit-114/.nethackrc",
+      "nethackrc": "OPTIONS=name:Probe,role:Priest,race:elf,gender:female,align:chaotic\nOPTIONS=playmode:debug,!tutorial,!autopickup,pettype:none,!legacy,!splash_screen\n",
+      "moves": "\rs\u00162\ryy\rs\u0014\r\u001b@hJjjjj.\r\rn\r\rn\r\rnFk\r\rn\r\rn\rFk\r\rn\r\rn\r\u0014@k.\u00163\rsssss"
+    }
+  ]
+}

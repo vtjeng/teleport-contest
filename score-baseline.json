@@ -16425,6 +16425,486 @@
       "screens": 33,
       "rng": 2733
     },
+    "synthetic/livesnap-rare-state-bones-revisit-000.session.json": {
+      "screens": 142,
+      "rng": 10950
+    },
+    "synthetic/livesnap-rare-state-bones-revisit-006.session.json": {
+      "screens": 164,
+      "rng": 11837
+    },
+    "synthetic/livesnap-rare-state-bones-revisit-012.session.json": {
+      "screens": 128,
+      "rng": 13059
+    },
+    "synthetic/livesnap-rare-state-bones-revisit-018.session.json": {
+      "screens": 118,
+      "rng": 15369
+    },
+    "synthetic/livesnap-rare-state-bones-revisit-024.session.json": {
+      "screens": 182,
+      "rng": 9963
+    },
+    "synthetic/livesnap-rare-state-bones-revisit-030.session.json": {
+      "screens": 135,
+      "rng": 11694
+    },
+    "synthetic/livesnap-rare-state-bones-revisit-036.session.json": {
+      "screens": 171,
+      "rng": 11418
+    },
+    "synthetic/livesnap-rare-state-bones-revisit-042.session.json": {
+      "screens": 116,
+      "rng": 10960
+    },
+    "synthetic/livesnap-rare-state-bones-revisit-048.session.json": {
+      "screens": 158,
+      "rng": 10919
+    },
+    "synthetic/livesnap-rare-state-bones-revisit-054.session.json": {
+      "screens": 98,
+      "rng": 13195
+    },
+    "synthetic/livesnap-rare-state-bones-revisit-060.session.json": {
+      "screens": 122,
+      "rng": 10358
+    },
+    "synthetic/livesnap-rare-state-bones-revisit-066.session.json": {
+      "screens": 99,
+      "rng": 10698
+    },
+    "synthetic/livesnap-rare-state-bones-revisit-072.session.json": {
+      "screens": 207,
+      "rng": 11992
+    },
+    "synthetic/livesnap-rare-state-bones-revisit-078.session.json": {
+      "screens": 117,
+      "rng": 8769
+    },
+    "synthetic/livesnap-rare-state-bones-revisit-084.session.json": {
+      "screens": 145,
+      "rng": 10486
+    },
+    "synthetic/livesnap-rare-state-bones-revisit-090.session.json": {
+      "screens": 189,
+      "rng": 14636
+    },
+    "synthetic/livesnap-rare-state-bones-revisit-096.session.json": {
+      "screens": 189,
+      "rng": 11168
+    },
+    "synthetic/livesnap-rare-state-bones-revisit-102.session.json": {
+      "screens": 176,
+      "rng": 11630
+    },
+    "synthetic/livesnap-rare-state-bones-revisit-108.session.json": {
+      "screens": 194,
+      "rng": 11690
+    },
+    "synthetic/livesnap-rare-state-bones-revisit-114.session.json": {
+      "screens": 166,
+      "rng": 10426
+    },
+    "synthetic/livesnap-rare-state-bones-revisit-120.session.json": {
+      "screens": 126,
+      "rng": 10784
+    },
+    "synthetic/livesnap-rare-state-bones-revisit-126.session.json": {
+      "screens": 136,
+      "rng": 11416
+    },
+    "synthetic/livesnap-rare-state-bones-revisit-132.session.json": {
+      "screens": 195,
+      "rng": 19458
+    },
+    "synthetic/livesnap-rare-state-bones-revisit-138.session.json": {
+      "screens": 144,
+      "rng": 14515
+    },
+    "synthetic/livesnap-rare-state-bones-revisit-144.session.json": {
+      "screens": 81,
+      "rng": 11593
+    },
+    "synthetic/livesnap-rare-state-bones-revisit-150.session.json": {
+      "screens": 127,
+      "rng": 9620
+    },
+    "synthetic/livesnap-rare-state-bones-revisit-156.session.json": {
+      "screens": 123,
+      "rng": 13995
+    },
+    "synthetic/livesnap-rare-state-bones-revisit-162.session.json": {
+      "screens": 182,
+      "rng": 9392
+    },
+    "synthetic/livesnap-rare-state-bones-revisit-168.session.json": {
+      "screens": 183,
+      "rng": 10147
+    },
+    "synthetic/livesnap-rare-state-bones-revisit-174.session.json": {
+      "screens": 165,
+      "rng": 10538
+    },
+    "synthetic/livesnap-rare-state-display-options-003.session.json": {
+      "screens": 11,
+      "rng": 2319
+    },
+    "synthetic/livesnap-rare-state-display-options-004.session.json": {
+      "screens": 11,
+      "rng": 2154
+    },
+    "synthetic/livesnap-rare-state-display-options-009.session.json": {
+      "screens": 10,
+      "rng": 3001
+    },
+    "synthetic/livesnap-rare-state-display-options-010.session.json": {
+      "screens": 11,
+      "rng": 2871
+    },
+    "synthetic/livesnap-rare-state-display-options-015.session.json": {
+      "screens": 11,
+      "rng": 3084
+    },
+    "synthetic/livesnap-rare-state-display-options-016.session.json": {
+      "screens": 11,
+      "rng": 2766
+    },
+    "synthetic/livesnap-rare-state-display-options-021.session.json": {
+      "screens": 10,
+      "rng": 2510
+    },
+    "synthetic/livesnap-rare-state-display-options-022.session.json": {
+      "screens": 11,
+      "rng": 2532
+    },
+    "synthetic/livesnap-rare-state-display-options-027.session.json": {
+      "screens": 11,
+      "rng": 2726
+    },
+    "synthetic/livesnap-rare-state-display-options-028.session.json": {
+      "screens": 10,
+      "rng": 3506
+    },
+    "synthetic/livesnap-rare-state-display-options-033.session.json": {
+      "screens": 11,
+      "rng": 2479
+    },
+    "synthetic/livesnap-rare-state-display-options-034.session.json": {
+      "screens": 104,
+      "rng": 0
+    },
+    "synthetic/livesnap-rare-state-display-options-039.session.json": {
+      "screens": 117,
+      "rng": 0
+    },
+    "synthetic/livesnap-rare-state-display-options-040.session.json": {
+      "screens": 11,
+      "rng": 2963
+    },
+    "synthetic/livesnap-rare-state-display-options-045.session.json": {
+      "screens": 10,
+      "rng": 2542
+    },
+    "synthetic/livesnap-rare-state-display-options-046.session.json": {
+      "screens": 11,
+      "rng": 3500
+    },
+    "synthetic/livesnap-rare-state-display-options-051.session.json": {
+      "screens": 10,
+      "rng": 6744
+    },
+    "synthetic/livesnap-rare-state-display-options-052.session.json": {
+      "screens": 13,
+      "rng": 4410
+    },
+    "synthetic/livesnap-rare-state-display-options-057.session.json": {
+      "screens": 10,
+      "rng": 2073
+    },
+    "synthetic/livesnap-rare-state-display-options-058.session.json": {
+      "screens": 12,
+      "rng": 3031
+    },
+    "synthetic/livesnap-rare-state-display-options-063.session.json": {
+      "screens": 10,
+      "rng": 2655
+    },
+    "synthetic/livesnap-rare-state-display-options-064.session.json": {
+      "screens": 11,
+      "rng": 2286
+    },
+    "synthetic/livesnap-rare-state-display-options-069.session.json": {
+      "screens": 12,
+      "rng": 5719
+    },
+    "synthetic/livesnap-rare-state-display-options-070.session.json": {
+      "screens": 11,
+      "rng": 2269
+    },
+    "synthetic/livesnap-rare-state-display-options-075.session.json": {
+      "screens": 12,
+      "rng": 2186
+    },
+    "synthetic/livesnap-rare-state-display-options-076.session.json": {
+      "screens": 117,
+      "rng": 0
+    },
+    "synthetic/livesnap-rare-state-display-options-081.session.json": {
+      "screens": 117,
+      "rng": 0
+    },
+    "synthetic/livesnap-rare-state-display-options-082.session.json": {
+      "screens": 10,
+      "rng": 2101
+    },
+    "synthetic/livesnap-rare-state-display-options-087.session.json": {
+      "screens": 10,
+      "rng": 5462
+    },
+    "synthetic/livesnap-rare-state-display-options-088.session.json": {
+      "screens": 12,
+      "rng": 3959
+    },
+    "synthetic/livesnap-rare-state-display-options-093.session.json": {
+      "screens": 13,
+      "rng": 2949
+    },
+    "synthetic/livesnap-rare-state-display-options-094.session.json": {
+      "screens": 10,
+      "rng": 2692
+    },
+    "synthetic/livesnap-rare-state-display-options-099.session.json": {
+      "screens": 10,
+      "rng": 2701
+    },
+    "synthetic/livesnap-rare-state-display-options-100.session.json": {
+      "screens": 11,
+      "rng": 2413
+    },
+    "synthetic/livesnap-rare-state-display-options-105.session.json": {
+      "screens": 11,
+      "rng": 2750
+    },
+    "synthetic/livesnap-rare-state-display-options-106.session.json": {
+      "screens": 12,
+      "rng": 2516
+    },
+    "synthetic/livesnap-rare-state-display-options-111.session.json": {
+      "screens": 10,
+      "rng": 2961
+    },
+    "synthetic/livesnap-rare-state-display-options-112.session.json": {
+      "screens": 11,
+      "rng": 3010
+    },
+    "synthetic/livesnap-rare-state-display-options-117.session.json": {
+      "screens": 10,
+      "rng": 2694
+    },
+    "synthetic/livesnap-rare-state-display-options-118.session.json": {
+      "screens": 11,
+      "rng": 2763
+    },
+    "synthetic/livesnap-rare-state-display-options-123.session.json": {
+      "screens": 12,
+      "rng": 3032
+    },
+    "synthetic/livesnap-rare-state-display-options-124.session.json": {
+      "screens": 10,
+      "rng": 2676
+    },
+    "synthetic/livesnap-rare-state-display-options-129.session.json": {
+      "screens": 12,
+      "rng": 2946
+    },
+    "synthetic/livesnap-rare-state-display-options-130.session.json": {
+      "screens": 10,
+      "rng": 2862
+    },
+    "synthetic/livesnap-rare-state-display-options-135.session.json": {
+      "screens": 130,
+      "rng": 0
+    },
+    "synthetic/livesnap-rare-state-display-options-136.session.json": {
+      "screens": 11,
+      "rng": 2621
+    },
+    "synthetic/livesnap-rare-state-display-options-141.session.json": {
+      "screens": 10,
+      "rng": 2237
+    },
+    "synthetic/livesnap-rare-state-display-options-142.session.json": {
+      "screens": 35,
+      "rng": 3280
+    },
+    "synthetic/livesnap-rare-state-display-options-147.session.json": {
+      "screens": 35,
+      "rng": 3258
+    },
+    "synthetic/livesnap-rare-state-display-options-148.session.json": {
+      "screens": 11,
+      "rng": 2403
+    },
+    "synthetic/livesnap-rare-state-display-options-153.session.json": {
+      "screens": 10,
+      "rng": 2713
+    },
+    "synthetic/livesnap-rare-state-display-options-154.session.json": {
+      "screens": 10,
+      "rng": 2213
+    },
+    "synthetic/livesnap-rare-state-display-options-159.session.json": {
+      "screens": 12,
+      "rng": 5762
+    },
+    "synthetic/livesnap-rare-state-display-options-160.session.json": {
+      "screens": 117,
+      "rng": 0
+    },
+    "synthetic/livesnap-rare-state-display-options-165.session.json": {
+      "screens": 10,
+      "rng": 2253
+    },
+    "synthetic/livesnap-rare-state-display-options-166.session.json": {
+      "screens": 10,
+      "rng": 4478
+    },
+    "synthetic/livesnap-rare-state-display-options-171.session.json": {
+      "screens": 11,
+      "rng": 2280
+    },
+    "synthetic/livesnap-rare-state-display-options-172.session.json": {
+      "screens": 11,
+      "rng": 2837
+    },
+    "synthetic/livesnap-rare-state-display-options-177.session.json": {
+      "screens": 10,
+      "rng": 2159
+    },
+    "synthetic/livesnap-rare-state-display-options-178.session.json": {
+      "screens": 12,
+      "rng": 2868
+    },
+    "synthetic/livesnap-rare-state-hungry-meal-001.session.json": {
+      "screens": 173,
+      "rng": 11886
+    },
+    "synthetic/livesnap-rare-state-hungry-meal-007.session.json": {
+      "screens": 285,
+      "rng": 8061
+    },
+    "synthetic/livesnap-rare-state-hungry-meal-013.session.json": {
+      "screens": 119,
+      "rng": 17718
+    },
+    "synthetic/livesnap-rare-state-hungry-meal-019.session.json": {
+      "screens": 190,
+      "rng": 6772
+    },
+    "synthetic/livesnap-rare-state-hungry-meal-025.session.json": {
+      "screens": 287,
+      "rng": 9556
+    },
+    "synthetic/livesnap-rare-state-hungry-meal-031.session.json": {
+      "screens": 201,
+      "rng": 10399
+    },
+    "synthetic/livesnap-rare-state-hungry-meal-037.session.json": {
+      "screens": 236,
+      "rng": 15187
+    },
+    "synthetic/livesnap-rare-state-hungry-meal-043.session.json": {
+      "screens": 168,
+      "rng": 14741
+    },
+    "synthetic/livesnap-rare-state-hungry-meal-049.session.json": {
+      "screens": 262,
+      "rng": 6661
+    },
+    "synthetic/livesnap-rare-state-hungry-meal-055.session.json": {
+      "screens": 125,
+      "rng": 15772
+    },
+    "synthetic/livesnap-rare-state-hungry-meal-061.session.json": {
+      "screens": 256,
+      "rng": 20481
+    },
+    "synthetic/livesnap-rare-state-hungry-meal-067.session.json": {
+      "screens": 249,
+      "rng": 9519
+    },
+    "synthetic/livesnap-rare-state-hungry-meal-073.session.json": {
+      "screens": 209,
+      "rng": 10356
+    },
+    "synthetic/livesnap-rare-state-hungry-meal-079.session.json": {
+      "screens": 264,
+      "rng": 7845
+    },
+    "synthetic/livesnap-rare-state-hungry-meal-085.session.json": {
+      "screens": 181,
+      "rng": 16732
+    },
+    "synthetic/livesnap-rare-state-hungry-meal-091.session.json": {
+      "screens": 247,
+      "rng": 6944
+    },
+    "synthetic/livesnap-rare-state-hungry-meal-097.session.json": {
+      "screens": 202,
+      "rng": 18350
+    },
+    "synthetic/livesnap-rare-state-hungry-meal-103.session.json": {
+      "screens": 315,
+      "rng": 8803
+    },
+    "synthetic/livesnap-rare-state-hungry-meal-109.session.json": {
+      "screens": 238,
+      "rng": 8933
+    },
+    "synthetic/livesnap-rare-state-hungry-meal-115.session.json": {
+      "screens": 163,
+      "rng": 12014
+    },
+    "synthetic/livesnap-rare-state-hungry-meal-121.session.json": {
+      "screens": 194,
+      "rng": 10144
+    },
+    "synthetic/livesnap-rare-state-hungry-meal-127.session.json": {
+      "screens": 108,
+      "rng": 14401
+    },
+    "synthetic/livesnap-rare-state-hungry-meal-133.session.json": {
+      "screens": 208,
+      "rng": 14262
+    },
+    "synthetic/livesnap-rare-state-hungry-meal-139.session.json": {
+      "screens": 234,
+      "rng": 9896
+    },
+    "synthetic/livesnap-rare-state-hungry-meal-145.session.json": {
+      "screens": 257,
+      "rng": 7806
+    },
+    "synthetic/livesnap-rare-state-hungry-meal-151.session.json": {
+      "screens": 280,
+      "rng": 9648
+    },
+    "synthetic/livesnap-rare-state-hungry-meal-157.session.json": {
+      "screens": 242,
+      "rng": 9470
+    },
+    "synthetic/livesnap-rare-state-hungry-meal-163.session.json": {
+      "screens": 130,
+      "rng": 14054
+    },
+    "synthetic/livesnap-rare-state-hungry-meal-169.session.json": {
+      "screens": 277,
+      "rng": 11095
+    },
+    "synthetic/livesnap-rare-state-hungry-meal-175.session.json": {
+      "screens": 269,
+      "rng": 5697
+    },
     "synthetic/livesnap-rare-state-lock-attempt-001.session.json": {
       "screens": 83,
       "rng": 3095
@@ -16521,6 +17001,126 @@
       "screens": 51,
       "rng": 2844
     },
+    "synthetic/livesnap-rare-state-punishment-drag-002.session.json": {
+      "screens": 150,
+      "rng": 5727
+    },
+    "synthetic/livesnap-rare-state-punishment-drag-008.session.json": {
+      "screens": 189,
+      "rng": 6285
+    },
+    "synthetic/livesnap-rare-state-punishment-drag-014.session.json": {
+      "screens": 167,
+      "rng": 3071
+    },
+    "synthetic/livesnap-rare-state-punishment-drag-020.session.json": {
+      "screens": 110,
+      "rng": 3024
+    },
+    "synthetic/livesnap-rare-state-punishment-drag-026.session.json": {
+      "screens": 148,
+      "rng": 5122
+    },
+    "synthetic/livesnap-rare-state-punishment-drag-032.session.json": {
+      "screens": 161,
+      "rng": 7065
+    },
+    "synthetic/livesnap-rare-state-punishment-drag-038.session.json": {
+      "screens": 155,
+      "rng": 3086
+    },
+    "synthetic/livesnap-rare-state-punishment-drag-044.session.json": {
+      "screens": 221,
+      "rng": 6556
+    },
+    "synthetic/livesnap-rare-state-punishment-drag-050.session.json": {
+      "screens": 172,
+      "rng": 5479
+    },
+    "synthetic/livesnap-rare-state-punishment-drag-056.session.json": {
+      "screens": 169,
+      "rng": 3618
+    },
+    "synthetic/livesnap-rare-state-punishment-drag-062.session.json": {
+      "screens": 103,
+      "rng": 3680
+    },
+    "synthetic/livesnap-rare-state-punishment-drag-068.session.json": {
+      "screens": 146,
+      "rng": 8771
+    },
+    "synthetic/livesnap-rare-state-punishment-drag-074.session.json": {
+      "screens": 120,
+      "rng": 5447
+    },
+    "synthetic/livesnap-rare-state-punishment-drag-080.session.json": {
+      "screens": 117,
+      "rng": 2848
+    },
+    "synthetic/livesnap-rare-state-punishment-drag-086.session.json": {
+      "screens": 135,
+      "rng": 4126
+    },
+    "synthetic/livesnap-rare-state-punishment-drag-092.session.json": {
+      "screens": 133,
+      "rng": 2550
+    },
+    "synthetic/livesnap-rare-state-punishment-drag-098.session.json": {
+      "screens": 257,
+      "rng": 7793
+    },
+    "synthetic/livesnap-rare-state-punishment-drag-104.session.json": {
+      "screens": 102,
+      "rng": 2782
+    },
+    "synthetic/livesnap-rare-state-punishment-drag-110.session.json": {
+      "screens": 203,
+      "rng": 3554
+    },
+    "synthetic/livesnap-rare-state-punishment-drag-116.session.json": {
+      "screens": 179,
+      "rng": 4936
+    },
+    "synthetic/livesnap-rare-state-punishment-drag-122.session.json": {
+      "screens": 288,
+      "rng": 6080
+    },
+    "synthetic/livesnap-rare-state-punishment-drag-128.session.json": {
+      "screens": 83,
+      "rng": 3733
+    },
+    "synthetic/livesnap-rare-state-punishment-drag-134.session.json": {
+      "screens": 249,
+      "rng": 7708
+    },
+    "synthetic/livesnap-rare-state-punishment-drag-140.session.json": {
+      "screens": 199,
+      "rng": 14708
+    },
+    "synthetic/livesnap-rare-state-punishment-drag-146.session.json": {
+      "screens": 207,
+      "rng": 12606
+    },
+    "synthetic/livesnap-rare-state-punishment-drag-152.session.json": {
+      "screens": 149,
+      "rng": 5675
+    },
+    "synthetic/livesnap-rare-state-punishment-drag-158.session.json": {
+      "screens": 226,
+      "rng": 11254
+    },
+    "synthetic/livesnap-rare-state-punishment-drag-164.session.json": {
+      "screens": 125,
+      "rng": 3034
+    },
+    "synthetic/livesnap-rare-state-punishment-drag-170.session.json": {
+      "screens": 203,
+      "rng": 3660
+    },
+    "synthetic/livesnap-rare-state-punishment-drag-176.session.json": {
+      "screens": 171,
+      "rng": 5735
+    },
     "synthetic/livesnap-rare-state-quest-leader-000.session.json": {
       "screens": 95,
       "rng": 6271
@@ -16544,6 +17144,126 @@
     "synthetic/livesnap-rare-state-quest-leader-030.session.json": {
       "screens": 102,
       "rng": 7108
+    },
+    "synthetic/livesnap-rare-state-repeat-direction-005.session.json": {
+      "screens": 55,
+      "rng": 2376
+    },
+    "synthetic/livesnap-rare-state-repeat-direction-011.session.json": {
+      "screens": 33,
+      "rng": 1976
+    },
+    "synthetic/livesnap-rare-state-repeat-direction-017.session.json": {
+      "screens": 72,
+      "rng": 3031
+    },
+    "synthetic/livesnap-rare-state-repeat-direction-023.session.json": {
+      "screens": 51,
+      "rng": 2926
+    },
+    "synthetic/livesnap-rare-state-repeat-direction-029.session.json": {
+      "screens": 53,
+      "rng": 2618
+    },
+    "synthetic/livesnap-rare-state-repeat-direction-035.session.json": {
+      "screens": 28,
+      "rng": 3282
+    },
+    "synthetic/livesnap-rare-state-repeat-direction-041.session.json": {
+      "screens": 42,
+      "rng": 2168
+    },
+    "synthetic/livesnap-rare-state-repeat-direction-047.session.json": {
+      "screens": 30,
+      "rng": 3469
+    },
+    "synthetic/livesnap-rare-state-repeat-direction-053.session.json": {
+      "screens": 44,
+      "rng": 3008
+    },
+    "synthetic/livesnap-rare-state-repeat-direction-059.session.json": {
+      "screens": 29,
+      "rng": 2620
+    },
+    "synthetic/livesnap-rare-state-repeat-direction-065.session.json": {
+      "screens": 41,
+      "rng": 2835
+    },
+    "synthetic/livesnap-rare-state-repeat-direction-071.session.json": {
+      "screens": 21,
+      "rng": 3020
+    },
+    "synthetic/livesnap-rare-state-repeat-direction-077.session.json": {
+      "screens": 24,
+      "rng": 3126
+    },
+    "synthetic/livesnap-rare-state-repeat-direction-083.session.json": {
+      "screens": 62,
+      "rng": 3160
+    },
+    "synthetic/livesnap-rare-state-repeat-direction-089.session.json": {
+      "screens": 15,
+      "rng": 2508
+    },
+    "synthetic/livesnap-rare-state-repeat-direction-095.session.json": {
+      "screens": 26,
+      "rng": 2835
+    },
+    "synthetic/livesnap-rare-state-repeat-direction-101.session.json": {
+      "screens": 31,
+      "rng": 4469
+    },
+    "synthetic/livesnap-rare-state-repeat-direction-107.session.json": {
+      "screens": 35,
+      "rng": 2137
+    },
+    "synthetic/livesnap-rare-state-repeat-direction-113.session.json": {
+      "screens": 50,
+      "rng": 2878
+    },
+    "synthetic/livesnap-rare-state-repeat-direction-119.session.json": {
+      "screens": 54,
+      "rng": 2228
+    },
+    "synthetic/livesnap-rare-state-repeat-direction-125.session.json": {
+      "screens": 37,
+      "rng": 3032
+    },
+    "synthetic/livesnap-rare-state-repeat-direction-131.session.json": {
+      "screens": 51,
+      "rng": 3026
+    },
+    "synthetic/livesnap-rare-state-repeat-direction-137.session.json": {
+      "screens": 67,
+      "rng": 2475
+    },
+    "synthetic/livesnap-rare-state-repeat-direction-143.session.json": {
+      "screens": 54,
+      "rng": 3013
+    },
+    "synthetic/livesnap-rare-state-repeat-direction-149.session.json": {
+      "screens": 53,
+      "rng": 2233
+    },
+    "synthetic/livesnap-rare-state-repeat-direction-155.session.json": {
+      "screens": 26,
+      "rng": 2289
+    },
+    "synthetic/livesnap-rare-state-repeat-direction-161.session.json": {
+      "screens": 48,
+      "rng": 2632
+    },
+    "synthetic/livesnap-rare-state-repeat-direction-167.session.json": {
+      "screens": 54,
+      "rng": 2480
+    },
+    "synthetic/livesnap-rare-state-repeat-direction-173.session.json": {
+      "screens": 40,
+      "rng": 2893
+    },
+    "synthetic/livesnap-rare-state-repeat-direction-179.session.json": {
+      "screens": 34,
+      "rng": 2858
     },
     "synthetic/livesnap-rare-state-terrain-loot-002.session.json": {
       "screens": 356,

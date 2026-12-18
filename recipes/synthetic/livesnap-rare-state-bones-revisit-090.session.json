@@ -1,0 +1,22 @@
+{
+  "version": 5,
+  "comment": "livesnap-rare-state bones-revisit: Knight seed 88756738.",
+  "segments": [
+    {
+      "seed": 88756738,
+      "datetime": "20260615120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/livesnap-rare-state-bones-revisit-090/.nethackrc",
+      "nethackrc": "OPTIONS=name:Probe,role:Knight,race:human,gender:female,align:lawful\nOPTIONS=playmode:debug,!tutorial,!autopickup,pettype:none,!legacy,!splash_screen\n",
+      "moves": "\u001b\u00164\r\u0017blessed elven mithril-coat\r\rWi\u0017oilskin cloak\rWj\r\u00173 potions of healing\r\u0017scroll of enchant armor\r\u0017tin opener\rljl\u0007minotaur\rFkFk\r\rynnnny\u001b"
+    },
+    {
+      "seed": 1859331038,
+      "datetime": "20260615120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/livesnap-rare-state-bones-revisit-090/.nethackrc",
+      "nethackrc": "OPTIONS=name:Probe,role:Knight,race:human,gender:female,align:lawful\nOPTIONS=playmode:debug,!tutorial,!autopickup,pettype:none,!legacy,!splash_screen\n",
+      "moves": "\u001bss\u00164\ryys\u0014\r\u001b@hhjj.Fl\r\rn\r\rn\rFl\r\rn\r\rn\r\u0014@l.\r\u00163\rsssss"
+    }
+  ]
+}

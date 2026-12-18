@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "comment": "livesnap-rare-state hungry-meal: Barbarian seed 859843147.",
+  "segments": [
+    {
+      "seed": 859843147,
+      "datetime": "20260615120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/livesnap-rare-state-hungry-meal-133/.nethackrc",
+      "nethackrc": "OPTIONS=name:Probe,role:Barbarian,race:orc,gender:male,align:chaotic\nOPTIONS=playmode:debug,!tutorial,!autopickup,pettype:none,!legacy,!splash_screen\n",
+      "moves": "\u001b\u0017blessed +2 speed boots\rWg\u0017uncursed ring of hunger\rPhr50s20s30s30s20sFhFh30s20s30s30s20s20s50s30s30s30s20s20s50s50s20s20s30s30sFh30s30s20s30s50s\r20s30s30sFh20sFhFy30s30s20s20s30s30s50s\rR\u00172 food rations\r\rsss"
+    }
+  ]
+}

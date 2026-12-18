@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "comment": "livesnap-rare-state punishment-drag: Valkyrie seed 1445747449.",
+  "segments": [
+    {
+      "seed": 1445747449,
+      "datetime": "20260615120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/livesnap-rare-state-punishment-drag-080/.nethackrc",
+      "nethackrc": "OPTIONS=name:Probe,role:Valkyrie,race:human,gender:female,align:lawful\nOPTIONS=playmode:debug,!tutorial,!autopickup,pettype:none,!legacy,!splash_screen\n",
+      "moves": "\r\u0017cursed scroll of punishment\rre\rh\u0017web\rh\u0006l\u001bl\u001bl\u001bhhh\u0007newt\rlnlu#pray\ry\ry\r\r\u0017uncursed scroll of remove curse\rrf\r\r\u001bjl\u001bssss"
+    }
+  ]
+}

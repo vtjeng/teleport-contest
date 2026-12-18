@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "comment": "livesnap-rare-state punishment-drag: Knight seed 778616523.",
+  "segments": [
+    {
+      "seed": 778616523,
+      "datetime": "20260615120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/livesnap-rare-state-punishment-drag-068/.nethackrc",
+      "nethackrc": "OPTIONS=name:Probe,role:Knight,race:human,gender:female,align:lawful\nOPTIONS=playmode:debug,!tutorial,!autopickup,pettype:none,!legacy,!splash_screen\n",
+      "moves": "\u001b\u0017cursed scroll of punishment\rri\r\u0007sewer rat\rnkbk_\r\u001b>.50s50s50s50s50s50s50s50s50s50s50s50s#pray\ry\ry\r\r\r\u0017uncursed scroll of remove curse\rrj\r\r\u001bkshsss"
+    }
+  ]
+}

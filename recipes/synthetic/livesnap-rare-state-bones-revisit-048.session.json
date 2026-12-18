@@ -1,0 +1,22 @@
+{
+  "version": 5,
+  "comment": "livesnap-rare-state bones-revisit: Valkyrie seed 2085559378.",
+  "segments": [
+    {
+      "seed": 2085559378,
+      "datetime": "20260615120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/livesnap-rare-state-bones-revisit-048/.nethackrc",
+      "nethackrc": "OPTIONS=name:Probe,role:Valkyrie,race:human,gender:female,align:lawful\nOPTIONS=playmode:debug,!tutorial,!autopickup,pettype:none,!legacy,!splash_screen\n",
+      "moves": "\r\u00162\r\u0017+2 long sword\rde\u0017oilskin cloak\r\u00173 potions of healing\rdg\u0017bag of holding\r\u0017tin opener\r\u0017wand of death\rzj.\r\rynnnny\u001b"
+    },
+    {
+      "seed": 1848046030,
+      "datetime": "20260615120000",
+      "tzOffset": 240,
+      "configfile_path": "/tmp/nhrc/recipes/synthetic/livesnap-rare-state-bones-revisit-048/.nethackrc",
+      "nethackrc": "OPTIONS=name:Probe,role:Valkyrie,race:human,gender:female,align:lawful\nOPTIONS=playmode:debug,!tutorial,!autopickup,pettype:none,!legacy,!splash_screen\n",
+      "moves": "\rh\u00162\ryys\u0014\r\u001b@HHHHhhhhhJjjjjj.FlFlFl\u00163\rssss"
+    }
+  ]
+}
