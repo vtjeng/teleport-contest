@@ -165,6 +165,7 @@ import { commandKeyCode, createCommandBindingModel, resetCommandBindingModel } f
 import { initialExtcmdFlags } from './cmd_autocomplete.js';
 import { AUTOCOMP_ADJ, AUTOCOMPLETE, extcmdlist } from './extcmdlist_data.js';
 import * as G from './glyph_offsets.js';
+import { SYMBOL_INDEX_BY_NAME, SYM_MAX } from './symbol_data.js';
 
 // ── Schema defaults (FIELDS 1) ──
 //
@@ -1870,17 +1871,27 @@ function restoreDisplayOptions(state, p) {
     // js/options.js parseNethackrc() makes status_conditions for every game.
     for (const c of X.CONDITIONS) i.status_conditions[lcase(c)] = d.statusConditions.includes(c);
     state.gc.condmenu_sortorder = d.statusConditionSort === 'ranking' ? 1 : 0;
-    // A symbol set chosen in play: the rc file's is installed already.
-    // options.c doset() then runs reglyph_darkroom() (opt_need_redraw),
-    // which gives S_darkroom the new set's S_room; the remembered glyphs it
-    // also rewrites are the record's again in redraw().
-    let changed = false;
-    for (const [set, name] of [[PRIMARYSET, d.primarySymbolSet], [ROGUESET, d.rogueSymbolSet]]) {
-        if ((state.gs.symset[set]?.name ?? null) === name) continue;
-        load_symset(name, set, state);
-        changed = true;
+    // The record's symbol overrides and warning symbols replace the rc
+    // file's. The boulder option sets S_boulder in both tables
+    // (options.c optfn_boulder()), and FIELDS 14 applies boulderCodePoint
+    // before the arrays.
+    for (const [table, records] of [['ov_primary_syms', d.primarySymbolOverrides], ['ov_rogue_syms', d.rogueSymbolOverrides]]) {
+        const overrides = Array(SYM_MAX).fill(0);
+        if (d.boulderCodePoint !== 96) overrides[SYMBOL_INDEX_BY_NAME.s_boulder] = d.boulderCodePoint;
+        for (const { symbol, codePoint } of records) overrides[SYMBOL_INDEX_BY_NAME[lcase(symbol)]] = codePoint;
+        state.go[table] = overrides;
     }
-    if (changed) reglyph_darkroom(state);
+    state.gw.warnsyms = [...d.warningCodePoints];
+    assign_graphics(PRIMARYSET, state);
+    // A symbol set chosen in play: the rc file's is installed already.
+    for (const [set, name] of [[PRIMARYSET, d.primarySymbolSet], [ROGUESET, d.rogueSymbolSet]]) {
+        if ((state.gs.symset[set]?.name ?? null) !== name) load_symset(name, set, state);
+    }
+    // display.c reglyph_darkroom() gives S_darkroom the symbols' S_room
+    // again, as options.c doset() does after a symbol change
+    // (opt_need_redraw); the remembered glyphs it also rewrites are the
+    // record's again in redraw().
+    reglyph_darkroom(state);
     // An option changed in play: options.c reset_needed_visuals() reinstalls
     // the customizations for its new value when #options ends (glyphs.c
     // reset_customcolors(), utf8map.c reset_customsymbols()), and
