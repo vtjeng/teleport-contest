@@ -19,6 +19,9 @@ import { newedog } from '../js/dog.js';
 import { kitModule } from './quendor-play.mjs';
 import { readFileSync } from 'node:fs';
 import { TTY_SCREEN } from '../js/livesnap.js';
+import { cmap_to_glyph, map_glyphinfo } from '../js/display.js';
+import { S_sink } from '../js/symbols.js';
+import { SYMBOL_INDEX_BY_NAME } from '../js/symbol_data.js';
 
 // A launch with every character choice set, so that only the welcome
 // message stands before the first command (seed 7 and the date are
@@ -929,4 +932,40 @@ test('an import of our record keeps the glyph colours a rogue symset chosen in p
         assert.equal(played[0].flat().filter((c) => c.color === 1).length, redWalls, steps.join(' '));
         assert.deepEqual(reloaded, played, steps.join(' '));
     }
+});
+
+test('symbol overrides and warning symbols are C\'s go.ov_*_syms and gw.warnsyms (FIELDS 14)', async () => {
+    // SYMBOLS gives the primary table a pchar (S_sink, as `=`) and a
+    // monster class (S_ant, read case-blind by symbols.c match_sym() and
+    // written in loadsyms[]'s spelling, S_ANT); ROGUESYMBOLS gives the Rogue
+    // table its own boulder; WARNINGS gives level 1 a 0, which
+    // options.c assign_warnings() skips, so that level keeps its `1`.
+    const config = rc('SYMBOLS=S_sink:=,S_ant:x\nROGUESYMBOLS=S_boulder:0\nWARNINGS=97 0 99 100 101 102\n');
+    const record = await exportAtFirstCommand(config);
+    const display = record.game.parts.presentation.displayOptions;
+    // Code points: `=` 61, `x` 120, `0` 48; in C index order (pchars,
+    // then monster classes, then the "other" symbols).
+    assert.deepEqual(display.primarySymbolOverrides, [
+        { symbol: 'S_sink', codePoint: 61 }, { symbol: 'S_ANT', codePoint: 120 }]);
+    assert.deepEqual(display.rogueSymbolOverrides, [{ symbol: 'S_boulder', codePoint: 48 }]);
+    // The rc file's numbers, but 49 (`1`, the default) for the 0.
+    assert.deepEqual(display.warningCodePoints, [97, 49, 99, 100, 101, 102]);
+});
+
+test('an import draws the record\'s symbol overrides under an rc file without them (FIELDS 14)', async () => {
+    // A reference save carries its overrides in the record, so an import
+    // must not depend on reading them again from the rc file. The record
+    // is exported with SYMBOLS and WARNINGS, then imported under the plain
+    // rc file (its config rewritten to match, as the adapter requires).
+    const record = await exportAtFirstCommand(rc('SYMBOLS=S_sink:=\nROGUESYMBOLS=S_boulder:0\nWARNINGS=97 98 99 100 101 102\n'));
+    const plain = rc('');
+    record.config.nethackrc = plain.nethackrc;
+    const { session } = await importLivesnap(structuredClone(record), plain, { storage: memoryStorage() });
+    // A sink is drawn `=` (61), not the default `{` (123).
+    assert.equal(map_glyphinfo(cmap_to_glyph(S_sink, game), game).ttychar, 61);
+    assert.equal(game.go.ov_rogue_syms[SYMBOL_INDEX_BY_NAME.s_boulder], 48);
+    assert.deepEqual(game.gw.warnsyms, [97, 98, 99, 100, 101, 102]);
+    const again = await session.exportLivesnap();
+    await session.close();
+    assert.deepEqual(again.game.parts.presentation.displayOptions, record.game.parts.presentation.displayOptions);
 });
