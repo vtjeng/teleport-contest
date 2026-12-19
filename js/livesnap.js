@@ -113,9 +113,6 @@ import {
     S_vwall,
 } from './symbols.js';
 import * as G from './glyph_offsets.js';
-import { sourceSymbolNamesByIndex } from './glyph_ids.js';
-import { MONSTER_CLASSES } from './monsters.js';
-import { SYM_OFF_M } from './symbol_data.js';
 
 // ── Wire helpers (FIELDS 1) ──
 
@@ -2548,18 +2545,15 @@ function PresentationDocument(w) {
             skipSimilarTerrain: Boolean(i.getloc_moveskip),
             petHighlightAttribute: ATTRS[i.wc2_petattr] ?? 'inverse',
         },
-        // Custom-glyph overrides are left at their defaults. Status
-        // highlights and menu colours, which the menu can add and remove,
-        // are written.
+        // Symbol and custom-glyph overrides are left at their defaults: the
+        // options menu cannot change them, and an import reads them again
+        // from the record's own rc file (SYMBOLS). Status highlights and
+        // menu colours, which the menu can add and remove, are written.
         displayOptions: {
             useColor: Boolean(i.wc_color), useInverse: Boolean(i.wc_inverse),
             customColors: Boolean(i.customcolors), customSymbols: Boolean(i.customsymbols),
             primarySymbolSet: symset[0]?.name ?? null, rogueSymbolSet: symset[1]?.name ?? null,
             boulderCodePoint: i.bouldersym || 96,
-            primarySymbolOverrides: symbolOverrides(state.go.ov_primary_syms),
-            rogueSymbolOverrides: symbolOverrides(state.go.ov_rogue_syms),
-            // gw.warnsyms, which options.c assign_warnings() sets (WARNINGS).
-            warningCodePoints: [...state.gw.warnsyms],
             hitPointBar: Boolean(i.wc2_hitpointbar),
             statusLines: i.wc2_statuslines === 3 ? 'three' : 'two',
             statusHighlightTurns: i.hilite_delta ?? 0,
@@ -2585,17 +2579,6 @@ function PresentationDocument(w) {
         extensions: { ...wizardOptions(w), ...statusHighlights(state),
             ...display?.grid ? { [TTY_SCREEN]: ttyScreen(display, state) } : {} },
     };
-}
-
-// FIELDS 14 SymbolOverride: the symbols SYMBOLS, ROGUESYMBOLS or the
-// boulder option set in go.ov_primary_syms or go.ov_rogue_syms (symbols.c
-// update_ov_primary_symset(); 0 is no override), in C index order and
-// named as symbols.c loadsyms[] spells them: S_sink, but S_ANT for a
-// monster class.
-function symbolOverrides(overrides) {
-    const names = sourceSymbolNamesByIndex();
-    return overrides.flatMap((codePoint, index) => codePoint === 0 ? [] : [{
-        symbol: MONSTER_CLASSES.find((c) => c.index === index - SYM_OFF_M)?.name ?? `S_${names[index]}`, codePoint }]);
 }
 
 // A presentation extension of this port's own: the status-highlight state
