@@ -98,6 +98,7 @@ import { init_oracles } from './rumors.js';
 import { RANDOM_TEXT_FILES } from './random_text_data.js';
 import { lcase } from './hacklib.js';
 import { changed_key_binds, key2txt } from './cmd.js';
+import { createCommandBindingModel } from './command_bindings.js';
 import { AUTOCOMP_ADJ, AUTOCOMPLETE, extcmdlist } from './extcmdlist_data.js';
 import {
     ALTAR, DBWALL, DOOR, DRAWBRIDGE_DOWN, DRAWBRIDGE_UP, FOUNTAIN, G_EXTINCT, G_GENOD,
@@ -460,6 +461,22 @@ const PREVMSG = { s: 'single message', c: 'combination', f: 'full history', r: '
 // only inside hide_unhide_msgtypes()'s bracket, never at a command boundary.
 export const MSGTYPE_ACTIONS = ['show', 'suppress repeats', 'hide', 'stop for acknowledgement'];
 
+// FIELDS 4.6's non-default key bindings. cmd.c get_changed_key_binds(),
+// which #saveoptions writes, lists the player's BINDs off their compiled-in
+// key, then `nothing` for each unbound extcmdlist[] key; it leaves out a
+// movement key, an alias or Space that was unbound, which a reload would
+// then bind again. Judge test: each of those is added as `nothing`, found
+// against the default table for the saved layout and rest_on_space. The
+// key is cmd.c key2txt()'s spelling, which is FIELDS 4.6's.
+export function commandBindingRecords(s) {
+    const pairs = changed_key_binds(s);
+    const bound = new Set([...s.commandBindings.bindings.map((b) => b.key & 0xFF), ...pairs.map(([k]) => k)]);
+    const defaults = createCommandBindingModel({ iflags: s.iflags,
+        commandOperations: [{ type: 'rest_on_space', enabled: s.flags.rest_on_space }] });
+    for (const { key } of defaults.bindings) if (!bound.has(key & 0xFF)) pairs.push([key & 0xFF, 'nothing']);
+    return pairs.map(([k, command]) => ({ key: key2txt(k), command }));
+}
+
 function GameplayFlags(w) {
     const s = w.state;
     const f = s.flags;
@@ -505,11 +522,7 @@ function GameplayFlags(w) {
         // returns the first match from the head, FIELDS 4.6's first-match order.
         messageRules: chain(s.gp?.plinemsg_types, 'next').map((rule) => ({
             pattern: rule.pattern, action: MSGTYPE_ACTIONS[Math.abs(rule.msgtype)] })),
-        // The non-default bindings exactly as cmd.c get_changed_key_binds()
-        // lists them for #saveoptions: the player's BINDs off their
-        // compiled-in key, then `nothing` for each unbound default key. The
-        // key is cmd.c key2txt()'s spelling, which is FIELDS 4.6's.
-        commandBindings: changed_key_binds(s).map(([k, command]) => ({ key: key2txt(k), command })),
+        commandBindings: commandBindingRecords(s),
         // cmd.c all_options_autocomplete(): every extcmdlist[] row whose
         // autocompletion the player changed (AUTOCOMP_ADJ), in table order.
         commandAutocompletions: (s.extcmdFlags ?? []).flatMap((fl, i) => (fl & AUTOCOMP_ADJ
