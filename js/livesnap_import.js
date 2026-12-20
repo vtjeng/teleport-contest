@@ -161,7 +161,6 @@ import { BOULDER, GEM_CLASS, GLOB_OF_BLACK_PUDDING, GLOB_OF_GRAY_OOZE, SPBOOK_CL
 import { PM_GRAY_OOZE } from './monsters.js';
 import { S_cloud, S_poisoncloud } from './symbols.js';
 import { regex_compile, regex_init } from './posixregex.js';
-import { changed_key_binds, key2txt } from './cmd.js';
 import { commandKeyCode, createCommandBindingModel, resetCommandBindingModel } from './command_bindings.js';
 import { initialExtcmdFlags } from './cmd_autocomplete.js';
 import { AUTOCOMP_ADJ, AUTOCOMPLETE, extcmdlist } from './extcmdlist_data.js';
@@ -733,7 +732,7 @@ function restoreRules(state, saved, rcRestOnSpace) {
     const { num_pad: pad, num_pad_mode: mode } = state.iflags;
     const sameLayout = !model || (model.numPad === Boolean(pad) && model.swapYZ === (Boolean(mode & 1) && !pad)
         && model.pcHack === (Boolean(mode & 1) && Boolean(pad)) && model.phone === (Boolean(mode & 2) && Boolean(pad)));
-    if (sameLayout && rcRestOnSpace === Boolean(state.flags.rest_on_space) && changed_key_binds(state).map(([k, c]) => keyText({ key: key2txt(k), command: c })).join()
+    if (sameLayout && rcRestOnSpace === Boolean(state.flags.rest_on_space) && X.commandBindingRecords(state).map(keyText).join()
         === saved.commandBindings.map(keyText).join()) return;
     const named = { '<space>': 32, '<esc>': 27, '<enter>': 10, '<del>': 127 };
     const binds = [...saved.commandBindings].reverse().map((b) => {
