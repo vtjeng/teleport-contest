@@ -356,7 +356,7 @@ test('savedMealHungerCategory is written only while a meal defers its message, a
     }
 });
 
-test('a key bound in play keeps its binding on reload, movement keys, Space and an rc file\'s undone BIND included (FIELDS 4.6)', async () => {
+test('a key bound or unbound in play keeps its binding on reload, movement keys, Space and an rc file\'s undone BIND included (FIELDS 4.6)', async () => {
     // recipes/cmd.c/bind-command-first-param-live binds toggle(showexp) in
     // #optionsfull's key-binding dialog, here to h (a movement key) and to
     // Space, the two kinds cmd.c reset_commands() rebinds. Its menu row
@@ -369,7 +369,11 @@ test('a key bound in play keeps its binding on reload, movement keys, Space and 
         '../recipes/cmd.c/bind-command-first-param-live.session.json', import.meta.url), 'utf8')).segments[0];
     const plays = [['h', '%', [{ key: 'h', command: 'toggle(showexp)' }]],
         [' ', '%', [{ key: '<space>', command: 'toggle(showexp)' }]],
-        ['v', 'b:toggle:\nshowexp\n%', [], 'b:chronicle:\nv', 'BIND=v:inventory\n']];
+        ['v', 'b:toggle:\nshowexp\n%', [], 'b:chronicle:\nv', 'BIND=v:inventory\n'],
+        // Unbound in play (the dialog's `a` row binds the key to nothing): a
+        // movement key and an alias, which get_changed_key_binds() omits.
+        ['h', 'b:toggle:\nshowexp\n%', [{ key: 'h', command: 'nothing' }], 'bah'],
+        ['\x0c', 'b:toggle:\nshowexp\n%', [{ key: '^L', command: 'nothing' }], 'ba\x0c']];
     for (const [key, from, bindings, to = from.replace('%', key), rc = ''] of plays) {
         const config = launchConfig(segment);
         config.nethackrc += rc;
