@@ -708,8 +708,9 @@ function restoreRules(state, saved, rcRestOnSpace) {
     // so when the record has another layout (number_pad changed in play) or
     // lists other overrides than that table has, those operations become the
     // record's: the rc file's special-key rows, which FIELDS does not record,
-    // then the layout, rest_on_space, and each binding oldest first
-    // (get_changed_key_binds() lists newest first). The layout comes before
+    // then the layout, rest_on_space, and each binding in reverse record
+    // order (no two share a key, so the order changes only gc.Cmd.cmdbinds'
+    // list order; js/livesnap.js commandBindingRecords() sorts them by key). The layout comes before
     // the bindings because cmd.c reset_commands() rebinds the movement keys
     // and Space, which would undo a binding of h or Space made in play.
     // reset_commands() is also the only writer of gc.Cmd.extcmd_char, which
