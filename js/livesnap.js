@@ -2631,7 +2631,8 @@ function statusHighlights(state) {
     return { [STATUS_HIGHLIGHTS]: { index: gb.now_or_before_idx, moves: gb.bl_hilite_moves,
         titleBar: state._statusTitleBarSource ?? null,
         rules: gb.status_hilite_rule.map((bank) => bank.map((r) => (r ? rules.filter((o) => o.field === r.field).indexOf(r) : null))),
-        ...Object.fromEntries(STATUS_BANKS.map((name) => [name, gb[name]])) } };
+        // Copies: the record must not change as the game goes on.
+        ...Object.fromEntries(STATUS_BANKS.map((name) => [name, structuredClone(gb[name])])) } };
 }
 
 // A presentation extension of this port's own: the terminal's cells as the

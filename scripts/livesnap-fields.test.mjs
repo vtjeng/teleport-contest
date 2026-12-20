@@ -447,6 +447,26 @@ test('a key bound in play keeps its binding on reload, movement keys, Space and 
     }
 });
 
+test('play after an export or an import leaves the record unchanged', async () => {
+    // hitpointbar and time keep botl.c's status-highlight banks, which our
+    // own record carries (js/livesnap.js statusHighlights()); a few moves
+    // advance the turn shown and update the banks. The comparison is of the
+    // whole record, since canonicalRecord() drops parts.presentation.
+    const config = rc('OPTIONS=!tips,hitpointbar,time\n');
+    const { session, observation } = await createSession(config, { storage: memoryStorage() });
+    let o = observation;
+    while (o.phase !== 'command') o = await session.step('\x1b');
+    const record = await session.exportLivesnap();
+    const exported = JSON.stringify(record);
+    for (const key of 'hlhls') await session.step(key);
+    await session.close();
+    assert.equal(JSON.stringify(record), exported);
+    const { session: loaded } = await importLivesnap(record, config, { storage: memoryStorage() });
+    for (const key of 'hlhls') await loaded.step(key);
+    await loaded.close();
+    assert.equal(JSON.stringify(record), exported);
+});
+
 test('a migrating monster\'s believedHeroPosition is [0, 0] and its track empty (FIELDS 6.1)', async () => {
     // FIELDS 6.1: while a monster is migrating, C reuses mux, muy and
     // mtrack[] for migration data (dog.c migrate_to_level()), so the record
