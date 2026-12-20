@@ -2020,7 +2020,8 @@ async function redraw(state, p, glyphs) {
     const hl = p?.extensions?.[X.STATUS_HIGHLIGHTS];
     if (hl) {
         const gb = state.gb;
-        for (const name of X.STATUS_BANKS) gb[name] = hl[name];
+        // Copies, so that play does not change the caller's record.
+        for (const name of X.STATUS_BANKS) gb[name] = structuredClone(hl[name]);
         gb.status_hilite_chg = gb.status_hilite_chg_banks[0];
         gb.status_hilite_rule = hl.rules.map((bank) => bank.map((k, fld) => (k === null ? null
             : state.iflags.status_hilites.filter((r) => r.field === STATUS_FIELDS.find((f) => f.fld === fld).key)[k])));
