@@ -225,7 +225,7 @@ import {
     extcmdlist,
 } from './extcmdlist_data.js';
 export { extcmds_match } from './cmd_autocomplete.js';
-import { initialExtcmdFlags, parseautocomplete } from './cmd_autocomplete.js';
+import { autocompletes, initialExtcmdFlags, parseautocomplete } from './cmd_autocomplete.js';
 import {
     tty_get_ext_cmd,
 } from './getline.js';
@@ -1449,7 +1449,7 @@ function doc_extcmd_flagstr(entry, flags, state = game) {
         ];
     }
     const mprefix = Boolean(flags & CMD_M_PREFIX);
-    const autocomplete = Boolean(flags & AUTOCOMPLETE);
+    const autocomplete = autocompletes(entry, flags);
     return mprefix || autocomplete
         ? `[${mprefix ? 'm' : ''}${autocomplete ? 'A' : ''}]`
         : '';
@@ -1484,7 +1484,7 @@ export function extendedCommandListLines(state = game, {
             const entry = extcmdlist[index];
             const flags = state.extcmdFlags?.[index] ?? entry.flags;
             if (flags & (CMD_NOT_AVAILABLE | INTERNALCMD)) continue;
-            if (menumode === 1 && !(flags & AUTOCOMPLETE)) continue;
+            if (menumode === 1 && !autocompletes(entry, flags)) continue;
             const wizardCommand = Boolean(flags & WIZMODECMD);
             if (wizardCommand && !state.wizard) continue;
             if (!onelist && pass !== Number(wizardCommand)) continue;
@@ -2406,7 +2406,7 @@ export async function extcmd_via_menu(state = game) {
     for (;;) {
         const choices = extcmdlist.filter((entry, index) => {
             if (entry.flags & (CMD_NOT_AVAILABLE | INTERNALCMD)) return false;
-            if (!(flags[index] & AUTOCOMPLETE)) return false;
+            if (!autocompletes(entry, flags[index])) return false;
             if (!state.wizard && (entry.flags & WIZMODECMD)) return false;
             if (matchLevel && !entry.ef_txt.startsWith(cbuf.slice(0, matchLevel))) return false;
             biggest = Math.max(biggest, entry.ef_desc.length);
