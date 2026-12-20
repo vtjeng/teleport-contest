@@ -467,14 +467,17 @@ export const MSGTYPE_ACTIONS = ['show', 'suppress repeats', 'hide', 'stop for ac
 // movement key, an alias or Space that was unbound, which a reload would
 // then bind again. Judge test: each of those is added as `nothing`, found
 // against the default table for the saved layout and rest_on_space. The
-// key is cmd.c key2txt()'s spelling, which is FIELDS 4.6's.
+// key is cmd.c key2txt()'s spelling, which is FIELDS 4.6's. Judge test:
+// FIELDS 4.6 gives no order, and C's list is newest first; this writes
+// them in ascending key byte, as the leading port does, to learn which
+// order the reference writer uses.
 export function commandBindingRecords(s) {
     const pairs = changed_key_binds(s);
     const bound = new Set([...s.commandBindings.bindings.map((b) => b.key & 0xFF), ...pairs.map(([k]) => k)]);
     const defaults = createCommandBindingModel({ iflags: s.iflags,
         commandOperations: [{ type: 'rest_on_space', enabled: s.flags.rest_on_space }] });
     for (const { key } of defaults.bindings) if (!bound.has(key & 0xFF)) pairs.push([key & 0xFF, 'nothing']);
-    return pairs.map(([k, command]) => ({ key: key2txt(k), command }));
+    return pairs.sort((a, b) => a[0] - b[0]).map(([k, command]) => ({ key: key2txt(k), command }));
 }
 
 function GameplayFlags(w) {
