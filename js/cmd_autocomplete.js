@@ -24,6 +24,16 @@ export function initialExtcmdFlags() {
     return extcmdlist.map((entry) => entry.flags);
 }
 
+// Whether an extcmdlist[] entry with these flags autocompletes. UNDO.md:
+// #undo and #redo "are never autocompleted", so OPTIONS=extmenu omits them
+// too, whatever AUTOCOMPLETE or the options menu sets; their flags still
+// hold that setting, which #saveoptions and Livesnap's
+// commandAutocompletions report.
+const NEVER_AUTOCOMPLETED = new Set(['undo', 'redo']);
+export function autocompletes(entry, entryFlags) {
+    return (entryFlags & AUTOCOMPLETE) !== 0 && !NEVER_AUTOCOMPLETED.has(entry.ef_txt);
+}
+
 function commandFlags(state) {
     state.extcmdFlags ??= initialExtcmdFlags();
     return state.extcmdFlags;
@@ -44,7 +54,7 @@ export function extcmds_match(findstr, ecmflags, state = game) {
         const entryFlags = flags[i];
         if (entryFlags & (CMD_NOT_AVAILABLE | INTERNALCMD)) continue;
         if (!state.wizard && (entryFlags & WIZMODECMD)) continue;
-        if (!ignoreac && !(entryFlags & AUTOCOMPLETE)) continue;
+        if (!ignoreac && !autocompletes(entry, entryFlags)) continue;
         if (no1charcmd && entry.ef_txt.length === 1) continue;
         if (needle === null) {
             matchlist.push(i);
