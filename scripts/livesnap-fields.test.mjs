@@ -261,12 +261,16 @@ test('a punished hero\'s displayOrder is C\'s u.bc_order (FIELDS 5.1)', async ()
     assert.deepEqual(diffRecords(canonicalRecord(await reexport(stale, config)), canonicalRecord(stale)), []);
 });
 
-test('travelTarget is null once travel ends (FIELDS 5.1)', async () => {
-    // FIELDS 5.1: (u.tx, u.ty) while context.travel is set, null otherwise,
-    // though C keeps u.tx and u.ty after travel ends. !tips keeps getpos()'s
-    // tip window away; `_`, three `h` and `.` travel three squares west of
-    // the start (any reachable square would do), and `l` steps back east,
-    // so C's u.tx and u.ty still name the target and context.travel is clear.
+test('travelTarget keeps C\'s u.tx and u.ty after travel ends (FIELDS 5.1)', async () => {
+    // The kit's example saves copy C's raw values where FIELDS.md words a
+    // normalisation (savedHumanGender is u.mfemale's 0 for a female hero
+    // never polymorphed; roomNumberIndex is C's stale roomnoidx), and leave
+    // travelTarget null for a hero who never travelled, whose u.tx and u.ty
+    // are 0. So travelTarget is (u.tx, u.ty), kept after travel ends, and
+    // null only while both are 0. !tips keeps getpos()'s tip window away;
+    // `_`, three `h` and `.` travel three squares west of the start (any
+    // reachable square would do), and `l` steps back east, so the target
+    // differs from the hero's position and context.travel is clear.
     const config = rc('OPTIONS=!tips\n');
     const { session, observation } = await createSession(config, { storage: memoryStorage() });
     let o = observation;
@@ -279,7 +283,7 @@ test('travelTarget is null once travel ends (FIELDS 5.1)', async () => {
     const record = await session.exportLivesnap();
     await session.close();
     const { position, travelTarget } = record.game.parts.global.hero;
-    assert.equal(travelTarget, null);
+    assert.deepEqual(travelTarget, [start[0] - 3, start[1]]);
     assert.deepEqual(position, [start[0] - 2, start[1]]);
     assert.deepEqual(validateRecord(record), []);
     assert.deepEqual(diffRecords(canonicalRecord(await reexport(record, config)), canonicalRecord(record)), []);
@@ -308,6 +312,47 @@ test('gender is C\'s flags.female, the polymorphed form\'s, while polymorphed (F
     assert.equal(g.hero.polymorph.savedHumanGender, 'male');
     assert.deepEqual(validateRecord(record), []);
     assert.deepEqual(diffRecords(canonicalRecord(await reexport(record, config)), canonicalRecord(record)), []);
+});
+
+test('savedMealHungerCategory is written only while a meal defers its message, and a reload resumes it (FIELDS 12.1)', async () => {
+    // eat.c newuhs() keeps the pre-meal u.uhs in its static save_hs while
+    // saved_hs is set, then restores it when the meal ends (eat.c:3409) and
+    // gives back the weak hero's strength (eat.c:3462). FIELDS 12.1 writes
+    // the category only while one is pending, so the import must set
+    // saved_hs again: without it the field reloads as null when save_hs is
+    // SATIATED (0), and the resumed meal keeps the strength penalty.
+    const config = rc('OPTIONS=!tips\n');
+    const { session, observation } = await createSession(config, { storage: memoryStorage() });
+    let o = observation;
+    while (o.phase !== 'command') o = await session.step('\x1b');
+    game.saved_hs = true;
+    game.save_hs = 0; // SATIATED, the category written as null when none is pending
+    const record = await session.exportLivesnap();
+    await session.close();
+    assert.equal(record.game.parts.global.commandContext.savedMealHungerCategory, 'satiated');
+    assert.deepEqual(diffRecords(canonicalRecord(await reexport(record, config)), canonicalRecord(record)), []);
+
+    // recordings/synthetic/livesnap-rare-state-hungry-meal-139 is mid-meal
+    // with "weak" pending at its 173rd key, and -049 with "fainting" at its
+    // 194th; each meal ends within the next four keys, and C's status line
+    // then shows the strength restored.
+    for (const [name, at, strength] of [['139', 173, 'St:14'], ['049', 194, 'St:18/01']]) {
+        const segment = JSON.parse(readFileSync(new URL(
+            `../recordings/synthetic/livesnap-rare-state-hungry-meal-${name}.session.json`, import.meta.url), 'utf8')).segments[0];
+        const keys = recordedInputCodes(segment.moves);
+        const meal = launchConfig(segment);
+        const played = await createSession(meal, { storage: memoryStorage() });
+        for (const key of keys.slice(0, at)) await played.session.step(key);
+        const mid = await played.session.exportLivesnap();
+        await played.session.close();
+        assert.notEqual(mid.game.parts.global.commandContext.savedMealHungerCategory, null);
+        assert.ok(segment.steps[at + 4].screen.includes(`${strength} `));
+        const { session: resumed } = await importLivesnap(structuredClone(mid), meal, { storage: memoryStorage() });
+        let shown;
+        for (const key of keys.slice(at, at + 4)) shown = await resumed.step(key);
+        await resumed.close();
+        assert.equal(shown.screen.cells[22].map((c) => c.ch).join('').match(/St:\S+/)[0], strength);
+    }
 });
 
 test('a migrating monster\'s believedHeroPosition is [0, 0] and its track empty (FIELDS 6.1)', async () => {
