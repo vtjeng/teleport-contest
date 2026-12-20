@@ -355,6 +355,35 @@ test('savedMealHungerCategory is written only while a meal defers its message, a
     }
 });
 
+test('a key bound in play keeps its binding on reload, movement keys and Space included (FIELDS 4.6)', async () => {
+    // recipes/cmd.c/bind-command-first-param-live binds toggle(showexp) in
+    // #optionsfull's key-binding dialog, here to h (a movement key) and to
+    // Space, the two kinds cmd.c reset_commands() rebinds. Its menu row
+    // letter is k for this rc file; the recipe's h now picks another row.
+    // The bound key's next press must do what it did before the export.
+    const segment = JSON.parse(readFileSync(new URL(
+        '../recipes/cmd.c/bind-command-first-param-live.session.json', import.meta.url), 'utf8')).segments[0];
+    const config = launchConfig(segment);
+    for (const key of ['h', ' ']) {
+        const moves = segment.moves.replace('      h', '      k').slice(0, -1).replace('%', key);
+        const { session } = await createSession(config, { storage: memoryStorage() });
+        let o;
+        for (const k of moves) o = await session.step(k);
+        assert.equal(o.phase, 'command');
+        const record = await session.exportLivesnap();
+        const before = await session.step(key);
+        await session.close();
+        assert.deepEqual(record.game.parts.global.gameplayFlags.commandBindings,
+            [{ key: key === ' ' ? '<space>' : key, command: 'toggle(showexp)' }]);
+        const { session: loaded } = await importLivesnap(structuredClone(record), config, { storage: memoryStorage() });
+        const again = await loaded.exportLivesnap();
+        const after = await loaded.step(key);
+        await loaded.close();
+        assert.deepEqual(diffRecords(canonicalRecord(again), canonicalRecord(record)), []);
+        assert.deepEqual(after.screen, before.screen);
+    }
+});
+
 test('a migrating monster\'s believedHeroPosition is [0, 0] and its track empty (FIELDS 6.1)', async () => {
     // FIELDS 6.1: while a monster is migrating, C reuses mux, muy and
     // mtrack[] for migration data (dog.c migrate_to_level()), so the record

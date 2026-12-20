@@ -706,13 +706,19 @@ function restoreRules(state, saved, rcRestOnSpace) {
     // layout and rest_on_space, then installs the overrides. The live table
     // (js/command_bindings.js) is built from the rc file's commandOperations,
     // so when the record has another layout (number_pad changed in play) or
-    // lists other overrides than that table has, those operations become the
-    // record's: rest_on_space, each binding oldest first
-    // (get_changed_key_binds() lists newest first), then the layout. A layout
-    // other than the rc file's was set in play, after the rc file's BINDs,
-    // and the reset_commands() it runs then picks gc.Cmd.extcmd_char from
-    // the bound table (recordings/cmd.c/extcmd-prompt-char-live-number-pad).
-    // The rc file's special-key rows stay, since FIELDS records only commands.
+    // lists other overrides than that table has, the record's operations
+    // follow the rc file's: the layout, only if it differs, then
+    // rest_on_space, then each binding oldest first (get_changed_key_binds()
+    // lists newest first). The layout comes before the bindings because
+    // cmd.c reset_commands() rebinds the movement keys and Space, which
+    // would undo a binding of h or Space made in play. A layout other than
+    // the rc file's was set in play, after the rc file's BINDs, and the
+    // reset_commands() it runs then picks gc.Cmd.extcmd_char from the
+    // bound table (recordings/cmd.c/extcmd-prompt-char-live-number-pad);
+    // with the rc file's layout, gc.Cmd.extcmd_char stays as the rc file's
+    // last reset left it. An rc file's BIND that play set back to its
+    // default command is not in the record, so it stays bound
+    // (docs/testing.md, "Deliberate gaps").
     // A rest_on_space other than the rc file's was toggled in play, where
     // options.c's opt_rest_on_space arm runs cmd.c update_rest_on_space()
     // and rebinds Space, so the table is rebuilt with the record's. A C
@@ -737,9 +743,9 @@ function restoreRules(state, saved, rcRestOnSpace) {
             throw new TypeError(`bad binding ${b.key}:${b.command}`);
         return { type: 'bind', key, command: lcase(b.command) };
     });
-    state.commandOperations = [...(state.commandOperations ?? []).filter((o) => o.type === 'special_key'),
-        { type: 'rest_on_space', enabled: state.flags.rest_on_space }, ...binds,
-        { type: 'number_pad', enabled: state.iflags.num_pad, mode: state.iflags.num_pad_mode }];
+    const layout = sameLayout ? [] : [{ type: 'number_pad', enabled: state.iflags.num_pad, mode: state.iflags.num_pad_mode }];
+    state.commandOperations = [...(state.commandOperations ?? []), ...layout,
+        { type: 'rest_on_space', enabled: state.flags.rest_on_space }, ...binds];
     state.commandBindings = undefined; // rebuilt on first use, as cmd.js commandBindings() does
 }
 
