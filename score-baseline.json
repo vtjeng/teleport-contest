@@ -2077,6 +2077,22 @@
       "screens": 36,
       "rng": 2681
     },
+    "cmd.c/bind-toggle-argument-live-empty.session.json": {
+      "screens": 62,
+      "rng": 2092
+    },
+    "cmd.c/bind-toggle-argument-live-mixed-case.session.json": {
+      "screens": 65,
+      "rng": 2092
+    },
+    "cmd.c/bind-toggle-argument-rc-empty.session.json": {
+      "screens": 28,
+      "rng": 2098
+    },
+    "cmd.c/bind-toggle-argument-rc-mixed-case.session.json": {
+      "screens": 28,
+      "rng": 2115
+    },
     "cmd.c/bind-toggle-empty-param-reports-and-lists-null.session.json": {
       "screens": 41,
       "rng": 2287
