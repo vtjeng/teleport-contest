@@ -2457,6 +2457,30 @@
       "screens": 30,
       "rng": 2714
     },
+    "cmd.c/rest-on-space-live-rebind-inventory-describe.session.json": {
+      "screens": 42,
+      "rng": 2459
+    },
+    "cmd.c/rest-on-space-live-rebind-inventory-press.session.json": {
+      "screens": 40,
+      "rng": 2459
+    },
+    "cmd.c/rest-on-space-live-rebind-inventory-restoff.session.json": {
+      "screens": 58,
+      "rng": 2459
+    },
+    "cmd.c/rest-on-space-live-rebind-pray-describe.session.json": {
+      "screens": 37,
+      "rng": 2459
+    },
+    "cmd.c/rest-on-space-live-rebind-pray-press.session.json": {
+      "screens": 35,
+      "rng": 2459
+    },
+    "cmd.c/rest-on-space-live-rebind-pray-restoff.session.json": {
+      "screens": 53,
+      "rng": 2459
+    },
     "cmd.c/rest-on-space-own-description.session.json": {
       "screens": 12,
       "rng": 2897
