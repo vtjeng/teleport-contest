@@ -44,12 +44,14 @@ const JS_DIR = join(ROOT, 'js');
 // import reads a game's rules back (js/livesnap_import.js, 29 November 2026),
 // 19 since our status-highlights extension names each field's selected rule
 // by its place among the field's rules (js/livesnap.js statusHighlights(),
-// js/livesnap_import.js, 5 December 2026).
+// js/livesnap_import.js, 5 December 2026), 28 since the import keeps a
+// title rule's case and reads coalesced condition rules one condition at a
+// time (js/livesnap_import.js restoreDisplayOptions(), 22 December 2026).
 const PORT_ONLY_MEMBERS = {
     mapped_menu_cmds: 7,
     mapped_menu_op: 6,
     status_conditions: 20,
-    status_hilites: 19,
+    status_hilites: 28,
 };
 
 function iflagsUses() {
