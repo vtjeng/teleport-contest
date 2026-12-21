@@ -289,7 +289,7 @@ import {
     S_ZOMBIE,
 } from './monsters.js';
 import {
-    dobjsfree, free_omid, free_omonst, is_pick, isCandle, obj_meld, obj_nexto_xy, objectType, place_object,
+    free_omid, free_omonst, is_pick, isCandle, obj_meld, obj_nexto_xy, objectType, place_object,
     pudding_merge_message, set_bknown, set_corpsenm, splitobj, weight,
 } from './mkobj.js';
 import { oinit } from './o_init.js';
@@ -3205,7 +3205,6 @@ export function save_currentstate(state = game) {
     state.program_state.in_checkpoint++;
     try {
         if (state.iflags?.purge_monsters) dmonsfree(state);
-        dobjsfree(state); // savelev_core(), save.c:527-529
         level_info(ledger_no(state.u.uz, state), state).flags |= VISITED;
         // save.c savemonchn() 891-894: writing fmon (savelev() 542) and
         // gm.migrating_mons (savegamestate() 307) makes every priest
