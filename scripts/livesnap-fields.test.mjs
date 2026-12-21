@@ -928,3 +928,27 @@ test('an import draws the record\'s symbol overrides under an rc file without th
     await session.close();
     assert.deepEqual(again.game.parts.presentation.displayOptions, record.game.parts.presentation.displayOptions);
 });
+
+test('condition highlights coalesced past the rc parser limits reload whole (FIELDS 14)', async () => {
+    // Two short rc rules, all/green and then deaf/red, leave 29 conditions
+    // green, and FIELDS 14 writes them as one rule naming all 29. Read back
+    // through parse_status_hl1() as one string, that rule passes both
+    // splitsubfields()'s 16-subfield limit and the QBUFSZ byte limit
+    // (botl.c 2605, 2690), so the hero's Blind lost its green after ^R.
+    const config = { ...rc('OPTIONS=color,blind,statushilites:4\n'
+        + 'OPTIONS=hilite_status:condition/all/green\nOPTIONS=hilite_status:condition/deaf/red\n'),
+    configfile_path: '/tmp/nhrc/checks/condition-highlights/.nethackrc' };
+    const { session, observation } = await createSession(config, { storage: memoryStorage() });
+    let o = observation;
+    while (o.phase !== 'command') o = await session.step(' ');
+    const record = structuredClone(await session.exportLivesnap());
+    const rules = record.game.parts.presentation.displayOptions.statusHighlightRules;
+    assert.ok(rules.some((rule) => rule.startsWith('condition/') && rule.split('+').length === 29));
+    const continued = await session.step('\x12');
+    await session.close();
+    const { session: reloaded } = await importLivesnap(structuredClone(record), config, { storage: memoryStorage() });
+    const after = await reloaded.step('\x12');
+    await reloaded.close();
+    assert.deepEqual(after.screen.cells[23], continued.screen.cells[23]);
+    assert.deepEqual(diffRecords(canonicalRecord(await reexport(record, config)), canonicalRecord(record)), []);
+});

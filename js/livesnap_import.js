@@ -1857,9 +1857,19 @@ function restoreDisplayOptions(state, p) {
     // as written. A rule's behaviours are its fields 1, 3, 5 and so on.
     i.status_hilites = [];
     for (const rule of d.statusHighlightRules) {
-        const first = i.status_hilites.length;
-        parse_status_hl1({ iflags: i, liveConfigErrors: [] }, rule);
         const fields = rule.split('/');
+        const result = { iflags: i, liveConfigErrors: [] };
+        // FIELDS 14 coalesces conditions of the same style. The resulting
+        // list can exceed both botl.c splitsubfields()'s separator limit and
+        // parse_status_hl1()'s byte limit, even for two short input rules.
+        // Each name sets the same bits independently in gc.cond_hilites.
+        if (fields[0] === 'condition' && fields.length === 3) {
+            for (const name of fields[1].split(/[+&]/u))
+                parse_status_hl1(result, `condition/${name}/${fields[2]}`);
+            continue;
+        }
+        const first = i.status_hilites.length;
+        parse_status_hl1(result, rule);
         for (let j = first; j < i.status_hilites.length; ++j) {
             const hilite = i.status_hilites[j];
             const written = fields[1 + 2 * (j - first)];
