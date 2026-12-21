@@ -686,3 +686,35 @@ test('an object freed in the monster phase is written as deleted until dobjsfree
     assert.deepEqual(validateRecord(record), []);
     assert.deepEqual(diffRecords(canonicalRecord(await reexport(record, config)), canonicalRecord(record)), []);
 });
+
+// The import reinstalls the glyph customizations for the record's
+// customsymbols and customcolors (options.c reset_needed_visuals()), not the
+// rc file's. Each game changes one option in play with #optionsfull and
+// redraws with ^R; an import of its record must redraw the same screen.
+// Enhanced2 has Unicode symbols, so turning customsymbols off (and an rc
+// file's !customsymbols turned on) changes about 90 map cells; a glyph
+// colour, under !customcolors turned on, changes 19.
+test('an import installs the glyph customizations for the record\'s customsymbols and customcolors (FIELDS 14)', async () => {
+    const base = 'OPTIONS=role:Valkyrie,race:human,gender:female,align:lawful,playmode:debug,'
+        + '!legacy,!tutorial,!splash_screen';
+    const screenText = (o) => o.screen.cells.map((row) => row.map((c) => `${c.ch}${c.color}${c.attr}`).join('')).join('\n');
+    for (const [options, letters] of [['Enhanced2', 'o'], ['Enhanced2,!customsymbols', 'o'],
+        ['plain,!customcolors\nOPTIONS=glyph:G_hwall_main/red', 'np']]) {
+        const config = { seed: 4242, datetime: '20270502020700', tzOffset: -60,
+            nethackrc: `${base},symset:${options}\n`,
+            configfile_path: '/tmp/nhrc/recipes/options.c/color/.nethackrc' };
+        const { session } = await createSession(config, { storage: memoryStorage() });
+        let o;
+        for (const k of `#optionsfull\n>${letters}\n`) o = await session.step(k);
+        // The toggle message stops for --More-- when it does not fit.
+        if (o.phase === 'prompt') o = await session.step('\n');
+        assert.equal(o.phase, 'command', options);
+        const record = await session.exportLivesnap();
+        const redrawn = await session.step('\x12');
+        await session.close();
+        const imported = await importLivesnap(structuredClone(record), config, { storage: memoryStorage() });
+        const again = await imported.session.step('\x12');
+        await imported.session.close();
+        assert.equal(screenText(again), screenText(redrawn), options);
+    }
+});

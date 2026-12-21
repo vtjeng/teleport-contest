@@ -142,7 +142,8 @@ import { phase_of_the_moon, friday_13th, getnow } from './calendar.js';
 import { set_savefile_name } from './files.js';
 import { rcfile_only_this_option } from './cfgfiles.js';
 import { LUA_VERSION } from './version.js';
-import { maybe_shuffle_customizations } from './glyphs.js';
+import { maybe_shuffle_customizations, reset_customcolors } from './glyphs.js';
+import { reset_customsymbols } from './utf8map.js';
 import { assign_graphics, load_symset } from './symbols.js';
 import { add_menu_coloring_parsed, match_str2attr, match_str2clr } from './coloratt.js';
 import { parse_status_hl1 } from './options.js';
@@ -1868,6 +1869,14 @@ function restoreDisplayOptions(state, p) {
         changed = true;
     }
     if (changed) reglyph_darkroom(state);
+    // The record's customcolors and customsymbols replace the rc file's,
+    // which installed the glyph customizations. options.c
+    // reset_needed_visuals() reinstalls them for the new values when
+    // #options ends (glyphs.c reset_customcolors(), utf8map.c
+    // reset_customsymbols()); deriveState() then shuffles them for the
+    // record's object descriptions, as a restore does.
+    reset_customcolors(state);
+    reset_customsymbols(state);
 }
 
 // Presentation (FIELDS 14): docrt(), then the glyphs the record says the
