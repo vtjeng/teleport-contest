@@ -3141,6 +3141,10 @@
       "screens": 72,
       "rng": 18164
     },
+    "display.c/docrt-notice-over-dismissed-menu.session.json": {
+      "screens": 75,
+      "rng": 3453
+    },
     "display.c/docrt-respots-monsters-after-window.session.json": {
       "screens": 70,
       "rng": 2686
