@@ -10373,6 +10373,10 @@
       "screens": 53,
       "rng": 2571
     },
+    "options.c/customsymbols-kept-until-options-end.session.json": {
+      "screens": 19,
+      "rng": 2467
+    },
     "options.c/decgraphics-after-symset-fails.session.json": {
       "screens": 7,
       "rng": 2341
