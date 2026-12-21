@@ -3054,3 +3054,4 @@ label `purpose=teleport-replay`, and keep their data in
 | 2026-12-18 20:09 PST | lk19g | c3d-highcpu-60 | us-central1-a | 0.555 | 0.314 | exit 0 | not sampled | livesnap-bb three-way Livesnap comparison (ours at c4b0a93a, 0 dirty files; J lockwo-p2-3c21c5f2, S lockwo-p2-2e297ea3) on 1180 games, 24 shards |
 | 2026-12-20 18:50 PST | base-tty-menu-1221 | c3d-highcpu-16 | us-central1-a | 0.064 | 0.010 | exit 0 | not sampled | run-commit at 50bbab32: `bash tty-check/record.sh`; setup 100 s, command 6 s |
 | 2026-12-20 19:02 PST | base-terrain-1221 | c3d-highcpu-16 | us-central1-a | 0.063 | 0.010 | exit 0 | load 3.7 of 16 mean, peak 1.4 GB | run-commit at 50bbab32: `bash terrain/record.sh`; setup 97 s, command 11 s |
+| 2026-12-20 22:52 PST | base-color-reset-1221 | c3d-highcpu-8 | us-central1-a | 0.063 | 0.005 | exit 0 | not sampled | run-commit at 4e24128f: `bash colors/record.sh`; setup 87 s, command 7 s |
