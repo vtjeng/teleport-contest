@@ -1721,6 +1721,9 @@ export function do_screen_description(cc, looked, sym, state = game) {
             && !ok_to_quest(state)) {
             detail = 'blocked staircase down';
         }
+        // lookat() rewrites the static look_buf; a caller still holding it
+        // as its firstmatch reads the new text (getpos.js auto_describe()).
+        if (state.lookBufHolder) state.lookBufHolder.firstmatch = detail;
         // C keeps the previously selected first match when lookat() has no
         // detail, then appends only when that retained value is nonempty.
         if (detail !== '') firstmatch = detail;
@@ -1755,6 +1758,9 @@ export function do_screen_description(cc, looked, sym, state = game) {
         && state.level?.mapDescriptions?.[`${cc.x},${cc.y}`]?.text;
     if (described) firstmatch = described;
     const result = { found, out, firstmatch };
+    // pager.c:1608-1609 points *firstmatch at look_buf itself.
+    if (info?.buf && !described)
+        Object.defineProperty(result, 'usesLookBuffer', { value: true });
     if (info?.pm) result.supplement = info.pm;
     return result;
 }

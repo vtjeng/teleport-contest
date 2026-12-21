@@ -6157,6 +6157,10 @@
       "screens": 93,
       "rng": 2179
     },
+    "getpos.c/autodescribe-look-buf-rewritten-by-travel-check.session.json": {
+      "screens": 11,
+      "rng": 1957
+    },
     "getpos.c/autodescribe-replaces-empty-menu-refusal.session.json": {
       "screens": 9,
       "rng": 5999

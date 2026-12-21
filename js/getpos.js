@@ -549,17 +549,32 @@ export function truncate_to_map(cx, cy, dx, dy) {
 // custompline(SUPPRESS_HISTORY | OVERRIDE_MSGTYPE | NO_CURS_ON_U) replaces
 // the top line through tty_putstr()'s show_topl() arm, rather than sharing
 // it with an earlier message or stopping for --More-- after one.
+//
+// C evaluates both validity checks as custompline() arguments, after
+// do_screen_description(), and custompline() reads firstmatch only then. When
+// firstmatch is pager.c's static look_buf, a glyph-update notice inside
+// is_valid_travelpt() (findtravelpath()'s trav_debug tmp_at() redraw) runs
+// do_screen_description() again and rewrites it. state.lookBufHolder receives
+// those rewrites while the checks run. The order of the two checks is
+// unspecified in C; it cannot show, because getpos_getvalid is null in the
+// travel command's getpos and every getvalid callback is free of effects.
 export async function auto_describe(cx, cy, state = game) {
-    const noTravelPath = state.iflags?.getloc_travelmode
-        && !await is_valid_travelpt(cx, cy, state);
     const description = do_screen_description(
         { x: cx, y: cy }, true, 0, state,
     );
     if (description.found) {
-        const invalidTarget = state.iflags?.autodescribe
-            && state.getpos_getvalid
-            && !await state.getpos_getvalid(cx, cy, state);
         const coordinate = coord_desc(cx, cy, state);
+        if (description.usesLookBuffer) state.lookBufHolder = description;
+        let invalidTarget, noTravelPath;
+        try {
+            invalidTarget = state.iflags?.autodescribe
+                && state.getpos_getvalid
+                && !await state.getpos_getvalid(cx, cy, state);
+            noTravelPath = state.iflags?.getloc_travelmode
+                && !await is_valid_travelpt(cx, cy, state);
+        } finally {
+            delete state.lookBufHolder;
+        }
         await ttyCustomPline(
             description.firstmatch
             + (coordinate ? ` ${coordinate}` : '')
