@@ -87,6 +87,7 @@ import {
     ROOM_INDEX, depth, lastseentyp_grid, ledger_no, ledger_to_dlev, ledger_to_dnum,
 } from './dungeon.js';
 import { dungeon_at } from './dungeon_table.js';
+import { isok } from './cmd_isok.js';
 import { menuOverlay } from './tty_menu.js';
 import { updateToplLines } from './topl.js';
 import { status_hilite_linestr_done, status_hilite_linestr_gather } from './display.js';
@@ -2715,13 +2716,29 @@ export const TTY_SCREEN = 'io.github.vtjeng.teleport.tty-screen.v1';
 function ttyScreen(display, w) {
     const state = w.state;
     const raw = display.nomuxRaw;
+    const click = state.clicklook_cc;
+    const cw = messageWindow(state);
     const stale = display.toplin === TOPLINE_EMPTY && state._pending_message
         && display.grid[0].map((c) => c.ch).join('').trimEnd() === state._pending_message.trimEnd() && state._pending_message;
     const wt = state.wintty;
     return { ...raw?.active ? { rawCursor: [raw.row, raw.col] } : {}, ...stale ? { staleTopLine: stale } : {},
         ...wt?.clipping ? { clip: [wt.clipx, wt.clipy, wt.clipxmax, wt.clipymax] } : {},
         ...state.iflags.getloc_travelmode ? { getlocTravelMode: true } : {},
+        // getline.c xwaitforspace() ttyDisplay->dismiss_more: ESC at a
+        // --More-- sets it to 1 (^A), which later --More-- prompts also take
+        // until a ^P path of topl.c or tty_message_menu() clears it.
+        ...display.dismiss_more ? { moreDismissKey: display.dismiss_more } : {},
+        // cmd.c gc.clicklook_cc: the square "look at" chose from a
+        // #herecmdmenu or #therecmdmenu menu, which dotherecmdmenu() uses.
+        ...click && isok(click.x, click.y) ? { clicklook: xy(click) } : {},
+        // topl.c cw->maxrow, the message ring's next write slot, once the
+        // ring has wrapped: tty_doprev_message() compares maxcol with
+        // maxrow - 1, which never holds at slot 0 (restoreHistoryState()).
+        ...cw?.data[cw.maxrow] ? { nextMessageSlot: cw.maxrow } : {},
         uncopiedCemeteries: w.uncopiedCemeteries,
+        // cmd.c gc.Cmd.extcmd_char, the key the extended-command prompt
+        // shows, which only reset_commands() writes (restoreRules()).
+        extcmdChar: state.commandBindings.extcmdChar,
         glyphCustomizations: state.gg.glyph_customizations?.flatMap((entry, glyph) => (entry?.displayCh || entry?.nhcolor
             ? [[glyph, { ...entry }]] : [])) ?? [],
         rows: display.grid.map((row) => {
