@@ -1072,3 +1072,34 @@ test('a reload of our own record keeps getpos in travel mode', async () => {
         { keys: 60, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
     assert.deepEqual(result, { checked: 1, failed: 0 });
 });
+
+// getline.c xwaitforspace() sets ttyDisplay->dismiss_more to 1 (^A) when ESC
+// answers a --More--, and later --More-- prompts also take ^A until a ^P
+// path of topl.c clears it. FIELDS has no field for it; our own record keeps
+// it (js/livesnap.js ttyScreen() `moreDismissKey`). Each game has answered
+// a --More-- with ESC before boundary 3, the legacy text in the first and
+// the inventory menu's in the second. In the first, ^A then dismisses the
+// engraving's --More--; in the second, a ^A typed after the count 2 in the
+// drop menu resets the count, so `d` is selected whole.
+test('a reload of our own record keeps ESC\'s arming of ^A at --More--', async () => {
+    const { checkSession } = await import('./livesnap-roundtrip.mjs');
+    for (const name of ['wintty.c/legacy-escape-arms-ctrl-a', 'wintty.c/menu-escape-arms-ctrl-a-count-reset']) {
+        const result = await checkSession(new URL(`../recordings/${name}.session.json`, import.meta.url).pathname, '3',
+            { keys: 60, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
+        assert.deepEqual(result, { checked: 1, failed: 0 }, name);
+    }
+});
+
+// cmd.c sets gc.clicklook_cc when "look at" is chosen from a #herecmdmenu
+// or #therecmdmenu menu, and dotherecmdmenu() then uses that square instead
+// of asking for a direction, and clears it. FIELDS has no field for it; our
+// own record keeps it (js/livesnap.js ttyScreen() `clicklook`). This
+// synthetic game has looked at a square before boundary 933, and its
+// #therecmdmenu 58 keys later opens that square's menu.
+test('a reload of our own record keeps the square #therecmdmenu looked at', async () => {
+    const { checkSession } = await import('./livesnap-roundtrip.mjs');
+    const result = await checkSession(
+        new URL('../recordings/synthetic/interface-probes-p3-00013.session.json', import.meta.url).pathname, '933',
+        { keys: 60, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
+    assert.deepEqual(result, { checked: 1, failed: 0 });
+});

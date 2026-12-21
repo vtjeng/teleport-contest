@@ -97,14 +97,16 @@
 // Known gaps, each listed with its evidence in docs/testing.md, "Deliberate
 // gaps". C state that FIELDS.md has no field for starts as a C restore in a
 // new process starts it: the shops already reported untended (shk.c
-// empty_shops[]), gc.clicklook_cc, the debug-mode
-// options debug_mongen and debug_hunger (which our own records carry in an
-// extension), the vision table #wizloadlua leaves
-// (deriveState()) and the monster-generation order makemon.c sorts once per
-// process. iflags.getloc_travelmode is read from our own records' screen
-// extension, and from another writer's message history, staying clear when
-// the history no longer shows it (travelModeFromHistory()). The message ring's next write slot is set to 1
-// (restoreHistoryState()). The status line, including which fields are still
+// empty_shops[]), the vision table #wizloadlua leaves (deriveState()), the
+// monster-generation order makemon.c sorts once per process, and, in
+// another writer's record, gc.clicklook_cc, ttyDisplay->dismiss_more and
+// the debug-mode options debug_mongen and debug_hunger, which our own
+// records carry in extensions. iflags.getloc_travelmode is read from our own
+// records' screen extension, and from another writer's message history,
+// staying clear when the history no longer shows it
+// (travelModeFromHistory()). The message ring's next write slot is read
+// from our own records' screen extension and set to 1 in another writer's
+// wrapped ring (restoreHistoryState()). The status line, including which fields are still
 // highlighted, and screen row 21, where map row 20 and a third status line
 // overlap, are drawn again from the game's state.
 
@@ -160,7 +162,7 @@ import { BOULDER, GEM_CLASS, GLOB_OF_BLACK_PUDDING, GLOB_OF_GRAY_OOZE, SPBOOK_CL
 import { PM_GRAY_OOZE } from './monsters.js';
 import { S_cloud, S_poisoncloud } from './symbols.js';
 import { regex_compile, regex_init } from './posixregex.js';
-import { commandKeyCode, createCommandBindingModel, resetCommandBindingModel } from './command_bindings.js';
+import { commandKeyCode, createCommandBindingModel, resetCommandBindingModel, updateRestOnSpaceModel } from './command_bindings.js';
 import { initialExtcmdFlags } from './cmd_autocomplete.js';
 import { AUTOCOMP_ADJ, AUTOCOMPLETE, extcmdlist } from './extcmdlist_data.js';
 import * as G from './glyph_offsets.js';
@@ -704,51 +706,52 @@ function restoreRules(state, saved, rcRestOnSpace) {
     }
     // FIELDS 4.6: a reader rebuilds the default command table with the saved
     // layout and rest_on_space, then installs the overrides. The live table
-    // (js/command_bindings.js) is built from the rc file's commandOperations,
-    // so when the record has another layout (number_pad changed in play) or
-    // lists other overrides than that table has, those operations become the
-    // record's: the rc file's special-key rows, which FIELDS does not record,
-    // then the layout, rest_on_space, and each binding oldest first
-    // (get_changed_key_binds() lists newest first). The layout comes before
-    // the bindings because cmd.c reset_commands() rebinds the movement keys
-    // and Space, which would undo a binding of h or Space made in play.
-    // reset_commands() is also the only writer of gc.Cmd.extcmd_char, which
-    // the record does not hold. The rc file's table, reset to the saved
-    // layout when play changed it, picks the one C has: a layout changed in
-    // play reset after the rc file's BINDs
-    // (recordings/cmd.c/extcmd-prompt-char-live-number-pad), and otherwise
-    // the rc file's last reset stands.
-    // A rest_on_space other than the rc file's was toggled in play, where
-    // options.c's opt_rest_on_space arm runs cmd.c update_rest_on_space()
-    // and rebinds Space, so the table is rebuilt with the record's. A C
-    // game restored from a save with the other value keeps the rc file's
-    // binding, which the same record cannot tell apart (docs/testing.md,
-    // "Deliberate gaps").
+    // (js/command_bindings.js) is built from the rc file's commandOperations.
+    // It is first changed as play changes C's: a layout other than the rc
+    // file's (number_pad changed in play) runs cmd.c reset_commands(), and a
+    // rest_on_space other than the rc file's, toggled in play, runs
+    // options.c's opt_rest_on_space arm, cmd.c update_rest_on_space(). When
+    // that table then lists the record's overrides it stays, keeping what
+    // the record cannot hold: bindings reset_commands() moved, which are no
+    // user bindings, and update_rest_on_space()'s function-static
+    // unrestonspace, the command Space gets back when rest_on_space goes off.
+    // Otherwise its operations become the record's: the rc file's
+    // special-key rows, which FIELDS does not record, then the layout,
+    // rest_on_space, and each binding oldest first (get_changed_key_binds()
+    // lists newest first). The layout comes before the bindings because
+    // reset_commands() rebinds the movement keys and Space, which would undo
+    // a binding of h or Space made in play. The new table keeps the rc
+    // file's table's unrestonspace and gc.Cmd.extcmd_char, which only
+    // reset_commands() writes and the record does not hold
+    // (recordings/cmd.c/extcmd-prompt-char-live-number-pad); our own
+    // record's screen extension holds the exporting game's (redraw()).
+    // A C game restored from a save with a rest_on_space other than the rc
+    // file's keeps the rc file's binding, which the same record cannot tell
+    // apart (docs/testing.md, "Deliberate gaps").
     // FIELDS 4.6 has no field for the debug-mode options debug_mongen and
     // debug_hunger; only our own records carry them (js/livesnap.js
     // wizardOptions()).
     const keyText = (b) => `${b.key}\0${b.command}`;
-    const model = state.commandBindings;
+    const rcTable = state.commandBindings ??= createCommandBindingModel(state);
     const { num_pad: pad, num_pad_mode: mode } = state.iflags;
-    const sameLayout = !model || (model.numPad === Boolean(pad) && model.swapYZ === (Boolean(mode & 1) && !pad)
-        && model.pcHack === (Boolean(mode & 1) && Boolean(pad)) && model.phone === (Boolean(mode & 2) && Boolean(pad)));
-    if (sameLayout && rcRestOnSpace === Boolean(state.flags.rest_on_space) && X.commandBindingRecords(state).map(keyText).join()
-        === saved.commandBindings.map(keyText).join()) return;
+    if (rcTable.numPad !== Boolean(pad) || rcTable.swapYZ !== (Boolean(mode & 1) && !pad)
+        || rcTable.pcHack !== (Boolean(mode & 1) && Boolean(pad)) || rcTable.phone !== (Boolean(mode & 2) && Boolean(pad)))
+        resetCommandBindingModel(rcTable, Boolean(pad), mode);
+    if (rcRestOnSpace !== Boolean(state.flags.rest_on_space)) updateRestOnSpaceModel(rcTable, state.flags.rest_on_space);
+    if (X.commandBindingRecords(state).map(keyText).join() === saved.commandBindings.map(keyText).join()) return;
     const named = { '<space>': 32, '<esc>': 27, '<enter>': 10, '<del>': 127 };
     const binds = [...saved.commandBindings].reverse().map((b) => {
         const key = named[b.key] ?? commandKeyCode(b.key);
         const name = lcase(b.command.replace(/\(.*$/su, ''));
         if (!key || (name !== 'nothing' && !extcmdlist.some((e) => lcase(e.ef_txt) === name)))
             throw new TypeError(`bad binding ${b.key}:${b.command}`);
-        return { type: 'bind', key, command: lcase(b.command) };
+        return { type: 'bind', key, command: b.command };
     });
-    const rcTable = state.commandBindings ??= createCommandBindingModel(state);
-    if (!sameLayout) resetCommandBindingModel(rcTable, Boolean(pad), mode);
-    const { extcmdChar } = rcTable;
+    const { extcmdChar, unrestOnSpace } = rcTable;
     state.commandOperations = [...(state.commandOperations ?? []).filter((o) => o.type === 'special_key'),
         { type: 'number_pad', enabled: pad, mode }, { type: 'rest_on_space', enabled: state.flags.rest_on_space }, ...binds];
     state.commandBindings = undefined;
-    (state.commandBindings ??= createCommandBindingModel(state)).extcmdChar = extcmdChar;
+    Object.assign(state.commandBindings ??= createCommandBindingModel(state), { extcmdChar, unrestOnSpace });
 }
 
 // role.c aligns[]: lawful, neutral, chaotic.
@@ -1023,7 +1026,7 @@ function repeatNode(e) {
 
 // HistoryState (FIELDS 12.2): the tty message window's ring and the
 // statics beside it.
-function restoreHistoryState(state, h) {
+function restoreHistoryState(state, h, nextMessageSlot) {
     // The export lists the ring from its next write slot, cw.maxrow, so the
     // oldest comes first; a ring that never wrapped holds them from slot 0.
     // A wrapped ring's rotation shows nowhere (FIELDS 12.2: "A runtime ring
@@ -1031,11 +1034,12 @@ function restoreHistoryState(state, h) {
     // alike: topl.c tty_doprev_message()'s combination arm never finds
     // maxcol == maxrow - 1 while maxrow is 0, so a second ^P there opens
     // the full history instead of the previous message. A continuous game
-    // has its next write slot at 0 once in a ring's length of wraps, so a
-    // wrapped ring is put back with it at slot 1.
+    // has its next write slot at 0 once in a ring's length of wraps, so
+    // another writer's wrapped ring is put back with it at slot 1. Our own
+    // record's screen extension holds the slot (js/livesnap.js ttyScreen()).
     const cw = messageWindow(state);
     const rows = cw.data.length;
-    const base = h.oldestAtNextWrite && rows > 1 ? 1 : 0;
+    const base = h.oldestAtNextWrite && rows > 1 ? (nextMessageSlot ?? 1) : 0;
     cw.data.fill(null);
     cw.datlen.fill(0);
     cw.moves = new Array(rows).fill(null);
@@ -1654,7 +1658,8 @@ export async function import_livesnap(record, state) {
     restoreProgressState(state, global.progress);
     restoreStaticOverlays(state, global.staticOverlays);
     restoreCommandContextState(r, global.commandContext);
-    restoreHistoryState(state, global.history);
+    restoreHistoryState(state, global.history,
+        record.game.parts.presentation?.extensions?.[X.TTY_SCREEN]?.nextMessageSlot);
     // questpgr.c's static Lua state: once made, the pager draws nothing.
     if (global.scriptState.data.questTextLoaded) state.questlua = ['law', 'neutral', 'chaos'];
     // nhlua.c tutorial()'s two gates change together (FIELDS 11.5).
@@ -2020,6 +2025,9 @@ async function redraw(state, p, glyphs) {
     if (screen?.staleTopLine) state._pending_message = screen.staleTopLine;
     // Our own record says whether getpos() is still in travel mode.
     if (screen) state.iflags.getloc_travelmode = Boolean(screen.getlocTravelMode);
+    if (screen) state.nhDisplay.dismiss_more = screen.moreDismissKey ?? 0;
+    if (screen?.clicklook) state.clicklook_cc = pt(screen.clicklook);
+    if (screen?.extcmdChar != null) state.commandBindings.extcmdChar = screen.extcmdChar;
     if (screen?.clip) {
         const [clipx, clipy, clipxmax, clipymax] = screen.clip;
         Object.assign(state.wintty, { clipping: true, clipx, clipy, clipxmax, clipymax });
