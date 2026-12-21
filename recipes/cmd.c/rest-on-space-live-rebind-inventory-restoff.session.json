@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "comment": "With rest_on_space on, #optionsfull binds Space to #inventory. cmd.c cmdbind_add() replaces the Space entry's command, so it is no longer update_rest_on_space()'s restonspace and the next update remembers #inventory as unrestonspace: turning rest_on_space off in #optionsfull keeps Space on the new command.",
+  "segments": [
+    {
+      "seed": 51329,
+      "datetime": "20270428073100",
+      "tzOffset": 0,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/rest-on-space-live-rebind-inventory-restoff/.nethackrc",
+      "nethackrc": "OPTIONS=name:Gail,role:Healer,race:gnome,gender:female,align:neutral,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup,!showexp,rest_on_space\n",
+      "moves": "#optionsfull\n      k\nb:inventory:\n \u001b\u001b#optionsfull\n>>>c\r \u001b"
+    }
+  ]
+}
