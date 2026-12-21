@@ -3475,7 +3475,8 @@ function applyMenuBinding(result, binding) {
     // compatibility projection of parsed option state.
     const operation = {
         key,
-        command: lcase(commandName),
+        // bind_key() compares the name case-insensitively but copies the parameter verbatim.
+        command: commandName.replace(/^[^(]+/u, lcase),
     };
     result.gameplayBindings.push(operation);
     result.commandOperations.push({ type: 'bind', ...operation });

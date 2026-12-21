@@ -1287,7 +1287,7 @@ function keylist_putcmds(lines, docount, inclFlags, exclFlags, keysUsed,
         // parameter alongside the command name.
         const binding = bindingAt(model.bindings, key);
         const parameter = entry.flags & CMD_PARAM
-            ? ` "${binding?.param ?? ''}"`
+            ? ` "${binding?.param ?? '(null)'}"`
             : '';
         lines.push({ text:
             `${key2txt(key).padEnd(7)} ${entry.ef_txt.padEnd(13)} ${entry.ef_desc}${parameter}` });
