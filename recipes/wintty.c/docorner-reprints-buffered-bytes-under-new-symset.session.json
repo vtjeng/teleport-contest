@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 4242,
+      "datetime": "20270502020700",
+      "tzOffset": -60,
+      "configfile_path": "/tmp/nhrc/recipes/wintty.c/docorner-reprints-buffered-bytes-under-new-symset/.nethackrc",
+      "nethackrc": "OPTIONS=role:Valkyrie,race:human,gender:female,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,symset:DECgraphics\n",
+      "moves": "#optionsfull\n>>>>>>oqr\nf\u001b\u001b"
+    }
+  ],
+  "comment": "wintty.c g_putch() witness: under DECgraphics, #optionsfull selects symset, whatis_coord and whatis_filter, and the symset menu switches to IBMGraphics_2. The map keeps its DECgraphics glyphinfo until #optionsfull ends. Escaping the whatis_coord menu runs docorner(), whose display.c row_refresh() reprints the room rows that menu covered from those buffered bytes, and g_putch() now applies the IBM handling, so they print as raw letters, not line drawing, beside the whatis_filter menu."
+}

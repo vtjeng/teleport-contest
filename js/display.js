@@ -305,7 +305,7 @@ import {
 import { CMAP_COLORS, SYMBOL_INDEX_BY_NAME } from './symbol_data.js';
 import { t_at, unconscious } from './trap.js';
 
-import { nomux_putch_byte } from './termcap.js';
+import { g_putch_graphics, nomux_putch_byte } from './termcap.js';
 import { Sting_effects } from './artifact.js';
 // pray.c owns critically_low_hp(); botl.c:2555 and wintty.c:4539 are two of
 // its three C call sites, so the status line reads the one port in js/pray.js
@@ -2259,13 +2259,27 @@ export function print_glyph_attr(glyphflags, state) {
     return ATR_NONE;
 }
 
+// C ref: wintty.c g_putch() (3743-3779), which tty_print_glyph() calls with
+// the buffered ttychar: whether the byte goes out in the DEC line-drawing set
+// depends on the symset handling in force as it prints, so a cell buffered
+// under DECgraphics and reprinted after a switch to IBMgraphics (docorner()
+// during #optionsfull) prints its raw byte. A record without ttychar keeps
+// the choice made when it was mapped.
+function print_glyph_graphics(entry, state) {
+    if (entry.ttychar === undefined) return Boolean(entry.dec);
+    return g_putch_graphics(entry.ttychar,
+        state.gs?.symset?.[state.gc?.currentgraphics]?.handling,
+        state.iflags?.wc_eight_bit_input);
+}
+
 /**
  * C ref: win/tty/wintty.c tty_print_glyph() (3855-3977), the part that turns
  * one gg.gbuf glyphinfo into a terminal cell. `entry` is that glyphinfo: the
  * record show_glyph_cell() buffered, with the colour and glyphflags
- * glyphmap[] gave it when it was mapped. Two things are decided now rather
+ * glyphmap[] gave it when it was mapped. Three things are decided now rather
  * than then, from the options in force as the cell is printed:
  *
+ * - graphics: g_putch()'s DEC line-drawing choice (print_glyph_graphics());
  * - colour: `if (iflags.use_color)` (3892) wraps every term_start_color()
  *   and term_start_extracolor(), so with 'color' off the cell is printed in
  *   the default colour whatever the entry holds;
@@ -2286,7 +2300,7 @@ function print_glyph_cell(cell, entry, state) {
     if (entry.ch !== null) {
         cell.ch = entry.ch;
         cell.color = color;
-        cell.decgfx = Boolean(entry.dec);
+        cell.decgfx = print_glyph_graphics(entry, state);
         cell.attr = attr;
     }
     const displayCh = entry.displayCh ?? null;
@@ -3129,7 +3143,7 @@ function sharedPresentation(p) {
     const subject = p.a11ySubject;
     if (subject && Object.values(subject).some((v) => v !== null && typeof v === 'object'))
         return p;
-    const key = [p.ch, p.color, p.dec, p.displayCh, p.displayColor, p.a11yKind,
+    const key = [p.ch, p.ttychar, p.color, p.dec, p.displayCh, p.displayColor, p.a11yKind,
         p.a11yDescription, p.rgb?.join(), p.glyph, p.glyphflags, p.a11yIdentity,
         subject && JSON.stringify(subject)].join('\u0000');
     let shared = SHARED_PRESENTATIONS.get(key);
@@ -3179,7 +3193,7 @@ export function show_glyph_cell(x, y, glyph) {
     };
     if (glyph.rgb) logicalPresentation.rgb = [...glyph.rgb];
     for (const field of [
-        'glyph', 'glyphflags', 'a11yIdentity', 'a11ySubject',
+        'glyph', 'glyphflags', 'a11yIdentity', 'a11ySubject', 'ttychar',
     ]) {
         if (glyph[field] !== undefined) {
             Object.defineProperty(logicalPresentation, field, {
@@ -7705,7 +7719,7 @@ export function docorner(xmin, ymax, ystartBetweenMenuPages = 0, state = game) {
             const presentation = entry.glyphinfo ?? NUL_GBUF_PRESENTATION;
             const ch = browserGlyphs && presentation.displayCh
                 ? presentation.displayCh
-                : (presentation.dec
+                : (print_glyph_graphics(presentation, state)
                     ? decMap[presentation.ch] || presentation.ch
                     : presentation.ch);
             // tty_print_glyph()'s UTF-8 path does not update the recorder
@@ -7717,7 +7731,7 @@ export function docorner(xmin, ymax, ystartBetweenMenuPages = 0, state = game) {
                 cell.attr = attr;
                 shadow.ch = presentation.ch;
                 shadow.color = printed.color;
-                shadow.decgfx = Boolean(presentation.dec);
+                shadow.decgfx = cell.decgfx;
                 shadow.attr = attr;
             }
             if (cell.browser_attr !== null) cell.browser_attr = attr;

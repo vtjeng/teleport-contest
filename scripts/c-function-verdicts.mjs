@@ -52,7 +52,7 @@ export const VERDICT_CATEGORIES = Object.freeze([
 // C_FUNCTION_RULE_OVERRIDES together. Change these in the same commit as the
 // entries; the test fails in either direction.
 export const VERDICT_TOTALS = Object.freeze({
-    otherName: 140,
+    otherName: 139,
     unreachable: 168,
     noVisibleEffect: 216,
     unportedVisible: 2,
@@ -921,8 +921,6 @@ export const C_FUNCTION_VERDICTS = Object.freeze({
     'wintty.c tty_select_menu': ported('js/tty_menu.js visiblePickOneChoice', TTY_MENU),
     'wintty.c tty_mark_synch': noEffect('an fflush() of the output, which changes no screen '
         + 'cell'),
-    'wintty.c g_putch': ported('js/display.js glyphPresentation',
-        'the symbol byte written to the shadow buffer'),
     'wintty.c g_pututf8': ported('js/display.js glyphPresentation',
         'the UTF-8 customisation written to the shadow buffer'),
     'wintty.c win_tty_init': noEffect('its body is empty on Unix'),
