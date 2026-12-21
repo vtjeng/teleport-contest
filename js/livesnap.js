@@ -2657,6 +2657,18 @@ function statusHighlights(state) {
 // later getpos() autodescribe adds " (no travel path)"; FIELDS has no field
 // for it, and another writer's record is read from the message history
 // (js/livesnap_import.js travelModeFromHistory()).
+// `glyphCustomizations` lists [glyph, entry] for each glyph with a glyph
+// customization installed: glyphmap[glyph].u (entry.displayCh) and
+// .customcolor (entry.nhcolor), as glyphs.c apply_customizations() set them
+// and maybe_shuffle_customizations() moved them. What a game has installed
+// depends on the order of its option changes and Rogue-level visits:
+// symbols.c assign_graphics() swaps sets without reinstalling, a symset
+// chosen in play clears every colour (clear_symsetentry()) and installs its
+// own set's (do_symset()), and options.c reset_needed_visuals() reinstalls
+// for gc.currentgraphics. FIELDS 14 has only the customcolors and
+// customsymbols flags, so another writer's record gets a reinstall for a
+// flag that differs from the rc file's (js/livesnap_import.js
+// restoreDisplayOptions()).
 export const TTY_SCREEN = 'io.github.vtjeng.teleport.tty-screen.v1';
 function ttyScreen(display, state) {
     const raw = display.nomuxRaw;
@@ -2666,6 +2678,8 @@ function ttyScreen(display, state) {
     return { ...raw?.active ? { rawCursor: [raw.row, raw.col] } : {}, ...stale ? { staleTopLine: stale } : {},
         ...wt?.clipping ? { clip: [wt.clipx, wt.clipy, wt.clipxmax, wt.clipymax] } : {},
         ...state.iflags.getloc_travelmode ? { getlocTravelMode: true } : {},
+        glyphCustomizations: state.gg.glyph_customizations?.flatMap((entry, glyph) => (entry?.displayCh || entry?.nhcolor
+            ? [[glyph, { ...entry }]] : [])) ?? [],
         rows: display.grid.map((row) => {
         const runs = [];
         for (const { ch, color, attr } of row) {

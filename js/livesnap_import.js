@@ -1873,13 +1873,27 @@ function restoreDisplayOptions(state, p) {
         changed = true;
     }
     if (changed) reglyph_darkroom(state);
-    // An option changed in play: options.c reset_needed_visuals() reinstalls
-    // the customizations for its new value when #options ends (glyphs.c
-    // reset_customcolors(), utf8map.c reset_customsymbols()), and
-    // deriveState() then shuffles them for the record's object descriptions,
-    // as a restore does. Only a changed option resets: a rogue symset chosen
-    // in play clears every glyph colour (symbols.c clear_symsetentry()) and
-    // reinstalls none for the primary set, which a reset would bring back.
+    // Our own record holds the glyph customizations the exporting game had
+    // installed (js/livesnap.js ttyScreen()), already shuffled for the
+    // record's object descriptions: at a command boundary moveloop_core()
+    // has run maybe_shuffle_customizations(), so none is pending.
+    const screen = p.extensions?.[X.TTY_SCREEN];
+    if (screen) {
+        state.gg.glyph_customizations = Array(G.MAX_GLYPH).fill(null);
+        for (const [glyph, entry] of screen.glyphCustomizations) state.gg.glyph_customizations[glyph] = { ...entry };
+        state.iflags.pending_customizations = false;
+        return;
+    }
+    // Another writer's record: when an option changed in play, options.c
+    // reset_needed_visuals() reinstalls the customizations for its new value
+    // when #options ends (glyphs.c reset_customcolors(), utf8map.c
+    // reset_customsymbols()), and deriveState() then shuffles them for the
+    // record's object descriptions, as a restore does. Only a changed option
+    // resets: a rogue symset chosen in play clears every glyph colour
+    // (symbols.c clear_symsetentry()) and reinstalls none for the primary
+    // set, which a reset would bring back. The record cannot say in which
+    // order options changed and Rogue levels were visited, which decides
+    // what is installed, so this is a guess.
     if (resetColors) reset_customcolors(state);
     if (resetSymbols) reset_customsymbols(state);
 }
