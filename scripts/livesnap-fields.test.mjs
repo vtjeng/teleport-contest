@@ -647,3 +647,45 @@ test('a dead vault guard grddead() parks is not a deleted node (FIELDS 6.1)', as
     await session.close();
     assert.ok(seen > 0);
 });
+
+// The import reinstalls the glyph customizations for the record's
+// customsymbols and customcolors (options.c reset_needed_visuals()), not the
+// rc file's. Each game changes one option in play with #optionsfull and
+// redraws with ^R; an import of its record must redraw the same screen.
+// Enhanced2 has Unicode symbols, so turning customsymbols off (and an rc
+// file's !customsymbols turned on) changes about 90 map cells; a glyph
+// colour, under !customcolors turned on, changes 19. A rogue symset chosen
+// in play (menu items g and b) clears every glyph colour, the 20 red walls
+// included, so the import must not reinstall them.
+test('an import installs the glyph customizations for the record\'s customsymbols and customcolors (FIELDS 14)', async () => {
+    // Debug mode adds options to the #optionsfull menu; the rogue symset
+    // cases count menu pages in a normal game's menu.
+    const hero = 'OPTIONS=role:Valkyrie,race:human,gender:female,align:lawful,';
+    const debug = `${hero}playmode:debug,!legacy,!tutorial,!splash_screen`;
+    const normal = `${hero}name:Alanna,!legacy,!tutorial,!splash_screen`;
+    const screenText = (o) => o.screen.cells.map((row) => row.map((c) => `${c.ch}${c.color}${c.attr}`).join('')).join('\n');
+    const red = 'plain\nOPTIONS=glyph:G_hwall_main/red';
+    for (const [base, options, keys] of [[debug, 'Enhanced2', '>o\n'], [debug, 'Enhanced2,!customsymbols', '>o\n'],
+        [debug, 'plain,!customcolors\nOPTIONS=glyph:G_hwall_main/red', '>np\n'],
+        [normal, red, '>>>>>s\ng'], [normal, red, '>>>>>s\nb']]) {
+        const config = { seed: 4242, datetime: '20270502020700', tzOffset: -60,
+            nethackrc: `${base},symset:${options}\n`,
+            configfile_path: '/tmp/nhrc/recipes/options.c/color/.nethackrc' };
+        const { session } = await createSession(config, { storage: memoryStorage() });
+        let o;
+        for (const k of `#optionsfull\n${keys}`) o = await session.step(k);
+        // The toggle message stops for --More-- when it does not fit.
+        if (o.phase === 'prompt') o = await session.step('\n');
+        assert.equal(o.phase, 'command', `${options} ${keys}`);
+        const record = await session.exportLivesnap();
+        const redrawn = await session.step('\x12');
+        await session.close();
+        // The rogue cases chose a set, and lost the red walls with it.
+        if (keys.includes('s'))
+            assert.ok(redrawn.screen.cells.flat().every((c) => c.color !== 1), keys);
+        const imported = await importLivesnap(structuredClone(record), config, { storage: memoryStorage() });
+        const again = await imported.session.step('\x12');
+        await imported.session.close();
+        assert.equal(screenText(again), screenText(redrawn), `${options} ${keys}`);
+    }
+});
