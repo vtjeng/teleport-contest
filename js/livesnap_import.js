@@ -127,7 +127,7 @@ import { STATUS_FIELDS } from './status_field_data.js';
 import { messageWindow } from './tty_message.js';
 import { setToplinesDirectly, setToplinesViaUpdateTopl } from './topl.js';
 import { dungeon_at } from './dungeon_table.js';
-import { lcase, utf8Text } from './hacklib.js';
+import { lcase, textBytes } from './hacklib.js';
 import { init_mapseen, lastseentyp_grid, ledger_to_dlev, ledger_to_dnum, level_info } from './dungeon.js';
 import { init_oclass_probs } from './o_init.js';
 import { adj_erinys } from './mon.js';
@@ -1059,7 +1059,7 @@ function restoreHistoryState(state, h, nextMessageSlot) {
         const i = (base + n + (n > 0 ? gap : 0)) % rows;
         cw.data[i] = unwrap(m);
         // topl.c remember_topl(): the allocation, padded to eight bytes.
-        const bytes = utf8Text(m.text).length + 1;
+        const bytes = textBytes(m.text).length + 1;
         cw.datlen[i] = bytes + (8 - (bytes & 7));
         cw.moves[i] = m.move == null ? null : num(m.move);
         // topl.c: a line update_topl() started keeps the newlines where it
@@ -1424,7 +1424,7 @@ function buildLevelDocument(r, doc, current) {
         if (remembered !== g.rememberedText) eng.remembered_text_offset = g.rememberedText.length - remembered.length;
         // engrave.c make_engr_at()'s allocation, which #stats reports: three
         // texts the size of the longer one.
-        eng.engr_szeach = Math.max(...eng.engr_txt.map((t) => utf8Text(t).length)) + 1;
+        eng.engr_szeach = Math.max(...eng.engr_txt.map((t) => textBytes(t).length)) + 1;
         eng.engr_alloc = eng.engr_szeach * 3;
         return eng;
     }), 'nxt_engr');
