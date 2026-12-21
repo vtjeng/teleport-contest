@@ -345,7 +345,10 @@ const PORT_ONLY_MEMBERS = {
     'gb.status_hilite_times': 21,
     'gb.status_hilite_type': 4,
     'gb.status_hilite_value': 3,
-    'gg.glyph_customizations': 15,
+    // 18 since the Livesnap tty-screen extension carries the installed
+    // customizations: one read in js/livesnap.js ttyScreen() and two writes
+    // in js/livesnap_import.js restoreDisplayOptions().
+    'gg.glyph_customizations': 18,
     // js/glyphs.js keeps 5.0.0's glyphid_cache, a glyphs.c static there,
     // where f08b2abe's glyphs.c has a sorted glyphname_hash_indices index
     // that answers the same lookups. 14 since 39930be538 deleted
