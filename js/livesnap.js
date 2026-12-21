@@ -2727,6 +2727,9 @@ function ttyScreen(display, w) {
         // cmd.c gc.Cmd.extcmd_char, the key the extended-command prompt
         // shows, which only reset_commands() writes (restoreRules()).
         extcmdChar: state.commandBindings.extcmdChar,
+        // cmd.c update_rest_on_space()'s function-static unrestonspace, the
+        // command Space gets back when rest_on_space goes off (restoreRules()).
+        unrestOnSpace: state.commandBindings.unrestOnSpace,
         rows: display.grid.map((row) => {
         const runs = [];
         for (const { ch, color, attr } of row) {
