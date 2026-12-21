@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 4,
+      "datetime": "20270502020700",
+      "tzOffset": -60,
+      "configfile_path": "/tmp/nhrc/recipes/getpos.c/autodescribe-look-buf-rewritten-by-travel-check/.nethackrc",
+      "nethackrc": "OPTIONS=role:Valkyrie,race:human,gender:female,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,pettype:none,!tips\nOPTIONS=travel_debug,mention_map\n",
+      "moves": "\u001b\u0006_.;bbb\u001b\u001b"
+    }
+  ],
+  "comment": "getpos.c auto_describe() witness: travel to the hero's own square ends at cmd.c dotravel_target()'s \"You are already here.\", which leaves iflags.getloc_travelmode set. Farlook's autodescribe then runs is_valid_travelpt() for each cursor square, after do_screen_description() has pointed firstmatch at pager.c's static look_buf. With travel_debug, findtravelpath()'s tmp_at() redraw makes mention_map describe the changed furniture, rewriting look_buf before custompline() prints firstmatch."
+}
