@@ -725,7 +725,8 @@ function restoreRules(state, saved, rcRestOnSpace) {
     // file's table's unrestonspace and gc.Cmd.extcmd_char, which only
     // reset_commands() writes and the record does not hold
     // (recordings/cmd.c/extcmd-prompt-char-live-number-pad); our own
-    // record's screen extension holds the exporting game's (redraw()).
+    // record's screen extension holds the exporting game's of both
+    // (redraw()).
     // A C game restored from a save with a rest_on_space other than the rc
     // file's keeps the rc file's binding, which the same record cannot tell
     // apart (docs/testing.md, "Deliberate gaps").
@@ -2073,6 +2074,7 @@ async function redraw(state, p, glyphs) {
     if (screen) state.nhDisplay.dismiss_more = screen.moreDismissKey ?? 0;
     if (screen?.clicklook) state.clicklook_cc = pt(screen.clicklook);
     if (screen?.extcmdChar != null) state.commandBindings.extcmdChar = screen.extcmdChar;
+    if (screen) state.commandBindings.unrestOnSpace = screen.unrestOnSpace ?? null;
     if (screen?.clip) {
         const [clipx, clipy, clipxmax, clipymax] = screen.clip;
         Object.assign(state.wintty, { clipping: true, clipx, clipy, clipxmax, clipymax });

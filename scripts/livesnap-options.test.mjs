@@ -182,3 +182,13 @@ test('a binding made in play keeps its parameter as typed', async () => {
     const bindH = ' #optionsfull\n      k\nb:toggle:\nShowExp\nh\x1b\x1b';
     assert.equal(await roundTrip(config(), bindH, 'h'), null);
 });
+
+test('Space bound in play gets its command back when rest_on_space goes off after a reload', async () => {
+    // Page 7, `k`, then `b` binds the next key typed, Space, to the
+    // inventory; turning rest_on_space on then makes Space rest, and cmd.c
+    // update_rest_on_space() keeps the inventory in its function-static
+    // unrestonspace. The record lists no binding for Space and the rc file
+    // made none, so only our own record's screen extension can give it back.
+    const bindSpace = '#optionsfull\n      k\nb:inventory:\n \x1b\x1b';
+    assert.equal(await roundTrip(config(), ` ${bindSpace}${REST}`, `${REST} \x1b`), null);
+});
