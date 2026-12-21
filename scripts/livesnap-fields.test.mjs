@@ -991,3 +991,27 @@ test('condition highlights coalesced past the rc parser limits reload whole (FIE
     assert.deepEqual(after.screen.cells[23], continued.screen.cells[23]);
     assert.deepEqual(diffRecords(canonicalRecord(await reexport(record, config)), canonicalRecord(record)), []);
 });
+
+test('an engraving holding a non-ASCII byte keeps its #stats size through a reload (FIELDS 9.2)', async () => {
+    // Byte 0xe9 is one byte in C's engr_txt, so make_engr_at() allocates
+    // three texts of two bytes each: #stats shows 64 + 6 = 70. Sized as
+    // UTF-8 on import, it became 64 + 9 = 73.
+    const config = { seed: 1148222, datetime: '20260514140500', tzOffset: 0,
+        configfile_path: '/tmp/nhrc/checks/engrave-text/.nethackrc',
+        nethackrc: 'OPTIONS=name:Audra,role:Wizard,race:elf,align:chaotic,gender:female,playmode:debug,'
+            + 'pettype:none,!tutorial,!legacy,!splash_screen,!debug_mongen,!autopickup,!tips\n' };
+    const stats = async (session) => {
+        let o;
+        for (const key of '#stats\n') o = await session.step(key);
+        await session.close();
+        return o.screen.cells.map((row) => row.map((c) => c.ch).join('').trim())
+            .find((row) => row.startsWith('engravings,'));
+    };
+    const { session } = await createSession(config, { storage: memoryStorage() });
+    for (const key of 'E- \xe9\n') await session.step(key);
+    const record = structuredClone(await session.exportLivesnap());
+    const before = await stats(session);
+    assert.match(before, / 70$/u);
+    const { session: reloaded } = await importLivesnap(record, config, { storage: memoryStorage() });
+    assert.equal(await stats(reloaded), before);
+});
