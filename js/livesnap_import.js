@@ -1189,7 +1189,7 @@ function restoreDungeonState(state, d, levelIds) {
 }
 
 // KnowledgeState (FIELDS 11.2).
-function restoreKnowledgeState(state, k, generated) {
+function restoreKnowledgeState(state, k, generated, uncopiedCemeteries) {
     for (const [name, rec] of Object.entries(k.objectTypeKnowledge)) {
         const o = state.objects[ix('object', name)];
         const bound = (v, unseen) => (v === null ? unseen : num(v));
@@ -1216,7 +1216,10 @@ function restoreKnowledgeState(state, k, generated) {
         const custom = m.customName ?? generated[m.level]?.annotation ?? null;
         if (custom) Object.assign(entry, { custom, custom_lth: custom.length });
         for (const room of m.rooms) entry.msrooms[unroom(room.room)] = { seen: room.seen ? 1 : 0, untended: room.untended ? 1 : 0 };
-        entry.final_resting_place = linked(m.finalRestingPlaces.map(restoreCemeteryEntry));
+        // Our own record names the levels whose list is the level's
+        // cemetery, not yet copied by dungeon.c recalc_mapseen().
+        if (!uncopiedCemeteries?.includes(m.level))
+            entry.final_resting_place = linked(m.finalRestingPlaces.map(restoreCemeteryEntry));
     }
 }
 
@@ -1638,7 +1641,8 @@ export async function import_livesnap(record, state) {
     state.svt.timer_id = num(id.nextTimer);
     state.hero_seq = num(id.heroSequence);
     restoreHero(r, global.hero);
-    restoreKnowledgeState(state, global.knowledge, global.dungeon.generatedLevels);
+    restoreKnowledgeState(state, global.knowledge, global.dungeon.generatedLevels,
+        record.game.parts.presentation?.extensions?.[X.TTY_SCREEN]?.uncopiedCemeteries);
     restoreProgressState(state, global.progress);
     restoreStaticOverlays(state, global.staticOverlays);
     restoreCommandContextState(r, global.commandContext);

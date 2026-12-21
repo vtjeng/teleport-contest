@@ -189,6 +189,62 @@ test('a level loaded from bones lists its subrooms (FIELDS 8.1 roomOrder)', asyn
     assert.ok(checked > 0);
 });
 
+test('a bones level\'s overview lists its cemetery before recalc_mapseen() copies it (FIELDS 11.2)', async () => {
+    // recordings/bones.c/stoned-hero-statue-bones: the second game arrives
+    // on the first game's bones level. dungeon.c recalc_mapseen() copies the
+    // level's bonesinfo into mapseen.final_resting_place only on #overview,
+    // a newly seen room or leaving the level, so at the first checkpoint
+    // there the copy is absent and finalRestingPlaces falls back to the
+    // level part's entities.cemetery. A reload of that record must not make
+    // the copy either: dungeon.c overview_stats() (#stats) counts copies
+    // made, and would show an extra "cemetery" row.
+    const session = JSON.parse(readFileSync(new URL(
+        '../recordings/bones.c/stoned-hero-statue-bones.session.json', import.meta.url), 'utf8'));
+    const storage = memoryStorage();
+    const stats = async (play) => {
+        let o;
+        for (const key of '#stats\n') o = await play.step(key);
+        const shown = [];
+        for (let i = 0; i < 12 && o.phase === 'prompt'; i++) {
+            shown.push(o.screen.cells.map((row) => row.map((c) => c.ch).join('').trimEnd()));
+            o = await play.step(' ');
+        }
+        return shown;
+    };
+    let found = null;
+    for (const segment of session.segments) {
+        const config = launchConfig(segment);
+        const { session: play, observation } = await createSession(config, { storage });
+        let o = observation;
+        for (const key of recordedInputCodes(segment.moves)) {
+            if (o.phase === 'terminal') break;
+            o = await play.step(key);
+            if (o.phase !== 'command' || !game.level?.bonesinfo) continue;
+            const here = game.svm.mapseenchn.find((m) => m.lev.dnum === game.u.uz.dnum
+                && m.lev.dlevel === game.u.uz.dlevel);
+            if (here.final_resting_place) continue;
+            const record = await play.exportLivesnap();
+            found = { record, config, shown: await stats(play) };
+            break;
+        }
+        await play.close();
+        if (found) break;
+    }
+    assert.ok(found);
+    const { record, config, shown } = found;
+    const id = Object.keys(record.game.parts).find((p) => record.game.parts[p].entities?.cemetery?.length);
+    assert.deepEqual(record.game.parts.global.knowledge.levelOverview[id].finalRestingPlaces,
+        record.game.parts[id].entities.cemetery);
+    assert.ok(shown.flat().some((row) => /general, size/.test(row)));
+    assert.ok(!shown.flat().some((row) => /cemetery/.test(row)));
+    const { session: loaded } = await importLivesnap(structuredClone(record), config, { storage: memoryStorage() });
+    const again = await loaded.exportLivesnap();
+    assert.deepEqual(await stats(loaded), shown);
+    await loaded.close();
+    assert.deepEqual(diffRecords(canonicalRecord(again), canonicalRecord(record)), []);
+    assert.deepEqual(again.game.parts.presentation, record.game.parts.presentation);
+});
+
 test('a skeleton key\'s lock attempt is a picking method named by its object key (FIELDS 12.1)', async () => {
     // Debug mode wishes for a skeleton key (e) and a large box (f), drops
     // the box and locks it with the key at once: lock.c picklock() keeps
