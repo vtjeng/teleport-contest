@@ -3788,6 +3788,7 @@ export function cmdbind_add(key, command, user = false, state = game) {
     const existing = bindingAt(bindings, byte);
     if (existing) {
         existing.command = command.ef_txt;
+        existing.restBinding = false;
         existing.userbind = Boolean(user);
         existing.param = null;
     } else {
