@@ -1103,3 +1103,16 @@ test('a reload of our own record keeps the square #therecmdmenu looked at', asyn
         { keys: 60, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
     assert.deepEqual(result, { checked: 1, failed: 0 });
 });
+
+// botl.c parse_status_hl1() lowercases every character of an rc file's
+// hilite_status rule, but the status-highlight menu copies the role rank it
+// offers, here the Healer's "Embalmer" in quotes, as spelled (botl.c
+// status_hilite_menu_add()), and status_hilite2str() writes it unchanged.
+// This game adds that title rule in play; boundary 54 is the first after it.
+test('a reload of a title highlight rule added in play keeps the rank\'s case', async () => {
+    const { checkSession } = await import('./livesnap-roundtrip.mjs');
+    const result = await checkSession(
+        new URL('../recordings/options.c/status-menu-title.session.json', import.meta.url).pathname, '54',
+        { keys: 60, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
+    assert.deepEqual(result, { checked: 1, failed: 0 });
+});

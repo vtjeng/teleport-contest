@@ -1849,9 +1849,23 @@ function restoreDisplayOptions(state, p) {
             throw new TypeError(`invalid menu colour ${JSON.stringify(rule)}`);
     }
     // Each string through botl.c parse_status_hl1(), as an rc file's
-    // OPTIONS=hilite_status line is read.
+    // OPTIONS=hilite_status line is read. That parser lowercases every
+    // character, but a title rule added in play keeps the rank's spelling
+    // (botl.c status_hilite_menu_add() copies it, status_hilite2str() writes
+    // it unchanged), so a title text the record spells otherwise is put back
+    // as written. A rule's behaviours are its fields 1, 3, 5 and so on.
     i.status_hilites = [];
-    for (const rule of d.statusHighlightRules) parse_status_hl1({ iflags: i, liveConfigErrors: [] }, rule);
+    for (const rule of d.statusHighlightRules) {
+        const first = i.status_hilites.length;
+        parse_status_hl1({ iflags: i, liveConfigErrors: [] }, rule);
+        const fields = rule.split('/');
+        for (let j = first; j < i.status_hilites.length; ++j) {
+            const hilite = i.status_hilites[j];
+            const written = fields[1 + 2 * (j - first)];
+            if (hilite.field === 'title' && hilite.behavior === 'text' && written && hilite.text === lcase(written))
+                hilite.text = written;
+        }
+    }
     // The rc file's customcolors and customsymbols installed the glyph
     // customizations; the record's values reinstall them below if different.
     const resetColors = (i.customcolors !== false) !== d.customColors;
