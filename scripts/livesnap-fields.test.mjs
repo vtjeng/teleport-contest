@@ -686,3 +686,29 @@ test('an object freed in the monster phase is written as deleted until dobjsfree
     assert.deepEqual(validateRecord(record), []);
     assert.deepEqual(diffRecords(canonicalRecord(await reexport(record, config)), canonicalRecord(record)), []);
 });
+
+test('a deleted object sharing its ID with a floor object stays off the floor chain on import (FIELDS 3.1)', async () => {
+    // In this synthetic game key 439 leaves a deleted rock on
+    // go.objs_deleted whose o_id, 32, a floor rock stack also holds; FIELDS
+    // 3.1 writes both under object:32, one in the global part and one in the
+    // level part. If the import builds them as one object, the deleted rock
+    // is chained to the floor list and the next command's dobjsfree() frees
+    // the whole floor list behind it (31 floor objects become 1).
+    const seg = JSON.parse(readFileSync(
+        'recordings/synthetic/livesnap-rare-state-terrain-loot-008.session.json', 'utf8')).segments[0];
+    const config = launchConfig(seg);
+    const { session } = await createSession(config, { storage: memoryStorage() });
+    for (const key of recordedInputCodes(seg.moves).slice(0, 439)) await session.step(key);
+    const record = structuredClone(await session.exportLivesnap());
+    const level = record.game.parts[record.game.manifest.currentLevel];
+    assert.equal(record.game.parts.global.entities.objects['object:32'].placement.kind, 'deleted');
+    assert.equal(level.entities.objects['object:32'].placement.kind, 'floor');
+    await session.step('.');
+    const continued = await session.exportLivesnap();
+    await session.close();
+    const { session: reloaded } = await importLivesnap(structuredClone(record), config, { storage: memoryStorage() });
+    await reloaded.step('.');
+    const after = await reloaded.exportLivesnap();
+    await reloaded.close();
+    assert.deepEqual(diffRecords(canonicalRecord(after), canonicalRecord(continued)), []);
+});
