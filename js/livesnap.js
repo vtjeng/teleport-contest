@@ -2331,6 +2331,10 @@ function EngravingRecord(e, current) {
         guardsObjects: Boolean(e.guardobjects), wipeproof: Boolean(e.nowipeout),
         read: Boolean(e.eread), revealed: Boolean(e.erevealed), extensions: {} };
     if (e.actual_text_offset) out.recoverableText = ' '.repeat(e.actual_text_offset) + out.actualText;
+    // FIELDS 9.2. With checkpoint off, rest_engravings()'s second
+    // offset survives until the next save_engravings() too.
+    if (current && e.remembered_text_offset)
+        out.recoverableRememberedText = ' '.repeat(e.remembered_text_offset) + out.rememberedText;
     return out;
 }
 

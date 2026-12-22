@@ -1421,7 +1421,8 @@ function buildLevelDocument(r, doc, current) {
             engr_type: X.ENGRAVING_TYPES.indexOf(g.type),
             guardobjects: g.guardsObjects, nowipeout: g.wipeproof, eread: g.read, erevealed: g.revealed };
         if (offset) eng.actual_text_offset = offset;
-        if (remembered !== g.rememberedText) eng.remembered_text_offset = g.rememberedText.length - remembered.length;
+        const rememberedOffset = (g.recoverableRememberedText ?? g.rememberedText).length - remembered.length;
+        if (rememberedOffset) eng.remembered_text_offset = rememberedOffset;
         // engrave.c make_engr_at()'s allocation, which #stats reports: three
         // texts the size of the longer one.
         eng.engr_szeach = Math.max(...eng.engr_txt.map((t) => textBytes(t).length)) + 1;
