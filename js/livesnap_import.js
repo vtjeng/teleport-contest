@@ -160,7 +160,7 @@ import {
     I_SPECIAL, MV_KNOWS_EGG, NHCORE_ENTER_TUTORIAL, NHCORE_LEAVE_TUTORIAL, NUM_NHCORE_CALLS, G_GENOD, G_EXTINCT, MAX_TYPE, SHOPBASE,
 } from './const.js';
 import { BOULDER, GEM_CLASS, GLOB_OF_BLACK_PUDDING, GLOB_OF_GRAY_OOZE, SPBOOK_CLASS, WAND_CLASS } from './objects.js';
-import { PM_GRAY_OOZE } from './monsters.js';
+import { G_NOCORPSE, PM_GRAY_OOZE } from './monsters.js';
 import { S_cloud, S_poisoncloud } from './symbols.js';
 import { regex_compile, regex_init } from './posixregex.js';
 import { commandKeyCode, createCommandBindingModel, resetCommandBindingModel, updateRestOnSpaceModel } from './command_bindings.js';
@@ -1258,7 +1258,10 @@ function restoreMonsterVitality(mvitals, records) {
     for (const [name, v] of Object.entries(records)) {
         const mv = mvitals[unspecies(name)];
         if (!mv) continue;
-        mv.mvflags = (mv.mvflags & ~(G_GENOD | G_EXTINCT)) | (v.genocided ? G_GENOD : 0) | (v.extinct ? G_EXTINCT : 0);
+        // read.c do_genocide() and do_class_genocide() set both bits.
+        // A dead mail daemon already has G_NOCORPSE from mons[].geno.
+        mv.mvflags = (mv.mvflags & ~(G_GENOD | G_EXTINCT))
+            | (v.genocided ? G_GENOD | G_NOCORPSE : 0) | (v.extinct ? G_EXTINCT : 0);
         Object.assign(mv, { born: v.born, died: v.died, seen_close: v.seenClose ? 1 : 0,
             photographed: v.photographed ? 1 : 0 });
     }
