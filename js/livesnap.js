@@ -2540,7 +2540,7 @@ const CONDITIONS = ['barehanded', 'blind', 'busy', 'conf', 'deaf', 'iron', 'fly'
     'sleep', 'slime', 'slip', 'stone', 'strngl', 'stun', 'submerged', 'termIll', 'tethered',
     'trap', 'unconscious', 'woundedlegs', 'holding'];
 
-function PresentationDocument(w) {
+function PresentationDocument(w, staged) {
     const { state } = w;
     const i = state.iflags;
     const display = state.nhDisplay;
@@ -2551,7 +2551,6 @@ function PresentationDocument(w) {
     const rows = (display?.grid ?? []).slice(0, cury + 1)
         .map((row) => row.map((c) => c.ch || ' ').join('').replace(/ +$/, ''));
     const shown = toplin !== TOPLINE_EMPTY ? rows.join('\n') : '';
-    const staged = state._ttyToplines ?? '';
     // gg.gbuf[y][x].glyphinfo.glyph (nul_gbuf when null: unexplored) where
     // it differs from rm.glyph, columns 1..79.
     const drawn = [];
@@ -2871,7 +2870,8 @@ export function exportLivesnap(state, launch, counters) {
     }
     // The presentation part is written in every export (FIELDS 14).
     w.part = 'presentation';
-    parts.presentation = PresentationDocument(w);
+    // FIELDS 14 repeats the pending message, including update_topl() breaks.
+    parts.presentation = PresentationDocument(w, global.history.pendingMessage?.text);
     // manifest.levels: string order of levelId, so "level:10" sorts before
     // "level:2" (not numeric ledger order).
     levels.sort((a, b) => (a.levelId < b.levelId ? -1 : a.levelId > b.levelId ? 1 : 0));
