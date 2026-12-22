@@ -3141,10 +3141,6 @@
       "screens": 72,
       "rng": 18164
     },
-    "display.c/docrt-notice-over-dismissed-menu.session.json": {
-      "screens": 75,
-      "rng": 3453
-    },
     "display.c/docrt-respots-monsters-after-window.session.json": {
       "screens": 70,
       "rng": 2686
@@ -10372,10 +10368,6 @@
     "options.c/crash-urlmax-live-valid-75.session.json": {
       "screens": 53,
       "rng": 2571
-    },
-    "options.c/customsymbols-kept-until-options-end.session.json": {
-      "screens": 19,
-      "rng": 2467
     },
     "options.c/decgraphics-after-symset-fails.session.json": {
       "screens": 7,
