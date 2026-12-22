@@ -976,3 +976,42 @@ test('an engraving holding a non-ASCII byte keeps its #stats size through a relo
     const { session: reloaded } = await importLivesnap(record, config, { storage: memoryStorage() });
     assert.equal(await stats(reloaded), before);
 });
+
+test('a returned-to level keeps its remembered engraving text\'s hidden prefix (FIELDS 9.2)', async () => {
+    // engrave.c rest_engravings() steps both text pointers past leading
+    // spaces when a level is restored, but the storage keeps them, and the
+    // level's next save_engravings() writes them out again (engrave.c
+    // 1632-1635). With checkpoint off nothing saves the level on arrival
+    // (do.c 1396), so after levelport 2 and back to 1 the remembered text
+    // of this seed's engraving has a hidden leading space. The record
+    // carries it as recoverableRememberedText; without it, a reload saved
+    // the departed level one space short.
+    const config = { seed: 553893, datetime: '20281213120500', tzOffset: 0,
+        configfile_path: '/tmp/nhrc/checks/remembered-prefix/.nethackrc',
+        nethackrc: 'OPTIONS=name:Amber,role:Wizard,race:human,align:chaotic,gender:female,playmode:debug,'
+            + 'pettype:none,!tutorial,!legacy,!splash_screen,!debug_mongen,!autopickup,!tips,!checkpoint\n' };
+    const play = async (session, keys, o) => {
+        for (const key of keys) o = await session.step(key);
+        for (let i = 0; i < 6 && o.phase === 'prompt'; i++) o = await session.step(' ');
+        return o;
+    };
+    const { session, observation } = await createSession(config, { storage: memoryStorage() });
+    let o = await play(session, '', observation);
+    o = await play(session, '\x162\n', o);
+    o = await play(session, '\x161\n', o);
+    assert.equal(o.phase, 'command');
+    let hidden = 0;
+    for (let ep = game.head_engr; ep; ep = ep.nxt_engr) hidden += ep.remembered_text_offset ?? 0;
+    assert.ok(hidden > 0);
+    const record = structuredClone(await session.exportLivesnap());
+    const level = record.game.parts[record.game.manifest.currentLevel];
+    assert.ok(Object.values(level.entities.engravings).some((e) => e.recoverableRememberedText));
+    o = await play(session, '\x162\n', o);
+    const continued = await session.exportLivesnap();
+    await session.close();
+    const { session: reloaded } = await importLivesnap(structuredClone(record), config, { storage: memoryStorage() });
+    await play(reloaded, '\x162\n', { phase: 'command' });
+    const after = await reloaded.exportLivesnap();
+    await reloaded.close();
+    assert.deepEqual(diffRecords(canonicalRecord(after), canonicalRecord(continued)), []);
+});
