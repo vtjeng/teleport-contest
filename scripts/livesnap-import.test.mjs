@@ -485,6 +485,18 @@ test('a boulder imports with next_boulder clear', async () => {
     await imported.session.close();
 });
 
+// read.c do_genocide() sets G_NOCORPSE in svm.mvitals[].mvflags with
+// G_GENOD (read.c:2965), which mkobj.c and mon.c read. The import set
+// G_GENOD alone for a genocided species, and at key 26 after boundary 272
+// made another random call than C (rnd(2) where C calls rn2(8)).
+test('a reload keeps a genocided species from leaving corpses', async () => {
+    const { checkSession } = await import('./livesnap-roundtrip.mjs');
+    const result = await checkSession(
+        new URL('../recordings/synthetic/item-knowledge-h3-00034.session.json', import.meta.url).pathname, '272',
+        { keys: 30, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
+    assert.deepEqual(result, { checked: 1, failed: 0 });
+});
+
 test('a spellbook imports with corpsenm NON_PM', async () => {
     // mkobj.c mksobj() starts every object at NON_PM, and its
     // SPBOOK_CLASS case sets only spestudied (FIELDS 7.1 `studyCount`).
