@@ -18277,6 +18277,18 @@
       "screens": 92,
       "rng": 2868
     },
+    "topl.c/config-error-newlines-recalled-after-restore-option.session.json": {
+      "screens": 27,
+      "rng": 2367
+    },
+    "topl.c/config-error-newlines-recalled-after-restore-section.session.json": {
+      "screens": 27,
+      "rng": 6569
+    },
+    "topl.c/config-error-newlines-recalled-after-restore-wrapped.session.json": {
+      "screens": 27,
+      "rng": 2367
+    },
     "topl.c/ctrlp-after-autodescribe-replaced-look-glyph.session.json": {
       "screens": 12,
       "rng": 2797

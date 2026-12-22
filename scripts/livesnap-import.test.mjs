@@ -1158,3 +1158,15 @@ test('a reload of a title highlight rule added in play keeps the rank\'s case', 
         { keys: 60, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
     assert.deepEqual(result, { checked: 1, failed: 0 });
 });
+
+// cfgfiles.c config_error_done() and its "[early]" lines start with a
+// newline of their own. The import turned every newline of a history line
+// into a space, as for a wrapped one, so the export right after the reload
+// at boundary 12 gave " [early]" where the record held "\n[early]".
+test('a reload keeps the newlines a history message holds', async () => {
+    const { checkSession } = await import('./livesnap-roundtrip.mjs');
+    const result = await checkSession(
+        new URL('../recordings/cfgfiles.c/rcfile-reread-repeats-errors.session.json', import.meta.url).pathname, '12',
+        { keys: 5, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
+    assert.deepEqual(result, { checked: 1, failed: 0 });
+});

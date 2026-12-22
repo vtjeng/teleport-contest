@@ -125,7 +125,7 @@ import {
 import { GameMap } from './game.js';
 import { STATUS_FIELDS } from './status_field_data.js';
 import { messageWindow } from './tty_message.js';
-import { setToplinesDirectly, setToplinesViaUpdateTopl } from './topl.js';
+import { setToplinesDirectly, setToplinesViaUpdateTopl, unsplitToplLines } from './topl.js';
 import { dungeon_at } from './dungeon_table.js';
 import { lcase, textBytes } from './hacklib.js';
 import { init_mapseen, lastseentyp_grid, ledger_to_dlev, ledger_to_dnum, level_info } from './dungeon.js';
@@ -1050,12 +1050,12 @@ function restoreHistoryState(state, h, nextMessageSlot) {
     // messages[0], "followed by the ring's empty slots, then the remaining
     // entries", which end just before it; a full ring has no empty slots.
     const gap = h.oldestAtNextWrite ? rows - h.messages.length : 0;
-    // A wrapped line's newlines replaced spaces (js/livesnap.js
+    // A wrapped line can also have literal newlines (js/livesnap.js
     // HistoryState()); the port keeps the text unwrapped. A line placed
     // directly holds none, so only a line update_topl() started has them,
     // whatever its move (tty_message_menu()'s line has none, js/tty_message.js).
     const direct = (m) => m.move == null && !m.text.includes('\n');
-    const unwrap = (m) => m.text.replaceAll('\n', ' ');
+    const unwrap = (m) => unsplitToplLines(m.text, state.nhDisplay?.cols ?? 80);
     h.messages.forEach((m, n) => {
         const i = (base + n + (n > 0 ? gap : 0)) % rows;
         cw.data[i] = unwrap(m);
