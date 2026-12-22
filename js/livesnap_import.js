@@ -1967,13 +1967,6 @@ async function redraw(state, p, glyphs) {
     // corridor); the record holds the exporter's memory, put back below.
     const seen = lastseentyp_grid(state).map((col) => [...col]);
     const memory = state.level.locations.map((col) => col.map((loc) => [loc.waslit, loc.seenv]));
-    // The vision recalculation and docrt() draw monsters, and display.c
-    // display_monster() marks each one it draws as ever seen
-    // (meverseen), but a record can hold a shown monster that was never
-    // seen in its present shape (read.c forget() clears the flag and leaves
-    // the map as it was); FIELDS 6.1 `everSeen` is what the record says.
-    const everSeen = [];
-    for (let m = state.level.monlist; m; m = m.nmon) everSeen.push([m, m.meverseen]);
     // display.c newsym() (973) and feel_location() (861) mark an engraving
     // on a square they draw as revealed, but the exporter can see one it
     // never drew: engrave.c doengrave() moves an engraving a wand teleports
@@ -1981,10 +1974,17 @@ async function redraw(state, p, glyphs) {
     const revealed = [];
     for (let e = state.head_engr; e; e = e.nxt_engr) revealed.push([e, e.erevealed]);
     const felt = state.u.bc_felt;
-    await cliparound(state.u.ux, state.u.uy, state);
-    await vision_recalc_async(0);
-    await docrt();
-    for (const [m, flag] of everSeen) m.meverseen = flag;
+    // FIELDS 6.1, 7.1, 11.2 and 14. Repainting this screen is not a
+    // new sighting. The record can hold an unseen monster after forget()
+    // or a nearby generic object that the game has not yet redrawn.
+    state.redrawingLivesnap = true;
+    try {
+        await cliparound(state.u.ux, state.u.uy, state);
+        await vision_recalc_async(0);
+        await docrt();
+    } finally {
+        delete state.redrawingLivesnap;
+    }
     for (const [e, flag] of revealed) e.erevealed = flag;
     notice_mon_on(state);
     const grid = lastseentyp_grid(state);

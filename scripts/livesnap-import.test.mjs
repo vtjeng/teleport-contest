@@ -721,6 +721,19 @@ test('an import takes the birth instant from the record, not the launch', async 
     assert.equal(again.game.parts.global.time.birthDatetime, '2025-06-01T00:00:00Z');
 });
 
+// display.c map_object() observes a generic object it draws near the hero,
+// setting dknown and marking its type encountered. At boundary 685 a
+// worthless piece of glass lies near the hero on a square the exporting
+// game has not redrawn since; the import's redraw observed it, and the
+// second export's knownDescription and objectDiscoveries differed.
+test('an import\'s redraw does not observe a nearby object the exporting game had not', async () => {
+    const { checkSession } = await import('./livesnap-roundtrip.mjs');
+    const result = await checkSession(
+        new URL('../recordings/synthetic/pilots-b14-v3-p3-00010.session.json', import.meta.url).pathname, '685',
+        { keys: 5, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
+    assert.deepEqual(result, { checked: 1, failed: 0 });
+});
+
 test('an import keeps a shown monster that was never seen in its present shape unseen', async () => {
     // read.c forget() clears meverseen and leaves the map drawn; the
     // import's redraw draws the monster (display.c display_monster() sets
