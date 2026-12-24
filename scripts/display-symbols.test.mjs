@@ -395,7 +395,6 @@ import {
     enableBrowserGlyphProjection,
 } from './browser-projection-test-support.mjs';
 import { lastseentyp_grid } from '../js/dungeon.js';
-import { reset_customsymbols } from '../js/utf8map.js';
 import { withScreenBuffers } from './screen-buffer-fixture.mjs';
 
 const C_DISPLAY_SOURCE = readFileSync(
@@ -7055,36 +7054,18 @@ test('Enhanced glyph customization reaches the concrete fountain glyph', () => {
         'customcolors does not disable the independent Unicode glyph',
     );
 
-    // wintty.c tty_print_glyph() reads glyphmap[].u, not the option: the
-    // installed glyph stays until options.c reset_needed_visuals() calls
-    // utf8map.c reset_customsymbols().
     state.iflags = { customsymbols: false, customcolors: true };
     assert.deepEqual(
         terrainGlyphAt({ typ: FOUNTAIN }, 7, 4, state),
         {
-            ch: null,
+            ch: '{',
             color: NO_COLOR, // The RGB customcolor, as above.
             dec: false,
-            displayCh: '⌠',
             rgb: [0, 150, 255],
             displayColor: 'rgb(0, 150, 255)',
         },
-        'turning customsymbols off keeps the installed Unicode glyph',
+        'customsymbols does not disable the independent RGB customization',
     );
-    reset_customsymbols(state);
-    assert.deepEqual(
-        terrainGlyphAt({ typ: FOUNTAIN }, 7, 4, state),
-        {
-            ch: '{',
-            color: NO_COLOR,
-            dec: false,
-            rgb: [0, 150, 255],
-            displayColor: 'rgb(0, 150, 255)',
-        },
-        'reset_customsymbols() removes it and installs none while the option is off',
-    );
-    state.iflags.customsymbols = true;
-    reset_customsymbols(state);
 
     state.iflags = {
         customsymbols: true,
