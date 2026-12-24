@@ -18,6 +18,7 @@ import { unpunish } from '../js/read.js';
 import { newedog } from '../js/dog.js';
 import { kitModule } from './quendor-play.mjs';
 import { readFileSync } from 'node:fs';
+import { TTY_SCREEN } from '../js/livesnap.js';
 import { cmap_to_glyph, map_glyphinfo } from '../js/display.js';
 import { S_sink } from '../js/symbols.js';
 import { SYMBOL_INDEX_BY_NAME } from '../js/symbol_data.js';
@@ -764,6 +765,132 @@ test('a dead vault guard grddead() parks is not a deleted node (FIELDS 6.1)', as
     }
     await session.close();
     assert.ok(seen > 0);
+});
+
+// The import reinstalls the glyph customizations for the record's
+// customsymbols and customcolors (options.c reset_needed_visuals()), not the
+// rc file's. Each game changes one option in play with #optionsfull and
+// redraws with ^R; an import of its record must redraw the same screen.
+// Enhanced2 has Unicode symbols, so turning customsymbols off (and an rc
+// file's !customsymbols turned on) changes about 90 map cells; a glyph
+// colour, under !customcolors turned on, changes 19. A rogue symset chosen
+// in play (menu items g and b) clears every glyph colour, the 20 red walls
+// included, so the import must not reinstall them.
+test('an import installs the glyph customizations for the record\'s customsymbols and customcolors (FIELDS 14)', async () => {
+    // Debug mode adds options to the #optionsfull menu; the rogue symset
+    // cases count menu pages in a normal game's menu.
+    const hero = 'OPTIONS=role:Valkyrie,race:human,gender:female,align:lawful,';
+    const debug = `${hero}playmode:debug,!legacy,!tutorial,!splash_screen`;
+    const normal = `${hero}name:Alanna,!legacy,!tutorial,!splash_screen`;
+    const screenText = (o) => o.screen.cells.map((row) => row.map((c) => `${c.ch}${c.color}${c.attr}`).join('')).join('\n');
+    const red = 'plain\nOPTIONS=glyph:G_hwall_main/red';
+    for (const [base, options, keys] of [[debug, 'Enhanced2', '>o\n'], [debug, 'Enhanced2,!customsymbols', '>o\n'],
+        [debug, 'plain,!customcolors\nOPTIONS=glyph:G_hwall_main/red', '>np\n'],
+        [normal, red, '>>>>>s\ng'], [normal, red, '>>>>>s\nb']]) {
+        const config = { seed: 4242, datetime: '20270502020700', tzOffset: -60,
+            nethackrc: `${base},symset:${options}\n`,
+            configfile_path: '/tmp/nhrc/recipes/options.c/color/.nethackrc' };
+        const { session } = await createSession(config, { storage: memoryStorage() });
+        let o;
+        for (const k of `#optionsfull\n${keys}`) o = await session.step(k);
+        // The toggle message stops for --More-- when it does not fit.
+        if (o.phase === 'prompt') o = await session.step('\n');
+        assert.equal(o.phase, 'command', `${options} ${keys}`);
+        const record = await session.exportLivesnap();
+        const redrawn = await session.step('\x12');
+        await session.close();
+        // The rogue cases chose a set, and lost the red walls with it.
+        if (keys.includes('s'))
+            assert.ok(redrawn.screen.cells.flat().every((c) => c.color !== 1), keys);
+        // Without the port's tty-screen extension, as another writer's
+        // record is, the import reinstalls for an option the record changed.
+        for (const ours of [true, false]) {
+            const copy = structuredClone(record);
+            if (!ours) delete copy.game.parts.presentation.extensions[TTY_SCREEN];
+            const imported = await importLivesnap(copy, config, { storage: memoryStorage() });
+            const again = await imported.session.step('\x12');
+            await imported.session.close();
+            assert.equal(screenText(again), screenText(redrawn), `${options} ${keys} ${ours}`);
+        }
+    }
+});
+
+// The glyph customizations a game has installed depend on the order of its
+// option changes and Rogue-level visits: symbols.c assign_graphics() swaps
+// symbol sets without reinstalling them, a symset chosen in play clears
+// every glyph colour (clear_symsetentry()) and installs only its own set's
+// (do_symset()), and #optionsfull reinstalls for gc.currentgraphics
+// (reset_needed_visuals()). FIELDS 14 has the flags only, so the port's own
+// record carries what is installed. Each game plays `steps` (answering any
+// --More-- with a space), exports, and plays `then`; an import of the record
+// must show the same screens.
+async function playThenImport(config, steps, then) {
+    const play = async (session, keys) => {
+        let o;
+        for (const k of keys) o = await session.step(k);
+        for (let i = 0; i < 8 && o.phase === 'prompt'; i++) o = await session.step(' ');
+        return structuredClone(o.screen.cells);
+    };
+    const { session } = await createSession(config, { storage: memoryStorage() });
+    const rogueLevel = game.rogue_level.dlevel;
+    for (const keys of steps(rogueLevel)) await play(session, keys);
+    const record = await session.exportLivesnap();
+    const played = [];
+    for (const keys of then) played.push(await play(session, keys));
+    await session.close();
+    const imported = await importLivesnap(structuredClone(record), config, { storage: memoryStorage() });
+    const reloaded = [];
+    for (const keys of then) reloaded.push(await play(imported.session, keys));
+    await imported.session.close();
+    return { played, reloaded };
+}
+
+// Enhanced2 under !customsymbols, with customsymbols turned on before or
+// after a debug-mode level teleport to the Rogue level. Turning it on there
+// installs the rogue set's Unicode symbols (Enhanced1, the "rogue" games) or
+// none (RogueEpyx is no UTF-8 set); the primary set's stay uninstalled when
+// the hero goes back to level 1, where 44 walls show as '-'. Turned on
+// before, Enhanced2's are installed and kept on both levels.
+test('an import of our record keeps the glyph customizations a Rogue-level visit left (FIELDS 14)', async () => {
+    for (const rogueSet of ['Enhanced1', 'RogueEpyx']) for (const onRogueLevel of [false, true]) {
+        const config = { seed: 4242, datetime: '20270502020700', tzOffset: -60,
+            nethackrc: 'OPTIONS=role:Valkyrie,race:human,gender:female,align:lawful,name:Alanna,!legacy,!tutorial,'
+                + '!splash_screen,playmode:debug,symset:Enhanced2,!customsymbols,pettype:none,!tips,!autopickup\n'
+                + `OPTIONS=roguesymset:${rogueSet}\n`,
+            configfile_path: '/tmp/nhrc/recipes/options.c/color/.nethackrc' };
+        const toggle = '#optionsfull\n>o\n';
+        const { played, reloaded } = await playThenImport(config,
+            (rogueLevel) => (onRogueLevel ? [`\x16${rogueLevel}\n`, toggle] : [toggle, `\x16${rogueLevel}\n`]),
+            ['\x12', '\x161\n', '\x12']);
+        const label = `${rogueSet} ${onRogueLevel}`;
+        // The map rows of the Rogue level's redraw: its status line's gold
+        // symbol differs after any import there (botl.c check_gold_symbol(),
+        // which goto_level() calls and restore.c does not), a separate gap.
+        assert.deepEqual(reloaded[0].slice(1, 22), played[0].slice(1, 22), label);
+        assert.deepEqual(reloaded[2], played[2], label);
+        if (rogueSet === 'RogueEpyx' && onRogueLevel)
+            assert.equal(played[2].flat().filter((c) => c.ch === '-').length, 44, 'the 44 walls stay ASCII');
+    }
+});
+
+// An rc file's red horizontal walls under !customcolors. Turning
+// customcolors on installs them; choosing RogueIBM in play then clears them
+// (clear_symsetentry()) and installs the rogue set's colours, which it has
+// none of. In the other order the walls end red.
+test('an import of our record keeps the glyph colours a rogue symset chosen in play cleared (FIELDS 14)', async () => {
+    const config = { seed: 4242, datetime: '20270502020700', tzOffset: -60,
+        nethackrc: 'OPTIONS=role:Valkyrie,race:human,gender:female,align:lawful,name:Alanna,!legacy,!tutorial,'
+            + '!splash_screen,symset:plain,!customcolors\nOPTIONS=glyph:G_hwall_main/red\n',
+        configfile_path: '/tmp/nhrc/recipes/options.c/color/.nethackrc' };
+    // Menu item n is customcolors and page 6's s is roguesymset, whose menu
+    // lists RogueIBM as g.
+    const colors = '#optionsfull\n>n\n';
+    const rogueIBM = '#optionsfull\n>>>>>s\ng';
+    for (const [steps, redWalls] of [[[colors, rogueIBM], 0], [[rogueIBM, colors], 20]]) {
+        const { played, reloaded } = await playThenImport(config, () => steps, ['\x12']);
+        assert.equal(played[0].flat().filter((c) => c.color === 1).length, redWalls, steps.join(' '));
+        assert.deepEqual(reloaded, played, steps.join(' '));
+    }
 });
 
 test('symbol overrides and warning symbols are C\'s go.ov_*_syms and gw.warnsyms (FIELDS 14)', async () => {

@@ -7937,7 +7937,13 @@ function _buildScreenOutput(cursorOnHero = true) {
     // getline.c raises ttyDisplay->inread before custompline reaches this
     // flush. C prints only dirty gbuf cells; a prompt must keep the physical
     // menu or text window over every clean map cell.
-    const bufferedOnly = (display.inread ?? 0) > 0;
+    // display.c docrt_flags() runs vision_recalc(2) before cls(), and its
+    // notice_all_mons() lines reach pline.c vpline()'s flush_screen(1)
+    // while a dismissed menu (wintty.c erase_menu_or_text()) is still on
+    // the terminal. The port prints those queued lines at the start of
+    // cls(), before its clear_nhwindow(WIN_MAP), so the same rule holds.
+    const bufferedOnly = (display.inread ?? 0) > 0
+        || (game.program_state?.in_docrt && game._inCls);
     // botl.c bot() leaves the physical status window untouched while
     // gb.bot_disabled is raised.  Keep those cells across the canonical
     // rebuild so a prompt preserves an already-painted status, while a

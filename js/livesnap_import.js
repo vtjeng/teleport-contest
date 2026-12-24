@@ -144,7 +144,8 @@ import { phase_of_the_moon, friday_13th, getnow } from './calendar.js';
 import { set_savefile_name } from './files.js';
 import { rcfile_only_this_option } from './cfgfiles.js';
 import { LUA_VERSION } from './version.js';
-import { maybe_shuffle_customizations } from './glyphs.js';
+import { maybe_shuffle_customizations, reset_customcolors } from './glyphs.js';
+import { reset_customsymbols } from './utf8map.js';
 import { assign_graphics, load_symset } from './symbols.js';
 import { add_menu_coloring_parsed, match_str2attr, match_str2clr } from './coloratt.js';
 import { parse_status_hl1 } from './options.js';
@@ -1880,6 +1881,10 @@ function restoreDisplayOptions(state, p) {
                 hilite.text = written;
         }
     }
+    // The rc file's customcolors and customsymbols installed the glyph
+    // customizations; the record's values reinstall them below if different.
+    const resetColors = (i.customcolors !== false) !== d.customColors;
+    const resetSymbols = (i.customsymbols !== false) !== d.customSymbols;
     Object.assign(i, { wc_hilite_pet: m.highlightPets, hilite_pile: m.highlightObjectPiles,
         getloc_usemenu: m.useLocationMenus, getpos_coords: flip(X.COORDS).get(m.coordinateDisplay) ?? 'n',
         getloc_filter: at(['none', 'view', 'area'], m.locationFilter), getloc_moveskip: m.skipSimilarTerrain,
@@ -1921,6 +1926,29 @@ function restoreDisplayOptions(state, p) {
     // (opt_need_redraw); the remembered glyphs it also rewrites are the
     // record's again in redraw().
     reglyph_darkroom(state);
+    // Our own record holds the glyph customizations the exporting game had
+    // installed (js/livesnap.js ttyScreen()), already shuffled for the
+    // record's object descriptions: at a command boundary moveloop_core()
+    // has run maybe_shuffle_customizations(), so none is pending.
+    const screen = p.extensions?.[X.TTY_SCREEN];
+    if (screen) {
+        state.gg.glyph_customizations = Array(G.MAX_GLYPH).fill(null);
+        for (const [glyph, entry] of screen.glyphCustomizations) state.gg.glyph_customizations[glyph] = { ...entry };
+        state.iflags.pending_customizations = false;
+        return;
+    }
+    // Another writer's record: when an option changed in play, options.c
+    // reset_needed_visuals() reinstalls the customizations for its new value
+    // when #options ends (glyphs.c reset_customcolors(), utf8map.c
+    // reset_customsymbols()), and deriveState() then shuffles them for the
+    // record's object descriptions, as a restore does. Only a changed option
+    // resets: a rogue symset chosen in play clears every glyph colour
+    // (symbols.c clear_symsetentry()) and reinstalls none for the primary
+    // set, which a reset would bring back. The record cannot say in which
+    // order options changed and Rogue levels were visited, which decides
+    // what is installed, so this is a guess.
+    if (resetColors) reset_customcolors(state);
+    if (resetSymbols) reset_customsymbols(state);
 }
 
 // Presentation (FIELDS 14): docrt(), then the glyphs the record says the
