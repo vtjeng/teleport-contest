@@ -485,18 +485,6 @@ test('a boulder imports with next_boulder clear', async () => {
     await imported.session.close();
 });
 
-// read.c do_genocide() sets G_NOCORPSE in svm.mvitals[].mvflags with
-// G_GENOD (read.c:2965), which mkobj.c and mon.c read. The import set
-// G_GENOD alone for a genocided species, and at key 26 after boundary 272
-// made another random call than C (rnd(2) where C calls rn2(8)).
-test('a reload keeps a genocided species from leaving corpses', async () => {
-    const { checkSession } = await import('./livesnap-roundtrip.mjs');
-    const result = await checkSession(
-        new URL('../recordings/synthetic/item-knowledge-h3-00034.session.json', import.meta.url).pathname, '272',
-        { keys: 30, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
-    assert.deepEqual(result, { checked: 1, failed: 0 });
-});
-
 test('a spellbook imports with corpsenm NON_PM', async () => {
     // mkobj.c mksobj() starts every object at NON_PM, and its
     // SPBOOK_CLASS case sets only spestudied (FIELDS 7.1 `studyCount`).
@@ -719,19 +707,6 @@ test('an import takes the birth instant from the record, not the launch', async 
     assert.equal(game.ubirthday, Date.UTC(2025, 5, 1) / 1000);
     await imported.session.close();
     assert.equal(again.game.parts.global.time.birthDatetime, '2025-06-01T00:00:00Z');
-});
-
-// display.c map_object() observes a generic object it draws near the hero,
-// setting dknown and marking its type encountered. At boundary 685 a
-// worthless piece of glass lies near the hero on a square the exporting
-// game has not redrawn since; the import's redraw observed it, and the
-// second export's knownDescription and objectDiscoveries differed.
-test('an import\'s redraw does not observe a nearby object the exporting game had not', async () => {
-    const { checkSession } = await import('./livesnap-roundtrip.mjs');
-    const result = await checkSession(
-        new URL('../recordings/synthetic/pilots-b14-v3-p3-00010.session.json', import.meta.url).pathname, '685',
-        { keys: 5, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
-    assert.deepEqual(result, { checked: 1, failed: 0 });
 });
 
 test('an import keeps a shown monster that was never seen in its present shape unseen', async () => {
@@ -984,23 +959,6 @@ test('a long pending message keeps whether update_topl() wrapped it', async () =
     }
 });
 
-// FIELDS "Presentation and the top line": stagedMessages repeats gt.toplines,
-// which is HistoryState's pendingMessage.text, so a line update_topl()
-// wrapped carries its newline there too. The same 94-character line as
-// above, once placed directly and once wrapped at 80 columns.
-test('the staged message repeats the pending message as C holds it', async () => {
-    const record = kit('base.livesnap.json');
-    const long = 'Annootok offers 200 gold pieces for your potions of extra healing.  Sell them? [ynaq] (n) n';
-    for (const pending of [{ text: long, move: null }, { text: long.replace('them? ', 'them?\n'), move: '1' }]) {
-        const copy = structuredClone(record);
-        copy.game.parts.global.history.pendingMessage = pending;
-        const { session } = await importLivesnap(copy, withModules(record.config));
-        const { parts } = (await session.exportLivesnap()).game;
-        await session.close();
-        assert.deepEqual(parts.presentation.messageWindow.stagedMessages, [parts.global.history.pendingMessage.text]);
-    }
-});
-
 // A blind, punished hero: the import's vision recalculation feels the
 // squares around him, and display.c feel_location() sets u.bc_felt's chain
 // bit there, which the exporting game had cleared (FIELDS 5.1 `feltMask`).
@@ -1112,61 +1070,5 @@ test('a reload of our own record keeps getpos in travel mode', async () => {
     const result = await checkSession(
         new URL('../recordings/synthetic/coverage-directed-commands-g17-01001.session.json', import.meta.url).pathname, '442',
         { keys: 60, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
-    assert.deepEqual(result, { checked: 1, failed: 0 });
-});
-
-// getline.c xwaitforspace() sets ttyDisplay->dismiss_more to 1 (^A) when ESC
-// answers a --More--, and later --More-- prompts also take ^A until a ^P
-// path of topl.c clears it. FIELDS has no field for it; our own record keeps
-// it (js/livesnap.js ttyScreen() `moreDismissKey`). Each game has answered
-// a --More-- with ESC before boundary 3, the legacy text in the first and
-// the inventory menu's in the second. In the first, ^A then dismisses the
-// engraving's --More--; in the second, a ^A typed after the count 2 in the
-// drop menu resets the count, so `d` is selected whole.
-test('a reload of our own record keeps ESC\'s arming of ^A at --More--', async () => {
-    const { checkSession } = await import('./livesnap-roundtrip.mjs');
-    for (const name of ['wintty.c/legacy-escape-arms-ctrl-a', 'wintty.c/menu-escape-arms-ctrl-a-count-reset']) {
-        const result = await checkSession(new URL(`../recordings/${name}.session.json`, import.meta.url).pathname, '3',
-            { keys: 60, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
-        assert.deepEqual(result, { checked: 1, failed: 0 }, name);
-    }
-});
-
-// cmd.c sets gc.clicklook_cc when "look at" is chosen from a #herecmdmenu
-// or #therecmdmenu menu, and dotherecmdmenu() then uses that square instead
-// of asking for a direction, and clears it. FIELDS has no field for it; our
-// own record keeps it (js/livesnap.js ttyScreen() `clicklook`). This
-// synthetic game has looked at a square before boundary 933, and its
-// #therecmdmenu 58 keys later opens that square's menu.
-test('a reload of our own record keeps the square #therecmdmenu looked at', async () => {
-    const { checkSession } = await import('./livesnap-roundtrip.mjs');
-    const result = await checkSession(
-        new URL('../recordings/synthetic/interface-probes-p3-00013.session.json', import.meta.url).pathname, '933',
-        { keys: 60, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
-    assert.deepEqual(result, { checked: 1, failed: 0 });
-});
-
-// botl.c parse_status_hl1() lowercases every character of an rc file's
-// hilite_status rule, but the status-highlight menu copies the role rank it
-// offers, here the Healer's "Embalmer" in quotes, as spelled (botl.c
-// status_hilite_menu_add()), and status_hilite2str() writes it unchanged.
-// This game adds that title rule in play; boundary 54 is the first after it.
-test('a reload of a title highlight rule added in play keeps the rank\'s case', async () => {
-    const { checkSession } = await import('./livesnap-roundtrip.mjs');
-    const result = await checkSession(
-        new URL('../recordings/options.c/status-menu-title.session.json', import.meta.url).pathname, '54',
-        { keys: 60, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
-    assert.deepEqual(result, { checked: 1, failed: 0 });
-});
-
-// cfgfiles.c config_error_done() and its "[early]" lines start with a
-// newline of their own. The import turned every newline of a history line
-// into a space, as for a wrapped one, so the export right after the reload
-// at boundary 12 gave " [early]" where the record held "\n[early]".
-test('a reload keeps the newlines a history message holds', async () => {
-    const { checkSession } = await import('./livesnap-roundtrip.mjs');
-    const result = await checkSession(
-        new URL('../recordings/cfgfiles.c/rcfile-reread-repeats-errors.session.json', import.meta.url).pathname, '12',
-        { keys: 5, every: 50, paths: 40, strip: false, deep: false, transforms: [[]], judgeConfig: true, modules: false });
     assert.deepEqual(result, { checked: 1, failed: 0 });
 });

@@ -1593,7 +1593,7 @@ function display_monster(x, y, monster, sightflags, wormTail, state = game) {
         );
 
         show_mon_or_warn(x, y, glyph, state);
-        if (!state.redrawingLivesnap) monster.meverseen = 1;
+        monster.meverseen = 1;
     }
 }
 
@@ -4194,9 +4194,7 @@ export function see_nearby_objects(state = game, { redraw = null } = {}) {
 // object_detect() gets for a mimic's gem or spellbook disguise (a copy of
 // cg.zeroobj with only the type set) is left unobserved and stays ']'.
 function observeNearbyObject(object, x, y, state) {
-    // Livesnap import paints the saved map without learning a new
-    // description or adding its type to the discovery list (FIELDS 7.1).
-    if (state.redrawingLivesnap || Hallucination(state.u)
+    if (Hallucination(state.u)
         || !object_is_generic(object)
         || !glyph_is_generic_object(generic_obj_to_glyph(object, state))
         || !cansee(x, y, state)) return;
@@ -4639,10 +4637,8 @@ export function see_monsters(state = game, env = {}) {
     let new_warn_obj_cnt = 0;
 
     /* steed and unseen engulfer/holder/holdee are recognized via touch */
-    if (!state.redrawingLivesnap) {
-        if (state.u.usteed) state.u.usteed.meverseen = 1;
-        if (state.u.ustuck) state.u.ustuck.meverseen = 1;
-    }
+    if (state.u.usteed) state.u.usteed.meverseen = 1;
+    if (state.u.ustuck) state.u.ustuck.meverseen = 1;
 
     const warn_of_mon = Warn_of_mon(state.u);
     const afterRepaint = (mon) => {
@@ -7937,13 +7933,7 @@ function _buildScreenOutput(cursorOnHero = true) {
     // getline.c raises ttyDisplay->inread before custompline reaches this
     // flush. C prints only dirty gbuf cells; a prompt must keep the physical
     // menu or text window over every clean map cell.
-    // display.c docrt_flags() runs vision_recalc(2) before cls(), and its
-    // notice_all_mons() lines reach pline.c vpline()'s flush_screen(1)
-    // while a dismissed menu (wintty.c erase_menu_or_text()) is still on
-    // the terminal. The port prints those queued lines at the start of
-    // cls(), before its clear_nhwindow(WIN_MAP), so the same rule holds.
-    const bufferedOnly = (display.inread ?? 0) > 0
-        || (game.program_state?.in_docrt && game._inCls);
+    const bufferedOnly = (display.inread ?? 0) > 0;
     // botl.c bot() leaves the physical status window untouched while
     // gb.bot_disabled is raised.  Keep those cells across the canonical
     // rebuild so a prompt preserves an already-painted status, while a
