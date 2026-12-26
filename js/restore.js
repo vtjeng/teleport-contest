@@ -866,7 +866,8 @@ function rest_other_levels(levels, state) {
         level.monlist = restmonchn(level.monlist, state);
         level.objlist = restobjchn(level.objlist, state);
         // getlev() under REST_LEVELS reads this level into the level
-        // globals: rest_rooms() leaves every room without a resident, and
+        // globals: rest_rooms() leaves every room without a resident and
+        // derives doorindex from the last room (restore.c:1185-1192), and
         // set_residency() gives one back only to a shop on the hero's own
         // level (u.uz). find_lev_obj() then runs its shop tests against
         // this level, so a shop here is untended (inhishop() also wants
@@ -877,10 +878,7 @@ function rest_other_levels(levels, state) {
         // resets it again afterwards, so nothing here keeps it.
         const view = Object.create(state);
         view.level = level;
-        for (const room of level.rooms ?? []) {
-            room.resident = null;
-            for (const sub of room.sbrooms ?? []) if (sub) sub.resident = null;
-        }
+        rest_rooms(view);
         for (let mtmp = level.monlist; mtmp; mtmp = mtmp.nmon)
             if (mtmp.isshk) set_residency(mtmp, false, view);
         find_lev_obj(level.objlist, view, false);

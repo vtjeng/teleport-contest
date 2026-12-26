@@ -2430,8 +2430,8 @@ function LevelDocument(w, lev) {
         map: MapRecord(lev),
         // FIELDS 8.1 doors: the first gd.doorindex entries. A level the hero
         // left keeps the index it had when savelev() ran; restore.c getlev()
-        // re-derives it from the last room only when the hero returns
-        // (js/mkroom.js rest_rooms()), so that value is not written here.
+        // re-derives it from the last room when the hero returns, or on every
+        // level when a saved game is restored (js/mkroom.js rest_rooms()).
         doors: level.doors.slice(0, level.doorindex).map(xy),
         rooms: Object.fromEntries(rooms.map(([id, r]) => [id, RoomRecord(w, id, r, roomIds, lev.current)])),
         roomOrder: rooms.map(([id]) => id),

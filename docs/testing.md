@@ -214,7 +214,6 @@ carry extra state in a presentation extension.
 | Livesnap export and import | `primarySymbolOverrides`, `rogueSymbolOverrides` and `warningCodePoints` always hold their defaults, and an import ignores the record's values. | FIELDS 14, `symbols.c`, `options.c` `assign_warnings()` | `0c516463` |
 | Livesnap export and import | `recoverableRememberedText`, the leading spaces hidden before an engraving's remembered text, is neither written nor read. | FIELDS 9.2, `engrave.c` `rest_engravings()` | `3f35853a` |
 | Livesnap export | A wrapped pending message appears in `stagedMessages` without its newlines. | FIELDS 14, `topl.c` `update_topl()` | `357f7256` |
-| Livesnap export | After an ordinary restore, engravings on the levels the hero has left keep their old `completionMove`. C sets it to the turn of the save. | `restore.c` `dorecover()`, `engrave.c` `rest_engravings()` | `2e813a87` |
 | Livesnap export | After an ordinary restore, an interrupted engraving keeps its text position and stylus. C holds neither. | `restore.c` `restgamestate()` | `ebed8041`, then `edfbed49` for its recording and test |
 | Livesnap export and import | The record shares the status-highlight arrays with the running game, so play after an export or import changes the record. | `botl.c` `status_hilite_times` and the arrays saved with it | `4a777a02` |
 | Livesnap import | A key bound in play to `h`, `K`, `y` or Space comes back unbound, because the import applies the keyboard layout after the bindings. | FIELDS 4.6, `cmd.c` `reset_commands()` | `25cc583d` |

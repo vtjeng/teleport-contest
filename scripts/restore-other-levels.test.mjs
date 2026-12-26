@@ -52,3 +52,31 @@ test('a restored game writes a departed level\'s engravings as finished at the t
     assert.equal(engravings.length, 1);
     assert.equal(engravings[0].completionMove, SAVE_TURN);
 });
+
+// The hero makes ledger 1, whose last door belongs to a niche or vault made
+// after the last room, so the level holds 22 doors and its rooms name 21.
+// A debug-mode level teleport leaves it, and the second segment restores.
+// getlev() derives gd.doorindex from the last room (restore.c:1185-1192)
+// and restlevelfile() writes the level with that index, so the restored
+// game's export of ledger 1 (FIELDS 8.1 `doors`) holds 21.
+const EXTRA_DOOR = new URL('../recordings/restore.c/rogue-level-restore-symset.session.json', import.meta.url);
+
+test('a restored game writes a departed level\'s doors up to the last room\'s', async () => {
+    const { segments } = normalizeSession(JSON.parse(readFileSync(EXTRA_DOOR, 'utf8')));
+    const storage = memoryStorage();
+    const doors = [];
+    for (const segment of segments) {
+        const { session, observation } = await createSession(launchConfig(segment, {}), { storage });
+        let obs = observation;
+        let last = null;
+        for (const key of ['', ...(segment.moves ?? '')]) {
+            if (key) obs = await session.step(key);
+            if (obs.phase !== 'command') continue;
+            const { game } = await session.exportLivesnap();
+            if (game.manifest.currentLevel !== 'level:1') last = game.parts['level:1'].doors.length;
+        }
+        doors.push(last);
+        await session.close();
+    }
+    assert.deepEqual(doors, [22, 21]);
+});
