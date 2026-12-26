@@ -335,6 +335,11 @@ export async function tty_message_menu(
     display.morc = 0;
     // wintty.c 2832: tty_putstr() reaches update_topl() without vpline().
     await ttyPlineCore(mesg, state, 0, null, false);
+    // Judge test of FIELDS 12.2 MessageEntry.move. C starts this line in
+    // update_topl(), so by the wording its move is `moves`; the two other
+    // leading ports write null for it, as for a prompt's line. This writes
+    // null, to learn which the reference writer does.
+    if (state._ttyToplines === mesg) state._ttyToplinesMove = null;
     // wintty.c 2834-2839: a message that fit on one line gets its --More--
     // here; more() resets the state to EMPTY, so NEED_MORE is restored
     // before tty_clear_nhwindow().

@@ -271,9 +271,8 @@ function retainedLevels(state) {
 // level entity is never mistaken for a global one; then the global chains:
 // hero inventory (C invent), the migration chains (gm.migrating_objs,
 // gm.migrating_mons, gm.mydogs), each level's used-up bill objects (gb.billobjs, which
-// FIELDS 10.2 makes global), a free ball and chain, the tutorial's
-// sequestered inventory (gmst_invent) and the objects freed since
-// dobjsfree() last ran (go.objs_deleted, placement `deleted`).
+// FIELDS 10.2 makes global), a free ball and chain, and the tutorial's
+// sequestered inventory (gmst_invent).
 function prepareWriter(state) {
     const w = new Writer(state);
     w.levels = retainedLevels(state);
@@ -293,7 +292,6 @@ function prepareWriter(state) {
     }
     for (const obj of [state.uball, state.uchain]) if (obj) w.claimObject(obj, 'global');
     for (const obj of chain(state.gmst_invent, 'nobj')) w.claimObject(obj, 'global');
-    for (const obj of chain(state.go?.objs_deleted, 'nobj')) w.claimObject(obj, 'global');
     return w;
 }
 
@@ -1189,19 +1187,11 @@ const CemeteryEntry = (c) => ({
     position: [c.frpx, c.frpy], known: Boolean(c.bonesknown),
 });
 
-// LevelMemory (FIELDS 11.2) of one mapseen record. Until dungeon.c
-// recalc_mapseen() copies a level's bonesinfo into final_resting_place
-// (on #overview, a newly seen room or leaving the level), FIELDS 11.2
-// writes the level part's cemetery instead; w.uncopiedCemeteries lists
-// those levels for our own reload (ttyScreen()).
-function levelMemory(w, m) {
-    const state = w.state;
+// LevelMemory (FIELDS 11.2) of one mapseen record.
+function levelMemory(state, m) {
     const f = m.feat;
-    const level = levelId(state, m.lev);
-    const uncopied = !m.final_resting_place && w.levels.find((lev) => lev.id === level)?.level.bonesinfo;
-    if (uncopied) w.uncopiedCemeteries.push(level);
     return {
-        level,
+        level: levelId(state, m.lev),
         features: {
             ...Object.fromEntries(FEATURE_ROWS.map(([wire, c]) => [wire, f[c]])),
             altarAlignment: MSALIGN[f.msalign],
@@ -1216,7 +1206,7 @@ function levelMemory(w, m) {
         // msrooms[] by unbiased room-number slot, only seen/untended ones.
         rooms: (m.msrooms ?? []).flatMap((r, i) => (r.seen || r.untended
             ? [{ room: `room:${i}`, seen: Boolean(r.seen), untended: Boolean(r.untended) }] : [])),
-        finalRestingPlaces: chain(m.final_resting_place || uncopied, 'next').map(CemeteryEntry),
+        finalRestingPlaces: chain(m.final_resting_place, 'next').map(CemeteryEntry),
         knownBranch: m.br ? `branch:${m.br.id}` : null,      // mapseen.br
     };
 }
@@ -1244,9 +1234,8 @@ function KnowledgeState(w) {
     }
     const eggKnowledge = eggs(state, state.mvitals);
     const levelOverview = {};
-    w.uncopiedCemeteries = [];
     for (const m of state.svm?.mapseenchn ?? []) {
-        const memory = levelMemory(w, m);
+        const memory = levelMemory(state, m);
         levelOverview[memory.level] = memory;
     }
     return {
@@ -2585,7 +2574,7 @@ function PresentationDocument(w) {
         statusTimeShown: state.flags.time && state._statusTimeShown != null
             && Number(state._statusTimeShown) !== state.moves ? int64(state._statusTimeShown) : null,
         extensions: { ...wizardOptions(w), ...statusHighlights(state),
-            ...display?.grid ? { [TTY_SCREEN]: ttyScreen(display, w) } : {} },
+            ...display?.grid ? { [TTY_SCREEN]: ttyScreen(display, state) } : {} },
     };
 }
 
@@ -2657,13 +2646,8 @@ function statusHighlights(state) {
 // later getpos() autodescribe adds " (no travel path)"; FIELDS has no field
 // for it, and another writer's record is read from the message history
 // (js/livesnap_import.js travelModeFromHistory()).
-// `uncopiedCemeteries` lists the levels whose finalRestingPlaces is the
-// level's own cemetery because mapseen has no copy yet (levelMemory()):
-// our import leaves those copies unmade, as dungeon.c overview_stats()
-// (#stats) counts only copies already made.
 export const TTY_SCREEN = 'io.github.vtjeng.teleport.tty-screen.v1';
-function ttyScreen(display, w) {
-    const state = w.state;
+function ttyScreen(display, state) {
     const raw = display.nomuxRaw;
     const stale = display.toplin === TOPLINE_EMPTY && state._pending_message
         && display.grid[0].map((c) => c.ch).join('').trimEnd() === state._pending_message.trimEnd() && state._pending_message;
@@ -2671,7 +2655,6 @@ function ttyScreen(display, w) {
     return { ...raw?.active ? { rawCursor: [raw.row, raw.col] } : {}, ...stale ? { staleTopLine: stale } : {},
         ...wt?.clipping ? { clip: [wt.clipx, wt.clipy, wt.clipxmax, wt.clipymax] } : {},
         ...state.iflags.getloc_travelmode ? { getlocTravelMode: true } : {},
-        uncopiedCemeteries: w.uncopiedCemeteries,
         rows: display.grid.map((row) => {
         const runs = [];
         for (const { ch, color, attr } of row) {

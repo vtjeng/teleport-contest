@@ -597,7 +597,7 @@ test('special-object stacking uses the default floor extraction integration', ()
     assert.equal(second.quan, 2);
     assert.equal(second.owt, 4);
     assert.equal(first.where, OBJ_DELETED);
-    assert.equal(state.go.objs_deleted, first); // mkobj.c dealloc_obj()
+    assert.equal(first.nobj, null);
     assert.equal(first.nexthere, null);
     assert.equal(level.objlist, second);
     assert.equal(level.objects[2][3], second);

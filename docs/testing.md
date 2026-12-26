@@ -209,6 +209,7 @@ carry extra state in a presentation extension.
 | Base, Livesnap | A message that contains its own newlines, such as an options-file error, loses them after a save and restore or a Livesnap reload, so `^P` draws it differently. | `topl.c` `save_msghistory()`, `tty_putmsghistory()` | `8bbb386f` |
 | Undo | With `AUTOCOMPLETE=undo,redo` in the rc file, or the same choice in the options menu, `#und` completes to `#undo`, and the `extmenu` menu lists both commands. | `UNDO.md`: the two commands "are never autocompleted" | `7508bf8c` |
 | Livesnap export | `travelTarget` is null once travel ends, as FIELDS 5.1 words it. C keeps `u.tx` and `u.ty`. The judge scored both readings alike. | `cmd.c` `dotravel_target()` | `47ed1aa5` |
+| Livesnap export | On a first visit to a bones level, `finalRestingPlaces` is empty until C copies the cemetery into the overview. | FIELDS 11.2, `dungeon.c` `recalc_mapseen()` | `0683c532` |
 | Livesnap export | `commandBindings` omits a movement key, an alias such as `^L`, or Space unbound in play, so a reload binds it again. | FIELDS 4.6, `cmd.c` `reset_commands()` | `a1a35a95` |
 | Livesnap export and import | `primarySymbolOverrides`, `rogueSymbolOverrides` and `warningCodePoints` always hold their defaults, and an import ignores the record's values. | FIELDS 14, `symbols.c`, `options.c` `assign_warnings()` | `0c516463` |
 | Livesnap export and import | `recoverableRememberedText`, the leading spaces hidden before an engraving's remembered text, is neither written nor read. | FIELDS 9.2, `engrave.c` `rest_engravings()` | `3f35853a` |
@@ -222,6 +223,7 @@ carry extra state in a presentation extension.
 | Livesnap import | An engraving or message that holds a non-ASCII byte is sized one byte too long per such byte, which `#stats` shows for engravings. | `engrave.c` `make_engr_at()`, `topl.c` `remember_topl()` | `0ec158ca` |
 | Livesnap import | A genocided species gets `G_GENOD` without `G_NOCORPSE`, so later random calls can differ. | `read.c` `do_genocide()`, `do_class_genocide()` | `43a1e9b0` |
 | Livesnap import | The import's redraw can record a discovery that the exporting game had not made. | FIELDS 6.1 and 7.1, `display.c` `map_object()` | `0ac7e091` |
+| Livesnap export and import | An object freed since the last command, such as a corpse that rotted away, is missing. C writes it with placement `deleted`. Undo fell from 63 to 62 of 64 cases with this change on 2026-12-22, and that drop was not explained. | FIELDS 7.1, `mkobj.c` `dealloc_obj()`, `dobjsfree()` | `6b3ef862`, `50bbab32` |
 
 ### Differences found in December without a published fix
 

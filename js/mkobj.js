@@ -1143,7 +1143,9 @@ function lifecycleEnv(env = {}) {
     };
 }
 
-// C ref: mkobj.c dealloc_obj(). Lifecycle hooks are resolved at their source
+// C ref: mkobj.c dealloc_obj(). JS collapses C's deferred OBJ_DELETED queue
+// into immediate oextra release; Lua-held objects retain oextra until their
+// references are released. Lifecycle hooks are resolved at their source
 // boundaries because timer cleanup determines whether a light remains.
 export function dealloc_obj(obj, env = {}) {
     const normalized = lifecycleEnv(env);
@@ -1212,13 +1214,10 @@ export function dealloc_obj(obj, env = {}) {
         obj.where = OBJ_LUAFREE;
         return obj;
     }
-    // mkobj.c dealloc_obj():2822-2826 queues the object on go.objs_deleted,
-    // still holding its oextra, until dobjsfree() frees it.
-    const go = (normalized.state.go ??= {});
+    obj.nobj = null;
     obj.nexthere = null;
+    obj.oextra = null;
     obj.where = OBJ_DELETED;
-    obj.nobj = go.objs_deleted ?? null;
-    go.objs_deleted = obj;
     return obj;
 }
 
@@ -3335,22 +3334,21 @@ export function obj_attach_mid(obj, mid) {
     return obj;
 }
 
-// C ref: mkobj.c dealloc_obj_real() (2834-2848): release oextra and zero
-// the struct; the port clears the two links that would keep other objects
-// alive and leaves the rest to garbage collection.
-export function dealloc_obj_real(obj) {
-    obj.oextra = null;
-    obj.nobj = null;
+// C ref: mkobj.c dealloc_obj_real() (2815-2827). In C, this releases oextra,
+// zeros the struct, and calls free(). The JS port uses garbage collection,
+// and the existing dealloc_obj() already clears oextra and sets
+// where = OBJ_DELETED. This function is a no-op in JS; it exists to complete
+// the C file's function list.
+export function dealloc_obj_real(_obj) {
+    // JS garbage collection handles deallocation.
 }
 
-// C ref: mkobj.c dobjsfree() (2851-2863). obj_extract_self() does nothing
-// for OBJ_DELETED.
-export function dobjsfree(state = game) {
-    while (state.go?.objs_deleted) {
-        const otmp = state.go.objs_deleted;
-        state.go.objs_deleted = otmp.nobj;
-        dealloc_obj_real(otmp);
-    }
+// C ref: mkobj.c dobjsfree() (2831-2843). In C, this walks go.objs_deleted
+// and calls dealloc_obj_real() on each. The JS port's dealloc_obj() does not
+// queue objects into go.objs_deleted (it marks them OBJ_DELETED and lets GC
+// reclaim them), so this function has nothing to process.
+export function dobjsfree(_state) {
+    // JS garbage collection handles deallocation; no deferred-free queue exists.
 }
 
 // ── Sanity-check functions (wizard mode only) ──
@@ -3394,8 +3392,9 @@ export function where_name(obj) {
 }
 
 // C ref: mkobj.c obj_sanity_check() (2947-3029). Checks all object lists
-// for consistency. go.objs_deleted is always empty here: moveloop_core()
-// runs dobjsfree() before sanity_check().
+// for consistency. go.objs_deleted is always empty here: dealloc_obj()
+// frees at once rather than queueing for dobjsfree(), which C runs before
+// sanity_check() in moveloop_core(), so that list is empty in C too.
 export async function obj_sanity_check(state = game) {
     await objlist_sanity(state.level.objlist ?? null, OBJ_FLOOR,
         'floor sanity', state);

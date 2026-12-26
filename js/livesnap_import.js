@@ -357,11 +357,7 @@ class Reader {
     constructor(state, parts) {
         this.state = state;
         this.parts = parts;
-        this.objects = new Map();  // o_id -> surviving obj
-        // shk.c obfree() can give a merged stack the deleted stack's o_id.
-        // FIELDS 3.1 keeps that ID on both, in separate parts. The deleted
-        // object must not share nobj with the survivor when dobjsfree() runs.
-        this.deleted = new Map();  // deleted Object record -> obj
+        this.objects = new Map();  // o_id -> obj
         this.monsters = new Map(); // m_id -> mon
         this.owner = new Map();    // entity -> part id
         for (const [id, part] of Object.entries(parts)) {
@@ -376,8 +372,7 @@ class Reader {
 
     allocObject(rec, part) {
         const obj = newObject({ o_id: idNumber(rec.id) });
-        if (rec.placement.kind === 'deleted') this.deleted.set(rec, obj);
-        if (rec.placement.kind !== 'deleted' || !this.objects.has(obj.o_id)) this.objects.set(obj.o_id, obj);
+        this.objects.set(obj.o_id, obj);
         this.owner.set(obj, part);
         return obj;
     }
@@ -1042,8 +1037,11 @@ function restoreHistoryState(state, h) {
     // entries", which end just before it; a full ring has no empty slots.
     const gap = h.oldestAtNextWrite ? rows - h.messages.length : 0;
     // A wrapped line's newlines replaced spaces (js/livesnap.js
-    // HistoryState()); the port keeps the text unwrapped.
-    const unwrap = (m) => (m.move == null ? m.text : m.text.replaceAll('\n', ' '));
+    // HistoryState()); the port keeps the text unwrapped. A line placed
+    // directly holds none, so only a line update_topl() started has them,
+    // whatever its move (tty_message_menu()'s line has none, js/tty_message.js).
+    const direct = (m) => m.move == null && !m.text.includes('\n');
+    const unwrap = (m) => m.text.replaceAll('\n', ' ');
     h.messages.forEach((m, n) => {
         const i = (base + n + (n > 0 ? gap : 0)) % rows;
         cw.data[i] = unwrap(m);
@@ -1054,9 +1052,8 @@ function restoreHistoryState(state, h) {
         // topl.c: a line update_topl() started keeps the newlines where it
         // wrapped, and ^P redraws it at those breaks; one placed directly (a
         // prompt's answer, putmsghistory() on restore) holds none and wraps
-        // at the screen edge (js/topl.js cw.unsplit). FIELDS 12.2 gives
-        // exactly the first kind a move, so a null move marks the second.
-        cw.unsplit[i] = m.move == null;
+        // at the screen edge (js/topl.js cw.unsplit).
+        cw.unsplit[i] = direct(m);
     });
     // A ring whose next write slot holds a message has wrapped; that slot
     // is then the oldest message's.
@@ -1067,8 +1064,8 @@ function restoreHistoryState(state, h) {
     // A line placed directly (a prompt's answer appended, a quest summary)
     // has no move and holds no wrap newlines, as in the ring above; it is put
     // back as topl.c left it, so ^P and the next export see it unsplit.
-    if (pm && pm.move == null) setToplinesDirectly(pm.text, state);
-    else setToplinesViaUpdateTopl(pm ? pm.text.replaceAll('\n', ' ') : '', state, !pm ? state._ttyToplinesMove : num(pm.move));
+    if (pm && direct(pm)) setToplinesDirectly(pm.text, state);
+    else setToplinesViaUpdateTopl(pm ? unwrap(pm) : '', state, !pm ? state._ttyToplinesMove : pm.move == null ? null : num(pm.move));
     state._ttyPreviousMessage = h.repeatSuppressionMessage;
     state.iflags.last_msg = at(X.MESSAGE_KIND, h.lastMessageKind);
     state.gl.last_hider = idNumber(h.lastHidingMonster);
@@ -1192,7 +1189,7 @@ function restoreDungeonState(state, d, levelIds) {
 }
 
 // KnowledgeState (FIELDS 11.2).
-function restoreKnowledgeState(state, k, generated, uncopiedCemeteries) {
+function restoreKnowledgeState(state, k, generated) {
     for (const [name, rec] of Object.entries(k.objectTypeKnowledge)) {
         const o = state.objects[ix('object', name)];
         const bound = (v, unseen) => (v === null ? unseen : num(v));
@@ -1219,10 +1216,7 @@ function restoreKnowledgeState(state, k, generated, uncopiedCemeteries) {
         const custom = m.customName ?? generated[m.level]?.annotation ?? null;
         if (custom) Object.assign(entry, { custom, custom_lth: custom.length });
         for (const room of m.rooms) entry.msrooms[unroom(room.room)] = { seen: room.seen ? 1 : 0, untended: room.untended ? 1 : 0 };
-        // Our own record names the levels whose list is the level's
-        // cemetery, not yet copied by dungeon.c recalc_mapseen().
-        if (!uncopiedCemeteries?.includes(m.level))
-            entry.final_resting_place = linked(m.finalRestingPlaces.map(restoreCemeteryEntry));
+        entry.final_resting_place = linked(m.finalRestingPlaces.map(restoreCemeteryEntry));
     }
 }
 
@@ -1622,7 +1616,7 @@ export async function import_livesnap(record, state) {
     const levels = new Map(Object.entries(parts).filter(([, p]) => p.format === 'nethack-livesnap-level-1')
         .map(([id, p]) => [id, id === currentId ? 0 : num(p.lastActiveMove)]));
     for (const part of Object.values(parts)) {
-        for (const rec of Object.values(part.entities?.objects ?? {})) fillObject(r, r.deleted.get(rec) ?? r.obj(rec.id), rec, levels);
+        for (const rec of Object.values(part.entities?.objects ?? {})) fillObject(r, r.obj(rec.id), rec, levels);
         for (const rec of Object.values(part.entities?.monsters ?? {})) fillMonster(r, r.mon(rec.id), rec, levels);
     }
     const time = global.time;
@@ -1635,8 +1629,7 @@ export async function import_livesnap(record, state) {
     state.svt.timer_id = num(id.nextTimer);
     state.hero_seq = num(id.heroSequence);
     restoreHero(r, global.hero);
-    restoreKnowledgeState(state, global.knowledge, global.dungeon.generatedLevels,
-        record.game.parts.presentation?.extensions?.[X.TTY_SCREEN]?.uncopiedCemeteries);
+    restoreKnowledgeState(state, global.knowledge, global.dungeon.generatedLevels);
     restoreProgressState(state, global.progress);
     restoreStaticOverlays(state, global.staticOverlays);
     restoreCommandContextState(r, global.commandContext);
@@ -1660,8 +1653,6 @@ export async function import_livesnap(record, state) {
     state.gm.migrating_mons = r.chain(go.migratingMonsters, 'nmon', (m) => r.mon(m));
     state.gm.migrating_objs = r.chain(go.migratingObjects, 'nobj');
     state.gm.mydogs = r.chain(go.followersInTransit, 'nmon', (m) => r.mon(m));
-    // go.objs_deleted: the objects dobjsfree() frees at the next command.
-    state.go.objs_deleted = r.chain([...r.deleted.values()], 'nobj', (o) => o);
     // Step 4: levels.
     const snaps = new Map();
     for (const [lid, part] of Object.entries(parts)) {

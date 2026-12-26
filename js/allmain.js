@@ -168,7 +168,7 @@ import {
 import { age_spells } from './spell.js';
 import { settrack } from './track.js';
 import { check_leash } from './apply.js';
-import { clear_splitobjs, dobjsfree } from './mkobj.js';
+import { clear_splitobjs } from './mkobj.js';
 import { makewish } from './zap.js';
 import { clear_bypasses } from './worn.js';
 import { amulet, intervene } from './wizard.js';
@@ -1053,9 +1053,6 @@ async function moveloop_core_body() {
         await end_of_input(g);
 
     maybe_shuffle_customizations(g);
-
-    // C ref: allmain.c:188 frees the objects deleted since the last call.
-    dobjsfree(g);
 
     // C allmain.c:194 clears object bypass marks before deciding whether this
     // input advances elapsed time. This is separate from movemon()'s tail, so
