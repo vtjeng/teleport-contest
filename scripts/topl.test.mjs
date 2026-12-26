@@ -622,3 +622,20 @@ test('addtoplRows wraps at column CO-1 as topl_putsym() does', () => {
     // An empty message is one empty row, as show_topl() clears row 0.
     assert.deepEqual(addtoplRows('', 80), ['']);
 });
+
+// cfgfiles.c config_erradd() and config_error_done() print their own
+// newlines. save_msghistory() and tty_putmsghistory() copy them verbatim.
+test('ordinary restore keeps literal newlines and the breaks inserted by update_topl()', () => {
+    const state = historyState();
+    const wide = 'error ' + 'a'.repeat(64);
+    const saved = ['\n[afternoon]', '\n1 error in .nethackrc.\n',
+        `\n${wide}\n${'b'.repeat(20)}\n`];
+    for (const message of saved) tty_putmsghistory(message, true, state);
+    tty_putmsghistory(null, true, state);
+    assert.equal(tty_getmsghistory(true, state), saved[0]);
+    assert.equal(tty_getmsghistory(false, state), saved[1]);
+    assert.equal(tty_getmsghistory(false, state), saved[2]);
+    assert.equal(tty_getmsghistory(false, state), null);
+    assert.deepEqual(msghistory_snapshot(false, state), [saved[0], saved[1],
+        `\n${wide} ${'b'.repeat(20)}\n`]);
+});

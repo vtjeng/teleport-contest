@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "segments": [
+    {
+      "seed": 4242,
+      "datetime": "20270502020700",
+      "tzOffset": -60,
+      "configfile_path": "/tmp/nhrc/recipes/options.c/customsymbols-kept-until-options-end/.nethackrc",
+      "nethackrc": "OPTIONS=role:Valkyrie,race:human,gender:female,align:lawful,playmode:debug,!legacy,!tutorial,!splash_screen,symset:Enhanced2\n",
+      "moves": "#optionsfull\n>op\n\n"
+    }
+  ],
+  "comment": "options.c reset_needed_visuals() witness: with the UTF-8 symset Enhanced2, #optionsfull turns customsymbols and dark_room off together. dark_room's vision_recalc(2) redraws the room while the walls' glyphmap[].u customizations are still installed, so wintty.c tty_print_glyph() prints them through g_pututf8() (blank in the recording) until reset_customsymbols() runs as #optionsfull ends and docrt() redraws them in ASCII."
+}
