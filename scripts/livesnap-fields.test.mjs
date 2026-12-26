@@ -442,10 +442,10 @@ test('statusConditionSort is the status-condition menu\'s sort order (FIELDS 14)
     assert.equal(again.game.parts.presentation.displayOptions.statusConditionSort, 'ranking');
 });
 
-test('a left level\'s room residents are null, as rest_rooms() reads them back (FIELDS 8.3)', async () => {
-    // mkroom.c rest_room() and rest_rooms() null every room's resident when a
-    // level file is read (mkroom.c:908, 928); only getlev()'s set_residency()
-    // puts a shopkeeper back, once the level is current again. Here a newt
+test('a left level keeps the room residents it was left with (FIELDS 8.3)', async () => {
+    // Like doors (FIELDS 8.1), a resident is what the level held when the hero
+    // left it, not the null mkroom.c rest_rooms() gives a level it reads back
+    // (mkroom.c:908, 928) until set_residency() finds the shopkeeper. A newt
     // made with debug mode's ^G is given level 1's first room by hand (any
     // monster and room would do), and ^V takes the hero to level 2.
     const config = rc('OPTIONS=playmode:debug\n');
@@ -464,7 +464,7 @@ test('a left level\'s room residents are null, as rest_rooms() reads them back (
     const record = await session.exportLivesnap();
     await session.close();
     assert.equal(record.game.manifest.currentLevel, 'level:2');
-    assert.equal(record.game.parts['level:1'].rooms['room:0'].resident, null);
+    assert.deepEqual(record.game.parts['level:1'].rooms['room:0'].resident, here.resident);
     assert.deepEqual(validateRecord(record), []);
     assert.deepEqual(diffRecords(canonicalRecord(await reexport(record, config)), canonicalRecord(record)), []);
 });
