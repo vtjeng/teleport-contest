@@ -866,8 +866,7 @@ function rest_other_levels(levels, state) {
         level.monlist = restmonchn(level.monlist, state);
         level.objlist = restobjchn(level.objlist, state);
         // getlev() under REST_LEVELS reads this level into the level
-        // globals: rest_rooms() leaves every room without a resident and
-        // derives doorindex from the last room (restore.c:1185-1192), and
+        // globals: rest_rooms() leaves every room without a resident, and
         // set_residency() gives one back only to a shop on the hero's own
         // level (u.uz). find_lev_obj() then runs its shop tests against
         // this level, so a shop here is untended (inhishop() also wants
@@ -878,7 +877,10 @@ function rest_other_levels(levels, state) {
         // resets it again afterwards, so nothing here keeps it.
         const view = Object.create(state);
         view.level = level;
-        rest_rooms(view);
+        for (const room of level.rooms ?? []) {
+            room.resident = null;
+            for (const sub of room.sbrooms ?? []) if (sub) sub.resident = null;
+        }
         for (let mtmp = level.monlist; mtmp; mtmp = mtmp.nmon)
             if (mtmp.isshk) set_residency(mtmp, false, view);
         find_lev_obj(level.objlist, view, false);
@@ -889,10 +891,6 @@ function rest_other_levels(levels, state) {
         saveobjchn(level.buriedobjlist, state);
         saveobjchn(saved.billobjs, state);
         rest_saved_level_regions(level, saved.regionMoves ?? saved.omoves, state.moves);
-        // getlev()'s rest_engravings() marks each engraving finished at the
-        // current turn (engrave.c:1636-1639), and restlevelfile() writes the
-        // level so.
-        rest_push_each(saved.head_engr, (ep) => { ep.engr_time = state.moves; }, 'nxt_engr');
         level_info(ledger, state).flags |= VISITED | LFILE_EXISTS;
         state._savedLevels[ledger] = { ...saved, regionMoves: state.moves };
     }
