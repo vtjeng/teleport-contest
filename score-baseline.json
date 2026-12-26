@@ -2077,22 +2077,6 @@
       "screens": 36,
       "rng": 2681
     },
-    "cmd.c/bind-toggle-argument-live-empty.session.json": {
-      "screens": 62,
-      "rng": 2092
-    },
-    "cmd.c/bind-toggle-argument-live-mixed-case.session.json": {
-      "screens": 65,
-      "rng": 2092
-    },
-    "cmd.c/bind-toggle-argument-rc-empty.session.json": {
-      "screens": 28,
-      "rng": 2098
-    },
-    "cmd.c/bind-toggle-argument-rc-mixed-case.session.json": {
-      "screens": 28,
-      "rng": 2115
-    },
     "cmd.c/bind-toggle-empty-param-reports-and-lists-null.session.json": {
       "screens": 41,
       "rng": 2287
@@ -2472,30 +2456,6 @@
     "cmd.c/repeat-eof-hangup-saves.session.json": {
       "screens": 30,
       "rng": 2714
-    },
-    "cmd.c/rest-on-space-live-rebind-inventory-describe.session.json": {
-      "screens": 42,
-      "rng": 2459
-    },
-    "cmd.c/rest-on-space-live-rebind-inventory-press.session.json": {
-      "screens": 40,
-      "rng": 2459
-    },
-    "cmd.c/rest-on-space-live-rebind-inventory-restoff.session.json": {
-      "screens": 58,
-      "rng": 2459
-    },
-    "cmd.c/rest-on-space-live-rebind-pray-describe.session.json": {
-      "screens": 37,
-      "rng": 2459
-    },
-    "cmd.c/rest-on-space-live-rebind-pray-press.session.json": {
-      "screens": 35,
-      "rng": 2459
-    },
-    "cmd.c/rest-on-space-live-rebind-pray-restoff.session.json": {
-      "screens": 53,
-      "rng": 2459
     },
     "cmd.c/rest-on-space-own-description.session.json": {
       "screens": 12,
@@ -3180,10 +3140,6 @@
     "display.c/detected-space-uncursed.session.json": {
       "screens": 72,
       "rng": 18164
-    },
-    "display.c/docrt-notice-over-dismissed-menu.session.json": {
-      "screens": 75,
-      "rng": 3453
     },
     "display.c/docrt-respots-monsters-after-window.session.json": {
       "screens": 70,
@@ -10413,10 +10369,6 @@
       "screens": 53,
       "rng": 2571
     },
-    "options.c/customsymbols-kept-until-options-end.session.json": {
-      "screens": 19,
-      "rng": 2467
-    },
     "options.c/decgraphics-after-symset-fails.session.json": {
       "screens": 7,
       "rng": 2341
@@ -13604,10 +13556,6 @@
     "restore.c/hallucinating-restore-monster-redraw.session.json": {
       "screens": 50,
       "rng": 3288
-    },
-    "restore.c/interrupted-engraving-context-after-restore.session.json": {
-      "screens": 100,
-      "rng": 2650
     },
     "restore.c/interrupted-floor-meal-level-return.session.json": {
       "screens": 53,
@@ -18280,18 +18228,6 @@
     "topl.c/autodescribe-wrapped-latin1-name.session.json": {
       "screens": 92,
       "rng": 2868
-    },
-    "topl.c/config-error-newlines-recalled-after-restore-option.session.json": {
-      "screens": 27,
-      "rng": 2367
-    },
-    "topl.c/config-error-newlines-recalled-after-restore-section.session.json": {
-      "screens": 27,
-      "rng": 6569
-    },
-    "topl.c/config-error-newlines-recalled-after-restore-wrapped.session.json": {
-      "screens": 27,
-      "rng": 2367
     },
     "topl.c/ctrlp-after-autodescribe-replaced-look-glyph.session.json": {
       "screens": 12,

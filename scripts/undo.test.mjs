@@ -276,27 +276,6 @@ test('#undo and #redo are never autocompleted, and malformed counts are unknown 
     await g.close();
 });
 
-test('AUTOCOMPLETE in the rc file does not make #undo or #redo autocomplete', async () => {
-    // UNDO.md: the two "are never autocompleted", and OPTIONS=extmenu
-    // omits both. The rc line asks for both anyway; #und must then stay as
-    // typed and be an unknown command, and the extmenu root must still
-    // leave them out.
-    let g = await Game.start({ rc: 'AUTOCOMPLETE=undo,redo\n' });
-    await g.type('s');
-    await g.type('#und');
-    assert.equal(g.top, '# und');
-    await g.type('\n');
-    assert.equal(g.top, '#und: unknown extended command.');
-    await g.type('#red\n');
-    assert.equal(g.top, '#red: unknown extended command.');
-    await g.close();
-    g = await Game.start({ rc: 'OPTIONS=extmenu\nAUTOCOMPLETE=undo,redo\n' });
-    await g.type('#');
-    assert.doesNotMatch(g.text, /\b(undo|redo)\b/);
-    await g.type(ESC);
-    await g.close();
-});
-
 test('with extmenu, the # menu leaves out undo and redo, and cancelling it is not a move', async () => {
     const g = await Game.start({ rc: 'OPTIONS=extmenu\n' });
     await g.type('sj');

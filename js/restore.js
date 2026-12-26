@@ -391,12 +391,6 @@ export async function dorestore(state = game) {
     await role_init(state);
     state.u = snapshot.u;
     state.context = snapshot.context;
-    // Sfi_context_info() reads svc.context.engraving.nextc back as a null
-    // pointer and the stylus as an address no restored object has; the
-    // engrave() occupation that would read them is not saved, and
-    // doengrave() resets both before the next one (engrave.c:1259-1261).
-    state.context.engraving.nextc = null;
-    state.context.engraving.stylus = null;
     state.plname = snapshot.plname;
     state.pl_character = snapshot.pl_character;
     // gu.urole and gu.urace are not in the save file: role_init() above set
@@ -897,10 +891,6 @@ function rest_other_levels(levels, state) {
         saveobjchn(level.buriedobjlist, state);
         saveobjchn(saved.billobjs, state);
         rest_saved_level_regions(level, saved.regionMoves ?? saved.omoves, state.moves);
-        // getlev()'s rest_engravings() marks each engraving finished at the
-        // current turn (engrave.c:1636-1639), and restlevelfile() writes the
-        // level so.
-        rest_push_each(saved.head_engr, (ep) => { ep.engr_time = state.moves; }, 'nxt_engr');
         level_info(ledger, state).flags |= VISITED | LFILE_EXISTS;
         state._savedLevels[ledger] = { ...saved, regionMoves: state.moves };
     }

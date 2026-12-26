@@ -526,11 +526,8 @@ export function numeric_glyph_customization(glyph, state) {
     const entry = state.gg?.glyph_customizations?.[glyph];
     if (!entry) return null;
     const result = {};
-    // wintty.c tty_print_glyph() prints glyphmap[].u whatever
-    // iflags.customsymbols says now: options.c reset_needed_visuals()
-    // removes it through utf8map.c reset_customsymbols() only when #options
-    // ends, and apply_customizations() reads the option when it installs.
-    if (entry.displayCh) result.displayCh = entry.displayCh;
+    if (entry.displayCh && state.iflags?.customsymbols !== false)
+        result.displayCh = entry.displayCh;
     if (entry.nhcolor && state.iflags?.customcolors !== false) {
         if ((entry.nhcolor & NH_BASIC_COLOR) !== 0) {
             result.basicColor = entry.nhcolor & 0xFFFFFF;
