@@ -44,7 +44,7 @@ function topline(state) {
 // remember_topl() (topl.c:188) and getline.c:220.  redotoplin()'s putsyms()
 // then wraps such a line at the terminal edge, splitting words.
 //
-// The port keeps gt.toplines without newlines in state._ttyToplines and lays
+// The port keeps gt.toplines without wrap newlines in state._ttyToplines and lays
 // it out with wrapTtyTopline(); state._ttyUnsplitToplines holds the same
 // text when the line was written directly, and null otherwise (see
 // toplineRows()).  The port keeps no other copy of the line.  Every writer
@@ -194,6 +194,32 @@ export function updateToplLines(message, columns) {
     }
     logicalLines.push(remaining);
     return logicalLines;
+}
+
+// C's gt.toplines mixes update_topl() breaks with literal newlines
+// (cfgfiles.c config_erradd(), Lua tracebacks). A space is safe to restore
+// only if wrapping puts the break back. Try the usual all-spaces case first.
+// For mixed text, work backwards. Each suffix keeps the latest possible
+// first split, so it cannot displace a valid split on the preceding row.
+export function unsplitToplLines(text, columns) {
+    if (!text.includes('\n') || text.length < columns) return text;
+    const flat = text.replaceAll('\n', ' ');
+    if (updateToplLines(flat, columns).join('\n') === text) return flat;
+    const tails = new Map();
+    const starts = [0, ...Array.from(text.matchAll(/\n/g), (m) => m.index + 1)];
+    for (const start of starts.reverse()) {
+        const rest = text.slice(start);
+        if (updateToplLines(rest, columns).length === 1) tails.set(start, rest);
+        else for (const [next, tail] of tails) {
+            const head = text.slice(start, next - 1);
+            const line = `${head} ${tail}`;
+            if (updateToplLines(line, columns)[0] === head) {
+                tails.set(start, line);
+                break;
+            }
+        }
+    }
+    return tails.get(0) ?? flat;
 }
 
 // C ref: topl.c update_topl()'s line splitting and byte cursor rules.
@@ -586,7 +612,7 @@ export async function tty_doprev_message(state = game) {
 // C's cw->data[] strings, oldest first.  An entry remember_topl() copied
 // from an update_topl() line holds that function's newlines; one copied
 // from a line written directly holds none.  The port's entries hold no
-// newlines and carry that difference in cw.unsplit, so this puts them back.
+// wrap newlines and carry that difference in cw.unsplit, so this puts them back.
 function savedHistory(state) {
     const cw = messageWindow(state);
     if (!cw?.data) return [];
@@ -627,7 +653,7 @@ function snapshot(state, purge) {
 // The port's callers read the text, so this returns it without
 // update_topl()'s newlines.
 export function msghistory_snapshot(purge = false, state = game) {
-    return snapshot(state, purge)?.map((entry) => entry.replaceAll('\n', ' '))
+    return snapshot(state, purge)?.map((entry) => unsplitToplLines(entry, state.nhDisplay?.cols ?? 80))
         ?? null;
 }
 export function free_msghistory_snapshot(_purged = false, state = game) {
@@ -683,7 +709,7 @@ export function tty_putmsghistory(message, restoring = false, state = game) {
 function setTopline(message, state) {
     const text = String(message);
     if (text.includes('\n'))
-        setToplinesViaUpdateTopl(text.replaceAll('\n', ' '), state, null);
+        setToplinesViaUpdateTopl(unsplitToplLines(text, state.nhDisplay?.cols ?? 80), state, null);
     else setToplinesDirectly(text, state);
     if (state.nhDisplay) state.nhDisplay.topMessage = state._ttyToplines;
 }

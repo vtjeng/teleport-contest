@@ -1,0 +1,14 @@
+{
+  "version": 5,
+  "comment": "Binds ~ to #toggle through an options-file BIND: cmd.c bind_key() leaves the parameter NULL when it is empty, so ?j lists it as \"(null)\" (glibc's %s of a null pointer, cmd.c 2846); then ~ runs it.",
+  "segments": [
+    {
+      "seed": 902710,
+      "datetime": "20260514093200",
+      "tzOffset": 0,
+      "configfile_path": "/tmp/nhrc/recipes/cmd.c/bind-toggle-argument-rc-empty/.nethackrc",
+      "nethackrc": "OPTIONS=name:Mina,role:Valkyrie,race:human,gender:female,align:lawful,!legacy,!tutorial,!splash_screen,pettype:none,!autopickup\nBIND=~:toggle()\n",
+      "moves": "\n.?j                    ~\u001b\u001b"
+    }
+  ]
+}
