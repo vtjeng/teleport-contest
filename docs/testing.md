@@ -188,6 +188,62 @@ The other pin files hold no deliberate gap. `NOT_GAP_LISTS` in
   paths. The `Unsupported*Error` throws and the `unported` class of
   `scripts/throw-site-list.json` are unfinished ports as well.
 
+### Fixes left out of the submitted code
+
+Read this table before you investigate a difference it describes, because a
+fix already exists. The judge scored each change flat or lower, and the added
+bytes lower the maintainability factor, so on 2026-12-26 Vincent chose the
+code of `9a5b343a` without them. Each commit below is in the history of
+`main`, up to `edfbed49`, with a test or a recording of the behavior. To
+restore a fix, cherry-pick its commits in the order given. Some fixes edit
+the same code, so restore several in the order `git log --reverse` lists
+them. "Our own records" are Livesnap records that this port wrote, which can
+carry extra state in a presentation extension.
+
+| Part | What the port does without the fix | Source | Commits |
+| --- | --- | --- | --- |
+| Base | Dismissing a full-screen menu redraws the whole map before "You notice" lines are answered. C keeps the menu on screen, with only the changed map cells drawn over it. | `display.c` `docrt_flags()`, `vision.c` `notice_all_mons()` | `17eb50d9` |
+| Base | Turning `customsymbols` off in `#optionsfull` drops installed Unicode glyphs at once. C keeps them until the command ends. | `wintty.c` `tty_print_glyph()`, `options.c` `reset_needed_visuals()` | `d1cfd543`, then `322bb51d` and `0dba1ed7` for reloads and `7ac3d497` for a pinned count |
+| Base | After `rest_on_space` binds Space and `#optionsfull` rebinds it, `&` still describes Space as `#wait`, and turning `rest_on_space` off unbinds the new command. | `cmd.c` `cmdbind_add()`, `update_rest_on_space()` | `aacff7d5` |
+| Base | The parameter of an rc file's `BIND` is lowercased (`toggle(TiMe)`), and an empty one is not listed as `(null)`. | `cmd.c` `bind_key()` | `2bd0528b` |
+| Base, Livesnap | A message that contains its own newlines, such as an options-file error, loses them after a save and restore or a Livesnap reload, so `^P` draws it differently. | `topl.c` `save_msghistory()`, `tty_putmsghistory()` | `8bbb386f` |
+| Undo | With `AUTOCOMPLETE=undo,redo` in the rc file, or the same choice in the options menu, `#und` completes to `#undo`, and the `extmenu` menu lists both commands. | `UNDO.md`: the two commands "are never autocompleted" | `7508bf8c` |
+| Livesnap export | `travelTarget` is null once travel ends, as FIELDS 5.1 words it. C keeps `u.tx` and `u.ty`. The judge scored both readings alike. | `cmd.c` `dotravel_target()` | `47ed1aa5` |
+| Livesnap export | On a first visit to a bones level, `finalRestingPlaces` is empty until C copies the cemetery into the overview. | FIELDS 11.2, `dungeon.c` `recalc_mapseen()` | `0683c532` |
+| Livesnap export | `commandBindings` omits a movement key, an alias such as `^L`, or Space unbound in play, so a reload binds it again. | FIELDS 4.6, `cmd.c` `reset_commands()` | `a1a35a95` |
+| Livesnap export and import | `primarySymbolOverrides`, `rogueSymbolOverrides` and `warningCodePoints` always hold their defaults, and an import ignores the record's values. | FIELDS 14, `symbols.c`, `options.c` `assign_warnings()` | `0c516463` |
+| Livesnap export and import | `recoverableRememberedText`, the leading spaces hidden before an engraving's remembered text, is neither written nor read. | FIELDS 9.2, `engrave.c` `rest_engravings()` | `3f35853a` |
+| Livesnap export | A wrapped pending message appears in `stagedMessages` without its newlines. | FIELDS 14, `topl.c` `update_topl()` | `357f7256` |
+| Livesnap export | After an ordinary restore, engravings on the levels the hero has left keep their old `completionMove`. C sets it to the turn of the save. | `restore.c` `dorecover()`, `engrave.c` `rest_engravings()` | `2e813a87` |
+| Livesnap export | After an ordinary restore, an interrupted engraving keeps its text position and stylus. C holds neither. | `restore.c` `restgamestate()` | `ebed8041`, then `edfbed49` for its recording and test |
+| Livesnap export and import | The record shares the status-highlight arrays with the running game, so play after an export or import changes the record. | `botl.c` `status_hilite_times` and the arrays saved with it | `4a777a02` |
+| Livesnap import | A key bound in play to `h`, `K`, `y` or Space comes back unbound, because the import applies the keyboard layout after the bindings. | FIELDS 4.6, `cmd.c` `reset_commands()` | `25cc583d` |
+| Livesnap import of our own records | Four values that FIELDS does not record return to their defaults: the extended-command key, the key that dismisses `--More--`, the `#therecmdmenu` square and the next message-history slot. The command that Space had before `rest_on_space` is also lost. | `cmd.c`, `getline.c`, `topl.c` | `0b703670`, `3cea204f` |
+| Livesnap import | A title highlight rule added in play is lowercased. | `botl.c` `status_hilite2str()`, `parse_status_hl1()` | `26eb13a2`, then `8712acf0` for a pinned count |
+| Livesnap import | A coalesced condition highlight rule that names 16 or more conditions is dropped. | FIELDS 14, `botl.c` `splitsubfields()` | `65b39f60` |
+| Livesnap import | An engraving or message that holds a non-ASCII byte is sized one byte too long per such byte, which `#stats` shows for engravings. | `engrave.c` `make_engr_at()`, `topl.c` `remember_topl()` | `0ec158ca` |
+| Livesnap import | A genocided species gets `G_GENOD` without `G_NOCORPSE`, so later random calls can differ. | `read.c` `do_genocide()`, `do_class_genocide()` | `43a1e9b0` |
+| Livesnap import | The import's redraw can record a discovery that the exporting game had not made. | FIELDS 6.1 and 7.1, `display.c` `map_object()` | `0ac7e091` |
+| Livesnap export and import | An object freed since the last command, such as a corpse that rotted away, is missing. C writes it with placement `deleted`. Undo fell from 63 to 62 of 64 cases with this change on 2026-12-22, and that drop was not explained. | FIELDS 7.1, `mkobj.c` `dealloc_obj()`, `dobjsfree()` | `6b3ef862`, `50bbab32` |
+
+### Differences found in December without a published fix
+
+These differences were found between 2026-12-22 and 2026-12-25. "Audit" marks
+one that a Codex audit reproduced and that has not been reproduced separately.
+Each affects Livesnap only, except where the row says otherwise.
+
+| Difference | Source | Reach |
+| --- | --- | --- |
+| `#wizloaddes` of a tower level on dungeon level 1 creates an up ladder whose destination is level 0. The export writes null, which the kit's schema rejects, so every later record of that game is invalid. | `sp_lev.c`; FIELDS 9.3 gives no value for it. | Debug mode: 26 save points in 2 generated games. |
+| After an import on the Rogue level with the `RogueEpyx` symbol set, the status line's gold symbol is blank. The exporting game shows `$`. | `do.c` `goto_level()` calls `check_gold_symbol()` after `assign_graphics()`; the import does not. | A save on the Rogue level with that symbol set. |
+| The port reads `customcolors`, and its table of UTF-8 symbols, each time it draws a glyph. C reads the installed customizations. This affects Base. | `wintty.c` `tty_print_glyph()`, `glyphs.c` | An option changed in `#optionsfull` before the screen is redrawn. No recording reaches it. |
+| The magic portal out of Fort Ludios has a null destination level in the export while the fort's entrance is unplaced. C's trap already holds a copy of the unplaced destination, whose ledger number equals a real level's. FIELDS does not say which to write. | `mklev.c` `place_branch()`, `mkmaze.c` `mkportal()` | A debug-mode level teleport to the fort before its entrance exists. |
+| After a reload, a later `#wizloadlua` can build a different level, because the free rectangles, room groups and Lua state counter are not saved. Audit. | `rect.c` `rnd_rect()`, `mklev.c` `makecorridors()`, `nhlua.c` | Debug mode: 6 of 52 early Lua reloads. |
+| Some keyboard changes made in play reload differently, including direction keys and several bindings of one command. Audit. | `cmd.c` `reset_commands()`, `get_changed_key_binds()` | 76 differences in the audit's keyboard probes, before the fixes in the table above. |
+| A status-highlight threshold of 2147483648 or more wraps in the saved rule. Audit. | `botl.c` `status_hilite2str()` | 20 of 112 probes changed the screen or the saved rule. |
+| Removing the name of an object or monster leaves an empty structure in C, which `#stats` counts. A reload drops it. Audit. | `do_name.c` `free_oname()`, `free_mgivenname()` | `#stats` after a reload: 15 probes. |
+| After a hero who quit the tutorial while in another form is reloaded, the hero's speed can differ. Audit. | FIELDS has no field for the separate form C keeps. | One probe: speed 12 after the reload, 16 before it. |
+
 ## Local recordings and the judge's host
 
 Read this section before comparing the port with a recording you made
