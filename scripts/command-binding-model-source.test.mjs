@@ -40,11 +40,7 @@ test('the binding model never reads flags', () => {
 test('every caller of createCommandBindingModel() fills the live table', () => {
     // `state.commandBindings ??= createCommandBindingModel(state)` creates
     // the table for a state a test built by hand; a call in any other form
-    // would build a second table. The exceptions build a table that is
-    // never the game's, and their count is pinned in both directions:
-    // js/livesnap.js commandBindingRecords() builds the default table for
-    // the saved layout, to find the default keys a player unbound.
-    const others = { 'livesnap.js': 1 };
+    // would build a second table.
     const live = /state\.commandBindings \?\?= createCommandBindingModel\(state\)/gu;
     const any = /(?<!function )createCommandBindingModel\(/gu;
     const callers = [];
@@ -54,7 +50,7 @@ test('every caller of createCommandBindingModel() fills the live table', () => {
         const calls = (text.match(any) ?? []).length;
         if (!calls) continue;
         callers.push(name);
-        assert.equal(calls, (text.match(live) ?? []).length + (others[name] ?? 0), name);
+        assert.equal(calls, (text.match(live) ?? []).length, name);
     }
     // The tutorial is one of them; a scan that found no caller would pass
     // while checking nothing.

@@ -18,10 +18,6 @@ import { unpunish } from '../js/read.js';
 import { newedog } from '../js/dog.js';
 import { kitModule } from './quendor-play.mjs';
 import { readFileSync } from 'node:fs';
-import { TTY_SCREEN } from '../js/livesnap.js';
-import { cmap_to_glyph, map_glyphinfo } from '../js/display.js';
-import { S_sink } from '../js/symbols.js';
-import { SYMBOL_INDEX_BY_NAME } from '../js/symbol_data.js';
 
 // A launch with every character choice set, so that only the welcome
 // message stands before the first command (seed 7 and the date are
@@ -193,62 +189,6 @@ test('a level loaded from bones lists its subrooms (FIELDS 8.1 roomOrder)', asyn
     assert.ok(checked > 0);
 });
 
-test('a bones level\'s overview lists its cemetery before recalc_mapseen() copies it (FIELDS 11.2)', async () => {
-    // recordings/bones.c/stoned-hero-statue-bones: the second game arrives
-    // on the first game's bones level. dungeon.c recalc_mapseen() copies the
-    // level's bonesinfo into mapseen.final_resting_place only on #overview,
-    // a newly seen room or leaving the level, so at the first checkpoint
-    // there the copy is absent and finalRestingPlaces falls back to the
-    // level part's entities.cemetery. A reload of that record must not make
-    // the copy either: dungeon.c overview_stats() (#stats) counts copies
-    // made, and would show an extra "cemetery" row.
-    const session = JSON.parse(readFileSync(new URL(
-        '../recordings/bones.c/stoned-hero-statue-bones.session.json', import.meta.url), 'utf8'));
-    const storage = memoryStorage();
-    const stats = async (play) => {
-        let o;
-        for (const key of '#stats\n') o = await play.step(key);
-        const shown = [];
-        for (let i = 0; i < 12 && o.phase === 'prompt'; i++) {
-            shown.push(o.screen.cells.map((row) => row.map((c) => c.ch).join('').trimEnd()));
-            o = await play.step(' ');
-        }
-        return shown;
-    };
-    let found = null;
-    for (const segment of session.segments) {
-        const config = launchConfig(segment);
-        const { session: play, observation } = await createSession(config, { storage });
-        let o = observation;
-        for (const key of recordedInputCodes(segment.moves)) {
-            if (o.phase === 'terminal') break;
-            o = await play.step(key);
-            if (o.phase !== 'command' || !game.level?.bonesinfo) continue;
-            const here = game.svm.mapseenchn.find((m) => m.lev.dnum === game.u.uz.dnum
-                && m.lev.dlevel === game.u.uz.dlevel);
-            if (here.final_resting_place) continue;
-            const record = await play.exportLivesnap();
-            found = { record, config, shown: await stats(play) };
-            break;
-        }
-        await play.close();
-        if (found) break;
-    }
-    assert.ok(found);
-    const { record, config, shown } = found;
-    const id = Object.keys(record.game.parts).find((p) => record.game.parts[p].entities?.cemetery?.length);
-    assert.deepEqual(record.game.parts.global.knowledge.levelOverview[id].finalRestingPlaces,
-        record.game.parts[id].entities.cemetery);
-    assert.ok(shown.flat().some((row) => /general, size/.test(row)));
-    assert.ok(!shown.flat().some((row) => /cemetery/.test(row)));
-    const { session: loaded } = await importLivesnap(structuredClone(record), config, { storage: memoryStorage() });
-    const again = await loaded.exportLivesnap();
-    assert.deepEqual(await stats(loaded), shown);
-    await loaded.close();
-    assert.deepEqual(diffRecords(canonicalRecord(again), canonicalRecord(record)), []);
-    assert.deepEqual(again.game.parts.presentation, record.game.parts.presentation);
-});
-
 test('a skeleton key\'s lock attempt is a picking method named by its object key (FIELDS 12.1)', async () => {
     // Debug mode wishes for a skeleton key (e) and a large box (f), drops
     // the box and locks it with the key at once: lock.c picklock() keeps
@@ -321,16 +261,12 @@ test('a punished hero\'s displayOrder is C\'s u.bc_order (FIELDS 5.1)', async ()
     assert.deepEqual(diffRecords(canonicalRecord(await reexport(stale, config)), canonicalRecord(stale)), []);
 });
 
-test('travelTarget keeps C\'s u.tx and u.ty after travel ends (FIELDS 5.1)', async () => {
-    // The kit's example saves copy C's raw values where FIELDS.md words a
-    // normalisation (savedHumanGender is u.mfemale's 0 for a female hero
-    // never polymorphed; roomNumberIndex is C's stale roomnoidx), and leave
-    // travelTarget null for a hero who never travelled, whose u.tx and u.ty
-    // are 0. So travelTarget is (u.tx, u.ty), kept after travel ends, and
-    // null only while both are 0. !tips keeps getpos()'s tip window away;
-    // `_`, three `h` and `.` travel three squares west of the start (any
-    // reachable square would do), and `l` steps back east, so the target
-    // differs from the hero's position and context.travel is clear.
+test('travelTarget is null once travel ends (FIELDS 5.1)', async () => {
+    // FIELDS 5.1: (u.tx, u.ty) while context.travel is set, null otherwise,
+    // though C keeps u.tx and u.ty after travel ends. !tips keeps getpos()'s
+    // tip window away; `_`, three `h` and `.` travel three squares west of
+    // the start (any reachable square would do), and `l` steps back east,
+    // so C's u.tx and u.ty still name the target and context.travel is clear.
     const config = rc('OPTIONS=!tips\n');
     const { session, observation } = await createSession(config, { storage: memoryStorage() });
     let o = observation;
@@ -343,7 +279,7 @@ test('travelTarget keeps C\'s u.tx and u.ty after travel ends (FIELDS 5.1)', asy
     const record = await session.exportLivesnap();
     await session.close();
     const { position, travelTarget } = record.game.parts.global.hero;
-    assert.deepEqual(travelTarget, [start[0] - 3, start[1]]);
+    assert.equal(travelTarget, null);
     assert.deepEqual(position, [start[0] - 2, start[1]]);
     assert.deepEqual(validateRecord(record), []);
     assert.deepEqual(diffRecords(canonicalRecord(await reexport(record, config)), canonicalRecord(record)), []);
@@ -372,106 +308,6 @@ test('gender is C\'s flags.female, the polymorphed form\'s, while polymorphed (F
     assert.equal(g.hero.polymorph.savedHumanGender, 'male');
     assert.deepEqual(validateRecord(record), []);
     assert.deepEqual(diffRecords(canonicalRecord(await reexport(record, config)), canonicalRecord(record)), []);
-});
-
-test('savedMealHungerCategory is written only while a meal defers its message, and a reload resumes it (FIELDS 12.1)', async () => {
-    // eat.c newuhs() keeps the pre-meal u.uhs in its static save_hs while
-    // saved_hs is set, then restores it when the meal ends (eat.c:3409) and
-    // gives back the weak hero's strength (eat.c:3462). FIELDS 12.1 writes
-    // the category only while one is pending, so the import must set
-    // saved_hs again: without it the field reloads as null when save_hs is
-    // SATIATED (0), and the resumed meal keeps the strength penalty.
-    const config = rc('OPTIONS=!tips\n');
-    const { session, observation } = await createSession(config, { storage: memoryStorage() });
-    let o = observation;
-    while (o.phase !== 'command') o = await session.step('\x1b');
-    game.saved_hs = true;
-    game.save_hs = 0; // SATIATED, the category written as null when none is pending
-    const record = await session.exportLivesnap();
-    await session.close();
-    assert.equal(record.game.parts.global.commandContext.savedMealHungerCategory, 'satiated');
-    assert.deepEqual(diffRecords(canonicalRecord(await reexport(record, config)), canonicalRecord(record)), []);
-
-    // recordings/synthetic/livesnap-rare-state-hungry-meal-139 is mid-meal
-    // with "weak" pending at its 173rd key, and -049 with "fainting" at its
-    // 194th; each meal ends within the next four keys, and C's status line
-    // then shows the strength restored.
-    for (const [name, at, strength] of [['139', 173, 'St:14'], ['049', 194, 'St:18/01']]) {
-        const segment = JSON.parse(readFileSync(new URL(
-            `../recordings/synthetic/livesnap-rare-state-hungry-meal-${name}.session.json`, import.meta.url), 'utf8')).segments[0];
-        const keys = recordedInputCodes(segment.moves);
-        const meal = launchConfig(segment);
-        const played = await createSession(meal, { storage: memoryStorage() });
-        for (const key of keys.slice(0, at)) await played.session.step(key);
-        const mid = await played.session.exportLivesnap();
-        await played.session.close();
-        assert.notEqual(mid.game.parts.global.commandContext.savedMealHungerCategory, null);
-        assert.ok(segment.steps[at + 4].screen.includes(`${strength} `));
-        const { session: resumed } = await importLivesnap(structuredClone(mid), meal, { storage: memoryStorage() });
-        let shown;
-        for (const key of keys.slice(at, at + 4)) shown = await resumed.step(key);
-        await resumed.close();
-        assert.equal(shown.screen.cells[22].map((c) => c.ch).join('').match(/St:\S+/)[0], strength);
-    }
-});
-
-test('a key bound or unbound in play keeps its binding on reload, movement keys, Space and an rc file\'s undone BIND included (FIELDS 4.6)', async () => {
-    // recipes/cmd.c/bind-command-first-param-live binds toggle(showexp) in
-    // #optionsfull's key-binding dialog, here to h (a movement key) and to
-    // Space, the two kinds cmd.c reset_commands() rebinds. Its menu row
-    // letter is k for this rc file; the recipe's h now picks another row.
-    // The bound key's next press must do what it did before the export. A
-    // third case binds v in the rc file, which play sets back to its
-    // default command, chronicle: the record then lists no binding, and the
-    // import must not keep the rc file's.
-    const segment = JSON.parse(readFileSync(new URL(
-        '../recipes/cmd.c/bind-command-first-param-live.session.json', import.meta.url), 'utf8')).segments[0];
-    const plays = [['h', '%', [{ key: 'h', command: 'toggle(showexp)' }]],
-        [' ', '%', [{ key: '<space>', command: 'toggle(showexp)' }]],
-        ['v', 'b:toggle:\nshowexp\n%', [], 'b:chronicle:\nv', 'BIND=v:inventory\n'],
-        // Unbound in play (the dialog's `a` row binds the key to nothing): a
-        // movement key and an alias, which get_changed_key_binds() omits.
-        ['h', 'b:toggle:\nshowexp\n%', [{ key: 'h', command: 'nothing' }], 'bah'],
-        ['\x0c', 'b:toggle:\nshowexp\n%', [{ key: '^L', command: 'nothing' }], 'ba\x0c']];
-    for (const [key, from, bindings, to = from.replace('%', key), rc = ''] of plays) {
-        const config = launchConfig(segment);
-        config.nethackrc += rc;
-        const moves = segment.moves.replace('      h', '      k').slice(0, -1).replace(from, to);
-        const { session } = await createSession(config, { storage: memoryStorage() });
-        let o;
-        for (const k of moves) o = await session.step(k);
-        assert.equal(o.phase, 'command');
-        const record = await session.exportLivesnap();
-        const before = await session.step(key);
-        await session.close();
-        assert.deepEqual(record.game.parts.global.gameplayFlags.commandBindings, bindings);
-        const { session: loaded } = await importLivesnap(structuredClone(record), config, { storage: memoryStorage() });
-        const again = await loaded.exportLivesnap();
-        const after = await loaded.step(key);
-        await loaded.close();
-        assert.deepEqual(diffRecords(canonicalRecord(again), canonicalRecord(record)), []);
-        assert.deepEqual(after.screen, before.screen);
-    }
-});
-
-test('play after an export or an import leaves the record unchanged', async () => {
-    // hitpointbar and time keep botl.c's status-highlight banks, which our
-    // own record carries (js/livesnap.js statusHighlights()); a few moves
-    // advance the turn shown and update the banks. The comparison is of the
-    // whole record, since canonicalRecord() drops parts.presentation.
-    const config = rc('OPTIONS=!tips,hitpointbar,time\n');
-    const { session, observation } = await createSession(config, { storage: memoryStorage() });
-    let o = observation;
-    while (o.phase !== 'command') o = await session.step('\x1b');
-    const record = await session.exportLivesnap();
-    const exported = JSON.stringify(record);
-    for (const key of 'hlhls') await session.step(key);
-    await session.close();
-    assert.equal(JSON.stringify(record), exported);
-    const { session: loaded } = await importLivesnap(record, config, { storage: memoryStorage() });
-    for (const key of 'hlhls') await loaded.step(key);
-    await loaded.close();
-    assert.equal(JSON.stringify(record), exported);
 });
 
 test('a migrating monster\'s believedHeroPosition is [0, 0] and its track empty (FIELDS 6.1)', async () => {
@@ -765,253 +601,4 @@ test('a dead vault guard grddead() parks is not a deleted node (FIELDS 6.1)', as
     }
     await session.close();
     assert.ok(seen > 0);
-});
-
-// The import reinstalls the glyph customizations for the record's
-// customsymbols and customcolors (options.c reset_needed_visuals()), not the
-// rc file's. Each game changes one option in play with #optionsfull and
-// redraws with ^R; an import of its record must redraw the same screen.
-// Enhanced2 has Unicode symbols, so turning customsymbols off (and an rc
-// file's !customsymbols turned on) changes about 90 map cells; a glyph
-// colour, under !customcolors turned on, changes 19. A rogue symset chosen
-// in play (menu items g and b) clears every glyph colour, the 20 red walls
-// included, so the import must not reinstall them.
-test('an import installs the glyph customizations for the record\'s customsymbols and customcolors (FIELDS 14)', async () => {
-    // Debug mode adds options to the #optionsfull menu; the rogue symset
-    // cases count menu pages in a normal game's menu.
-    const hero = 'OPTIONS=role:Valkyrie,race:human,gender:female,align:lawful,';
-    const debug = `${hero}playmode:debug,!legacy,!tutorial,!splash_screen`;
-    const normal = `${hero}name:Alanna,!legacy,!tutorial,!splash_screen`;
-    const screenText = (o) => o.screen.cells.map((row) => row.map((c) => `${c.ch}${c.color}${c.attr}`).join('')).join('\n');
-    const red = 'plain\nOPTIONS=glyph:G_hwall_main/red';
-    for (const [base, options, keys] of [[debug, 'Enhanced2', '>o\n'], [debug, 'Enhanced2,!customsymbols', '>o\n'],
-        [debug, 'plain,!customcolors\nOPTIONS=glyph:G_hwall_main/red', '>np\n'],
-        [normal, red, '>>>>>s\ng'], [normal, red, '>>>>>s\nb']]) {
-        const config = { seed: 4242, datetime: '20270502020700', tzOffset: -60,
-            nethackrc: `${base},symset:${options}\n`,
-            configfile_path: '/tmp/nhrc/recipes/options.c/color/.nethackrc' };
-        const { session } = await createSession(config, { storage: memoryStorage() });
-        let o;
-        for (const k of `#optionsfull\n${keys}`) o = await session.step(k);
-        // The toggle message stops for --More-- when it does not fit.
-        if (o.phase === 'prompt') o = await session.step('\n');
-        assert.equal(o.phase, 'command', `${options} ${keys}`);
-        const record = await session.exportLivesnap();
-        const redrawn = await session.step('\x12');
-        await session.close();
-        // The rogue cases chose a set, and lost the red walls with it.
-        if (keys.includes('s'))
-            assert.ok(redrawn.screen.cells.flat().every((c) => c.color !== 1), keys);
-        // Without the port's tty-screen extension, as another writer's
-        // record is, the import reinstalls for an option the record changed.
-        for (const ours of [true, false]) {
-            const copy = structuredClone(record);
-            if (!ours) delete copy.game.parts.presentation.extensions[TTY_SCREEN];
-            const imported = await importLivesnap(copy, config, { storage: memoryStorage() });
-            const again = await imported.session.step('\x12');
-            await imported.session.close();
-            assert.equal(screenText(again), screenText(redrawn), `${options} ${keys} ${ours}`);
-        }
-    }
-});
-
-// The glyph customizations a game has installed depend on the order of its
-// option changes and Rogue-level visits: symbols.c assign_graphics() swaps
-// symbol sets without reinstalling them, a symset chosen in play clears
-// every glyph colour (clear_symsetentry()) and installs only its own set's
-// (do_symset()), and #optionsfull reinstalls for gc.currentgraphics
-// (reset_needed_visuals()). FIELDS 14 has the flags only, so the port's own
-// record carries what is installed. Each game plays `steps` (answering any
-// --More-- with a space), exports, and plays `then`; an import of the record
-// must show the same screens.
-async function playThenImport(config, steps, then) {
-    const play = async (session, keys) => {
-        let o;
-        for (const k of keys) o = await session.step(k);
-        for (let i = 0; i < 8 && o.phase === 'prompt'; i++) o = await session.step(' ');
-        return structuredClone(o.screen.cells);
-    };
-    const { session } = await createSession(config, { storage: memoryStorage() });
-    const rogueLevel = game.rogue_level.dlevel;
-    for (const keys of steps(rogueLevel)) await play(session, keys);
-    const record = await session.exportLivesnap();
-    const played = [];
-    for (const keys of then) played.push(await play(session, keys));
-    await session.close();
-    const imported = await importLivesnap(structuredClone(record), config, { storage: memoryStorage() });
-    const reloaded = [];
-    for (const keys of then) reloaded.push(await play(imported.session, keys));
-    await imported.session.close();
-    return { played, reloaded };
-}
-
-// Enhanced2 under !customsymbols, with customsymbols turned on before or
-// after a debug-mode level teleport to the Rogue level. Turning it on there
-// installs the rogue set's Unicode symbols (Enhanced1, the "rogue" games) or
-// none (RogueEpyx is no UTF-8 set); the primary set's stay uninstalled when
-// the hero goes back to level 1, where 44 walls show as '-'. Turned on
-// before, Enhanced2's are installed and kept on both levels.
-test('an import of our record keeps the glyph customizations a Rogue-level visit left (FIELDS 14)', async () => {
-    for (const rogueSet of ['Enhanced1', 'RogueEpyx']) for (const onRogueLevel of [false, true]) {
-        const config = { seed: 4242, datetime: '20270502020700', tzOffset: -60,
-            nethackrc: 'OPTIONS=role:Valkyrie,race:human,gender:female,align:lawful,name:Alanna,!legacy,!tutorial,'
-                + '!splash_screen,playmode:debug,symset:Enhanced2,!customsymbols,pettype:none,!tips,!autopickup\n'
-                + `OPTIONS=roguesymset:${rogueSet}\n`,
-            configfile_path: '/tmp/nhrc/recipes/options.c/color/.nethackrc' };
-        const toggle = '#optionsfull\n>o\n';
-        const { played, reloaded } = await playThenImport(config,
-            (rogueLevel) => (onRogueLevel ? [`\x16${rogueLevel}\n`, toggle] : [toggle, `\x16${rogueLevel}\n`]),
-            ['\x12', '\x161\n', '\x12']);
-        const label = `${rogueSet} ${onRogueLevel}`;
-        // The map rows of the Rogue level's redraw: its status line's gold
-        // symbol differs after any import there (botl.c check_gold_symbol(),
-        // which goto_level() calls and restore.c does not), a separate gap.
-        assert.deepEqual(reloaded[0].slice(1, 22), played[0].slice(1, 22), label);
-        assert.deepEqual(reloaded[2], played[2], label);
-        if (rogueSet === 'RogueEpyx' && onRogueLevel)
-            assert.equal(played[2].flat().filter((c) => c.ch === '-').length, 44, 'the 44 walls stay ASCII');
-    }
-});
-
-// An rc file's red horizontal walls under !customcolors. Turning
-// customcolors on installs them; choosing RogueIBM in play then clears them
-// (clear_symsetentry()) and installs the rogue set's colours, which it has
-// none of. In the other order the walls end red.
-test('an import of our record keeps the glyph colours a rogue symset chosen in play cleared (FIELDS 14)', async () => {
-    const config = { seed: 4242, datetime: '20270502020700', tzOffset: -60,
-        nethackrc: 'OPTIONS=role:Valkyrie,race:human,gender:female,align:lawful,name:Alanna,!legacy,!tutorial,'
-            + '!splash_screen,symset:plain,!customcolors\nOPTIONS=glyph:G_hwall_main/red\n',
-        configfile_path: '/tmp/nhrc/recipes/options.c/color/.nethackrc' };
-    // Menu item n is customcolors and page 6's s is roguesymset, whose menu
-    // lists RogueIBM as g.
-    const colors = '#optionsfull\n>n\n';
-    const rogueIBM = '#optionsfull\n>>>>>s\ng';
-    for (const [steps, redWalls] of [[[colors, rogueIBM], 0], [[rogueIBM, colors], 20]]) {
-        const { played, reloaded } = await playThenImport(config, () => steps, ['\x12']);
-        assert.equal(played[0].flat().filter((c) => c.color === 1).length, redWalls, steps.join(' '));
-        assert.deepEqual(reloaded, played, steps.join(' '));
-    }
-});
-
-test('symbol overrides and warning symbols are C\'s go.ov_*_syms and gw.warnsyms (FIELDS 14)', async () => {
-    // SYMBOLS gives the primary table a pchar (S_sink, as `=`) and a
-    // monster class (S_ant, read case-blind by symbols.c match_sym() and
-    // written in loadsyms[]'s spelling, S_ANT); ROGUESYMBOLS gives the Rogue
-    // table its own boulder; WARNINGS gives level 1 a 0, which
-    // options.c assign_warnings() skips, so that level keeps its `1`.
-    const config = rc('SYMBOLS=S_sink:=,S_ant:x\nROGUESYMBOLS=S_boulder:0\nWARNINGS=97 0 99 100 101 102\n');
-    const record = await exportAtFirstCommand(config);
-    const display = record.game.parts.presentation.displayOptions;
-    // Code points: `=` 61, `x` 120, `0` 48; in C index order (pchars,
-    // then monster classes, then the "other" symbols).
-    assert.deepEqual(display.primarySymbolOverrides, [
-        { symbol: 'S_sink', codePoint: 61 }, { symbol: 'S_ANT', codePoint: 120 }]);
-    assert.deepEqual(display.rogueSymbolOverrides, [{ symbol: 'S_boulder', codePoint: 48 }]);
-    // The rc file's numbers, but 49 (`1`, the default) for the 0.
-    assert.deepEqual(display.warningCodePoints, [97, 49, 99, 100, 101, 102]);
-});
-
-test('an import draws the record\'s symbol overrides under an rc file without them (FIELDS 14)', async () => {
-    // A reference save carries its overrides in the record, so an import
-    // must not depend on reading them again from the rc file. The record
-    // is exported with SYMBOLS and WARNINGS, then imported under the plain
-    // rc file (its config rewritten to match, as the adapter requires).
-    const record = await exportAtFirstCommand(rc('SYMBOLS=S_sink:=\nROGUESYMBOLS=S_boulder:0\nWARNINGS=97 98 99 100 101 102\n'));
-    const plain = rc('');
-    record.config.nethackrc = plain.nethackrc;
-    const { session } = await importLivesnap(structuredClone(record), plain, { storage: memoryStorage() });
-    // A sink is drawn `=` (61), not the default `{` (123).
-    assert.equal(map_glyphinfo(cmap_to_glyph(S_sink, game), game).ttychar, 61);
-    assert.equal(game.go.ov_rogue_syms[SYMBOL_INDEX_BY_NAME.s_boulder], 48);
-    assert.deepEqual(game.gw.warnsyms, [97, 98, 99, 100, 101, 102]);
-    const again = await session.exportLivesnap();
-    await session.close();
-    assert.deepEqual(again.game.parts.presentation.displayOptions, record.game.parts.presentation.displayOptions);
-});
-
-test('condition highlights coalesced past the rc parser limits reload whole (FIELDS 14)', async () => {
-    // Two short rc rules, all/green and then deaf/red, leave 29 conditions
-    // green, and FIELDS 14 writes them as one rule naming all 29. Read back
-    // through parse_status_hl1() as one string, that rule passes both
-    // splitsubfields()'s 16-subfield limit and the QBUFSZ byte limit
-    // (botl.c 2605, 2690), so the hero's Blind lost its green after ^R.
-    const config = { ...rc('OPTIONS=color,blind,statushilites:4\n'
-        + 'OPTIONS=hilite_status:condition/all/green\nOPTIONS=hilite_status:condition/deaf/red\n'),
-    configfile_path: '/tmp/nhrc/checks/condition-highlights/.nethackrc' };
-    const { session, observation } = await createSession(config, { storage: memoryStorage() });
-    let o = observation;
-    while (o.phase !== 'command') o = await session.step(' ');
-    const record = structuredClone(await session.exportLivesnap());
-    const rules = record.game.parts.presentation.displayOptions.statusHighlightRules;
-    assert.ok(rules.some((rule) => rule.startsWith('condition/') && rule.split('+').length === 29));
-    const continued = await session.step('\x12');
-    await session.close();
-    const { session: reloaded } = await importLivesnap(structuredClone(record), config, { storage: memoryStorage() });
-    const after = await reloaded.step('\x12');
-    await reloaded.close();
-    assert.deepEqual(after.screen.cells[23], continued.screen.cells[23]);
-    assert.deepEqual(diffRecords(canonicalRecord(await reexport(record, config)), canonicalRecord(record)), []);
-});
-
-test('an engraving holding a non-ASCII byte keeps its #stats size through a reload (FIELDS 9.2)', async () => {
-    // Byte 0xe9 is one byte in C's engr_txt, so make_engr_at() allocates
-    // three texts of two bytes each: #stats shows 64 + 6 = 70. Sized as
-    // UTF-8 on import, it became 64 + 9 = 73.
-    const config = { seed: 1148222, datetime: '20260514140500', tzOffset: 0,
-        configfile_path: '/tmp/nhrc/checks/engrave-text/.nethackrc',
-        nethackrc: 'OPTIONS=name:Audra,role:Wizard,race:elf,align:chaotic,gender:female,playmode:debug,'
-            + 'pettype:none,!tutorial,!legacy,!splash_screen,!debug_mongen,!autopickup,!tips\n' };
-    const stats = async (session) => {
-        let o;
-        for (const key of '#stats\n') o = await session.step(key);
-        await session.close();
-        return o.screen.cells.map((row) => row.map((c) => c.ch).join('').trim())
-            .find((row) => row.startsWith('engravings,'));
-    };
-    const { session } = await createSession(config, { storage: memoryStorage() });
-    for (const key of 'E- \xe9\n') await session.step(key);
-    const record = structuredClone(await session.exportLivesnap());
-    const before = await stats(session);
-    assert.match(before, / 70$/u);
-    const { session: reloaded } = await importLivesnap(record, config, { storage: memoryStorage() });
-    assert.equal(await stats(reloaded), before);
-});
-
-test('a returned-to level keeps its remembered engraving text\'s hidden prefix (FIELDS 9.2)', async () => {
-    // engrave.c rest_engravings() steps both text pointers past leading
-    // spaces when a level is restored, but the storage keeps them, and the
-    // level's next save_engravings() writes them out again (engrave.c
-    // 1632-1635). With checkpoint off nothing saves the level on arrival
-    // (do.c 1396), so after levelport 2 and back to 1 the remembered text
-    // of this seed's engraving has a hidden leading space. The record
-    // carries it as recoverableRememberedText; without it, a reload saved
-    // the departed level one space short.
-    const config = { seed: 553893, datetime: '20281213120500', tzOffset: 0,
-        configfile_path: '/tmp/nhrc/checks/remembered-prefix/.nethackrc',
-        nethackrc: 'OPTIONS=name:Amber,role:Wizard,race:human,align:chaotic,gender:female,playmode:debug,'
-            + 'pettype:none,!tutorial,!legacy,!splash_screen,!debug_mongen,!autopickup,!tips,!checkpoint\n' };
-    const play = async (session, keys, o) => {
-        for (const key of keys) o = await session.step(key);
-        for (let i = 0; i < 6 && o.phase === 'prompt'; i++) o = await session.step(' ');
-        return o;
-    };
-    const { session, observation } = await createSession(config, { storage: memoryStorage() });
-    let o = await play(session, '', observation);
-    o = await play(session, '\x162\n', o);
-    o = await play(session, '\x161\n', o);
-    assert.equal(o.phase, 'command');
-    let hidden = 0;
-    for (let ep = game.head_engr; ep; ep = ep.nxt_engr) hidden += ep.remembered_text_offset ?? 0;
-    assert.ok(hidden > 0);
-    const record = structuredClone(await session.exportLivesnap());
-    const level = record.game.parts[record.game.manifest.currentLevel];
-    assert.ok(Object.values(level.entities.engravings).some((e) => e.recoverableRememberedText));
-    o = await play(session, '\x162\n', o);
-    const continued = await session.exportLivesnap();
-    await session.close();
-    const { session: reloaded } = await importLivesnap(structuredClone(record), config, { storage: memoryStorage() });
-    await play(reloaded, '\x162\n', { phase: 'command' });
-    const after = await reloaded.exportLivesnap();
-    await reloaded.close();
-    assert.deepEqual(diffRecords(canonicalRecord(after), canonicalRecord(continued)), []);
 });

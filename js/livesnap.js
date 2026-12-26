@@ -87,7 +87,6 @@ import {
     ROOM_INDEX, depth, lastseentyp_grid, ledger_no, ledger_to_dlev, ledger_to_dnum,
 } from './dungeon.js';
 import { dungeon_at } from './dungeon_table.js';
-import { isok } from './cmd_isok.js';
 import { menuOverlay } from './tty_menu.js';
 import { updateToplLines } from './topl.js';
 import { status_hilite_linestr_done, status_hilite_linestr_gather } from './display.js';
@@ -99,7 +98,6 @@ import { init_oracles } from './rumors.js';
 import { RANDOM_TEXT_FILES } from './random_text_data.js';
 import { lcase } from './hacklib.js';
 import { changed_key_binds, key2txt } from './cmd.js';
-import { createCommandBindingModel } from './command_bindings.js';
 import { AUTOCOMP_ADJ, AUTOCOMPLETE, extcmdlist } from './extcmdlist_data.js';
 import {
     ALTAR, DBWALL, DOOR, DRAWBRIDGE_DOWN, DRAWBRIDGE_UP, FOUNTAIN, G_EXTINCT, G_GENOD,
@@ -115,9 +113,6 @@ import {
     S_vwall,
 } from './symbols.js';
 import * as G from './glyph_offsets.js';
-import { sourceSymbolNamesByIndex } from './glyph_ids.js';
-import { MONSTER_CLASSES } from './monsters.js';
-import { SYM_OFF_M } from './symbol_data.js';
 
 // ── Wire helpers (FIELDS 1) ──
 
@@ -463,22 +458,6 @@ const PREVMSG = { s: 'single message', c: 'combination', f: 'full history', r: '
 // only inside hide_unhide_msgtypes()'s bracket, never at a command boundary.
 export const MSGTYPE_ACTIONS = ['show', 'suppress repeats', 'hide', 'stop for acknowledgement'];
 
-// FIELDS 4.6's non-default key bindings. cmd.c get_changed_key_binds(),
-// which #saveoptions writes, lists the player's BINDs off their compiled-in
-// key, then `nothing` for each unbound extcmdlist[] key; it leaves out a
-// movement key, an alias or Space that was unbound, which a reload would
-// then bind again. Judge test: each of those is added as `nothing`, found
-// against the default table for the saved layout and rest_on_space. The
-// key is cmd.c key2txt()'s spelling, which is FIELDS 4.6's.
-export function commandBindingRecords(s) {
-    const pairs = changed_key_binds(s);
-    const bound = new Set([...s.commandBindings.bindings.map((b) => b.key & 0xFF), ...pairs.map(([k]) => k)]);
-    const defaults = createCommandBindingModel({ iflags: s.iflags,
-        commandOperations: [{ type: 'rest_on_space', enabled: s.flags.rest_on_space }] });
-    for (const { key } of defaults.bindings) if (!bound.has(key & 0xFF)) pairs.push([key & 0xFF, 'nothing']);
-    return pairs.map(([k, command]) => ({ key: key2txt(k), command }));
-}
-
 function GameplayFlags(w) {
     const s = w.state;
     const f = s.flags;
@@ -524,7 +503,11 @@ function GameplayFlags(w) {
         // returns the first match from the head, FIELDS 4.6's first-match order.
         messageRules: chain(s.gp?.plinemsg_types, 'next').map((rule) => ({
             pattern: rule.pattern, action: MSGTYPE_ACTIONS[Math.abs(rule.msgtype)] })),
-        commandBindings: commandBindingRecords(s),
+        // The non-default bindings exactly as cmd.c get_changed_key_binds()
+        // lists them for #saveoptions: the player's BINDs off their
+        // compiled-in key, then `nothing` for each unbound default key. The
+        // key is cmd.c key2txt()'s spelling, which is FIELDS 4.6's.
+        commandBindings: changed_key_binds(s).map(([k, command]) => ({ key: key2txt(k), command })),
         // cmd.c all_options_autocomplete(): every extcmdlist[] row whose
         // autocompletion the player changed (AUTOCOMP_ADJ), in table order.
         commandAutocompletions: (s.extcmdFlags ?? []).flatMap((fl, i) => (fl & AUTOCOMP_ADJ
@@ -615,13 +598,9 @@ function HeroRecord(w) {
         position: [u.ux, u.uy],
         previousPosition: [u.ux0, u.uy0],
         direction: { dx: u.dx, dy: u.dy, dz: u.dz },
-        // (u.tx, u.ty) as C holds it: the last travel destination, kept
-        // after travel ends, or null while both are 0 (never set). FIELDS
-        // 5.1 says null once context.travel is clear, but the kit's example
-        // saves copy C's raw values elsewhere (savedHumanGender, the stale
-        // roomNumberIndex), and they leave this null for a hero who never
-        // travelled, whose u.tx and u.ty are 0.
-        travelTarget: u.tx || u.ty ? [u.tx, u.ty] : null,
+        // FIELDS 5.1: (u.tx, u.ty) only while context.travel is set; null
+        // once travel ends, although C keeps u.tx and u.ty.
+        travelTarget: s.context.travel ? [u.tx, u.ty] : null,
         level: lid(u.uz),
         previousLevel: lid(u.uz0),
         // u.utolev / u.utotype (UTOTYPE_* bits): a pending level change.
@@ -1208,19 +1187,11 @@ const CemeteryEntry = (c) => ({
     position: [c.frpx, c.frpy], known: Boolean(c.bonesknown),
 });
 
-// LevelMemory (FIELDS 11.2) of one mapseen record. Until dungeon.c
-// recalc_mapseen() copies a level's bonesinfo into final_resting_place
-// (on #overview, a newly seen room or leaving the level), FIELDS 11.2
-// writes the level part's cemetery instead; w.uncopiedCemeteries lists
-// those levels for our own reload (ttyScreen()).
-function levelMemory(w, m) {
-    const state = w.state;
+// LevelMemory (FIELDS 11.2) of one mapseen record.
+function levelMemory(state, m) {
     const f = m.feat;
-    const level = levelId(state, m.lev);
-    const uncopied = !m.final_resting_place && w.levels.find((lev) => lev.id === level)?.level.bonesinfo;
-    if (uncopied) w.uncopiedCemeteries.push(level);
     return {
-        level,
+        level: levelId(state, m.lev),
         features: {
             ...Object.fromEntries(FEATURE_ROWS.map(([wire, c]) => [wire, f[c]])),
             altarAlignment: MSALIGN[f.msalign],
@@ -1235,7 +1206,7 @@ function levelMemory(w, m) {
         // msrooms[] by unbiased room-number slot, only seen/untended ones.
         rooms: (m.msrooms ?? []).flatMap((r, i) => (r.seen || r.untended
             ? [{ room: `room:${i}`, seen: Boolean(r.seen), untended: Boolean(r.untended) }] : [])),
-        finalRestingPlaces: chain(m.final_resting_place || uncopied, 'next').map(CemeteryEntry),
+        finalRestingPlaces: chain(m.final_resting_place, 'next').map(CemeteryEntry),
         knownBranch: m.br ? `branch:${m.br.id}` : null,      // mapseen.br
     };
 }
@@ -1263,9 +1234,8 @@ function KnowledgeState(w) {
     }
     const eggKnowledge = eggs(state, state.mvitals);
     const levelOverview = {};
-    w.uncopiedCemeteries = [];
     for (const m of state.svm?.mapseenchn ?? []) {
-        const memory = levelMemory(w, m);
+        const memory = levelMemory(state, m);
         levelOverview[memory.level] = memory;
     }
     return {
@@ -2326,10 +2296,6 @@ function EngravingRecord(e, current) {
         guardsObjects: Boolean(e.guardobjects), wipeproof: Boolean(e.nowipeout),
         read: Boolean(e.eread), revealed: Boolean(e.erevealed), extensions: {} };
     if (e.actual_text_offset) out.recoverableText = ' '.repeat(e.actual_text_offset) + out.actualText;
-    // FIELDS 9.2. With checkpoint off, rest_engravings()'s second
-    // offset survives until the next save_engravings() too.
-    if (current && e.remembered_text_offset)
-        out.recoverableRememberedText = ' '.repeat(e.remembered_text_offset) + out.rememberedText;
     return out;
 }
 
@@ -2535,7 +2501,7 @@ const CONDITIONS = ['barehanded', 'blind', 'busy', 'conf', 'deaf', 'iron', 'fly'
     'sleep', 'slime', 'slip', 'stone', 'strngl', 'stun', 'submerged', 'termIll', 'tethered',
     'trap', 'unconscious', 'woundedlegs', 'holding'];
 
-function PresentationDocument(w, staged) {
+function PresentationDocument(w) {
     const { state } = w;
     const i = state.iflags;
     const display = state.nhDisplay;
@@ -2546,6 +2512,7 @@ function PresentationDocument(w, staged) {
     const rows = (display?.grid ?? []).slice(0, cury + 1)
         .map((row) => row.map((c) => c.ch || ' ').join('').replace(/ +$/, ''));
     const shown = toplin !== TOPLINE_EMPTY ? rows.join('\n') : '';
+    const staged = state._ttyToplines ?? '';
     // gg.gbuf[y][x].glyphinfo.glyph (nul_gbuf when null: unexplored) where
     // it differs from rm.glyph, columns 1..79.
     const drawn = [];
@@ -2575,18 +2542,15 @@ function PresentationDocument(w, staged) {
             skipSimilarTerrain: Boolean(i.getloc_moveskip),
             petHighlightAttribute: ATTRS[i.wc2_petattr] ?? 'inverse',
         },
-        // Custom-glyph overrides are left at their defaults. Status
-        // highlights and menu colours, which the menu can add and remove,
-        // are written.
+        // Symbol and custom-glyph overrides are left at their defaults: the
+        // options menu cannot change them, and an import reads them again
+        // from the record's own rc file (SYMBOLS). Status highlights and
+        // menu colours, which the menu can add and remove, are written.
         displayOptions: {
             useColor: Boolean(i.wc_color), useInverse: Boolean(i.wc_inverse),
             customColors: Boolean(i.customcolors), customSymbols: Boolean(i.customsymbols),
             primarySymbolSet: symset[0]?.name ?? null, rogueSymbolSet: symset[1]?.name ?? null,
             boulderCodePoint: i.bouldersym || 96,
-            primarySymbolOverrides: symbolOverrides(state.go.ov_primary_syms),
-            rogueSymbolOverrides: symbolOverrides(state.go.ov_rogue_syms),
-            // gw.warnsyms, which options.c assign_warnings() sets (WARNINGS).
-            warningCodePoints: [...state.gw.warnsyms],
             hitPointBar: Boolean(i.wc2_hitpointbar),
             statusLines: i.wc2_statuslines === 3 ? 'three' : 'two',
             statusHighlightTurns: i.hilite_delta ?? 0,
@@ -2610,19 +2574,8 @@ function PresentationDocument(w, staged) {
         statusTimeShown: state.flags.time && state._statusTimeShown != null
             && Number(state._statusTimeShown) !== state.moves ? int64(state._statusTimeShown) : null,
         extensions: { ...wizardOptions(w), ...statusHighlights(state),
-            ...display?.grid ? { [TTY_SCREEN]: ttyScreen(display, w) } : {} },
+            ...display?.grid ? { [TTY_SCREEN]: ttyScreen(display, state) } : {} },
     };
-}
-
-// FIELDS 14 SymbolOverride: the symbols SYMBOLS, ROGUESYMBOLS or the
-// boulder option set in go.ov_primary_syms or go.ov_rogue_syms (symbols.c
-// update_ov_primary_symset(); 0 is no override), in C index order and
-// named as symbols.c loadsyms[] spells them: S_sink, but S_ANT for a
-// monster class.
-function symbolOverrides(overrides) {
-    const names = sourceSymbolNamesByIndex();
-    return overrides.flatMap((codePoint, index) => codePoint === 0 ? [] : [{
-        symbol: MONSTER_CLASSES.find((c) => c.index === index - SYM_OFF_M)?.name ?? `S_${names[index]}`, codePoint }]);
 }
 
 // A presentation extension of this port's own: the status-highlight state
@@ -2658,8 +2611,7 @@ function statusHighlights(state) {
     return { [STATUS_HIGHLIGHTS]: { index: gb.now_or_before_idx, moves: gb.bl_hilite_moves,
         titleBar: state._statusTitleBarSource ?? null,
         rules: gb.status_hilite_rule.map((bank) => bank.map((r) => (r ? rules.filter((o) => o.field === r.field).indexOf(r) : null))),
-        // Copies: the record must not change as the game goes on.
-        ...Object.fromEntries(STATUS_BANKS.map((name) => [name, structuredClone(gb[name])])) } };
+        ...Object.fromEntries(STATUS_BANKS.map((name) => [name, gb[name]])) } };
 }
 
 // A presentation extension of this port's own: the terminal's cells as the
@@ -2694,54 +2646,15 @@ function statusHighlights(state) {
 // later getpos() autodescribe adds " (no travel path)"; FIELDS has no field
 // for it, and another writer's record is read from the message history
 // (js/livesnap_import.js travelModeFromHistory()).
-// `glyphCustomizations` lists [glyph, entry] for each glyph with a glyph
-// customization installed: glyphmap[glyph].u (entry.displayCh) and
-// .customcolor (entry.nhcolor), as glyphs.c apply_customizations() set them
-// and maybe_shuffle_customizations() moved them. What a game has installed
-// depends on the order of its option changes and Rogue-level visits:
-// symbols.c assign_graphics() swaps sets without reinstalling, a symset
-// chosen in play clears every colour (clear_symsetentry()) and installs its
-// own set's (do_symset()), and options.c reset_needed_visuals() reinstalls
-// for gc.currentgraphics. FIELDS 14 has only the customcolors and
-// customsymbols flags, so another writer's record gets a reinstall for a
-// flag that differs from the rc file's (js/livesnap_import.js
-// restoreDisplayOptions()).
-// `uncopiedCemeteries` lists the levels whose finalRestingPlaces is the
-// level's own cemetery because mapseen has no copy yet (levelMemory()):
-// our import leaves those copies unmade, as dungeon.c overview_stats()
-// (#stats) counts only copies already made.
 export const TTY_SCREEN = 'io.github.vtjeng.teleport.tty-screen.v1';
-function ttyScreen(display, w) {
-    const state = w.state;
+function ttyScreen(display, state) {
     const raw = display.nomuxRaw;
-    const click = state.clicklook_cc;
-    const cw = messageWindow(state);
     const stale = display.toplin === TOPLINE_EMPTY && state._pending_message
         && display.grid[0].map((c) => c.ch).join('').trimEnd() === state._pending_message.trimEnd() && state._pending_message;
     const wt = state.wintty;
     return { ...raw?.active ? { rawCursor: [raw.row, raw.col] } : {}, ...stale ? { staleTopLine: stale } : {},
         ...wt?.clipping ? { clip: [wt.clipx, wt.clipy, wt.clipxmax, wt.clipymax] } : {},
         ...state.iflags.getloc_travelmode ? { getlocTravelMode: true } : {},
-        // getline.c xwaitforspace() ttyDisplay->dismiss_more: ESC at a
-        // --More-- sets it to 1 (^A), which later --More-- prompts also take
-        // until a ^P path of topl.c or tty_message_menu() clears it.
-        ...display.dismiss_more ? { moreDismissKey: display.dismiss_more } : {},
-        // cmd.c gc.clicklook_cc: the square "look at" chose from a
-        // #herecmdmenu or #therecmdmenu menu, which dotherecmdmenu() uses.
-        ...click && isok(click.x, click.y) ? { clicklook: xy(click) } : {},
-        // topl.c cw->maxrow, the message ring's next write slot, once the
-        // ring has wrapped: tty_doprev_message() compares maxcol with
-        // maxrow - 1, which never holds at slot 0 (restoreHistoryState()).
-        ...cw?.data[cw.maxrow] ? { nextMessageSlot: cw.maxrow } : {},
-        uncopiedCemeteries: w.uncopiedCemeteries,
-        // cmd.c gc.Cmd.extcmd_char, the key the extended-command prompt
-        // shows, which only reset_commands() writes (restoreRules()).
-        extcmdChar: state.commandBindings.extcmdChar,
-        // cmd.c update_rest_on_space()'s function-static unrestonspace, the
-        // command Space gets back when rest_on_space goes off (restoreRules()).
-        unrestOnSpace: state.commandBindings.unrestOnSpace,
-        glyphCustomizations: state.gg.glyph_customizations?.flatMap((entry, glyph) => (entry?.displayCh || entry?.nhcolor
-            ? [[glyph, { ...entry }]] : [])) ?? [],
         rows: display.grid.map((row) => {
         const runs = [];
         for (const { ch, color, attr } of row) {
@@ -2879,8 +2792,7 @@ export function exportLivesnap(state, launch, counters) {
     }
     // The presentation part is written in every export (FIELDS 14).
     w.part = 'presentation';
-    // FIELDS 14 repeats the pending message, including update_topl() breaks.
-    parts.presentation = PresentationDocument(w, global.history.pendingMessage?.text);
+    parts.presentation = PresentationDocument(w);
     // manifest.levels: string order of levelId, so "level:10" sorts before
     // "level:2" (not numeric ledger order).
     levels.sort((a, b) => (a.levelId < b.levelId ? -1 : a.levelId > b.levelId ? 1 : 0));
