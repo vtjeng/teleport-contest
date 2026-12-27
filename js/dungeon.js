@@ -2761,6 +2761,8 @@ export function recalc_mapseen(state = game) {
     mapseen.flags.knownbones = 0;
     mapseen.flags.sokosolved = in_sokoban_level(u.uz, state)
         && !state.level?.flags?.sokoban_rules ? 1 : 0;
+    // On a module's branch level, the level's completionState (API.md).
+    mapseen.flags.sokosolved = sokoban_level_solved(mapseen, state) ? 1 : 0;
     // flags.bigroom keeps its previous value while the hero cannot see.
     if (!Blind(state.u))
         mapseen.flags.bigroom = on_level(u.uz, state.bigroom_level) ? 1 : 0;

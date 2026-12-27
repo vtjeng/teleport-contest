@@ -105,11 +105,12 @@ function audit(raw, label) {
             const dlevel = ledger - sokoban.ledgerStart;
             check('branch level identity', label, part.identity.dungeon === 'Sokoban' && part.identity.ledger === ledger
                 && part.identity.depth === sokoban.depthStart + dlevel - 1);
-            // #overview's solved state (API.md, level.completionState).
+            // The level's completionState (API.md) when recalc_mapseen() last
+            // ran, so a level solved since then may still be written unsolved.
             const memory = g.knowledge.levelOverview[id];
             const { completionState } = definition.levels.find((l) => l.id === LEVELS[n - dlevel]);
-            if (memory) check('sokobanSolved is completionState', label, memory.flags.sokobanSolved
-                === (g.extensions[MODULES].moduleState.quendor[completionState] === true));
+            if (memory) check('sokobanSolved only on a completed level', label, !memory.flags.sokobanSolved
+                || (g.extensions[MODULES].moduleState.quendor[completionState] === true));
         }
         check('level extensions', label, Object.keys(part.extensions ?? {}).every((k) => k === DESCRIPTIONS));
         const md = part.extensions?.[DESCRIPTIONS];

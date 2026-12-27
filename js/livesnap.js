@@ -93,7 +93,7 @@ import { status_hilite_linestr_done, status_hilite_linestr_gather } from './disp
 import { isaac64_init } from './isaac64.js';
 import { messageWindow } from './tty_message.js';
 import { game } from './gstate.js';
-import { enabled_extension_records, extension_save_identity, sokoban_level_solved } from './extensions.js';
+import { enabled_extension_records, extension_save_identity } from './extensions.js';
 import { init_oracles } from './rumors.js';
 import { RANDOM_TEXT_FILES } from './random_text_data.js';
 import { lcase } from './hacklib.js';
@@ -1209,9 +1209,9 @@ function levelMemory(w, m) {
             shopType: !f.shoptype ? null
                 : f.shoptype === SHOPBASE - 1 ? 'untended' : key('roomType', f.shoptype),
         },
-        // sokobanSolved as #overview shows it: on a module's branch level,
-        // the level's completionState rather than C's sokosolved.
-        flags: { ...bools(m.flags, MAPSEEN_FLAG_ROWS), sokobanSolved: sokoban_level_solved(m, state) },
+        // sokosolved is, like the other flags, as recalc_mapseen() last set
+        // it, so a level solved since then is still written unsolved.
+        flags: bools(m.flags, MAPSEEN_FLAG_ROWS),
         customName: m.custom ?? null,
         // msrooms[] by unbiased room-number slot, only seen/untended ones.
         rooms: (m.msrooms ?? []).flatMap((r, i) => (r.seen || r.untended

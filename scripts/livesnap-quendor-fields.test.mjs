@@ -184,18 +184,20 @@ test('an object api.sendObject sends migrates at random, unbroken (FIELDS 4.1.1)
     }
 });
 
-test('a branch level\'s sokobanSolved is its completionState (API.md, FIELDS 11.2)', async () => {
-    // The twisty maze sets no "sokoban" level flag, so C's recalc_mapseen(),
-    // which #overview runs, sets its mapseen sokosolved; #overview shows
-    // the level's completionState instead (API.md, "definition.displayName
-    // and level.completionState"), and so does the export.
+test('a branch level\'s sokobanSolved is its completionState at the last recalc_mapseen() (API.md, FIELDS 11.2)', async () => {
+    // The twisty maze sets no "sokoban" level flag, so C's expression in
+    // recalc_mapseen() (dungeon.c:3167), which #overview runs, would call it
+    // solved. A module's level takes its completionState instead (API.md,
+    // "definition.displayName and level.completionState"). The export writes
+    // the stored flag, so it changes only when recalc_mapseen() runs again.
     const g = await QuendorGame.start('twisty-maze');
     try {
-        await g.keys('#overview\r');
-        await g.settle();
-        await g.keys('\x1b');
-        const mapseen = game.svm.mapseenchn.find((m) => m.lev.dnum === game.u.uz.dnum && m.lev.dlevel === game.u.uz.dlevel);
-        assert.equal(mapseen.flags.sokosolved, 1);
+        const overview = async () => {
+            await g.keys('#overview\r');
+            await g.settle();
+            await g.keys('\x1b');
+        };
+        await overview();
         const solved = (record) => {
             const d = record.game.parts.global.dungeon;
             const id = Object.values(d.specialLevels).find((s) => s.key === 'twisty-maze').level;
@@ -206,6 +208,8 @@ test('a branch level\'s sokobanSolved is its completionState (API.md, FIELDS 11.
         // thief.mjs's sliding_maze.mjs sets maze_complete when the hero
         // first enters the troll room; set here directly.
         g.state.maze_complete = true;
+        assert.equal(solved(await exportOf(g)), false);
+        await overview();
         assert.equal(solved(await exportOf(g)), true);
     } finally {
         await g.close();
