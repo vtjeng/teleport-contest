@@ -2,7 +2,7 @@
 
 By **[Vincent Tjeng](https://vtjeng.com/)** · December 29, 2026 · [Interactive report](https://teleport-contest.vtjeng.com/)
 
-My agents were stuck. It was October 19, a few weeks before the deadline for Phase I of the [Teleport Coding Challenge](https://github.com/davidbau/teleport-contest), and we were no longer making any measurable progress. 
+My agents were stuck. It was October 19, a few weeks before the deadline for Phase I of the [Teleport Coding Challenge](https://github.com/davidbau/teleport-contest), and we were no longer making any measurable progress.
 
 The goal of the contest was to write a JavaScript port of NetHack that implemented every feature of the reference C/Lua version. The judge tested each entry against public sessions and a private holdout. We’d matched every screen in the public sessions, but we were stuck at [8,418](https://github.com/davidbau/mazesofmenace/blob/main/leaderboard/phase1-final/data.json#L32303-L32311) of 11,265 screens in the private holdout.
 
@@ -18,7 +18,7 @@ Initially, this was reasonably successful. While we were making slower progress 
 
 **Note**: We submitted sessions in parallel, so several divergent sessions could point to the same bug.
 
-Starting October 15, the rate at which the exploration agent found new divergent sessions fell sharply. By the evening of October 19, it had gone nearly 64 hours without finding one. 
+Starting October 15, the rate at which the exploration agent found new divergent sessions fell sharply. By the evening of October 19, it had gone nearly 64 hours without finding one.
 
 Getting out of that rut — and a few others like it over the course of the challenge — taught me a lot about how to work effectively with coding agents. Here are five things that stood out.
 
@@ -91,7 +91,7 @@ This screenshot shows the last divergent session found by the [old seven-agent a
 
 ## 3 Resist the temptation to throw more agents at the problem
 
-At first, I ranked features by how many more screens I expected us to match in the public sessions. 
+At first, I ranked features by how many more screens I expected us to match in the public sessions.
 
 Simply counting the remaining screens per session was misleading. For example, once we implemented going downstairs, we matched just nine more screens even though the sessions blocked on stairs had a cumulative 3,515 unmatched screens.
 
