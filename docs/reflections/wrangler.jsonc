@@ -1,1 +1,14 @@
-{"name":"vtjeng-teleport-report","pages_build_output_dir":"./public","compatibility_date":"2026-01-01"}
+{
+  "name": "vtjeng-teleport-report",
+  "compatibility_date": "2026-12-28",
+  // The custom domain is the only public address. Previews stay off because
+  // another branch could hold an unpublished draft.
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "teleport-contest.vtjeng.com", "custom_domain": true }],
+  "assets": {
+    "directory": "./public",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}
