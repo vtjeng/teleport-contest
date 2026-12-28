@@ -1,0 +1,762 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}</style></head><body>
+<!--
+  Copy of the claude.ai artifact https://claude.ai/artifact/Xp8YA1oQnp2PBdPyb14dcb
+  ("Orchestration Loop"), version 1787983235-fb5d, published 2026-08-29 06:00 UTC.
+  Saved to the repository on 2026-12-14 so that agents without artifact access can
+  read it. Only the out-of-date notice below was added; the diagram is unchanged.
+-->
+<title>Orchestration Loop (out of date: 2026-08-29)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --ground: #f7f6f3;
+    --surface: #eeece7;
+    --text: #2a2d35;
+    --text-secondary: #5a5d66;
+    --text-tertiary: #8a8d94;
+    --border: #dbd8d0;
+    --teal: #4a7a88;
+    --teal-bg: #e8f0f2;
+    --amber: #b08530;
+    --amber-bg: #f5edd8;
+    --sage: #5e8562;
+    --sage-bg: #e4ede5;
+    --red: #a65d5d;
+    --red-bg: #f3e6e6;
+    --purple: #7b68a8;
+    --purple-bg: #eee8f5;
+    --orange: #c06a30;
+    --orange-bg: #f5e8da;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ground: #0f1219;
+      --surface: #181d27;
+      --text: #e0ddd6;
+      --text-secondary: #9a978f;
+      --text-tertiary: #6a6860;
+      --border: #282d38;
+      --teal: #6fa0ae;
+      --teal-bg: #162028;
+      --amber: #c89b4a;
+      --amber-bg: #231d10;
+      --sage: #7a9b7e;
+      --sage-bg: #151e16;
+      --red: #c07070;
+      --red-bg: #201414;
+      --purple: #a08cc8;
+      --purple-bg: #1a1624;
+      --orange: #d48040;
+      --orange-bg: #241a10;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --ground: #0f1219;
+    --surface: #181d27;
+    --text: #e0ddd6;
+    --text-secondary: #9a978f;
+    --text-tertiary: #6a6860;
+    --border: #282d38;
+    --teal: #6fa0ae;
+    --teal-bg: #162028;
+    --amber: #c89b4a;
+    --amber-bg: #231d10;
+    --sage: #7a9b7e;
+    --sage-bg: #151e16;
+    --red: #c07070;
+    --red-bg: #201414;
+    --purple: #a08cc8;
+    --purple-bg: #1a1624;
+    --orange: #d48040;
+    --orange-bg: #241a10;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--ground);
+    color: var(--text);
+    font-family: 'Instrument Sans', 'Segoe UI', system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    padding: 2.5rem 1.5rem;
+    max-width: 52rem;
+    margin: 0 auto;
+  }
+
+  h1 {
+    font-family: 'JetBrains Mono', 'Menlo', monospace;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    margin-bottom: 0.5rem;
+  }
+
+  .subtitle {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    margin-bottom: 2.5rem;
+    max-width: 38rem;
+  }
+
+  /* Out-of-date notice, added 2026-12-14 */
+  .stale-notice {
+    background: var(--red-bg);
+    border: 1px solid var(--red);
+    border-radius: 6px;
+    padding: 0.85rem 1rem;
+    margin-bottom: 2rem;
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+
+  .stale-notice b { color: var(--red); }
+  .stale-notice p + p, .stale-notice p + ul { margin-top: 0.4rem; }
+  .stale-notice ul { padding-left: 1.2rem; }
+
+  /* Agent legend */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .agent-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    padding: 0.3rem 0.65rem;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+
+  .agent-badge.orchestrator { background: var(--teal-bg); color: var(--teal); border: 1px solid var(--teal); }
+  .agent-badge.selector     { background: var(--purple-bg); color: var(--purple); border: 1px solid var(--purple); }
+  .agent-badge.worker       { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber); }
+  .agent-badge.pipeline     { background: var(--orange-bg); color: var(--orange); border: 1px solid var(--orange); }
+
+  .legend-desc {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  /* Section */
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+    margin-bottom: 1rem;
+    margin-top: 2.5rem;
+  }
+
+  .section-label:first-of-type { margin-top: 0; }
+
+  /* Step cards */
+  .step {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--teal);
+    border-radius: 0 6px 6px 0;
+    padding: 1rem 1.2rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .step.parallel-host {
+    border-left-color: var(--amber);
+  }
+
+  .step-header {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .step-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--teal);
+    flex-shrink: 0;
+    min-width: 1.8rem;
+  }
+
+  .step.parallel-host .step-num {
+    color: var(--amber);
+  }
+
+  .step-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  .step-body {
+    color: var(--text-secondary);
+    font-size: 0.88rem;
+    line-height: 1.55;
+    padding-left: 2.4rem;
+  }
+
+  .step-body ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .step-body li {
+    position: relative;
+    padding-left: 1rem;
+    margin-top: 0.3rem;
+  }
+
+  .step-body li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.65em;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--text-tertiary);
+  }
+
+  .agent-inline {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+
+  .agent-inline.orch   { color: var(--teal); }
+  .agent-inline.sel    { color: var(--purple); }
+  .agent-inline.work   { color: var(--amber); }
+  .agent-inline.pipe   { color: var(--orange); }
+
+  /* Parallel callout */
+  .parallel-block {
+    background: var(--amber-bg);
+    border: 1px solid var(--amber);
+    border-radius: 6px;
+    padding: 0.85rem 1rem;
+    margin: 0.75rem 0 0.75rem 2.4rem;
+  }
+
+  .parallel-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 0.35rem;
+  }
+
+  .parallel-block p {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    line-height: 1.5;
+  }
+
+  /* Connector line */
+  .connector {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.25rem 0 0.25rem 0.8rem;
+    color: var(--text-tertiary);
+    font-size: 0.78rem;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .connector::before {
+    content: '';
+    width: 1px;
+    height: 1.2rem;
+    background: var(--border);
+    margin-left: 0.5rem;
+  }
+
+  /* Flow arrows */
+  .flow-arrow {
+    text-align: center;
+    color: var(--text-tertiary);
+    font-size: 1rem;
+    padding: 0.2rem 0;
+  }
+
+  /* Summary box */
+  .summary {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.2rem 1.4rem;
+    margin-top: 2rem;
+  }
+
+  .summary h2 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 0.6rem;
+  }
+
+  .concurrency-grid {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.3rem 1rem;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+  }
+
+  .concurrency-grid dt {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    color: var(--amber);
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+
+  .concurrency-grid dd {
+    line-height: 1.5;
+  }
+
+  /* Fork layout for happy/sad paths */
+  .fork-decision {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.8rem 1.2rem;
+    margin-bottom: 0.5rem;
+    text-align: center;
+  }
+
+  .fork-decision .step-title {
+    display: inline;
+  }
+
+  .fork-decision .step-num {
+    display: inline;
+  }
+
+  .fork-lanes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .fork-lane {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1rem 1.1rem;
+  }
+
+  .fork-lane.fast {
+    border-top: 3px solid var(--sage);
+  }
+
+  .fork-lane.slow {
+    border-top: 3px solid var(--red);
+  }
+
+  .lane-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .lane-label.fast { color: var(--sage); }
+  .lane-label.slow { color: var(--red); }
+
+  .lane-timing {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.15rem 0.45rem;
+    border-radius: 3px;
+    display: inline-block;
+    margin-bottom: 0.5rem;
+  }
+
+  .lane-timing.fast { background: var(--sage-bg); color: var(--sage); }
+  .lane-timing.slow { background: var(--red-bg); color: var(--red); }
+
+  .lane-body {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    line-height: 1.5;
+  }
+
+  .lane-body p + p { margin-top: 0.5rem; }
+
+  .lane-aside {
+    font-style: italic;
+    color: var(--text-tertiary);
+    font-size: 0.82rem;
+    border-top: 1px solid var(--border);
+    padding-top: 0.45rem;
+    margin-top: 0.6rem;
+  }
+
+  .lane-step-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    margin-right: 0.2rem;
+  }
+
+  .lane-step-label.fast { color: var(--sage); }
+  .lane-step-label.slow { color: var(--red); }
+
+  /* Decision step with docked tab */
+  .decision-step {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--teal);
+    border-radius: 0 6px 6px 0;
+    padding: 1rem 1.2rem;
+    margin-bottom: 0;
+    position: relative;
+  }
+
+  .decision-step::after {
+    content: '';
+    position: absolute;
+    right: -1.25rem;
+    bottom: 0.6rem;
+    width: 1.25rem;
+    height: 1.6rem;
+    border-top: 2px dashed var(--sage);
+    border-right: 2px dashed var(--sage);
+    border-top-right-radius: 10px;
+  }
+
+  .decision-outcomes {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0.6rem;
+    padding-left: 2.4rem;
+  }
+
+  .decision-outcome {
+    font-size: 0.82rem;
+    font-family: 'JetBrains Mono', monospace;
+    padding: 0.35rem 0.65rem;
+    border-radius: 4px;
+    text-align: center;
+    position: relative;
+  }
+
+  .decision-outcome.no {
+    background: var(--surface);
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+  }
+
+  .decision-outcome.no::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    height: 1rem;
+    border-left: 2px solid var(--border);
+  }
+
+  .decision-outcome.yes {
+    background: var(--sage-bg);
+    color: var(--sage);
+    border: 1px solid var(--sage);
+    border-right: none;
+    border-radius: 4px 0 0 4px;
+    margin-right: calc(-1.2rem - 1px);
+    font-weight: 600;
+  }
+
+  .fork-merge {
+    text-align: center;
+    color: var(--text-tertiary);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    padding: 0.15rem 0 0.5rem;
+  }
+
+  /* Bypass elbow: docked tab → corner → vertical drop → 1d */
+  .bypass-section {
+    position: relative;
+    padding-right: 2.5rem;
+  }
+
+  .fork-stack {
+    position: relative;
+    margin-top: 0.75rem;
+  }
+
+  .fork-stack::before {
+    content: '';
+    position: absolute;
+    right: -1.25rem;
+    top: -0.75rem;
+    bottom: -0.5rem;
+    border-right: 2px dashed var(--sage);
+  }
+
+  .fork-stack::after {
+    content: '↓';
+    position: absolute;
+    right: calc(-1.25rem - 0.3rem);
+    bottom: -1.1rem;
+    color: var(--sage);
+    font-weight: 600;
+    font-size: 0.9rem;
+    line-height: 1;
+  }
+
+  /* 1e relationship note */
+  .relationship-note {
+    margin-top: 0.6rem;
+    padding-top: 0.6rem;
+    border-top: 1px solid var(--border);
+    color: var(--text-tertiary);
+    font-size: 0.82rem;
+    line-height: 1.45;
+  }
+
+  @media (max-width: 600px) {
+    body { padding: 1.5rem 1rem; }
+    .legend { gap: 0.35rem; }
+    .parallel-block { margin-left: 0; }
+    .step-body { padding-left: 0; }
+    .concurrency-grid { grid-template-columns: 1fr; gap: 0.5rem 0; }
+    .concurrency-grid dt { margin-top: 0.3rem; }
+    .fork-lanes { grid-template-columns: 1fr; }
+  }
+</style>
+
+<div class="stale-notice" role="note">
+  <p><b>Out of date.</b> This diagram shows the Phase I orchestration loop as it stood on 2026-08-29. It is kept as history; do not follow it.</p>
+  <ul>
+    <li>On 2026-09-05 (<code>d07ed2e6</code>), file ports, spans and a divergence queue replaced the slices drawn here. The <code>slice-selector</code> and <code>candidate-pipeline</code> agents no longer exist, and neither do <code>goal-context.json</code> or <code>slice-context.json</code>.</li>
+    <li>For the continuous-operation procedure, read <code>.agents/loop.md</code> and <code>.agents/architecture.md</code>.</li>
+    <li>For Phase II, from 2026-11-28, <code>AGENTS.md</code> ("How the work is organized") governs: one lead session delegates to subagents in their own worktrees.</li>
+  </ul>
+</div>
+
+<h1>The orchestration loop</h1>
+<p class="subtitle">How the orchestrator drives goal selection, slice implementation, and review — and what runs concurrently at each stage.</p>
+
+<div class="legend">
+  <div class="legend-desc">
+    <span class="agent-badge orchestrator">orchestrator</span> drives the loop, measures, reviews
+  </div>
+  <div class="legend-desc">
+    <span class="agent-badge selector">slice-selector</span> proposes slices, doesn't modify
+  </div>
+  <div class="legend-desc">
+    <span class="agent-badge worker">worker</span> closes one slice per run
+  </div>
+  <div class="legend-desc">
+    <span class="agent-badge pipeline">candidate-pipeline</span> workflow + fallback agent — caps, witnesses, stores metadata
+  </div>
+</div>
+
+<div class="section-label">On entry or restart</div>
+
+<div class="step">
+  <div class="step-header">
+    <span class="step-num">0</span>
+    <span class="step-title">Dispatch</span>
+  </div>
+  <div class="step-body">
+    Run <code>goal-log.mjs --current</code> and resume at the right step:
+    <ul>
+      <li>No goal in progress → step 1</li>
+      <li>Goal in progress, slice in-progress → step 4 post-worker (the worker may have been interrupted — check what it landed)</li>
+      <li>Goal in progress, queued slice → step 4 (if <code>slice-context.json</code> matches) or step 3 (if missing or stale)</li>
+      <li>Goal in progress, no slices → step 3</li>
+    </ul>
+  </div>
+</div>
+
+<div class="flow-arrow">↓</div>
+
+<div class="section-label">Goal selection</div>
+
+<div class="bypass-section">
+  <div class="decision-step">
+    <div class="step-header">
+      <span class="step-num">1a</span>
+      <span class="step-title">Check the queue</span>
+    </div>
+    <div class="step-body">
+      Run <code>goal-log.mjs --current --detail</code>.
+    </div>
+    <div class="decision-outcomes">
+      <div class="decision-outcome no">not queued ↓</div>
+      <div class="decision-outcome yes">queued → skip to 1e</div>
+    </div>
+  </div>
+
+  <div class="fork-stack">
+    <div class="fork-decision">
+      <span class="step-num">1b</span>
+      <span class="step-title">Try <code>--ready-winner</code> — is a prepared candidate in the cache?</span>
+    </div>
+
+    <div class="fork-lanes">
+      <div class="fork-lane fast">
+        <div class="lane-label fast">Fast path</div>
+        <span class="lane-timing fast">~30 s (est.)</span>
+        <div class="lane-body">
+          <p>Winner found — already capped, witnessed, and cached.</p>
+          <p class="lane-aside">We enter the fast path when step 2 ran during the previous goal and prepared all candidates in the background.</p>
+        </div>
+      </div>
+      <div class="fork-lane slow">
+        <div class="lane-label slow">Slow path</div>
+        <span class="lane-timing slow">~20 min (est.)</span>
+        <div class="lane-body">
+          <p><span class="lane-step-label slow">1c.</span> No winner. Run the <span class="agent-inline pipe">candidate-pipeline</span> workflow (blocking). If the Workflow tool is unavailable, spawn the <span class="agent-inline pipe">candidate-pipeline</span> agent instead. When preparation finishes, rerun <code>--ready-winner</code>. If still null, all candidates are exhausted — stop the loop and notify the user.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="fork-merge">both paths converge ↓</div>
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-header">
+    <span class="step-num">1d</span>
+    <span class="step-title">Queue the goal</span>
+  </div>
+  <div class="step-body">
+    Write <code>goal-context.json</code> from the winner's data, then run <code>goal-log.mjs queue-goal</code>. Skipped when 1a found the goal already queued.
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-header">
+    <span class="step-num">1e</span>
+    <span class="step-title">Open the goal</span>
+  </div>
+  <div class="step-body">
+    Run <code>goal-log.mjs open-goal</code>, which captures the baseline score for measurement at close.
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-header">
+    <span class="step-num">2</span>
+    <span class="step-title">Prepare pipeline candidates</span>
+  </div>
+  <div class="step-body">
+    Spawn the <span class="agent-inline pipe">candidate-pipeline</span> workflow as a non-blocking background agent. Do not wait for it to finish. It runs alongside the slice loop (steps 3–6), keeping the cache warm so the next goal transition hits the fast path.
+  </div>
+</div>
+
+<div class="flow-arrow">↓</div>
+
+<div class="section-label">Slice loop (repeats within one goal)</div>
+
+<div class="step">
+  <div class="step-header">
+    <span class="step-num">3</span>
+    <span class="step-title">Select the next slice</span>
+  </div>
+  <div class="step-body">
+    First verify that <code>goal-context.json</code> describes the current goal; update it only when missing or stale. Then the <span class="agent-inline sel">slice-selector</span> identifies the next behavior slice and writes <code>slice-context.json</code>. The <span class="agent-inline orch">orchestrator</span> queues the slice.
+  </div>
+</div>
+
+<div class="flow-arrow">↓</div>
+
+<div class="step parallel-host">
+  <div class="step-header">
+    <span class="step-num">4</span>
+    <span class="step-title">Run the worker</span>
+  </div>
+  <div class="step-body">
+    The <span class="agent-inline work">worker</span> closes exactly one slice: implements from C source, validates against recorded sessions, commits.
+    When the worker returns, the <span class="agent-inline orch">orchestrator</span> measures what landed: reads <code>checkpoint-summary.json</code> and uses its figures for the score row.
+    <div class="parallel-block">
+      <div class="parallel-label">runs concurrently after measurement</div>
+      <p>The <span class="agent-inline orch">orchestrator</span> pushes the worker's commits and watches the CI run from a background task. If CI fails, diagnose and fix before the current slice closes.</p>
+    </div>
+  </div>
+</div>
+
+<div class="flow-arrow">↓</div>
+
+<div class="step">
+  <div class="step-header">
+    <span class="step-num">5</span>
+    <span class="step-title">Check review debt</span>
+  </div>
+  <div class="step-body">
+    Run <code>npm run quality</code>. If the output shows <code>DUE</code>, the orchestrator runs a formal review pass before taking the next slice. The score row in step 6 uses step 4's figures. Commits that land from other agents during the review belong to the next pass — the review examines a fixed range.
+  </div>
+</div>
+
+<div class="flow-arrow">↓</div>
+
+<div class="step">
+  <div class="step-header">
+    <span class="step-num">6</span>
+    <span class="step-title">Record the score</span>
+  </div>
+  <div class="step-body">
+    Append a <code>SCORE.tsv</code> row (using step 4's figures) in the commit that records the closure in <code>GOALS.json</code>. When the last slice closes, continue to step 7.
+  </div>
+</div>
+
+<div class="connector">↑ loop back to step 3 for the next slice</div>
+
+<div class="flow-arrow">↓</div>
+
+<div class="section-label">Goal close</div>
+
+<div class="step">
+  <div class="step-header">
+    <span class="step-num">7</span>
+    <span class="step-title">Close the goal</span>
+  </div>
+  <div class="step-body">
+    <ul>
+      <li>Run the authorized holdout evaluation</li>
+      <li>Resolve every open deferral the goal's commits closed</li>
+      <li>Close the goal and continue at step 1</li>
+    </ul>
+  </div>
+</div>
+
+<div class="connector">↑ loop back to step 1 for the next goal</div>
+
+<div class="summary">
+  <h2>Concurrency and blocking</h2>
+  <dl class="concurrency-grid">
+    <dt>2 prepare</dt>
+    <dd>Background agent caps, witnesses, and caches metadata for all pipeline candidates. Runs at every goal open, overlapping the entire slice loop (steps 3–6). Makes <code>--ready-winner</code> return in ~30 s (est.) at the next goal transition instead of triggering the ~20 min (est.) slow path.</dd>
+    <dt>4 CI watch</dt>
+    <dd>After each push, the orchestrator watches CI from a background task. A CI failure must be diagnosed and fixed before the current slice closes. The next slice starts without waiting for CI.</dd>
+    <dt>5 review</dt>
+    <dd>A formal review pass blocks the next slice until it completes. The score row uses step 4's pre-review figures. The review examines a fixed commit range, so commits landing from other agents during it belong to the next pass rather than extending this one.</dd>
+  </dl>
+</div>
+
+</body></html>
