@@ -15,7 +15,7 @@ JOB=${1:?job}; MODE=${2:?mode}; COMMIT=${3:?commit}; GAMES=${4:?games}; TARGETS=
 MACHINE=${6:-c3d-highcpu-60}; JOBS=${7:-40}
 BUCKET=vtjeng-teleport-replays
 export PATH="$HOME/Downloads/google-cloud-sdk/bin:$PATH"
-export CLOUDSDK_CONFIG="$HOME/.gcp/teleport-gcloud"   # project vtjeng-teleport
+export CLOUDSDK_ACTIVE_CONFIG_NAME=teleport   # project vtjeng-teleport
 HERE=$(cd "$(dirname "$0")" && pwd)
 REPO=$(cd "$HERE/../../.." && pwd)
 STATE="$REPO/.cache/synthetic-cloud"; mkdir -p "$STATE/logs"

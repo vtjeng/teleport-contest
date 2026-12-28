@@ -18,7 +18,7 @@ c3d-highcpu-30 reports 59 GiB and is billed for 60. Custom, sole-tenant and comm
 are skipped.
 
 It reads with the active gcloud configuration (the cloud scripts set
-CLOUDSDK_CONFIG=$HOME/.gcp/teleport-gcloud, which acts as the teleport-replay service account),
+CLOUDSDK_ACTIVE_CONFIG_NAME=teleport, which acts as the teleport-replay service account),
 and bills the API call to that configuration's project, which must have the Cloud Billing API
 enabled.
 """
