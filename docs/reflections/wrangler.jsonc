@@ -1,10 +1,11 @@
 {
   "name": "vtjeng-teleport-report",
   "compatibility_date": "2026-12-28",
-  // The custom domain is the only public address. Previews stay off because
-  // another branch could hold an unpublished draft.
+  // Production is the custom domain alone. Workers Builds runs
+  // `npx wrangler preview` for other branches, each at its own address.
   "workers_dev": false,
-  "preview_urls": false,
+  "preview_urls": true,
+  "previews": {},
   "routes": [{ "pattern": "teleport-contest.vtjeng.com", "custom_domain": true }],
   "assets": {
     "directory": "./public",
