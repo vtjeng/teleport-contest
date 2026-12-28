@@ -141,12 +141,13 @@ Do these steps in order. The checkout can live at any path.
    `git submodule update --init nethack-c/upstream`, confirm that
    `git -C nethack-c/upstream rev-parse --short HEAD` prints `f08b2abe3`,
    and run `npm ci`.
-2. Create the `gcloud` configuration that the cloud scripts use. It runs
-   every call as the `teleport-replay` service account, which your own
-   account may impersonate:
+2. Create the `gcloud` profile that the cloud scripts use, named
+   `teleport`. It runs every call as the `teleport-replay` service account,
+   which your own account may impersonate:
 
    ```
-   export CLOUDSDK_CONFIG=$HOME/.gcp/teleport-gcloud
+   gcloud config configurations create teleport --no-activate
+   export CLOUDSDK_ACTIVE_CONFIG_NAME=teleport
    gcloud auth login
    gcloud config set project vtjeng-teleport
    gcloud config set auth/impersonate_service_account teleport-replay@vtjeng-teleport.iam.gserviceaccount.com
@@ -157,7 +158,7 @@ Do these steps in order. The checkout can live at any path.
    `brew install zstd`), then run these commands from the repository root:
 
    ```
-   export CLOUDSDK_CONFIG=$HOME/.gcp/teleport-gcloud
+   export CLOUDSDK_ACTIVE_CONFIG_NAME=teleport
    mkdir -p .cache/lead
    gcloud storage cp gs://vtjeng-teleport-replays/lead-cache/mirror.sh .cache/lead/
    bash .cache/lead/mirror.sh pull
