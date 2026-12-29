@@ -8,7 +8,7 @@ The goal of the contest was to write a JavaScript port of NetHack that implement
 
 Since I (obviously) couldn’t inspect the sessions in the private holdout, I asked an exploration agent to look for parts of the game we hadn’t implemented yet. I was looking for “divergent sessions,” where the same keystrokes produced different screens in our port and the reference version. Each time we fixed a bug, we kept the session that exposed it in our regression suite.
 
-Initially, this was reasonably successful. While we were making slower progress than some of our fellow contestants (notably, see [`jonbell`](https://tc-leaderboard.vtjeng.com/?as_of=2026-09-19T07:36Z&utc_end=2026-10-19T04:00Z&teams=vtjeng,jon-bell,rohitgandikota,richie3366,lockwo,Hoimar,daoa0601)), we were still matching more screens at a regular clip by fixing the bugs those sessions turned up.
+Initially, this was reasonably successful. While we were making slower progress than some of our fellow contestants (notably, see [`jon-bell`](https://tc-leaderboard.vtjeng.com/?as_of=2026-10-19T04:00Z&utc_end=2026-10-19T04:00Z&teams=vtjeng,jon-bell,rohitgandikota,richie3366,lockwo,Hoimar,daoa0601)), we were still matching more screens at a regular clip by fixing the bugs those sessions turned up.
 
 ### New divergent sessions by day
 
@@ -77,7 +77,7 @@ By late August, despite my best efforts, the median time spent choosing a fix (1
 
 *Once I had more than one persistent agent working, I needed a way to understand what each agent was working on and whether it was blocked.*
 
-In this view, it is obvious that the worker agents are mostly waiting for their code to be integrated.
+In this view, worker B spends more time waiting for its code to be integrated than working on its tasks.
 
 ![Sep 26 · Worker B waited 68 minutes for integration](docs/reflections/public/history/sep-26.png)
 
@@ -85,7 +85,7 @@ In this view, it is obvious that the worker agents are mostly waiting for their 
 
 *The Discovery chart showed how effective my agents were at discovering new divergent sessions.*
 
-This screenshot shows the last divergent session found by the [old seven-agent architecture](https://teleport-contest.vtjeng.com/#organization). (The hours with no tasks are when I ran out of quota.)
+This screenshot shows new discoveries drying up under the [old seven-agent architecture](https://teleport-contest.vtjeng.com/#organization). (The hours with no tasks are when I ran out of quota.)
 
 ![Oct 17 · 24 hours ending Oct 17 at 06:15 UTC · 171 tasks closed, 4 qualifying cases](docs/reflections/public/history/yield-17.png)
 
@@ -115,15 +115,15 @@ To make this happen, I set up a [complicated scoring procedure](https://github.c
 
 ## 5 Experiment with models
 
-On [October 31](https://github.com/vtjeng/teleport-contest/blob/7b17b7cd1b31143b0f50de55f4da9aaecf1f7608/AGENTS.md#L3-L12), I switched from Codex to Claude Code. Opus 5.5 had just been released, and I was excited to try it.
+On [October 31](https://github.com/vtjeng/teleport-contest/blob/7b17b7cd1b31143b0f50de55f4da9aaecf1f7608/AGENTS.md#L3-L12), I switched from Codex to Claude Code. Opus 5.5 had come out in late September, and I was excited to try it.
 
-Just before the handoff to Claude Code, we matched 10,672 of the 13,126 screens in the expanded private holdout. Less than 24 hours later, we matched [12,691](https://tc-leaderboard.vtjeng.com/?as_of=2026-09-19T07:36Z&duration=2d&utc_end=2026-11-02T04:00Z&pool=holdout&display=matched&teams=vtjeng). Those 2,019 additional matches closed 82% of the remaining gap. By November 7, we were just [23 screens short](https://github.com/davidbau/mazesofmenace/blob/main/leaderboard/phase1-final/data.json#L32960-L32968). By November 15, we’d reached our best score, [two screens short of a perfect score](https://tc-leaderboard.vtjeng.com/?as_of=2026-11-15T20:00Z&duration=9d&utc_end=2026-11-15T20:00Z&pool=holdout&display=matched&teams=vtjeng&y_range=12750,13126).
+Just before the handoff to Claude Code, we matched 10,672 of the 13,126 screens in the expanded private holdout. A little over a day later, we matched [12,691](https://tc-leaderboard.vtjeng.com/?as_of=2026-11-01T20:00Z&duration=2d&utc_end=2026-11-02T04:00Z&pool=holdout&display=matched&teams=vtjeng). Those 2,019 additional matches closed 82% of the remaining gap. Note that I also allowed the lead agent to start using subagents again here. By November 7, we were just [23 screens short](https://github.com/davidbau/mazesofmenace/blob/main/leaderboard/phase1-final/data.json#L32960-L32968). By November 15, we’d reached our best score, [two screens short of a perfect score](https://tc-leaderboard.vtjeng.com/?as_of=2026-11-15T20:00Z&duration=9d&utc_end=2026-11-15T20:00Z&pool=holdout&display=matched&teams=vtjeng&y_range=12750,13126).
 
 ## Phase II
 
-I was pleasantly surprised after merging the [Phase II kit](https://github.com/davidbau/teleport-contest/blob/phase2/phase2/README.md) on November 28 that I was able to get away with just telling my agent to "make no mistakes". (I kid, but I didn't really do much in the first week beyond telling the agent that Phase II had opened and providing a link to the kit.)
+I was pleasantly surprised after merging the [Phase II kit](https://github.com/davidbau/teleport-contest/blob/phase2/phase2/README.md) on November 28 that I was able to get away with just telling my agent to "make no mistakes". (I kid, but in the first week I mostly pointed the agent at the kit and made calls on priorities, like putting correctness ahead of code size.)
 
-We carried over our agent instructions from Phase I, with one lead agent that could spin up subagents when necessary. The code and instructions for generating new divergent sessions turned out to be particularly valuable, enabling our first correctness entry on the leaderboard to be a respectable 84.89 out of 100 and supporting our rapid climb in the first week to 97.43. After that, progress got harder. We often fixed a known Livesnap issue and then reverted the fix because the gain in our Livesnap score didn’t offset the code diff penalty.
+We carried over our agent instructions from Phase I, with one lead agent that could spin up subagents when necessary. The code and instructions for generating new divergent sessions turned out to be particularly valuable, enabling our first correctness entry on the leaderboard to be a respectable 84.89 out of 100 and supporting our rapid climb in the first week to 97.43. After that, progress got harder. We often found a place where our Livesnap saves didn’t match the spec or the C source, fixed it, and then reverted the fix because our Livesnap score didn’t move and the extra code cost us points.
 
 One thing we did differently in Phase II was to try to learn as much as possible from each judging cycle. For example, since the judge reported separate scores for the base game and Livesnap, we could make one change to each in the same run.
 
