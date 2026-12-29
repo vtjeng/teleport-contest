@@ -3,8 +3,9 @@
 // Compare the port with the exact pline.c vpline() modest-overflow byte
 // rewrite, compiled from scripts/fixtures/vpline-normalize-oracle.c. The
 // running game cannot emit every 256-byte pline on demand, so this direct C
-// oracle covers it. (scripts/glibc-regex.test.mjs checks the port's regex
-// against glibc's own answers.)
+// oracle covers it. (The regex comparisons this file once made against the
+// local glibc are gone: the port follows macOS's regex, which
+// scripts/posixregex.test.mjs checks against macOS's own answers.)
 
 import assert from 'node:assert/strict';
 import {
