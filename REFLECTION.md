@@ -30,11 +30,11 @@ Getting out of that rut — and a few others like it over the course of the chal
 
 ## 1 Fixed agent architectures can be a straitjacket
 
-In July, my one agent would choose a bug, fix it, then choose the next one. Why make it stop coding to figure out what to do next? I recruited a second agent to [choose the next fix](https://github.com/vtjeng/teleport-contest/commit/945ab67adfe4293e06f8d21b01a8cdf09e64a4ad) while the first worked on the current one. I added agents incrementally, and each addition seemed to make sense at the time.
+In July, my one agent would choose a bug, fix it, then choose the next one. Why make it stop coding to figure out what to do next? In late August, I recruited a second agent to [choose the next fix](https://github.com/vtjeng/teleport-contest/commit/82e2893d8cd06314dfc6cc4a026e3938d1d4d983) while the first worked on the current one. I added agents incrementally, and each addition seemed to make sense at the time.
 
 ### How the team grew and then shrank
 
-| Date | Agents | What changed |
+| Date | Long-running agents | What changed |
 | --- | ---: | --- |
 | [Jul 19](https://github.com/vtjeng/teleport-contest/commit/bb405531d05e6162dcdfa05f3bebecd1d8eaaf5b) | 1 | I started with one agent that did everything. |
 | [Sep 14](https://github.com/vtjeng/teleport-contest/commit/6bfa517e46627f4a9333ddcbd43339be9d9eb23c) | 3 | That agent morphed into a lead responsible for distributing tasks, reviewing changes, and merging changes, while two workers received task assignments and returned completed work. |
