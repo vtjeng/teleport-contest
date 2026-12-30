@@ -147,15 +147,8 @@ import { assign_graphics, load_symset } from './symbols.js';
 import { add_menu_coloring_parsed, match_str2attr, match_str2clr } from './coloratt.js';
 import { parse_status_hl1 } from './options.js';
 import { NO_COLOR } from './terminal.js';
-import { ALTAR, Is_rogue_level, PRIMARYSET, ROGUESET, W_QUIVER, W_SWAPWEP } from './const.js';
+import*as C from'./const.js';
 import { WORN_SLOTS } from './worn.js';
-import {
-    FOUNTAIN, GRAVE, LFILE_EXISTS, LS_MONSTER, LS_OBJECT, NON_PM, OBJ_BURIED, OBJ_CONTAINED,
-    OBJ_DELETED, OBJ_FLOOR, OBJ_FREE, OBJ_INVENT, OBJ_MIGRATING, OBJ_MINVENT, OBJ_ONBILL,
-    ROOMOFFSET, SDOOR, TIMER_LEVEL, TIMER_OBJECT, TOPLINE_EMPTY, TOPLINE_NEED_MORE, TOPLINE_NON_EMPTY,
-    VISITED,
-    I_SPECIAL, MV_KNOWS_EGG, NHCORE_ENTER_TUTORIAL, NHCORE_LEAVE_TUTORIAL, NUM_NHCORE_CALLS, G_GENOD, G_EXTINCT, MAX_TYPE, SHOPBASE,
-} from './const.js';
 import { BOULDER, GEM_CLASS, GLOB_OF_BLACK_PUDDING, GLOB_OF_GRAY_OOZE, SPBOOK_CLASS, WAND_CLASS } from './objects.js';
 import { PM_GRAY_OOZE } from './monsters.js';
 import { S_cloud, S_poisoncloud } from './symbols.js';
@@ -275,7 +268,7 @@ const dlevelOf = (state, id) => (id ? { dnum: ledger_to_dnum(Number(id.slice(6))
 const idNumber = (id) => (id ? Number(id.slice(id.lastIndexOf(':') + 1)) : 0);
 const unroom = (id) => (id ? Number(id.slice(5)) : 0);
 // A ROOMOFFSET-biased C room string of room slot ids, NUL-filled to 5.
-const roomString = (ids) => Array.from({ length: 5 }, (_, i) => (ids[i] ? unroom(ids[i]) + ROOMOFFSET : 0));
+const roomString = (ids) => Array.from({ length: 5 }, (_, i) => (ids[i] ? unroom(ids[i]) + C.ROOMOFFSET : 0));
 
 // ── Glyphs (FIELDS 5.1, 8.2, 14) ──
 //
@@ -339,7 +332,7 @@ function terrainCellBits(cell) {
         // lawful, would otherwise beat 4.
         for (let typ = KEYS.terrain.length - 1; typ >= 0; typ--) {
             for (let flags = 31; flags >= 0; flags--) {
-                if (typ === ALTAR && (flags & 7) === 3) continue;
+                if (typ === C.ALTAR && (flags & 7) === 3) continue;
                 TERRAIN.set(JSON.stringify(sortKeys(X.terrainFlagState(typ, flags))), [typ, flags]);
             }
         }
@@ -438,7 +431,7 @@ function fillObject(r, obj, rec, levels) {
     }
     const p = rec.placement;
     if (p.kind === 'migrating') {
-        obj.where = OBJ_MIGRATING;
+        obj.where = C.OBJ_MIGRATING;
         if (p.destination) Object.assign(obj, { ox: p.destination.ledger !== undefined
             ? ledger_to_dnum(p.destination.ledger, state) : 0,
         oy: ledger_to_dlev(p.destination.ledger, state) });
@@ -448,9 +441,9 @@ function fillObject(r, obj, rec, levels) {
             | (p.doNotScatter ? 2048 : 0) | (p.toSpecies ? 4096 : 0) | (p.leftovers ? 8192 : 0);
         if (p.toSpecies) obj.corpsenm = p.migrationTraits.reduce((m, t) => m | ix('migrationTrait', t), 0);
     } else {
-        obj.where = { floor: OBJ_FLOOR, buried: OBJ_BURIED, contained: OBJ_CONTAINED,
-            'hero-inventory': OBJ_INVENT, 'monster-inventory': OBJ_MINVENT, 'shop-bill': OBJ_ONBILL,
-            deleted: OBJ_DELETED }[p.kind] ?? OBJ_FREE;
+        obj.where = { floor: C.OBJ_FLOOR, buried: C.OBJ_BURIED, contained: C.OBJ_CONTAINED,
+            'hero-inventory': C.OBJ_INVENT, 'monster-inventory': C.OBJ_MINVENT, 'shop-bill': C.OBJ_ONBILL,
+            deleted: C.OBJ_DELETED }[p.kind] ?? C.OBJ_FREE;
         if (rec.position) [obj.ox, obj.oy] = rec.position;
         if (p.kind === 'monster-inventory') obj.v = r.ref(p.monster);
         if (p.kind === 'contained') obj.v = r.ref(p.container);
@@ -472,7 +465,7 @@ function typeFields(r, obj, rec) {
     // glob at its type's species (mksobj_init()), which no field carries.
     // A boulder's corpsenm is next_boulder, which mksobj() sets to 0 and
     // FIELDS 7.1 makes neutral at a checkpoint.
-    obj.corpsenm = obj.oclass === GEM_CLASS || obj.otyp === BOULDER ? 0 : NON_PM;
+    obj.corpsenm = obj.oclass === GEM_CLASS || obj.otyp === BOULDER ? 0 : C.NON_PM;
     if (shape >= GLOB_OF_GRAY_OOZE && shape <= GLOB_OF_BLACK_PUDDING) obj.corpsenm = PM_GRAY_OOZE + shape - GLOB_OF_GRAY_OOZE;
     switch (OBJECT_STATE[shape]) {
     case 'enchantment': obj.spe = rec.enchantment; break;
@@ -543,7 +536,7 @@ function fillMonster(r, mon, rec, levels) {
     mon.minvent = r.chain(rec.inventory, 'nobj');
     for (let o = mon.minvent; o; o = o.nobj) o.v = mon;
     mon.mw = r.ref(rec.wielded);
-    mon.misc_worn_check = num(rec.wornMask) | (rec.gearRecheckPending ? I_SPECIAL : 0);
+    mon.misc_worn_check = num(rec.wornMask) | (rec.gearRecheckPending ? C.I_SPECIAL : 0);
     mon.weapon_check = ix('weaponCheck', rec.weaponPreference);
     const w = rec.wormState;
     mon.wormno = w.kind === 'none' ? 0 : w.kind === 'level worm' ? idNumber(w.wormId) : w.segmentCount;
@@ -599,7 +592,7 @@ function restoreMonsterExtra(r, mon, x, away) {
     }
     if (x.priest) {
         const p = x.priest;
-        extra().epri = { parentmid: mon.m_id, shroom: unroom(p.shrineRoom) + ROOMOFFSET,
+        extra().epri = { parentmid: mon.m_id, shroom: unroom(p.shrineRoom) + C.ROOMOFFSET,
             shralign: ix('alignment', p.shrineAlignment), shrpos: pt(p.shrinePosition),
             shrlevel: dlevelOf(state, p.shrineLevel), cheapskate_count: p.cheapskateCount,
             intone_time: num(p.lastIntoneMove), enter_time: num(p.lastEnterMove),
@@ -611,7 +604,7 @@ function restoreMonsterExtra(r, mon, x, away) {
             price: num(b.unitPrice), bquan: num(b.usedQuantity) }));
         extra().eshk = { parentmid: mon.m_id, robbed: num(s.robbed), credit: num(s.credit),
             debit: num(s.debit), loan: num(s.loan), shoptype: ix('roomType', s.shopType),
-            shoproom: unroom(s.shopRoom) + ROOMOFFSET, following: s.following, surcharge: s.surcharge,
+            shoproom: unroom(s.shopRoom) + C.ROOMOFFSET, following: s.following, surcharge: s.surcharge,
             dismiss_kops: s.dismissKops, shk: pt(s.homePosition), shd: pt(s.doorPosition),
             shoplevel: dlevelOf(state, s.shopLevel), billct: bill.length, bill,
             bill_p: s.occupancyRecheckPending ? -1000 : bill.length ? bill : null,
@@ -1175,9 +1168,9 @@ function restoreDungeonState(state, d, levelIds) {
     state.sp_levchn = state.specialLevels[0] ?? null;
     for (const rec of Object.values(d.generatedLevels)) {
         const ledger = idNumber(rec.level);
-        let flags = level_info(ledger, state).flags & ~(VISITED | LFILE_EXISTS);
-        if (rec.visited) flags |= VISITED;
-        if (rec.partExists && !levelIds.current(rec.level)) flags |= LFILE_EXISTS;
+        let flags = level_info(ledger, state).flags & ~(C.VISITED | C.LFILE_EXISTS);
+        if (rec.visited) flags |= C.VISITED;
+        if (rec.partExists && !levelIds.current(rec.level)) flags |= C.LFILE_EXISTS;
         level_info(ledger, state).flags = flags;
     }
     const topology = { ...state.dungeon_topology };
@@ -1212,7 +1205,7 @@ function restoreKnowledgeState(state, k, generated, uncopiedCemeteries) {
         const f = m.features;
         for (const [wire, c] of X.FEATURE_ROWS) entry.feat[c] = f[wire];
         entry.feat.msalign = at(X.MSALIGN, f.altarAlignment);
-        entry.feat.shoptype = f.shopType === null ? 0 : f.shopType === 'untended' ? SHOPBASE - 1
+        entry.feat.shoptype = f.shopType === null ? 0 : f.shopType === 'untended' ? C.SHOPBASE - 1
             : ix('roomType', f.shopType);
         for (const [wire, c] of X.MAPSEEN_FLAG_ROWS) entry.flags[c] = m.flags[wire] ? 1 : 0;
         entry.br = m.knownBranch ? state.branches.find((b) => `branch:${b.id}` === m.knownBranch) ?? null : null;
@@ -1239,7 +1232,7 @@ function discoveries(state, disco, names) {
 }
 
 function eggs(mvitals, known) {
-    for (const [name, v] of Object.entries(known)) if (v) mvitals[unspecies(name)].mvflags |= MV_KNOWS_EGG;
+    for (const [name, v] of Object.entries(known)) if (v) mvitals[unspecies(name)].mvflags |= C.MV_KNOWS_EGG;
 }
 
 // MonsterVitality (FIELDS 11.3) into an svm.mvitals[] array.
@@ -1247,7 +1240,7 @@ function restoreMonsterVitality(mvitals, records) {
     for (const [name, v] of Object.entries(records)) {
         const mv = mvitals[unspecies(name)];
         if (!mv) continue;
-        mv.mvflags = (mv.mvflags & ~(G_GENOD | G_EXTINCT)) | (v.genocided ? G_GENOD : 0) | (v.extinct ? G_EXTINCT : 0);
+        mv.mvflags = (mv.mvflags & ~(C.G_GENOD | C.G_EXTINCT)) | (v.genocided ? C.G_GENOD : 0) | (v.extinct ? C.G_EXTINCT : 0);
         Object.assign(mv, { born: v.born, died: v.died, seen_close: v.seenClose ? 1 : 0,
             photographed: v.photographed ? 1 : 0 });
     }
@@ -1338,12 +1331,12 @@ function buildLevelDocument(r, doc, current) {
             const loc = level.locations[x][y];
             [loc.typ, loc.flags] = terrainBits(cell);
             loc.horizontal = cell.orientation === 'horizontal' || cell.fountainBlessed || cell.graveDisturbed;
-            if (loc.typ === FOUNTAIN || loc.typ === GRAVE) loc.horizontal = cell.fountainBlessed || cell.graveDisturbed;
-            if (loc.typ === SDOOR ? cell.arborealSecretDoor : cell.digDownAllowed) loc.candig = true;
+            if (loc.typ === C.FOUNTAIN || loc.typ === C.GRAVE) loc.horizontal = cell.fountainBlessed || cell.graveDisturbed;
+            if (loc.typ === C.SDOOR ? cell.arborealSecretDoor : cell.digDownAllowed) loc.candig = true;
             loc.lit = cell.lit;
             loc.waslit = cell.wasLit;
             loc.seenv = cell.seenDirections;
-            loc.roomno = cell.room ? unroom(cell.room) + ROOMOFFSET
+            loc.roomno = cell.room ? unroom(cell.room) + C.ROOMOFFSET
                 : Math.max(0, ix('roomMembershipSearch', cell.roomMembershipSearch));
             loc.edge = cell.roomEdge;
             loc.remembered_glyph = remembered(memory.rememberedGlyph?.[i] ?? { kind: 'unexplored' });
@@ -1527,7 +1520,7 @@ function restoreTimers(r, global, snaps, currentId) {
         const t = records[id];
         const isLevel = t.kind === 'level';
         const timer = { next: null, timeout: num(t.deadline), tid: idNumber(id),
-            kind: isLevel ? TIMER_LEVEL : TIMER_OBJECT, func_index: ix('timerAction', t.action),
+            kind: isLevel ? C.TIMER_LEVEL : C.TIMER_OBJECT, func_index: ix('timerAction', t.action),
             arg: isLevel ? (t.target.position[0] << 16) | t.target.position[1] : r.ref(t.target),
             needs_fixup: false };
         const part = isLevel ? t.target.level : r.owner.get(timer.arg);
@@ -1544,7 +1537,7 @@ function restoreLights(r, global, snaps, currentId) {
         const id = path.slice(path.lastIndexOf('/') + 1);
         const rec = r.parts[part].entities.lightSources[id];
         const target = rec.heroAttached ? r.state.youmonst : r.ref(rec.target);
-        const type = rec.heroAttached || id.startsWith('light:monster:') ? LS_MONSTER : LS_OBJECT;
+        const type = rec.heroAttached || id.startsWith('light:monster:') ? C.LS_MONSTER : C.LS_OBJECT;
         const ls = { next: null, x: 0, y: 0, range: rec.radius, type, id: target, flags: 0 };
         (part !== currentId && snaps.get(part) ? snaps.get(part).lights : live).push(ls);
     }
@@ -1645,9 +1638,9 @@ export async function import_livesnap(record, state) {
     if (global.scriptState.data.questTextLoaded) state.questlua = ['law', 'neutral', 'chaos'];
     // nhlua.c tutorial()'s two gates change together (FIELDS 11.5).
     if (!global.scriptState.data.tutorialTransitionAvailable) {
-        state.gl.nhcore_call_available ??= Array(NUM_NHCORE_CALLS).fill(true);
-        state.gl.nhcore_call_available[NHCORE_ENTER_TUTORIAL] = false;
-        state.gl.nhcore_call_available[NHCORE_LEAVE_TUTORIAL] = false;
+        state.gl.nhcore_call_available ??= Array(C.NUM_NHCORE_CALLS).fill(true);
+        state.gl.nhcore_call_available[C.NHCORE_ENTER_TUTORIAL] = false;
+        state.gl.nhcore_call_available[C.NHCORE_LEAVE_TUTORIAL] = false;
     }
     const cb = global.scriptState.data.callbacks;
     if (cb.commandBefore.length || cb.endTurn.length) {
@@ -1731,7 +1724,7 @@ function restoreTutorialSuspension(r, susp) {
         gmst_invent: view.invent, gmst_spl_book: view.svs.spl_book,
         gmst_disco: [...state.svd.disco], gmst_mvitals: structuredClone(state.mvitals) });
     discoveries(state, state.gmst_disco, susp.objectDiscoveries);
-    for (const mv of state.gmst_mvitals) mv.mvflags &= ~MV_KNOWS_EGG;
+    for (const mv of state.gmst_mvitals) mv.mvflags &= ~C.MV_KNOWS_EGG;
     eggs(state.gmst_mvitals, susp.eggKnowledge);
     restoreMonsterVitality(state.gmst_mvitals, susp.monsterVitality);
 }
@@ -1764,7 +1757,7 @@ function deriveState(state) {
     // property (oc_oprop 0), and Ring_off_or_gone() checks it. FIELDS 5
     // carries the ruleset's properties only, so u.uprops[0] is rebuilt from
     // the worn slots.
-    state.u.uprops[0].extrinsic = WORN_SLOTS.reduce((mask, { mask: m, field }) => (m & (W_SWAPWEP | W_QUIVER)
+    state.u.uprops[0].extrinsic = WORN_SLOTS.reduce((mask, { mask: m, field }) => (m & (C.W_SWAPWEP | C.W_QUIVER)
         || !state[field] || state.objects[state[field].otyp].oc_oprop ? mask : mask | m), 0);
     // FIELDS 10.4, "Monk body-armor penalty": worn.c setworn(),
     // which restore.c calls for each worn object, sets iflags.tux_penalty
@@ -1773,7 +1766,7 @@ function deriveState(state) {
     // restore.c dorecover(): the symbol set in use is not saved, and the
     // rc file's selects the primary one, so a game on the Rogue level takes
     // its symbols, as goto_level() does on arrival.
-    if (Is_rogue_level(state.u.uz, state)) assign_graphics(ROGUESET, state);
+    if (C.Is_rogue_level(state.u.uz, state)) assign_graphics(C.ROGUESET, state);
     reset_glyphmap(state);
     // allmain.c moveloop_preamble() and dorecover(): the state every command
     // boundary has.
@@ -1798,7 +1791,7 @@ function deriveState(state) {
     vision_reset();
     state.vision_full_recalc = 1;
     // u_on_newpos() leaves MAX_TYPE, "classify on the next status".
-    state.iflags.terrain_typ = MAX_TYPE;
+    state.iflags.terrain_typ = C.MAX_TYPE;
     // FIELDS 0: the import shows the exporting game's screen. botl.c's two
     // gb.blstats banks of BL_TERRAIN, which no field holds, change their
     // text only when their a_int changes (js/display.js _terrainStatus()),
@@ -1807,7 +1800,7 @@ function deriveState(state) {
     // unless it has stood on STONE ever since its process started, so they
     // start at MAX_TYPE ("none of the above", as botl.c:1270-1272 leaves
     // them) and the next status shows "Stone" for a hero on STONE.
-    state.bl_terrain = [{ a_int: MAX_TYPE, val: '' }, { a_int: MAX_TYPE, val: '' }];
+    state.bl_terrain = [{ a_int: C.MAX_TYPE, val: '' }, { a_int: C.MAX_TYPE, val: '' }];
 }
 
 // The display options of the presentation part (FIELDS 14), which the
@@ -1859,7 +1852,7 @@ function restoreDisplayOptions(state, p) {
     // which gives S_darkroom the new set's S_room; the remembered glyphs it
     // also rewrites are the record's again in redraw().
     let changed = false;
-    for (const [set, name] of [[PRIMARYSET, d.primarySymbolSet], [ROGUESET, d.rogueSymbolSet]]) {
+    for (const [set, name] of [[C.PRIMARYSET, d.primarySymbolSet], [C.ROGUESET, d.rogueSymbolSet]]) {
         if ((state.gs.symset[set]?.name ?? null) === name) continue;
         load_symset(name, set, state);
         changed = true;
@@ -1958,10 +1951,10 @@ async function redraw(state, p, glyphs) {
         state._pending_message = rows.length > 1 ? rows.join('') : shown;
         display.topMessage = state._pending_message;
         if (rows.length > 1) state._pendingMessageLayout = { text: state._pending_message, rows };
-        display.toplin = p.messageWindow.requiresAcknowledgement ? TOPLINE_NEED_MORE : TOPLINE_NON_EMPTY;
+        display.toplin = p.messageWindow.requiresAcknowledgement ? C.TOPLINE_NEED_MORE : C.TOPLINE_NON_EMPTY;
         messageWindow(state).cury = rows.length - 1;
     } else {
-        display.toplin = TOPLINE_EMPTY;
+        display.toplin = C.TOPLINE_EMPTY;
         display.topMessage = state._ttyToplines;
     }
     // FIELDS 14 "Status time shown": what timebot() does with moves at that

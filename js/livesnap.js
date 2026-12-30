@@ -99,13 +99,8 @@ import { RANDOM_TEXT_FILES } from './random_text_data.js';
 import { lcase } from './hacklib.js';
 import { changed_key_binds, key2txt } from './cmd.js';
 import { AUTOCOMP_ADJ, AUTOCOMPLETE, extcmdlist } from './extcmdlist_data.js';
-import {
-    ALTAR, DBWALL, DOOR, DRAWBRIDGE_DOWN, DRAWBRIDGE_UP, FOUNTAIN, G_EXTINCT, G_GENOD,
-    GRAVE, I_SPECIAL, ICE, IRONBARS, LADDER, LS_OBJECT, MGIVENNAME, MV_KNOWS_EGG,
-    NHCORE_ENTER_TUTORIAL, NON_PM, OBJ_BURIED, OBJ_CONTAINED, OBJ_DELETED, OBJ_FLOOR, OBJ_INVENT, OBJ_MIGRATING,
-    OBJ_MINVENT, OBJ_ONBILL, ORACLEFILE, ROOMOFFSET, SDOOR, SHOPBASE, SINK, STONE,
-    THRONE, TIMER_LEVEL, TOPLINE_EMPTY, TOPLINE_NEED_MORE, TREE, VISITED,
-} from './const.js';
+import*as C from'./const.js';
+import{GRAVE}from'./const.js';
 import { SADDLE, SPBOOK_CLASS, WAND_CLASS } from './objects.js';
 import { WORN_SLOTS } from './worn.js';
 import {
@@ -970,7 +965,7 @@ function ScriptState(w) {
             },
             // nhlua.c tutorial() clears both nhcore_call_available[] gates
             // on leaving the tutorial (js/nhlua.js tutorial()).
-            tutorialTransitionAvailable: w.state.gl?.nhcore_call_available?.[NHCORE_ENTER_TUTORIAL] !== false,
+            tutorialTransitionAvailable: w.state.gl?.nhcore_call_available?.[C.NHCORE_ENTER_TUTORIAL] !== false,
             // The quest pager's cached script state (js/questpgr.js
             // initializeQuestPagerLua() keeps it in state.questlua).
             questTextLoaded: Boolean(w.state.questlua),
@@ -1134,14 +1129,14 @@ function DungeonState(w) {
     const info = state.svl?.level_info ?? [];
     const ledgers = new Set(parts);
     for (const id of mapseen.keys()) if (id) ledgers.add(Number(id.slice(6)));
-    info.forEach((li, ledger) => { if (li && (li.flags & VISITED)) ledgers.add(ledger); });
+    info.forEach((li, ledger) => { if (li && (li.flags & C.VISITED)) ledgers.add(ledger); });
     const generatedLevels = {};
     for (const ledger of [...ledgers].sort((a, b) => a - b)) {
         const id = `level:${ledger}`;
         generatedLevels[id] = {
             level: id,
             address: LevelAddress(state, ledger === w.currentLevel.ledger ? state.u.uz : ledgerLevel(state, ledger)),
-            visited: Boolean(info[ledger]?.flags & VISITED),
+            visited: Boolean(info[ledger]?.flags & C.VISITED),
             partExists: parts.has(ledger),
             annotation: mapseen.get(id)?.custom ?? null,   // mapseen.custom
         };
@@ -1207,7 +1202,7 @@ function levelMemory(w, m) {
             altarAlignment: MSALIGN[f.msalign],
             // shoptype: 0 none or mixed, SHOPBASE - 1 untended, else rtype.
             shopType: !f.shoptype ? null
-                : f.shoptype === SHOPBASE - 1 ? 'untended' : key('roomType', f.shoptype),
+                : f.shoptype === C.SHOPBASE - 1 ? 'untended' : key('roomType', f.shoptype),
         },
         // sokosolved is, like the other flags, as recalc_mapseen() last set
         // it, so a level solved since then is still written unsolved.
@@ -1282,7 +1277,7 @@ const KILLER_FORMATS = ['killed by an', 'killed by', 'no prefix'];
 // svo alone.
 function oracleKeys() {
     const scratch = { svo: {} };
-    init_oracles({ data: RANDOM_TEXT_FILES[ORACLEFILE], position: 0 }, scratch);
+    init_oracles({ data: RANDOM_TEXT_FILES[C.ORACLEFILE], position: 0 }, scratch);
     return new Map((scratch.svo.oracle_loc ?? []).map((off, i) =>
         [off, i ? `oracle ${i}` : 'scornful oracle']));
 }
@@ -1293,7 +1288,7 @@ function MonsterVitality(state, mvitals) {
     return Object.fromEntries(keyed('monster', state.mons).map((i) => {
         const mv = mvitals[i] ?? {};
         return [key('monster', i), {
-            genocided: Boolean(mv.mvflags & G_GENOD), extinct: Boolean(mv.mvflags & G_EXTINCT),
+            genocided: Boolean(mv.mvflags & C.G_GENOD), extinct: Boolean(mv.mvflags & C.G_EXTINCT),
             born: mv.born ?? 0, died: mv.died ?? 0,
             seenClose: Boolean(mv.seen_close), photographed: Boolean(mv.photographed),
         }];
@@ -1302,7 +1297,7 @@ function MonsterVitality(state, mvitals) {
 
 function eggs(state, mvitals) {
     return Object.fromEntries(keyed('monster', state.mons)
-        .filter((i) => mvitals[i]?.mvflags & MV_KNOWS_EGG).map((i) => [key('monster', i), true]));
+        .filter((i) => mvitals[i]?.mvflags & C.MV_KNOWS_EGG).map((i) => [key('monster', i), true]));
 }
 
 // ProgressState (FIELDS 11.3).
@@ -1417,7 +1412,7 @@ function StaticOverlays(w) {
 
 const hasBits = (value, mask) => (value & mask) !== 0;
 // urooms, eshk.shoproom and epri.shroom carry ROOMOFFSET (FIELDS 8.3).
-const room = (biased) => `room:${biased - ROOMOFFSET}`;
+const room = (biased) => `room:${biased - C.ROOMOFFSET}`;
 // C aligntyp (A_LAWFUL 1 .. A_NONE -128) to its registry key.
 const alignment = (value) => key('alignment', value);
 
@@ -1451,7 +1446,7 @@ function index(w) {
             billOwner.set(entry.bo_id, entity);
     }
     for (const { timer } of allTimers(w)) {
-        if (timer.kind !== TIMER_LEVEL)
+        if (timer.kind !== C.TIMER_LEVEL)
             timed.set(timer.arg, (timed.get(timer.arg) ?? 0) + 1);
     }
     return (w.entityIndex = { byMid, billOwner, timed });
@@ -1515,7 +1510,7 @@ function monsterPlacement(w, mon, remnant) {
 // hero's disguise (youmonst).
 function MonsterAppearance(mon) {
     const value = mon.mappearance;
-    const corpsenm = mon.mextra?.mcorpsenm ?? NON_PM;
+    const corpsenm = mon.mextra?.mcorpsenm ?? C.NON_PM;
     const out = { kind: 'self', value: null, descriptionKnown: hasBits(mon.m_ap_type, 8) };
     switch (mon.m_ap_type & 7) {
     case 1: // M_AP_FURNITURE: a map symbol; an altar's AM_* mask is in mcorpsenm
@@ -1588,8 +1583,8 @@ function MonsterRecord(w, mon, part = ownerOf(w, mon), remnant = false) {
         wielded: w.objectRef(mon.mw),
         // misc_worn_check, without I_SPECIAL, which asks for a later
         // m_dowear() reassessment (FIELDS 10.4).
-        wornMask: int64(mon.misc_worn_check & ~I_SPECIAL),
-        gearRecheckPending: hasBits(mon.misc_worn_check, I_SPECIAL),
+        wornMask: int64(mon.misc_worn_check & ~C.I_SPECIAL),
+        gearRecheckPending: hasBits(mon.misc_worn_check, C.I_SPECIAL),
         weaponPreference: key('weaponCheck', mon.weapon_check),
         // wormno is the level worm's number, or the segment count while
         // migrating (dog.c migrate_to_level()).
@@ -1625,7 +1620,7 @@ function MonsterExtra(w, mon, away) {
     const parentMonster = monsterId(mon);
     const { egd, epri, eshk, emin, edog, ebones } = x;
     return {
-        givenName: MGIVENNAME(mon) || null,
+        givenName: C.MGIVENNAME(mon) || null,
         vaultGuard: egd ? { // EGD
             parentMonster,
             restoreCursor: egd.fcbeg,
@@ -1738,15 +1733,15 @@ const CORPSE_GENDERS = ['unspecified', 'female', 'male', 'neuter'];
 function ObjectPlacement(w, obj) {
     const level = ownerOf(w, obj);
     switch (obj.where) {
-    case OBJ_FLOOR: return { kind: 'floor', level };
-    case OBJ_BURIED: return { kind: 'buried', level };
-    case OBJ_CONTAINED: return { kind: 'contained', container: w.objectRef(obj.v) };
-    case OBJ_INVENT: return { kind: 'hero-inventory' };
-    case OBJ_MINVENT: return { kind: 'monster-inventory', monster: w.monsterRef(obj.v) };
-    case OBJ_ONBILL:
+    case C.OBJ_FLOOR: return { kind: 'floor', level };
+    case C.OBJ_BURIED: return { kind: 'buried', level };
+    case C.OBJ_CONTAINED: return { kind: 'contained', container: w.objectRef(obj.v) };
+    case C.OBJ_INVENT: return { kind: 'hero-inventory' };
+    case C.OBJ_MINVENT: return { kind: 'monster-inventory', monster: w.monsterRef(obj.v) };
+    case C.OBJ_ONBILL:
         return { kind: 'shop-bill', shopkeeper: w.monsterRef(index(w).billOwner.get(obj.o_id)) };
-    case OBJ_DELETED: return { kind: 'deleted' };
-    case OBJ_MIGRATING: {
+    case C.OBJ_DELETED: return { kind: 'deleted' };
+    case C.OBJ_MIGRATING: {
         // (ox, oy) is the destination d_level (zero for none), owornmask
         // the MIGR_* arrival plus MIGR_NOBREAK 1024, MIGR_NOSCATTER 2048,
         // MIGR_TO_SPECIES 4096 and MIGR_LEFTOVERS 8192, and migr_species
@@ -1802,7 +1797,7 @@ function typeFields(w, obj, kind, out, raw) {
         out.species = species(corpsenm);
         out.preparation = null;
         if (spe === 1) out.tinContents = 'spinach';
-        else if (corpsenm === NON_PM) {
+        else if (corpsenm === C.NON_PM) {
             out.tinContents = 'empty';
             if (spe) raw.spe = spe;
         } else {
@@ -1915,7 +1910,7 @@ function ObjectRecord(w, obj) {
     // usecount is spestudied on books and novels, wishedfor on the rest.
     if (obj.usecount && kind !== 'spellbook study' && kind !== 'novel') raw.usecount = obj.usecount;
     if (obj.bypass) raw.bypass = 1;
-    if (obj.otyp === SADDLE && placement.kind !== 'migrating' && obj.corpsenm !== NON_PM) {
+    if (obj.otyp === SADDLE && placement.kind !== 'migrating' && obj.corpsenm !== C.NON_PM) {
         record.extensions['org.nethack.saddle-carrier-history']
             = { formerCarrier: `monster:${obj.corpsenm}` };
     }
@@ -1931,7 +1926,7 @@ function ObjectRecord(w, obj) {
 function lightTarget(w, ls) {
     const hero = ls.id === w.state.youmonst;
     const id = hero ? 'light:hero'
-        : ls.type === LS_OBJECT ? `light:object:${ls.id.o_id}` : `light:monster:${ls.id.m_id}`;
+        : ls.type === C.LS_OBJECT ? `light:object:${ls.id.o_id}` : `light:monster:${ls.id.m_id}`;
     return { id, hero, owner: hero ? 'global' : ownerOf(w, ls.id) };
 }
 
@@ -1939,7 +1934,7 @@ function LightSourceRecord(w, ls) {
     const { id, hero } = lightTarget(w, ls);
     return {
         id,
-        target: hero ? null : ls.type === LS_OBJECT ? w.objectRef(ls.id) : w.monsterRef(ls.id),
+        target: hero ? null : ls.type === C.LS_OBJECT ? w.objectRef(ls.id) : w.monsterRef(ls.id),
         radius: ls.range,
         heroAttached: hero,
         extensions: {},
@@ -1961,7 +1956,7 @@ function allTimers(w) {
 // func_index its timeout_funcs[] row, arg the object (TIMER_OBJECT) or, for
 // melt_ice_away (TIMER_LEVEL), the square packed as (x << 16) | y.
 function TimerRecord(w, timer, level) {
-    const isLevel = timer.kind === TIMER_LEVEL;
+    const isLevel = timer.kind === C.TIMER_LEVEL;
     return {
         id: `timer:${timer.tid}`,
         deadline: int64(timer.timeout),
@@ -2038,37 +2033,37 @@ const rect = (lx, ly, hx, hy) => ({ lowX: lx ?? 0, highX: hx ?? 0, lowY: ly ?? 0
 // terrainTransitionResidue. Each row: [terrain test, named mask, fields].
 const bit = (b) => (f) => Boolean(f & b);
 const WALL_BITS = { wallNonDiggable: bit(8), wallNonPassable: bit(16) }; // W_NONDIGGABLE, W_NONPASSWALL
-const isWall = (t) => t >= 1 && t <= DBWALL;
+const isWall = (t) => t >= 1 && t <= C.DBWALL;
 const FLAG_ARMS = [
     // walls: WM_MASK wall mode plus the two wall_info bits.
     [isWall, 31, { wallMode: (f) => f & 7, ...WALL_BITS }],
     // secret door: wall mode; doormask D_LOCKED as "locked", D_TRAPPED.
-    [(t) => t === SDOOR, 31, { wallMode: (f) => f & 7,
+    [(t) => t === C.SDOOR, 31, { wallMode: (f) => f & 7,
         doorState: (f) => (f & 8 ? 'locked' : null), doorTrapped: bit(16) }],
     // door: doormask D_BROKEN 1, D_ISOPEN 2, D_CLOSED 4, D_LOCKED 8, D_TRAPPED 16.
-    [(t) => t === DOOR, 31, { doorState: (f) => (f & 8 ? 'locked' : f & 4 ? 'closed'
+    [(t) => t === C.DOOR, 31, { doorState: (f) => (f & 8 ? 'locked' : f & 4 ? 'closed'
         : f & 2 ? 'open' : f & 1 ? 'broken' : 'doorway'), doorTrapped: bit(16) }],
     // drawbridgemask: DB_DIR (3) and DB_UNDER (28).
-    [(t) => t === DRAWBRIDGE_UP || t === DRAWBRIDGE_DOWN, 31, {
+    [(t) => t === C.DRAWBRIDGE_UP || t === C.DRAWBRIDGE_DOWN, 31, {
         drawbridgeDirection: (f) => key('drawbridgeDirection', f & 3),
         drawbridgeSubstrate: (f) => key('drawbridgeSubstrate', f & 28) }],
     // altarmask: AM_MASK alignment via Amask2align(), AM_SHRINE, AM_SANCTUM.
-    [(t) => t === ALTAR, 31, {
+    [(t) => t === C.ALTAR, 31, {
         altarAlignment: (f) => key('alignment', (f & 7) === 0 ? -128 : (f & 7) === 4 ? 1 : (f & 7) - 2),
         altarShrine: bit(8), altarSanctum: bit(16) }],
-    [(t) => t === STONE || t === IRONBARS, 24, WALL_BITS],
+    [(t) => t === C.STONE || t === C.IRONBARS, 24, WALL_BITS],
     // tree: T_LOOTED, TREE_SWARM, and the wall_info bits.
-    [(t) => t === TREE, 27, { treeLooted: bit(1), treeSwarmReleased: bit(2), ...WALL_BITS }],
+    [(t) => t === C.TREE, 27, { treeLooted: bit(1), treeSwarmReleased: bit(2), ...WALL_BITS }],
     // sink: S_LPUDDING, S_LDWASHER, S_LRING.
-    [(t) => t === SINK, 7, { sinkLootedPudding: bit(1), sinkLootedDishwasher: bit(2),
+    [(t) => t === C.SINK, 7, { sinkLootedPudding: bit(1), sinkLootedDishwasher: bit(2),
         sinkLootedRing: bit(4) }],
     // fountain: F_LOOTED, F_WARNED.
-    [(t) => t === FOUNTAIN, 3, { fountainLooted: bit(1), fountainWarned: bit(2) }],
+    [(t) => t === C.FOUNTAIN, 3, { fountainLooted: bit(1), fountainWarned: bit(2) }],
     // ladder: LA_UP, LA_DOWN.
-    [(t) => t === LADDER, 3, { ladderDirection: (f) => key('ladderDirection', f & 3) }],
+    [(t) => t === C.LADDER, 3, { ladderDirection: (f) => key('ladderDirection', f & 3) }],
     // ice: ICED_POOL, ICED_MOAT.
-    [(t) => t === ICE, 24, { iceOrigin: (f) => key('iceOrigin', f & 24) }],
-    [(t) => t === THRONE, 1, { throneLooted: bit(1) }], // T_LOOTED
+    [(t) => t === C.ICE, 24, { iceOrigin: (f) => key('iceOrigin', f & 24) }],
+    [(t) => t === C.THRONE, 1, { throneLooted: bit(1) }], // T_LOOTED
     [(t) => t === GRAVE, 1, { graveEmpty: bit(1) }],    // emptygrave
 ];
 
@@ -2160,8 +2155,8 @@ function rememberedGlyph(glyph) {
 // edge, candig (arboreal_sdoor on a secret door); the remembered glyph is
 // rm.glyph (loc.remembered_glyph.glyph) and the last-seen terrain is
 // svl.lastseentyp[x][y] (lev.lastseentyp).
-const ORIENTED = (t) => isWall(t) || t === DOOR || t === SDOOR || t === IRONBARS
-    || t === DRAWBRIDGE_UP || t === DRAWBRIDGE_DOWN;
+const ORIENTED = (t) => isWall(t) || t === C.DOOR || t === C.SDOOR || t === C.IRONBARS
+    || t === C.DRAWBRIDGE_UP || t === C.DRAWBRIDGE_DOWN;
 // MapColumns in schema order; nullable columns default to null, the rest
 // to false unless listed.
 const COLUMNS = ['terrain', 'orientation', 'wallMode', 'wallNonDiggable', 'wallNonPassable',
@@ -2191,8 +2186,8 @@ function MapRecord(lev) {
             // rm.horizontal: orientation, or blessedftn / disturbed on a
             // fountain / grave.
             cell.orientation = ORIENTED(loc.typ) ? (h ? 'horizontal' : 'vertical')
-                : loc.typ === FOUNTAIN || loc.typ === GRAVE || !h ? null : 'horizontal';
-            cell.fountainBlessed = loc.typ === FOUNTAIN && h;
+                : loc.typ === C.FOUNTAIN || loc.typ === GRAVE || !h ? null : 'horizontal';
+            cell.fountainBlessed = loc.typ === C.FOUNTAIN && h;
             cell.graveDisturbed = loc.typ === GRAVE && h;
             // rm.h: arboreal_sdoor is #defined as candig, one bit that C
             // stores whatever the terrain, so both columns carry it.
@@ -2204,7 +2199,7 @@ function MapRecord(lev) {
             // rm.roomno: NO_ROOM 0, SHARED 1, SHARED_PLUS 2, else ROOMOFFSET + index.
             const roomno = loc.roomno ?? 0;
             cell.roomMembershipSearch = key('roomMembershipSearch', roomno);
-            cell.room = roomno >= ROOMOFFSET ? `room:${roomno - ROOMOFFSET}` : null;
+            cell.room = roomno >= C.ROOMOFFSET ? `room:${roomno - C.ROOMOFFSET}` : null;
             cell.roomEdge = Boolean(loc.edge);
             for (const name of COLUMNS) columns[name].push(cell[name] ?? columnDefault(name));
             memory.rememberedGlyph.push(rememberedGlyph(loc.remembered_glyph?.glyph ?? G.GLYPH_UNEXPLORED_OFF));
@@ -2518,11 +2513,11 @@ function PresentationDocument(w) {
     const display = state.nhDisplay;
     // Message window (wins[WIN_MESSAGE]): rows 0..cury while ttyDisplay->toplin
     // is not TOPLINE_EMPTY; gt.toplines (state._ttyToplines) is staged.
-    const toplin = display?.toplin ?? TOPLINE_EMPTY;
+    const toplin = display?.toplin ?? C.TOPLINE_EMPTY;
     const cury = state.wintty?.wins?.[state.wintty.messageWindow]?.cury ?? 0;
     const rows = (display?.grid ?? []).slice(0, cury + 1)
         .map((row) => row.map((c) => c.ch || ' ').join('').replace(/ +$/, ''));
-    const shown = toplin !== TOPLINE_EMPTY ? rows.join('\n') : '';
+    const shown = toplin !== C.TOPLINE_EMPTY ? rows.join('\n') : '';
     const staged = state._ttyToplines ?? '';
     // gg.gbuf[y][x].glyphinfo.glyph (nul_gbuf when null: unexplored) where
     // it differs from rm.glyph, columns 1..79.
@@ -2541,7 +2536,7 @@ function PresentationDocument(w) {
         terminal: { columns: display?.cols ?? 80, rows: display?.rows ?? 24 },
         messageWindow: {
             currentMessages: shown ? [shown] : [],
-            requiresAcknowledgement: Boolean(shown) && toplin === TOPLINE_NEED_MORE,
+            requiresAcknowledgement: Boolean(shown) && toplin === C.TOPLINE_NEED_MORE,
             stagedMessages: staged ? [staged] : [],
         },
         mapWindow: {
@@ -2665,7 +2660,7 @@ export const TTY_SCREEN = 'io.github.vtjeng.teleport.tty-screen.v1';
 function ttyScreen(display, w) {
     const state = w.state;
     const raw = display.nomuxRaw;
-    const stale = display.toplin === TOPLINE_EMPTY && state._pending_message
+    const stale = display.toplin === C.TOPLINE_EMPTY && state._pending_message
         && display.grid[0].map((c) => c.ch).join('').trimEnd() === state._pending_message.trimEnd() && state._pending_message;
     const wt = state.wintty;
     return { ...raw?.active ? { rawCursor: [raw.row, raw.col] } : {}, ...stale ? { staleTopLine: stale } : {},

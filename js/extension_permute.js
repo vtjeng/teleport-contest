@@ -10,9 +10,7 @@
 // the moving rectangles show; it draws no random number and spends no
 // turn. The Mirror Box's six-slot groove is a row of such rectangles.
 
-import {
-    COLNO, MELT_ICE_AWAY, ROLLING_BOULDER_TRAP, ROWNO, STONE, TIMER_LEVEL,
-} from './const.js';
+import*as C from'./const.js';
 import { extension_runtime } from './extensions.js';
 import {
     cmap_to_glyph, docrt, flush_screen, glyph_buffer_at, map_glyphinfo, set_wall_state,
@@ -34,7 +32,7 @@ function check_arguments(rectangles, order, options) {
         if (!r || typeof r !== 'object' || Object.keys(r).sort().join(',') !== RECT_KEYS
             || ![r.x, r.y, r.width, r.height].every(Number.isInteger)
             || r.width < 1 || r.height < 1 || r.x < 1 || r.y < 0
-            || r.x + r.width > COLNO || r.y + r.height > ROWNO)
+            || r.x + r.width > C.COLNO || r.y + r.height > C.ROWNO)
             throw new TypeError('permuteRectangles: each rectangle is exactly { x, y, width, height } on the map');
         if (r.width !== rectangles[0].width || r.height !== rectangles[0].height)
             throw new TypeError('permuteRectangles: the rectangles must be the same size');
@@ -109,7 +107,7 @@ const placed_worms = (state) => (state.level.worms ?? []).filter(Boolean)
 // boulder trap's launch2.
 function trap_endpoints(trap) {
     return [trap.launch, trap.teledest !== trap.launch ? trap.teledest : null,
-        trap.ttyp === ROLLING_BOULDER_TRAP ? trap.launch2 : null]
+        trap.ttyp === C.ROLLING_BOULDER_TRAP ? trap.launch2 : null]
         .filter((p) => p && p.x >= 1);
 }
 
@@ -260,7 +258,7 @@ function commit(state, moves) {
     // is the square packed as x * 0x10000 + y (zap.c
     // start_melt_ice_timeout()).
     for (let timer = state.gt?.timer_base; timer; timer = timer.next) {
-        if (timer.func_index !== MELT_ICE_AWAY || timer.kind !== TIMER_LEVEL) continue;
+        if (timer.func_index !== C.MELT_ICE_AWAY || timer.kind !== C.TIMER_LEVEL) continue;
         const to = shift(Math.trunc(timer.arg / 0x10000), timer.arg % 0x10000);
         if (to) timer.arg = to[0] * 0x10000 + to[1];
     }
@@ -283,7 +281,7 @@ export async function permute_rectangles(state, rectangles, order, options = {})
     const hasTerrain = ({ from }) => {
         for (let x = from.x; x < from.x + from.width; x++)
             for (let y = from.y; y < from.y + from.height; y++)
-                if (state.level.at(x, y).typ !== STONE) return true;
+                if (state.level.at(x, y).typ !== C.STONE) return true;
         return false;
     };
     const images = moves.filter(hasTerrain).map((move) => take_image(state, move, open, stone));
@@ -359,7 +357,7 @@ export async function permute_rectangles(state, rectangles, order, options = {})
         }
     }
     commit(state, moves);
-    fix_wall_spines(1, 0, COLNO - 1, ROWNO - 1, state);
+    fix_wall_spines(1, 0, C.COLNO - 1, C.ROWNO - 1, state);
     set_wall_state(state);
     vision_reset(state);
     await docrt();

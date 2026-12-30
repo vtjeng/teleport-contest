@@ -96,7 +96,7 @@ import {
     extension_runtime, has_extension_listeners, is_extension_hook,
 } from './extensions.js';
 import { COLOR_NAMES } from './color_data.js';
-import { materialnm } from './const.js';
+import*as C from'./const.js';
 import {
     BALL_CLASS, CHAIN_CLASS, CHEST, COIN_CLASS, LARGE_BOX, NUM_OBJECTS, POTION_CLASS,
     RING_CLASS, SCROLL_CLASS, SPBOOK_CLASS, SPE_NOVEL, VENOM_CLASS, WAND_CLASS,
@@ -108,12 +108,6 @@ import {
 import { mstrength } from './mondata.js';
 import { DEFAULT_PRIMARY_SYMBOLS, SYMBOL_INDEX_BY_NAME, SYM_OFF_O } from './symbol_data.js';
 import { MAXPCHARS, S_darkroom, S_room } from './symbols.js';
-import {
-    ALTAR, AM_SHRINE, F_LOOTED, F_WARNED, S_LDWASHER, S_LPUDDING, S_LRING, T_LOOTED,
-    TREE_LOOTED, TREE_SWARM,
-    A_CHA, A_DEX, In_endgame, In_sokoban, MGIVENNAME, ONAME, has_mgivenname,
-    has_oname,
-} from './const.js';
 import { Blind, Hallucination } from './youprop.js';
 import { acurr } from './attrib.js';
 import { In_W_tower, on_level } from './dungeon.js';
@@ -122,13 +116,7 @@ import { back_to_glyph, cmap_to_glyph, map_glyphinfo } from './display.js';
 import { glyphmap_use_color } from './display_glyphmap.js';
 import { NO_COLOR } from './terminal.js';
 import { selection_area } from './themerooms.js';
-import {
-    ACCESSIBLE, AIR, BLCORNER, BRCORNER, CLOUD, COLNO, CORR, CROSSWALL, DBWALL, DOOR,
-    D_BROKEN, D_CLOSED, D_ISOPEN, D_LOCKED, D_NODOOR, D_TRAPPED, FOUNTAIN, HWALL, ICE,
-    IRONBARS, IS_DOOR, IS_WALL, LADDER, LAVAPOOL, LAVAWALL, MOAT, POOL, ROOM, ROWNO, SCORR,
-    SDOOR, SINK, STAIRS, STONE, THRONE, TDWALL, TLCORNER, TLWALL, TRCORNER, TREE, TRWALL,
-    TUWALL, VWALL, WATER, OBJ_FLOOR, u_at,
-} from './const.js';
+import{COLNO,CORR,DOOR,HWALL,MOAT,POOL,ROOM,ROWNO,SDOOR,STONE,VWALL,u_at}from'./const.js';
 import { BOULDER } from './objects.js';
 import { m_at, place_monster, remove_monster } from './monst.js';
 import { goodpos, rloc_to_async, teleds } from './teleport.js';
@@ -149,12 +137,6 @@ import { obstructed } from './lock.js';
 import { S_stone } from './symbols.js';
 import { GLYPH_UNEXPLORED_OFF } from './glyph_offsets.js';
 import { permute_rectangles } from './extension_permute.js';
-import {
-    ACH_SOKO_PRIZE, GP_AVOID_MONPOS, LR_UPTELE, MIGR_EXACT_XY, MIGR_NOBREAK, MIGR_RANDOM,
-    MM_ANGRY, MM_NOMSG, NO_MINVENT, OBJ_CONTAINED, OBJ_INVENT, ONAME_KNOW_ARTI, ONAME_LEVEL_DEF,
-    SVALL, TEMP_LIT, UTOTYPE_NONE, W_NONDIGGABLE, W_NONPASSWALL, W_QUIVER, W_SWAPWEP, W_WEP,
-    OBJ_BURIED, OBJ_MIGRATING, TIMER_OBJECT,
-} from './const.js';
 import { BAG_OF_TRICKS } from './objects.js';
 import { The, aobjnam } from './objnam.js';
 import { add_extension_artifact, discover_artifact } from './artifact.js';
@@ -263,8 +245,8 @@ export function ObjectView(obj, state = game) {
         type: type.mod_id ?? name,
         quantity: obj.quan,
         class: String.fromCharCode(DEFAULT_PRIMARY_SYMBOLS[SYM_OFF_O + type.oc_class]),
-        material: materialnm[type.oc_material],
-        called: has_oname(obj) ? ONAME(obj) : null,
+        material: C.materialnm[type.oc_material],
+        called: C.has_oname(obj) ? C.ONAME(obj) : null,
         eroded: obj.oeroded ?? 0,
         artifact: extension_artifact_of(obj, state),
         locked: Boolean(obj.olocked),
@@ -322,7 +304,7 @@ export function extension_retain_stashes(state = game) {
     const branch = extension_runtime(state)?.branch;
     const moduleState = branch && state.extensions.moduleState[branch.module.id];
     for (const box of extension_stashes(state)) {
-        if (box.where === OBJ_MIGRATING) continue;
+        if (box.where === C.OBJ_MIGRATING) continue;
         const nested = [];
         const walk = (obj) => { for (; obj; obj = obj.nobj) { nested.push(obj); walk(obj.cobj); } };
         nested.push(box);
@@ -332,14 +314,14 @@ export function extension_retain_stashes(state = game) {
         const saved = holds(state.level) ? null
             : Object.values(state._savedLevels ?? {}).find(({ level }) => holds(level));
         // A saved level's timers are kept with it; the live ones are global.
-        if (saved) saved.timers = saved.timers.filter((t) => t.kind !== TIMER_OBJECT || !nested.includes(t.arg));
+        if (saved) saved.timers = saved.timers.filter((t) => t.kind !== C.TIMER_OBJECT || !nested.includes(t.arg));
         else for (const obj of nested) obj_stop_timers(obj, state);
         for (const obj of nested) obj.timed = 0;
         // obj_extract_self() works on the current level; a saved level's
         // floor pile and chains are unlinked as remove_object() does.
         const level = saved?.level;
         if (!level) obj_extract_self(box, { state });
-        else if (box.where === OBJ_BURIED) level.buriedobjlist = extract_nobj(box, level.buriedobjlist);
+        else if (box.where === C.OBJ_BURIED) level.buriedobjlist = extract_nobj(box, level.buriedobjlist);
         else {
             level.objects[box.ox][box.oy] = extract_nexthere(box, level.objects[box.ox][box.oy]);
             level.objlist = extract_nobj(box, level.objlist);
@@ -349,7 +331,7 @@ export function extension_retain_stashes(state = game) {
             .find(({ stashState }) => stashState && moduleState[stashState] === box.o_id);
         const dest = branch_level(state, id);
         [box.ox, box.oy, box.omigr_from_dnum, box.omigr_from_dlevel] = [dest.dnum, dest.dlevel, dest.dnum, dest.dlevel];
-        box.owornmask = MIGR_RANDOM;
+        box.owornmask = C.MIGR_RANDOM;
     }
 }
 
@@ -375,7 +357,7 @@ async function make_artifact(state, obj, id) {
     const info = state.artiexist[artifact.index];
     if (info.exists && !kept_artifact(info)) return false;
     info.exists = 0;
-    await oname(obj, artifact.name, ONAME_LEVEL_DEF | ONAME_KNOW_ARTI, { state });
+    await oname(obj, artifact.name, C.ONAME_LEVEL_DEF | C.ONAME_KNOW_ARTI, { state });
     obj.dknown = obj.known = obj.rknown = 1;
     discover_artifact(artifact.index, state);
     return true;
@@ -390,7 +372,7 @@ function MonsterView(mon, state = game) {
         mid: mon.m_id,
         name,
         type: data.mod_id ?? name,
-        called: has_mgivenname(mon) ? MGIVENNAME(mon) : null,
+        called: C.has_mgivenname(mon) ? C.MGIVENNAME(mon) : null,
         x: mon.mx,
         y: mon.my,
         peaceful: Boolean(mon.mpeaceful),
@@ -468,8 +450,8 @@ function hero_view(state, oid) {
         y: u.uy,
         blind: Boolean(Blind(u)),
         hallucinating: Boolean(Hallucination(u)),
-        dex: acurr(state, A_DEX),
-        cha: acurr(state, A_CHA),
+        dex: acurr(state, C.A_DEX),
+        cha: acurr(state, C.A_CHA),
         female: Boolean(state.flags.female),
         role: state.urole.name.m,
         inventory: [],
@@ -477,10 +459,10 @@ function hero_view(state, oid) {
         dungeon: dungeon_at(u.uz.dnum, state).dname,
         level: extension_level_id(u.uz, state),
         place: place_of(u.uz),
-        zone: In_endgame(u.uz, state) ? 'endgame'
+        zone: C.In_endgame(u.uz, state) ? 'endgame'
             : on_level(u.uz, state.sanctum_level) ? 'sanctum'
                 : In_W_tower(u.ux, u.uy, u.uz, state) ? 'wizard_tower'
-                    : In_sokoban(u.uz, state) && !extension_runtime(state)?.branch ? 'sokoban'
+                    : C.In_sokoban(u.uz, state) && !extension_runtime(state)?.branch ? 'sokoban'
                         : null,
     };
     for (let obj = state.invent; obj; obj = obj.nobj)
@@ -654,13 +636,13 @@ function own_monster(state, installed, mid) {
 function floor_objects(state, x, y) {
     const pile = [];
     for (let obj = state.level.objects[x]?.[y] ?? null; obj; obj = obj.nexthere)
-        if (obj.where === OBJ_FLOOR) pile.push(obj);
+        if (obj.where === C.OBJ_FLOOR) pile.push(obj);
     return pile.reverse();
 }
 
 function floor_object(state, oid) {
     for (let obj = state.level.objlist; obj; obj = obj.nobj)
-        if (obj.o_id === oid && obj.where === OBJ_FLOOR) return obj;
+        if (obj.o_id === oid && obj.where === C.OBJ_FLOOR) return obj;
     return null;
 }
 
@@ -671,14 +653,14 @@ async function step_toward(state, mon, x, y) {
         return false;
     let best = null;
     let bestDist = (mon.mx - x) ** 2 + (mon.my - y) ** 2;
-    const fromDoor = IS_DOOR(state.level.at(mon.mx, mon.my).typ);
+    const fromDoor = C.IS_DOOR(state.level.at(mon.mx, mon.my).typ);
     for (let dy = -1; dy <= 1; dy++)
         for (let dx = -1; dx <= 1; dx++) {
             const nx = mon.mx + dx;
             const ny = mon.my + dy;
             if ((!dx && !dy) || nx < 1 || nx >= COLNO || ny < 0 || ny >= ROWNO) continue;
             if (!goodpos(nx, ny, mon, 0, { state })) continue;
-            if (dx && dy && (fromDoor || IS_DOOR(state.level.at(nx, ny).typ))) continue;
+            if (dx && dy && (fromDoor || C.IS_DOOR(state.level.at(nx, ny).typ))) continue;
             const d = (nx - x) ** 2 + (ny - y) ** 2;
             if (d >= bestDist) continue;
             bestDist = d;
@@ -694,21 +676,21 @@ async function step_toward(state, mon, x, y) {
 }
 
 // API.md, `api.map.getmap`, after nhlua.c nhl_getmap().
-const MAPCHR = [[STONE, ' '], [CORR, '#'], [ROOM, '.'], [HWALL, '-'], [TLCORNER, '-'],
-    [TRCORNER, '-'], [BLCORNER, '-'], [BRCORNER, '-'], [CROSSWALL, '-'], [TUWALL, '-'],
-    [TDWALL, '-'], [TLWALL, '-'], [TRWALL, '-'], [DBWALL, '-'], [VWALL, '|'], [DOOR, '+'],
-    [AIR, 'A'], [CLOUD, 'C'], [SDOOR, 'S'], [SCORR, 'H'], [FOUNTAIN, '{'], [THRONE, '\\'],
-    [SINK, 'K'], [MOAT, '}'], [POOL, 'P'], [LAVAPOOL, 'L'], [LAVAWALL, 'Z'], [ICE, 'I'],
-    [WATER, 'W'], [TREE, 'T'], [IRONBARS, 'F']];
+const MAPCHR = [[STONE, ' '], [CORR, '#'], [ROOM, '.'], [HWALL, '-'], [C.TLCORNER, '-'],
+    [C.TRCORNER, '-'], [C.BLCORNER, '-'], [C.BRCORNER, '-'], [C.CROSSWALL, '-'], [C.TUWALL, '-'],
+    [C.TDWALL, '-'], [C.TLWALL, '-'], [C.TRWALL, '-'], [C.DBWALL, '-'], [VWALL, '|'], [DOOR, '+'],
+    [C.AIR, 'A'], [C.CLOUD, 'C'], [SDOOR, 'S'], [C.SCORR, 'H'], [C.FOUNTAIN, '{'], [C.THRONE, '\\'],
+    [C.SINK, 'K'], [MOAT, '}'], [POOL, 'P'], [C.LAVAPOOL, 'L'], [C.LAVAWALL, 'Z'], [C.ICE, 'I'],
+    [C.WATER, 'W'], [C.TREE, 'T'], [C.IRONBARS, 'F']];
 
 function getmap(state, x, y) {
     const loc = state.level.at(x, y);
     const flags = {};
-    if (IS_DOOR(loc.typ)) {
-        Object.assign(flags, { nodoor: loc.flags === D_NODOOR, broken: Boolean(loc.flags & D_BROKEN),
-            isopen: Boolean(loc.flags & D_ISOPEN), closed: Boolean(loc.flags & D_CLOSED),
-            locked: Boolean(loc.flags & D_LOCKED), trapped: Boolean(loc.flags & D_TRAPPED) });
-    } else if (loc.typ === STAIRS || loc.typ === LADDER) {
+    if (C.IS_DOOR(loc.typ)) {
+        Object.assign(flags, { nodoor: loc.flags === C.D_NODOOR, broken: Boolean(loc.flags & C.D_BROKEN),
+            isopen: Boolean(loc.flags & C.D_ISOPEN), closed: Boolean(loc.flags & C.D_CLOSED),
+            locked: Boolean(loc.flags & C.D_LOCKED), trapped: Boolean(loc.flags & C.D_TRAPPED) });
+    } else if (loc.typ === C.STAIRS || loc.typ === C.LADDER) {
         const stway = stairway_at(x, y, state);
         if (stway) flags.up = Boolean(stway.up);
     } else {
@@ -716,10 +698,10 @@ function getmap(state, x, y) {
         // (an altar's altarmask is the same field).
         const bits = loc.flags ?? 0;
         const named = {
-            [ALTAR]: { shrine: AM_SHRINE }, [THRONE]: { looted: T_LOOTED },
-            [TREE]: { looted: TREE_LOOTED, swarm: TREE_SWARM },
-            [FOUNTAIN]: { looted: F_LOOTED, warned: F_WARNED },
-            [SINK]: { pudding: S_LPUDDING, dishwasher: S_LDWASHER, ring: S_LRING },
+            [C.ALTAR]: { shrine: C.AM_SHRINE }, [C.THRONE]: { looted: C.T_LOOTED },
+            [C.TREE]: { looted: C.TREE_LOOTED, swarm: C.TREE_SWARM },
+            [C.FOUNTAIN]: { looted: C.F_LOOTED, warned: C.F_WARNED },
+            [C.SINK]: { pudding: C.S_LPUDDING, dishwasher: C.S_LDWASHER, ring: C.S_LRING },
         }[loc.typ] ?? {};
         for (const [name, bit] of Object.entries(named)) flags[name] = Boolean(bits & bit);
     }
@@ -742,11 +724,11 @@ function getmap(state, x, y) {
 
 // API.md, `api.map.setStructure`.
 const STRUCTURES = {
-    'vertical wall': [VWALL, 0], 'horizontal wall': [HWALL, 0], 'iron bars': [IRONBARS, 0],
-    'secret door': [SDOOR, 0], 'closed door': [DOOR, D_CLOSED], 'locked door': [DOOR, D_LOCKED],
-    'open door': [DOOR, D_ISOPEN],
+    'vertical wall': [VWALL, 0], 'horizontal wall': [HWALL, 0], 'iron bars': [C.IRONBARS, 0],
+    'secret door': [SDOOR, 0], 'closed door': [DOOR, C.D_CLOSED], 'locked door': [DOOR, C.D_LOCKED],
+    'open door': [DOOR, C.D_ISOPEN],
 };
-const STRUCTURE_SOURCES = [STONE, VWALL, HWALL, SDOOR, DOOR, IRONBARS, ROOM, CORR, POOL, MOAT];
+const STRUCTURE_SOURCES = [STONE, VWALL, HWALL, SDOOR, DOOR, C.IRONBARS, ROOM, CORR, POOL, MOAT];
 
 async function set_structure(state, x, y, kind) {
     check_square('api.map.setStructure', x, y);
@@ -761,7 +743,7 @@ async function set_structure(state, x, y, kind) {
     set_levltyp(x, y, typ, { state });
     if (typ === DOOR || typ === SDOOR) {
         loc.flags = mask;
-        const wall = (dx, dy) => IS_WALL(state.level.at(x + dx, y + dy)?.typ ?? STONE);
+        const wall = (dx, dy) => C.IS_WALL(state.level.at(x + dx, y + dy)?.typ ?? STONE);
         loc.horizontal = (wall(-1, 0) || wall(1, 0)) && !(wall(0, -1) && wall(0, 1));
     } else loc.horizontal = typ === HWALL;
     recalc_block_point(x, y, state);
@@ -887,9 +869,9 @@ function find_object(state, oid, places = ['invent', 'floor', 'buried', 'minvent
 // recompute the weight of each container it was in.
 async function extract_object(state, obj) {
     const boxes = [];
-    for (let box = obj.ocontainer; obj.where === OBJ_CONTAINED && box; box = box.ocontainer) {
+    for (let box = obj.ocontainer; obj.where === C.OBJ_CONTAINED && box; box = box.ocontainer) {
         boxes.push(box);
-        if (box.where !== OBJ_CONTAINED) break;
+        if (box.where !== C.OBJ_CONTAINED) break;
     }
     await obj_extract_self(obj, { state });
     for (const box of boxes) box.owt = weight(box, { state });
@@ -933,7 +915,7 @@ async function create_object(state, spec, x, y) {
     }
     const held = await hold_another_object(obj, 'Oops!  %s out of your grasp!',
         The(aobjnam(obj, 'slip', state), state), null, { state });
-    return held && held.where === OBJ_INVENT ? ObjectView(held, state) : null;
+    return held && held.where === C.OBJ_INVENT ? ObjectView(held, state) : null;
 }
 
 // API.md, `api.setLock`.
@@ -950,7 +932,7 @@ async function set_lock(state, installed, oid, lock, known) {
     box.obroken = lock === 'broken' ? 1 : 0;
     if (known !== undefined && known !== null) box.lknown = known ? 1 : 0;
     if (found.place === 'invent') update_inventory({ state });
-    else if (found.place === 'floor' && found.top.where === OBJ_FLOOR)
+    else if (found.place === 'floor' && found.top.where === C.OBJ_FLOOR)
         await newsym_async(found.top.ox, found.top.oy, { state });
     return true;
 }
@@ -961,7 +943,7 @@ function mark_prize(state, oid) {
     const achieveo = state.context.achieveo;
     const found = find_object(state, oid);
     if (!found || !extension_runtime(state).branch || achieveo.soko_prize_oid
-        || (state.u.uachieved ?? []).some((a) => Math.abs(a) === ACH_SOKO_PRIZE)) return false;
+        || (state.u.uachieved ?? []).some((a) => Math.abs(a) === C.ACH_SOKO_PRIZE)) return false;
     achieveo.soko_prize_oid = found.obj.o_id;
     achieveo.soko_prize_otyp = found.obj.otyp;
     found.obj.nomerge = 1;
@@ -974,7 +956,7 @@ async function consume(state, oid) {
     const found = find_object(state, oid, ['invent', 'floor']);
     if (!found) return false;
     const { obj, top, place } = found;
-    if (obj === top && place === 'invent' && obj.owornmask & ~(W_WEP | W_QUIVER | W_SWAPWEP))
+    if (obj === top && place === 'invent' && obj.owornmask & ~(C.W_WEP | C.W_QUIVER | C.W_SWAPWEP))
         return false;
     keep_module_artifact(state, obj);
     if (obj !== top) {
@@ -983,7 +965,7 @@ async function consume(state, oid) {
             obj.owt = weight(obj, { state });
             for (let box = obj.ocontainer; box; box = box.ocontainer) {
                 box.owt = weight(box, { state });
-                if (box.where !== OBJ_CONTAINED) break;
+                if (box.where !== C.OBJ_CONTAINED) break;
             }
         } else {
             await extract_object(state, obj);
@@ -1010,7 +992,7 @@ async function send_object(state, oid, levelId) {
     add_to_migration(obj, state);
     obj.ox = dest.dnum;
     obj.oy = dest.dlevel;
-    obj.owornmask = MIGR_RANDOM | MIGR_NOBREAK;
+    obj.owornmask = C.MIGR_RANDOM | C.MIGR_NOBREAK;
     await newsym_async(x, y, { state });
     return true;
 }
@@ -1050,7 +1032,7 @@ export function extension_water_support_at(x, y, state = game) {
 
 // A hero landing square API.md's teleport and transfer accept: open
 // ground, or a float square on water, with no monster.
-const open_landing = (state, x, y) => !m_at(x, y, state) && (ACCESSIBLE(state.level.at(x, y).typ)
+const open_landing = (state, x, y) => !m_at(x, y, state) && (C.ACCESSIBLE(state.level.at(x, y).typ)
     || ((state.level.at(x, y).typ === POOL || state.level.at(x, y).typ === MOAT)
         && extension_water_support_at(x, y, state)));
 
@@ -1065,7 +1047,7 @@ async function transfer(state, levelId, message, at) {
         || !at.every(Number.isInteger) || at[0] < 1 || at[0] >= COLNO || at[1] < 0 || at[1] >= ROWNO))
         throw new TypeError('api.transfer: at must be [x, y] on the map');
     if (state.u.utotype) return false;
-    schedule_goto(dest, UTOTYPE_NONE, null, message || null, state);
+    schedule_goto(dest, C.UTOTYPE_NONE, null, message || null, state);
     // The landing is game state a save must keep (js/do.js
     // deferred_goto() consumes it).
     if (at) state.extensions.transferAt = [...at];
@@ -1093,7 +1075,7 @@ export async function extension_transfer_landing(state = game) {
 async function teleport_anywhere(state) {
     const r = state.updest ?? {};
     let landed = false;
-    await place_lregion(r.lx, r.ly, r.hx, r.hy, r.nlx, r.nly, r.nhx, r.nhy, LR_UPTELE, null, state,
+    await place_lregion(r.lx, r.ly, r.hx, r.hy, r.nlx, r.nly, r.nhx, r.nhy, C.LR_UPTELE, null, state,
         { placeHero: async (x, y) => { landed = true; await teleds(x, y, 0, state); } });
     return landed;
 }
@@ -1103,7 +1085,7 @@ async function teleport_anywhere(state) {
 // API.md, `api.map.isLit`: lit, or reached by a light source (vision's
 // TEMP_LIT).
 const is_lit = (state, x, y) => Boolean(state.level.at(x, y).lit
-    || (state.viz_array?.[y]?.[x] & TEMP_LIT));
+    || (state.viz_array?.[y]?.[x] & C.TEMP_LIT));
 
 // API.md, `api.map.reveal`: detect.c premap_detect() over the rectangle.
 async function reveal(state, x1, y1, x2, y2) {
@@ -1115,8 +1097,8 @@ async function reveal(state, x1, y1, x2, y2) {
             const loc = state.level.at(x, y);
             // rm.h's wall_info is the flags field (js/mklev.js
             // premap_detect()).
-            if (loc.typ === STONE && (loc.flags & (W_NONDIGGABLE | W_NONPASSWALL))) continue;
-            loc.seenv = SVALL;
+            if (loc.typ === STONE && (loc.flags & (C.W_NONDIGGABLE | C.W_NONPASSWALL))) continue;
+            loc.seenv = C.SVALL;
             if (!cansee(x, y, state)) loc.waslit = true;
             if (loc.typ === SDOOR) loc.flags = 0;
             map_background(x, y, 1, state);
@@ -1169,9 +1151,9 @@ async function create_monster(state, installed, { id, peaceful, tame, inventory 
     if (!Array.isArray(inventory)) throw new TypeError('api.monster.create: inventory must be an array');
     for (const item of inventory) object_type_of(state, item?.id);
     const data = state.mons[mndx];
-    if (!goodpos(x, y, { data, mnum: mndx }, GP_AVOID_MONPOS, { state })) return null;
+    if (!goodpos(x, y, { data, mnum: mndx }, C.GP_AVOID_MONPOS, { state })) return null;
     const mon = await makemon_runtime(data, x, y,
-        NO_MINVENT | MM_NOMSG | (peaceful === false ? MM_ANGRY : 0), { state });
+        C.NO_MINVENT | C.MM_NOMSG | (peaceful === false ? C.MM_ANGRY : 0), { state });
     if (!mon) return null;
     if (peaceful === true && tame !== true) {
         mon.mpeaceful = 1;
@@ -1213,7 +1195,7 @@ async function take(state, mon, oid) {
     if (obj === top && place === 'invent') await freeinv(obj, { state });
     else await extract_object(state, obj);
     if (place === 'invent') update_inventory({ state });
-    else if (top.where === OBJ_FLOOR) await newsym_async(top.ox, top.oy, { state });
+    else if (top.where === C.OBJ_FLOOR) await newsym_async(top.ox, top.oy, { state });
     mpickobj(mon, obj, { state });
     return true;
 }
@@ -1226,14 +1208,14 @@ async function transfer_monster(state, installed, mid, levelId, x, y) {
         return false;
     const mon = own_monster(state, installed, mid);
     if (mon) {
-        await migrate_to_level(mon, ledger_no(dest, state), MIGR_EXACT_XY, { x, y }, { state });
+        await migrate_to_level(mon, ledger_no(dest, state), C.MIGR_EXACT_XY, { x, y }, { state });
         return true;
     }
     for (let m = state.gm?.migrating_mons; m; m = m.nmon) {
         if (m.m_id !== mid || !own_type(installed, 'monsters', m.data?.mod_id)) continue;
         m.mtrack[1].x = x;
         m.mtrack[1].y = y;
-        m.mtrack[0].x = MIGR_EXACT_XY;
+        m.mtrack[0].x = C.MIGR_EXACT_XY;
         m.mux = dest.dnum;
         m.muy = dest.dlevel;
         return true;
@@ -1397,7 +1379,7 @@ export function make_extension_api(state, installed) {
         const obj = floor_object(state, oid);
         if (!obj || obj.otyp === BOULDER || obj === state.uball || obj === state.uchain
             || !Number.isInteger(x) || !Number.isInteger(y)
-            || !ACCESSIBLE(state.level.at(x, y)?.typ ?? STONE)) return false;
+            || !C.ACCESSIBLE(state.level.at(x, y)?.typ ?? STONE)) return false;
         const [ox, oy] = [obj.ox, obj.oy];
         await obj_extract_self(obj, { state });
         await place_object(obj, x, y, { state });
@@ -1552,7 +1534,7 @@ function build_object_type(state, module, spec) {
     const cost = ranged_int(module, spec, 'cost', 0, 30000);
     if (cost !== undefined) record.oc_cost = cost;
     if (spec.material !== undefined) {
-        const material = materialnm.indexOf(spec.material);
+        const material = C.materialnm.indexOf(spec.material);
         if (material < 1) refuse(`material ${JSON.stringify(spec.material)} is no materialnm word`);
         record.oc_material = material;
     }
