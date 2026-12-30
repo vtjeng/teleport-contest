@@ -7,8 +7,8 @@
 // reaches it; UUID, notice, and glyph-map setup remain to be ported.
 
 import {
-    build_extension_types, extension_hook, has_extension_listeners,
-} from './extensions.js';
+    build_extension_types,extension_hook,has_extension_listeners,
+}from'./extensions.js';
 import { cliparound } from './wintty.js';
 import { getnow, night } from './calendar.js';
 import { game } from './gstate.js';
@@ -955,9 +955,9 @@ async function advanceElapsedTurn(state) {
         await encumber_msg(state);
         state.context.mon_moving = true;
         // call terrain_effects during mon_moving phase
-        if (state.gp.pending_terrain_effects) {
+        if(state.gp.pending_terrain_effects){
             await terrain_effects(state);
-            state.gp.pending_terrain_effects = 0;
+            state.gp.pending_terrain_effects=0;
         }
         let monstersCanMove;
         try {
@@ -1277,17 +1277,17 @@ async function moveloop_core_body() {
 // ("What undo and redo show") says come back exactly as first shown. The
 // flag skips that one refresh (js/display.js flush_screen()); it lives on
 // the installation's non-enumerable runtime, which undo does not record.
-export async function moveloop_resume_command() {
+export async function moveloop_resume_command(){
     const g = game;
-    if (g.extensionRuntime) g.extensionRuntime.resumed = true;
-    await raceTermination((async () => {
+    if(g.extensionRuntime)g.extensionRuntime.resumed=true;
+    await raceTermination((async()=>{
         await rhack(0, g);
         await moveloop_after_command(g);
     })());
 }
 
 // C ref: allmain.c moveloop_core() after rhack() (538-563).
-async function moveloop_after_command(g) {
+async function moveloop_after_command(g){
     // C ref: save.c dosave():65 calls nh_terminate(EXIT_SUCCESS) and never
     // returns to moveloop_core(). The JS port returns normally with
     // program_state.gameover set. Skip every post-command effect so the
@@ -1334,8 +1334,8 @@ async function moveloop_after_command(g) {
     // phase2/extensions/API.md, `end_turn` and "The end of a command": the
     // extension listeners follow NetHack's own callbacks, then a
     // flush_screen(1) that C, having no listeners, does not make.
-    if (has_extension_listeners('end_turn', g)) {
-        await extension_hook('end_turn', { timeSpent: Boolean(g.context.move) }, g);
+    if(has_extension_listeners('end_turn',g)){
+        await extension_hook('end_turn',{timeSpent:Boolean(g.context.move)},g);
         await flush_screen(1);
     }
 }

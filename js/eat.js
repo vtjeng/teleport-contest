@@ -858,7 +858,7 @@ export function eating_dangerous_corpse(res, state = game) {
 }
 
 export function nonrotting_corpse(mnum, state = game) {
-    if (!ismnum(mnum, state)) return false;
+    if(!ismnum(mnum,state))return false;
     return mnum === PM_LIZARD
         || mnum === PM_LICHEN
         || mnum === PM_ACID_BLOB
@@ -1115,7 +1115,7 @@ export function set_tin_variety(obj, forcetype, env = {}) {
     const normalized = tinEnv(env);
     const { random, state } = normalized;
     const mnum = obj.corpsenm;
-    const monster = ismnum(mnum, state) ? state.mons?.[mnum] : null;
+    const monster=ismnum(mnum,state)?state.mons?.[mnum]:null;
 
     if (forcetype === SPINACH_TIN
         || (forcetype === HEALTHY_TIN
@@ -1517,7 +1517,7 @@ export function Popeye(threat, state = game) {
     case HUNGER:
         return species !== NON_PM || tin.spe === 1;
     case STONED:
-        return ismnum(species, state)
+        return ismnum(species,state)
             && (species === PM_LIZARD
                 || acidic(state.mons[species]));
     case SLIMED:
@@ -1850,9 +1850,9 @@ export async function do_reset_eat(state = game, env = {}) {
 export function food_disappears(obj, state = game) {
     if (obj === state.context?.victual?.piece)
         state.context.victual = zero_victual_info();
-    if (obj === state.context?.tin?.tin) {
-        state.context.tin.tin = null;
-        state.context.tin.o_id = 0;
+    if(obj===state.context?.tin?.tin){
+        state.context.tin.tin=null;
+        state.context.tin.o_id=0;
     }
 }
 
@@ -3129,7 +3129,7 @@ async function eatcorpse(otmp, state, env = {}) {
         && !Unchanging(state.u)
         && !slimeproof(uptr);
 
-    if (!ismnum(mnum, state))
+    if(!ismnum(mnum,state))
         throw new Error(`eatcorpse: corpsenm ${mnum} is not a monster`);
     const corpse = state.mons[mnum];
     const stoneable = flesh_petrifies(corpse)
@@ -3546,7 +3546,7 @@ async function fprefx(otmp, state, env = {}) {
         } else if (otmp.otyp === APPLE && otmp.cursed
             && !Sleep_resistance(state.u)) {
             // C defers this flavor feedback to fpostfx().
-        } else if (otmp.otyp === APPLE || otmp.otyp === PEAR) {
+        }else if(otmp.otyp===APPLE||otmp.otyp===PEAR){
             // The recorder's patch 008 compiles out the MACOS apple arm.
             if (!Hallucination(state.u)) await message('Core dumped.', state);
             else {
@@ -3575,7 +3575,7 @@ export async function edibility_prompts(otmp, state = game, env = {}) {
     let rotted = 0;
     let stoneorslime = false;
     if (cadaver || [EGG, TIN, GLOB_OF_GREEN_SLIME].includes(otmp.otyp)) {
-        stoneorslime = ismnum(mnum, state) && flesh_petrifies(state.mons[mnum])
+        stoneorslime=ismnum(mnum,state)&&flesh_petrifies(state.mons[mnum])
             && !Stone_resistance(state.u)
             && !poly_when_stoned(state.youmonst.data, state);
         if (mnum === PM_GREEN_SLIME || otmp.otyp === GLOB_OF_GREEN_SLIME)

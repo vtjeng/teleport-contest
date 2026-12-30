@@ -18,7 +18,7 @@ import {
     NUM_OBJECTS,
     SLIME_MOLD,
 } from './objects.js';
-import { ismnum } from './const.js';
+import{ismnum}from'./const.js';
 import { coreRandom } from './rng.js';
 import { sync_impossible } from './source_steps.js';
 
@@ -477,9 +477,9 @@ export function makesingular(oldstr) {
 
 function requireFruitGlobals(state, operation) {
     if (!Array.isArray(state?.objects)
-        || state.objects.length < NUM_OBJECTS + 1
+        ||state.objects.length<NUM_OBJECTS+1
         || !Array.isArray(state?.obj_descr)
-        || state.obj_descr.length < NUM_OBJECTS + 1) {
+        ||state.obj_descr.length<NUM_OBJECTS+1){
         throw new Error(`${operation} requires objects_globals_init()`);
     }
 }
@@ -600,7 +600,7 @@ export function fruit_from_name(fname, exact = false, state = game) {
 
 function monsterName(name, env) {
     const index = name_to_mon(name, { state: env.state });
-    return ismnum(index, env.state);
+    return ismnum(index,env.state);
 }
 
 function objectName(state, object) {
@@ -632,7 +632,7 @@ function ambiguousObjectName(name, state, env) {
     const { found, globpfx } = collidesWithFood(name, state);
     // C skips leading digits, then counts the name as numeric when the
     // rest is empty or starts with isspace(): zero digits qualify.
-    if (found || /^[0-9]*(?:$|[ \t\n\v\f\r])/u.test(name)) return true;
+    if(found||/^[0-9]*(?:$|[ \t\n\v\f\r])/u.test(name))return true;
     if (name.startsWith('cursed ')
         || name.startsWith('uncursed ')
         || name.startsWith('blessed ')

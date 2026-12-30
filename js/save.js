@@ -46,7 +46,7 @@ import { done_object_cleanup, nh_terminate, save_killers } from './end.js';
 import { nomul } from './hack.js';
 import { light_sources_in_range, save_light_sources } from './light.js';
 import { dmonsfree } from './makemon_create.js';
-import { dobjsfree } from './mkobj.js';
+import{dobjsfree}from'./mkobj.js';
 import { change_luck } from './moveloop_preamble.js';
 import {
     free_exclusions, ledger_no, level_info, maxledgerno, save_exclusions,
@@ -536,11 +536,11 @@ export async function dosave0(state = game) {
     // C ref: save.c savegamestate(): youmonst isn't saved, so the hero's
     // disguise (a mimic hiding via #monster) rides in u.uspare1, cleared
     // once written.
-    const ym = state.youmonst ?? {};
-    state.u.uspare1 = ((ym.mappearance ?? 0) << 8) | (ym.m_ap_type ?? 0);
+    const ym=state.youmonst??{};
+    state.u.uspare1=((ym.mappearance??0)<<8)|(ym.m_ap_type??0);
     const snapshot = serializeGameState(state);
     create_savefile(serializeSnapshot(snapshot), state);
-    state.u.uspare1 = 0;
+    state.u.uspare1=0;
 
     return 1;
 }
@@ -674,9 +674,9 @@ function serializeGameState(state) {
         // phase2/extensions/API.md, "Loading" and "Persistence": the save
         // names the modules enabled in the game, which a restore loads
         // before it reads the rest, and keeps each one's api.state map.
-        extensions: {
-            enabled: [...(state.extensions?.enabled ?? [])],
-            moduleState: structuredClone(state.extensions?.moduleState ?? {}),
+        extensions:{
+            enabled:[...(state.extensions?.enabled??[])],
+            moduleState:structuredClone(state.extensions?.moduleState??{}),
         },
         gamelog: state.gamelog?.map((entry) => ({
             turn: entry.turn,
@@ -757,8 +757,8 @@ function save_other_levels(state) {
         // snapshot together, so a missing one is a port defect.
         if (!saved)
             throw new Error(`dosave0: no saved level for ledger ${ltmp}`);
-        rest_saved_level_regions(saved.level, saved.regionMoves ?? saved.omoves, state.moves);
-        levels.push({ ledger: ltmp, ...saved, regionMoves: state.moves });
+        rest_saved_level_regions(saved.level,saved.regionMoves??saved.omoves,state.moves);
+        levels.push({ledger:ltmp,...saved,regionMoves:state.moves});
     }
     return levels;
 }

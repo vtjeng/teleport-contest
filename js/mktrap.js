@@ -386,7 +386,7 @@ export function mktrap_victim(trap, rawEnv = {}) {
         CORPSTAT_INIT,
         env,
     );
-    corpse.age -= INEDIBLE_AGE + 1;
+    corpse.age-=INEDIBLE_AGE+1;
     return corpse;
 }
 

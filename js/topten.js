@@ -1,7 +1,7 @@
 // topten.js -- high-score formatting and display.
 // C ref: src/topten.c.
 
-import { dungeon_display_name } from './extensions.js';
+import{dungeon_display_name}from'./extensions.js';
 import {
     COLNO,
     CORPSTAT_FEMALE,
@@ -414,7 +414,7 @@ function outentry(rank, t1, so, state) {
             linebuf += fmt.replace('%s', arg);
         } else {
             // API.md, "Branch name in game text": the high-score list.
-            const dname = dungeon_display_name(t1.deathdnum, state)
+            const dname=dungeon_display_name(t1.deathdnum,state)
                 ?? 'The Dungeons of Doom';
             linebuf += ` in ${dname}`;
             if (t1.deathdnum !== state.knox_level?.dnum)

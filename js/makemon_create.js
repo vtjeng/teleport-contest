@@ -128,7 +128,7 @@ import {
     add_to_container,
     obfree,
 } from './invent.js';
-import { mpickobj } from './steal.js';
+import{mpickobj}from'./steal.js';
 import { new_light_source } from './light.js';
 import {
     newmcorpsenm,
@@ -702,7 +702,7 @@ export function set_mimic_sym(monster, normalized) {
     // Two callers (zap.c bhitm(), mklev.c dosdoor()) pass
     // only the state; C draws from the core RNG for every caller.
     const { state } = normalized;
-    const random = normalized.random ?? coreRandom;
+    const random=normalized.random??coreRandom;
     if (!monster || Protection_from_shape_changers(state.u)) return;
     const x = monster.mx;
     const y = monster.my;
@@ -860,7 +860,7 @@ export function set_mimic_sym(monster, normalized) {
         // 0: can_be_hatched() returns NON_PM (-1), not 0, for an egg that
         // cannot hatch, so such an egg keeps its species.
         } else if ((appearance === EGG
-                    && !can_be_hatched(species, normalized))
+                    &&!can_be_hatched(species,normalized))
                    || (appearance === TIN && noCorpse)) {
             species = NON_PM;
         }
@@ -1092,7 +1092,7 @@ function addFreshMonsterObject(monster, obj, normalized) {
     // C ref: mpickobj(), which also forgets what the hero knew of the object
     // (unknow_object()) when the monster is unseen: a Samurai's lacquered
     // splint mail on a monster made out of sight loses rknown.
-    const merged = mpickobj(monster, obj, normalized);
+    const merged=mpickobj(monster,obj,normalized);
     // Merging and freeing the new object is ordinary
     // success; mongets() exposes that by returning null to its caller.
     return merged ? null : obj;
@@ -1112,21 +1112,21 @@ export function mongets(monster, otyp, normalized) {
         if (obj.spe < 0) obj.spe = 0;
         obj.oerodeproof = true;
         obj.oeroded = obj.oeroded2 = 0;
-    } else if (is_mplayer(monster.data) && is_sword(obj)) {
-        obj.spe = 3 + normalized.random.rn2(4);
+    }else if(is_mplayer(monster.data)&&is_sword(obj)){
+        obj.spe=3+normalized.random.rn2(4);
     }
     // The invocation items come plain: an unlit, empty Candelabrum whose
     // age (burn time) is 0, an uncursed Bell, a cursed Book of the Dead.
-    if (obj.otyp === CANDELABRUM_OF_INVOCATION) {
-        obj.spe = 0;
-        obj.age = 0;
-        obj.lamplit = false;
-        obj.blessed = obj.cursed = false;
-    } else if (obj.otyp === BELL_OF_OPENING) {
-        obj.blessed = obj.cursed = false;
-    } else if (obj.otyp === SPE_BOOK_OF_THE_DEAD) {
-        obj.blessed = false;
-        obj.cursed = true;
+    if(obj.otyp===CANDELABRUM_OF_INVOCATION){
+        obj.spe=0;
+        obj.age=0;
+        obj.lamplit=false;
+        obj.blessed=obj.cursed=false;
+    }else if(obj.otyp===BELL_OF_OPENING){
+        obj.blessed=obj.cursed=false;
+    }else if(obj.otyp===SPE_BOOK_OF_THE_DEAD){
+        obj.blessed=false;
+        obj.cursed=true;
     }
     if (monster.data.mflags2 & M2_PRINCE) {
         if (obj.oclass === WEAPON_CLASS && obj.spe < 1) obj.spe = 1;

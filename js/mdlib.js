@@ -4,14 +4,14 @@
 // build_options(), runtime_info_init(), and do_runtime_info().
 
 import { PATCHLEVEL, VERSION_MAJOR, VERSION_MINOR } from './const.js';
-import { EDITLEVEL } from './const.js';
+import{EDITLEVEL}from'./const.js';
 
 // C ref: include/global.h PORT_ID, which recorder patch 009 pins to
 // "Teleport" on every build host.
-const PORT_ID = 'Teleport';
+const PORT_ID='Teleport';
 // C ref: mdlib.c version_id_string() statusbuf and bannerc_string() subbuf
 // for patchlevel.h's NH_DEVEL_STATUS, NH_STATUS_WIP.
-const STATUS_TEXT = ' Work-in-progress';
+const STATUS_TEXT=' Work-in-progress';
 
 // C ref: date.c populate_nomakedefs(), which passes nomakedefs.build_date to
 // version_id_string() and bannerc_string(). Recorder patch 001 pins it in
@@ -21,20 +21,20 @@ export const RECORDER_BUILD_DATE = 'May  2 2026 12:00:00';
 // C ref: mdlib.c mdlib_version_string(). NH_DEVEL_STATUS is not
 // NH_STATUS_RELEASED, so "-EDITLEVEL" follows.
 export function mdlib_version_string(delim) {
-    return `${VERSION_MAJOR}${delim}${VERSION_MINOR}${delim}${PATCHLEVEL}-${EDITLEVEL}`;
+    return`${VERSION_MAJOR}${delim}${VERSION_MINOR}${delim}${PATCHLEVEL}-${EDITLEVEL}`;
 }
 
 // C ref: mdlib.c version_id_string(). PORT_SUB_ID is undefined for UNIX.
 // date_via_env is set only by makedefs reading SOURCE_DATE_EPOCH, so at run
 // time the word is "build".
 export function version_id_string(build_date) {
-    return `${PORT_ID} NetHack Version ${mdlib_version_string('.')}${STATUS_TEXT} - last build ${build_date}.`;
+    return`${PORT_ID} NetHack Version ${mdlib_version_string('.')}${STATUS_TEXT} - last build ${build_date}.`;
 }
 
 // C ref: mdlib.c bannerc_string(), the third copyright banner line, with the
 // same status and date_via_env choices as version_id_string().
 export function bannerc_string(build_date) {
-    return `         Version ${mdlib_version_string('.')} ${PORT_ID}${STATUS_TEXT}, built ${build_date}.`;
+    return`         Version ${mdlib_version_string('.')} ${PORT_ID}${STATUS_TEXT}, built ${build_date}.`;
 }
 
 const OPTION_INDENT = '    ';

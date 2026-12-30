@@ -26,8 +26,8 @@ export const NETHACK_VERSION = mdlib_version_string('.');
 // nomakedefs.copyright_banner_c.
 const RECORDER_VERSION_ID = version_id_string(RECORDER_BUILD_DATE);
 const RECORDER_COPYRIGHT_BANNER_C = bannerc_string(RECORDER_BUILD_DATE);
-export const LUA_VERSION = '5.5.1';
-const LUA_COPYRIGHT = 'Lua 5.5.1  Copyright (C) 1994-2026 Lua.org, PUC-Rio';
+export const LUA_VERSION='5.5.1';
+const LUA_COPYRIGHT='Lua 5.5.1  Copyright (C) 1994-2026 Lua.org, PUC-Rio';
 
 // C ref: version.c get_feature_notice_ver(). Only the characters before the
 // second dot are validated. Empty major and minor components reach atoi(),
@@ -105,14 +105,14 @@ export async function doversion(state, {
     displayTextWindow,
 } = {}) {
     if (state.iflags?.menu_requested)
-        return doextversion(state, { displayTextWindow });
+        return doextversion(state,{displayTextWindow});
     await pline(getversionstring(), state);
     return 0; // C: ECMD_OK.
 }
 
 // C ref: nhlua.c get_lua_version(). gl.lua_ver caches the version string,
 // formatted from the compiled-in LUA_VERSION_*_N numbers without starting Lua.
-function get_lua_version(state) {
+function get_lua_version(state){
     state.gl ??= {};
     if (!state.gl.lua_ver) {
         state.gl.lua_ver = LUA_VERSION;
@@ -121,8 +121,8 @@ function get_lua_version(state) {
 }
 
 // C ref: version.c insert_rtoption().
-function insert_rtoption(line, state) {
-    const luaVersion = get_lua_version(state);
+function insert_rtoption(line,state){
+    const luaVersion=get_lua_version(state);
     return line
         .replace(':PATMATCH:', 'posixregex')
         .replace(':LUAVERSION:', luaVersion)
@@ -133,15 +133,15 @@ function insert_rtoption(line, state) {
 // version.js as a leaf of const.js's initialization DAG.
 export async function doextversion(
     state,
-    { displayTextWindow },
+    {displayTextWindow},
 ) {
     const lines = [{ text: getversionstring() }];
     // phase2/extensions/API.md, "In the game": the enabled extension
     // modules, on the line below the banner. Imported here, not at the top,
     // to keep this file a leaf of const.js's imports.
-    const { extensions_version_line } = await import('./extensions.js');
-    const extensions = extensions_version_line(state);
-    if (extensions) lines.push({ text: extensions });
+    const{extensions_version_line}=await import('./extensions.js');
+    const extensions=extensions_version_line(state);
+    if(extensions)lines.push({text:extensions});
     const runtimeLines = runtime_info_init();
     const runtimeContext = { index: 0 };
     let prolog = true;
@@ -155,7 +155,7 @@ export async function doextversion(
             prolog = false;
         }
         if (prolog || !line) continue;
-        if (line.includes(':')) line = insert_rtoption(line, state);
+        if(line.includes(':'))line=insert_rtoption(line,state);
         lines.push({ text: line });
     }
 

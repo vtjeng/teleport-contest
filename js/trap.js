@@ -231,7 +231,7 @@ import {
 } from './hack.js';
 import { goodpos } from './teleport.js';
 import { ordin, push_front, sgn, upstart, lcase } from './hacklib.js';
-import { is_in_usignarr } from './hacklib.js';
+import{is_in_usignarr}from'./hacklib.js';
 import {
     impossible, impossible_printer, livelog_printf, youFeel, norep_printer,
 } from './pline.js';
@@ -362,8 +362,8 @@ import {
 } from './youprop.js';
 import { dungeon_at } from './dungeon_table.js';
 import { finish_steps, sync_impossible } from './source_steps.js';
-import { branch_text_name } from './extensions.js';
-import { door_line } from './extension_api.js';
+import{branch_text_name}from'./extensions.js';
+import{door_line}from'./extension_api.js';
 
 // C ref: trap.c sokoban_guilt() (7036-7055). Sokoban is the current-level
 // flag. Conduct and luck remain the separate player values initialized by
@@ -1506,7 +1506,7 @@ export async function lava_effects(state = game) {
     let survives = fireResistant || (waterWalking && damage < u.uhp);
     // items a caller still expects to hold: the scroll being read and the
     // boots it destroys can both be in use
-    const protect_oid = [];
+    const protect_oid=[];
     const random = coreRandom;
 
     // C marks vulnerable inventory before the first message, so a save or
@@ -1516,13 +1516,13 @@ export async function lava_effects(state = game) {
         for (let obj = state.invent; obj;) {
             const next = obj.nobj;
             if (obj.in_use) {
-                if (protect_oid.length < 4) {
+                if(protect_oid.length<4){
                     protect_oid.push(obj.o_id);
                     obj.in_use = false;
                 } else {
                     await impossible(
                         `lava_effects: '${simpleonames(obj, state)}' (#${obj.o_id}) `
-                        + `is in use; so are ${protect_oid.length} others.`, state);
+                        +`is in use; so are ${protect_oid.length} others.`,state);
                 }
                 obj = next;
                 continue;
@@ -1549,7 +1549,7 @@ export async function lava_effects(state = game) {
         state.iflags.in_lava_effects++;
         const { Boots_off } = await import('./do_wear.js');
         await Boots_off(state);
-        if (!is_in_usignarr(obj.o_id, protect_oid, protect_oid.length))
+        if(!is_in_usignarr(obj.o_id,protect_oid,protect_oid.length))
             await useup(obj, { state });
         state.iflags.in_lava_effects--;
         burncount++;
@@ -1594,8 +1594,8 @@ export async function lava_effects(state = game) {
         state.iflags.in_lava_effects++;
 
         for (let obj = state.invent; obj;) {
-            let next = obj.nobj;
-            if (is_in_usignarr(obj.o_id, protect_oid, protect_oid.length)) {
+            let next=obj.nobj;
+            if(is_in_usignarr(obj.o_id,protect_oid,protect_oid.length)){
                 obj.in_use = true;
             } else if (obj.otyp === SPE_BOOK_OF_THE_DEAD) {
                 if (survives && !Blind(state.u)) {
@@ -1617,13 +1617,13 @@ export async function lava_effects(state = game) {
                     await remove_worn_item(obj, true, state);
                 }
                 // life-saving after a stoning glove removal can use up next
-                const nextoid = next?.o_id ?? 0;
+                const nextoid=next?.o_id??0;
                 await useupall(obj, { state });
                 burncount++;
                 // if so, start over; whatever was already burned is gone
-                let o = state.invent;
-                while (o && o.o_id !== nextoid) o = o.nobj;
-                if (nextoid && !o) next = state.invent;
+                let o=state.invent;
+                while(o&&o.o_id!==nextoid)o=o.nobj;
+                if(nextoid&&!o)next=state.invent;
             }
             obj = next;
         }
@@ -2826,13 +2826,13 @@ async function disarm_box(box, force, confused, state = game) {
 // C ref: trap.c untrap_box() (5821-5844). Check a particular container for a
 // trap and optionally disarm it.
 async function untrap_box(box, force, confused, state = game) {
-    if (box.tknown && !box.otrapped) {
-        await ttyPline(`You know ${the(xnameFresh(box, state), state)} is not trapped.`, state);
+    if(box.tknown&&!box.otrapped){
+        await ttyPline(`You know ${the(xnameFresh(box, state), state)} is not trapped.`,state);
         return;
     }
     if ((box.otrapped
          && (force || (!confused && rn2(MAXULEV + 1 - state.u.ulevel) < 10)))
-        || (box.tknown && box.otrapped)
+        ||(box.tknown&&box.otrapped)
         || (!force && confused && !rn2(3))) {
         if (!(box.tknown && box.dknown))
             await ttyPline(`You find a trap on ${the(xnameFresh(box, state), state)}!`, state);
@@ -2985,9 +2985,9 @@ export async function untrap(force, rx, ry, container, state = game) {
         if (boxcnt) {
             for (let otmp = state.level.objects[x][y]; otmp; otmp = otmp.nexthere) {
                 if (!Is_box(otmp)) continue;
-                if (otmp.tknown && !otmp.otrapped) continue;
+                if(otmp.tknown&&!otmp.otrapped)continue;
                 let qbuf;
-                if (otmp.tknown && otmp.otrapped && otmp.dknown) {
+                if(otmp.tknown&&otmp.otrapped&&otmp.dknown){
                     qbuf = safe_qbuf('Disarm this ', null, otmp,
                         xnameFresh, ansimpleoname, 'a box', state);
                 } else {
@@ -2998,7 +2998,7 @@ export async function untrap(force, rx, ry, container, state = game) {
                 const answer = await ynq(qbuf, state);
                 if (answer === 'q') return 0;
                 if (answer === 'y') {
-                    if (otmp.tknown && otmp.otrapped && otmp.dknown)
+                    if(otmp.tknown&&otmp.otrapped&&otmp.dknown)
                         await disarm_box(otmp, force, confused, state);
                     else
                         await untrap_box(otmp, force, confused, state);
@@ -3541,9 +3541,9 @@ export async function b_trapped(item, bodypart, state = game, env = {}) {
 
     // Soundeffect(se_kaboom, 80) is a sound-backend macro; it has no
     // screen, state, or RNG effect in the reference recorder.
-    const line = `KABOOM!!  ${The(item, state)} was booby-trapped!`;
-    await message(env.door ? await door_line(env.door.x, env.door.y, 'trapped',
-        env.door.command, line, state) : line, state);
+    const line=`KABOOM!!  ${The(item, state)} was booby-trapped!`;
+    await message(env.door?await door_line(env.door.x,env.door.y,'trapped',
+        env.door.command,line,state):line,state);
     await wake_nearby(false, { ...env, state, random, message });
     await losehp(Maybe_Half_Phys(dmg, state.u), 'explosion', KILLED_BY_AN,
         state, { ...env, message });

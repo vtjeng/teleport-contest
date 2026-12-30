@@ -138,7 +138,7 @@ function* place_monster_steps(mon, x, y, state) {
     grid[x][y] = mon;
     // keep the bits that do not mean off the map (MON_OBLITERATE,
     // MON_STILL_ARRIVING)
-    mon.mstate &= ~MON_OFF_MAP_BITS;
+    mon.mstate&=~MON_OFF_MAP_BITS;
 }
 
 // place_monster() for a caller that cannot wait: sync_impossible() queues

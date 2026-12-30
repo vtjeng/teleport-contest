@@ -29,7 +29,7 @@
 
 import { emitGlyphUpdateNotices, queueImpossibleNotice } from './startup_a11y.js';
 import { game } from './gstate.js';
-import { set_rng_impossible } from './rng.js';
+import{set_rng_impossible}from'./rng.js';
 
 // The text of one impossible() call, yielded where C makes it.
 export class ImpossibleCall {

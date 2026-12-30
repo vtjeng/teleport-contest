@@ -496,7 +496,7 @@ export async function doengrave_sfx_item_WAN(de, state = game, env = {}) {
             if (!blind)
             {
                 await env.message?.(`The engraving on the ${surfaceName} vanishes!`, state);
-                de.hero_told_it_vanished = true;
+                de.hero_told_it_vanished=true;
             }
             de.dengr = true;
         }
@@ -506,7 +506,7 @@ export async function doengrave_sfx_item_WAN(de, state = game, env = {}) {
             if (!blind)
             {
                 await env.message?.(`The engraving on the ${surfaceName} vanishes!`, state);
-                de.hero_told_it_vanished = true;
+                de.hero_told_it_vanished=true;
             }
             de.teleengr = true;
         }
@@ -998,14 +998,14 @@ export async function doengrave(state = game, env = {}) {
         de.oep.eread = false;
         de.oep.erevealed = false;
         // the old engraving indicator may still show (an invisible hero)
-        if (de.hero_told_it_vanished) newsym(state.u.ux, state.u.uy, state);
+        if(de.hero_told_it_vanished)newsym(state.u.ux,state.u.uy,state);
         de.disprefresh = true;
         de.oep = null;
     }
     if (de.dengr) {
         del_engr_at(state.u.ux, state.u.uy, state);
         de.oep = null;
-        if (de.hero_told_it_vanished) newsym(state.u.ux, state.u.uy, state);
+        if(de.hero_told_it_vanished)newsym(state.u.ux,state.u.uy,state);
         de.disprefresh = true;
     }
     if (de.buf) {
@@ -1447,12 +1447,12 @@ export function wipe_engr_at(x, y, count, magical = false, env = {}) {
 // level in memory, and FREEING-mode teardown lives in save.js.
 export function save_engravings(state = game) {
     for (let ep = state.head_engr ?? null; ep; ep = ep.nxt_engr) {
-        if (!ep.engr_txt[0]) continue;
-        if (ep.remembered_text_offset) {
-            ep.engr_txt[1] = ' '.repeat(ep.remembered_text_offset) + ep.engr_txt[1];
-            ep.remembered_text_offset = 0;
+        if(!ep.engr_txt[0])continue;
+        if(ep.remembered_text_offset){
+            ep.engr_txt[1]=' '.repeat(ep.remembered_text_offset)+ep.engr_txt[1];
+            ep.remembered_text_offset=0;
         }
-        if (!ep.actual_text_offset) continue;
+        if(!ep.actual_text_offset)continue;
         ep.engr_txt[0] = ' '.repeat(ep.actual_text_offset) + ep.engr_txt[0];
         ep.actual_text_offset = 0;
     }
@@ -1481,20 +1481,20 @@ export function rest_engravings(saved, state = game) {
         ep.actual_text_offset = buffer.length - text.length;
         if (typeof ep.engr_txt[1] === 'string')
         {
-            const memory = ' '.repeat(ep.remembered_text_offset ?? 0) + ep.engr_txt[1];
-            ep.engr_txt[1] = memory.replace(/^ +/u, '');
-            ep.remembered_text_offset = memory.length - ep.engr_txt[1].length;
+            const memory=' '.repeat(ep.remembered_text_offset??0)+ep.engr_txt[1];
+            ep.engr_txt[1]=memory.replace(/^ +/u,'');
+            ep.remembered_text_offset=memory.length-ep.engr_txt[1].length;
         }
         ep.engr_time = state.moves;
     }, 'nxt_engr');
     // Reverse the pushed chain back into saved order (engrave.c:1641-1651).
-    let prev = null;
-    for (let cur = state.head_engr, next; cur; cur = next) {
-        next = cur.nxt_engr;
-        cur.nxt_engr = prev;
-        prev = cur;
+    let prev=null;
+    for(let cur=state.head_engr,next;cur;cur=next){
+        next=cur.nxt_engr;
+        cur.nxt_engr=prev;
+        prev=cur;
     }
-    state.head_engr = prev;
+    state.head_engr=prev;
 }
 
 // C ref: engrave.c sanitize_engravings() (1498-1505). While loading bones,

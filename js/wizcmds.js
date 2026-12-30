@@ -1440,22 +1440,22 @@ export function wizcustom_callback(items, glyphnum, id, state = game) {
     if (!unicode && !custom?.nhcolor) return;
     // C ref: wizcmds.c wizcustom_callback(); menu_tab_sep ends each of the
     // first three buffers with a tab instead of padding and a space.
-    const sep = state.iflags?.menu_tab_sep ? '\t' : ' ';
-    const bufa = `[${String(glyphnum).padStart(4, '0')}]${sep}${sep === ' ' ? id.padEnd(45) : `${id}\t`}`;
-    const bufb = `'\\${String(base.ttychar).padStart(3, '0')}'${sep}${String(base.color).padStart(2, '0')}${sep}`;
-    const bufc = `${((custom?.nhcolor ?? 0) >>> 0).toString(16).padStart(11, '0')}${sep}`;
+    const sep=state.iflags?.menu_tab_sep?'\t':' ';
+    const bufa=`[${String(glyphnum).padStart(4, '0')}]${sep}${sep === ' ' ? id.padEnd(45) : `${id}\t`}`;
+    const bufb=`'\\${String(base.ttychar).padStart(3, '0')}'${sep}${String(base.color).padStart(2, '0')}${sep}`;
+    const bufc=`${((custom?.nhcolor ?? 0) >>> 0).toString(16).padStart(11, '0')}${sep}`;
     let bufu = '';
     if (unicode) {
         bufu = `U+${unicode.codePointAt(0).toString(16).padStart(4, '0')}`;
-        let byteSep = sep;
+        let byteSep=sep;
         for (const byte of encodeUtf8Text(unicode)) {
             if (!byte) break;
-            bufu += `${byteSep}<${byte}>`;
-            byteSep = ' ';
+            bufu+=`${byteSep}<${byte}>`;
+            byteSep=' ';
         }
     }
     items.push({ value: glyphnum + 1,
-        label: truncateByteString(`${bufa}${bufb}${bufc}${bufu}`, BUFSZ - 1),
+        label:truncateByteString(`${bufa}${bufb}${bufc}${bufu}`,BUFSZ-1),
         color: NO_COLOR, attr: 0 });
 }
 

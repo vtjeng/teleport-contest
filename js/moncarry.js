@@ -35,7 +35,7 @@ export function can_carry(monster, obj, rawEnv = {}) {
 
     if (notake(species)) return 0;
     // phase2/extensions/API.md, `fixed`: no monster carries a fixture.
-    if (state.objects[obj.otyp]?.mod?.fixed) return 0;
+    if(state.objects[obj.otyp]?.mod?.fixed)return 0;
     if (!canTouch(monster, obj, { ...rawEnv, state })) return 0;
 
     const quantity = Math.trunc(obj.quan ?? 0);

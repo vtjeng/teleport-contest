@@ -136,9 +136,9 @@ export function tre_tnfa_run_parallel(tnfa, bytes) {
     for (;;) {
         // If no match found yet, add the initial states to `reach_next'.
         if (match_eo < 0) {
-            const initial = tnfa.initial;
-            for (let i = 0; i < initial.length; i++) {
-                const trans = initial[i];
+            const initial=tnfa.initial;
+            for(let i=0;i<initial.length;i++){
+                const trans=initial[i];
                 if (reach_pos[trans.state_id] < pos) {
                     if (trans.assertions && CHECK_ASSERTIONS(trans.assertions)) continue;
                     reach_next.push(trans.state_id);
@@ -162,9 +162,9 @@ export function tre_tnfa_run_parallel(tnfa, bytes) {
         const reach = reach_next;
         reach_next = [];
         for (const state of reach) {
-            const transitions = tnfa.transitions[state];
-            for (let i = 0; i < transitions.length; i++) {
-                const trans = transitions[i];
+            const transitions=tnfa.transitions[state];
+            for(let i=0;i<transitions.length;i++){
+                const trans=transitions[i];
                 if (trans.code_min > prev_c || trans.code_max < prev_c) continue;
                 if (trans.assertions
                     && (CHECK_ASSERTIONS(trans.assertions)

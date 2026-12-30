@@ -147,7 +147,7 @@ function writeStyledText(
     const bytes = textBytes(text);
     for (let index = 0;
         index<bytes.length&&column+index<maxColumn;
-        ++index) {
+        ++index){
         const byte = bytes[index];
         const cellColumn = column + index;
         if (index === 0 && gPutch !== undefined
@@ -164,7 +164,7 @@ function writeStyledText(
             }
         } else {
             display.putch(cellColumn, row, String.fromCharCode(byte),
-                color, attr);
+                color,attr);
         }
     }
 }

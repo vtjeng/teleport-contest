@@ -2143,9 +2143,9 @@ function levelInSokoban(level, state) {
 
 // svk.killer, which C zero-fills: format 0 is KILLED_BY_AN.
 function killerForLevelTele(state) {
-    state.killer ??= { name: '', format: KILLED_BY_AN };
+    state.killer??={name:'',format:KILLED_BY_AN};
     state.killer.name ??= '';
-    state.killer.format ??= KILLED_BY_AN;
+    state.killer.format??=KILLED_BY_AN;
     return state.killer;
 }
 
@@ -2258,10 +2258,10 @@ export async function level_tele(state = game) {
                     break;
                 }
                 if (buf === '\x1B') return;
-                const protolev = state.wizard ? find_level_substr(buf, state) : null;
-                if (protolev) {
-                    newlevel = { ...protolev.dlevel };
-                    newlev = depth(state.u.uz, state);
+                const protolev=state.wizard?find_level_substr(buf,state):null;
+                if(protolev){
+                    newlevel={...protolev.dlevel};
+                    newlev=depth(state.u.uz,state);
                     force_dest = true;
                 }else
                 if (state.wizard && buf === '?') {

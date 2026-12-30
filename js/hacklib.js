@@ -553,8 +553,8 @@ export function online2(x0, y0, x1, y1) {
 
 // C ref: hacklib.c is_in_usignarr(): whether value is among the first arrlen
 // entries of arr.
-export function is_in_usignarr(value, arr, arrlen) {
-    return arr.slice(0, arrlen).includes(value);
+export function is_in_usignarr(value,arr,arrlen){
+    return arr.slice(0,arrlen).includes(value);
 }
 
 // C ref: hacklib.c strncmpi(). Compare at most `n` source characters,
@@ -600,18 +600,18 @@ export function swapbits(val, bita, bitb) {
 // taking the left element while cmp() returns <= 0, and copies back the
 // merged prefix; what remains of the right run is already in place.
 // scripts/hacklib-qsort.test.mjs pins it to a glibc 2.39 log.
-export function msort(b, cmp, lo = 0, n = b.length) {
-    if (n <= 1) return;
-    let n1 = n >> 1, n2 = n - n1, b1 = lo, b2 = lo + n1;
-    msort(b, cmp, b1, n1);
-    msort(b, cmp, b2, n2);
-    const tmp = [];
-    while (n1 > 0 && n2 > 0) {
-        if (cmp(b[b1], b[b2]) <= 0) { tmp.push(b[b1++]); --n1; }
-        else { tmp.push(b[b2++]); --n2; }
+export function msort(b,cmp,lo=0,n=b.length){
+    if(n<=1)return;
+    let n1=n>>1,n2=n-n1,b1=lo,b2=lo+n1;
+    msort(b,cmp,b1,n1);
+    msort(b,cmp,b2,n2);
+    const tmp=[];
+    while(n1>0&&n2>0){
+        if(cmp(b[b1],b[b2])<=0){tmp.push(b[b1++]);--n1;}
+        else{tmp.push(b[b2++]);--n2;}
     }
-    while (n1-- > 0) tmp.push(b[b1++]);
-    for (let i = 0; i < tmp.length; ++i) b[lo + i] = tmp[i];
+    while(n1-- >0)tmp.push(b[b1++]);
+    for(let i=0;i<tmp.length;++i)b[lo+i]=tmp[i];
 }
 
 // C ref: nethack-c/patches/002-deterministic-qsort.patch, hacklib.c
@@ -634,7 +634,7 @@ export function nh_deterministic_qsort(array, compar) {
         if (a < b) return -1;
         return a > b ? 1 : 0;
     };
-    msort(order, nh_qsort_idx_cmp);
+    msort(order,nh_qsort_idx_cmp);
     const tmp = order.map((idx) => array[idx]);
     for (let i = 0; i < nmemb; ++i) array[i] = tmp[i];
     return array;

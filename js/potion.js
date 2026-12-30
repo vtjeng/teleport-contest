@@ -308,7 +308,7 @@ import { floating_above, wash_hands } from './fountain.js';
 import { is_pool } from './dbridge.js';
 import { erode_obj } from './trap_erode_obj.js';
 import { obj_unpolyable, poly_obj } from './zap.js';
-import { is_module_object, object_hook } from './extension_api.js';
+import{is_module_object,object_hook}from'./extension_api.js';
 import {
     Acid_resistance, Antimagic, BBlinded, BInvis, BLevitation, Blind,
     Blind_telepat, Blinded, BlindedTimeout, Blindfolded, Cold_resistance,
@@ -652,7 +652,7 @@ export function make_glib(xtime, state = game, env = {}) {
     const wasGlib = Boolean(Glib(state.u));
     const willBeGlib = Boolean(xtime);
     // C: disp.botl |= (!!Glib ^ !!xtime).
-    if (wasGlib !== willBeGlib) {
+    if(wasGlib!==willBeGlib){
         state.disp ??= {};
         state.disp.botl = true;
     }
@@ -3112,10 +3112,10 @@ export async function dodip(state = game, rawEnv = {}) {
         return ECMD_OK;
     // phase2/extensions/API.md, `object_used` "dip", on a module object:
     // a true or "used_up" is the listeners' dip, which takes a turn.
-    if (is_module_object(obj, state)) {
-        const used = await object_hook('object_used', obj, { how: 'dip' }, state);
-        if (used === 'used_up') await useup(obj, { state });
-        if (used === true || used === 'used_up') return ECMD_TIME;
+    if(is_module_object(obj,state)){
+        const used=await object_hook('object_used',obj,{how:'dip'},state);
+        if(used==='used_up')await useup(obj,{state});
+        if(used===true||used==='used_up')return ECMD_TIME;
     }
 
     const isHands = obj === hands_obj;

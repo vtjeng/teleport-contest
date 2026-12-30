@@ -356,7 +356,7 @@ export function selection_iterate(selection, callback, origin = null) {
 
 // C ref: selvar.c set_selection_floodfillchk().
 export function set_selection_floodfillchk(f) {
-    game.selection_flood_check_func = f;
+    game.selection_flood_check_func=f;
 }
 
 // C ref: selvar.c sel_flood_havepoint(). Whether <x,y> is already on the
@@ -392,13 +392,13 @@ export function selection_floodfill(ov, x, y, diagonals) {
     };
     const SEL_FLOOD_CHKDIR = (mx, my, sel) => {
         if (isok(mx, my)
-            && game.selection_flood_check_func(mx, my)
+            &&game.selection_flood_check_func(mx,my)
             && !sel.get(mx, my)
             && !sel_flood_havepoint(mx, my, dx, dy, dx.length))
             SEL_FLOOD(mx, my);
     };
 
-    if (game.selection_flood_check_func == null)
+    if(game.selection_flood_check_func==null)
         return;
     SEL_FLOOD(x, y);
     do {
@@ -476,7 +476,7 @@ export const THEMEROOM_FILL_DEFINITIONS = Object.freeze([
     fillDefinition('ghost_of_an_adventurer', 'Ghost of an Adventurer'),
     fillDefinition('storeroom', 'Storeroom'),
     fillDefinition('teleportation_hub', 'Teleportation hub'),
-    fillDefinition('meat', 'Meat'),
+    fillDefinition('meat','Meat'),
 ]);
 
 export function is_themeroom_fill_eligible(definition, difficulty, room) {

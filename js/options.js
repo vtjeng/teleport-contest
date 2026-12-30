@@ -285,7 +285,7 @@ import { add_menu_heading, choose_classes_menu, getlin, select_menu } from './wi
 import { displayTtyTextWindow } from './tty_menu.js';
 import { choose_disco_sort } from './o_init.js';
 import { game } from './gstate.js';
-import { extension_listing, parse_mods_option } from './extensions.js';
+import{extension_listing,parse_mods_option}from'./extensions.js';
 import { reset_glyphmap } from './display_glyphmap.js';
 import { initial_instance_globals } from './decl.js';
 import { signed_char } from './global.js';
@@ -3219,7 +3219,7 @@ function firstEscapedByte(text) {
 // halves apply to the text it reads; only the trailing half is visible to a
 // caller that keeps the buffer it passed in.  txt2key() reads bytes, so
 // `value` holds one character per byte: "é" is two and no simple character.
-function txt2key(text) {
+function txt2key(text){
     let value = String.fromCharCode(
         ...textBytes(trimspaces(text)),
     );
@@ -3228,7 +3228,7 @@ function txt2key(text) {
     if (value === '<enter>') return 10;
     if (value === '<space>') return 32;
     if (value === '<esc>') return 27;
-    if (value === '<del>') return 127; // key2txt() writes it for #saveoptions
+    if(value==='<del>')return 127; // key2txt() writes it for #saveoptions
     if (value[0] === '\\') return firstEscapedByte(value);
 
     let meta = false;
@@ -3309,7 +3309,7 @@ function spcfn_misc_menu_cmd(result, midx, request, negated, opts, op) {
         }
         const value = string_for_opt(opts, false, result);
         if (value !== '') {
-            const key = txt2key(value);
+            const key=txt2key(value);
             if (illegalMenuCommandKey(result, key)) return optn_err;
             add_menu_cmd_alias(
                 result, key, MENU_COMMAND_OPTIONS[midx].command,
@@ -3436,7 +3436,7 @@ function applyMenuBinding(result, binding) {
     // buffer parsebindings() holds, so the message below reports the key text
     // without the blanks and with whatever leading ones it had.
     const keyText = trimspacesTrailing(rawKeyText);
-    const key = txt2key(keyText);
+    const key=txt2key(keyText);
     if (!key) {
         configErrorAdd(result, `Unknown key binding key '${keyText}'`);
         return;
@@ -4258,7 +4258,7 @@ async function handler_versinfo(state, helpers) {
             [1, 'n', 'version number'],
             [2, 'g', 'game name'],
             // NH_DEVEL_STATUS is not NH_STATUS_RELEASED.
-            [4, 'b', '(not available)'],
+            [4,'b','(not available)'],
         ].map(([value, selector, text]) => ({
             value,
             selector,
@@ -4433,8 +4433,8 @@ export function disclosureCategoryItems(disclosureName, current) {
 
 async function handler_disclose(state, helpers) {
     const categoryItems = disclosure_names.map((name, index) => ({
-        text: `${state.iflags.menu_tab_sep ? `${name}\t` : name.padEnd(12)}`
-            + `[${state.flags.end_disclose[index]}${disclosure_options[index]}]`,
+        text:`${state.iflags.menu_tab_sep ? `${name}\t` : name.padEnd(12)}`
+            +`[${state.flags.end_disclose[index]}${disclosure_options[index]}]`,
         value: index + 1,
         selector: disclosure_options[index],
     }));
@@ -5060,7 +5060,7 @@ function optfn_perminv_mode(result, statement, negated) {
         }
         result.iflags.perminv_mode = mode;
         // "none" means perm_invent is off.
-        result.iflags.perm_invent = mode !== INVOPT_NONE;
+        result.iflags.perm_invent=mode!==INVOPT_NONE;
     } else if (negated) {
         result.iflags.perminv_mode = INVOPT_NONE;
         result.iflags.perm_invent = false;
@@ -5172,7 +5172,7 @@ function applyBooleanOption(result, name, row, statement, value, negated) {
         // described under the previous setting. jsmain.js defers the value
         // (cfgfiles.js rcfile_only_this_option()).
         result.iflags.prev_decor = STONE;
-        result.mention_decor_set = true;
+        result.mention_decor_set=true;
     }
 }
 
@@ -6077,7 +6077,7 @@ function optfn_disclose(result, statement, negated) {
 // C's opt_mention_decor is the allopt[] index of the one option that
 // rcfile_only_this_option() heeds once play has begun; this port identifies
 // an allopt[] row by its name.
-const opt_mention_decor = 'mention_decor';
+const opt_mention_decor='mention_decor';
 
 function applyOption(result, optionState, element, lineNumber, aliasState) {
     // options.c:538-542 strips the negation prefixes off the whole element,
@@ -6110,8 +6110,8 @@ function applyOption(result, optionState, element, lineNumber, aliasState) {
     const matchedRow = name ? matchedOptionRow(name) : null;
     // The re-read heeds mention_decor and, as parseoptions() reaches it only
     // for an unmatched name, an S_ assignment; anything else returns quietly.
-    if (result.reread && (matchedRow ? matchedRow.name !== opt_mention_decor
-        : !isSymbolAssignment)) return;
+    if(result.reread&&(matchedRow?matchedRow.name!==opt_mention_decor
+        :!isSymbolAssignment))return;
     if (!name && isSymbolAssignment) name = parsedName;
     const prefixRow = !name
         ? matchedPrefixOptionRow(statement, parsedName) : null;
@@ -6152,12 +6152,12 @@ function applyOption(result, optionState, element, lineNumber, aliasState) {
     // before the .nethackrc is; a later `mods` replaces an earlier one, and
     // js/jsmain.js applies the last. With no module configured the option
     // has nothing to choose from and is ignored.
-    if (!name && parsedName === 'mods') {
-        const listing = extension_listing(game);
-        if (!listing.length) return;
-        const parsed = parse_mods_option(value, negated, listing);
-        for (const error of parsed.errors) configErrorAdd(result, error);
-        result.modsEnabled = parsed.enabled;
+    if(!name&&parsedName==='mods'){
+        const listing=extension_listing(game);
+        if(!listing.length)return;
+        const parsed=parse_mods_option(value,negated,listing);
+        for(const error of parsed.errors)configErrorAdd(result,error);
+        result.modsEnabled=parsed.enabled;
         return;
     }
     if (!name) {
@@ -6727,9 +6727,9 @@ export function hide_unhide_msgtypes(hide, hide_mask, state = game) {
 // statement that parseNethackrc() dispatches through
 // CONFIG_STATEMENT_HANDLERS.
 export function parseNethackrc(rc, random = rn2) {
-    const steps = parseNethackrcSteps(rc, random);
+    const steps=parseNethackrcSteps(rc,random);
     let step;
-    while (!(step = steps.next()).done);
+    while(!(step=steps.next()).done);
     return step.value;
 }
 
@@ -6740,9 +6740,9 @@ export function parseNethackrc(rc, random = rn2) {
 // options.c:673-674). That read prints its reports as they come, so it
 // also yields the result before each CHOOSE draws (parse_conf_file()), to
 // let the caller print the reports so far first.
-export function* parseNethackrcSteps(rc, random = rn2, reread = false) {
+export function*parseNethackrcSteps(rc,random=rn2,reread=false){
     const result = defaultResult();
-    result.reread = reread;
+    result.reread=reread;
     if (!rc) return result;
     // C initoptions7154 fills before configuration parsing.
     if (!glyphid_cache_status(result)) fill_glyphid_cache(result);
@@ -6761,7 +6761,7 @@ export function* parseNethackrcSteps(rc, random = rn2, reread = false) {
     // than keeping a second local representation here.  parse_conf_file()
     // yields every statement it hands to parse_config_line().
     for (const configLine of parse_conf_file(rc, result, random)) {
-        if (!configLine) {
+        if(!configLine){
             yield result;
             continue;
         }
@@ -6782,7 +6782,7 @@ export function* parseNethackrcSteps(rc, random = rn2, reread = false) {
             // ignore_statement_errors guard belongs to
             // rcfile_interface_options()'s earlier windowtype-only pass, which
             // this port does not make.
-            if (!reread)
+            if(!reread)
                 configErrorAdd(result, "Not a config statement, missing '='");
             continue;
         }
@@ -6794,12 +6794,12 @@ export function* parseNethackrcSteps(rc, random = rn2, reread = false) {
         // rcfile_interface_options() pass ignores unmatched rows, but the full
         // rcfile() read that builds this result reports and keeps reading.
         if (!statementRow) {
-            if (!reread)
+            if(!reread)
                 configErrorAdd(result, 'Unknown config statement');
             continue;
         }
         const statement = CONFIG_STATEMENT_HANDLERS[statementRow.name];
-        if (reread && statement?.kind !== 'options') continue;
+        if(reread&&statement?.kind!=='options')continue;
         if (!statement) {
             result.unportedConfigStatements.push(statementRow.name);
             continue;
@@ -6819,7 +6819,7 @@ export function* parseNethackrcSteps(rc, random = rn2, reread = false) {
                 optionIndex >= 0; --optionIndex) {
                 const rawOption = options[optionIndex];
                 // options.c:522 resets it after the recursion.
-                aliasState.usingAlias = false;
+                aliasState.usingAlias=false;
                 // options.c:520-524 enforces this before stripping whitespace
                 // or invoking an option handler.  The recursion into the comma
                 // suffix has already run, so the other elements on the line

@@ -262,7 +262,7 @@ import {
     u_safe_from_fatal_corpse,
 } from './pickup.js';
 import { hide_unhide_msgtypes } from './options.js';
-import { TTY_WINCAP } from './options.js';
+import{TTY_WINCAP}from'./options.js';
 import { displayTtyMenuTextWindow } from './tty_menu.js';
 import { add_menu_heading, getlin, select_menu } from './windows.js';
 import { def_char_to_objclass } from './drawing.js';
@@ -2006,7 +2006,7 @@ export async function display_pickinv(
     const unidCount = wizid ? count_unidentified(inventoryHead(state), state) : 0;
     const menuHow = wizid ? PICK_ANY
         : want_reply ? PICK_ONE : PICK_NONE;
-    const puzzling_count = check_for_puzzling_nonmerge(inventoryHead(state), state);
+    const puzzling_count=check_for_puzzling_nonmerge(inventoryHead(state),state);
     const items = [];
     let gotsomething = false;
     let skippedGold = false;
@@ -2074,8 +2074,8 @@ export async function display_pickinv(
                     // default class symbol its group accelerator.
                     ...(wizid ? { groupSelector: String.fromCharCode(
                         DEFAULT_PRIMARY_SYMBOLS[SYM_OFF_O + otmp.oclass]) } : {}),
-                    label: puzzling_count ? doname_with_cgender(otmp, state)
-                        : donameFresh(otmp, state),
+                    label:puzzling_count?doname_with_cgender(otmp,state)
+                        :donameFresh(otmp,state),
                     value: wizid ? otmp : otmp.invlet,
                     glyphInfo,
                 });
@@ -2114,8 +2114,8 @@ export async function display_pickinv(
                     // default class symbol its group accelerator.
                     ...(wizid ? { groupSelector: String.fromCharCode(
                         DEFAULT_PRIMARY_SYMBOLS[SYM_OFF_O + otmp.oclass]) } : {}),
-                    label: puzzling_count ? doname_with_cgender(otmp, state)
-                        : donameFresh(otmp, state),
+                    label:puzzling_count?doname_with_cgender(otmp,state)
+                        :donameFresh(otmp,state),
                     value: wizid ? otmp : otmp.invlet,
                     glyphInfo,
                 });
@@ -2572,7 +2572,7 @@ export async function look_here(
     // wording. Both helpers can consume display RNG, and dfeature_at() also
     // updates ice_rating; admission must leave these effects to the live call.
     // C walks otmp's nobj chain, the floor list from the pile's top object.
-    const puzzling_count = check_for_puzzling_nonmerge(otmp, state);
+    const puzzling_count=check_for_puzzling_nonmerge(otmp,state);
     let dfeature = dfeature_at(ux, uy, state);
     if (dfeature === 'pool of water' && state.u.uinwater) dfeature = null;
     let skip_dfeature = plan.skip_dfeature;
@@ -2674,10 +2674,10 @@ export async function look_here(
             // including on the shopkeeper's square, which costly_spot()
             // excludes.
             lines.push(canFeelCockatrice
-                ? `${puzzling_count ? doname_with_cgender(object, state)
+                ?`${puzzling_count ? doname_with_cgender(object, state)
                     : donameFresh(object, state)}...`
-                : puzzling_count
-                    ? doname_with_cgender(object, state, true, { currencyName: currency })
+                :puzzling_count
+                    ?doname_with_cgender(object,state,true,{currencyName:currency})
                     : doname_with_price(object, state, { currencyName: currency }));
             if (canFeelCockatrice) {
                 feltCockatrice = object;
@@ -2799,34 +2799,34 @@ export function count_unidentified(objchn, state = game) {
 // that share a species but not a gender (a neuter corpse counts as female),
 // so that doname_with_cgender() names their gender. Letters with no corpse
 // keep species 0 and gender 0, so a species-0 corpse matches them too.
-export function check_for_puzzling_nonmerge(objchn, state = game) {
-    const mnums = new Array(53).fill(0), gndr = new Array(53).fill(0);
-    let puzzling_cnt = 0, at_least_one = false;
-    state.gp ??= {};
-    state.gp.puzzling_criteria = 0;
-    state.gp.puzzling_ilets = new Array(53).fill(0);
+export function check_for_puzzling_nonmerge(objchn,state=game){
+    const mnums=new Array(53).fill(0),gndr=new Array(53).fill(0);
+    let puzzling_cnt=0,at_least_one=false;
+    state.gp??={};
+    state.gp.puzzling_criteria=0;
+    state.gp.puzzling_ilets=new Array(53).fill(0);
     for (let obj = objchn; obj; obj = obj.nobj) {
-        if (obj.otyp === CORPSE && ismnum(obj.corpsenm, state)) {
-            const ilet = obj.invlet ?? '';
-            const idx = ilet >= 'A' && ilet <= 'Z' ? ilet.charCodeAt(0) - 65
-                : ilet >= 'a' && ilet <= 'z' ? ilet.charCodeAt(0) - 97 + 26 : 53;
-            if (idx < 53) {
-                mnums[idx] = obj.corpsenm;
-                gndr[idx] = (obj.spe & CORPSTAT_MALE) ? CORPSTAT_MALE : CORPSTAT_FEMALE;
-                at_least_one = true;
+        if(obj.otyp===CORPSE&&ismnum(obj.corpsenm,state)){
+            const ilet=obj.invlet??'';
+            const idx=ilet>='A'&&ilet<='Z'?ilet.charCodeAt(0)-65
+                :ilet>='a'&&ilet<='z'?ilet.charCodeAt(0)-97+26:53;
+            if(idx<53){
+                mnums[idx]=obj.corpsenm;
+                gndr[idx]=(obj.spe&CORPSTAT_MALE)?CORPSTAT_MALE:CORPSTAT_FEMALE;
+                at_least_one=true;
             }
         }
     }
-    if (at_least_one) {
-        for (let i = 0; i < 52; ++i) {
-            for (let k = i + 1; k < 52; ++k) {
-                if (mnums[k] === mnums[i] && gndr[k] !== gndr[i]) {
+    if(at_least_one){
+        for(let i=0;i<52;++i){
+            for(let k=i+1;k<52;++k){
+                if(mnums[k]===mnums[i]&&gndr[k]!==gndr[i]){
                     ++puzzling_cnt;
-                    state.gp.puzzling_ilets[i] = state.gp.puzzling_ilets[k] = 1;
+                    state.gp.puzzling_ilets[i]=state.gp.puzzling_ilets[k]=1;
                 }
             }
         }
-        if (puzzling_cnt) state.gp.puzzling_criteria = 411;
+        if(puzzling_cnt)state.gp.puzzling_criteria=411;
     }
     return puzzling_cnt;
 }
@@ -3010,7 +3010,7 @@ export function update_inventory(env = {}) {
 // WC_PERM_INVENT (options.js TTY_WINCAP) but draws no window (see js/wintty.js
 // tty_update_inventory()).
 export async function doperminv(state = game) {
-    if (!TTY_WINCAP.has('WC_PERM_INVENT')) {
+    if(!TTY_WINCAP.has('WC_PERM_INVENT')){
         await ttyPline(
             `Persistent inventory display is not supported by '${
                 state.windowportName ?? 'tty'
@@ -3769,7 +3769,7 @@ export function obfree(obj, merge = null, rawEnv = {}) {
         // freed while the hero is in a shop, and shop_keeper() riles an angry
         // keeper (rile_shk() adds the surcharge). An object on no bill leaves
         // the bills as they are.
-        shop_keeper(Math.trunc(env.state.u?.ushops?.[0] ?? 0), env.state);
+        shop_keeper(Math.trunc(env.state.u?.ushops?.[0]??0),env.state);
     }
     if (merge
         && shopDisposition !== 'billed'
@@ -3897,7 +3897,7 @@ function finishMerged(plan) {
 
 function validateGlobAbsorption(target, absorbed) {
     if ((absorbed.where !== OBJ_DELETED && absorbed.where !== OBJ_LUAFREE)
-        || absorbed.nexthere || absorbed.cobj) {
+        ||absorbed.nexthere||absorbed.cobj){
         throw new Error('glob absorption must deallocate the absorbed object');
     }
     if (target.where === OBJ_DELETED || target.where === OBJ_LUAFREE)
@@ -6007,8 +6007,8 @@ export function cinv_doname(obj, state = game) {
     let result = donameFresh(obj, state);
     // sizeof "trapped " includes its terminating byte in C. doname()
     // already says "trapped" when the trap status is known.
-    if (obj.otrapped && !(isBox(obj) && obj.tknown && obj.dknown)
-        && textBytes(result).length + 9 <= QBUFSZ) {
+    if(obj.otrapped&&!(isBox(obj)&&obj.tknown&&obj.dknown)
+        &&textBytes(result).length+9<=QBUFSZ){
         const p = strstri(result, ' locked');
         const q = strstri(result, ' unlocked');
         if (p >= 0 && (q < 0 || p < q))

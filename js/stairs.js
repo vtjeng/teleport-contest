@@ -4,7 +4,7 @@
 // stands for C's gs.stairs. Every lookup below walks that list, so the list is
 // the single owner of stairway state and nothing else may keep its own copy.
 
-import { dungeon_display_name } from './extensions.js';
+import{dungeon_display_name}from'./extensions.js';
 import {
     depth,
     dunlev,

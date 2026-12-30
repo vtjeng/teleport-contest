@@ -7,9 +7,9 @@
 // questpgr.c deliver_splev_message().
 
 import {
-    clear_extension_reflections, extension_hook, extension_level_id, has_extension_listeners,
-} from './extensions.js';
-import { extension_retain_stashes, extension_transfer_landing } from './extension_api.js';
+    clear_extension_reflections,extension_hook,extension_level_id,has_extension_listeners,
+}from'./extensions.js';
+import{extension_retain_stashes,extension_transfer_landing}from'./extension_api.js';
 import {
     ALL_FINISHED,
     ALL_TYPES,
@@ -481,7 +481,7 @@ export async function revive_corpse(corpse, state = game, rawEnv = {}) {
             await message(`${name} ${canseemon(monster, state)
                 ? 'rises from the dead' : 'disappears'}${effect}!`, state, env);
         }
-        maybe_set_terrain_effects(monster, null, state);
+        maybe_set_terrain_effects(monster,null,state);
         break;
     case OBJ_MINVENT:
         if (cansee(monster.mx, monster.my, state)) {
@@ -803,7 +803,7 @@ export async function deferred_goto(state = game, rawEnv = {}) {
         }
         // phase2/extensions/API.md, `api.transfer`: its `at` landing,
         // after the level_travel listeners and before its message.
-        if (state.extensions?.transferAt) await extension_transfer_landing(state);
+        if(state.extensions?.transferAt)await extension_transfer_landing(state);
         if (state.gd.dfr_post_msg) {
             if (!on_level(u.uz, oldlev))
                 await ttyPline(state.gd.dfr_post_msg, state);
@@ -2457,9 +2457,9 @@ export async function doup(state = game) {
     if (!stway || (stway && !stway.up)) {
         // phase2/extensions/API.md, `hero_climb`: a false replaces the
         // free refusal and spends a turn.
-        if (has_extension_listeners('hero_climb', state) && await extension_hook('hero_climb', {
-            at: { x: u.ux, y: u.uy }, level: extension_level_id(u.uz, state),
-        }, state) === false) return ECMD_TIME;
+        if(has_extension_listeners('hero_climb',state)&&await extension_hook('hero_climb',{
+            at:{x:u.ux,y:u.uy},level:extension_level_id(u.uz,state),
+        },state)===false)return ECMD_TIME;
         await ttyPline('You can\'t go up here.', state);
         return ECMD_OK;
     }
@@ -2680,12 +2680,12 @@ export async function goto_level(
     // phase2/extensions/API.md, `level_leave`: the extension listeners run
     // here, on the old level, and then the level's reflection overlays
     // (`reflectionState`) are cleared.
-    if (has_extension_listeners('level_leave', state)) {
-        await extension_hook('level_leave', undefined, state);
+    if(has_extension_listeners('level_leave',state)){
+        await extension_hook('level_leave',undefined,state);
         clear_extension_reflections(state);
     }
     // The level being left, for the level_travel listeners.
-    const extensionFrom = { dnum: u.uz.dnum, dlevel: u.uz.dlevel };
+    const extensionFrom={dnum:u.uz.dnum,dlevel:u.uz.dlevel};
 
     // do.c:1593-1595 restores punishment before saving the old level.
     if (u.utrap && u.utraptype === TT_BURIEDBALL) {
@@ -2750,7 +2750,7 @@ export async function goto_level(
         || leaving_tutorial;
     // API.md, `level.stashState`: the end-of-game stashes outlast the
     // endgame's discard (not the tutorial's), before this level is freed.
-    if (cant_go_back && !leaving_tutorial) extension_retain_stashes(state);
+    if(cant_go_back&&!leaving_tutorial)extension_retain_stashes(state);
     if (!cant_go_back) {
         update_mlstmv(state);
     } else {
@@ -3179,12 +3179,12 @@ export async function goto_level(
     // phase2/extensions/API.md, `level_travel`: at the end of goto_level()
     // when the game goes on; deferred_goto() then applies api.transfer()'s
     // landing and message.
-    if (has_extension_listeners('level_travel', state) && !state.program_state?.gameover) {
-        await extension_hook('level_travel', {
-            from: extensionFrom,
-            to: { dnum: u.uz.dnum, dlevel: u.uz.dlevel, x: u.ux, y: u.uy },
-            new_level: isNew,
-        }, state);
+    if(has_extension_listeners('level_travel',state)&&!state.program_state?.gameover){
+        await extension_hook('level_travel',{
+            from:extensionFrom,
+            to:{dnum:u.uz.dnum,dlevel:u.uz.dlevel,x:u.ux,y:u.uy},
+            new_level:isNew,
+        },state);
     }
 }
 

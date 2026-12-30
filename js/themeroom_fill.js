@@ -1273,8 +1273,8 @@ const MASSACRE_SPECIES = Object.freeze([
 
 // sp_lev.c lspo_object() gives a corpse named by a montype's male or female
 // name that gender's flag.
-const MASSACRE_GENDER = { 18: { female: true }, 19: { male: true },
-    23: { female: true }, 24: { male: true } };
+const MASSACRE_GENDER={18:{female:true},19:{male:true},
+    23:{female:true},24:{male:true}};
 
 function fillMassacre(room, _difficulty, env) {
     let idx=(
@@ -1288,7 +1288,7 @@ function fillMassacre(room, _difficulty, env) {
             );
         }
         return createObject({
-            id: CORPSE, corpsenm: MASSACRE_SPECIES[idx], ...MASSACRE_GENDER[idx],
+            id:CORPSE,corpsenm:MASSACRE_SPECIES[idx],...MASSACRE_GENDER[idx],
         }, room, env);
     });
 }
@@ -1434,19 +1434,19 @@ function fillTeleportationHub(room, _difficulty, env) {
 
 // dat/themerms.lua "Meat". Lua's `and` draws percent(75) only past
 // difficulty 8.
-function fillMeat(room, difficulty, env) {
-    const meats = [MEATBALL, MEATBALL, MEAT_RING, MEAT_STICK, ENORMOUS_MEATBALL];
-    let i = rollLuaDice(5, 5, env.random);
-    const step = () => {
-        if (i <= 0) {
-            if (difficulty > 8 && env.random.rn2(100) < 75)
-                return lspo_monster([{ id: PM_FLESH_GOLEM, waiting: true }], room, env);
+function fillMeat(room,difficulty,env){
+    const meats=[MEATBALL,MEATBALL,MEAT_RING,MEAT_STICK,ENORMOUS_MEATBALL];
+    let i=rollLuaDice(5,5,env.random);
+    const step=()=>{
+        if(i<=0){
+            if(difficulty>8&&env.random.rn2(100)<75)
+                return lspo_monster([{id:PM_FLESH_GOLEM,waiting:true}],room,env);
             return null;
         }
-        const meatidx = 1 + env.random.rn2(meats.length);
-        const made = createObject({ id: meats[meatidx - 1] }, room, env);
-        i -= meatidx;
-        return made && typeof made.then === 'function' ? made.then(step) : step();
+        const meatidx=1+env.random.rn2(meats.length);
+        const made=createObject({id:meats[meatidx-1]},room,env);
+        i-=meatidx;
+        return made&&typeof made.then==='function'?made.then(step):step();
     };
     return step();
 }
@@ -1461,7 +1461,7 @@ const FILL_HANDLERS = Object.freeze({
     ice_room: fillIceRoom,
     light_source: fillLightSource,
     massacre: fillMassacre,
-    meat: fillMeat,
+    meat:fillMeat,
     spider_nest: fillSpiderNest,
     statuary: fillStatuary,
     storeroom: fillStoreroom,

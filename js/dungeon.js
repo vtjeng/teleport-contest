@@ -13,9 +13,9 @@ import { isok } from './cmd_isok.js';
 import { rn2, rnd } from './rng.js';
 import { DUNGEON_DATA } from './dungeon_data.js';
 import {
-    dungeon_display_name, extension_branch_definition, extension_dungeon_data, sokoban_level_solved,
+    dungeon_display_name,extension_branch_definition,extension_dungeon_data,sokoban_level_solved,
     special_level_label,
-} from './extensions.js';
+}from'./extensions.js';
 import {
     BRANCH_LIMIT,
     D_ALIGN_CHAOTIC,
@@ -1228,9 +1228,9 @@ export function find_level(name, state = game) {
 
 // C ref: dungeon.c find_level_substr(). Like find_level(), but also tries
 // the hero's quest filecode as a prefix ("loca" finds "Mon-loca").
-export function find_level_substr(name, state = game) {
-    return find_level(name, state)
-        ?? find_level(`${state.urole?.filecode}-${name}`, state);
+export function find_level_substr(name,state=game){
+    return find_level(name,state)
+        ??find_level(`${state.urole?.filecode}-${name}`,state);
 }
 
 function dname_to_dnum(name, state) {
@@ -1614,7 +1614,7 @@ function print_branch(
             // arm starts with a literal space (dungeon.c:2272).
             const marker = bymenu ? chr_u_on_lvl(br.end1, state) : ' ';
             const buf = `${marker} ${br_string(br.type)}`
-                + ` to ${dungeon_display_name(br.end2.dnum, state)}: `
+                +` to ${dungeon_display_name(br.end2.dnum, state)}: `
                 + `${depth(br.end1, state)}`;
             if (bymenu) {
                 tport_menu(items, buf, lchoices, br.end1,
@@ -1656,12 +1656,12 @@ export async function print_dungeon(state = game, { bymenu = true } = {}) {
         let buf;
         // An extension's replacement branch shows its display name
         // (phase2/extensions/API.md, "Branch name in game text").
-        const dname = dungeon_display_name(i, state);
+        const dname=dungeon_display_name(i,state);
         if (nlev > 1) {
-            buf = `${dname}: ${makeplural(descr)} ${dptr.depth_start}`
+            buf=`${dname}: ${makeplural(descr)} ${dptr.depth_start}`
                 + ` to ${dptr.depth_start + nlev - 1}`;
         } else {
-            buf = `${dname}: ${descr} ${dptr.depth_start}`;
+            buf=`${dname}: ${descr} ${dptr.depth_start}`;
         }
 
         // Most entrances are uninteresting.
@@ -1684,8 +1684,8 @@ export async function print_dungeon(state = game, { bymenu = true } = {}) {
             print_branch(items, i, last_level, slev.dlevel.dlevel,
                 lchoices, bymenu, state);
 
-            let entry = `${chr_u_on_lvl(slev.dlevel, state)} `
-                + `${special_level_label(slev.proto, state)}: `
+            let entry=`${chr_u_on_lvl(slev.dlevel, state)} `
+                +`${special_level_label(slev.proto, state)}: `
                 + `${depth(slev.dlevel, state)}`;
             // Is_stronghold spelled out against state.
             if (on_level(slev.dlevel, state.stronghold_level)) {
@@ -1717,7 +1717,7 @@ export async function print_dungeon(state = game, { bymenu = true } = {}) {
             }
             items.push({
                 text: `   ${br_string(br.type)} to `
-                    + `${dungeon_display_name(br.end2.dnum, state)}`,
+                    +`${dungeon_display_name(br.end2.dnum, state)}`,
             });
         }
 
@@ -2015,7 +2015,7 @@ export function interest_mapseen(mptr, state = game) {
     const inSokoban = mptr.lev?.dnum === state.sokoban_dnum;
     if (inSokoban
         && (state.u?.uz?.dnum === state.sokoban_dnum
-            || !sokoban_level_solved(mptr, state))) {
+            ||!sokoban_level_solved(mptr,state))){
         return true;
     }
 
@@ -2211,14 +2211,14 @@ export function* print_mapseen_steps(
         let header;
         const reached = Math.trunc(dungeon.dunlev_ureached ?? 0);
         // API.md, "`definition.displayName`": #overview's branch title.
-        const dname = dungeon_display_name(mptr.lev.dnum, state);
+        const dname=dungeon_display_name(mptr.lev.dnum,state);
         if (reached === dungeon.entry_lev || in_endgame_level(mptr.lev, state)) {
-            header = `${dname}:`;
+            header=`${dname}:`;
         } else if (yield* builds_up_steps(mptr.lev, state)) {
-            header = `${dname}: levels ${depthstart
+            header=`${dname}: levels ${depthstart
                 + dungeon.entry_lev - 1} up to ${depthstart + reached - 1}`;
         } else {
-            header = `${dname}: levels ${depthstart} to `
+            header=`${dname}: levels ${depthstart} to `
                 + `${depthstart + reached - 1}`;
         }
         items.push(add_menu_heading(header, state));
@@ -2231,7 +2231,7 @@ export function* print_mapseen_steps(
     if (state.wizard) {
         const slev = Is_special(mptr.lev, state);
         // API.md, `level.displayName`: it labels a branch level here too.
-        if (slev) levelText += ` [${special_level_label(slev.proto, state)}]`;
+        if(slev)levelText+=` [${special_level_label(slev.proto, state)}]`;
     }
     if (mptr.custom) levelText += ` "${mptr.custom}"`;
     if (on_level(state.u?.uz, mptr.lev)) {
@@ -2293,7 +2293,7 @@ export function* print_mapseen_steps(
     let annotation = '';
     if (flags.oracle) annotation = '      Oracle of Delphi.';
     else if (in_sokoban_level(mptr.lev, state))
-        annotation = `      ${sokoban_level_solved(mptr, state) ? 'Solved' : 'Unsolved'}.`;
+        annotation=`      ${sokoban_level_solved(mptr, state) ? 'Solved' : 'Unsolved'}.`;
     else if (flags.bigroom) annotation = '      A very big room.';
     else if (flags.roguelevel) annotation = '      A primitive area.';
     else if (on_level(mptr.lev, state.qstart_level)) {
@@ -2315,7 +2315,7 @@ export function* print_mapseen_steps(
 
     if (mptr.br) {
         let branchText = `      ${br_string2(mptr.br, state)} to `
-            + `${dungeon_display_name(mptr.br.end2.dnum, state)}`;
+            +`${dungeon_display_name(mptr.br.end2.dnum, state)}`;
         if (mptr.br.end1_up && !in_endgame_level(mptr.br.end2, state))
             branchText += `, level ${depth(mptr.br.end2, state)}`;
         appendInterest(items, `${branchText}.`);
@@ -2444,14 +2444,14 @@ export function load_exclusions(saved, state = game) {
             zonetype, lx, ly, hx, hy, next: state.exclusion_zones ?? null,
         };
     });
-    let reversed = null;
-    for (let zone = state.exclusion_zones ?? null; zone;) {
-        const next = zone.next;
-        zone.next = reversed;
-        reversed = zone;
-        zone = next;
+    let reversed=null;
+    for(let zone=state.exclusion_zones??null;zone;){
+        const next=zone.next;
+        zone.next=reversed;
+        reversed=zone;
+        zone=next;
     }
-    state.exclusion_zones = reversed;
+    state.exclusion_zones=reversed;
 }
 
 // C ref: dungeon.c find_mapseen() (2638-2649).
@@ -2660,8 +2660,8 @@ function count_feat_lastseentyp(mapseen, x, y, state) {
             // The throne is on the door's row or one row above or below,
             // and need not have been seen yet.
             for (let ty = y - 1; ty <= y + 1; ++ty) {
-                if ([x - 4, x + 4].some((tx) => isok(tx, ty)
-                    && state.level.at(tx, ty)?.typ === THRONE)) {
+                if([x-4,x+4].some((tx)=>isok(tx,ty)
+                    &&state.level.at(tx,ty)?.typ===THRONE)){
                     mapseen.flags.ludios = 1;
                     break;
                 }
@@ -2762,7 +2762,7 @@ export function recalc_mapseen(state = game) {
     mapseen.flags.sokosolved = in_sokoban_level(u.uz, state)
         && !state.level?.flags?.sokoban_rules ? 1 : 0;
     // On a module's branch level, the level's completionState (API.md).
-    mapseen.flags.sokosolved = sokoban_level_solved(mapseen, state) ? 1 : 0;
+    mapseen.flags.sokosolved=sokoban_level_solved(mapseen,state)?1:0;
     // flags.bigroom keeps its previous value while the hero cannot see.
     if (!Blind(state.u))
         mapseen.flags.bigroom = on_level(u.uz, state.bigroom_level) ? 1 : 0;
@@ -2961,8 +2961,8 @@ export function fixup_level_locations(state, roleFilecode) {
     for (const [name, target] of LEVEL_MAP) {
         // An enabled Sokoban replacement's top level takes soko1's role as
         // sokoend_level (phase2/extensions/API.md, "The rewritten entry").
-        const top = name === 'soko1' ? extension_branch_definition(state)?.levels.at(-1)?.id : null;
-        const special = find_level(top ?? name, state);
+        const top=name==='soko1'?extension_branch_definition(state)?.levels.at(-1)?.id:null;
+        const special=find_level(top??name,state);
         if (!special)
             continue;
 
@@ -3047,7 +3047,7 @@ export function init_dungeons(
     let initializedLevelCount = 0;
     // An enabled extension's branch replaces Sokoban's entry
     // (phase2/extensions/API.md, "Replacing Sokoban during dungeon setup").
-    for (const rawDungeon of extension_dungeon_data(DUNGEON_DATA, state)) {
+    for(const rawDungeon of extension_dungeon_data(DUNGEON_DATA,state)){
         if (!init_dungeon_dungeons(
             rawDungeon,
             pd,

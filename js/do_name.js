@@ -101,7 +101,7 @@ import {
     upstart, lcase, highc,
 } from './hacklib.js';
 import { carrying, getobj, update_inventory } from './invent.js';
-import { fully_identify_obj } from './invent.js';
+import{fully_identify_obj}from'./invent.js';
 import {
     humanoid,
     is_animal,
@@ -307,10 +307,10 @@ function* oname_steps(obj, name, oflgs, env) {
     // phase2/extensions/API.md, `identified: true`: a module artifact so
     // declared is known as it becomes the artifact, all but its curse
     // status.
-    if (obj.oartifact && state.artilist[obj.oartifact].identified) {
-        const { bknown } = obj;
-        fully_identify_obj(obj, state);
-        obj.bknown = bknown;
+    if(obj.oartifact&&state.artilist[obj.oartifact].identified){
+        const{bknown}=obj;
+        fully_identify_obj(obj,state);
+        obj.bknown=bknown;
     }
     if (obj.oartifact) {
         /* can't dual-wield with artifact as secondary weapon */
@@ -1031,14 +1031,14 @@ export function noit_Monnam(monster, state = game, env = {}) {
 
 // C ref: do_name.c noit_or_your_mon_nam() and noit_or_your_Monnam(): as
 // noit_mon_nam(), but "the" rather than "your" for a pet.
-export function noit_or_your_mon_nam(monster, state = game, env = {}) {
-    const suppress = has_mgivenname(monster)
-        ? (SUPPRESS_SADDLE | SUPPRESS_IT) : SUPPRESS_IT;
+export function noit_or_your_mon_nam(monster,state=game,env={}){
+    const suppress=has_mgivenname(monster)
+        ?(SUPPRESS_SADDLE|SUPPRESS_IT):SUPPRESS_IT;
     return x_monnam(monster, ARTICLE_THE, null, suppress, false, state, env);
 }
 
-export function noit_or_your_Monnam(monster, state = game, env = {}) {
-    return upstart(noit_or_your_mon_nam(monster, state, env));
+export function noit_or_your_Monnam(monster,state=game,env={}){
+    return upstart(noit_or_your_mon_nam(monster,state,env));
 }
 
 // C ref: do_name.c y_monnam() (1117-1129). "your little dog" for pets,
@@ -1173,7 +1173,7 @@ export function minimal_monnam(monster, ckloc, state = game) {
             fmt_ptr(state.mons?.[0])}]`);
     }
     // ismnum() admits an extension module's species, numbered from NUMMONS.
-    if (!ismnum(index, state)) {
+    if(!ismnum(index,state)){
         return out(`[Invalid mon->data ${fmt_ptr(species)} >= ${
             fmt_ptr(state.mons?.[NUMMONS] ?? state.mons)}]`);
     }
@@ -1230,7 +1230,7 @@ export function mon_pmname(monster, state = game) {
 // rather than the monster priest's "aligned cleric" name.
 export function obj_pmname(obj, state = game) {
     if ([CORPSE, STATUE, FIGURINE].includes(obj.otyp)
-        && ismnum(obj.corpsenm, state)) {
+        &&ismnum(obj.corpsenm,state)){
         const cgend = obj.spe & CORPSTAT_GENDER;
         const mgend = cgend === CORPSTAT_MALE ? MALE
             : cgend === CORPSTAT_FEMALE ? FEMALE : NEUTRAL;

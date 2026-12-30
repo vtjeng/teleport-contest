@@ -262,11 +262,11 @@ function buildSourceGlyphIds() {
         ids.push(glyphId(symbols[index]));
     }
     // compose_glyph_name() names swallow glyphs only for an AT_ENGL monster.
-    for (const [mnum, monster] of monsters.entries()) {
-        const engulfs = MONSTERS.MONSTER_TEMPLATES[mnum].mattk
-            .some((attack) => attack.aatyp === MONSTERS.AT_ENGL);
+    for(const[mnum,monster]of monsters.entries()){
+        const engulfs=MONSTERS.MONSTER_TEMPLATES[mnum].mattk
+            .some((attack)=>attack.aatyp===MONSTERS.AT_ENGL);
         for (const position of SWALLOW_POSITIONS)
-            ids.push(engulfs ? glyphId(`swallow ${monster} ${position}`) : '');
+            ids.push(engulfs?glyphId(`swallow ${monster} ${position}`):'');
     }
     for (const explosionType of EXPLOSION_TYPES) {
         for (const position of EXPLOSION_POSITIONS)

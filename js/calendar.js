@@ -78,18 +78,18 @@ function fixedFieldsUtcMillis(fields) {
 // fixed-offset Etc/GMT zone, which has no daylight time, so local time is the
 // UTC time tzOffset minutes earlier. Without one, the zone is the Phase I
 // recorder's America/New_York.
-function recorderFieldsAt(epochMillis, tzOffset) {
-    let fields = {};
+function recorderFieldsAt(epochMillis,tzOffset){
+    let fields={};
     let era = null;
-    if (Number.isInteger(tzOffset)) {
-        const local = new Date(epochMillis - tzOffset * 60_000);
-        fields = {
-            year: local.getUTCFullYear(),
-            month: local.getUTCMonth() + 1,
-            day: local.getUTCDate(),
-            hour: local.getUTCHours(),
-            minute: local.getUTCMinutes(),
-            second: local.getUTCSeconds(),
+    if(Number.isInteger(tzOffset)){
+        const local=new Date(epochMillis-tzOffset*60_000);
+        fields={
+            year:local.getUTCFullYear(),
+            month:local.getUTCMonth()+1,
+            day:local.getUTCDate(),
+            hour:local.getUTCHours(),
+            minute:local.getUTCMinutes(),
+            second:local.getUTCSeconds(),
         };
     } else {
         for (const part of RECORDER_TIME_FORMAT.formatToParts(
@@ -170,9 +170,9 @@ export const JUDGE_RECORDER_IS_DST = true;
 // In a fixed-offset zone (an integer tzOffset, as recorderFieldsAt() describes)
 // every tm_isdst names the same offset, and that linear count is the whole
 // conversion.
-function mktime(fields, inheritedIsDst, tzOffset) {
-    if (Number.isInteger(tzOffset)) {
-        return Math.trunc(fixedFieldsUtcMillis(fields) / 1000) + tzOffset * 60;
+function mktime(fields,inheritedIsDst,tzOffset){
+    if(Number.isInteger(tzOffset)){
+        return Math.trunc(fixedFieldsUtcMillis(fields)/1000)+tzOffset*60;
     }
     const second = Math.min(Math.max(fields.second, 0), 59);
     const wallMillis = utcDate(
@@ -220,7 +220,7 @@ export function time_from_yyyymmddhhmmss(
 ) {
     const fields = fixedDatetimeFields(value);
     if (!fields) return 0;
-    const result = mktime(fields, inheritedIsDst, tzOffset);
+    const result=mktime(fields,inheritedIsDst,tzOffset);
     return result === -1 ? 0 : result;
 }
 
@@ -238,13 +238,13 @@ export function getnow(state = game, now = new Date()) {
 // converted with localtime().
 export function getLocalTime(state = game, now = new Date()) {
     if (typeof now === 'number' && now !== 0)
-        return recorderFieldsAt(now * 1000, state?.tzOffset);
+        return recorderFieldsAt(now*1000,state?.tzOffset);
     const fixed = time_from_yyyymmddhhmmss(
         state?.fixedDatetime, state?.recorderIsDst ?? JUDGE_RECORDER_IS_DST,
         state?.tzOffset,
     );
     return recorderFieldsAt(
-        fixed ? fixed * 1000 : now.getTime(), state?.tzOffset);
+        fixed?fixed*1000:now.getTime(),state?.tzOffset);
 }
 
 export function getyear(state = game, now) {

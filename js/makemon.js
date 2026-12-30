@@ -712,7 +712,7 @@ export async function create_critters(cnt, mptr, neverask, state = game,
 export function propagate(mndx, tally, ghostly, env = {}) {
     const state = generationState(env);
     // ismnum() admits an extension module's species too.
-    if (!ismnum(mndx, state))
+    if(!ismnum(mndx,state))
         throw new RangeError(`propagate: invalid monster index ${mndx}`);
 
     const monster = state.mons[mndx];
@@ -804,7 +804,7 @@ export function* newmonhp_steps(mon, mndx, env = {}) {
     const { random, state } = hitPointEnv(env);
     if (!mon || typeof mon !== 'object')
         throw new TypeError('newmonhp requires a monster instance');
-    if (!ismnum(mndx, state))
+    if(!ismnum(mndx,state))
         throw new RangeError(`newmonhp: invalid monster index ${mndx}`);
 
     const ptr = state.mons[mndx];

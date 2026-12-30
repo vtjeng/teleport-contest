@@ -693,9 +693,9 @@ async function fopen_wizkit_file(state) {
         return null;
     }
     await wizkit_raw_printf(state, `Access to ${name} denied (${target.errno}).`);
-    const { get_configfile } = await import('./cfgfiles.js');
-    const rc = get_configfile(state);
-    const home = resolveRecorderHomePath(name, nh_basename(rc, true));
+    const{get_configfile}=await import('./cfgfiles.js');
+    const rc=get_configfile(state);
+    const home=resolveRecorderHomePath(name,nh_basename(rc,true));
     if (home.kind === 'file') return state.homeConfigText ?? '';
     if (home.kind === 'directory') return '';
     if (home.kind !== 'absent') {
@@ -704,7 +704,7 @@ async function fopen_wizkit_file(state) {
     }
     if (home.errno !== ENOENT) {
         await wizkit_raw_printf(state, "Couldn't open default gw.wizkit file "
-            + `${rc.slice(0, rc.lastIndexOf('/'))}/${name} (${home.errno}).`);
+            +`${rc.slice(0, rc.lastIndexOf('/'))}/${name} (${home.errno}).`);
     }
     return null;
 }

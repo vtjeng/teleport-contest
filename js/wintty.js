@@ -488,12 +488,12 @@ export function term_clear_screen(state = game) {
     // Patch 006 nomux_reset_raw_mode(): the game has taken the screen, so
     // raw output printed before the windows were up (configuration-file
     // errors) is over and the cursor is the windows' again.
-    const raw = display.nomuxRaw;
-    if (raw?.active) {
-        raw.lastRow = raw.row;
-        raw.lastCol = raw.col;
+    const raw=display.nomuxRaw;
+    if(raw?.active){
+        raw.lastRow=raw.row;
+        raw.lastCol=raw.col;
     }
-    Object.assign(raw ?? {}, { active: false, row: 0, col: 0 });
+    Object.assign(raw??{},{active:false,row:0,col:0});
     for (const row of tty_status_state(state).screen) row.fill(null);
     erase_tty_screen(state);
 }
@@ -555,15 +555,15 @@ function erase_tty_screen(state) {
 // The status cells are values that nothing writes in place: one frozen cell
 // per content serves every column, so that redrawing an unchanged status
 // line stores the cells already there (see js/display.js sharedOwner()).
-const STATUS_CELLS = new Map();
-function statusCell(ch, color, attr, owner) {
+const STATUS_CELLS=new Map();
+function statusCell(ch,color,attr,owner){
     // Only an owner that is itself shared keys the table.
-    if (owner !== null && !Object.isFrozen(owner)) return { ch, color, attr, owner };
-    let byOwner = STATUS_CELLS.get(owner);
-    if (!byOwner) STATUS_CELLS.set(owner, byOwner = new Map());
-    const key = `${ch}\u0000${color}\u0000${attr}`;
-    let cell = byOwner.get(key);
-    if (!cell) byOwner.set(key, cell = Object.freeze({ ch, color, attr, owner }));
+    if(owner!==null&&!Object.isFrozen(owner))return{ch,color,attr,owner};
+    let byOwner=STATUS_CELLS.get(owner);
+    if(!byOwner)STATUS_CELLS.set(owner,byOwner=new Map());
+    const key=`${ch}\u0000${color}\u0000${attr}`;
+    let cell=byOwner.get(key);
+    if(!cell)byOwner.set(key,cell=Object.freeze({ch,color,attr,owner}));
     return cell;
 }
 
@@ -579,8 +579,8 @@ function tty_putstatusfield(state, text, x, y, style = null, owner = null) {
         const n = i + x;
         if (n >= ncols) continue;
         tty.data[y][n - 1] = text[i];
-        tty.screen[y][n - 1] = statusCell(text[i], style?.color ?? NO_COLOR,
-            style?.attr ?? 0, owner);
+        tty.screen[y][n-1]=statusCell(text[i],style?.color??NO_COLOR,
+            style?.attr??0,owner);
         if (screenRow !== null) dropStatusOverlay(state, screenRow, n - 1);
         ++cursor;
     }
@@ -666,8 +666,8 @@ function render_status(state, rows, truncation_expected) {
         };
         // Recorder patch 007: finalx[row][NOW] starts at 0 and tracks the
         // row's rightmost painted column as a maximum.
-        let finalxNow = 0;
-        for (const [i, field] of rows[row].entries()) {
+        let finalxNow=0;
+        for(const[i,field]of rows[row].entries()){
             let x = field.x;
             const tlth = field.lth;
             if (field.redraw) {
@@ -677,9 +677,9 @@ function render_status(state, rows, truncation_expected) {
                     // them, else leave them where check_fields() put them,
                     // keeping room for a BL_VERS that follows them.
                     if (row === MAX_STATUS_ROWS - 1 && field.parts.length) {
-                        const next = rows[row][i + 1];
-                        const last_col = cols
-                            - (next?.kind === 'version' ? next.lth : 0);
+                        const next=rows[row][i+1];
+                        const last_col=cols
+                            -(next?.kind==='version'?next.lth:0);
                         const hunger = tty.before.get('hunger')
                             ?? { x: 0, y: 0 };
                         let cstart;
@@ -720,10 +720,10 @@ function render_status(state, rows, truncation_expected) {
                         // 5287-5312: BL_VERS ends its row in both orders, so
                         // it is right justified, starting where an indented
                         // BL_CONDITION before it ended.
-                        const cond = tty.before.get('condition');
-                        if (i > 0 && rows[row][i - 1].kind === 'condition'
-                            && x !== cond.x + cond.lth) {
-                            x = cond.x + cond.lth;
+                        const cond=tty.before.get('condition');
+                        if(i>0&&rows[row][i-1].kind==='condition'
+                            &&x!==cond.x+cond.lth){
+                            x=cond.x+cond.lth;
                             // tty_curs(WIN_STATUS, x, y)
                             cursor = [x - 1, y];
                         }

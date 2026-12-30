@@ -48,7 +48,7 @@ import {
     MAX_GLYPH,
 } from './glyph_offsets.js';
 import { MONSTER_TEMPLATES, NUMMONS } from './monsters.js';
-import { NUM_OBJECTS } from './objects.js';
+import{NUM_OBJECTS}from'./objects.js';
 import {
     SYM_OFF_M,
     SYM_OFF_O,
@@ -182,7 +182,7 @@ export function glyph_hash(id) {
         if (!byte) break;
         // The reference build uses signed char; its XOR promotes high bytes.
         const ch = byte >= 65 && byte <= 90 ? byte + 32 : signed_char(byte);
-        hash = (((hash << 5) | (hash >>> 27)) ^ ch) >>> 0;
+        hash=(((hash<<5)|(hash>>>27))^ch)>>>0;
     }
     return hash;
 }
@@ -268,7 +268,7 @@ export function parse_id(id, findwhat, state = game) {
         for (let glyph = 0; glyph < MAX_GLYPH; ++glyph) {
             const name = SOURCE_GLYPH_IDS[glyph];
             // compose_glyph_name() returns 0 for the catalog's holes.
-            if (!name) continue;
+            if(!name)continue;
             if (dumping) findwhat.reserved(`(${String(glyph).padStart(4, '0')}) ${name}\n`);
             else if (filling) add_glyph_to_cache(glyph, name, state);
             else if (id && lcase(name) === lcase(id)) {
@@ -277,7 +277,7 @@ export function parse_id(id, findwhat, state = game) {
             }
         }
         // A G_ miss returns without clearing findwhat.
-        if (isG) return 0;
+        if(isG)return 0;
     } else if (isS) {
         const absolute = sourceSymbolIndex(id);
         if (absolute !== null
@@ -292,7 +292,7 @@ export function parse_id(id, findwhat, state = game) {
                 Object.assign(findwhat, { findtype: 2, val: absolute - SYM_OFF_O - 1, loadsyms_offset: absolute });
                 return 1;
             }
-            if (absolute > SYM_OFF_M && absolute < SYM_OFF_X) {
+            if(absolute>SYM_OFF_M&&absolute<SYM_OFF_X){
                 Object.assign(findwhat, { findtype: 1, val: absolute - SYM_OFF_M, loadsyms_offset: absolute });
                 return 1;
             }
@@ -313,8 +313,8 @@ export function fill_glyphid_cache(state = game) {
 // compose_glyph_name() whether or not the index is populated.
 export function wizcustom_glyphids(win, callback, state = game) {
     for (let glyph = 0; glyph < MAX_GLYPH; ++glyph) {
-        const id = SOURCE_GLYPH_IDS[glyph];
-        if (id) callback(win, glyph, id, state);
+        const id=SOURCE_GLYPH_IDS[glyph];
+        if(id)callback(win,glyph,id,state);
     }
 }
 

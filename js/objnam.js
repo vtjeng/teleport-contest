@@ -73,10 +73,10 @@ import {
     BAG_OF_TRICKS,
     ARM_GLOVES, ARM_HELM, ARM_SHIELD, BALL_CLASS,
     BLACK_OPAL, BOULDER, BRASS_LANTERN, CANDELABRUM_OF_INVOCATION, CHAIN_CLASS,
-    CANDY_BAR, COIN_CLASS, CORPSE, CRYSKNIFE, DIAMOND, DILITHIUM_CRYSTAL, EGG,
+    CANDY_BAR,COIN_CLASS,CORPSE,CRYSKNIFE,DIAMOND,DILITHIUM_CRYSTAL,EGG,
     ELVEN_SHIELD, EMERALD, FAKE_AMULET_OF_YENDOR, FIGURINE, FLINT, FOOD_CLASS,
     GEMSTONE, GEM_CLASS, GRAY_DRAGON_SCALE_MAIL, GRAY_DRAGON_SCALES, IRON,
-    LEASH, LENSES, MAGIC_HARP, MAGIC_LAMP, MEAT_RING, MINERAL, MITHRIL,
+    LEASH,LENSES,MAGIC_HARP,MAGIC_LAMP,MEAT_RING,MINERAL,MITHRIL,
     MAXOCLASSES,
     MUMMY_WRAPPING, OBJ_DESCR, OBJ_NAME, OIL_LAMP, OPAL, ORCISH_SHIELD,
     HAWAIIAN_SHIRT, POTION_CLASS, POT_OIL, POT_WATER, RING_CLASS, ROBE, ROCK_CLASS, RUBY,
@@ -196,7 +196,7 @@ export function concatFormatNameBody(
 const DONAME_WITH_PRICE = 1;
 const DONAME_VAGUE_QUAN = 2;
 const DONAME_FOR_MENU = 4;
-const DONAME_FORCE_GENDER = 8; /* always add male or female */
+const DONAME_FORCE_GENDER=8; /* always add male or female */
 
 // C ref: objnam.c xcalled():558–572. JavaScript returns the appended buffer;
 // siz includes the terminating NUL, and only the user-supplied suffix truncates.
@@ -628,7 +628,7 @@ function* xnameBaseSteps(obj, type, state, ident) {
     case SPBOOK_CLASS:
         // A module type like the novel is named as it is
         // (phase2/extensions/API.md, "Types made `like` a native one").
-        if (obj.otyp === SPE_NOVEL || objectType(obj, state).mod?.like === SPE_NOVEL) {
+        if(obj.otyp===SPE_NOVEL||objectType(obj,state).mod?.like===SPE_NOVEL){
             if (!dknown) return 'book';
             if (knownType) return actual;
             if (un) return xcalled('', BUFSZ - PREFIX, 'novel', un);
@@ -714,9 +714,9 @@ export function obj_is_pname(obj, state = game) {
     // phase2/extensions/API.md, `identified: true`: a module artifact so
     // declared needs neither its curse status nor its lock known.
     const type = objectType(obj, state);
-    if (type.mod && state.artilist[obj.oartifact]?.identified)
-        return !not_fully_identified({ ...obj, bknown: 1, lknown: 1 }, state, type);
-    return !not_fully_identified(obj, state, type);
+    if(type.mod&&state.artilist[obj.oartifact]?.identified)
+        return!not_fully_identified({...obj,bknown:1,lknown:1},state,type);
+    return!not_fully_identified(obj,state,type);
 }
 // C ref: objnam.c the_unique_obj() (1106-1117).
 // The public export resolves the type internally for callers that don't
@@ -1445,7 +1445,7 @@ export function corpse_xname(otmp, adjective, cxn_flags, state = game) {
     let any_prefix = (cxn_flags & CXN_ARTICLE) !== 0;
     /* leave off suffix (do_name() appends "corpse" itself) */
     const omit_corpse = (cxn_flags & CXN_NOCORPSE) !== 0;
-    const gndr_prefix = (cxn_flags & CXN_ADDGNDR) !== 0;
+    const gndr_prefix=(cxn_flags&CXN_ADDGNDR)!==0;
     let possessive = false;
     const glob = otmp.otyp !== CORPSE && otmp.globby;
     let mnam;
@@ -1482,16 +1482,16 @@ export function corpse_xname(otmp, adjective, cxn_flags, state = game) {
     if (the_prefix)
         nambuf += 'the ';
 
-    const gndr = gndr_prefix && (otmp.spe & CORPSTAT_MALE) ? 'male '
-        : gndr_prefix && (otmp.spe & CORPSTAT_FEMALE) ? 'female ' : '';
+    const gndr=gndr_prefix&&(otmp.spe&CORPSTAT_MALE)?'male '
+        :gndr_prefix&&(otmp.spe&CORPSTAT_FEMALE)?'female ':'';
     if (!adjective || adjective.length === 0) {
         /* normal case:  newt corpse */
-        nambuf += gndr + mnam;
+        nambuf+=gndr+mnam;
     } else {
         /* adjective positioning depends upon format of monster name */
         nambuf += possessive
-            ? `${mnam} ${gndr}${adjective}` /* Medusa's cursed partly eaten corpse */
-            : `${adjective} ${gndr}${mnam}`; /* cursed partly eaten troll corpse */
+            ?`${mnam} ${gndr}${adjective}` /* Medusa's cursed partly eaten corpse */
+            :`${adjective} ${gndr}${mnam}`; /* cursed partly eaten troll corpse */
         /* in case adjective has a trailing space, squeeze it out */
         nambuf = mungspaces(nambuf);
         /* doname() might include a count in the adjective argument;
@@ -1935,18 +1935,18 @@ function doname_base(
                     ? String(quantity) : 'some') : '';
             const adjective = [countPrefix, ...modifiers].filter(Boolean)
                 .join(' ');
-            let corpseFlags = (quantity === 1 ? CXN_ARTICLE : 0)
+            let corpseFlags=(quantity===1?CXN_ARTICLE:0)
                 | CXN_NOCORPSE;
             // check_for_puzzling_nonmerge() marked this letter.
-            const letter = obj.invlet ?? '';
-            const puzzidx = letter >= 'A' && letter <= 'Z'
-                ? letter.charCodeAt(0) - 65
-                : letter >= 'a' && letter <= 'z'
-                    ? letter.charCodeAt(0) - 97 + 26 : 52;
-            if ((donameFlags & DONAME_FORCE_GENDER) && puzzidx < 52
-                && state.gp?.puzzling_criteria === 411
-                && state.gp.puzzling_ilets?.[puzzidx])
-                corpseFlags |= CXN_ADDGNDR;
+            const letter=obj.invlet??'';
+            const puzzidx=letter>='A'&&letter<='Z'
+                ?letter.charCodeAt(0)-65
+                :letter>='a'&&letter<='z'
+                    ?letter.charCodeAt(0)-97+26:52;
+            if((donameFlags&DONAME_FORCE_GENDER)&&puzzidx<52
+                &&state.gp?.puzzling_criteria===411
+                &&state.gp.puzzling_ilets?.[puzzidx])
+                corpseFlags|=CXN_ADDGNDR;
             // C stores corpse_xname() in prefix[] while bp remains xname()'s
             // separate "corpse" buffer, where later suffixes are bounded.
             corpsePrefix = `${corpse_xname(
@@ -2085,8 +2085,8 @@ export function donameFresh(obj, state = game) {
 }
 
 // C ref: objnam.c doname_with_cgender() and doname_with_price_and_cgender().
-export function doname_with_cgender(obj, state = game, withPrice = false, options = {}) {
-    return doname_base(obj, DONAME_FORCE_GENDER | (withPrice ? DONAME_WITH_PRICE : 0), state, options);
+export function doname_with_cgender(obj,state=game,withPrice=false,options={}){
+    return doname_base(obj,DONAME_FORCE_GENDER|(withPrice?DONAME_WITH_PRICE:0),state,options);
 }
 
 // C ref: objnam.c doname_vague_quan(). Farlook keeps an unknown stack's

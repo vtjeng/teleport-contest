@@ -156,7 +156,7 @@ export function nomux_get_cursor(display) {
     if (raw?.active) return [raw.col, raw.row];
     // `ttyDisplay ? ttyDisplay->curx : nomux_raw_last_col`:
     // tty_exit_nhwindows() freed it.
-    if (display?.ttyDisplayFreed) return [raw?.lastCol ?? 0, raw?.lastRow ?? 0];
+    if(display?.ttyDisplayFreed)return[raw?.lastCol??0,raw?.lastRow??0];
     return [display?.cursorCol ?? 0, display?.cursorRow ?? 0];
 }
 

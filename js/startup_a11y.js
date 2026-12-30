@@ -442,7 +442,7 @@ export function queueGlyphUpdateNotice(
 
     const description = describeGlyphUpdate(current, x, y, state);
     if (!description) return false;
-    const message = messageAt(
+    const message=messageAt(
         `${description.firstmatch}.`,
         x,
         y,
@@ -715,7 +715,7 @@ function describeGlyphUpdate(glyph, x, y, state) {
     const description = do_screen_description(
         { x, y }, true, 0, state,
     );
-    return description.found ? description : null;
+    return description.found?description:null;
 }
 
 function visibleSubjectAt(x, y, state) {
@@ -735,7 +735,7 @@ function visibleSubjectAt(x, y, state) {
     // then use the pager's complete generic collection and lookat refinement
     // so this caller cannot drift from the ordinary what-is path.
     const description = do_screen_description({ x, y }, true, 0, state);
-    return description.found ? description : null;
+    return description.found?description:null;
 }
 
 export function collectLookaroundMessages(state) {
@@ -759,7 +759,7 @@ export function collectLookaroundMessages(state) {
                     const corridorDescription = do_screen_description(
                         { x, y }, true, 0, state,
                     );
-                    if (corridorDescription.found)
+                    if(corridorDescription.found)
                         description = corridorDescription;
                 }
             }

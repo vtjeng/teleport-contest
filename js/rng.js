@@ -241,34 +241,34 @@ export async function raceTermination(body) {
 // js/source_steps.js sync_impossible(), which that module installs here:
 // importing it would load the display modules from rng.js, which they import.
 let syncImpossible;
-export function set_rng_impossible(report) {
-    syncImpossible = report;
+export function set_rng_impossible(report){
+    syncImpossible=report;
 }
 
-function attempted(call, state) {
-    syncImpossible(`${call} attempted`, state);
+function attempted(call,state){
+    syncImpossible(`${call} attempted`,state);
 }
 
-function rn2From(context, x, log, state = game) {
-    if (x <= 0) return attempted(`rn2(${x})`, state), 0;
+function rn2From(context,x,log,state=game){
+    if(x<=0)return attempted(`rn2(${x})`,state),0;
     const val = coreDraw(context, x);
     log?.('rn2', x, val);
     return val;
 }
 
-function rndFrom(context, x, log, state = game) {
-    if (x <= 0) return attempted(`rnd(${x})`, state), 1;
+function rndFrom(context,x,log,state=game){
+    if(x<=0)return attempted(`rnd(${x})`,state),1;
     const val = coreDraw(context, x) + 1;
     log?.('rnd', x, val);
     return val;
 }
 
-function rn1From(context, x, y, log, state) {
-    return rn2From(context, x, log, state) + y;
+function rn1From(context,x,y,log,state){
+    return rn2From(context,x,log,state)+y;
 }
 
 function rnlFrom(context, state, x, log) {
-    if (x <= 0) return attempted(`rnl(${x})`, state), 0;
+    if(x<=0)return attempted(`rnl(${x})`,state),0;
 
     // you.h: Luck is the sum of u.uluck and u.moreluck.
     let adjustment = (state.u?.uluck ?? 0) + (state.u?.moreluck ?? 0);
@@ -280,7 +280,7 @@ function rnlFrom(context, state, x, log) {
 
     let result = coreDraw(context, x);
     if (adjustment
-        && rn2From(context, 37 + Math.abs(adjustment), log, state)) {
+        &&rn2From(context,37+Math.abs(adjustment),log,state)){
         result -= adjustment;
         if (result < 0) result = 0;
         else if (result >= x) result = x - 1;
@@ -289,9 +289,9 @@ function rnlFrom(context, state, x, log) {
     return result;
 }
 
-function dFrom(context, n, x, log, state = game) {
-    if (x < 0 || n < 0 || (x === 0 && n !== 0))
-        return attempted(`d(${n},${x})`, state), 1;
+function dFrom(context,n,x,log,state=game){
+    if(x<0||n<0||(x===0&&n!==0))
+        return attempted(`d(${n},${x})`,state),1;
     let result = n;
     for (let i = 0; i < n; i++) result += coreDraw(context, x);
     log?.('d', `${n},${x}`, result);
@@ -302,7 +302,7 @@ function rneFrom(context, state, x, log) {
     const ulevel = state.u?.ulevel ?? 1;
     const utmp = ulevel < 15 ? 5 : Math.trunc(ulevel / 3);
     let tmp = 1;
-    while (tmp < utmp && !rn2From(context, x, log, state)) tmp++;
+    while(tmp<utmp&&!rn2From(context,x,log,state))tmp++;
     log?.('rne', x, tmp);
     return tmp;
 }
@@ -310,9 +310,9 @@ function rneFrom(context, state, x, log) {
 function rnzFrom(context, state, i, log) {
     let x = i;
     let tmp = 1000;
-    tmp += rn2From(context, 1000, log, state);
+    tmp+=rn2From(context,1000,log,state);
     tmp *= rneFrom(context, state, 4, log);
-    if (rn2From(context, 2, log, state)) {
+    if(rn2From(context,2,log,state)){
         x *= tmp;
         x = Math.trunc(x / 1000);
     }
@@ -325,10 +325,10 @@ function rnzFrom(context, state, i, log) {
 // wrappers below use the global context and add recorder logging.
 export function createCoreRandom(context, state = game) {
     return {
-        d: (n, x) => dFrom(context, n, x, undefined, state),
-        rn1: (x, y) => rn1From(context, x, y, undefined, state),
-        rn2: (x) => rn2From(context, x, undefined, state),
-        rnd: (x) => rndFrom(context, x, undefined, state),
+        d:(n,x)=>dFrom(context,n,x,undefined,state),
+        rn1:(x,y)=>rn1From(context,x,y,undefined,state),
+        rn2:(x)=>rn2From(context,x,undefined,state),
+        rnd:(x)=>rndFrom(context,x,undefined,state),
         rne: (x) => rneFrom(context, state, x),
         rnl: (x) => rnlFrom(context, state, x),
         rnz: (i) => rnzFrom(context, state, i),

@@ -1195,8 +1195,8 @@ export function dealloc_obj(obj, env = {}) {
         normalized.state.gt.thrownobj = null;
     if (normalized.state.gk?.kickedobj === obj)
         normalized.state.gk.kickedobj = null;
-    if (normalized.state.current_wand === obj)
-        normalized.state.current_wand = null;
+    if(normalized.state.current_wand===obj)
+        normalized.state.current_wand=null;
     if (normalized.state.context?.tin?.tin === obj) {
         normalized.state.context.tin.tin = null;
         normalized.state.context.tin.o_id = 0;
@@ -1214,11 +1214,11 @@ export function dealloc_obj(obj, env = {}) {
     }
     // mkobj.c dealloc_obj():2822-2826 queues the object on go.objs_deleted,
     // still holding its oextra, until dobjsfree() frees it.
-    const go = (normalized.state.go ??= {});
+    const go=(normalized.state.go??={});
     obj.nexthere = null;
     obj.where = OBJ_DELETED;
-    obj.nobj = go.objs_deleted ?? null;
-    go.objs_deleted = obj;
+    obj.nobj=go.objs_deleted??null;
+    go.objs_deleted=obj;
     return obj;
 }
 
@@ -1231,17 +1231,17 @@ export function isPudding(obj) {
 
 // A type an extension module makes like a large box or chest is a box too
 // (phase2/extensions/API.md, "Box types").
-const module_box = (obj) => Boolean(game.objects?.[obj.otyp]?.mod?.isBox);
+const module_box=(obj)=>Boolean(game.objects?.[obj.otyp]?.mod?.isBox);
 
 export function isContainer(obj) {
-    return (obj.otyp >= LARGE_BOX && obj.otyp <= BAG_OF_TRICKS) || module_box(obj);
+    return(obj.otyp>=LARGE_BOX&&obj.otyp<=BAG_OF_TRICKS)||module_box(obj);
 }
 
 // C ref: obj.h Is_box().
 // Copies: obj.h Is_box() is also ported as lock.js Is_box(). A change to it
 // must reach every copy.
 export function isBox(obj) {
-    return obj.otyp === LARGE_BOX || obj.otyp === CHEST || module_box(obj);
+    return obj.otyp===LARGE_BOX||obj.otyp===CHEST||module_box(obj);
 }
 
 // C ref: obj.h Has_contents(). The commented-out class test in C is left out
@@ -2205,7 +2205,7 @@ export async function shrink_glob(obj, expire_time, env = {}) {
     const contnr = obj.where === OBJ_CONTAINED ? obj.ocontainer : null;
     let topcontnr = null;
     let old_top_owt = 0;
-    const old_owt = obj.owt;
+    const old_owt=obj.owt;
 
     if (!obj.globby) {
         await impossible(
@@ -2232,10 +2232,10 @@ export async function shrink_glob(obj, expire_time, env = {}) {
         } else {
             obj.owt -= delta;
             // reduce remaining nutrition by the same percentage
-            if (old_owt && obj.oeaten) {
-                const percent_reduction = 100 - Math.trunc((obj.owt * 100) / old_owt);
-                const oeaten_reduction = Math.trunc((percent_reduction * obj.oeaten + 50) / 100);
-                if (oeaten_reduction <= obj.oeaten) obj.oeaten -= oeaten_reduction;
+            if(old_owt&&obj.oeaten){
+                const percent_reduction=100-Math.trunc((obj.owt*100)/old_owt);
+                const oeaten_reduction=Math.trunc((percent_reduction*obj.oeaten+50)/100);
+                if(oeaten_reduction<=obj.oeaten)obj.oeaten-=oeaten_reduction;
             }
             if (contnr)
                 container_weight(contnr, env);
@@ -2962,9 +2962,9 @@ export function place_object(obj, x, y, env = {}) {
         // applies. level_status.shkready keeps the shop tests from running
         // before the level's shopkeepers are known. A test's hand-built
         // state without level_status reads it as C's zero.
-        if (state.level_status?.shkready && obj.no_charge
-            && !costly_spot(x, y, state)
-            && !costly_adjacent(find_objowner(obj, x, y, state), x, y, state))
+        if(state.level_status?.shkready&&obj.no_charge
+            &&!costly_spot(x,y,state)
+            &&!costly_adjacent(find_objowner(obj,x,y,state),x,y,state))
             obj.no_charge = 0;
         obj.nobj = state.level.objlist ?? null;
         state.level.objlist = obj;
@@ -2976,8 +2976,8 @@ export function place_object(obj, x, y, env = {}) {
     };
     // objects read back from a level file were already on the floor, so a
     // fixed crysknife gets no new chance to revert
-    const released = state.program_state?.in_getlev
-        ? null : obj_no_longer_held(obj, normalized);
+    const released=state.program_state?.in_getlev
+        ?null:obj_no_longer_held(obj,normalized);
     return released && typeof released.then === 'function'
         ? released.then(insert) : insert();
 }
@@ -3031,7 +3031,7 @@ export function obj_timer_checks(obj, x, y, force = 0, rawEnv = {}) {
         if (timeLeft !== 0) {
             // C's integer bitfield: recharged, which Livesnap writes as the
             // integer rechargeCount (FIELDS 7.1).
-            obj.on_ice = 1;
+            obj.on_ice=1;
             timeLeft *= 2;
             restartTimer = true;
             const age = Math.trunc(state.moves ?? 0)
@@ -3046,7 +3046,7 @@ export function obj_timer_checks(obj, x, y, force = 0, rawEnv = {}) {
             timeLeft = stop_timer(action, obj, state, rawEnv);
         }
         if (timeLeft !== 0) {
-            obj.on_ice = 0;
+            obj.on_ice=0;
             timeLeft = Math.trunc(timeLeft / 2);
             restartTimer = true;
             const age = Math.trunc(state.moves ?? 0)
@@ -3338,17 +3338,17 @@ export function obj_attach_mid(obj, mid) {
 // C ref: mkobj.c dealloc_obj_real() (2834-2848): release oextra and zero
 // the struct; the port clears the two links that would keep other objects
 // alive and leaves the rest to garbage collection.
-export function dealloc_obj_real(obj) {
+export function dealloc_obj_real(obj){
     obj.oextra = null;
     obj.nobj = null;
 }
 
 // C ref: mkobj.c dobjsfree() (2851-2863). obj_extract_self() does nothing
 // for OBJ_DELETED.
-export function dobjsfree(state = game) {
-    while (state.go?.objs_deleted) {
-        const otmp = state.go.objs_deleted;
-        state.go.objs_deleted = otmp.nobj;
+export function dobjsfree(state=game){
+    while(state.go?.objs_deleted){
+        const otmp=state.go.objs_deleted;
+        state.go.objs_deleted=otmp.nobj;
         dealloc_obj_real(otmp);
     }
 }

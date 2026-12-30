@@ -165,7 +165,7 @@ function dogfoodAfterObjectResistance(monster, obj, env) {
         const foodMonsterIndex = obj.otyp === CORPSE
             || obj.otyp === TIN || obj.otyp === EGG
             ? obj.corpsenm : -1;
-        const foodSpecies = ismnum(foodMonsterIndex, state)
+        const foodSpecies=ismnum(foodMonsterIndex,state)
             ? state.mons?.[foodMonsterIndex] : null;
 
         if (obj.otyp === CORPSE && is_rider(foodSpecies)) return TABU;

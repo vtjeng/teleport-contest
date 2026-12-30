@@ -32,7 +32,7 @@ import { update_monster_region } from './region.js';
 import { deltrap, drown, lava_effects, t_at } from './trap.js';
 import { revive_nasty, spoteffects } from './hack.js';
 import { enexto, teleds } from './teleport.js';
-import { rloc_to_async } from './teleport.js';
+import{rloc_to_async}from'./teleport.js';
 import {
     block_point,
     cansee,
@@ -740,13 +740,13 @@ async function do_entity(entity, state, env = {}) {
         }
     }
     if (relocates && !e_at(newx, newy, state)) {
-        const tail = entity.edata === state.mons[PM_LONG_WORM_TAIL];
+        const tail=entity.edata===state.mons[PM_LONG_WORM_TAIL];
         if (!is_u(entity, state)) {
-            if (tail) {
+            if(tail){
                 // a tail segment stays put (emon is the worm's head)
-            } else if (entity.emon.wormno) {
+            }else if(entity.emon.wormno){
                 // rloc_to() moves a worm's head and brings the tail
-                await rloc_to_async(entity.emon, newx, newy, { ...env, state });
+                await rloc_to_async(entity.emon,newx,newy,{...env,state});
             } else {
                 remove_monster(entity.ex, entity.ey, state);
                 place_monster(entity.emon, newx, newy, state);
@@ -756,7 +756,7 @@ async function do_entity(entity, state, env = {}) {
             state.u.ux = newx;
             state.u.uy = newy;
         }
-        if (!tail) {
+        if(!tail){
             entity.ex = newx;
             entity.ey = newy;
         }

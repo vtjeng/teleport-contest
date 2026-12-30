@@ -43,7 +43,7 @@ const ALLOWED = {
         { file: 'objnam_readobjnam.js', line: /^\s*looted: 0, \/\* wizard mode/u },
     ],
     ladder: [
-        { file: 'livesnap.js', line: /\bladder: Boolean\(s\.isladder\)/u },
+        { file: 'livesnap.js', line: /\bladder:Boolean\(s\.isladder\)/u },
         { file: 'livesnap_import.js', line: /\bst\.ladder\b/u },
     ],
 };

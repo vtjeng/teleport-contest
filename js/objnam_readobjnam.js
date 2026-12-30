@@ -349,7 +349,7 @@ export const spellings = Object.freeze([
     ['iron ball', HEAVY_IRON_BALL],
     ['lantern', BRASS_LANTERN],
     ['mattock', DWARVISH_MATTOCK],
-    ['amulet of flight', AMULET_OF_FLYING],
+    ['amulet of flight',AMULET_OF_FLYING],
     ['amulet of poison resistance', AMULET_VERSUS_POISON],
     ['amulet of protection', AMULET_OF_GUARDING],
     ['amulet of telepathy', AMULET_OF_ESP],
@@ -360,8 +360,8 @@ export const spellings = Object.freeze([
     ['silver shield', SHIELD_OF_REFLECTION],
     ['potion of sleep', POT_SLEEPING],
     ['scroll of recharging', SCR_CHARGING],
-    ['scroll of identification', SCR_IDENTIFY],
-    ['spellbook of identification', SPE_IDENTIFY],
+    ['scroll of identification',SCR_IDENTIFY],
+    ['spellbook of identification',SPE_IDENTIFY],
     ['recharging', SCR_CHARGING],
     ['stone', ROCK],
     ['camera', EXPENSIVE_CAMERA],
@@ -383,9 +383,9 @@ export const spellings = Object.freeze([
     ['grapple', GRAPPLING_HOOK],
     ['protection from shape shifters', RIN_PROTECTION_FROM_SHAPE_CHAN],
     ['accuracy', RIN_INCREASE_ACCURACY],
-    ['ring of constitution', RIN_GAIN_CONSTITUTION],
-    ['ring of strength', RIN_GAIN_STRENGTH],
-    ['ring of damage', RIN_INCREASE_DAMAGE],
+    ['ring of constitution',RIN_GAIN_CONSTITUTION],
+    ['ring of strength',RIN_GAIN_STRENGTH],
+    ['ring of damage',RIN_INCREASE_DAMAGE],
     /* if we ever add other sizes, move this to o_ranges[] with "bag" */
     ['box', LARGE_BOX],
     /* normally we wouldn't have to worry about unnecessary <space>, but
@@ -1152,7 +1152,7 @@ export function rnd_otyp_by_namedesc(name, oclass, xtra_prob, env = {}) {
         // bones": with no class word the search runs to the end of the
         // table, so a wish names a module object type (numbered after the
         // native table) by its name. C stops at NUM_OBJECTS - 1.
-        hi = objects.length - 1;
+        hi=objects.length-1;
     }
     /* FIXME:
      * When this spans classes (the !oclass case), the item

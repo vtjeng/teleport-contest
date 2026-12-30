@@ -1,7 +1,7 @@
 // cmd.js -- Command parsing, dispatch, and movement intent.
 // C refs: cmd.c get_count(), parse(), rhack(), set_move_cmd().
 
-import { extension_hook, has_extension_listeners } from './extensions.js';
+import{extension_hook,has_extension_listeners}from'./extensions.js';
 import {
     bindingAt,
     cmd_from_func,
@@ -231,7 +231,7 @@ import {
 } from './getline.js';
 import { tty_putmsghistory, tty_yn_function } from './topl.js';
 import { game } from './gstate.js';
-import { requestHistory } from './undo.js';
+import{requestHistory}from'./undo.js';
 import { getnow } from './calendar.js';
 import { auto_describe, getpos, getpos_menu } from './getpos.js';
 import {
@@ -313,7 +313,7 @@ import {
     doquickwhatis,
     dowhatis,
 } from './pager.js';
-import { dopay, ia_buy } from './shk.js';
+import{dopay,ia_buy}from'./shk.js';
 import { dofire, dothrow } from './dothrow.js';
 import { dosit } from './sit.js';
 import { clear_kickedloc, dokick } from './dokick.js';
@@ -346,7 +346,7 @@ import {
 } from './hack.js';
 import { nhgetch } from './input.js';
 import { doride } from './steed.js';
-import { done2, nh_terminate } from './end.js';
+import{done2,nh_terminate}from'./end.js';
 import { doread } from './read.js';
 import {
     dobreathe, dogaze, dohide, domindblast,
@@ -1504,9 +1504,9 @@ export function extendedCommandListLines(state = game, {
                 headingAdded = true;
             }
             const flagText = doc_extcmd_flagstr(entry, flags, state);
-            lines.push({ text: state.iflags?.menu_tab_sep
-                ? ` ${entry.ef_txt}\t${flagText}\t${description}`
-                : ` ${entry.ef_txt.padEnd(14)} ${flagText.padStart(4)} ${description}` });
+            lines.push({text:state.iflags?.menu_tab_sep
+                ?` ${entry.ef_txt}\t${flagText}\t${description}`
+                :` ${entry.ef_txt.padEnd(14)} ${flagText.padStart(4)} ${description}`});
             ++count;
         }
         if (count) lines.push({ text: '' });
@@ -1682,7 +1682,7 @@ export async function getdir(s, state = game) {
     if (queued?.typ === CMDQ_DIR) {
         const index = queued.dz
             ? (queued.dz > 0 ? 8 : 9)
-            : xytodir(sgn(queued.dx), sgn(queued.dy));
+            :xytodir(sgn(queued.dx),sgn(queued.dy));
         dirsym = cmd_dirchars(state).charCodeAt(index);
     } else if (queued?.typ === CMDQ_KEY) {
         dirsym = queued.key;
@@ -2082,8 +2082,8 @@ export function cmdq_add_ec(q, entry, state = game) {
     // C's cmdq_add_ec() takes the function and stores
     // ext_func_tab_from_func(fn), the first row with it: #name (docallcmd)
     // queues the "call" row, which Livesnap's repeatCommand names.
-    const first = extcmdlist.find((row) => row.ef_funct === entry.ef_funct);
-    commandQueue(state)[q].push({ typ: CMDQ_EXTCMD, ec_entry: first });
+    const first=extcmdlist.find((row)=>row.ef_funct===entry.ef_funct);
+    commandQueue(state)[q].push({typ:CMDQ_EXTCMD,ec_entry:first});
 }
 
 // C ref: cmd.c cmdq_add_key() (272-290). Pushes a single key onto the
@@ -2402,11 +2402,11 @@ export async function extcmd_via_menu(state = game) {
     let biggest = 0;
     // The game's own copy of extcmdlist[].flags, which the AUTOCOMPLETE
     // option and the options menu change (cmd_autocomplete.js).
-    const flags = state.extcmdFlags ?? initialExtcmdFlags();
+    const flags=state.extcmdFlags??initialExtcmdFlags();
     for (;;) {
-        const choices = extcmdlist.filter((entry, index) => {
+        const choices=extcmdlist.filter((entry,index)=>{
             if (entry.flags & (CMD_NOT_AVAILABLE | INTERNALCMD)) return false;
-            if (!(flags[index] & AUTOCOMPLETE)) return false;
+            if(!(flags[index]&AUTOCOMPLETE))return false;
             if (!state.wizard && (entry.flags & WIZMODECMD)) return false;
             if (matchLevel && !entry.ef_txt.startsWith(cbuf.slice(0, matchLevel))) return false;
             biggest = Math.max(biggest, entry.ef_desc.length);
@@ -3839,8 +3839,8 @@ function appendBindText(sbuf, text) {
 // window, represented by the existing displayTtyTextWindow wrapper.
 export async function get_changed_key_binds(sbuf = null, state = game) {
     const lines = [];
-    for (const [key, command] of changed_key_binds(state)) {
-        const line = 'BIND=' + key2txt(key) + ':' + command;
+    for(const[key,command]of changed_key_binds(state)){
+        const line='BIND='+key2txt(key)+':'+command;
         if (sbuf) appendBindText(sbuf, line + '\n');
         else lines.push({ text: line });
     }
@@ -3852,10 +3852,10 @@ export async function get_changed_key_binds(sbuf = null, state = game) {
 // than its extcmdlist[] one (newest first, `name(param)` for a CMD_PARAM
 // command), then `nothing` for every command whose compiled-in key no entry
 // holds. js/livesnap.js writes the same pairs as GameplayFlags.commandBindings.
-export function changed_key_binds(state = game) {
+export function changed_key_binds(state=game){
     const model = commandBindings(state);
     const used = new Uint8Array(256);
-    const out = [];
+    const out=[];
     for (const binding of model.bindings) {
         const key = binding.key & 0xFF;
         used[key] = 1;
@@ -3865,11 +3865,11 @@ export function changed_key_binds(state = game) {
         // bind_key() leaves after an empty or missing parameter, as "(null)".
         const parameter = command.flags & CMD_PARAM
             ? '(' + (binding.param ?? '(null)') + ')' : '';
-        out.push([key, command.ef_txt + parameter]);
+        out.push([key,command.ef_txt+parameter]);
     }
     for (const command of extcmdlist) {
         if (command.key && !used[command.key])
-            out.push([command.key, 'nothing']);
+            out.push([command.key,'nothing']);
     }
     return out;
 }
@@ -3961,8 +3961,8 @@ export async function handler_rebind_keys_add(keyfirst = false, state = game) {
     // and plain-command arms bind on every host.
     let command = null;
     let cmdstr;
-    if (selected === -1) {
-        cmdstr = 'nothing';
+    if(selected===-1){
+        cmdstr='nothing';
     } else {
         command = extcmds_getentry(selected - 1);
         if (!command) return;
@@ -3970,9 +3970,9 @@ export async function handler_rebind_keys_add(keyfirst = false, state = game) {
             const parameter = mungspaces(await getlin(
                 'Command ' + command.ef_txt + ' requires a parameter:', state,
             ));
-            cmdstr = (command.ef_txt + '(' + parameter + ')').slice(0, BUFSZ - 2);
+            cmdstr=(command.ef_txt+'('+parameter+')').slice(0,BUFSZ-2);
         } else {
-            cmdstr = command.ef_txt;
+            cmdstr=command.ef_txt;
         }
     }
     if (!key) {
@@ -3983,16 +3983,16 @@ export async function handler_rebind_keys_add(keyfirst = false, state = game) {
     // C remembers the command, not the binding: bind_key() either
     // overwrites the binding in place or frees it.
     const previous = cmdbind_get(key, state);
-    const prevcmd = previous ? previous.cmd : null;
+    const prevcmd=previous?previous.cmd:null;
     const errors = [];
-    const bound = bind_key(key, cmdstr, true, state, errors);
+    const bound=bind_key(key,cmdstr,true,state,errors);
     await plineConfigErrors(state, errors);
     if (!bound) {
         await ttyPline('Key binding failed?!', state);
-    } else if (previous && prevcmd !== command) {
+    }else if(previous&&prevcmd!==command){
         await ttyPline(
             "Changed key '" + key2txt(key) + "' from \""
-            + prevcmd.ef_txt + "\" to \"" + cmdstr + '".',
+            +prevcmd.ef_txt+"\" to \""+cmdstr+'".',
             state,
         );
     } else if (!previous) {
@@ -4221,13 +4221,13 @@ export function all_options_autocomplete(sbuf, state = game) {
 // history and return ECMD_OK. Here bare #undo and #redo ask the host to
 // travel one move (js/undo.js requestHistory()), and return only when no
 // host keeps history.
-async function doundo(state = game) {
-    await requestHistory({ kind: 'undo', count: 1 }, state);
+async function doundo(state=game){
+    await requestHistory({kind:'undo',count:1},state);
     return ECMD_OK;
 }
 
-async function doredo(state = game) {
-    await requestHistory({ kind: 'redo', count: 1 }, state);
+async function doredo(state=game){
+    await requestHistory({kind:'redo',count:1},state);
     return ECMD_OK;
 }
 
@@ -4236,12 +4236,12 @@ async function doredo(state = game) {
 export function lock_mouse_buttons(savebtns, state = game) {
     const buttons = commandBindings(state).mouseButtons;
     if (savebtns) {
-        state.saved_mouse_buttons = [...buttons];
+        state.saved_mouse_buttons=[...buttons];
         buttons[0] = null;
         buttons[1] = null;
-    } else if (state.saved_mouse_buttons) {
-        buttons[0] = state.saved_mouse_buttons[0];
-        buttons[1] = state.saved_mouse_buttons[1];
+    }else if(state.saved_mouse_buttons){
+        buttons[0]=state.saved_mouse_buttons[0];
+        buttons[1]=state.saved_mouse_buttons[1];
     }
 }
 
@@ -4435,18 +4435,18 @@ export const MCMD = Object.freeze({
     REST: 27,
     LOOK_HERE: 28,
     LOOK_AT: 29,
-    PRAY: 30,
-    ENGRAVE: 31,
-    ATTRIBUTES: 32,
-    PREVIOUS_MESSAGES: 33,
-    ATTACK_NEXT2U: 34,
-    UNTRAP_HERE: 35,
-    OFFER: 36,
-    INVENTORY: 37,
-    CAST_SPELL: 38,
-    JUMP: 39,
-    THROW_OBJ: 40,
-    TRAVEL: 41,
+    PRAY:30,
+    ENGRAVE:31,
+    ATTRIBUTES:32,
+    PREVIOUS_MESSAGES:33,
+    ATTACK_NEXT2U:34,
+    UNTRAP_HERE:35,
+    OFFER:36,
+    INVENTORY:37,
+    CAST_SPELL:38,
+    JUMP:39,
+    THROW_OBJ:40,
+    TRAVEL:41,
 });
 
 function tileAt(x, y, state) {
@@ -4537,17 +4537,17 @@ export function there_cmd_menu_self(win, x, y, act, state = game) {
     add(MCMD.REST, 'Rest one turn');
     add(MCMD.SEARCH, 'Search around you');
     add(MCMD.LOOK_HERE, 'Look at what is here');
-    add(MCMD.PRAY, 'Pray here');
-    add(MCMD.ENGRAVE, 'Engrave here');
-    add(MCMD.ATTRIBUTES, 'View attributes');
-    add(MCMD.PREVIOUS_MESSAGES, 'Access memories');
+    add(MCMD.PRAY,'Pray here');
+    add(MCMD.ENGRAVE,'Engrave here');
+    add(MCMD.ATTRIBUTES,'View attributes');
+    add(MCMD.PREVIOUS_MESSAGES,'Access memories');
     if (num_spells(state) > 0) add(MCMD.CAST_SPELL, 'Cast a spell');
 
     const trap = t_at(x, y, state);
     if (trap?.tseen && trap.ttyp !== VIBRATING_SQUARE) {
         add(MCMD.UNTRAP_HERE, 'Attempt to disarm trap');
     }
-    if (Jumping(state.u)) add(MCMD.JUMP, 'Jump');
+    if(Jumping(state.u))add(MCMD.JUMP,'Jump');
     return K;
 }
 
@@ -4740,7 +4740,7 @@ export function act_on_act(act, dx, dy, state = game) {
         queueHandler('doeat', state);
         cmdq_add_key(CQ_CANNED, 'y'.charCodeAt(0), state);
         break;
-    case MCMD.DROP: queueHandler('doddrop', state); break;
+    case MCMD.DROP:queueHandler('doddrop',state);break;
     case MCMD.INVENTORY: queueHandler('ddoinv', state); break;
     case MCMD.REST: queueHandler('donull', state); break;
     case MCMD.LOOK_HERE: queueHandler('dolook', state); break;
@@ -4750,13 +4750,13 @@ export function act_on_act(act, dx, dy, state = game) {
         break;
     case MCMD.UNTRAP_HERE: queueHandler('dountrap', state); cmdq_add_dir(CQ_CANNED, 0, 0, 1, state); break;
     case MCMD.OFFER: queueHandler('dosacrifice', state); cmdq_add_userinput(CQ_CANNED, state); break;
-    case MCMD.PRAY: queueHandler('dopray', state); break;
-    case MCMD.ENGRAVE: queueHandler('doengrave', state); break;
-    case MCMD.ATTRIBUTES: queueHandler('doattributes', state); break;
+    case MCMD.PRAY:queueHandler('dopray',state);break;
+    case MCMD.ENGRAVE:queueHandler('doengrave',state);break;
+    case MCMD.ATTRIBUTES:queueHandler('doattributes',state);break;
     // C('p'), control-P.
-    case MCMD.PREVIOUS_MESSAGES: cmdq_add_key(CQ_CANNED, 0x10, state); break;
+    case MCMD.PREVIOUS_MESSAGES:cmdq_add_key(CQ_CANNED,0x10,state);break;
     case MCMD.CAST_SPELL: queueHandler('docast', state); break;
-    case MCMD.JUMP: queueHandler('dojump', state); break;
+    case MCMD.JUMP:queueHandler('dojump',state);break;
     default: break;
     }
 }
@@ -4922,9 +4922,9 @@ async function can_do_extcmd(entry, state) {
     if (state.tutorialCallbacks?.cmd_before
         && TUTORIAL_BLACKLIST_COMMANDS.has(entry.ef_txt))
         return false;
-    if (has_extension_listeners('cmd_before', state)) {
-        const answer = await extension_hook('cmd_before', entry.ef_txt, state);
-        if (answer === false || answer === 'handled') return answer;
+    if(has_extension_listeners('cmd_before',state)){
+        const answer=await extension_hook('cmd_before',entry.ef_txt,state);
+        if(answer===false||answer==='handled')return answer;
     }
     if (!state.wizard && (entry.flags & WIZMODECMD)) {
         await ttyPline(`Unavailable command '${entry.ef_txt}'.`, state);
@@ -4988,13 +4988,13 @@ function setCommandBinding(key, state) {
 // produce, and which rhack()'s no-row arm below refuses.
 async function rhackCanDoExtcmd(command, state) {
     const entry = EXTCMD_BY_NAME.get(command);
-    const allowed = entry ? await can_do_extcmd(entry, state) : true;
-    if (allowed === 'handled') {
+    const allowed=entry?await can_do_extcmd(entry,state):true;
+    if(allowed==='handled'){
         // An extension handled the command: one turn, as ECMD_TIME.
-        rhackResultTail(ECMD_TIME, state, entry.ef_funct);
+        rhackResultTail(ECMD_TIME,state,entry.ef_funct);
         return false;
     }
-    if (!allowed) {
+    if(!allowed){
         resetCommandVars(state);
         return false;
     }
@@ -5192,9 +5192,9 @@ const EXTCMD_FUNCTIONS = new Map(Object.entries({
     dopickup: (key, state) => runPickupCommand(key, state),
     dopay: (key, state) => failClosedCommand(key, state, () => dopay(state)),
     // C ref: shk.c ia_buy(), queued by iactions.c IA_BUY_OBJ.
-    ia_buy: (key, state) => failClosedCommand(key, state, () => ia_buy(state)),
-    doundo: (key, state) => doundo(state),
-    doredo: (key, state) => doredo(state),
+    ia_buy:(key,state)=>failClosedCommand(key,state,()=>ia_buy(state)),
+    doundo:(key,state)=>doundo(state),
+    doredo:(key,state)=>doredo(state),
     doloot: (key, state) => runLootCommand(key, state),
     doopen: (key, state) => runOpenCommand(key, state),
     dotogglepickup: async (key, state) => {
@@ -5352,14 +5352,14 @@ async function doextcmd(key, state, onSelectedEntry = null) {
         if (idx < 0) return ECMD_OK; /* quit */
 
         const entry = extcmdlist[idx];
-        const allowed = await can_do_extcmd(entry, state);
-        if (allowed === 'handled') {
+        const allowed=await can_do_extcmd(entry,state);
+        if(allowed==='handled'){
             // An extension handled the named command: it is recorded as
             // the one that ran (ge.ext_tlist) and takes one turn.
             if (onSelectedEntry) onSelectedEntry(entry);
             return ECMD_TIME;
         }
-        if (!allowed) return ECMD_OK;
+        if(!allowed)return ECMD_OK;
         if (state.iflags.menu_requested && !accept_menu_prefix(entry)) {
             const prefix = keyForCommand(commandBindings(state), 'reqmenu');
             await ttyPline(
@@ -5457,9 +5457,9 @@ export async function rhack(key, state = game) {
                 // boundary. The parse() at got_prefix_input below, after F, m,
                 // g or G, leaves it clear, so the key a prefix waits for is a
                 // prompt, as phase2/README.md defines.
-                state.awaitingCommandKey = true;
+                state.awaitingCommandKey=true;
                 key = await parseCommand(state);
-                state.awaitingCommandKey = false;
+                state.awaitingCommandKey=false;
                 state.context.pendingCommand =
                     captureParsedCommand(key, state);
                 newLogicalCommand = true;

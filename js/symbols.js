@@ -435,7 +435,7 @@ export function symsetMenuItems(rogueFlag, state = game) {
             value,
             // C formats `%-Nname description`; retain the separator and
             // trailing padding for rows whose Description is missing.
-            text: `${state.iflags?.menu_tab_sep ? `${definition.name}\t`
+            text:`${state.iflags?.menu_tab_sep ? `${definition.name}\t`
                 : `${definition.name.padEnd(biggest + 2)} `}${definition.description ?? ''}`,
             selected: Boolean(currentName)
                 && lcase(definition.name) === lcase(currentName),
@@ -532,14 +532,14 @@ export async function do_symset(
 // set a game chose in play (FIELDS 14 primarySymbolSet, rogueSymbolSet),
 // selected by name as do_symset()'s menu choice is, through its tail above;
 // a null name is that menu's "Default Symbols" row.
-export function load_symset(name, set, state = game) {
+export function load_symset(name,set,state=game){
     graphicsState(state);
     state.gs.symset_which_set = set;
-    if (name === null) resetSymbolSlot(set, state);
-    else if (readSymbolSetFile(name, set, state)) switch_symbols(state, true);
+    if(name===null)resetSymbolSlot(set,state);
+    else if(readSymbolSetFile(name,set,state))switch_symbols(state,true);
     if (glyphid_cache_status(state)) free_glyphid_cache(state);
-    if (Is_rogue_level(state.u?.uz, state) ? set === ROGUESET : set === PRIMARYSET) assign_graphics(set, state);
-    apply_customizations(set, state, { symbols: true, colors: true });
+    if(Is_rogue_level(state.u?.uz,state)?set===ROGUESET:set===PRIMARYSET)assign_graphics(set,state);
+    apply_customizations(set,state,{symbols:true,colors:true});
 }
 
 // C ref: symbols.c:init_symbols(), init_primary_symbols(),

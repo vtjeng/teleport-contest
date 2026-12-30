@@ -446,7 +446,7 @@ import {
 } from './worn.js';
 import { bhit, boomhit, hit, miss } from './zap.js';
 import { hmon, passive_obj } from './uhitm.js';
-import { check_caitiff } from './uhitm.js';
+import{check_caitiff}from'./uhitm.js';
 import { m_at, place_monster, remove_monster } from './monst.js';
 import { minliquid, seemimic_async, setmangry, wake_nearto, wakeup } from './mon.js';
 import { mpickobj, mpickobjRuntime, remove_worn_item } from './steal.js';
@@ -487,7 +487,7 @@ import {
     Stone_resistance, Stunned, Wwalking, Punished,
 } from './youprop.js';
 import { impossible } from './pline.js';
-import { extension_water_support_at, monster_attack_allowed } from './extension_api.js';
+import{extension_water_support_at,monster_attack_allowed}from'./extension_api.js';
 
 
 // C ref: dothrow.c walk_path() (656-735). The callback sees every map cell
@@ -1002,9 +1002,9 @@ export async function hurtle_step(arg, x, y) {
 
     if (is_pool(x, y, state) && !state.u.uinwater) {
         if (state.level.at(x, y).typ === WATER
-            || !(Levitation(state.u) || Flying(state.u) || Wwalking(state)
+            ||!(Levitation(state.u)||Flying(state.u)||Wwalking(state)
                 // phase2/extensions/API.md, `level.floatState`.
-                || extension_water_support_at(x, y, state))) {
+                ||extension_water_support_at(x,y,state))){
             state.multi = 0;
             await drown(state);
             return false;
@@ -2703,8 +2703,8 @@ export async function throwit(obj, wep_mask, twoweap, oldslot, state = game) {
         if (Is_airlevel(u.uz, state) || Levitation(state.u))
             await hurtle(-u.dx, -u.dy, urange, true, state);
         if (!obj) {
-            if (tetheredWeapon)
-                await ttyPline(`The tether comes off your ${body_part(ARM, state.youmonst)}.`, state);
+            if(tetheredWeapon)
+                await ttyPline(`The tether comes off your ${body_part(ARM, state.youmonst)}.`,state);
             if (tetheredWeapon) await tmp_at(DISP_END, 0, state);
             throwit_return(false, state);
             return;
@@ -2719,8 +2719,8 @@ export async function throwit(obj, wep_mask, twoweap, oldslot, state = game) {
         }
     }
     if (!thrownObject(state)) {
-        if (tetheredWeapon)
-            await ttyPline(`The tether comes off your ${body_part(ARM, state.youmonst)}.`, state);
+        if(tetheredWeapon)
+            await ttyPline(`The tether comes off your ${body_part(ARM, state.youmonst)}.`,state);
         if (tetheredWeapon) await tmp_at(DISP_END, 0, state);
         throwit_return(false, state);
         return;
@@ -2750,8 +2750,8 @@ export async function throwit(obj, wep_mask, twoweap, oldslot, state = game) {
                     await newsym_async(state.gb.bhitpos.x, state.gb.bhitpos.y);
             } else {
                 const damageRoll = rn2(2);
-                let tether_released_msg = false;
-                if (tetheredWeapon) {
+                let tether_released_msg=false;
+                if(tetheredWeapon){
                     // tethered, so it usually returns to the pack anyway
                     obj = await addinv_before(obj, oldslot, { state });
                     await encumber_msg(state);
@@ -2759,9 +2759,9 @@ export async function throwit(obj, wep_mask, twoweap, oldslot, state = game) {
                     if (cansee(state.gb.bhitpos.x, state.gb.bhitpos.y, state))
                         await newsym_async(state.gb.bhitpos.x, state.gb.bhitpos.y);
                 }
-                if (!damageRoll && tetheredWeapon) {
-                    await ttyPline(`Your tethered ${simpleonames(obj, state)} snaps back but the tether slips from your ${body_part(ARM, state.youmonst)}.`, state);
-                    tether_released_msg = true;
+                if(!damageRoll&&tetheredWeapon){
+                    await ttyPline(`Your tethered ${simpleonames(obj, state)} snaps back but the tether slips from your ${body_part(ARM, state.youmonst)}.`,state);
+                    tether_released_msg=true;
                 }else
                 if (!damageRoll) {
                     await ttyPline(
@@ -2797,22 +2797,22 @@ export async function throwit(obj, wep_mask, twoweap, oldslot, state = game) {
                     );
                     if (state.program_state?.gameover) return;
                 }
-                if (!tetheredWeapon) {
+                if(!tetheredWeapon){
                     if (u.uswallow) {
                         await swallowThrownObject(obj, state);
                         return;
                     }
                     if (!await ship_object(obj, u.ux, u.uy, false, { state }))
                         await dropy(obj, { state });
-                } else if (!tether_released_msg) {
-                    await ttyPline(`The ${s_suffix(simpleonames(obj, state))} tether comes off your ${body_part(ARM, state.youmonst)}.`, state);
+                }else if(!tether_released_msg){
+                    await ttyPline(`The ${s_suffix(simpleonames(obj, state))} tether comes off your ${body_part(ARM, state.youmonst)}.`,state);
                 }
             }
             throwit_return(true, state);
             return;
         }
-        if (tetheredWeapon)
-            await ttyPline(`The tether comes off your ${body_part(ARM, state.youmonst)}.`, state);
+        if(tetheredWeapon)
+            await ttyPline(`The tether comes off your ${body_part(ARM, state.youmonst)}.`,state);
         if (tetheredWeapon) await tmp_at(DISP_END, 0, state);
         else
             await ttyPline(`${Tobjnam(obj, 'fail', state)} to return!`, state);
@@ -3053,7 +3053,7 @@ export async function thitmonst(mon, obj, state = game, rawEnv = {}) {
 
     const dieroll = random.rnd(20);
 
-    await check_caitiff(mon, state, env);
+    await check_caitiff(mon,state,env);
 
     if (obj.oclass === WEAPON_CLASS || is_weptool(obj, state)
         || obj.oclass === GEM_CLASS) {
@@ -3099,8 +3099,8 @@ export async function thitmonst(mon, obj, state = game, rawEnv = {}) {
             }
             // phase2/extensions/API.md, `attack_monster` "projectile" for
             // an applied polearm: a refused hit does no damage.
-            const alive = (hmode === HMON_APPLIED
-                && !await monster_attack_allowed(mon, 'projectile', false, state))
+            const alive=(hmode===HMON_APPLIED
+                &&!await monster_attack_allowed(mon,'projectile',false,state))
                 ||await hmon(
                     mon, obj, hmode, dieroll, state, operationEnv,
                 );
@@ -3159,7 +3159,7 @@ export async function thitmonst(mon, obj, state = game, rawEnv = {}) {
     } else if (obj.oclass === POTION_CLASS
                && (guaranteedHit || dex > random.rnd(25))) {
         // API.md, `attack_monster` "projectile": a refused potion misses.
-        if (!await monster_attack_allowed(mon, 'projectile', false, state)) return 0;
+        if(!await monster_attack_allowed(mon,'projectile',false,state))return 0;
         // dothrow.c:2264 discards the result, but potionhit owns both target
         // effects and the potion's object lifetime.
         await potionhit(mon, obj, POTHIT_HERO_THROW, operationEnv);

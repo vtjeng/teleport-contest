@@ -11,18 +11,18 @@
 // caller (jsmain.js).
 
 import {
-    build_extension_types, load_enabled_extensions, restore_extension_reflections,
+    build_extension_types,load_enabled_extensions,restore_extension_reflections,
     restore_extension_state,
-} from './extensions.js';
+}from'./extensions.js';
 import { cliparound, tty_clear_base_window, tty_putstr_base } from './wintty.js';
 import { rest_regions, rest_saved_level_regions } from './region.js';
 import { installLevel, newsym } from './display.js';
 import { reset_glyphmap } from './display_glyphmap.js';
-import { zero_levelstatus } from './program_state.js';
+import{zero_levelstatus}from'./program_state.js';
 import { cansee, does_block, unblock_point } from './vision.js';
 import { mon_catchup_elapsed_time } from './dog.js';
 import { restore_timers } from './timeout.js';
-import { restore_killers } from './end.js';
+import{restore_killers}from'./end.js';
 import {
     COLNO,
     COULD_SEE,
@@ -92,7 +92,7 @@ import { restore_oracles } from './rumors.js';
 import { assign_graphics } from './symbols.js';
 import { role_init } from './role_init.js';
 import { set_residency, restshk } from './shk.js';
-import { costly_adjacent, costly_spot, find_objowner } from './shk.js';
+import{costly_adjacent,costly_spot,find_objowner}from'./shk.js';
 import { rest_rooms } from './mkroom.js';
 import { stairway_add, stairway_at, stairway_free_all } from './stairs.js';
 import {
@@ -250,13 +250,13 @@ export function rest_stairs(saved, state, relativeTo = null) {
         const newst = stairway_at(stway.sx, stway.sy, state);
         if (newst) newst.u_traversed = stway.u_traversed;
     });
-    let sprev = null;
-    for (let scur = state.stairs, snxt; scur; scur = snxt) {
-        snxt = scur.next;
-        scur.next = sprev;
-        sprev = scur;
+    let sprev=null;
+    for(let scur=state.stairs,snxt;scur;scur=snxt){
+        snxt=scur.next;
+        scur.next=sprev;
+        sprev=scur;
     }
-    state.stairs = sprev;
+    state.stairs=sprev;
 }
 
 // C ref: restore.c getlev() 1190-1227. getlev() reads each trap that
@@ -528,14 +528,14 @@ export async function dorestore(state = game) {
     // object table replaces this one), so the saved monsters' mnum, objects'
     // otyp and artifacts' oartifact find them. The saved api.state maps then
     // replace what install(api) wrote.
-    const savedModules = snapshot.extensions;
-    if (savedModules?.enabled?.length) {
-        await load_enabled_extensions(state, savedModules.enabled);
+    const savedModules=snapshot.extensions;
+    if(savedModules?.enabled?.length){
+        await load_enabled_extensions(state,savedModules.enabled);
         // The types' mvitals rows and artifact slots are written now; the
         // saved mvitals, artiexist and artidisco read below replace them.
-        state.mvitals ??= [];
+        state.mvitals??=[];
         await build_extension_types(state);
-        restore_extension_state(state, savedModules.moduleState);
+        restore_extension_state(state,savedModules.moduleState);
     }
     restore_artifacts(snapshot, state);
     restore_oracles(snapshot, state);
@@ -655,9 +655,9 @@ export async function dorestore(state = game) {
     state.youmonst ??= {};
     state.youmonst.cham = state.u.mcham;
     // restgamestate():614-616, the disguise savegamestate() kept in uspare1.
-    state.youmonst.m_ap_type = state.u.uspare1 & 0xff;
-    state.youmonst.mappearance = state.u.uspare1 >> 8;
-    state.u.uspare1 = 0;
+    state.youmonst.m_ap_type=state.u.uspare1&0xff;
+    state.youmonst.mappearance=state.u.uspare1>>8;
+    state.u.uspare1=0;
     state.program_state ??= {};
     const wasRestoring = state.program_state.restoring;
     state.program_state.restoring = 1;
@@ -703,8 +703,8 @@ export async function dorestore(state = game) {
 
     // restore.c:1113-1114: the hero's level's getlev() starts with
     // level_status_init() (decl.c), then loading.
-    state.level_status = zero_levelstatus();
-    state.level_status.loading = 1;
+    state.level_status=zero_levelstatus();
+    state.level_status.loading=1;
 
     // C ref: restore.c getlev():1137 fmon = restmonchn(nhfp). The snapshot
     // keeps the chain in C's order, including a steed that is on the chain
@@ -721,10 +721,10 @@ export async function dorestore(state = game) {
     // find_lev_obj(), whose ball and chain fixup runs in
     // rebuildEquipmentPointers(), which first clears every slot that newgame
     // left.
-    for (let mtmp = state.level.monlist; mtmp; mtmp = mtmp.nmon)
+    for(let mtmp=state.level.monlist;mtmp;mtmp=mtmp.nmon)
         if (mtmp.isshk) set_residency(mtmp, false, state);
     // restore.c:1251.
-    state.level_status.shkready = 1;
+    state.level_status.shkready=1;
     find_lev_obj(state.level.objlist, state, false);
     rearm_terrain_effects(state);
 
@@ -755,7 +755,7 @@ export async function dorestore(state = game) {
     // C ref: restore.c getlev():1227 load_exclusions(), after rest_bubbles().
     load_exclusions(snapshot.exclusion_zones, state);
     // restore.c:1385, the end of the hero's level's getlev().
-    state.level_status.loading = 0, state.level_status.ready = 1;
+    state.level_status.loading=0,state.level_status.ready=1;
 
     // C ref: restore.c:684 defers monster repaint until allmain.c:92-94.
     state.gd ??= {};
@@ -828,17 +828,17 @@ export function loadfruitchn(saved) {
 // A change to it must reach every copy.
 // C ref: restore.c getlev(): a monster that left a level with terrain
 // effects pending gets them when the level is read back.
-function rearm_terrain_effects(state) {
-    for (let mtmp = state.level.monlist; mtmp; mtmp = mtmp.nmon)
-        state.gp.pending_terrain_effects |= mtmp.mstate & TERRAIN_FALLOUT_MASK;
+function rearm_terrain_effects(state){
+    for(let mtmp=state.level.monlist;mtmp;mtmp=mtmp.nmon)
+        state.gp.pending_terrain_effects|=mtmp.mstate&TERRAIN_FALLOUT_MASK;
 }
 
 function find_lev_obj(objlist, state, heroLevel) {
     for (let otmp = objlist; otmp; otmp = otmp.nobj) {
-        const { ox: x, oy: y } = otmp;
-        if (otmp.no_charge && !costly_spot(x, y, state)
-            && !costly_adjacent(find_objowner(otmp, x, y, state), x, y, state))
-            otmp.no_charge = 0;
+        const{ox:x,oy:y}=otmp;
+        if(otmp.no_charge&&!costly_spot(x,y,state)
+            &&!costly_adjacent(find_objowner(otmp,x,y,state),x,y,state))
+            otmp.no_charge=0;
         if (heroLevel && (otmp.owornmask & (W_BALL | W_CHAIN)))
             setworn(otmp, otmp.owornmask, { state });
     }
@@ -876,25 +876,25 @@ function rest_other_levels(levels, state) {
         // Each of these getlev() calls also resets level_status and sets
         // its shkready before find_lev_obj(); the hero's level's getlev()
         // resets it again afterwards, so nothing here keeps it.
-        const view = Object.create(state);
-        view.level = level;
+        const view=Object.create(state);
+        view.level=level;
         rest_rooms(view);
-        for (let mtmp = level.monlist; mtmp; mtmp = mtmp.nmon)
-            if (mtmp.isshk) set_residency(mtmp, false, view);
-        find_lev_obj(level.objlist, view, false);
+        for(let mtmp=level.monlist;mtmp;mtmp=mtmp.nmon)
+            if(mtmp.isshk)set_residency(mtmp,false,view);
+        find_lev_obj(level.objlist,view,false);
         level.buriedobjlist = restobjchn(level.buriedobjlist, state);
         saved.billobjs = restobjchn(saved.billobjs ?? null, state);
         savemonchn(level.monlist, state);
         saveobjchn(level.objlist, state);
         saveobjchn(level.buriedobjlist, state);
         saveobjchn(saved.billobjs, state);
-        rest_saved_level_regions(level, saved.regionMoves ?? saved.omoves, state.moves);
+        rest_saved_level_regions(level,saved.regionMoves??saved.omoves,state.moves);
         // getlev()'s rest_engravings() marks each engraving finished at the
         // current turn (engrave.c:1636-1639), and restlevelfile() writes the
         // level so.
-        rest_push_each(saved.head_engr, (ep) => { ep.engr_time = state.moves; }, 'nxt_engr');
+        rest_push_each(saved.head_engr,(ep)=>{ep.engr_time=state.moves;},'nxt_engr');
         level_info(ledger, state).flags |= VISITED | LFILE_EXISTS;
-        state._savedLevels[ledger] = { ...saved, regionMoves: state.moves };
+        state._savedLevels[ledger]={...saved,regionMoves:state.moves};
     }
 }
 
@@ -902,9 +902,9 @@ function rest_other_levels(levels, state) {
 // save.js save_adjust_levelflags().
 // `levelMoves` is svm.moves - elapsed, the level file's timestamp, for a
 // level read; bones pass svm.moves (bones_time_adjust()).
-function rest_adjust_levelflags(state, levelMoves) {
+function rest_adjust_levelflags(state,levelMoves){
     const flags = state.level?.flags;
-    if (flags) flags.stasis_until = (flags.stasis_until ?? 0) + levelMoves;
+    if(flags)flags.stasis_until=(flags.stasis_until??0)+levelMoves;
 }
 
 // C ref: restore.c getlev(). The inverse of save.js
@@ -913,8 +913,8 @@ function rest_adjust_levelflags(state, levelMoves) {
 // rest_adjust_levelflags() (1117) and restmon()'s
 // relative_time_to_moves() calls on each pet's droptime and hungrytime
 // (355-356). Every level read in the port converts through this function.
-export function rest_level_relative_times(state, levelMoves = state.moves) {
-    rest_adjust_levelflags(state, levelMoves);
+export function rest_level_relative_times(state,levelMoves=state.moves){
+    rest_adjust_levelflags(state,levelMoves);
     shift_level_edog_times(state.level, state.moves);
 }
 
@@ -1133,9 +1133,9 @@ function rebuildEquipmentPointers(state, bcObjs) {
     // Each setworn() call outside uskin also sets iflags.tux_penalty, which
     // is not saved, from uarm as it stands after the call (worn.c:138);
     // `worn` records whether any call did.
-    let worn = false;
+    let worn=false;
     for (const obj of bcObjs) {
-        if (obj.owornmask && !setWornPointers(obj, state)) worn = true;
+        if(obj.owornmask&&!setWornPointers(obj,state))worn=true;
     }
 
     // C ref: restore.c restgamestate():685-687, setworn() for each worn
@@ -1148,7 +1148,7 @@ function rebuildEquipmentPointers(state, bcObjs) {
     for (let obj = state.invent; obj; obj = obj.nobj) {
         if (!obj.owornmask) continue;
         if (setWornPointers(obj, state)) continue;
-        worn = true;
+        worn=true;
         for (const { mask } of WORN_SLOTS) {
             if ((obj.owornmask & mask) && !(mask & (W_SWAPWEP | W_QUIVER)))
                 add_worn_property(obj, mask, obj.owornmask, state);
@@ -1159,13 +1159,13 @@ function rebuildEquipmentPointers(state, bcObjs) {
     // the hero's level: a ball or chain on the floor gets its uball or
     // uchain pointer back through setworn().
     for (let obj = state.level?.objlist; obj; obj = obj.nobj) {
-        if ((obj.owornmask & (W_BALL | W_CHAIN)) && !setWornPointers(obj, state))
-            worn = true;
+        if((obj.owornmask&(W_BALL|W_CHAIN))&&!setWornPointers(obj,state))
+            worn=true;
     }
-    if (worn) {
+    if(worn){
         state.iflags ??= {};
-        state.iflags.tux_penalty = Boolean(state.uarm
-            && state.urole?.filecode === 'Mon' && state.urole.spelarmr);
+        state.iflags.tux_penalty=Boolean(state.uarm
+            &&state.urole?.filecode==='Mon'&&state.urole.spelarmr);
     }
 }
 
@@ -1200,8 +1200,8 @@ export async function getlev(ledger, state = game) {
         throw new Error(`getlev: no saved level for ledger ${ledger}`);
     }
     // restore.c:1113-1114 level_status_init() (decl.c), then loading.
-    state.level_status = zero_levelstatus();
-    state.level_status.loading = 1;
+    state.level_status=zero_levelstatus();
+    state.level_status.loading=1;
 
     // Restore the level, stairs, engravings, updest, dndest.
     installLevel(snapshot.level, state);
@@ -1230,7 +1230,7 @@ export async function getlev(ledger, state = game) {
     // restmonchn()'s and restobjchn()'s restmon() calls (355-356): savelev()
     // left these times relative to its turn; this read makes them absolute
     // again.
-    rest_level_relative_times(state, state.moves - elapsed);
+    rest_level_relative_times(state,state.moves-elapsed);
 
     // ── Restore timers and lights ──
     //
@@ -1275,10 +1275,10 @@ export async function getlev(ledger, state = game) {
     state.gb.billobjs = restobjchn(snapshot.billobjs ?? null, state);
     // f08b2abe getlev(): set_residency() for each shopkeeper, then
     // find_lev_obj(), so shop_keeper() answers its shop tests.
-    for (let mtmp = state.level.monlist; mtmp; mtmp = mtmp.nmon)
+    for(let mtmp=state.level.monlist;mtmp;mtmp=mtmp.nmon)
         if (mtmp.isshk) set_residency(mtmp, false, state);
     // restore.c:1251.
-    state.level_status.shkready = 1;
+    state.level_status.shkready=1;
     find_lev_obj(state.level.objlist, state, true);
     rearm_terrain_effects(state);
 
@@ -1297,7 +1297,7 @@ export async function getlev(ledger, state = game) {
         // restmon() based a pet's hunger on now, so f08b2abe takes the time
         // away back off it.
         if (elapsed > 0) {
-            if (mtmp.mextra?.edog) mtmp.mextra.edog.hungrytime -= elapsed;
+            if(mtmp.mextra?.edog)mtmp.mextra.edog.hungrytime-=elapsed;
             await printQueued(mon_catchup_elapsed_time(mtmp, elapsed, { state }));
         }
 
@@ -1316,7 +1316,7 @@ export async function getlev(ledger, state = game) {
     // C ref: restore.c getlev():1225 rest_regions(), after restdamage() and
     // before rest_bubbles(). savelev() wrote the region timestamp from the
     // same svm.moves it saved as omoves.
-    await printQueued(rest_regions(snapshot.regionMoves ?? snapshot.omoves ?? state.moves, state,
+    await printQueued(rest_regions(snapshot.regionMoves??snapshot.omoves??state.moves,state,
         restoredRegionVisuals(state)));
 
     if (snapshot.waterlevel) restore_waterlevel(snapshot.waterlevel, state);
@@ -1340,7 +1340,7 @@ export async function getlev(ledger, state = game) {
     // will re-capture it.
     delete state._savedLevels[ledger];
     // restore.c:1385.
-    state.level_status.loading = 0, state.level_status.ready = 1;
+    state.level_status.loading=0,state.level_status.ready=1;
 }
 
 // ── hide_monst ──

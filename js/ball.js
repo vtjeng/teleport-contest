@@ -7,7 +7,7 @@
 // hero is punished. The pointers in drag_ball() are represented by `{ value }`
 // cells.
 
-import { in_out_region } from './region.js';
+import{in_out_region}from'./region.js';
 import { rm_doormask } from './game.js';
 import {
     A_STR,
@@ -882,11 +882,11 @@ export async function drop_ball(x, y, state = game) {
     if (!Levitation(state.u) && !m_at(x, y, state) && !u.utrap
         && (is_pool(x, y, state)
             || ((trap = t_at(x, y, state))
-                && (is_pit(trap.ttyp) || is_hole(trap.ttyp))))
-        && await in_out_region(x, y, { state })) {
+                &&(is_pit(trap.ttyp)||is_hole(trap.ttyp))))
+        &&await in_out_region(x,y,{state})){
         u.ux = x;
         u.uy = y;
-    } else if (await in_out_region(x - u.dx, y - u.dy, { state })) {
+    }else if(await in_out_region(x-u.dx,y-u.dy,{state})){
         u.ux = x - u.dx;
         u.uy = y - u.dy;
     }

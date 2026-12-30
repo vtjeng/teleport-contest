@@ -273,7 +273,7 @@ import {
 
 import { snuff_candle } from './apply_splash_lit.js';
 import { canseemon, canspotmon, newsym, obj_to_glyph, tmp_at } from './display.js';
-import { monster_attack_allowed } from './extension_api.js';
+import{monster_attack_allowed}from'./extension_api.js';
 import {
     Acid_resistance, Blind, Confusion, Deaf, Fumbling, HBlinded,
     Hallucination, Maybe_Half_Phys, Sleep_resistance, Stone_resistance,
@@ -478,7 +478,7 @@ async function u_catch_thrown_obj(obj, env) {
         && !Confusion(state.u)
         && !Stunned(state.u)
         && !Fumbling(state.u)
-        && !Unaware(state)
+        &&!Unaware(state)
         && obj.oclass !== VENOM_CLASS
         && !nohands(state.youmonst.data)
         && freehand(state)
@@ -625,9 +625,9 @@ export async function ohitmon(mtmp, otmp, range, verbose, rawEnv = {}) {
         observe_object(otmp, state);
     // phase2/extensions/API.md, `attack_monster` "projectile": a refused
     // missile drops there, or flies on with range left.
-    if (!await monster_attack_allowed(mtmp, 'projectile', false, state)) {
-        if (!range) await drop_throw(otmp, 0, mtmp.mx, mtmp.my, env);
-        return range ? 0 : 1;
+    if(!await monster_attack_allowed(mtmp,'projectile',false,state)){
+        if(!range)await drop_throw(otmp,0,mtmp.mx,mtmp.my,env);
+        return range?0:1;
     }
 
     tmp = 5 + find_mac(mtmp, state) + omon_adj(mtmp, otmp, false, env);

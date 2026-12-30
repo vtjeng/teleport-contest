@@ -88,7 +88,7 @@ import { Blind, Hallucination } from './youprop.js';
 function containerIsWaterproof(obj, objects) {
     return obj.otyp === objects.OILSKIN_SACK
         || obj.otyp === objects.ICE_BOX
-        || isBox(obj);
+        ||isBox(obj);
 }
 
 // trap.c water_damage()'s update_inventory() calls, through a lazy import of

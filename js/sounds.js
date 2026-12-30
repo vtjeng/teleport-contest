@@ -98,7 +98,7 @@ import {
     Upolyd,
 } from './const.js';
 import { isok } from './cmd_isok.js';
-import { monster_hook } from './extension_api.js';
+import{monster_hook}from'./extension_api.js';
 import { getdir } from './cmd.js';
 import { doconsult } from './rumors.js';
 import {
@@ -1580,7 +1580,7 @@ async function dochat(state) {
 
     // phase2/extensions/API.md, `chat`: a listener's true is the
     // monster's speech, and takes a turn.
-    if (await monster_hook('chat', mtmp, {}, state) === true) return ECMD_TIME;
+    if(await monster_hook('chat',mtmp,{},state)===true)return ECMD_TIME;
     return domonnoise(mtmp, state);
 }
 

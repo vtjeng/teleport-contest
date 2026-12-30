@@ -296,7 +296,7 @@ import { migrate_to_level } from './dog.js';
 import { count_wsegs } from './worm.js';
 import { AD_DGST, AT_ENGL, MZ_HUGE } from './monsters.js';
 import { canseemon } from './display.js';
-import { door_line } from './extension_api.js';
+import{door_line}from'./extension_api.js';
 import { expels } from './mhitu.js';
 import { body_part, mbodypart } from './polyself.js';
 import {
@@ -761,7 +761,7 @@ export async function dig(state = game, rawEnv = {}) {
 
     if (digging.effort > 100) {
         let digtext;
-        let doorAction = null;
+        let doorAction=null;
         let damageText = null;
         const shopedge = in_rooms(x, y, SHOPBASE, state).length > 0;
         const digtype = dig_typ(weapon, x, y, state);
@@ -833,11 +833,11 @@ export async function dig(state = game, rawEnv = {}) {
         } else if (location.typ === SDOOR) {
             cvt_sdoor_to_door(location, state);
             digtext = 'You break through a secret door!';
-            doorAction = 'revealed';
+            doorAction='revealed';
             breakDugDoor(location);
         } else if (closed_door(x, y, state)) {
             digtext = `You break through the door with your ${simpleonames(weapon, state)}.`;
-            doorAction = 'broken';
+            doorAction='broken';
             if (shopedge) {
                 add_damage(x, y, SHOP_DOOR_COST, state);
                 damageText = 'break';
@@ -852,8 +852,8 @@ export async function dig(state = game, rawEnv = {}) {
         // API.md, door_message: dig.c:524 prints a door's line through the
         // hook.
         if (digtext && !digging.quiet)
-            await message(doorAction ? await door_line(x, y, doorAction, 'dig', digtext, state)
-                : digtext, state, rawEnv);
+            await message(doorAction?await door_line(x,y,doorAction,'dig',digtext,state)
+                :digtext,state,rawEnv);
         if (damageText) await pay_for_damage(damageText, false, state, rawEnv);
 
         if (Is_earthlevel(u.uz, state) && !random.rn2(3)) {
@@ -887,8 +887,8 @@ export async function dig(state = game, rawEnv = {}) {
         }
         if (IS_DOOR(location.typ, state) && (location.flags & D_TRAPPED)) {
             location.flags = D_NODOOR;
-            await b_trapped('door', NO_PART, state, { ...rawEnv, random, message,
-                door: { x, y, command: 'dig' } });
+            await b_trapped('door',NO_PART,state,{...rawEnv,random,message,
+                door:{x,y,command:'dig'}});
             recalc_block_point(x, y, state);
             await newsym_async(x, y);
         }
@@ -2046,7 +2046,7 @@ export async function zap_dig(
                 room.typ = DOOR; /* doormask set below */
             } else if (cansee(zx, zy, state)) {
                 // API.md, door_message: zap_dig() razing a door (dig.c:1677).
-                await ttyPline(await door_line(zx, zy, 'razed', 'dig', 'The door is razed!', state),
+                await ttyPline(await door_line(zx,zy,'razed','dig','The door is razed!',state),
                     state);
             }
             await watch_dig(null, zx, zy, true, { state });

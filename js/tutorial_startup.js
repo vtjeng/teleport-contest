@@ -2,7 +2,7 @@
 // C refs: options.c ask_do_tutorial() and allmain.c maybe_do_tutorial().
 
 import { get_configfile } from './cfgfiles.js';
-import { rcfile_only_this_option } from './cfgfiles.js';
+import{rcfile_only_this_option}from'./cfgfiles.js';
 import { PICK_ONE, UTOTYPE_NONE } from './const.js';
 import { assign_level, find_level } from './dungeon.js';
 import { nh_basename } from './files.js';
@@ -94,7 +94,7 @@ export async function maybe_do_tutorial(state = game) {
         await vision_recalc_async(0, { state });
         await docrt();
         state.iflags.nofollowers = false;
-    } else {
+    }else{
         // no tutorial, so okay to process mention_decor now
         await rcfile_only_this_option(state);
     }

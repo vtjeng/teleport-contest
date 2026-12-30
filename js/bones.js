@@ -68,7 +68,7 @@ import {
 } from './dungeon.js';
 import { DTHSZ, formatkiller } from './topten.js';
 import { game } from './gstate.js';
-import { zero_levelstatus } from './program_state.js';
+import{zero_levelstatus}from'./program_state.js';
 import { yyyymmddhhmmss } from './calendar.js';
 import {
     obj_extract_self,
@@ -118,7 +118,7 @@ import { end_burn, restore_timers, timer_is_local } from './timeout.js';
 import { place_wsegs } from './worm.js';
 import { deltrap } from './trap.js';
 import { rest_engravings, sanitize_engravings } from './engrave.js';
-import { rest_rooms } from './mkroom.js';
+import{rest_rooms}from'./mkroom.js';
 import { bytesText, textBytes } from './hacklib.js';
 import {
     ghostfruit, reset_oattached_mids, rest_level_relative_times, rest_stairs,
@@ -206,14 +206,14 @@ export function no_bones_level(level, state) {
 // depth of containers. can_make_bones() asks before its depth roll, so no
 // rn2 is drawn then. (The hero's own pack, and corpsenm, which obj.h shares
 // with leashmon and novelidx, are not read: API.md names the level only.)
-function holds_module_type(state) {
-    const chain = (obj) => {
-        for (; obj; obj = obj.nobj) if (state.objects[obj.otyp]?.mod_id || chain(obj.cobj)) return true;
+function holds_module_type(state){
+    const chain=(obj)=>{
+        for(;obj;obj=obj.nobj)if(state.objects[obj.otyp]?.mod_id||chain(obj.cobj))return true;
         return false;
     };
-    for (let mon = state.level.monlist; mon; mon = mon.nmon)
-        if (mon.data.mod_id || chain(mon.minvent)) return true;
-    return chain(state.level.objlist) || chain(state.level.buriedobjlist);
+    for(let mon=state.level.monlist;mon;mon=mon.nmon)
+        if(mon.data.mod_id||chain(mon.minvent))return true;
+    return chain(state.level.objlist)||chain(state.level.buriedobjlist);
 }
 
 export function can_make_bones(state = game, rawEnv = {}) {
@@ -231,7 +231,7 @@ export function can_make_bones(state = game, rawEnv = {}) {
         }
     }
 
-    if (holds_module_type(state)) return false;
+    if(holds_module_type(state))return false;
 
     const levelDepth = depth(level, state);
     if (levelDepth <= 0
@@ -331,15 +331,15 @@ function cloneBonesRooms(rooms) {
 // 65-100) does the artifact bookkeeping for the new game and marks partly
 // eaten food in a tended shop as not for sale.
 function resetobjs(ochain, restore, state) {
-    for (let otmp = ochain, nobj; otmp; otmp = nobj) {
-        nobj = otmp.nobj;
+    for(let otmp=ochain,nobj;otmp;otmp=nobj){
+        nobj=otmp.nobj;
         if (otmp.cobj) resetobjs(otmp.cobj, restore, state);
-        if (otmp.in_use) {
+        if(otmp.in_use){
             // a bag of holding that was blowing up when the hero died takes
             // what it still holds with it
-            if (otmp.cobj) delete_contents(otmp, { state });
-            obj_extract_self(otmp, { state });
-            dealloc_obj(otmp, { state });
+            if(otmp.cobj)delete_contents(otmp,{state});
+            obj_extract_self(otmp,{state});
+            dealloc_obj(otmp,{state});
             continue;
         }
 
@@ -1130,14 +1130,14 @@ async function find_lev_obj(state) {
     }
     const env = { state };
     // getlev() runs with program_state.in_getlev set
-    state.program_state.in_getlev = 1;
+    state.program_state.in_getlev=1;
     try {
         while ((otmp = fobjtmp) != null) {
             fobjtmp = otmp.nobj;
             await place_object(otmp, otmp.ox, otmp.oy, env);
         }
-    } finally {
-        state.program_state.in_getlev = 0;
+    }finally{
+        state.program_state.in_getlev=0;
     }
 }
 
@@ -1176,7 +1176,7 @@ export async function ghostly_getlev_monsters(state) {
     const { hide_monst } = await import('./restore.js');
     for (let mtmp = state.level?.monlist; mtmp; mtmp = mtmp.nmon) {
         // getlev()'s placement loop: a bones monster banks no movement.
-        mtmp.movement = 0;
+        mtmp.movement=0;
         if (!mtmp.isshk) {
             mtmp.mpeaceful = (is_unicorn(mtmp.data)
                 && Math.sign(state.u.ualign.type)
@@ -1212,8 +1212,8 @@ export async function getbones(state = game) {
 
     // Restore the level from the bones snapshot. restore.c:1113-1114:
     // getlev() starts with level_status_init() (decl.c), then loading.
-    state.level_status = zero_levelstatus();
-    state.level_status.loading = 1;
+    state.level_status=zero_levelstatus();
+    state.level_status.loading=1;
     const idMap = await restoreBonesLevel(bonesData, state);
 
     // C ref: restore.c getlev() resets peaceful/malign relative to the new
@@ -1230,7 +1230,7 @@ export async function getbones(state = game) {
         reset_oattached_mids(idMap, state);
     }
     // restore.c:1385, the end of getlev().
-    state.level_status.loading = 0, state.level_status.ready = 1;
+    state.level_status.loading=0,state.level_status.ready=1;
 
     // Process defunct monsters and surviving inventories for the restore path.
     await purgeDefunctBonesMonsters(state);
@@ -1458,9 +1458,9 @@ async function restoreBonesLevel(bonesData, state) {
     // its room; level_status.shkready is set and find_lev_obj() places the
     // floor objects. Then the placement half of its monster loop puts each
     // monster onto the map and a worm's tail with it, in chain order.
-    for (let mtmp = level.monlist; mtmp; mtmp = mtmp.nmon)
+    for(let mtmp=level.monlist;mtmp;mtmp=mtmp.nmon)
         if (mtmp.isshk) set_residency(mtmp, false, state);
-    state.level_status.shkready = 1;
+    state.level_status.shkready=1;
     await find_lev_obj(state);
     for (let mtmp = level.monlist; mtmp; mtmp = mtmp.nmon) {
         if (isok(mtmp.mx, mtmp.my)) level.monsters[mtmp.mx][mtmp.my] = mtmp;

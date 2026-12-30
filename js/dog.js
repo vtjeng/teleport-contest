@@ -196,7 +196,7 @@ import {
     Hallucination,
 } from './youprop.js';
 import { sync_impossible } from './source_steps.js';
-import { extension_stash_kept } from './extension_api.js';
+import{extension_stash_kept}from'./extension_api.js';
 
 export { christen_monst } from './do_name.js';
 // Re-export for existing dog-related callers. The source implementations live
@@ -1133,7 +1133,7 @@ export async function mon_arrive(monster, when, rawEnv = {}) {
     const u = state.u;
     const whenIsWizard = when === 'Wiz_arrive';
 
-    monster.mstate &= ~TERRAIN_FALLOUT_MASK; /* shouldn't be set anyway */
+    monster.mstate&=~TERRAIN_FALLOUT_MASK; /* shouldn't be set anyway */
     monster.mstate |= MON_STILL_ARRIVING;
     monster.nmon = state.level.monlist;
     state.level.monlist = monster;
@@ -1163,7 +1163,7 @@ export async function mon_arrive(monster, when, rawEnv = {}) {
     // restore_cham() waits until monster is on the map, because reverting
     // to normal shape redisplays it at <mx,my>; the steed is already at
     // the hero's spot.
-    if (monster === u.usteed) {
+    if(monster===u.usteed){
         await printQueued(restore_cham(monster, state, env));
         monster.mstate &= ~MON_STILL_ARRIVING;
         return;
@@ -1175,7 +1175,7 @@ export async function mon_arrive(monster, when, rawEnv = {}) {
         } else {
             await mnexto(monster, RLOC_NOMSG, env);
         }
-        if (monster.mx) await printQueued(restore_cham(monster, state, env));
+        if(monster.mx)await printQueued(restore_cham(monster,state,env));
         monster.mstate &= ~MON_STILL_ARRIVING;
         return;
     }
@@ -1435,7 +1435,7 @@ export async function migrate_to_level(
     const oldY = monster.my;
 
     const num_segs = await printQueued(mon_leave(monster, state));
-    monster.mstate &= ~TERRAIN_FALLOUT_MASK;
+    monster.mstate&=~TERRAIN_FALLOUT_MASK;
     await relmon(monster, 'migrating_mons', state, env);
     monster.mstate |= MON_MIGRATING;
 
@@ -1513,8 +1513,8 @@ export async function discard_migrations(state = game, rawEnv = {}) {
     while (object) {
         const next = object.nobj;
         // API.md, `level.stashState`: an end-of-game stash is kept too.
-        const keep = isEndgameDestination({ dnum: object.ox, dlevel: object.oy })
-            || extension_stash_kept(object, state);
+        const keep=isEndgameDestination({dnum:object.ox,dlevel:object.oy})
+            ||extension_stash_kept(object,state);
         if (keep) {
             previousObject = object;
         } else {

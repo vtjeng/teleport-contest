@@ -29,9 +29,9 @@ import {
     extcmdRow,
 } from './cmd.js';
 import { name_ok, call_ok } from './do_name.js';
-import { some_mon_nam } from './do_name.js';
-import { panic } from './end.js';
-import { find_mid } from './light.js';
+import{some_mon_nam}from'./do_name.js';
+import{panic}from'./end.js';
+import{find_mid}from'./light.js';
 import { is_edible } from './eat.js';
 import { game } from './gstate.js';
 import { check_invent_gold, carrying } from './invent.js';
@@ -316,7 +316,7 @@ function itemactions_pushkeys(otmp, act, state) {
         cmdq_add_key(CQ_CANNED, otmp.invlet, state);
         break;
     case IA_BUY_OBJ:
-        cmdq_add_ec(CQ_CANNED, extcmdRow('altbuy'), state);
+        cmdq_add_ec(CQ_CANNED,extcmdRow('altbuy'),state);
         cmdq_add_key(CQ_CANNED, otmp.invlet, state);
         break;
     case IA_QUAFF_OBJ:
@@ -440,12 +440,12 @@ export async function itemactions(otmp, state = game, hooks = {}) {
             'Use this kit to tin a corpse');
     else if (otmp.otyp === LEASH)
     {
-        let buf = 'Attach this leash to a pet';
-        if (otmp.leashmon) {
-            const mtmp = find_mid(otmp.leashmon, FM_FMON, state);
-            if (!mtmp) /* assume this won't happen */
-                await panic("Can't find leash's monster", state);
-            buf = `Detach this leash from ${some_mon_nam(mtmp, state)}`;
+        let buf='Attach this leash to a pet';
+        if(otmp.leashmon){
+            const mtmp=find_mid(otmp.leashmon,FM_FMON,state);
+            if(!mtmp) /* assume this won't happen */
+                await panic("Can't find leash's monster",state);
+            buf=`Detach this leash from ${some_mon_nam(mtmp, state)}`;
         }
         ia_addmenu(items, IA_APPLY_OBJ, 'a', buf);
     }

@@ -404,7 +404,7 @@ import { body_part, mbodypart } from './polyself.js';
 import {
     impact_arti_light, make_confused, make_stunned, strange_feeling,
 } from './potion.js';
-import { is_module_object, monster_attack_allowed, object_hook } from './extension_api.js';
+import{is_module_object,monster_attack_allowed,object_hook}from'./extension_api.js';
 // read.js -> monmove.js -> muse.js -> read.js is a function-body-only cycle:
 // these imported helpers are first read during gameplay.
 import { closed_door, monflee, youHear } from './monmove.js';
@@ -977,8 +977,8 @@ export async function seffect_scare_monster(sobj, state = game) {
         if (mtmp.mhp < 1) continue; /* DEADMONSTER() */
         if (!cansee(mtmp.mx, mtmp.my, state)) continue;
         // phase2/extensions/API.md, `attack_monster` "magic:fear".
-        if (sobj.otyp === SPE_CAUSE_FEAR
-            && !await monster_attack_allowed(mtmp, 'magic:fear', false, state)) continue;
+        if(sobj.otyp===SPE_CAUSE_FEAR
+            &&!await monster_attack_allowed(mtmp,'magic:fear',false,state))continue;
 
         if (confused || sobj.cursed) {
             mtmp.mflee = 0;
@@ -1027,8 +1027,8 @@ export async function seffect_scare_monster(sobj, state = game) {
 // state and message effects.
 async function maybe_tame(monster, scroll, state) {
     // phase2/extensions/API.md, `attack_monster` "magic:charm".
-    if (scroll.otyp === SPE_CHARM_MONSTER
-        && !await monster_attack_allowed(monster, 'magic:charm', false, state)) return 0;
+    if(scroll.otyp===SPE_CHARM_MONSTER
+        &&!await monster_attack_allowed(monster,'magic:charm',false,state))return 0;
     const wasTame = monster.mtame;
     const wasPeaceful = Boolean(monster.mpeaceful);
 
@@ -1380,7 +1380,7 @@ export async function doread(state = game) {
 
     if (Blind(state.u) && otyp !== SPE_BOOK_OF_THE_DEAD) {
         let what = '';
-        if (otyp === SPE_NOVEL || objectType(otyp, state).mod?.like === SPE_NOVEL) {
+        if(otyp===SPE_NOVEL||objectType(otyp,state).mod?.like===SPE_NOVEL){
             // Unseen novels are already distinguishable from unseen books.
             what = 'words';
         } else if (scroll.oclass === SPBOOK_CLASS) {
@@ -1420,10 +1420,10 @@ export async function doread(state = game) {
 
     // API.md, `object_used` "read", on a module book: a true or
     // "used_up" is the listeners' reading; either way it takes a turn.
-    if (scroll.oclass === SPBOOK_CLASS && is_module_object(scroll, state)) {
-        const used = await object_hook('object_used', scroll, { how: 'read' }, state);
-        if (used === 'used_up') await useup(scroll, { state });
-        else if (used !== true) await strange_feeling(null, null, state);
+    if(scroll.oclass===SPBOOK_CLASS&&is_module_object(scroll,state)){
+        const used=await object_hook('object_used',scroll,{how:'read'},state);
+        if(used==='used_up')await useup(scroll,{state});
+        else if(used!==true)await strange_feeling(null,null,state);
         return ECMD_TIME;
     }
     if (scroll.oclass === SPBOOK_CLASS) {
@@ -2372,7 +2372,7 @@ export async function drop_boulder_on_monster(
         let damage;
         // C tests the monster's own square, which for a long worm's tail
         // segment is the head's, not (x, y).
-        if (cansee(monster.mx, monster.my, state)) {
+        if(cansee(monster.mx,monster.my,state)){
             await message(
                 `${Monnam(monster, state)} is hit by `
                     + `${donameFresh(rock, state)}!`,
@@ -3236,9 +3236,9 @@ export async function seffects(scroll, state = game, env = {}) {
         await exercise(A_WIS, true, state, random);
     // phase2/extensions/API.md, `object_used` "read", on a module scroll;
     // doread() uses it up whatever the listeners answer.
-    if (is_module_object(scroll, state)) {
-        const used = await object_hook('object_used', scroll, { how: 'read' }, state);
-        if (used !== true && used !== 'used_up') await strange_feeling(null, null, state);
+    if(is_module_object(scroll,state)){
+        const used=await object_hook('object_used',scroll,{how:'read'},state);
+        if(used!==true&&used!=='used_up')await strange_feeling(null,null,state);
         return 0;
     }
 
@@ -3523,8 +3523,8 @@ export function create_particular_parse(str, state = game) {
     // same lookup run on through the module types reads it as it reads a
     // native name ("a grue", "2 grues"). The gender stays the native
     // lookup's, so makemon() still draws a module monster's sex.
-    if (d.which === NON_PM)
-        d.which = name_to_monplus(bufp, { state, modules: true }).mnum;
+    if(d.which===NON_PM)
+        d.which=name_to_monplus(bufp,{state,modules:true}).mnum;
     if (ismnum(d.which)) return d;
 
     const mndxRef = { value: d.which };

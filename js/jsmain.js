@@ -13,7 +13,7 @@ import {
     apply_mods_option,
     begin_extension_game,
     load_enabled_extensions,
-} from './extensions.js';
+}from'./extensions.js';
 import {
     game,
     recordedArgumentMisuses,
@@ -87,7 +87,7 @@ import {
 } from './wintty.js';
 import { LL_NONE, NHW_MESSAGE, REST_CURRENT_LEVEL, Upolyd } from './const.js';
 import { dorestore } from './restore.js';
-import { save_currentstate } from './do.js';
+import{save_currentstate}from'./do.js';
 import {
     check_panic_save, chmod_savefile, delete_savefile, playgroundReadFile,
     playgroundWriteFile, restore_saved_game,
@@ -109,7 +109,7 @@ import {
     vision_reset,
 } from './vision.js';
 import { initUnported } from './unported.js';
-import { lcase } from './hacklib.js';
+import{lcase}from'./hacklib.js';
 import { initial_instance_globals } from './decl.js';
 import { zero_context_info } from './context.js';
 import { process_options, recorderArguments } from './unixmain.js';
@@ -129,7 +129,7 @@ const RECORDER_SYSTEM_OPTIONS = Object.freeze({
     // installs into the recorder's HACKDIR and edits to WIZARDS=*, so any
     // account, a Phase II launch's unix_username among them, may enter
     // debug mode.
-    wizards: '*',
+    wizards:'*',
     explorers: '*',
     // GENERICUSERS: role.c plnamesuffix() asks "Who are you?" in place of
     // each of these names. The recorder's installed sysconf has the same
@@ -190,7 +190,7 @@ export function set_playmode(state = game, { loginName } = {}) {
     sysopt.explorers ??= RECORDER_SYSTEM_OPTIONS.explorers;
     sysopt.genericusers ??= RECORDER_SYSTEM_OPTIONS.genericusers;
 
-    const username = String(loginName ?? state.loginName ?? RECORDER_ACCOUNT);
+    const username=String(loginName??state.loginName??RECORDER_ACCOUNT);
     const authorized = (configuredUsers) => {
         const text = String(configuredUsers ?? '');
         if (text.startsWith('*')) return true;
@@ -289,15 +289,15 @@ export class NethackGame {
         // (js/calendar.js), unixUsername is the account that sysconf's user
         // lists check, and configfilePath is the options file's name as
         // NetHack prints it.
-        this._tzOffset = opts.tzOffset;
-        this._loginName = opts.unixUsername;
-        this._configfile = opts.configfilePath ?? RECORDER_CONFIGFILE;
+        this._tzOffset=opts.tzOffset;
+        this._loginName=opts.unixUsername;
+        this._configfile=opts.configfilePath??RECORDER_CONFIGFILE;
         // The extension modules configured for the game, as
         // js/extensions.js list_extension_modules() checked them.
-        this._extensionListing = opts.extensionListing ?? [];
+        this._extensionListing=opts.extensionListing??[];
         // A Livesnap record to restore in place of a new game
         // (phase2-adapter.mjs importLivesnap(), js/livesnap_import.js).
-        this._livesnap = opts.livesnap ?? null;
+        this._livesnap=opts.livesnap??null;
         // Cross-segment persistence handle. The judge sandbox passes a
         // shared Web-Storage-shaped object here so save / record /
         // bones survive across segments of a session; the browser
@@ -388,7 +388,7 @@ export class NethackGame {
         initUnported();
         // phase2/extensions/API.md, "Loading", step 1: the listing exists
         // before the .nethackrc's `mods` option is read.
-        begin_extension_game(g, this._extensionListing);
+        begin_extension_game(g,this._extensionListing);
         // C ref: allmain.c early_init() — clone both mutable source catalogs
         // before options and role initialization; per-game resets run later.
         objects_globals_init(g);
@@ -406,8 +406,8 @@ export class NethackGame {
         // YYYYMMDDHHMMSS value and leaks its current tm_isdst bit.
         g.fixedDatetime = this._datetime;
         g.recorderIsDst = this._recorderIsDst;
-        g.tzOffset = this._tzOffset;
-        g.loginName = this._loginName;
+        g.tzOffset=this._tzOffset;
+        g.loginName=this._loginName;
 
         // C initializes the game RNG before reading the configuration file.
         initRng(this._seed);
@@ -431,16 +431,16 @@ export class NethackGame {
         // path. The recorder HOME is a documented global environment value;
         // keep it in cfgfiles.js and use the canonical setter here so the
         // fixed BUFSZ truncation contract remains in one place.
-        set_configfile_name(this._configfile, g);
+        set_configfile_name(this._configfile,g);
         // Parse nethackrc after the source-owned config buffer is initialized.
         const opts = parseNethackrc(this._nethackrc);
         g.plname = opts.name ?? '';
         g.flags = { ...opts.flags };
         // options.c initoptions_finish() disregards mention_decor during
         // this read; cfgfiles.js rcfile_only_this_option() applies it later.
-        g.rcfileMentionDecor = opts.mention_decor_set ? g.flags.mention_decor : null;
-        g.rcfileHasOptions = /^[ \t]*options[ \t]*=/mu.test(lcase(this._nethackrc ?? ''));
-        g.flags.mention_decor = false;
+        g.rcfileMentionDecor=opts.mention_decor_set?g.flags.mention_decor:null;
+        g.rcfileHasOptions=/^[ \t]*options[ \t]*=/mu.test(lcase(this._nethackrc??''));
+        g.flags.mention_decor=false;
         // options.c initoptions() writes the process's zeroed iflags;
         // js/options.js parseNethackrc() builds that result from the same
         // zero_instance_flags() js/gstate.js created at process start, which
@@ -491,7 +491,7 @@ export class NethackGame {
         // (docs/recording-environment.md).  initoptions() has read it; files.c
         // fopen_wizkit_file() can open it again when WIZKIT names it.
         g.homeConfigText = this._nethackrc;
-        if (Object.hasOwn(opts, 'modsEnabled')) apply_mods_option(g, opts.modsEnabled);
+        if(Object.hasOwn(opts,'modsEnabled'))apply_mods_option(g,opts.modsEnabled);
         g.gameplayBindings = opts.gameplayBindings.map((binding) => ({
             ...binding,
         }));
@@ -519,7 +519,7 @@ export class NethackGame {
         // iflags.window_inited is still FALSE; a raw_print() or raw_printf()
         // prints directly.
         // An import shows the record's screen instead, and reads no key.
-        for (const event of this._livesnap ? [] : opts.startupEvents) {
+        for(const event of this._livesnap?[]:opts.startupEvents){
             if (event.pline) await ttyPline(event.text, g);
             else tty_raw_print(g, event.text);
             // raw_printf() and its vraw_printf() each add one (pline.c:557,
@@ -527,7 +527,7 @@ export class NethackGame {
             if (event.raw_printf) g.ge.early_raw_messages += 2;
             if (event.wait) await tty_wait_synch(g);
         }
-        if (configErrors && !this._livesnap) await tty_wait_synch(g);
+        if(configErrors&&!this._livesnap)await tty_wait_synch(g);
 
         // The rc parser owns roleplay options until u_init_misc() preserves
         // them across its source memset boundary.
@@ -661,9 +661,9 @@ export class NethackGame {
         // loads here, not at the top, because it reads the kit's JSON from
         // ../phase2/state/: an ordinary game then loads from js/ alone, as
         // index.html and any host serving only js/ need.
-        if (this._livesnap) {
-            const { import_livesnap } = await import('./livesnap_import.js');
-            return import_livesnap(this._livesnap, g);
+        if(this._livesnap){
+            const{import_livesnap}=await import('./livesnap_import.js');
+            return import_livesnap(this._livesnap,g);
         }
 
         // ── Branch: restore saved game or start new one ──
@@ -704,7 +704,7 @@ export class NethackGame {
                 // picks up the current segment's calendar.
                 g.fixedDatetime = this._datetime;
                 g.recorderIsDst = this._recorderIsDst;
-                g.tzOffset = this._tzOffset;
+                g.tzOffset=this._tzOffset;
 
                 // C ref: dorecover():926-927 reglyph_darkroom(), vision_reset().
                 // Vision globals were not saved; rebuild them from the restored

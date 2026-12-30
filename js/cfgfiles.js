@@ -44,40 +44,40 @@ import { rn2 } from './rng.js';
 // read, so only mention_decor is applied, from the startup read's value,
 // which jsmain.js keeps as rcfileMentionDecor (null when the file never
 // names it). Setting it resets iflags.prev_decor, as optfn_boolean() does.
-export async function rcfile_only_this_option(state = game, reread = true) {
+export async function rcfile_only_this_option(state=game,reread=true){
     // Each OPTIONS line of the re-read reaches parseoptions(..., TRUE), which
     // sets go.opt_initial, disregarded or not.
-    if (state.rcfileHasOptions) (state.go ??= {}).opt_initial = true;
-    let decor = state.rcfileMentionDecor;
-    if (reread) {
-        const { parseNethackrcSteps } = await import('./options.js');
-        const { replay_symbol_operations } = await import('./symbols.js');
-        const { ttyPline } = await import('./tty_message.js');
-        const steps = parseNethackrcSteps(state.homeConfigText, rn2, true);
-        let shown = 0;
+    if(state.rcfileHasOptions)(state.go??={}).opt_initial=true;
+    let decor=state.rcfileMentionDecor;
+    if(reread){
+        const{parseNethackrcSteps}=await import('./options.js');
+        const{replay_symbol_operations}=await import('./symbols.js');
+        const{ttyPline}=await import('./tty_message.js');
+        const steps=parseNethackrcSteps(state.homeConfigText,rn2,true);
+        let shown=0;
         let step;
-        const show = async ({ startupEvents }) => {
-            while (shown < startupEvents.length)
-                await ttyPline(startupEvents[shown++].text, state);
+        const show=async({startupEvents})=>{
+            while(shown<startupEvents.length)
+                await ttyPline(startupEvents[shown++].text,state);
         };
         // config_erradd() keeps a report unshown and uncounted while
         // iflags.in_lua is set (cfgfiles.c:1584-1592): a Lua state made since
         // the last nhl_done(), such as l_nhcore_init()'s on a restore or the
         // quest pager's for the legacy text, leaves it set.
-        const quiet = state.iflags.in_lua;
-        while (!(step = steps.next()).done) if (!quiet) await show(step.value);
-        const opts = step.value;
-        replay_symbol_operations(opts, state);
-        if (!quiet && config_error_done(opts.configErrorFrame, state)) {
+        const quiet=state.iflags.in_lua;
+        while(!(step=steps.next()).done)if(!quiet)await show(step.value);
+        const opts=step.value;
+        replay_symbol_operations(opts,state);
+        if(!quiet&&config_error_done(opts.configErrorFrame,state)){
             await show(opts);
-            const { tty_wait_synch } = await import('./tty_rawprint.js');
+            const{tty_wait_synch}=await import('./tty_rawprint.js');
             await tty_wait_synch(state);
         }
-        decor = opts.mention_decor_set ? opts.flags.mention_decor : null;
+        decor=opts.mention_decor_set?opts.flags.mention_decor:null;
     }
-    if (decor == null) return;
-    state.flags.mention_decor = decor;
-    state.iflags.prev_decor = STONE;
+    if(decor==null)return;
+    state.flags.mention_decor=decor;
+    state.iflags.prev_decor=STONE;
 }
 
 // C ref: cfgfiles.c default_configfile (126-139), the UNIX arm.
@@ -539,7 +539,7 @@ export function* parse_conf_file(rc, state = game, random = rn2) {
                 state.gc.config_section_chosen = null;
                 // A play-time re-read prints the reports before the draw
                 // (js/options.js parseNethackrcSteps()).
-                if (state.reread) yield null;
+                if(state.reread)yield null;
                 const rawDelimiter = find_optparam(paddingTrimmedLine);
                 state.gc.config_section_chosen = choose_random_part(
                     paddingTrimmedLine.slice(rawDelimiter + 1), ',', random,

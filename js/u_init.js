@@ -2,7 +2,7 @@
 // C ref: src/u_init.c u_init_misc(); recorder patch 001 routes the hero's
 // birthday through calendar.c getnow().
 
-import { GLYPH_UNEXPLORED_OFF } from './glyph_offsets.js';
+import{GLYPH_UNEXPLORED_OFF}from'./glyph_offsets.js';
 import {
     NO_SPELL,
     BLINDED,
@@ -150,8 +150,8 @@ function zeroHero(roleplay) {
         // save (phase2/example/base.livesnap.json, hero.punishment) has
         // them unexplored in a game that was never punished, so the Phase
         // II C starts them there; nothing reads them before placebc().
-        bglyph: GLYPH_UNEXPLORED_OFF, // C's GLYPH_UNEXPLORED
-        cglyph: GLYPH_UNEXPLORED_OFF,
+        bglyph:GLYPH_UNEXPLORED_OFF, // C's GLYPH_UNEXPLORED
+        cglyph:GLYPH_UNEXPLORED_OFF,
         bc_order: 0,
         bc_felt: 0,
         umonster: 0,

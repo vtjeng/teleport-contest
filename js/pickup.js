@@ -143,7 +143,7 @@ import {
     pick_lock,
     u_have_forceable_weapon,
 } from './lock.js';
-import { bot, flush_screen, newsym, newsym_force, obj_to_glyph } from './display.js';
+import{bot,flush_screen,newsym,newsym_force,obj_to_glyph}from'./display.js';
 import { hliquid } from './do_name.js';
 import { ceiling, surface, surface_typ, lastseentyp_grid } from './dungeon.js';
 import { doaltarobj, dropCommandEnv, dropx, dropy, revive_corpse, trycall } from './do.js';
@@ -159,7 +159,7 @@ import { christen_monst, Monnam, mon_nam, oname, rndmonnam, x_monnam } from './d
 import { more_experienced, newexplevel } from './exper.js';
 import { game } from './gstate.js';
 import { fix_ghostly_obj } from './bones.js';
-import { is_module_object, object_hook } from './extension_api.js';
+import{is_module_object,object_hook}from'./extension_api.js';
 import { upstart } from './hacklib.js';
 import {
     calc_capacity,
@@ -673,7 +673,7 @@ export async function query_objlist(
         return { n: 1, pick_list };
     }
 
-    const puzzling_count = check_for_puzzling_nonmerge(olist, state);
+    const puzzling_count=check_for_puzzling_nonmerge(olist,state);
     const sorted = (qflags & INVORDER_SORT) !== 0;
     const sortflags = query_objlist_sortflags(qflags, state);
     // C's sortloot() calls allow() while it builds the temporary Loot array.
@@ -747,9 +747,9 @@ export async function query_objlist(
                 groupSelector,
                 // C always uses this naming mode, even without a shop quote.
                 // It also controls joining wizard weight into parentheses.
-                label: puzzling_count
-                    ? doname_with_cgender(curr, state, true, { currencyName: currency })
-                    : doname_with_price(curr, state, { currencyName: currency }),
+                label:puzzling_count
+                    ?doname_with_cgender(curr,state,true,{currencyName:currency})
+                    :doname_with_price(curr,state,{currencyName:currency}),
                 value: curr,
                 glyphInfo,
             });
@@ -1111,9 +1111,9 @@ export function autopick_testobj(otmp, calc_costly, state = game) {
     // one of the lost-object options would otherwise override the filters.
     if (autopickCostly && !otmp.no_charge) return false;
     // or if it's in use, such as a bag of holding blowing up
-    if (otmp.in_use) return false;
+    if(otmp.in_use)return false;
     // phase2/extensions/API.md, `fixed`: never a fixture.
-    if (state.objects[otmp.otyp]?.mod?.fixed) return false;
+    if(state.objects[otmp.otyp]?.mod?.fixed)return false;
 
     // pickup_thrown/pickup_stolen/nopick_dropped override pickup_types and
     // exceptions, in this order, exactly as pickup.c does.
@@ -1145,14 +1145,14 @@ function autopickTestObject(otmp, calc_costly, state, preflightOnly) {
     // pile only once the hero has arrived, so a move that stops first (a
     // refused trap confirmation) must leave both as they were: name against
     // copies of the type and the discoveries list.
-    const objects = [...state.objects];
-    objects[otmp.otyp] = { ...objects[otmp.otyp] };
-    const typeState = {
+    const objects=[...state.objects];
+    objects[otmp.otyp]={...objects[otmp.otyp]};
+    const typeState={
         ...state,
         objects,
-        svd: { ...state.svd, disco: [...state.svd.disco] },
+        svd:{...state.svd,disco:[...state.svd.disco]},
     };
-    return autopick_testobj(projected, calc_costly, typeState);
+    return autopick_testobj(projected,calc_costly,typeState);
 }
 
 // C ref: pickup.c autopick() (975-1003). Return the count and menu items
@@ -1410,7 +1410,7 @@ export async function pickup_object(
     await pickup_prinv(obj, count, 'lifting', state);
     // phase2/extensions/API.md, `pickup`: the merged stack, with the
     // number picked up.
-    await object_hook('pickup', obj, { quantity: count }, state);
+    await object_hook('pickup',obj,{quantity:count},state);
     await fix_ghostly_obj(obj, state);
     state.gm.mrg_to_wielded = false;
     return 1;
@@ -1738,7 +1738,7 @@ export async function pickup(what, state = game) {
         if (hides_under(state.youmonst?.data))
             await hideunder(state.youmonst, { state });
         /* position may need updating (invisible hero) */
-        if (n_picked) await newsym_force(u.ux, u.uy, state);
+        if(n_picked)await newsym_force(u.ux,u.uy,state);
         if (autopickup) await check_here(n_picked > 0, state);
     }
     state.gp.pickup_encumbrance = 0;
@@ -2250,7 +2250,7 @@ export async function use_container(obj, held, more_containers, state) {
         : '';
     // The for(;;) prompt loop.
     let c;
-    let inspected = false;
+    let inspected=false;
     for (;;) {
         const outmaybe = outokay || !state.gc.current_container.cknown;
         let qbuf;
@@ -2309,14 +2309,14 @@ export async function use_container(obj, held, more_containers, state) {
                 pbuf += '\x1b' + xbuf.join('');
 
             ch = await yn_function(
-                qbuf, pbuf, more_containers ? 'n' : 'q', true, state,
+                qbuf,pbuf,more_containers?'n':'q',true,state,
             );
         }
 
         if (ch === '?') {
             await explain_container_prompt(more_containers, state);
         } else if (ch === ':') {
-            inspected = true;
+            inspected=true;
             if (!state.gc.current_container.cknown)
                 used = ECMD_TIME;
             await container_contents(
@@ -2430,7 +2430,7 @@ export async function use_container(obj, held, more_containers, state) {
     }
 
     sellobj_state(SELL_NORMAL, state);
-    const kept = state.gc.current_container;
+    const kept=state.gc.current_container;
     if (state.gc.current_container)
         state.gc.current_container = null;
     else
@@ -2438,8 +2438,8 @@ export async function use_container(obj, held, more_containers, state) {
 
     // phase2/extensions/API.md, `object_used` "loot": a module box still
     // there, used or inspected.
-    if (kept && (used || inspected) && is_module_object(kept, state))
-        await object_hook('object_used', kept, { how: 'loot' }, state);
+    if(kept&&(used||inspected)&&is_module_object(kept,state))
+        await object_hook('object_used',kept,{how:'loot'},state);
     return used;
 }
 
@@ -2945,9 +2945,9 @@ async function carry_count(obj, container, count, telekinesis, state) {
 // Returns > 0 to lift, 0 to skip, < 0 to stop.
 async function lift_object(obj, container, cnt_p, telekinesis, state) {
     // phase2/extensions/API.md, `fixed`: refused as Sokoban's boulder is.
-    const fixed = state.objects[obj.otyp]?.mod?.fixed;
-    if (fixed) {
-        await ttyPline(fixed, state);
+    const fixed=state.objects[obj.otyp]?.mod?.fixed;
+    if(fixed){
+        await ttyPline(fixed,state);
         return { result: -1, count: cnt_p };
     }
     if (obj.otyp === BOULDER && state.level?.flags?.sokoban_rules) {
@@ -3097,9 +3097,9 @@ async function in_container(obj, state) {
     // boxes, boulders, and big statues can't fit into any container; a
     // module box that holds nothing takes nothing, and is no box to
     // another (phase2/extensions/API.md, `holds`)
-    const holds = (box) => state.objects[box.otyp].mod?.holds !== false;
-    if (!holds(state.gc.current_container) || obj.otyp === ICE_BOX
-        || (isBox(obj) && holds(obj)) || obj.otyp === BOULDER
+    const holds=(box)=>state.objects[box.otyp].mod?.holds!==false;
+    if(!holds(state.gc.current_container)||obj.otyp===ICE_BOX
+        ||(isBox(obj)&&holds(obj))||obj.otyp===BOULDER
         || (obj.otyp === STATUE
             && bigmonst(state.mons[obj.corpsenm]))) {
         const objName = the(xnameFresh(obj, state), state);
@@ -3173,7 +3173,7 @@ async function in_container(obj, state) {
         if (wasUnpaid)
             await addtobill(obj, false, false, true, state);
         // Keep the bag where it is until it's used up below.
-        state.gc.current_container.in_use = 1;
+        state.gc.current_container.in_use=1;
         if (obj.otyp === BAG_OF_HOLDING)
             await do_boh_explosion(
                 obj,
@@ -3197,7 +3197,7 @@ async function in_container(obj, state) {
         // The blast may have moved the hero off the bag's spot.
         if (!floor_container) {
             await useup(state.gc.current_container, { state });
-        } else if (state.gc.current_container.where === OBJ_FLOOR) {
+        }else if(state.gc.current_container.where===OBJ_FLOOR){
             await useupf(
                 state.gc.current_container,
                 state.gc.current_container.quan,
@@ -3627,7 +3627,7 @@ async function doloot_core(state) {
             for (let cobj = state.level.objects[cc.x][cc.y]; cobj;
                 cobj = cobj.nexthere) {
                 if (isContainer(cobj)) {
-                    const glyphInfo = obj_to_glyph(cobj, state);
+                    const glyphInfo=obj_to_glyph(cobj,state);
                     items.push({
                         label: donameFresh(cobj, state),
                         value: cobj,
@@ -3937,20 +3937,20 @@ const FLOOR_TARGET = Symbol('tipcontainer_floor');
 // Returns { target, cancelled }. target is null for "on the floor" or an
 // object for a carried container; cancelled is true when the user pressed
 // Escape.
-async function tipcontainer_gettarget(box, state, only_count_targets = false) {
-    let items = [];
-    let count_tiptargets = 0;
-    for (let looppass = 0; looppass < 2; looppass++) {
-        if (looppass === 1) {
-            if (only_count_targets) return count_tiptargets;
+async function tipcontainer_gettarget(box,state,only_count_targets=false){
+    let items=[];
+    let count_tiptargets=0;
+    for(let looppass=0;looppass<2;looppass++){
+        if(looppass===1){
+            if(only_count_targets)return count_tiptargets;
             // Nothing but the floor.
-            if (count_tiptargets === 0) return { target: null, cancelled: false };
-            items = [{
+            if(count_tiptargets===0)return{target:null,cancelled:false};
+            items=[{
                 selector: '-',
-                label: `on the ${surface(state.u.ux, state.u.uy, state)}`,
+                label:`on the ${surface(state.u.ux, state.u.uy, state)}`,
                 value: FLOOR_TARGET,
                 selected: true,
-            }, ''];
+            },''];
         }
         // Inventory containers, excluding the box itself and known bags of
         // tricks.
@@ -3962,19 +3962,19 @@ async function tipcontainer_gettarget(box, state, only_count_targets = false) {
             if (otmp.otyp === BAG_OF_TRICKS && otmp.dknown
                 && state.objects[otmp.otyp].oc_name_known) continue;
             // phase2/extensions/API.md, `holds`: no target that holds nothing.
-            if (state.objects[otmp.otyp].mod?.holds === false) continue;
+            if(state.objects[otmp.otyp].mod?.holds===false)continue;
             if (!n_conts++) hands_available = await u_handsy(state);
             const exclude_it = !hands_available
                 || (otmp.olocked && otmp.lknown);
-            if (looppass === 0) {
-                if (!exclude_it) count_tiptargets++;
+            if(looppass===0){
+                if(!exclude_it)count_tiptargets++;
             } else {
                 // An excluded container is indented, with no selector.
-                const label = `${exclude_it ? '    ' : ''}${donameFresh(otmp, state)}`;
+                const label=`${exclude_it ? '    ' : ''}${donameFresh(otmp, state)}`;
                 items.push({
-                    ...(exclude_it ? {} : { selector: otmp.invlet, value: otmp }),
+                    ...(exclude_it?{}:{selector:otmp.invlet,value:otmp}),
                     label,
-                    glyphInfo: obj_to_glyph(otmp, state),
+                    glyphInfo:obj_to_glyph(otmp,state),
                 });
             }
         }
@@ -4111,8 +4111,8 @@ async function tipcontainer_checks(box, targetbox, allowempty, state) {
             state,
         );
         // phase2/extensions/API.md, `object_used` "loot".
-        if (is_module_object(box, state))
-            await object_hook('object_used', box, { how: 'loot' }, state);
+        if(is_module_object(box,state))
+            await object_hook('object_used',box,{how:'loot'},state);
         return TIPCHECK_EMPTY;
     }
 
@@ -4210,7 +4210,7 @@ async function tipcontainer(box, state) {
                     state,
                 );
                 /* keep the bag until it's used up below */
-                targetbox.in_use = 1;
+                targetbox.in_use=1;
                 if (otmp.otyp === BAG_OF_HOLDING)
                     await do_boh_explosion(otmp, !srcheld, state);
                 obfree(otmp, null, { state });
@@ -4267,8 +4267,8 @@ async function tipcontainer(box, state) {
     if (srcheld || dstheld) await encumber_msg(state);
     if (srcheld || dstheld) update_inventory({ state });
     // phase2/extensions/API.md, `object_used` "loot": a module box tipped.
-    if (is_module_object(box, state))
-        await object_hook('object_used', box, { how: 'loot' }, state);
+    if(is_module_object(box,state))
+        await object_hook('object_used',box,{how:'loot'},state);
 }
 
 // C ref: pickup.c tip_ok() (3395-3410). getobj() excludes coins, suggests
@@ -4294,8 +4294,8 @@ async function choose_tip_container_menu(state) {
         obj = obj.nexthere) {
         if (!isContainer(obj)) continue;
         ++count;
-        const glyphInfo = obj_to_glyph(obj, state);
-        items.push({ label: donameFresh(obj, state), value: obj, glyphInfo });
+        const glyphInfo=obj_to_glyph(obj,state);
+        items.push({label:donameFresh(obj,state),value:obj,glyphInfo});
     }
 
     if (state.invent) {
@@ -4359,12 +4359,12 @@ export async function dotip(state = game) {
                     else {
                         // With no carried target the prompt names the
                         // surface the contents will land on.
-                        const target_count = await tipcontainer_gettarget(
-                            cobj, state, true,
+                        const target_count=await tipcontainer_gettarget(
+                            cobj,state,true,
                         );
                         const qbuf = safe_qbuf(
-                            'There is ', ` here, tip it${target_count
-                                ? '' : ` onto the ${surface(cobj.ox, cobj.oy, state)}`}?`, cobj,
+                            'There is ',` here, tip it${target_count
+                                ? '' : ` onto the ${surface(cobj.ox, cobj.oy, state)}`}?`,cobj,
                             (o, s) => donameFresh(o, s), null, 'container',
                             state,
                         );

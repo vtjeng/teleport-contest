@@ -123,24 +123,24 @@ function packedCoordinate(specification) {
 }
 
 function normalizedSpe(specification, nonpmobj) {
-    if (specification.id === CORPSE || specification.id === STATUE
-        || specification.id === FIGURINE) {
+    if(specification.id===CORPSE||specification.id===STATUE
+        ||specification.id===FIGURINE){
         // A montype's neutral name (or a loader's resolved species) sets
         // spe 0. With neither flags nor such a name, spe stays the table's
         // (-127, which keeps mksobj()'s gender, by default).
-        const lflags = (specification.historic ? CORPSTAT_HISTORIC : 0)
+        const lflags=(specification.historic?CORPSTAT_HISTORIC:0)
             | (specification.male ? CORPSTAT_MALE : 0)
             | (specification.female ? CORPSTAT_FEMALE : 0);
-        if (lflags !== 0) return lflags;
-        if ((specification.corpsenm ?? NON_PM) !== NON_PM
-            && !(typeof specification.montype === 'string' && specification.montype.length === 1))
+        if(lflags!==0)return lflags;
+        if((specification.corpsenm??NON_PM)!==NON_PM
+            &&!(typeof specification.montype==='string'&&specification.montype.length===1))
             return 0;
     }
     if (specification.id === EGG)
         return (specification.laid_by_you ?? specification.laidByYou) ? 1 : 0;
     if (specification.id === TIN && nonpmobj)
         return lcase(specification.montype) === 'spinach' ? 1 : 0;
-    if (specification.id === TIN)
+    if(specification.id===TIN)
         return 0;
     return get_table_int_or_random(specification, 'spe', -127);
 }
@@ -207,7 +207,7 @@ function normalizeSpecification(specification, context, state) {
         achievement: Boolean(specification.achievement),
         content: context.containers.length > 0,
         // Any non-nil contents, such as Tou-strt's contents=0, empties it.
-        container: specification.contents != null,
+        container:specification.contents!=null,
         packedCoordinate: packedCoordinate(specification),
     };
 }

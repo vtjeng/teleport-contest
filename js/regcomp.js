@@ -33,7 +33,7 @@ export function regcomp(pattern) {
     // tre_regncomp_l() terminates the widened copy with a NUL.
     codes.push(0);
     const { err, tnfa } = tre_compile(codes, n, REG_EXTENDED | REG_NOSUB);
-    return { err, preg: deepFreeze(tnfa) };
+    return{err,preg:deepFreeze(tnfa)};
 }
 
 // Freeze `value` and every object it reaches. The compiled pattern stays in
@@ -43,10 +43,10 @@ export function regcomp(pattern) {
 // whose slots hold no unfrozen objects (Snapshots.kidsOf()), so a frozen
 // TNFA is never walked. The TNFA holds only arrays, plain objects, numbers
 // and null, and js/tre_match_parallel.js only reads it.
-function deepFreeze(value) {
-    if (value !== null && typeof value === 'object' && !Object.isFrozen(value)) {
+function deepFreeze(value){
+    if(value!==null&&typeof value==='object'&&!Object.isFrozen(value)){
         Object.freeze(value);
-        for (const v of Object.values(value)) deepFreeze(v);
+        for(const v of Object.values(value))deepFreeze(v);
     }
     return value;
 }

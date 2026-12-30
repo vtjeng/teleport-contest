@@ -513,8 +513,8 @@ export async function loadTutorialLevel(des, state) {
         degrade: false,
     });
     await des.engraving({
-        coord: [70, 13], type: 'burn',
-        text: `Drop multiple items with '${tutKey('droptype')}'`,
+        coord:[70,13],type:'burn',
+        text:`Drop multiple items with '${tutKey('droptype')}'`,
         degrade: false,
     });
     await des.object({ id: BOULDER, coord: [71, 16] });

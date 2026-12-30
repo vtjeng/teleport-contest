@@ -912,7 +912,7 @@ async function put_lregion_here(
         } else {
             // phase2/extensions/API.md, `api.teleport()`, lands the hero by
             // teleds() instead.
-            await (options.placeHero ?? u_on_newpos)(x, y, state, options);
+            await(options.placeHero??u_on_newpos)(x,y,state,options);
         }
         break;
     }
@@ -1147,18 +1147,18 @@ export async function fixup_special(state = game, env = {}) {
         // C's svr.rooms[0]. A level with no rooms (#wizloaddes of a roomless
         // map here) leaves it as save.c savelev() zeroed it, with
         // clear_level_structures()'s hx = -1: somex() then asks rn2(0).
-        const room = state.level.rooms[0] ?? { lx: 0, ly: 0, hx: -1, hy: 0 };
+        const room=state.level.rooms[0]??{lx:0,ly:0,hx:-1,hy:0};
         const objectEnv = env.levelObjectEnv();
         // somex(), somey() and the statue makers can queue an impossible()
         // report, which C prints before it goes on.
-        const sx = () => printQueued(env.somex(room));
-        const sy = () => printQueued(env.somey(room));
+        const sx=()=>printQueued(env.somex(room));
+        const sy=()=>printQueued(env.somey(room));
         for (let attempts = rnd(4); attempts; --attempts) {
-            const x = await sx();
-            const y = await sy();
+            const x=await sx();
+            const y=await sy();
             if (!env.goodpos(x, y, null, 0, { state })) continue;
             let retries = 0;
-            const statue = await printQueued(env.mkTtObject(x, y, objectEnv));
+            const statue=await printQueued(env.mkTtObject(x,y,objectEnv));
             while (++retries < 100 && statue
                 && env.badStatueSpecies(statue.corpsenm, state)) {
                 env.setCorpsenm(statue, env.rndmonnum(objectEnv), objectEnv);
@@ -1174,7 +1174,7 @@ export async function fixup_special(state = game, env = {}) {
                 await sx(),await sy(),objectEnv,
             );
         }
-        statue = await printQueued(statue);
+        statue=await printQueued(statue);
         let retries = 0;
         while (++retries < 100 && statue
             && env.badStatueSpecies(statue.corpsenm, state)) {

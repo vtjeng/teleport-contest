@@ -13,25 +13,25 @@
 //   OBJECT_STATE[otyp]     the object's stateKind (FIELDS.md 7.1).
 //   OBJECT_CONDITION[otyp] its conditionSemantics.
 
-import registry from '../phase2/state/nethack-5.0.0.json' with { type: 'json' };
+import registry from'../phase2/state/nethack-5.0.0.json'with{type:'json'};
 
-export const KEYS = {};
-export const VALUES = {};
-for (const [name, entries] of Object.entries(registry.enums)) {
-    if (entries.every((e) => Number.isInteger(e.cValue))) {
-        VALUES[name] = Object.fromEntries(entries.map((e) => [e.cValue, e.key]));
-    } else if (entries.every((e) => Number.isInteger(e.cIndex))) {
-        const table = [];
-        for (const e of entries) table[e.cIndex] = e.key;
-        KEYS[name] = Array.from(table, (k) => k ?? null);
+export const KEYS={};
+export const VALUES={};
+for(const[name,entries]of Object.entries(registry.enums)){
+    if(entries.every((e)=>Number.isInteger(e.cValue))){
+        VALUES[name]=Object.fromEntries(entries.map((e)=>[e.cValue,e.key]));
+    }else if(entries.every((e)=>Number.isInteger(e.cIndex))){
+        const table=[];
+        for(const e of entries)table[e.cIndex]=e.key;
+        KEYS[name]=Array.from(table,(k)=>k??null);
     }
 }
-for (const e of registry.enums.objectAppearance) KEYS.object[e.cIndex] = e.key;
+for(const e of registry.enums.objectAppearance)KEYS.object[e.cIndex]=e.key;
 delete KEYS.objectAppearance;
 
-export const OBJECT_STATE = [];
-export const OBJECT_CONDITION = [];
-for (const e of registry.enums.object) {
-    OBJECT_STATE[e.cIndex] = e.stateKind;
-    OBJECT_CONDITION[e.cIndex] = e.conditionSemantics;
+export const OBJECT_STATE=[];
+export const OBJECT_CONDITION=[];
+for(const e of registry.enums.object){
+    OBJECT_STATE[e.cIndex]=e.stateKind;
+    OBJECT_CONDITION[e.cIndex]=e.conditionSemantics;
 }

@@ -330,7 +330,7 @@ import {
 // hoisted function declarations, which an ES module cycle initializes before
 // either module body runs.
 import { buzzmu, castmu } from './mcastu.js';
-import { is_module_monster, monster_hook } from './extension_api.js';
+import{is_module_monster,monster_hook}from'./extension_api.js';
 
 // C ref: mhitu.c u_slow_down() (163-171).  The self-zap and monster-action
 // callers share this owner: HFast is cleared in one operation, leaving any
@@ -1810,8 +1810,8 @@ export async function mattacku(monster, rawEnv = {}) {
         }
         // phase2/extensions/API.md, `monster_attack_hero`: each attack
         // slot of a module-owned monster; a false skips the slot.
-        if (mattk.aatyp !== M.AT_NONE && is_module_monster(monster)) {
-            if (await monster_hook('monster_attack_hero', monster, { slot: i + 1 }, state) === false)
+        if(mattk.aatyp!==M.AT_NONE&&is_module_monster(monster)){
+            if(await monster_hook('monster_attack_hero',monster,{slot:i+1},state)===false)
                 continue;
             if (monster.mhp < 1) return 1;
         }
@@ -2334,7 +2334,7 @@ async function gulpmu(mtmp, mattk, rawEnv = {}) {
             u.uswldtim = 0;
             tmp = 0;
         } else if (u.uswldtim === 0) {
-            total_digestion = true;
+            total_digestion=true;
             await message(`${Monnam(mtmp, state, rawEnv)} totally digests you!`, state, rawEnv);
             tmp = u.uhp;
             if (Half_physical_damage(u)) tmp *= 2;
@@ -2466,7 +2466,7 @@ async function gulpmu(mtmp, mattk, rawEnv = {}) {
     }
 
     if (physicalDamage) {
-        if (u.uac < 0 && !total_digestion) tmp -= random.rnd(-u.uac);
+        if(u.uac<0&&!total_digestion)tmp-=random.rnd(-u.uac);
         if (tmp < 0) tmp = 1;
         tmp = Maybe_Half_Phys(tmp, u);
     }

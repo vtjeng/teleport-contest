@@ -391,8 +391,8 @@ import {
 import { dungeon_at } from './dungeon_table.js';
 import { sync_impossible } from './source_steps.js';
 import {
-    branch_text_name, dungeon_display_name, extension_branch_definition, extension_runtime,
-} from './extensions.js';
+    branch_text_name,dungeon_display_name,extension_branch_definition,extension_runtime,
+}from'./extensions.js';
 
 // C ref: insight.c trap_predicament() (233-270). The pager self-look
 // description and the status window share this source-owned wording. The
@@ -755,7 +755,7 @@ function background_enlightenment(final, state, lines) {
         buf = `on the ${dungeon_at(u.uz.dnum, state).dname} level`;
     } else {
         // API.md, "Branch name in game text": ^X's "You are in ...".
-        let dgnbuf = dungeon_display_name(u.uz.dnum, state);
+        let dgnbuf=dungeon_display_name(u.uz.dnum,state);
         if (lcase(dgnbuf.slice(0, 4)) === 'the ')
             dgnbuf = lowc(dgnbuf[0]) + dgnbuf.slice(1);
         tmpbuf = `level ${In_quest(u.uz, state) ? dunlev(u.uz) : depth(u.uz, state)}`;
@@ -2115,7 +2115,7 @@ export function record_achievement(achidx, state = game) {
             flags,
             // phase2/extensions/API.md, `api.markPrize`: "acquired the
             // jeweled egg of Quendor" for a replacement's prize.
-            extension_branch_definition(state) && absidx === ACH_SOKO_PRIZE
+            extension_branch_definition(state)&&absidx===ACH_SOKO_PRIZE
                 ?`acquired the ${OBJ_NAME(state.objects?.[otyp], state)} of ${branch_text_name(true, state)}`:
                 `${msg} ${OBJ_NAME(state.objects?.[otyp], state) ?? ''}`,
             state,
@@ -2138,7 +2138,7 @@ export function record_achievement(achidx, state = game) {
             [ACH_TMPL]: 'entered a temple',
             [ACH_ORCL]: 'consulted the Oracle',
             [ACH_NOVL]: 'read a Discworld novel',
-            [ACH_SOKO]: `entered ${branch_text_name(false, state)}`,
+            [ACH_SOKO]:`entered ${branch_text_name(false, state)}`,
             [ACH_BGRM]: 'entered the Bigroom',
             [ACH_TUNE]: "learned castle drawbridge's tune",
         };
@@ -2670,9 +2670,9 @@ export async function dogenocided(state = game, options = {}) {
 export async function doborn(state = game,
                               { displayTextWindow = displayTtyTextWindow } = {}) {
     const lines = [{ text: 'died born' }];
-    const row = (died, born, marker, name) => (
+    const row=(died,born,marker,name)=>(
         `${String(died).padStart(4)} ${String(born).padStart(4)} ${marker} ${name.padEnd(30)}`);
-    let nborn = 0, ndied = 0;
+    let nborn=0,ndied=0;
     const mvitals = monsterVitals(state);
     for (let index = LOW_PM; index < NUMMONS; ++index) {
         const vital = mvitals[index];
@@ -2683,13 +2683,13 @@ export async function doborn(state = game,
         const marker = gone === G_EXTINCT ? 'E'
             : gone === G_GENOD ? 'G' : gone ? 'X' : ' ';
         const name = state.mons[index].pmnames[NEUTRAL];
-        lines.push({ text: row(died, born, marker, name) });
-        nborn += born;
-        ndied += died;
+        lines.push({text:row(died,born,marker,name)});
+        nborn+=born;
+        ndied+=died;
     }
     lines.push({ text: '' });
     // f08b2abe puts the totals line.
-    lines.push({ text: row(ndied, nborn, ' ', '') });
+    lines.push({text:row(ndied,nborn,' ','')});
     await displayTextWindow(state, lines);
     return ECMD_OK;
 }
@@ -2953,29 +2953,29 @@ export async function show_conduct(final = ENL_GAMEINPROGRESS,
         let pastverb = 'violated';
         let sokobuf;
         // phase2/extensions/API.md, `definition.rulesName`.
-        const rules = extension_branch_definition(state)?.rulesName;
+        const rules=extension_branch_definition(state)?.rulesName;
         if (!count('sokocheat')) {
             presentverb = 'have not violated';
             pastverb = 'did not violate';
-            sokobuf = rules ? ` any ${rules} rules` : ' any of the special Sokoban rules';
+            sokobuf=rules?` any ${rules} rules`:' any of the special Sokoban rules';
         } else {
-            sokobuf = ` the ${rules ?? 'special Sokoban'} rules ${N_times(
+            sokobuf=` the ${rules ?? 'special Sokoban'} rules ${N_times(
                 count('sokocheat'),
             )}`;
         }
         enl_msg(lines, final, You_, presentverb, pastverb, sokobuf, '');
         // API.md, `definition.conducts`: each one the hero still keeps.
-        const branch = extension_runtime(state)?.branch;
-        for (const conduct of extension_branch_definition(state)?.conducts ?? [])
-            if (state.extensions.moduleState[branch.module.id]?.[conduct.state] !== true)
-                enl_msg(lines, final, You_, 'have been', 'were', ` ${conduct.text}`, '');
+        const branch=extension_runtime(state)?.branch;
+        for(const conduct of extension_branch_definition(state)?.conducts??[])
+            if(state.extensions.moduleState[branch.module.id]?.[conduct.state]!==true)
+                enl_msg(lines,final,You_,'have been','were',` ${conduct.text}`,'');
     }
     // The undo conduct (phase2/UNDO.md): how many moves discarded undone
     // moves waiting to be redone. The last conduct line, before the
     // achievements; the end-of-game disclosure says it in the past tense.
-    if (count('reserved1')) {
-        enl_msg(lines, final, You_, 'have used', 'used',
-            ` undo ${N_times(count('reserved1'))}`, '');
+    if(count('reserved1')){
+        enl_msg(lines,final,You_,'have used','used',
+            ` undo ${N_times(count('reserved1'))}`,'');
     }
 
     await show_achievements(final, state, { appendTo: lines });

@@ -156,7 +156,7 @@ const ROOM_SLOT_WRITES = {
     // buildLevelDocument(): a Livesnap record's room:<n> id names the room's slot
     // (phase2/state/FIELDS.md 8.3).
     'livesnap_import.js': [
-        'roomnoidx: unroom(id),',
+        'roomnoidx:unroom(id),',
     ],
 };
 

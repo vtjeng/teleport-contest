@@ -1,5 +1,5 @@
 import { lift_covet_and_placebc, override_restriction } from './ball.js';
-import { rcfile_only_this_option } from './cfgfiles.js';
+import{rcfile_only_this_option}from'./cfgfiles.js';
 // end.js -- the end of the game.
 // C ref: src/end.c.
 //
@@ -119,8 +119,8 @@ import { game } from './gstate.js';
 import { make_grave } from './grave.js';
 import { clearpriests } from './priest.js';
 import { finish_paybill, paybill } from './shk.js';
-import { contained_gold } from './shk.js';
-import { extension_stashes } from './extension_api.js';
+import{contained_gold}from'./shk.js';
+import{extension_stashes}from'./extension_api.js';
 import { paygd } from './vault.js';
 import { curs_on_u, nomul } from './hack.js';
 import { unstuck, zombie_maker } from './mon.js';
@@ -230,7 +230,7 @@ import {
 } from './youprop.js';
 import { dungeon_at } from './dungeon_table.js';
 import { finish_steps, sync_impossible } from './source_steps.js';
-import { dungeon_display_name } from './extensions.js';
+import{dungeon_display_name}from'./extensions.js';
 
 // C ref: end.c deaths[] (44-50), "the array of death". Its index is a
 // game_end_types value, so the rows are in include/hack.h:483-498 order.
@@ -549,8 +549,8 @@ export async function done_in_by(mtmp, how, state = game) {
 
     state.killer.name = buf;
     // phase2/extensions/API.md, `killer`: a module type's own death notice.
-    if (mptr.mod?.killer) {
-        state.killer.name = mptr.mod.killer;
+    if(mptr.mod?.killer){
+        state.killer.name=mptr.mod.killer;
         state.killer.format = KILLED_BY_AN;
     }
 
@@ -912,8 +912,8 @@ async function disclose(how, taken, state) {
     // phase2/extensions/API.md, `level.stashState`: a stash with contents
     // asks the possessions question too, and its contents follow the
     // inventory's.
-    const stashes = extension_stashes(state).filter((box) => box.cobj);
-    if ((state.invent || stashes.length) && !disclosureStopprint(state)) {
+    const stashes=extension_stashes(state).filter((box)=>box.cobj);
+    if((state.invent||stashes.length)&&!disclosureStopprint(state)){
         const { ask, defquery } = should_query_disclose_option('i', state);
         const query = taken
             ? `Do you want to see what you had when you ${how === QUIT ? 'quit' : 'died'}?`
@@ -936,11 +936,11 @@ async function disclose(how, taken, state) {
             });
             await container_contents(state.invent, true, true, false, state);
             // Each stash alone, cut off from its siblings' nobj chain.
-            for (const box of stashes) {
-                const next = box.nobj;
-                box.nobj = null;
-                await container_contents(box, true, true, false, state);
-                box.nobj = next;
+            for(const box of stashes){
+                const next=box.nobj;
+                box.nobj=null;
+                await container_contents(box,true,true,false,state);
+                box.nobj=next;
             }
         }
         if (c === 'q') discloseStop(state);
@@ -1068,24 +1068,24 @@ export async function done_object_cleanup(state) {
 }
 
 async function identifyInventoryForDisclosure(state) {
-    await identifyChainForDisclosure(state.invent, state);
+    await identifyChainForDisclosure(state.invent,state);
     // phase2/extensions/API.md, `level.stashState`: each end-of-game stash
     // and everything nested in it is identified right after the inventory.
-    const nested = async (box) => {
-        await identifyChainForDisclosure(box.cobj, state);
-        for (let obj = box.cobj; obj; obj = obj.nobj) if (obj.cobj) await nested(obj);
+    const nested=async(box)=>{
+        await identifyChainForDisclosure(box.cobj,state);
+        for(let obj=box.cobj;obj;obj=obj.nobj)if(obj.cobj)await nested(obj);
     };
-    for (const box of extension_stashes(state)) {
-        const next = box.nobj;
-        box.nobj = null;
-        await identifyChainForDisclosure(box, state);
-        box.nobj = next;
+    for(const box of extension_stashes(state)){
+        const next=box.nobj;
+        box.nobj=null;
+        await identifyChainForDisclosure(box,state);
+        box.nobj=next;
         await nested(box);
     }
 }
 
-async function identifyChainForDisclosure(chain, state) {
-    for (let obj = chain; obj; obj = obj.nobj) {
+async function identifyChainForDisclosure(chain,state){
+    for(let obj=chain;obj;obj=obj.nobj){
         discover_object(obj.otyp, true, true, false, state);
         obj.known = obj.bknown = obj.dknown = obj.rknown = 1;
         set_cknown_lknown(obj); /* set flags when applicable */
@@ -1113,19 +1113,19 @@ async function identifyChainForDisclosure(chain, state) {
 // stashes' real gems, non-artifact amulets and artifacts count as the pack's
 // (get_valuables, artifact_score), after it. Each stash is walked alone, cut
 // from the objects beside it on its floor.
-function each_stash(state, visit) {
-    for (const box of extension_stashes(state)) {
-        const next = box.nobj;
-        box.nobj = null;
+function each_stash(state,visit){
+    for(const box of extension_stashes(state)){
+        const next=box.nobj;
+        box.nobj=null;
         visit(box);
-        box.nobj = next;
+        box.nobj=next;
     }
 }
 
 // phase2/extensions/API.md, `level.stashState`: the gold in the end-of-game
 // stashes counts as the hero's (contained_gold(box, TRUE)).
-function stash_gold(state) {
-    return extension_stashes(state).reduce((sum, box) => sum + contained_gold(box, true), 0);
+function stash_gold(state){
+    return extension_stashes(state).reduce((sum,box)=>sum+contained_gold(box,true),0);
 }
 
 // C ref: end.c fixup_death() (366-381).  The multi-reason string is kept in
@@ -1625,7 +1625,7 @@ async function really_done(how, state) {
             entry.typ = 0;
         }
         get_valuables(state.invent, state);
-        each_stash(state, (box) => get_valuables(box, state));
+        each_stash(state,(box)=>get_valuables(box,state));
         for (const entry of [...values.gems, ...values.amulets]) {
             if (entry.count) {
                 const type = state.objects?.[entry.typ];
@@ -1636,7 +1636,7 @@ async function really_done(how, state) {
             }
         }
         artifact_score(state.invent, true, state);
-        each_stash(state, (box) => artifact_score(box, true, state));
+        each_stash(state,(box)=>artifact_score(box,true,state));
 
         // C marks the origin cell visible before mon_nam() names pets.
         if (state.viz_array?.[0])
@@ -1667,7 +1667,7 @@ async function really_done(how, state) {
                 + ` with ${state.u.urexp} point${plur(state.u.urexp)},`,
         });
         artifact_score(state.invent, false, state, textLines);
-        each_stash(state, (box) => artifact_score(box, false, state, textLines));
+        each_stash(state,(box)=>artifact_score(box,false,state,textLines));
         for (const list of [values.gems, values.amulets]) {
             sort_valuables(list);
             for (const entry of list) {
@@ -1707,7 +1707,7 @@ async function really_done(how, state) {
                 + ' beyond the confines of the dungeon';
         } else {
             // phase2/extensions/API.md, "Branch name in game text".
-            let where = (uz.dnum === state.sokoban_dnum ? dungeon_display_name(uz.dnum, state)
+            let where=(uz.dnum===state.sokoban_dnum?dungeon_display_name(uz.dnum,state)
                 :dungeon_at(uz.dnum,state)?.dname)
                 ?? 'The Dungeons of Doom';
             if (Is_astralevel(uz, state)) where = 'The Astral Plane';

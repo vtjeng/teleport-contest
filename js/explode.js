@@ -179,7 +179,7 @@ import {
     shop_keeper,
 } from './shk.js';
 import { deltrap, t_at } from './trap.js';
-import { an, Tobjnam } from './objnam.js';
+import{an,Tobjnam}from'./objnam.js';
 
 import { cansee } from './vision.js';
 import { destroy_items } from './zap_destroy_items.js';
@@ -191,7 +191,7 @@ import {
 } from './zap.js';
 import { breaks } from './dothrow.js';
 import { mon_pmname, Monnam, rndmonnam } from './do_name.js';
-import { Mgender, pmname } from './do_name.js';
+import{Mgender,pmname}from'./do_name.js';
 import { done } from './end.js';
 import { encumber_msg } from './pickup.js';
 import {
@@ -208,7 +208,7 @@ import {
     Poison_resistance, Shock_resistance,
 } from './youprop.js';
 import { sync_impossible } from './source_steps.js';
-import { monster_attack_allowed } from './extension_api.js';
+import{monster_attack_allowed}from'./extension_api.js';
 
 // Note: C's table is column first while the screen is row first.  These are
 // the cmap indices for S_expl_tl through S_expl_br in C's explosion[3][3].
@@ -392,7 +392,7 @@ export async function explode(
     const shopdamage = { value: false };
     let generic = false;
     let doHallu = false;
-    let unmorphed_str = null;
+    let unmorphed_str=null;
     // C compares str with its hallu_buf by address; this marks that str
     // holds the hallucinatory text rather than the killer-name copy.
     let strIsHallu = false;
@@ -458,11 +458,11 @@ export async function explode(
         str = state.killer?.name ?? '';
         // mon_explodes() names a shape changer "explosion of <form>
         // morphed into <other form>"; messages name the original form
-        const morphed = str.match(/morphed into an? (.*)$/u);
-        unmorphed_str = morphed?.[1] ?? null;
+        const morphed=str.match(/morphed into an? (.*)$/u);
+        unmorphed_str=morphed?.[1]??null;
         doHallu = Hallucination(state.u)
-            && (str.includes("'s explosion") || str.includes("s' explosion")
-                || str.includes('explosion of a'));
+            &&(str.includes("'s explosion")||str.includes("s' explosion")
+                ||str.includes('explosion of a'));
     }
 
     let adtyp;
@@ -590,9 +590,9 @@ export async function explode(
 
                 // phase2/extensions/API.md, `attack_monster` "magic:blast":
                 // a module monster that evades it is not hurt; the floor is.
-                const target = targetAt(xx, yy, state);
-                const evaded = target
-                    && !await monster_attack_allowed(target, 'magic:blast', false, state);
+                const target=targetAt(xx,yy,state);
+                const evaded=target
+                    &&!await monster_attack_allowed(target,'magic:blast',false,state);
                 if (!(state.u?.uswallow && !state.context?.mon_moving)) {
                     await zap_over_floor(xx, yy, type, shopdamage,
                         false, explodingWandTyp, state, random, env);
@@ -689,7 +689,7 @@ export async function explode(
                 str = hallucinatoryExplosion(state, env);
                 strIsHallu = true;
             }
-            await messageLine(`You are caught in the ${unmorphed_str ? `${s_suffix(unmorphed_str)} explosion` : str}!`, state, env);
+            await messageLine(`You are caught in the ${unmorphed_str ? `${s_suffix(unmorphed_str)} explosion` : str}!`,state,env);
             state.iflags ??= {};
             state.iflags.last_msg = PLNMSG_CAUGHT_IN_EXPLOSION;
         }
@@ -731,9 +731,9 @@ export async function explode(
                     // caller's "gas spore's explosion"; otherwise the name
                     // is restored from str unless str is the hallucinatory
                     // text.
-                    if (generic) {
-                        if (str === 'explosion') state.killer.name = str;
-                    } else if (!strIsHallu) state.killer.name = str;
+                    if(generic){
+                        if(str==='explosion')state.killer.name=str;
+                    }else if(!strIsHallu)state.killer.name=str;
                     state.killer.format = KILLED_BY_AN;
                 } else if (olet === TRAP_EXPLODE) {
                     // C explode.c:651-655 attributes a magical trap's fatal
@@ -829,14 +829,14 @@ export async function mon_explodes(mon, mattk, state = game, rawEnv = {}) {
             `unknown type for mon_explode ${mattk.adtyp}`, state, rawEnv);
         return;
     }
-    const recent_altform = ismnum(mon.cham) && is_shapeshifter(state.mons[mon.cham])
-        ? mon.data.pmidx : NON_PM;
+    const recent_altform=ismnum(mon.cham)&&is_shapeshifter(state.mons[mon.cham])
+        ?mon.data.pmidx:NON_PM;
     if (mon.mhp > 0) await mondead(mon, state, env);
     state.killer ??= { name: '', format: KILLED_BY };
-    state.killer.name = recent_altform !== NON_PM && is_shapeshifter(mon.data)
-        ? `explosion of ${an(mon_pmname(mon, state), state)} morphed into ${
+    state.killer.name=recent_altform!==NON_PM&&is_shapeshifter(mon.data)
+        ?`explosion of ${an(mon_pmname(mon, state), state)} morphed into ${
             an(pmname(state.mons[recent_altform], Mgender(mon, state)), state)}`
-        : `${s_suffix(mon_pmname(mon, state))} explosion`;
+        :`${s_suffix(mon_pmname(mon, state))} explosion`;
     state.killer.format = KILLED_BY_AN;
     await explode(mon.mx, mon.my, type, damage, MON_EXPLODE,
         adtyp_to_expltype(mattk.adtyp), state, env);
@@ -937,7 +937,7 @@ export async function scatter(
     // u.urooms as an array of room numbers, and strchr() also matches 0,
     // the string's terminator, when the hero stands in no shop.
     const atShopWithHero = ops.heroInShop
-        ?? ((roomno) => roomno === 0 || Array.from(state.u?.urooms ?? []).includes(roomno));
+        ??((roomno)=>roomno===0||Array.from(state.u?.urooms??[]).includes(roomno));
     if (ops.shopOrigin != null) {
         shopOrigin = Boolean(ops.shopOrigin);
         shopkeeper = ops.shopkeeper ?? null;

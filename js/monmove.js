@@ -498,7 +498,7 @@ import {
     runDirectMonsterAction,
 } from './unported_monster_actions.js';
 import { sync_impossible } from './source_steps.js';
-import { door_line, is_module_monster, monster_hook } from './extension_api.js';
+import{door_line,is_module_monster,monster_hook}from'./extension_api.js';
 
 
 function movementEnv(env = {}) {
@@ -547,7 +547,7 @@ export async function mb_trapped(mtmp, canseeit, env = {}) {
             // phase2/extensions/API.md, `door_message` "exploded".
             await message(
                 messageAt(
-                    await door_line(mtmp.mx, mtmp.my, 'exploded', 'monster',
+                    await door_line(mtmp.mx,mtmp.my,'exploded','monster',
                         'KABOOM!!  You see a door explode.',
                         state),
                     mtmp.mx,
@@ -929,16 +929,16 @@ export async function dochugw(monster, chug, env = {}) {
     // replaces its AI (it returns 0) and a listener that killed the
     // monster makes it return 1; "after" once it returns, if the
     // monster is alive and on the map.
-    const owned = chug && is_module_monster(monster);
-    let result = 0;
-    if (owned && await monster_hook('monster_action', monster, { phase: 'before' }, state) === false)
-        result = 0;
-    else if (owned && monster.mhp < 1)
-        result = 1;
-    else if (chug) {
-        result = await dochugOperation(monster, { ...env, state });
-        if (owned && monster.mhp >= 1 && !mon_offmap(monster))
-            await monster_hook('monster_action', monster, { phase: 'after' }, state);
+    const owned=chug&&is_module_monster(monster);
+    let result=0;
+    if(owned&&await monster_hook('monster_action',monster,{phase:'before'},state)===false)
+        result=0;
+    else if(owned&&monster.mhp<1)
+        result=1;
+    else if(chug){
+        result=await dochugOperation(monster,{...env,state});
+        if(owned&&monster.mhp>=1&&!mon_offmap(monster))
+            await monster_hook('monster_action',monster,{phase:'after'},state);
     }
     if (dochugwInterruptsOccupation(monster, {
         state,
@@ -1214,7 +1214,7 @@ export function m_harmless_trap(monster, trap, env = {}) {
         return false;
     case ROLLING_BOULDER_TRAP:
         /* the Sokoban rolling boulder traps are not dangerous */
-        return In_sokoban(state.u.uz, state);
+        return In_sokoban(state.u.uz,state);
     case TELEP_TRAP:
     case LEVEL_TELEP:
     case MAGIC_PORTAL:
@@ -3299,8 +3299,8 @@ export async function postmov(
             }
             // phase2/extensions/API.md, `door_message` "monster", for the
             // lines below.
-            const doorSay = (action) => async (text, ...rest) => message(
-                await door_line(monster.mx, monster.my, action, 'monster', text, state), ...rest);
+            const doorSay=(action)=>async(text,...rest)=>message(
+                await door_line(monster.mx,monster.my,action,'monster',text,state),...rest);
             const currentMask = () => doorMask(here);
             if ((currentMask() & (D_LOCKED | D_CLOSED)) !== 0
                 && amorphous(species)) {
@@ -3357,7 +3357,7 @@ export async function postmov(
                             );
                         } else if (!Deaf(state.u)) {
                             const heard = youHear('a door unlock and open.', state);
-                            if (heard) await doorSay('unlocked')(heard, state, env);
+                            if(heard)await doorSay('unlocked')(heard,state,env);
                         }
                     }
                 }
@@ -3382,10 +3382,10 @@ export async function postmov(
                             env,
                         );
                     } else if (canseeit) {
-                        await doorSay('opened')(youSee('a door open.', state), state, env);
+                        await doorSay('opened')(youSee('a door open.',state),state,env);
                     } else if (!Deaf(state.u)) {
                         const heard = youHear('a door open.', state);
-                        if (heard) await doorSay('opened')(heard, state, env);
+                        if(heard)await doorSay('opened')(heard,state,env);
                     }
                 }
             } else if ((doorMask(here) & (D_LOCKED | D_CLOSED)) !== 0) {
@@ -3427,7 +3427,7 @@ export async function postmov(
                             );
                         } else if (!Deaf(state.u)) {
                             const heard = youHear('a door crash open.', state);
-                            if (heard) await doorSay('crashed_open')(heard, state, env);
+                            if(heard)await doorSay('crashed_open')(heard,state,env);
                         }
                     }
                 }
@@ -3500,7 +3500,7 @@ export async function postmov(
             } else {
                 await swallowed(false, state);
             }
-        } else if (monster.mx) {
+        }else if(monster.mx){
             // C skips newsym() for a vault guard parked at <0,0>.
             await draw(monster.mx, monster.my);
         }

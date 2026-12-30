@@ -74,11 +74,11 @@ function initialGameState() {
         // - selvar.c selection_flood_check_func, null until
         //   set_selection_floodfillchk() installs one, which stays;
         // - cmd.c lock_mouse_buttons()'s saved buttons, null until saved.
-        shk_empty_shops: new Array(5).fill(0),
-        shk_pickmovetime: 0,
-        save_tport: { savespell: { sp_id: 0, sp_lev: 0, sp_know: 0 }, tport_indx: 0 },
-        selection_flood_check_func: null,
-        saved_mouse_buttons: null,
+        shk_empty_shops:new Array(5).fill(0),
+        shk_pickmovetime:0,
+        save_tport:{savespell:{sp_id:0,sp_lev:0,sp_know:0},tport_indx:0},
+        selection_flood_check_func:null,
+        saved_mouse_buttons:null,
         // C zero-initializes program_state (hack.h struct sinfo, decl.c) once
         // per process and never saves it, so every member reads as 0 until
         // the code that owns it writes it, and each segment, restored or
@@ -94,7 +94,7 @@ function initialGameState() {
         // have their keepers (mklev.c:1423, restore.c:1251), then ready.
         // shkready gates mkobj.c place_object()'s no_charge clear. A
         // Livesnap import sets it as a finished getlev() leaves it.
-        level_status: zero_levelstatus(),
+        level_status:zero_levelstatus(),
         // C zero-initializes iflags (flag.h struct instance_flags, decl.c)
         // once per process and saves none of it. options.c
         // initoptions_init() then sets a few members; js/jsmain.js installs
