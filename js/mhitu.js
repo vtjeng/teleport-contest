@@ -2185,7 +2185,8 @@ async function gulpmu(mtmp, mattk, rawEnv = {}) {
     const trap = t_at(u.ux, u.uy, state);
     let tmp = random.d(mattk.damn, mattk.damd);
     let timTmp;
-    let physicalDamage = false, total_digestion = false;
+    let physicalDamage = false;
+    let total_digestion=false;
 
     if (!u.uswallow) {
         const omx = mtmp.mx;

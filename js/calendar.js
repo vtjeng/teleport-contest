@@ -215,7 +215,8 @@ function mktime(fields, inheritedIsDst, tzOffset) {
 // that is not 14 bytes and for mktime()'s -1, and getnow() also treats a
 // result of 0 as no fixed time, so all three fall back to the clock.
 export function time_from_yyyymmddhhmmss(
-    value, inheritedIsDst = JUDGE_RECORDER_IS_DST, tzOffset = undefined,
+    value, inheritedIsDst = JUDGE_RECORDER_IS_DST,
+    tzOffset=undefined,
 ) {
     const fields = fixedDatetimeFields(value);
     if (!fields) return 0;

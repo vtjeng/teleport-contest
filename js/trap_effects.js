@@ -3628,7 +3628,8 @@ export async function trapeffect_landmine(mtmp, trap, trflags, rawEnv = {}) {
         ? Math.trunc((damageBase + 3) / 4) : damageBase;
 
     if (mtmp === state.youmonst) {
-        let steedMid = 0, saddle_oid = 0;
+        let steedMid = 0;
+        let saddle_oid=0;
         const alreadySeen = Boolean(trap.tseen);
         const forcetrap = (trflags & FORCETRAP) !== 0
             || (trflags & FAILEDUNTRAP) !== 0;

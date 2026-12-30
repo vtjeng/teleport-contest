@@ -548,7 +548,8 @@ export async function mb_trapped(mtmp, canseeit, env = {}) {
             await message(
                 messageAt(
                     await door_line(mtmp.mx, mtmp.my, 'exploded', 'monster',
-                        'KABOOM!!  You see a door explode.', state),
+                        'KABOOM!!  You see a door explode.',
+                        state),
                     mtmp.mx,
                     mtmp.my,
                     state,

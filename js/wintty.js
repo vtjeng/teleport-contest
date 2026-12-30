@@ -747,7 +747,8 @@ function render_status(state, rows, truncation_expected) {
                 // not rendered => same text as before
                 x += tlth;
             }
-            if (x - 1 > finalxNow) finalxNow = x - 1;
+            if(x-1>finalxNow)
+                finalxNow = x - 1;
             tty.before.set(field.key, {
                 x: field.x, y: field.y, lth: field.lth, style: field.style,
                 // The port's own: display.js _statusFlush() compares it.

@@ -438,7 +438,8 @@ export async function itemactions(otmp, state = game, hooks = {}) {
     else if (otmp.otyp === TINNING_KIT)
         ia_addmenu(items, IA_APPLY_OBJ, 'a',
             'Use this kit to tin a corpse');
-    else if (otmp.otyp === LEASH) {
+    else if (otmp.otyp === LEASH)
+    {
         let buf = 'Attach this leash to a pet';
         if (otmp.leashmon) {
             const mtmp = find_mid(otmp.leashmon, FM_FMON, state);
@@ -447,7 +448,8 @@ export async function itemactions(otmp, state = game, hooks = {}) {
             buf = `Detach this leash from ${some_mon_nam(mtmp, state)}`;
         }
         ia_addmenu(items, IA_APPLY_OBJ, 'a', buf);
-    } else if (otmp.otyp === SADDLE)
+    }
+    else if (otmp.otyp === SADDLE)
         ia_addmenu(items, IA_APPLY_OBJ, 'a',
             'Place this saddle on a pet');
     else if (otmp.otyp === MAGIC_WHISTLE || otmp.otyp === TIN_WHISTLE)

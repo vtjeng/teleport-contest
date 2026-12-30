@@ -1786,9 +1786,12 @@ export async function meatobj(mtmp, rawEnv = {}) {
     let obj = state.level?.objects?.[mtmp.mx]?.[mtmp.my] ?? null;
     while (obj) {
         let nextObj = obj.nexthere;
-        if (is_mines_prize(obj, state) || is_soko_prize(obj, state)
-            // phase2/extensions/API.md, `fixed`: nor a fixture.
-            || state.objects[obj.otyp]?.mod?.fixed) {
+        if (is_mines_prize(obj, state) || is_soko_prize(obj, state)) {
+            obj = nextObj;
+            continue;
+        }
+        // phase2/extensions/API.md, `fixed`: nor a fixture.
+        if(state.objects[obj.otyp]?.mod?.fixed){
             obj = nextObj;
             continue;
         }
@@ -4449,7 +4452,8 @@ export async function mcalcdistress(state = game, env = {}) {
     for (let monster = state.level?.monlist ?? null;
         monster;
         monster = monster.nmon) {
-        if (monster.mhp < 1 || mon_offmap(monster)) {
+        if (monster.mhp < 1
+            ||mon_offmap(monster)){
             continue;
         }
         monsters.push(monster);
@@ -6995,13 +6999,14 @@ export function maybe_unhide_at(x, y, state = game, rawEnv = {}) {
     // The hero takes the same test with u.uundetected and u.utrap: a hero
     // hiding under a pile that still has a cover object stays hidden.
     const object = state.level?.objects?.[x]?.[y] ?? null;
-    if (state.u?.uundetected
-        && ((hides_under(state.youmonst.data)
+    if (state.u?.uundetected) {
+        if((hides_under(state.youmonst.data)
             && (!OBJ_AT(x, y, state)
                 || state.u.utrap
                 || !can_hide_under_obj(object, state)))
-            || (state.youmonst.data?.mlet === S_EEL && !is_pool(x, y, state)))) {
-        hideunder(state.youmonst, { ...rawEnv, state });
+            ||(state.youmonst.data?.mlet===S_EEL&&!is_pool(x,y,state))){
+            hideunder(state.youmonst, { ...rawEnv, state });
+        }
     }
 }
 

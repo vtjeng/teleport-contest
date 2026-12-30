@@ -88,7 +88,8 @@ export const DEFAULT_CONFIGFILE = '.nethackrc';
 // /home/rodney/.nethackrc (phase2/README.md); keep this one global
 // environment value in the source-owned cfgfiles module so startup and every
 // diagnostic reader use the same path.
-export const RECORDER_HOME = '/home/rodney';
+export const RECORDER_HOME =
+    '/home/rodney';
 export const RECORDER_CONFIGFILE = `${RECORDER_HOME}/${DEFAULT_CONFIGFILE}`;
 
 // cfgfiles.c:178 compares with the macro. This module must not import

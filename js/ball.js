@@ -776,11 +776,12 @@ async function dragBallTail(
                     await hmon(victim, ball, 4 /* HMON_DRAGGED */, dieroll, state);
                 else await miss(xnameFresh(ball, state), victim, state);
             }
-            if (!m_at(chain.ox, chain.oy, state)
-                && await in_out_region(chain.ox, chain.oy, { state })) {
-                state.u.ux = chain.ox;
-                state.u.uy = chain.oy;
-                await newsym_async(state.u.ux0, state.u.uy0);
+            if (!m_at(chain.ox, chain.oy, state)) {
+                if(await in_out_region(chain.ox,chain.oy,{state})){
+                    state.u.ux = chain.ox;
+                    state.u.uy = chain.oy;
+                    await newsym_async(state.u.ux0, state.u.uy0);
+                }
             }
             nomul(0, state);
             setPointer(bcControl, BC_BALL);

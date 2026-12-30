@@ -604,8 +604,10 @@ async function picklock(state = game) {
                 what = (xlock.box.otyp === CHEST) ? 'chest' : 'box';
                 alreadyunlocked = !xlock.box.olocked;
             }
-            await say('disarmed', `You succeed in disarming the trap.  The ${what} is still `
-                + `${alreadyunlocked ? 'un' : ''}locked.`);
+            await say('disarmed',
+                `You succeed in disarming the trap.  The ${what} is still `
+                + `${alreadyunlocked ? 'un' : ''}locked.`,
+            );
             await exercise(A_WIS, true, state, coreRandom, {
                 encumberMessage: encumber_msg,
             });
@@ -1196,14 +1198,19 @@ export async function doopen_indir(x, y, state = game, env = {}) {
                 state,
             );
         else
-            await message(await door_line(cc.x, cc.y, 'no_door', 'open',
-                `You ${Blind(state.u) ? 'feel' : 'see'} no door there.`, state), state);
+            await message(
+                await door_line(cc.x, cc.y, 'no_door', 'open',
+                    `You ${Blind(state.u) ? 'feel' : 'see'} no door there.`,
+                    state,
+                ), state,
+            );
         return res;
     }
 
     // lock.c:855-896. Door is not closed.
     if (!(doorMask(door) & D_CLOSED)) {
-        let mesg, locked = false, action;
+        let mesg, locked = false;
+        let action;
         switch (doorMask(door)) {
         case D_BROKEN: mesg = ' is broken'; action = 'is_broken'; break;
         case D_NODOOR: mesg = 'way has no door'; action = 'is_doorway'; break;
@@ -1249,8 +1256,10 @@ export async function doopen_indir(x, y, state = game, env = {}) {
         + acurr(state, A_CON)
     ) / 3);
     if (random.rnl(20) < threshold) {
-        await message(messageAt(await door_line(cc.x, cc.y, 'opened', 'open',
-            'The door opens.', state), cc.x, cc.y, state), state);
+        await message(
+            messageAt(await door_line(cc.x, cc.y, 'opened', 'open',
+                'The door opens.', state), cc.x, cc.y, state), state,
+        );
         if (doorMask(door) & D_TRAPPED) {
             await b_trapped('door', FINGER, state, { ...env, random, message,
                 door: { x: cc.x, y: cc.y, command: 'open' } });
@@ -1266,8 +1275,10 @@ export async function doopen_indir(x, y, state = game, env = {}) {
         await exercise(A_STR, true, state, random, {
             encumberMessage: encumber_msg,
         });
-        await message(messageAt(await door_line(cc.x, cc.y, 'resisted', 'open',
-            'The door resists!', state), cc.x, cc.y, state), state);
+        await message(
+            messageAt(await door_line(cc.x, cc.y, 'resisted', 'open',
+                'The door resists!', state), cc.x, cc.y, state), state,
+        );
     }
 
     return ECMD_TIME;
@@ -1296,7 +1307,8 @@ function is_door_mappear(mtmp) {
 
 // C ref: lock.c obstructed() (926-953). A non-furniture monster blocks the
 // ray; object mimics continue through C's objhere label to OBJ_AT.
-export async function obstructed(x, y, quietly, state = game, rawEnv = {}) {
+export { obstructed };
+async function obstructed(x, y, quietly, state = game, rawEnv = {}) {
     const message = rawEnv.message ?? ttyPline;
     const mtmp = m_at(x, y, state);
     if (mtmp && M_AP_TYPE(mtmp) !== M_AP_FURNITURE) {
@@ -1574,8 +1586,11 @@ export async function doclose(state = game) {
     // lock.c:984-985. isok rejects coordinates outside the map.
     if (!isok(x, y)) {
         const blind = Blind(state.u);
-        await ttyPline(await door_line(x, y, 'no_door', 'close',
-            `You ${blind ? 'feel' : 'see'} no door there.`, state), state);
+        await ttyPline(
+            await door_line(x, y, 'no_door', 'close',
+                `You ${blind ? 'feel' : 'see'} no door there.`, state,
+            ), state,
+        );
         return res;
     }
 
@@ -1614,8 +1629,11 @@ export async function doclose(state = game) {
         else {
             // nodoor:
             const blind = Blind(state.u);
-            await ttyPline(await door_line(x, y, 'no_door', 'close',
-                `You ${blind ? 'feel' : 'see'} no door there.`, state), state);
+            await ttyPline(
+                await door_line(x, y, 'no_door', 'close',
+                    `You ${blind ? 'feel' : 'see'} no door there.`, state,
+                ), state,
+            );
         }
         return res;
     }
@@ -1642,8 +1660,11 @@ export async function doclose(state = game) {
     if (doorMask(door) === D_ISOPEN) {
         // lock.c:1034-1037
         if (verysmall(state.youmonst.data) && !u.usteed) {
-            await ttyPline(await door_line(x, y, 'too_small', 'close',
-                "You're too small to push the door closed.", state), state);
+            await ttyPline(
+                await door_line(x, y, 'too_small', 'close',
+                    "You're too small to push the door closed.", state,
+                ), state,
+            );
             return res;
         }
         // lock.c:1038-1047. Mounted heroes always succeed; otherwise roll

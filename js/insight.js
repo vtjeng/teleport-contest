@@ -2116,8 +2116,8 @@ export function record_achievement(achidx, state = game) {
             // phase2/extensions/API.md, `api.markPrize`: "acquired the
             // jeweled egg of Quendor" for a replacement's prize.
             extension_branch_definition(state) && absidx === ACH_SOKO_PRIZE
-                ? `acquired the ${OBJ_NAME(state.objects?.[otyp], state)} of ${branch_text_name(true, state)}`
-                : `${msg} ${OBJ_NAME(state.objects?.[otyp], state) ?? ''}`,
+                ?`acquired the ${OBJ_NAME(state.objects?.[otyp], state)} of ${branch_text_name(true, state)}`:
+                `${msg} ${OBJ_NAME(state.objects?.[otyp], state) ?? ''}`,
             state,
         );
     } else {

@@ -2893,8 +2893,9 @@ export async function untrap(force, rx, ry, container, state = game) {
 
     if (here) { /* are there one or more containers here? */
         for (let otmp = state.level.objects[x][y]; otmp; otmp = otmp.nexthere) {
-            if (Is_box(otmp) && !(otmp.tknown && !otmp.otrapped)) {
-                if (++boxcnt > 1) break;
+            if (Is_box(otmp)) {
+                if(!(otmp.tknown&&!otmp.otrapped))
+                    if (++boxcnt > 1) break;
             }
         }
     }

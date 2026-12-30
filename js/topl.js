@@ -179,7 +179,8 @@ export function addtoplRows(text, columns) {
 
 // C ref: topl.c update_topl() 284-297.  The lines it splits gt.toplines
 // into, each newline taking the place of a space.
-export function updateToplLines(message, columns) {
+export { updateToplLines };
+function updateToplLines(message, columns) {
     const logicalLines = [];
     let remaining = String(message);
     while (remaining.length >= columns) {
@@ -402,7 +403,8 @@ export async function update_topl(message, state = game, context = {}) {
 
     // `state._ttyToplines`: topl.c's *gt.toplines; text that show_topl()
     // put on the line is not in it, so the next message does not append.
-    if (current && state._ttyToplines
+    if (current
+        && state._ttyToplines
         && !deathMessage
         && fitsOnTtyTopline(current, next, columns)) {
         rememberPendingMessage(state, `${current}  ${next}`, true);

@@ -598,7 +598,8 @@ export async function explode(
                         false, explodingWandTyp, state, random, env);
                 }
                 const monster = targetAt(xx, yy, state);
-                if (!monster || (evaded && monster === target)) continue;
+                if (!monster) continue;
+                if(evaded&&monster===target)continue;
 
                 if (doHallu) {
                     str = hallucinatoryExplosion(state, env);

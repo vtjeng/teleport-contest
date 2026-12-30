@@ -1124,10 +1124,11 @@ export async function kick_nondoor(x, y, avrg_attrib, state = game) {
     // IS_STWALL() one below that would otherwise claim the same square.
     if (IS_TREE(maploc.typ, state)) {
         if (rn2(3)) {
-            if (!rn2(6) && !(state.mvitals[PM_KILLER_BEE].mvflags & G_GONE)
-                && !(maploc.flags & TREE_SWARM)) {
-                const heard = youHear('a low buzzing.', state);
-                if (heard) await ttyPline(heard, state);
+            if (!rn2(6) && !(state.mvitals[PM_KILLER_BEE].mvflags & G_GONE)) {
+                if(!(maploc.flags&TREE_SWARM)){
+                    const heard = youHear('a low buzzing.', state);
+                    if (heard) await ttyPline(heard, state);
+                }
             }
             await kick_ouch(x, y, '', state);
             return ECMD_TIME;
@@ -1589,7 +1590,8 @@ export async function impact_drop(missile, x, y, dlev, rawEnv = {}) {
         if (obj !== missile) {
             oct += obj.quan;
             // an object in use, such as a bag of holding blowing up, stays
-            if (obj !== state.uball && obj !== state.uchain && !obj.in_use
+            if (obj !== state.uball && obj !== state.uchain
+                &&!obj.in_use
                 && !(isrock && obj.otyp === BOULDER)
                 && !random.rn2(obj.otyp === BOULDER ? 30 : 3)) {
                 await obj_extract_self(obj, env);

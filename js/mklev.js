@@ -425,7 +425,8 @@ async function getbones() {
         if (answer === 'n') return false;
     }
 
-    const ok = await loadBones(state);
+    let ok;
+    ok = await loadBones(state);
 
     // C ref: bones.c:739-744. Wizard mode: ask whether to delete the
     // bones file. If 'n', keep it for next time. The prompt's vpline()

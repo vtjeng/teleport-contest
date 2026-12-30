@@ -979,7 +979,8 @@ async function minetn5(des, state) {
     await des.object({
         id: STATUE, coord: [38, 15],
         // minetn-5.lua's "gnome king" is the male name (lspo_object()).
-        montype: PM_GNOME_RULER, historic: true, male: true,
+        montype: PM_GNOME_RULER, historic: true,
+        male:true,
     });
 
     // Temple

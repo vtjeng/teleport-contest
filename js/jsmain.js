@@ -636,7 +636,8 @@ export class NethackGame {
         // unixmain.c:196-198: strip role,race,&c suffix; calls askname() if
         // plname[] is empty or holds a generic user name like "player" or
         // "games".
-        if (!this._livesnap) await plnamesuffix(g);
+        if(!this._livesnap)
+            await plnamesuffix(g);
 
         // C ref: unixmain.c nethack_main() calls
         // init_sound_disp_gamewindows() after plnamesuffix() and before

@@ -2,7 +2,8 @@
 // C refs: include/monst.h struct monst, decl.c zeromonst, rm.h m_at(), and
 // steed.c place_monster(). Species records remain in monsters.js.
 
-import { MON_FLOOR, MON_OFF_MAP_BITS } from './const.js';
+import { MON_FLOOR } from './const.js';
+import{MON_OFF_MAP_BITS}from'./const.js';
 import { isok } from './cmd_isok.js';
 import { describe_level } from './display.js';
 import { minimal_monnam } from './do_name.js';

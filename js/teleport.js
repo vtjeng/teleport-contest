@@ -2263,7 +2263,8 @@ export async function level_tele(state = game) {
                     newlevel = { ...protolev.dlevel };
                     newlev = depth(state.u.uz, state);
                     force_dest = true;
-                } else if (state.wizard && buf === '?') {
+                }else
+                if (state.wizard && buf === '?') {
                     const menu = await levelTeleMenu(state);
                     if (!menu) return;
                     newlevel = menu.newlevel;

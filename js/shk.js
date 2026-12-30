@@ -110,7 +110,8 @@ import { isok } from './cmd_isok.js';
 import { acurr, adjalign, exercise } from './attrib.js';
 import { arti_cost } from './artifact.js';
 import { y_n, yn_function } from './cmd.js';
-import { bot, map_invisible_async, newsym, newsym_async, obj_to_glyph } from './display.js';
+import { bot, map_invisible_async, newsym, newsym_async } from './display.js';
+import{obj_to_glyph}from'./display.js';
 import { assign_level, depth, ledger_no, mapseen_room, on_level } from './dungeon.js';
 import { migrate_to_level } from './dog.js';
 import { um_dist, unleash_all } from './apply.js';
@@ -2252,7 +2253,8 @@ async function pay_billed_items(shkp, ibillct, ibill, stashed, paid, state, env,
     const ebillct = eshk.billct;
     const multiple = ebillct > 1 || obj.quan < bp.bquan
         || ibill[0].usedup === UndisclosedContainer;
-    if (!purchase && money + eshk.credit < cheapest_item(ibillct, ibill)) {
+    if(!purchase)
+    if (money + eshk.credit < cheapest_item(ibillct, ibill)) {
         await message(`You don't have enough gold to buy${multiple ? ' any of' : ''} the item${
             plur(multiple ? 2 : 1)} ${ebillct > 1 ? "you've picked" : 'on your bill'}.`, state);
         if (stashed) await message('Maybe you have some gold stashed away?', state);
@@ -2276,7 +2278,8 @@ async function pay_billed_items(shkp, ibillct, ibill, stashed, paid, state, env,
             queued = true;
             itemize = false;
             viaMenu = false;
-        } else if (viaMenu) {
+        }else
+        if (viaMenu) {
             if (!await menu_pick_pay_items(ibillct, ibill, state, env)) return true;
             queued = true;
             itemize = false;
@@ -2375,7 +2378,8 @@ async function pay_for(purchase, state, env) {
             return ECMD_OK;
         }
         shkp = resident;
-    } else if (next && nearby === 1) shkp = next;
+    }else
+    if (next && nearby === 1) shkp = next;
     else {
         const blind = Blind(state.u);
         if ((!count && (!blind || HTelepat(state.u) || ETelepat(state.u)))

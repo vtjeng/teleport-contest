@@ -2656,7 +2656,8 @@ function parse_status_hl2(result, s) {
 // groups, handing every statement to parse_status_hl2().  The first statement
 // that fails abandons the rest of the value, and the default highlight
 // duration is stored only when none failed.
-export function parse_status_hl1(result, op) {
+export{parse_status_hl1};
+function parse_status_hl1(result, op) {
     // `op` is a char pointer in C.  Its component limit and pointer walk are
     // byte-based, including a cut through the middle of a UTF-8 sequence.
     // Keep the groups as bytes until parse_status_hl2() reads them so the
@@ -4283,9 +4284,11 @@ async function handler_versinfo(state, helpers) {
     // options.c optfn_versinfo(): only outside an options-file read; the
     // play-time re-read (cfgfiles.js rcfile_only_this_option()) leaves
     // go.opt_initial set.
-    if (state.flags.versinfo !== old && !state.go?.opt_initial) {
-        state.go ??= {};
-        state.go.opt_need_redraw = true;
+    if (state.flags.versinfo !== old) {
+        if(!state.go?.opt_initial){
+            state.go ??= {};
+            state.go.opt_need_redraw = true;
+        }
     }
     return optn_ok;
 }
@@ -6791,7 +6794,8 @@ export function* parseNethackrcSteps(rc, random = rn2, reread = false) {
         // rcfile_interface_options() pass ignores unmatched rows, but the full
         // rcfile() read that builds this result reports and keeps reading.
         if (!statementRow) {
-            if (!reread) configErrorAdd(result, 'Unknown config statement');
+            if (!reread)
+                configErrorAdd(result, 'Unknown config statement');
             continue;
         }
         const statement = CONFIG_STATEMENT_HANDLERS[statementRow.name];
@@ -7006,7 +7010,8 @@ const WC2_OPTION_CAPABILITY = Object.freeze(new Map([
 // (perm_invent is listed and settable but draws no window); SELECTSAVED and
 // STATUS_HILITES are both defined in config.h and NO_TERMS is not, so
 // wincap2 carries every bit listed there.
-export const TTY_WINCAP = Object.freeze(new Set([
+export{TTY_WINCAP};
+const TTY_WINCAP = Object.freeze(new Set([
     'WC_COLOR', 'WC_HILITE_PET', 'WC_INVERSE', 'WC_EIGHT_BIT_IN',
     'WC_PERM_INVENT',
 ]));

@@ -662,7 +662,8 @@ export async function ready_weapon(wep, state = game) {
             const this_shkp = shop_keeper(inside_shop(state.u.ux, state.u.uy, state), state);
             if (this_shkp) {
                 // msound stands in for muteshk()
-                await ttyPline(!Deaf(state.u) && this_shkp.data.msound > MS_ANIMAL
+                await ttyPline(
+                    !Deaf(state.u)&&this_shkp.data.msound>MS_ANIMAL
                     ? `${shkname(this_shkp, state)} ${says(state)} "You be careful with my ${xnameFresh(wep, state)}!"`
                     : `${shkname(this_shkp, state)} looks apprehensive about your wielding ${mhis(this_shkp, { state })} ${xnameFresh(wep, state)}.`, state,
                 );

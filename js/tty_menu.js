@@ -145,7 +145,8 @@ function writeStyledText(
     gPutch = undefined,
 ) {
     const bytes = textBytes(text);
-    for (let index = 0; index < bytes.length && column + index < maxColumn;
+    for (let index = 0;
+        index<bytes.length&&column+index<maxColumn;
         ++index) {
         const byte = bytes[index];
         const cellColumn = column + index;
@@ -158,7 +159,8 @@ function writeStyledText(
                 const graphics = g_putch_graphics(
                     byte, gPutch.handling, gPutch.eightBit);
                 display.putCaptured(cellColumn + 1, row,
-                    graphics ? SCORER_DEC_MAP[ch] ?? ch : ch, color, attr);
+                    graphics ? SCORER_DEC_MAP[ch] ?? ch : ch,
+                    color,attr);
             }
         } else {
             display.putch(cellColumn, row, String.fromCharCode(byte),

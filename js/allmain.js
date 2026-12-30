@@ -168,7 +168,8 @@ import {
 import { age_spells } from './spell.js';
 import { settrack } from './track.js';
 import { check_leash } from './apply.js';
-import { clear_splitobjs, dobjsfree } from './mkobj.js';
+import { clear_splitobjs } from './mkobj.js';
+import{dobjsfree}from'./mkobj.js';
 import { makewish } from './zap.js';
 import { clear_bypasses } from './worn.js';
 import { amulet, intervene } from './wizard.js';

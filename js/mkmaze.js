@@ -1166,9 +1166,13 @@ export async function fixup_special(state = game, env = {}) {
         }
         let statue;
         if (rn2(2)) {
-            statue = env.mkTtObject(await sx(), await sy(), objectEnv);
+            statue = env.mkTtObject(
+                await sx(),await sy(),objectEnv,
+            );
         } else {
-            statue = env.mkCorpstat(await sx(), await sy(), objectEnv);
+            statue = env.mkCorpstat(
+                await sx(),await sy(),objectEnv,
+            );
         }
         statue = await printQueued(statue);
         let retries = 0;

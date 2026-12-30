@@ -677,7 +677,8 @@ export function not_fully_identified(obj, state = game, resolvedType = null) {
         return true;
     }
     if ((!obj.cknown && (isContainer(obj) || obj.otyp === STATUE))
-        || (!obj.lknown && isBox(obj))) {
+        || (!obj.lknown
+            &&isBox(obj))){
         return true;
     }
     if (obj.oartifact
@@ -1829,10 +1830,10 @@ function doname_base(
     if (ident.cknown
         && ((obj.otyp === BAG_OF_TRICKS || obj.otyp === HORN_OF_PLENTY)
             ? obj.spe === 0 && !ident.known
-            : (isContainer(obj) || obj.otyp === STATUE) && !hasContents(obj))
+            : (isContainer(obj) || obj.otyp === STATUE) && !hasContents(obj))) {
         // phase2/extensions/API.md, `holds`: never "empty".
-        && type.mod?.holds !== false) {
-        push_front(modifiers, 'empty');
+        if(type.mod?.holds!==false)
+            push_front(modifiers, 'empty');
     }
     // A box announces a known trap and its known lock state before the
     // greased prefix. C reads the stored dknown for the trap, and there is no

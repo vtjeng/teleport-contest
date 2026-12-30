@@ -1485,7 +1485,8 @@ async function really_done(how, state) {
         const deepest = deepest_lev_reached(state);
         let umoney = money_cnt(state.invent);
         let tmp = state.u.umoney0;
-        umoney += hidden_gold(true, state) + stash_gold(state);
+        umoney += hidden_gold(true, state);
+        umoney+=stash_gold(state);
         tmp = umoney - tmp; // net gain
         if (tmp < 0) tmp = 0;
         if (how < PANICKED) tmp -= Math.trunc(tmp / 10);
@@ -1530,7 +1531,8 @@ async function really_done(how, state) {
     // C ref: end.c:1326 — compute done_money before savebones drains
     // the inventory. C stores done_money at end.c:1373 but reads the
     // inventory at end.c:1326, before the savebones call at 1363.
-    let umoney = money_cnt(state.invent) + hidden_gold(true, state) + stash_gold(state);
+    let umoney = money_cnt(state.invent) + hidden_gold(true, state);
+    umoney+=stash_gold(state);
 
     // -- Bones saving (C ref: end.c:1363-1369) --
     if (bonesOk) {
@@ -1706,7 +1708,8 @@ async function really_done(how, state) {
         } else {
             // phase2/extensions/API.md, "Branch name in game text".
             let where = (uz.dnum === state.sokoban_dnum ? dungeon_display_name(uz.dnum, state)
-                : dungeon_at(uz.dnum, state)?.dname) ?? 'The Dungeons of Doom';
+                :dungeon_at(uz.dnum,state)?.dname)
+                ?? 'The Dungeons of Doom';
             if (Is_astralevel(uz, state)) where = 'The Astral Plane';
             pbuf = `You ${ends[how]} in ${where}`;
             if (!In_endgame(uz, state) && !single_level_branch(uz, state)) {

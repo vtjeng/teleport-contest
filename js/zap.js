@@ -1280,7 +1280,8 @@ export async function revive(corpse, byHero = false, rawEnv = {}) {
         free_omid(corpse);
     }
 
-    if (use_corpse_name && corpse.oextra?.oname && !unique_corpstat(monster.data)) {
+    if (use_corpse_name)
+    if (corpse.oextra?.oname && !unique_corpstat(monster.data)) {
         monster = christen_monst(monster, corpse.oextra.oname, {
             state,
         });
@@ -3752,10 +3753,10 @@ export async function bhito(obj, wand, state = game,
                     ? await breaks(obj, ox, oy, breakEnv)
                     : await hero_breaks(obj, ox, oy, 0, breakEnv);
                 if (!broken) maybelearnit = false;
-                else {
+                else await printQueued(redraw(ox, oy, state));
+                if (broken) {
                     // C redraws with newsym_force() in case the top item here
                     // is now a lone object.
-                    await printQueued(redraw(ox, oy, state));
                     const entry = glyph_buffer_at(ox, oy, state);
                     if (entry) entry.gnew = 1; // newsym_force()'s mark
                 }
@@ -6037,8 +6038,10 @@ export async function zap_over_floor(
                 seeText = 'The door crashes open!';
                 senseText = 'You feel a burst of cool air.';
             } else if (seeIt) {
-                await say(exploding_wand_typ ? 'The door remains intact.'
-                    : `The door absorbs ${yourzap ? 'your' : 'the'} ${zapverb}!`);
+                await say(
+                    exploding_wand_typ ? 'The door remains intact.'
+                        : `The door absorbs ${yourzap ? 'your' : 'the'} ${zapverb}!`,
+                );
             } else {
                 await say(youFeel('vibrations.', state));
             }

@@ -1465,9 +1465,10 @@ export async function wiz_custom(state = game, env = {}) {
         return ECMD_OK;
     }
     if (!glyphid_cache_status(state)) fill_glyphid_cache(state);
-    const items = [add_menu_heading(state.iflags?.menu_tab_sep
-        ? 'glyph\tglyph identifier\tsym\tclr\tcustomcolor\tunicode\tutf8'
-        : '    glyph  glyph identifier                             sym   clr customcolor unicode utf8', state,
+    const items = [add_menu_heading(
+        state.iflags?.menu_tab_sep
+        ?'glyph\tglyph identifier\tsym\tclr\tcustomcolor\tunicode\tutf8':
+        '    glyph  glyph identifier                             sym   clr customcolor unicode utf8', state,
     )];
     const primary = state.gs?.symset?.[PRIMARYSET] ?? {};
     // js/wintty.js term_startup() stores the recorder's 256-color capability.

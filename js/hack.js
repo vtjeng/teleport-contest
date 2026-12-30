@@ -4308,13 +4308,13 @@ async function domove_core(state = game) {
         }
 
         // API.md, `level.floatState`: no danger in stepping onto a float.
-        if (!extension_water_support_at(newx, newy, state)
-            && await swim_move_danger(newx, newy, state)) {
-            state.context.move = 0;
-            nomul(0, state);
-            state.domoveAttempting = 0;
-            return;
-        }
+        if (!extension_water_support_at(newx, newy, state))
+            if (await swim_move_danger(newx, newy, state)) {
+                state.context.move = 0;
+                nomul(0, state);
+                state.domoveAttempting = 0;
+                return;
+            }
     }
 
     // C ref: hack.c domove_core():2860-2864. drag_ball() runs after the

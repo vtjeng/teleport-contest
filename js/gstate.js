@@ -3,7 +3,8 @@
 
 import { initial_instance_globals, initial_state_held_globals } from './decl.js';
 import { zero_flag, zero_instance_flags } from './flag.js';
-import { zero_levelstatus, zero_sinfo } from './program_state.js';
+import { zero_sinfo } from './program_state.js';
+import{zero_levelstatus}from'./program_state.js';
 import { NO_COLOR } from './terminal.js';
 
 function initialGameState() {

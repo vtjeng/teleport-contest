@@ -2314,10 +2314,10 @@ export async function artifact_hit(
 function invoke_ok(obj) {
     if (!obj) return GETOBJ_EXCLUDE;
     if (obj.oartifact || objectType(obj.otyp).oc_unique
-        || (obj.otyp === FAKE_AMULET_OF_YENDOR && !obj.known)
-        // phase2/extensions/API.md, `invokable`.
-        || objectType(obj.otyp).mod?.invokable)
+        || (obj.otyp === FAKE_AMULET_OF_YENDOR && !obj.known))
         return GETOBJ_SUGGEST;
+    // phase2/extensions/API.md, `invokable`.
+    if(objectType(obj.otyp).mod?.invokable)return GETOBJ_SUGGEST;
     if (obj.otyp === CRYSTAL_BALL)
         return GETOBJ_SUGGEST;
     return GETOBJ_EXCLUDE;

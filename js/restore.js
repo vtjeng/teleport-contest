@@ -1286,7 +1286,9 @@ export async function getlev(ledger, state = game) {
         // Skip dead monsters (C does the same by purging them first).
         if (mtmp.mhp <= 0) continue;
 
-        if (mtmp.isshk) restshk(mtmp, false, state);
+        if (mtmp.isshk) {
+            restshk(mtmp, false, state);
+        }
 
         // C ref: restore.c:1200-1201. Skip catch-up if dlevel is 0 or
         // restoring == REST_LEVELS (neither applies here).

@@ -114,7 +114,9 @@ export async function doversion(state, {
 // formatted from the compiled-in LUA_VERSION_*_N numbers without starting Lua.
 function get_lua_version(state) {
     state.gl ??= {};
-    state.gl.lua_ver ||= LUA_VERSION;
+    if (!state.gl.lua_ver) {
+        state.gl.lua_ver = LUA_VERSION;
+    }
     return state.gl.lua_ver;
 }
 

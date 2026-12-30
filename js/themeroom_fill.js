@@ -1277,11 +1277,16 @@ const MASSACRE_GENDER = { 18: { female: true }, 19: { male: true },
     23: { female: true }, 24: { male: true } };
 
 function fillMassacre(room, _difficulty, env) {
-    let idx = env.random.rn2(MASSACRE_SPECIES.length);
+    let idx=(
+        env.random.rn2(MASSACRE_SPECIES.length)
+    );
     const corpseCount = rollLuaDice(5, 5, env.random);
     return sequenceThemeroomSteps(corpseCount, () => {
-        if (env.random.rn2(100) < 10)
-            idx = env.random.rn2(MASSACRE_SPECIES.length);
+        if (env.random.rn2(100) < 10) {
+            idx=(
+                env.random.rn2(MASSACRE_SPECIES.length)
+            );
+        }
         return createObject({
             id: CORPSE, corpsenm: MASSACRE_SPECIES[idx], ...MASSACRE_GENDER[idx],
         }, room, env);

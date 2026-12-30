@@ -493,7 +493,8 @@ export async function doengrave_sfx_item_WAN(de, state = game, env = {}) {
     case WAN_CANCELLATION:
     case WAN_MAKE_INVISIBLE:
         if (de.oep && de.oep.engr_type !== HEADSTONE) {
-            if (!blind) {
+            if (!blind)
+            {
                 await env.message?.(`The engraving on the ${surfaceName} vanishes!`, state);
                 de.hero_told_it_vanished = true;
             }
@@ -502,7 +503,8 @@ export async function doengrave_sfx_item_WAN(de, state = game, env = {}) {
         break;
     case WAN_TELEPORTATION:
         if (de.oep && de.oep.engr_type !== HEADSTONE) {
-            if (!blind) {
+            if (!blind)
+            {
                 await env.message?.(`The engraving on the ${surfaceName} vanishes!`, state);
                 de.hero_told_it_vanished = true;
             }
@@ -1477,7 +1479,8 @@ export function rest_engravings(saved, state = game) {
         const text = buffer.replace(/^ +/u, '');
         ep.engr_txt[0] = text;
         ep.actual_text_offset = buffer.length - text.length;
-        if (typeof ep.engr_txt[1] === 'string') {
+        if (typeof ep.engr_txt[1] === 'string')
+        {
             const memory = ' '.repeat(ep.remembered_text_offset ?? 0) + ep.engr_txt[1];
             ep.engr_txt[1] = memory.replace(/^ +/u, '');
             ep.remembered_text_offset = memory.length - ep.engr_txt[1].length;

@@ -4661,7 +4661,8 @@ export function see_monsters(state = game, env = {}) {
     const scan = (first) => {
         for (let mon = first; mon; mon = mon.nmon) {
             /* DEADMONSTER() || PARKEDMONSTER() */
-            if (mon.mhp < 1 || PARKEDMONSTER(mon)) continue;
+            if (mon.mhp < 1) continue;
+            if (PARKEDMONSTER(mon)) continue;
             if ((mon.mstate & MON_STILL_ARRIVING) !== 0) continue;
             if (newsymReportsOffMap(mon.mx, mon.my)) {
                 // A vault guard parked at <0,0> by vault.c parkguard() stays
@@ -6211,13 +6212,14 @@ function _renderStatusFields(fields, hungerX = null) {
     for (const [i, field] of fields.entries()) {
         if (field.kind === 'condition') {
             let start = nominal;
-            if (field.entries.length && field.indent) {
-                const next = fields[i + 1];
-                start = _conditionIndent(nominal, field.text.length, hungerX,
-                    next?.kind === 'version' ? next.text.length : 0);
-            }
-            if (field.entries.length)
+            if (field.entries.length) {
+                if (field.indent) {
+                    const next = fields[i + 1];
+                    start = _conditionIndent(nominal, field.text.length, hungerX,
+                        next?.kind === 'version' ? next.text.length : 0);
+                }
                 _writeConditions(row, start, field.entries);
+            }
             conditionEnd = start + field.text.length;
         } else if (field.kind === 'version') {
             _writeVersion(row,
@@ -6760,7 +6762,10 @@ function _statusFieldData(field, valueSnapshot = null) {
     case 'experience-level':
         // f08b2abe initblstats[]: Xp's idxmax is BL_XP itself, so its
         // percentage is percentage(Xp, Xp), 100.
-        return { value: u?.ulevel ?? 1, percent: 100 };
+        return {
+            value: u?.ulevel ?? 1,
+            percent: 100,
+        };
     case 'armor-class': return { value: u?.uac ?? 10 };
     // C ref: botl.c line 1086: `Upolyd ? (int) mons[u.umonnum].mlevel : 0`.
     case 'hd': return {
@@ -6790,7 +6795,10 @@ function _statusFieldData(field, valueSnapshot = null) {
             value: u?.uexp ?? 0,
             percent: _statusExperiencePercentage(u),
         };
-    case 'version': return { text: status_version(game.flags) };
+    case 'version':
+        return {
+            text: status_version(game.flags),
+        };
     case 'weapon': return { text: weapon_status(game) };
     case 'armor': return { text: armor_status(game) };
     // compare_blstats() compares BL_TERRAIN by its a_int, terrain_typ.
@@ -7570,7 +7578,8 @@ function _recorderStatusStyle(style) {
     // CLR_GRAY emits no observable transition. CLR_BLACK stays, as
     // recorderMapColor() keeps it.
     return {
-        color: style.color === CLR_GRAY ? NO_COLOR : style.color,
+        color: style.color === CLR_GRAY
+            ? NO_COLOR : style.color,
         attr: _recorderStatusAttribute(style.attrib),
     };
 }

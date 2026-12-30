@@ -289,7 +289,8 @@ import {
     S_ZOMBIE,
 } from './monsters.js';
 import {
-    dobjsfree, free_omid, free_omonst, is_pick, isCandle, obj_meld, obj_nexto_xy, objectType, place_object,
+    dobjsfree,
+    free_omid, free_omonst, is_pick, isCandle, obj_meld, obj_nexto_xy, objectType, place_object,
     pudding_merge_message, set_bknown, set_corpsenm, splitobj, weight,
 } from './mkobj.js';
 import { oinit } from './o_init.js';
