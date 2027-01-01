@@ -124,10 +124,6 @@ continue, and keep them current as you work.
 - **The private bucket** (`gs://vtjeng-teleport-replays/private/`): a Git
   bundle of `p2-readability-2`. Restore it with
   `git fetch <bundle> p2-readability-2:p2-readability-2`.
-  `archive/phase1-era-branches-2026-12-01/` holds the 285 Phase I-era
-  branches removed on 2026-12-01. Resuming doesn't need it, so leave it
-  alone. It exists only in case an old branch's commits are wanted again;
-  its README says how to restore one.
 - **Claude's memory**, which is kept per machine:
   `.cache/lead/claude-memory/` holds a copy, and `mirror.sh push` updates
   it. Copy it into the new machine's
