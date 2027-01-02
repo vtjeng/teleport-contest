@@ -3,12 +3,22 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>You Feel Like Someone Is Helping You: Lessons from Working with Coding Agents on NetHack</title>
 <meta name="description" content="Five lessons from working with coding agents on NetHack across both phases of the Teleport Coding Challenge.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://teleport-contest.vtjeng.com/">
+<meta property="og:title" content="You Feel Like Someone Is Helping You: Lessons from Working with Coding Agents on NetHack">
+<meta property="og:description" content="Five lessons from working with coding agents on NetHack across both phases of the Teleport Coding Challenge.">
+<!-- A shorter version of the cover, with larger text for link previews. -->
+<meta property="og:image" content="https://teleport-contest.vtjeng.com/wishes-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='8' fill='%2308584c'/%3E%3Ctext x='5' y='35' font-family='monospace' font-size='38' fill='white'%3E@%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="article.css"></head>
 <body><main id="top">
 <header><div><span>Te</span>chnica<span>l</span> r<span>eport</span></div></header>
 <article><h1>You Feel Like Someone Is Helping You: Lessons from Working with Coding Agents on NetHack</h1>
 <div class="byline">By <strong><a href="https://vtjeng.com/" rel="author">Vincent Tjeng</a></strong> · <time datetime="2026-12-29">December 29, 2026</time></div>
+<img class="cover" src="wishes.png" width="1200" height="760" alt="NetHack asks five times, ‘For what do you wish?’ The wishes are a NetHack port with no bugs, an uncursed coding agent, a probe of the private holdout, a blessed +2 to my private score and a clean merge. Each time it replies, ‘Nothing fitting that description exists in the game.’ Then it says, ‘That’s enough tries!’ and gives the player a ring of conflict.">
 <p>My agents were stuck. It was October 19, a few weeks before the deadline for Phase I of the <a href="https://github.com/davidbau/teleport-contest">Teleport Coding Challenge</a>, and we were no longer making any measurable progress. <br><br>The goal of the contest was to write a JavaScript port of NetHack that implemented every feature of the reference C/Lua version. The judge tested each entry against public sessions and a private holdout. We’d matched every screen in the public sessions, but we were stuck at <a href="https://github.com/davidbau/mazesofmenace/blob/main/leaderboard/phase1-final/data.json#L32303-L32311">8,418</a> of 11,265 screens in the private holdout.</p>
 <p>Since I (obviously) couldn’t inspect the sessions in the private holdout, I asked an exploration agent to look for parts of the game we hadn’t implemented yet. I was looking for “divergent sessions,” where the same keystrokes produced different screens in our port and the reference version. Each time we fixed a bug, we kept the session that exposed it in our regression suite.</p>
 <p>Initially, this was reasonably successful. While we were making slower progress than some of our fellow contestants (notably, see <a href="https://tc-leaderboard.vtjeng.com/?as_of=2026-10-19T04:00Z&amp;utc_end=2026-10-19T04:00Z&amp;teams=vtjeng,jon-bell,rohitgandikota,richie3366,lockwo,Hoimar,daoa0601"><code>jon-bell</code></a>), we were still matching more screens at a regular clip by fixing the bugs those sessions turned up.</p>
