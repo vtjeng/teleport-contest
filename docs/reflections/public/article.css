@@ -213,3 +213,6 @@ article h1{margin-bottom:.8rem}
 .byline{max-width:42rem;margin:0 auto 1.65rem;color:var(--muted);font:.94rem/1.5 var(--sans)}
 .byline strong{color:var(--ink);font-weight:600}
 .byline time{white-space:nowrap}
+
+/* The cover is 80% as wide as the 42rem text column, and fills narrower screens. */
+.cover{display:block;width:100%;max-width:33.6rem;height:auto;margin:0 auto 1.65rem}
